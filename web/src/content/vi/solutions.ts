@@ -2,7 +2,7 @@ import type { SolutionKey } from '../../i18n/routes';
 import type { SolutionContent } from '../types';
 
 /**
- * Nội dung 12 phân hệ. Mọi chức năng và trạng thái được đối chiếu với CONBASE_FEATURE_INVENTORY.md
+ * Nội dung 13 phân hệ. Mọi chức năng và trạng thái được đối chiếu với CONBASE_FEATURE_INVENTORY.md
  * (rà soát mã nguồn ConBase). Không thêm chức năng chưa có; chức năng một phần / lộ trình phải gắn trạng thái.
  */
 export const solutions: Record<SolutionKey, SolutionContent> = {
@@ -293,7 +293,59 @@ export const solutions: Record<SolutionKey, SolutionContent> = {
     flow: ['WBS và ngân sách theo WBS', 'Báo cáo khối lượng theo WBS', 'Xác nhận tiến độ', 'Xuất kho / nghiệm thu ghi chi phí thực hiện', 'So sánh thực hiện với ngân sách và tiến độ'],
     shots: ['field', 'siteDiary', 'quality', 'subcontract', 'acceptance', 'equipment'],
     notes: ['Chế độ làm việc khi mất mạng áp dụng cho vấn đề hiện trường và ảnh; nhật ký và báo cáo tiến độ cần kết nối mạng.', 'Nhân lực được ghi theo tổ đội trong nhật ký; chấm công và tiền lương thực hiện trên HrOnline (tích hợp).'],
-    related: ['project', 'materials', 'cost'],
+    related: ['assets', 'project', 'materials'],
+  },
+
+  assets: {
+    key: 'assets', product: 'ConBase Assets', name: 'Tài sản & thiết bị',
+    short: 'Hồ sơ máy móc, xe, công cụ tự có – thuê – thuê tài chính; điều động về dự án, nhật ký máy, bảo dưỡng, chi phí vận hành, kiểm kê, khấu hao và thanh lý.',
+    metaTitle: 'Phần mềm quản lý tài sản, thiết bị xây dựng – điều động, khấu hao, kiểm kê | ConBase',
+    metaDescription: 'ConBase Assets quản lý máy móc, phương tiện, công cụ thi công: điều động về dự án, nhật ký giờ máy và nhiên liệu, bảo dưỡng, chi phí vận hành vào chi phí dự án, hợp đồng thuê thiết bị, kiểm kê tài sản, trích khấu hao và thanh lý.',
+    eyebrow: 'ConBase Assets',
+    heroTitle: 'Biết từng chiếc máy đang ở đâu, chạy bao nhiêu giờ và tốn bao nhiêu tiền cho dự án nào.',
+    heroLead: 'Máy móc, xe và công cụ là khoản đầu tư lớn của doanh nghiệp xây dựng. ConBase theo dõi mỗi tài sản từ lúc mua hoặc thuê, điều động qua các công trình, bảo dưỡng, kiểm kê, trích khấu hao đến khi thanh lý – và ghi chi phí đúng dự án đang dùng máy.',
+    highlights: ['Điều động, thu hồi, chuyển kho có lịch sử', 'Khấu hao theo kỳ, phân bổ vào chi phí dự án theo ngày điều động', 'Kiểm kê và thanh lý theo mẫu 05-TSCĐ, 02-TSCĐ'],
+    groups: [
+      { title: 'Hồ sơ tài sản', items: [
+        'Máy thi công, phương tiện, công cụ dụng cụ; model, số serial, biển số',
+        'Hình thức sở hữu: tự có, thuê, thuê tài chính (tài sản thuê bắt buộc có bên cho thuê)',
+        'Nguyên giá, ngày mua, thời gian sử dụng, giá trị thu hồi ước tính; gắn hợp đồng mua hoặc hợp đồng thuê',
+        'Tình trạng: sẵn sàng, đang dùng, bảo dưỡng, hỏng, đã thanh lý – vị trí hiện tại ở kho hoặc dự án',
+      ] },
+      { title: 'Điều động & vận hành', items: [
+        'Điều động về dự án (chỉ khi sẵn sàng), thu hồi về kho, chuyển giữa các kho – giữ toàn bộ lịch sử',
+        'Nhật ký máy theo ngày: giờ hoạt động, nhiên liệu, người vận hành',
+        'Lịch bảo dưỡng: lập kế hoạch, đơn vị sửa chữa, chi phí, hoàn thành / hủy',
+        'Chi phí vận hành (nhiên liệu, thuê máy, sửa chữa, vận chuyển…) ghi thẳng vào chi phí thực tế của dự án đang dùng máy; sai thì đảo bút toán, không sửa đè',
+        'Nhiên liệu trong nhật ký máy được dùng cho tính phát thải carbon (khi doanh nghiệp nhập hệ số)',
+      ] },
+      { title: 'Thuê thiết bị', items: [
+        'Hợp đồng thuê thiết bị theo ca, ngày hoặc tháng với đơn vị cho thuê; theo dõi ngày hết hạn để gia hạn hoặc trả máy đúng hạn',
+        'Chi phí thuê đi vào cam kết chi phí của dự án; thanh toán qua công nợ phải trả',
+      ] },
+      { title: 'Kiểm kê, khấu hao & thanh lý', items: [
+        'Biên bản kiểm kê tài sản (mẫu 05-TSCĐ) theo kho, dự án hoặc toàn công ty: có mặt / không tìm thấy / ở nơi khác, tình trạng thực tế, xử lý chênh lệch',
+        'Trích khấu hao theo kỳ kế toán: đường thẳng, số dư giảm dần, theo sản lượng (giờ máy); xem trước trước khi ghi',
+        'Phân bổ khấu hao vào chi phí dự án theo số ngày điều động trong kỳ; mỗi kỳ chỉ trích một lần',
+        'Thanh lý (mẫu 02-TSCĐ): bán, hủy, chuyển giao, mất, trả chủ; lãi / lỗ thanh lý, gắn phiếu thu / chi',
+      ] },
+    ],
+    benefits: [
+      { title: 'Không mất dấu máy móc', text: 'Vị trí, tình trạng và lịch sử điều động của từng tài sản luôn rõ ràng.' },
+      { title: 'Chi phí máy đúng dự án', text: 'Vận hành, khấu hao, thuê máy được ghi vào đúng công trình đang dùng.' },
+      { title: 'Bảo dưỡng chủ động', text: 'Lịch bảo dưỡng và nhật ký giờ máy giúp giảm hỏng hóc giữa chừng.' },
+      { title: 'Kiểm kê có biên bản', text: 'Chênh lệch kiểm kê được ghi nhận và xử lý, không để “mất tích” trên sổ.' },
+    ],
+    flowTitle: 'Vòng đời một tài sản',
+    flow: ['Mua hoặc thuê, nhập kho', 'Điều động về dự án', 'Nhật ký máy, bảo dưỡng, chi phí vận hành', 'Kiểm kê và trích khấu hao theo kỳ', 'Thu hồi, thanh lý'],
+    shots: ['assets', 'assetDetail', 'assetCount', 'depreciation'],
+    notes: [
+      'Đơn giá ngày khi điều động chỉ để tham chiếu, không tự ghi chi phí; chi phí bảo dưỡng muốn tính vào dự án cần ghi thành chi phí vận hành.',
+      'Tài sản thuê không trích khấu hao.',
+      'Chưa có định vị GPS hay kết nối thiết bị đo giờ máy tự động – giờ máy và nhiên liệu được nhập theo nhật ký.',
+      'Ảnh chụp từ hệ thống ConBase thực tế, dữ liệu mẫu demo.',
+    ],
+    related: ['construction', 'cost', 'finance'],
   },
 
   procurement: {
@@ -601,7 +653,7 @@ export const solutions: Record<SolutionKey, SolutionContent> = {
     highlights: ['Đề xuất chờ người xác nhận', 'Mức tự chủ OBSERVE → EXECUTE, dừng khẩn cấp', 'Trích dẫn nguyên văn kèm số trang'],
     groups: [
       { title: 'Nền tảng AI', status: 'live', items: [
-        'AI Gateway đa nhà cung cấp: Anthropic, OpenAI, Azure OpenAI và API tương thích',
+        'AI Gateway đa nhà cung cấp: OpenAI, Anthropic (Claude), Azure OpenAI và API tương thích OpenAI như Google Gemini',
         'Khóa API mã hóa, ngân sách token / chi phí theo tháng, nhật ký sử dụng',
         'AI không bao giờ chạy SQL; công cụ trong danh sách cho phép, kiểm tra quyền ở máy chủ',
       ] },

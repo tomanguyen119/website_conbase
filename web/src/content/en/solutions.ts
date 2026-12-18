@@ -1,7 +1,7 @@
 import type { SolutionKey } from '../../i18n/routes';
 import type { SolutionContent } from '../types';
 
-/** English content of the 12 modules. Same scope and statuses as the Vietnamese source (CONBASE_FEATURE_INVENTORY.md). */
+/** English content of the 13 modules. Same scope and statuses as the Vietnamese source (CONBASE_FEATURE_INVENTORY.md). */
 export const solutions: Record<SolutionKey, SolutionContent> = {
   bidding: {
     key: 'bidding', product: 'ConBase Business & Bidding', name: 'Business & Bidding',
@@ -290,7 +290,59 @@ export const solutions: Record<SolutionKey, SolutionContent> = {
     flow: ['WBS and WBS budget', 'Quantity reports by WBS', 'Progress verification', 'Stock issues / acceptance post incurred cost', 'Compare actuals with budget and schedule'],
     shots: ['field', 'siteDiary', 'quality', 'subcontract', 'acceptance', 'equipment'],
     notes: ['Offline mode covers field issues and photos; the site diary and progress reports need a connection.', 'Manpower is recorded per crew in the site diary; timesheets and payroll run in HrOnline (integrated).'],
-    related: ['project', 'materials', 'cost'],
+    related: ['assets', 'project', 'materials'],
+  },
+
+  assets: {
+    key: 'assets', product: 'ConBase Assets', name: 'Assets & Equipment',
+    short: 'Owned, rented and leased machines, vehicles and tools; project assignment, usage logs, maintenance, operating cost, asset counts, depreciation and disposal.',
+    metaTitle: 'Construction Equipment & Asset Management Software – Assignment, Depreciation, Counts | ConBase',
+    metaDescription: 'ConBase Assets manages construction machines, vehicles and tools: assignment to projects, hour and fuel logs, maintenance, operating cost charged to projects, equipment rental contracts, asset counts, depreciation and disposal.',
+    eyebrow: 'ConBase Assets',
+    heroTitle: 'Know where every machine is, how many hours it ran and which project it cost.',
+    heroLead: 'Machines, vehicles and tools are a major investment for a construction company. ConBase follows each asset from purchase or rental, through assignments to sites, maintenance, counts and depreciation, to disposal – and charges the cost to the project actually using it.',
+    highlights: ['Assignments, returns and warehouse transfers with full history', 'Periodic depreciation allocated to projects by assignment days', 'Asset counts and disposals on the Vietnamese 05-TSCĐ / 02-TSCĐ forms'],
+    groups: [
+      { title: 'Asset record', items: [
+        'Construction machines, vehicles, tools; model, serial number, plate number',
+        'Ownership: owned, rented, finance-leased (rented assets must name the lessor)',
+        'Original cost, purchase date, useful life, residual value; linked purchase or rental contract',
+        'Condition: available, in use, maintenance, broken, disposed – current location in a warehouse or project',
+      ] },
+      { title: 'Assignment & operation', items: [
+        'Assign to a project (only when available), return to a warehouse, transfer between warehouses – with full history',
+        'Daily machine log: operating hours, fuel, operator',
+        'Maintenance schedule: planned date, service vendor, cost, complete / cancel',
+        'Operating costs (fuel, hire, repairs, transport…) go straight into the actual cost of the project using the machine; mistakes are reversed, never overwritten',
+        'Fuel from machine logs feeds carbon emission calculations (once the company enters factors)',
+      ] },
+      { title: 'Equipment rental', items: [
+        'Equipment rental contracts by shift, day or month with the lessor; expiry dates tracked so equipment is extended or returned on time',
+        'Rental cost becomes a project cost commitment and is paid through accounts payable',
+      ] },
+      { title: 'Counts, depreciation & disposal', items: [
+        'Asset count records (form 05-TSCĐ) by warehouse, project or whole company: found / missing / elsewhere, actual condition, resolution of differences',
+        'Periodic depreciation: straight-line, declining balance or units of production (machine hours); preview before posting',
+        'Depreciation allocated to project cost by assignment days in the period; one run per period',
+        'Disposal (form 02-TSCĐ): sale, scrap, transfer, loss, return to owner; gain / loss, linked receipts and payments',
+      ] },
+    ],
+    benefits: [
+      { title: 'Never lose track of equipment', text: 'Location, condition and assignment history of every asset are always clear.' },
+      { title: 'Equipment cost on the right project', text: 'Operating cost, depreciation and hire are charged to the site that used the machine.' },
+      { title: 'Proactive maintenance', text: 'Maintenance schedules and hour logs reduce breakdowns mid-job.' },
+      { title: 'Counts with a paper trail', text: 'Count differences are recorded and resolved instead of “disappearing” from the books.' },
+    ],
+    flowTitle: 'The life of an asset',
+    flow: ['Buy or rent, receive into a warehouse', 'Assign to a project', 'Machine logs, maintenance, operating cost', 'Periodic counts and depreciation', 'Return, dispose'],
+    shots: ['assets', 'assetDetail', 'assetCount', 'depreciation'],
+    notes: [
+      'The daily rate on an assignment is for reference only and is not posted as cost; maintenance cost reaches a project only when recorded as an operating cost.',
+      'Rented assets are not depreciated.',
+      'No GPS tracking or automatic hour-meter integration yet – hours and fuel are entered in the machine log.',
+      'The product interface is in Vietnamese. Screenshots come from the real ConBase system with demo sample data.',
+    ],
+    related: ['construction', 'cost', 'finance'],
   },
 
   procurement: {
@@ -598,7 +650,7 @@ export const solutions: Record<SolutionKey, SolutionContent> = {
     highlights: ['Proposals await human confirmation', 'Autonomy levels OBSERVE → EXECUTE, emergency stop', 'Verbatim quotes with page numbers'],
     groups: [
       { title: 'AI platform', status: 'live', items: [
-        'Multi-provider AI gateway: Anthropic, OpenAI, Azure OpenAI and compatible APIs',
+        'Multi-provider AI gateway: OpenAI, Anthropic (Claude), Azure OpenAI and OpenAI-compatible APIs such as Google Gemini',
         'Encrypted API keys, monthly token / cost budgets, usage log',
         'AI never runs SQL; tools come from an allow-list with server-side permission checks',
       ] },

@@ -7,7 +7,7 @@ kèm hệ thống tiếp nhận và quản lý yêu cầu tư vấn / đặt l�
 
 | Thư mục | Nội dung |
 |---|---|
-| `web/` | Website React + TypeScript + Tailwind, prerender HTML tĩnh (279 trang, 12 phân hệ gồm Quản lý công việc, trang Bảo mật hệ thống và Kiến trúc công nghệ, 103 bài viết song ngữ có ảnh OG riêng, Bảng giá + công cụ gợi ý gói + form Nhận báo giá, trang So sánh ConBase vs Excel, Tài liệu miễn phí PDF, form “Gọi lại cho tôi”), trang quản trị lead `/admin`, kiểm thử E2E |
+| `web/` | Website React + TypeScript + Tailwind, prerender HTML tĩnh (283 trang, 13 phân hệ gồm Quản lý công việc và Tài sản & thiết bị, trang chi tiết 13 AI Agent, trang Bảo mật hệ thống và Kiến trúc công nghệ, 103 bài viết song ngữ có ảnh OG riêng, Bảng giá + công cụ gợi ý gói + form Nhận báo giá, trang So sánh ConBase vs Excel, Tài liệu miễn phí PDF, form “Gọi lại cho tôi”), trang quản trị lead `/admin`, kiểm thử E2E |
 | `api/` | Lead API ASP.NET Core 8 + Dapper + SQL Server, kiểm thử tích hợp xUnit |
 | `docs/` | Triển khai, cấu hình, bằng chứng kiểm thử |
 

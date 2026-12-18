@@ -4,14 +4,14 @@
 // Không nêu khách hàng, không nêu chứng nhận chưa có, không công bố cấu hình / bí mật / địa chỉ hạ tầng.
 
 export type LayerIcon = 'identity' | 'access' | 'data' | 'app' | 'monitor' | 'ai' | 'workflow' | 'ops';
-export interface SecurityLayer { icon: LayerIcon; title: string; summary: string; items: string[] }
+export interface SecurityLayer { icon: LayerIcon; title: string; summary: string; plain: string; items: string[] }
 export interface Stat { value: string; label: string }
 export interface Faq { q: string; a: string }
 
 export interface SecurityContent {
   metaTitle: string; metaDescription: string; eyebrow: string; title: string; lead: string;
   principlesTitle: string; principles: { title: string; text: string }[];
-  layersEyebrow: string; layersTitle: string; layersLead: string; layers: SecurityLayer[];
+  layersEyebrow: string; layersTitle: string; layersLead: string; techDetails: string; layers: SecurityLayer[];
   verifyTitle: string; verifyLead: string; verifyStats: Stat[]; verifyItems: string[]; verifyNote: string;
   openTitle: string; open: string[];
   sharedTitle: string; sharedLead: string; shared: string[];
@@ -19,19 +19,18 @@ export interface SecurityContent {
   faqTitle: string; faq: Faq[];
 }
 
-export type SliceTone = 'client' | 'edge' | 'api' | 'app' | 'infra' | 'data';
-export interface Slice { id: string; tone: SliceTone; label: string; title: string; summary: string; tech: string[]; points: string[] }
+export type ArchIcon = 'users' | 'gate' | 'server' | 'database' | 'log' | 'radar' | 'backup' | 'test' | 'home' | 'eye' | 'key' | 'ai';
+export interface ArchBlock { icon: ArchIcon; step: string; title: string; text: string; tech: string }
 
 export interface ArchitectureContent {
   metaTitle: string; metaDescription: string; eyebrow: string; title: string; lead: string;
-  stackEyebrow: string; stackTitle: string; stackLead: string; stackAria: string;
-  slices: Slice[];
-  crossTitle: string; cross: { title: string; text: string }[];
-  outsideTitle: string; outside: { title: string; tech: string[]; text: string }[];
-  detailTitle: string;
-  flowTitle: string; flowLead: string; flow: string[];
-  principlesTitle: string; principles: { title: string; text: string }[];
+  diagramTitle: string; diagramLead: string; diagramAria: string;
+  blocks: ArchBlock[];
+  shieldTitle: string; shield: { icon: ArchIcon; text: string }[];
+  connectTitle: string; connects: { title: string; text: string }[];
+  assurancesTitle: string; assurancesLead: string; assurances: { icon: ArchIcon; title: string; text: string }[];
   numbersTitle: string; numbersNote: string; numbers: Stat[];
+  stackTitle: string; stackLead: string; stack: { label: string; items: string }[];
   notesTitle: string; notes: string[];
   securityLink: string;
   faqTitle: string; faq: Faq[];
@@ -55,8 +54,9 @@ export const security: SecurityContent = {
   layersEyebrow: 'Các lớp bảo vệ',
   layersTitle: 'Tám lớp bảo vệ trong ConBase',
   layersLead: 'Mỗi lớp được kiểm thử tự động riêng. Các chức năng dưới đây đã có trong hệ thống hiện tại.',
+  techDetails: 'Chi tiết kỹ thuật (dành cho bộ phận CNTT)',
   layers: [
-    { icon: 'identity', title: 'Danh tính & đăng nhập', summary: 'Xác thực mạnh, phiên ngắn, phát hiện đánh cắp phiên.', items: [
+    { icon: 'identity', title: 'Danh tính & đăng nhập', summary: 'Xác thực mạnh, phiên ngắn, phát hiện đánh cắp phiên.', plain: 'Kẻ gian có mật khẩu của nhân viên cũng khó đăng nhập được; phiên bị đánh cắp sẽ bị thu hồi.', items: [
       'Mật khẩu băm PBKDF2-SHA256 với 210.000 vòng lặp; mặc định khóa tạm 15 phút sau 5 lần sai',
       'Xác thực đa yếu tố: ứng dụng TOTP, OTP qua e-mail, mã khôi phục; khóa TOTP được mã hóa AES-GCM',
       'Passkey (WebAuthn) và đăng nhập bằng mã QR có đối chiếu số trên hai thiết bị',
@@ -65,7 +65,7 @@ export const security: SecurityContent = {
       'Mỗi doanh nghiệp đăng nhập trên đường dẫn riêng; màn hình đăng nhập không hỏi và không đoán mã doanh nghiệp',
       'Chính sách bảo mật theo doanh nghiệp; xác thực lại (step-up) trước thao tác nhạy cảm và khi xuất dữ liệu nếu doanh nghiệp bật',
     ] },
-    { icon: 'access', title: 'Phân quyền & cách ly dữ liệu', summary: 'Đúng người, đúng doanh nghiệp, đúng dự án.', items: [
+    { icon: 'access', title: 'Phân quyền & cách ly dữ liệu', summary: 'Đúng người, đúng doanh nghiệp, đúng dự án.', plain: 'Nhân viên chỉ thấy dự án được giao; dữ liệu doanh nghiệp này không bao giờ lẫn sang doanh nghiệp khác.', items: [
       'Vai trò và 163 quyền chi tiết, cộng phạm vi dữ liệu theo công ty / chi nhánh / dự án',
       'Doanh nghiệp (tenant) chỉ lấy từ mã truy cập đã ký – không bao giờ lấy từ tham số trình duyệt gửi lên',
       'Kho dữ liệu dùng chung nhưng mọi truy vấn lọc theo doanh nghiệp và phạm vi ngay trong câu SQL',
@@ -73,13 +73,13 @@ export const security: SecurityContent = {
       'Cổng nhà cung cấp, thầu phụ và chủ đầu tư cách ly riêng: mỗi đối tác chỉ thấy dữ liệu của mình, chủ đầu tư không bao giờ thấy giá vốn hay lợi nhuận',
       'Mọi controller yêu cầu đăng nhập; danh sách điểm truy cập công khai được rà soát và kiểm thử tự động',
     ] },
-    { icon: 'workflow', title: 'Kiểm soát nghiệp vụ', summary: 'Quy tắc “bốn mắt” và chống ghi đè ngay trong nghiệp vụ.', items: [
+    { icon: 'workflow', title: 'Kiểm soát nghiệp vụ', summary: 'Quy tắc “bốn mắt” và chống ghi đè ngay trong nghiệp vụ.', plain: 'Không ai tự đề xuất rồi tự duyệt; hai người sửa cùng lúc không làm mất dữ liệu của nhau.', items: [
       'Người đề xuất không tự duyệt: áp dụng cho tiến độ, dự toán, BOQ, giá sàn, quyết định dự thầu, thanh toán và công việc cần duyệt',
       'Phê duyệt nhiều cấp với ngưỡng giá trị, SLA, leo thang và ủy quyền',
       'Khóa lạc quan: hai người sửa cùng lúc thì người lưu sau được báo xung đột, không âm thầm ghi đè',
       'Ràng buộc trong CSDL chặn ghi trùng: một nghiệm thu chỉ thanh toán một lần, khối lượng nghiệm thu không vượt hợp đồng',
     ] },
-    { icon: 'data', title: 'Bảo vệ dữ liệu & cơ sở dữ liệu', summary: 'Tài khoản tối thiểu, bí mật mã hóa, nhật ký chỉ ghi thêm.', items: [
+    { icon: 'data', title: 'Bảo vệ dữ liệu & cơ sở dữ liệu', summary: 'Tài khoản tối thiểu, bí mật mã hóa, nhật ký chỉ ghi thêm.', plain: 'Ngay cả khi ứng dụng bị khai thác, kẻ tấn công cũng không xóa được nhật ký hay đọc được khóa bí mật.', items: [
       'Tách tài khoản: tài khoản migration chỉ dùng khi nâng cấp; ứng dụng chạy bằng tài khoản không có quyền DDL, GRANT hay tạo người dùng',
       'Nhật ký kiểm toán, nhật ký đăng nhập và sự kiện bảo mật bị từ chối UPDATE / DELETE ở cấp CSDL',
       'Báo cáo tự thiết kế chạy dưới quyền đọc riêng, không đọc được bảng người dùng',
@@ -87,7 +87,7 @@ export const security: SecurityContent = {
       'Bí mật tích hợp (khóa API, khóa webhook, khóa TOTP) mã hóa AES-GCM với vòng khóa có thể xoay; khóa ký JWT xoay được không làm rơi phiên',
       'Kịch bản sao lưu có CHECKSUM, kiểm tra RESTORE VERIFYONLY, diễn tập khôi phục vào CSDL tạm và DBCC CHECKDB; kho tệp sao lưu kèm SHA-256',
     ] },
-    { icon: 'app', title: 'Ứng dụng, API & tệp', summary: 'Chặn các lỗi phổ biến của ứng dụng web.', items: [
+    { icon: 'app', title: 'Ứng dụng, API & tệp', summary: 'Chặn các lỗi phổ biến của ứng dụng web.', plain: 'Tệp độc hại, liên kết giả mạo và các kiểu tấn công web phổ biến bị chặn từ đầu.', items: [
       'Content-Security-Policy chặt, HSTS, Permissions-Policy, COOP/CORP, nosniff; API trả Cache-Control: no-store – kể cả khi lỗi',
       'Giới hạn tần suất cho đăng nhập, làm mới phiên và API',
       'Tệp tải lên kiểm tra phần mở rộng và chữ ký nhị phân (magic bytes), lưu bằng khóa do máy chủ sinh, luôn tải về dạng tệp đính kèm',
@@ -95,18 +95,18 @@ export const security: SecurityContent = {
       'Webhook giao dịch ngân hàng xác thực chữ ký HMAC-SHA256; một giao dịch chỉ ghi một lần dù webhook gửi lại',
       'Cảnh báo khi khởi động nếu khóa bí mật, chuỗi kết nối hoặc mật khẩu quản trị còn là giá trị mẫu – chỉ nêu tên khóa, không ghi giá trị',
     ] },
-    { icon: 'monitor', title: 'Giám sát & ứng phó sự cố', summary: 'Phát hiện bất thường, cảnh báo, quy trình xử lý.', items: [
+    { icon: 'monitor', title: 'Giám sát & ứng phó sự cố', summary: 'Phát hiện bất thường, cảnh báo, quy trình xử lý.', plain: 'Đăng nhập lạ, xuất dữ liệu hàng loạt được phát hiện và báo cho quản trị viên.', items: [
       'Quy tắc phát hiện: dò mật khẩu hàng loạt, tấn công dò từ một IP, đăng nhập thành công sau nhiều lần sai, đăng nhập bất thường, xuất dữ liệu hàng loạt, thay đổi đặc quyền',
       'Bảng giám sát bảo mật cho quản trị viên; người dùng xem và thu hồi phiên, thiết bị của mình',
       'Quy trình ứng phó sự cố có tài liệu: khoanh vùng, thu hồi phiên, xoay khóa, khôi phục',
     ] },
-    { icon: 'ai', title: 'Giới hạn cho AI', summary: 'AI chỉ đề xuất, con người quyết định.', items: [
+    { icon: 'ai', title: 'Giới hạn cho AI', summary: 'AI chỉ đề xuất, con người quyết định.', plain: 'AI chỉ giúp đọc và đề xuất – không bao giờ tự duyệt, chi tiền hay ký.', items: [
       'AI không truy cập trực tiếp cơ sở dữ liệu; chỉ gọi các công cụ trong danh sách cho phép, đi qua cùng lớp phân quyền như người dùng',
       'Không có công cụ AI nào phê duyệt, thanh toán hay ký; mọi thao tác ghi cần người xác nhận',
       'Tài liệu đưa vào mô hình được bọc trong vùng dữ liệu để giảm rủi ro chèn lệnh (prompt injection)',
       'Doanh nghiệp tự chọn nhà cung cấp AI và khóa API; không cấu hình thì các chức năng AI không gửi dữ liệu ra ngoài',
     ] },
-    { icon: 'ops', title: 'Triển khai & vận hành', summary: 'Tách môi trường, nâng cấp có kiểm soát.', items: [
+    { icon: 'ops', title: 'Triển khai & vận hành', summary: 'Tách môi trường, nâng cấp có kiểm soát.', plain: 'Dữ liệu nằm trên máy chủ của doanh nghiệp; nâng cấp không làm mất dữ liệu.', items: [
       'Triển khai on-premise trên hạ tầng của doanh nghiệp; dữ liệu nằm trong máy chủ doanh nghiệp quản lý',
       'TLS 1.2 trở lên ở reverse proxy / IIS; giao diện và API cùng một origin',
       'Nâng cấp cấu trúc CSDL bằng migration đánh số; nhiều phiên bản có kịch bản rollback từ chối chạy khi có thể làm mất dữ liệu',
@@ -160,93 +160,77 @@ export const security: SecurityContent = {
 };
 
 export const architecture: ArchitectureContent = {
-  metaTitle: 'Kiến trúc công nghệ ConBase – ASP.NET Core 8, React 18, SQL Server | ConBase',
-  metaDescription: 'Kiến trúc công nghệ ConBase theo từng lát cắt: giao diện React 18 + TypeScript, ASP.NET Core 8 Web API, Clean Architecture, Dapper, SQL Server với 358 bảng trong 27 schema, migration có rollback, kiểm thử tự động và triển khai on-premise.',
-  eyebrow: 'Kiến trúc công nghệ',
-  title: 'Kiến trúc công nghệ ConBase theo từng lát cắt.',
-  lead: 'Một ứng dụng web, một cơ sở dữ liệu thống nhất, phân lớp rõ ràng theo Clean Architecture. Mỗi lát cắt có trách nhiệm riêng, công nghệ riêng và được kiểm thử riêng.',
+  metaTitle: 'Kiến trúc hệ thống ConBase – dữ liệu của bạn được bảo vệ thế nào | ConBase',
+  metaDescription: 'ConBase hoạt động thế nào, nói ngắn gọn: người dùng truy cập qua cổng an toàn, máy chủ kiểm tra quyền mọi thao tác, dữ liệu nằm trên máy chủ của doanh nghiệp, có nhật ký, giám sát, sao lưu. Nền tảng Microsoft .NET, SQL Server, React.',
+  eyebrow: 'Kiến trúc hệ thống',
+  title: 'ConBase hoạt động thế nào – và vì sao dữ liệu của bạn an toàn.',
+  lead: 'Không cần là chuyên gia CNTT: mọi thao tác trên ConBase đi qua bốn chặng, và chặng nào cũng có kiểm soát. Dữ liệu nằm trên máy chủ của chính doanh nghiệp.',
 
-  stackEyebrow: 'Lát cắt công nghệ',
-  stackTitle: 'Từ màn hình người dùng đến cơ sở dữ liệu',
-  stackLead: 'Yêu cầu đi từ trên xuống: giao diện → lớp biên → API → nghiệp vụ → hạ tầng → dữ liệu. Ba lát cắt dọc – bảo mật, kiểm toán, kiểm thử – áp dụng cho mọi lớp.',
-  stackAria: 'Sơ đồ lát cắt công nghệ của ConBase',
-  slices: [
-    { id: 'client', tone: 'client', label: 'Lát cắt 1', title: 'Giao diện người dùng', summary: 'Ứng dụng web một trang chạy trên máy tính, máy tính bảng và điện thoại.',
-      tech: ['React 18', 'TypeScript 5.6', 'Vite', 'Tailwind CSS 3', 'React Query', 'Zustand', 'React Router 7', 'Recharts', 'three.js + web-ifc'],
-      points: ['Lưới nhập liệu kiểu Excel cho dự toán, BOQ hàng chục nghìn dòng', 'Biểu đồ, dashboard và Gantt vẽ bằng SVG', 'Xem mô hình BIM IFC 3D ngay trên trình duyệt (WebAssembly)', 'Điều hướng riêng cho di động; báo vấn đề hiện trường khi mất mạng', 'Thao tác thay kéo thả bằng bàn phím cho Kanban và Gantt'] },
-    { id: 'edge', tone: 'edge', label: 'Lát cắt 2', title: 'Lớp biên', summary: 'Điểm vào duy nhất từ Internet hoặc mạng nội bộ.',
-      tech: ['IIS / reverse proxy', 'TLS 1.2+', 'HSTS', 'CSP'],
-      points: ['Giao diện và API phục vụ trên cùng một origin', 'Mỗi doanh nghiệp có đường dẫn đăng nhập riêng', 'Tiêu đề bảo mật đặt trên mọi phản hồi'] },
-    { id: 'api', tone: 'api', label: 'Lát cắt 3', title: 'API', summary: 'ASP.NET Core 8 Web API, controller mỏng, middleware dùng chung.',
-      tech: ['ASP.NET Core 8', 'JWT', 'Rate limiting', 'OpenAPI / Swagger'],
-      points: ['Hơn 800 thao tác API có đặc tả OpenAPI', 'Middleware: lỗi chuẩn, giới hạn tần suất, ngữ cảnh doanh nghiệp / công ty, kiểm tra phiên', 'Controller không chứa nghiệp vụ'] },
-    { id: 'app', tone: 'app', label: 'Lát cắt 4', title: 'Nghiệp vụ (Application & Domain)', summary: 'Nơi đặt quy tắc nghiệp vụ, quyền, phạm vi dữ liệu, giao dịch và nhật ký.',
-      tech: ['Clean Architecture', 'Workflow engine', 'Gantt / CPM engine', 'Report Studio'],
-      points: ['Mọi kiểm tra quyền nằm ở lớp nghiệp vụ – gọi từ đâu cũng bị kiểm tra', 'Quy trình phê duyệt cấu hình trên giao diện', 'Engine lịch công việc: phụ thuộc, đường găng, dự báo', 'Report Studio: nguồn dữ liệu có kiểm soát quyền cho báo cáo tự thiết kế', 'AI OS: tác tử AI với danh sách công cụ cho phép'] },
-    { id: 'infra', tone: 'infra', label: 'Lát cắt 5', title: 'Hạ tầng (Infrastructure)', summary: 'Truy cập dữ liệu, tệp, tác vụ nền và thư viện tài liệu.',
-      tech: ['Dapper', 'Microsoft.Data.SqlClient', 'ClosedXML / OpenXML', 'ExcelDataReader', 'PdfPig'],
-      points: ['SQL viết tay, tham số hóa, tối ưu cho báo cáo lớn', 'Tác vụ nền: hàng đợi e-mail (outbox), SLA phê duyệt, nhắc việc – chống gửi trùng', 'Kho tệp có phiên bản, khóa lưu do máy chủ sinh', 'Nhập / xuất Excel, Word, đọc PDF theo trang'] },
-    { id: 'data', tone: 'data', label: 'Lát cắt 6', title: 'Dữ liệu', summary: 'Một cơ sở dữ liệu SQL Server lấy dự án làm trung tâm.',
-      tech: ['SQL Server 2019+', '358 bảng', '27 schema', 'Migration V001–V085'],
-      points: ['Mỗi nghiệp vụ ghi một lần ở bảng sở hữu, phân hệ khác chỉ tham chiếu', 'Khóa ngoại, UNIQUE, CHECK chống ghi trùng ngay trong CSDL', 'Sổ kho chỉ ghi thêm; sổ chi phí điều chỉnh bằng bút toán đảo, không sửa đè', 'Migration đánh số chạy bằng tài khoản migration riêng; 60 kịch bản rollback'] },
+  diagramTitle: 'Một thao tác đi qua 4 chặng',
+  diagramLead: 'Ví dụ: kế toán mở hồ sơ thanh toán của một dự án.',
+  diagramAria: 'Sơ đồ kiến trúc ConBase gồm 4 chặng và lớp bảo vệ bao quanh',
+  blocks: [
+    { icon: 'users', step: '1', title: 'Người dùng', text: 'Đăng nhập từ máy tính, máy tính bảng hoặc điện thoại – chỉ cần trình duyệt.', tech: 'React · TypeScript' },
+    { icon: 'gate', step: '2', title: 'Cổng truy cập an toàn', text: 'Kết nối được mã hóa; đăng nhập có thể thêm lớp xác thực thứ hai hoặc passkey.', tech: 'HTTPS / TLS · MFA' },
+    { icon: 'server', step: '3', title: 'Máy chủ ConBase', text: 'Kiểm tra người này có quyền với dự án này không – ở mọi thao tác, không có ngoại lệ.', tech: 'Microsoft .NET 8' },
+    { icon: 'database', step: '4', title: 'Dữ liệu của doanh nghiệp', text: 'Nằm trên máy chủ do doanh nghiệp quản lý, một cơ sở dữ liệu thống nhất cho mọi phân hệ.', tech: 'Microsoft SQL Server' },
   ],
-  crossTitle: 'Lát cắt dọc',
-  cross: [
-    { title: 'Bảo mật', text: 'Xác thực, phân quyền, cách ly doanh nghiệp và nhật ký ở mọi lớp.' },
-    { title: 'Kiểm toán & giám sát', text: 'Nhật ký trước / sau, sự kiện bảo mật, phát hiện bất thường.' },
-    { title: 'Kiểm thử tự động', text: 'Backend trên SQL Server thật, kiểm thử giao diện, kịch bản E2E trên trình duyệt.' },
+  shieldTitle: 'Lớp bảo vệ bao quanh cả 4 chặng',
+  shield: [
+    { icon: 'log', text: 'Ghi nhật ký mọi thao tác quan trọng – không ai sửa hay xóa được' },
+    { icon: 'radar', text: 'Tự phát hiện đăng nhập, xuất dữ liệu bất thường và cảnh báo' },
+    { icon: 'backup', text: 'Sao lưu, kiểm tra bản sao lưu và diễn tập khôi phục' },
+    { icon: 'test', text: 'Hàng nghìn kiểm thử tự động trước mỗi lần cập nhật' },
   ],
-  outsideTitle: 'Kết nối bên ngoài',
-  outside: [
-    { title: 'HrOnline', tech: ['REST API'], text: 'Đồng bộ phòng ban, nhân viên và chi phí nhân công theo kỳ; lương và bảo hiểm vẫn ở HrOnline.' },
-    { title: 'Ngân hàng', tech: ['Webhook HMAC-SHA256'], text: 'Nhận giao dịch qua SePay, ghi một lần, đối chiếu với sổ quỹ.' },
-    { title: 'E-mail', tech: ['SMTP', 'Outbox'], text: 'Thông báo, OTP và nhắc việc qua hàng đợi có thử lại.' },
-    { title: 'Nhà cung cấp AI', tech: ['OpenAI', 'Anthropic', 'Azure OpenAI', 'API tương thích'], text: 'Doanh nghiệp tự chọn và cấp khóa API; không cấu hình thì không gửi dữ liệu ra ngoài.' },
-  ],
-  detailTitle: 'Chi tiết từng lát cắt',
-
-  flowTitle: 'Một yêu cầu đi qua các lát cắt',
-  flowLead: 'Ví dụ: kỹ sư chuyển một công việc sang “Chờ kiểm tra” trên Kanban.',
-  flow: [
-    'Giao diện gửi yêu cầu HTTPS kèm mã truy cập và phiên bản bản ghi (rowVersion)',
-    'Lớp biên và middleware kiểm tra giới hạn tần suất, phiên, doanh nghiệp từ mã truy cập',
-    'Lớp nghiệp vụ kiểm tra quyền, phạm vi dự án, bước chuyển trạng thái và giới hạn WIP',
-    'Hạ tầng ghi thay đổi, lịch sử trạng thái và nhật ký kiểm toán trong cùng một giao dịch',
-    'CSDL từ chối nếu rowVersion đã cũ – người dùng được báo xung đột thay vì ghi đè',
+  connectTitle: 'Kết nối với hệ thống khác',
+  connects: [
+    { title: 'HrOnline', text: 'Nhân sự, chi phí nhân công' },
+    { title: 'Ngân hàng (SePay)', text: 'Giao dịch có chữ ký xác thực' },
+    { title: 'E-mail', text: 'Thông báo, mã OTP, nhắc việc' },
+    { title: 'AI: OpenAI, Anthropic, Gemini…', text: 'Do doanh nghiệp chọn và cấp khóa' },
   ],
 
-  principlesTitle: 'Nguyên tắc kiến trúc',
-  principles: [
-    { title: 'Một nguồn sự thật', text: 'Đối tác, vật tư, khối lượng nghiệm thu, công nợ, sổ chi phí đều có một bảng sở hữu duy nhất.' },
-    { title: 'Phân lớp một chiều', text: 'Shared → Domain → Application → Infrastructure → API; lớp trong không phụ thuộc lớp ngoài.' },
-    { title: 'Ràng buộc ở CSDL', text: 'Dù ứng dụng có lỗi, cơ sở dữ liệu vẫn chặn ghi trùng và vượt giới hạn.' },
-    { title: 'Nâng cấp không phá dữ liệu', text: 'Migration chỉ thêm, idempotent; rollback từ chối chạy khi có thể mất dữ liệu.' },
+  assurancesTitle: '6 điều giúp bạn yên tâm',
+  assurancesLead: 'Tóm tắt những gì kiến trúc ConBase đảm bảo – chi tiết kỹ thuật ở trang Bảo mật hệ thống.',
+  assurances: [
+    { icon: 'home', title: 'Dữ liệu ở nhà của bạn', text: 'ConBase cài trên máy chủ của doanh nghiệp. Đội ConBase chỉ truy cập khi được cho phép để hỗ trợ.' },
+    { icon: 'eye', title: 'Ai thấy gì, đã định rõ', text: 'Mỗi người chỉ thấy dự án và chức năng được giao. Chủ đầu tư, nhà cung cấp chỉ thấy phần của họ.' },
+    { icon: 'key', title: 'Đăng nhập khó bị đánh cắp', text: 'Mật khẩu được mã hóa một chiều, có xác thực hai lớp, passkey, tự khóa khi nhập sai nhiều lần.' },
+    { icon: 'log', title: 'Mọi thay đổi đều có dấu vết', text: 'Ai sửa gì, lúc nào, giá trị trước – sau đều được lưu; số liệu đã duyệt không bị sửa đè.' },
+    { icon: 'backup', title: 'Có phương án khi sự cố', text: 'Kịch bản sao lưu – khôi phục đã chạy thử; quy trình xử lý sự cố được viết sẵn.' },
+    { icon: 'ai', title: 'AI không tự quyết', text: 'AI chỉ đọc phần dữ liệu được phép và đưa đề xuất; phê duyệt, chi tiền luôn do con người.' },
   ],
 
-  numbersTitle: 'Con số của hệ thống',
+  numbersTitle: 'Một nền tảng đã được kiểm chứng',
   numbersNote: 'Đếm trên mã nguồn và CSDL demo ngày 18/12/2026.',
   numbers: [
-    { value: '358', label: 'bảng dữ liệu trong 27 schema' },
-    { value: '85', label: 'phiên bản migration, 60 kịch bản rollback' },
-    { value: '163', label: 'quyền chi tiết' },
-    { value: '600+', label: 'kiểm thử backend trên SQL Server thật' },
-    { value: '77', label: 'tệp kiểm thử giao diện' },
-    { value: '64', label: 'kịch bản E2E trên trình duyệt' },
+    { value: '13', label: 'phân hệ trên một cơ sở dữ liệu' },
+    { value: '163', label: 'quyền chi tiết để phân quyền đúng người' },
+    { value: '600+', label: 'kiểm thử tự động cho máy chủ, chạy trên SQL Server thật' },
+    { value: '85', label: 'lần nâng cấp cơ sở dữ liệu có kiểm soát' },
   ],
 
-  notesTitle: 'Phạm vi và lưu ý',
+  stackTitle: 'Nền tảng công nghệ',
+  stackLead: 'Các công nghệ phổ biến, được hỗ trợ lâu dài – doanh nghiệp dễ tìm người vận hành.',
+  stack: [
+    { label: 'Giao diện', items: 'React 18, TypeScript – chạy trên mọi trình duyệt hiện đại, máy tính và điện thoại' },
+    { label: 'Máy chủ ứng dụng', items: 'Microsoft ASP.NET Core 8' },
+    { label: 'Cơ sở dữ liệu', items: 'Microsoft SQL Server 2019 trở lên' },
+    { label: 'Triển khai', items: 'Windows Server + IIS hoặc hạ tầng tương đương, trên máy chủ của doanh nghiệp' },
+  ],
+
+  notesTitle: 'Lưu ý',
   notes: [
-    'ConBase là một ứng dụng nguyên khối có phân lớp (modular monolith), không phải kiến trúc microservices.',
-    'Mô hình triển khai hiện tại là on-premise (Windows Server + IIS hoặc hạ tầng tương đương); bộ nhớ đệm theo từng máy chủ.',
-    'Chưa có ứng dụng di động riêng: hệ thống chạy trên trình duyệt di động.',
+    'Mô hình triển khai hiện tại là cài đặt tại doanh nghiệp (on-premise).',
+    'Chưa có ứng dụng di động riêng: hệ thống chạy trên trình duyệt điện thoại.',
     'Giao diện phần mềm hiện bằng tiếng Việt.',
   ],
   securityLink: 'Xem chi tiết bảo mật hệ thống',
 
-  faqTitle: 'Câu hỏi thường gặp về công nghệ',
+  faqTitle: 'Câu hỏi thường gặp',
   faq: [
-    { q: 'ConBase có chạy trên hạ tầng hiện có của doanh nghiệp không?', a: 'ConBase cần Windows Server với IIS (hoặc reverse proxy tương đương chạy ASP.NET Core 8) và SQL Server 2019 trở lên. Đội ConBase khảo sát hạ tầng trước khi đề xuất cấu hình.' },
+    { q: 'Doanh nghiệp cần chuẩn bị hạ tầng gì?', a: 'Một máy chủ Windows Server với IIS (hoặc hạ tầng tương đương) và SQL Server 2019 trở lên. Đội ConBase khảo sát và đề xuất cấu hình trước khi triển khai.' },
     { q: 'Doanh nghiệp có nhận mã nguồn không?', a: 'Phụ thuộc vào hợp đồng. Quyền chuyển giao mã nguồn chỉ có khi hợp đồng ghi rõ.' },
-    { q: 'Tích hợp với phần mềm khác như thế nào?', a: 'Qua API có đặc tả OpenAPI và webhook có chữ ký. Phạm vi tích hợp được báo giá theo từng hệ thống.' },
+    { q: 'Có kết nối được phần mềm khác không?', a: 'Có, qua API chuẩn và webhook có chữ ký. Phạm vi tích hợp được báo giá theo từng hệ thống.' },
   ],
 };

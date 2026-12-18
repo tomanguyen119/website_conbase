@@ -17,6 +17,7 @@ export const shotFiles = {
   paymentClaims: 'finance/conbase-finance', paymentPlan: 'finance/conbase-payment-plan', payables: 'finance/conbase-payables', cashflow: 'finance/conbase-cashflow', projectCashflow: 'finance/conbase-project-cashflow',
   studio: 'reports/conbase-reporting', dashboards: 'reports/conbase-dashboards', reports: 'reports/conbase-reports', benchmark: 'reports/conbase-benchmark', statements: 'reports/conbase-financial-statements',
   workGantt: 'work/conbase-work-gantt', workKanban: 'work/conbase-work-kanban', workList: 'work/conbase-work-list', workTask: 'work/conbase-work-task', workWorkflow: 'work/conbase-work-workflow',
+  assets: 'assets/conbase-assets', assetDetail: 'assets/conbase-asset-detail', assetCount: 'assets/conbase-asset-count', depreciation: 'assets/conbase-depreciation',
   aiOs: 'ai/conbase-ai', aiAssistant: 'ai/conbase-ai-assistant',
   mobileDashboard: 'dashboard/conbase-mobile-dashboard', mobileField: 'construction/conbase-mobile-field', mobileWork: 'work/conbase-mobile-work',
 } as const;

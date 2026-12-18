@@ -11,7 +11,7 @@ let failed = 0;
 const record = (label, ok, detail = '') => { if (!ok) failed++; console.log(`${ok ? 'PASS' : 'FAIL'}  [${name}] ${label}${detail ? ' — ' + detail : ''}`); };
 
 const pages = ['/vi', '/en', '/vi/giai-phap/quan-ly-chi-phi', '/en/industries/mep-contractors', '/vi/bang-gia', '/en/pricing', '/vi/dang-ky-tu-van',
-  '/vi/kien-thuc', '/en/insights/construction-cost-control-wbs-cbs', '/vi/so-sanh/conbase-va-excel', '/en/resources', '/vi/chinh-sach-bao-mat', '/vi/giai-phap/quan-ly-cong-viec', '/vi/nen-tang/bao-mat-he-thong', '/en/platform/technology-architecture'];
+  '/vi/kien-thuc', '/en/insights/construction-cost-control-wbs-cbs', '/vi/so-sanh/conbase-va-excel', '/en/resources', '/vi/chinh-sach-bao-mat', '/vi/giai-phap/quan-ly-cong-viec', '/vi/nen-tang/bao-mat-he-thong', '/en/platform/technology-architecture', '/vi/giai-phap/ai/ai-agent', '/en/solutions/assets-equipment'];
 for (const vp of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
   const ctx = await browser.newContext({ viewport: vp });
   const page = await ctx.newPage();

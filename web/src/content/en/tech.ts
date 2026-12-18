@@ -19,8 +19,9 @@ export const security: SecurityContent = {
   layersEyebrow: 'Layers of protection',
   layersTitle: 'Eight layers of protection in ConBase',
   layersLead: 'Each layer has its own automated tests. Everything below is available in the current system.',
+  techDetails: 'Technical details (for your IT team)',
   layers: [
-    { icon: 'identity', title: 'Identity & sign-in', summary: 'Strong authentication, short sessions, session-theft detection.', items: [
+    { icon: 'identity', title: 'Identity & sign-in', summary: 'Strong authentication, short sessions, session-theft detection.', plain: 'Even with an employee’s password, an intruder struggles to sign in; stolen sessions are revoked.', items: [
       'Passwords hashed with PBKDF2-SHA256 at 210,000 iterations; by default a 15-minute lockout after 5 failed attempts',
       'Multi-factor authentication: TOTP app, e-mail OTP, recovery codes; TOTP secrets encrypted with AES-GCM',
       'Passkeys (WebAuthn) and QR-code sign-in with number matching across two devices',
@@ -29,7 +30,7 @@ export const security: SecurityContent = {
       'Each company signs in on its own link; the sign-in screen never asks for or guesses a company code',
       'Per-company security policy; step-up re-authentication before sensitive actions and data exports when the company enables it',
     ] },
-    { icon: 'access', title: 'Permissions & data isolation', summary: 'The right people, the right company, the right project.', items: [
+    { icon: 'access', title: 'Permissions & data isolation', summary: 'The right people, the right company, the right project.', plain: 'Staff see only their assigned projects; one company’s data never mixes with another’s.', items: [
       'Roles and 163 fine-grained permissions, plus data scope by company / branch / project',
       'The company (tenant) is taken only from the signed access token – never from parameters sent by the browser',
       'Shared database, but every query filters by company and scope inside the SQL itself',
@@ -37,13 +38,13 @@ export const security: SecurityContent = {
       'Supplier, subcontractor and client portals are isolated: each partner sees only its own data, and clients never see cost or profit',
       'Every controller requires sign-in; the list of public endpoints is reviewed and covered by automated tests',
     ] },
-    { icon: 'workflow', title: 'Business controls', summary: 'Four-eyes rules and overwrite protection built into the workflows.', items: [
+    { icon: 'workflow', title: 'Business controls', summary: 'Four-eyes rules and overwrite protection built into the workflows.', plain: 'Nobody approves their own proposal; two people editing at once never lose each other’s work.', items: [
       'Submitters cannot approve their own work: applies to progress, estimates, BOQs, bid floors, bid decisions, payments and tasks that require approval',
       'Multi-level approvals with value thresholds, SLAs, escalation and delegation',
       'Optimistic locking: when two people edit at once, the later save is told about the conflict instead of silently overwriting',
       'Database constraints block duplicates: an acceptance is paid only once, accepted quantities cannot exceed the contract',
     ] },
-    { icon: 'data', title: 'Data & database protection', summary: 'Least-privilege accounts, encrypted secrets, append-only logs.', items: [
+    { icon: 'data', title: 'Data & database protection', summary: 'Least-privilege accounts, encrypted secrets, append-only logs.', plain: 'Even if the application were exploited, an attacker could not delete logs or read secret keys.', items: [
       'Separate accounts: the migration account is used only for upgrades; the application runs with an account that has no DDL, GRANT or user-creation rights',
       'UPDATE / DELETE on audit logs, sign-in logs and security events is denied at database level',
       'Self-service reports run under a dedicated read-only identity that cannot read the user table',
@@ -51,7 +52,7 @@ export const security: SecurityContent = {
       'Integration secrets (API keys, webhook keys, TOTP secrets) are encrypted with AES-GCM using a rotatable key ring; JWT signing keys rotate without dropping sessions',
       'Backup scripts use CHECKSUM, RESTORE VERIFYONLY, a restore drill into a temporary database with DBCC CHECKDB, and SHA-256 for the file store',
     ] },
-    { icon: 'app', title: 'Application, API & files', summary: 'Blocking the common web application flaws.', items: [
+    { icon: 'app', title: 'Application, API & files', summary: 'Blocking the common web application flaws.', plain: 'Malicious files, forged links and common web attacks are blocked up front.', items: [
       'Strict Content-Security-Policy, HSTS, Permissions-Policy, COOP/CORP, nosniff; the API sends Cache-Control: no-store – even on errors',
       'Rate limits on sign-in, session refresh and the API',
       'Uploads are checked by extension and binary signature (magic bytes), stored under server-generated keys, always downloaded as attachments',
@@ -59,18 +60,18 @@ export const security: SecurityContent = {
       'Bank transaction webhooks verify an HMAC-SHA256 signature; each transaction is recorded once even if the webhook is resent',
       'Start-up warnings when secret keys, connection strings or the admin password are still sample values – naming the key, never logging the value',
     ] },
-    { icon: 'monitor', title: 'Monitoring & incident response', summary: 'Anomaly detection, alerts, a documented process.', items: [
+    { icon: 'monitor', title: 'Monitoring & incident response', summary: 'Anomaly detection, alerts, a documented process.', plain: 'Unusual sign-ins and mass exports are detected and reported to administrators.', items: [
       'Detection rules: password spraying, brute force from one IP, success after many failures, unusual sign-in, mass export, privilege changes',
       'A security monitor for administrators; users can review and revoke their own sessions and devices',
       'A documented incident response process: contain, revoke sessions, rotate keys, recover',
     ] },
-    { icon: 'ai', title: 'AI guardrails', summary: 'AI suggests, people decide.', items: [
+    { icon: 'ai', title: 'AI guardrails', summary: 'AI suggests, people decide.', plain: 'AI only helps read and propose – it never approves, pays or signs.', items: [
       'AI never accesses the database directly; it can only call allow-listed tools, which go through the same permission layer as users',
       'No AI tool can approve, pay or sign; every write requires a person to confirm',
       'Documents passed to the model are wrapped as data to reduce prompt-injection risk',
       'Each company chooses its AI provider and API key; without one, AI features send no data outside',
     ] },
-    { icon: 'ops', title: 'Deployment & operations', summary: 'Separated environments, controlled upgrades.', items: [
+    { icon: 'ops', title: 'Deployment & operations', summary: 'Separated environments, controlled upgrades.', plain: 'Data stays on your company’s servers; upgrades never lose data.', items: [
       'On-premise deployment on the company’s own infrastructure; data stays on servers the company controls',
       'TLS 1.2 or later at the reverse proxy / IIS; UI and API on the same origin',
       'Schema upgrades through numbered migrations; many versions have rollback scripts that refuse to run when data could be lost',
@@ -124,93 +125,77 @@ export const security: SecurityContent = {
 };
 
 export const architecture: ArchitectureContent = {
-  metaTitle: 'ConBase Technology Architecture – ASP.NET Core 8, React 18, SQL Server | ConBase',
-  metaDescription: 'The ConBase technology architecture slice by slice: React 18 + TypeScript UI, ASP.NET Core 8 Web API, Clean Architecture, Dapper, SQL Server with 358 tables in 27 schemas, migrations with rollback, automated tests and on-premise deployment.',
-  eyebrow: 'Technology architecture',
-  title: 'The ConBase technology architecture, slice by slice.',
-  lead: 'One web application, one unified database, clear Clean Architecture layering. Each slice has its own responsibility, its own technology and its own tests.',
+  metaTitle: 'ConBase System Architecture – how your data is protected | ConBase',
+  metaDescription: 'How ConBase works, in short: users connect through a secure gateway, the server checks permissions on every action, data stays on your own servers, with audit logs, monitoring and backups. Built on Microsoft .NET, SQL Server and React.',
+  eyebrow: 'System architecture',
+  title: 'How ConBase works – and why your data is safe.',
+  lead: 'No IT background needed: every action in ConBase passes through four stages, each of them controlled. Your data stays on your company’s own servers.',
 
-  stackEyebrow: 'Technology slices',
-  stackTitle: 'From the user’s screen to the database',
-  stackLead: 'A request travels top to bottom: UI → edge → API → business logic → infrastructure → data. The three vertical slices – security, audit, testing – apply to every layer.',
-  stackAria: 'Diagram of the ConBase technology slices',
-  slices: [
-    { id: 'client', tone: 'client', label: 'Slice 1', title: 'User interface', summary: 'A single-page web application for desktop, tablet and phone.',
-      tech: ['React 18', 'TypeScript 5.6', 'Vite', 'Tailwind CSS 3', 'React Query', 'Zustand', 'React Router 7', 'Recharts', 'three.js + web-ifc'],
-      points: ['Excel-style grids for estimates and BOQs with tens of thousands of rows', 'Charts, dashboards and the Gantt drawn in SVG', 'IFC BIM models viewed in 3D in the browser (WebAssembly)', 'Dedicated mobile navigation; field issues can be reported offline', 'Keyboard alternatives to drag-and-drop for Kanban and Gantt'] },
-    { id: 'edge', tone: 'edge', label: 'Slice 2', title: 'Edge', summary: 'The single entry point from the Internet or the internal network.',
-      tech: ['IIS / reverse proxy', 'TLS 1.2+', 'HSTS', 'CSP'],
-      points: ['UI and API served from the same origin', 'Each company has its own sign-in link', 'Security headers on every response'] },
-    { id: 'api', tone: 'api', label: 'Slice 3', title: 'API', summary: 'ASP.NET Core 8 Web API with thin controllers and shared middleware.',
-      tech: ['ASP.NET Core 8', 'JWT', 'Rate limiting', 'OpenAPI / Swagger'],
-      points: ['More than 800 API operations described in OpenAPI', 'Middleware: standard errors, rate limits, company / tenant context, session checks', 'No business logic in controllers'] },
-    { id: 'app', tone: 'app', label: 'Slice 4', title: 'Business logic (Application & Domain)', summary: 'Where business rules, permissions, data scope, transactions and audit live.',
-      tech: ['Clean Architecture', 'Workflow engine', 'Gantt / CPM engine', 'Report Studio'],
-      points: ['All permission checks live in the business layer – they apply wherever the call comes from', 'Approval workflows configured in the UI', 'Task scheduling engine: dependencies, critical path, forecast', 'Report Studio: permission-controlled data sources for self-service reports', 'AI OS: AI agents with allow-listed tools'] },
-    { id: 'infra', tone: 'infra', label: 'Slice 5', title: 'Infrastructure', summary: 'Data access, files, background jobs and document libraries.',
-      tech: ['Dapper', 'Microsoft.Data.SqlClient', 'ClosedXML / OpenXML', 'ExcelDataReader', 'PdfPig'],
-      points: ['Hand-written, parameterised SQL tuned for large reports', 'Background jobs: e-mail outbox, approval SLAs, task reminders – without duplicates', 'Versioned file store with server-generated keys', 'Excel and Word import / export, page-by-page PDF reading'] },
-    { id: 'data', tone: 'data', label: 'Slice 6', title: 'Data', summary: 'One project-centric SQL Server database.',
-      tech: ['SQL Server 2019+', '358 tables', '27 schemas', 'Migrations V001–V085'],
-      points: ['Each fact is written once in its owning table; other modules reference it', 'Foreign keys, UNIQUE and CHECK constraints block duplicates inside the database', 'The stock ledger is append-only; the cost ledger is corrected with reversing entries, never overwritten', 'Numbered migrations run with a separate migration account; 60 rollback scripts'] },
+  diagramTitle: 'One action, four stages',
+  diagramLead: 'Example: an accountant opens a project’s payment claim.',
+  diagramAria: 'ConBase architecture diagram with four stages and a surrounding protection layer',
+  blocks: [
+    { icon: 'users', step: '1', title: 'Users', text: 'Sign in from a desktop, tablet or phone – only a browser is needed.', tech: 'React · TypeScript' },
+    { icon: 'gate', step: '2', title: 'Secure gateway', text: 'The connection is encrypted; sign-in can add a second factor or a passkey.', tech: 'HTTPS / TLS · MFA' },
+    { icon: 'server', step: '3', title: 'ConBase server', text: 'Checks whether this person may access this project – on every action, no exceptions.', tech: 'Microsoft .NET 8' },
+    { icon: 'database', step: '4', title: 'Your company’s data', text: 'Stored on servers your company controls, in one unified database for every module.', tech: 'Microsoft SQL Server' },
   ],
-  crossTitle: 'Vertical slices',
-  cross: [
-    { title: 'Security', text: 'Authentication, permissions, tenant isolation and logging in every layer.' },
-    { title: 'Audit & monitoring', text: 'Before / after audit records, security events, anomaly detection.' },
-    { title: 'Automated testing', text: 'Backend on a real SQL Server, UI tests, end-to-end browser scenarios.' },
+  shieldTitle: 'A protection layer around all four stages',
+  shield: [
+    { icon: 'log', text: 'Every important action is logged – nobody can edit or delete the log' },
+    { icon: 'radar', text: 'Unusual sign-ins and data exports are detected and flagged' },
+    { icon: 'backup', text: 'Backups, backup verification and restore drills' },
+    { icon: 'test', text: 'Thousands of automated tests before every update' },
   ],
-  outsideTitle: 'External connections',
-  outside: [
-    { title: 'HrOnline', tech: ['REST API'], text: 'Synchronises departments, employees and labour cost by period; payroll and insurance stay in HrOnline.' },
-    { title: 'Banks', tech: ['HMAC-SHA256 webhook'], text: 'Receives transactions via SePay, records each once and reconciles with the cash book.' },
-    { title: 'E-mail', tech: ['SMTP', 'Outbox'], text: 'Notifications, OTPs and reminders through a queue with retries.' },
-    { title: 'AI providers', tech: ['OpenAI', 'Anthropic', 'Azure OpenAI', 'Compatible APIs'], text: 'Each company chooses its provider and API key; without one, no data is sent outside.' },
-  ],
-  detailTitle: 'Each slice in detail',
-
-  flowTitle: 'One request through the slices',
-  flowLead: 'Example: an engineer moves a task to “Awaiting review” on the Kanban.',
-  flow: [
-    'The UI sends an HTTPS request with the access token and the record version (rowVersion)',
-    'The edge and middleware check rate limits, the session and the tenant from the token',
-    'The business layer checks permissions, project scope, the allowed status transition and the WIP limit',
-    'Infrastructure writes the change, the status history and the audit record in one transaction',
-    'The database refuses a stale rowVersion – the user is told about the conflict instead of overwriting',
+  connectTitle: 'Connections to other systems',
+  connects: [
+    { title: 'HrOnline', text: 'People and labour cost' },
+    { title: 'Banks (SePay)', text: 'Signed, verified transactions' },
+    { title: 'E-mail', text: 'Notifications, OTP codes, reminders' },
+    { title: 'AI: OpenAI, Anthropic, Gemini…', text: 'Chosen and keyed by your company' },
   ],
 
-  principlesTitle: 'Architecture principles',
-  principles: [
-    { title: 'One source of truth', text: 'Partners, materials, accepted quantities, payables and the cost ledger each have a single owning table.' },
-    { title: 'One-way layering', text: 'Shared → Domain → Application → Infrastructure → API; inner layers never depend on outer ones.' },
-    { title: 'Constraints in the database', text: 'Even if the application has a bug, the database still blocks duplicates and limit breaches.' },
-    { title: 'Upgrades that keep data', text: 'Migrations are additive and idempotent; rollbacks refuse to run when data could be lost.' },
+  assurancesTitle: '6 reasons to feel confident',
+  assurancesLead: 'What the ConBase architecture guarantees, in plain words – technical details are on the System security page.',
+  assurances: [
+    { icon: 'home', title: 'Your data stays home', text: 'ConBase is installed on your company’s servers. The ConBase team only has access when you grant it for support.' },
+    { icon: 'eye', title: 'Who sees what is defined', text: 'Each person sees only their assigned projects and functions. Clients and suppliers see only their own part.' },
+    { icon: 'key', title: 'Sign-in that is hard to steal', text: 'Passwords are one-way hashed, with two-factor sign-in, passkeys and lockout after repeated failures.' },
+    { icon: 'log', title: 'Every change leaves a trail', text: 'Who changed what, when, and the before / after values are kept; approved figures are never overwritten.' },
+    { icon: 'backup', title: 'A plan for incidents', text: 'Backup and restore scripts have been rehearsed; an incident response process is written down.' },
+    { icon: 'ai', title: 'AI never decides alone', text: 'AI reads only permitted data and makes proposals; approvals and payments are always done by people.' },
   ],
 
-  numbersTitle: 'The system in numbers',
+  numbersTitle: 'A proven platform',
   numbersNote: 'Counted on the source code and the demo database on 18 December 2026.',
   numbers: [
-    { value: '358', label: 'tables in 27 schemas' },
-    { value: '85', label: 'migration versions, 60 rollback scripts' },
-    { value: '163', label: 'fine-grained permissions' },
-    { value: '600+', label: 'backend tests on a real SQL Server' },
-    { value: '77', label: 'UI test files' },
-    { value: '64', label: 'end-to-end browser scenarios' },
+    { value: '13', label: 'modules on one database' },
+    { value: '163', label: 'fine-grained permissions for the right access' },
+    { value: '600+', label: 'automated server tests on a real SQL Server' },
+    { value: '85', label: 'controlled database upgrades' },
   ],
 
-  notesTitle: 'Scope and notes',
+  stackTitle: 'Technology platform',
+  stackLead: 'Mainstream, long-term-supported technologies – easy for your IT team to run.',
+  stack: [
+    { label: 'User interface', items: 'React 18, TypeScript – any modern browser, desktop or phone' },
+    { label: 'Application server', items: 'Microsoft ASP.NET Core 8' },
+    { label: 'Database', items: 'Microsoft SQL Server 2019 or later' },
+    { label: 'Deployment', items: 'Windows Server + IIS or equivalent infrastructure, on your own servers' },
+  ],
+
+  notesTitle: 'Notes',
   notes: [
-    'ConBase is a layered modular monolith, not a microservices architecture.',
-    'The current deployment model is on-premise (Windows Server + IIS or equivalent infrastructure); caching is per server.',
-    'There is no native mobile app: the system runs in a mobile browser.',
+    'The current deployment model is installation at the company (on-premise).',
+    'There is no native mobile app: the system runs in a phone browser.',
     'The product interface is currently in Vietnamese.',
   ],
   securityLink: 'See system security in detail',
 
-  faqTitle: 'Technology FAQ',
+  faqTitle: 'Frequently asked questions',
   faq: [
-    { q: 'Does ConBase run on our existing infrastructure?', a: 'ConBase needs Windows Server with IIS (or an equivalent reverse proxy running ASP.NET Core 8) and SQL Server 2019 or later. The ConBase team reviews your infrastructure before recommending a configuration.' },
+    { q: 'What infrastructure do we need?', a: 'A Windows Server with IIS (or equivalent infrastructure) and SQL Server 2019 or later. The ConBase team reviews your setup and recommends a configuration before implementation.' },
     { q: 'Do we receive the source code?', a: 'It depends on the contract. Source code transfer rights exist only when the contract states them explicitly.' },
-    { q: 'How does it integrate with other software?', a: 'Through an API described in OpenAPI and signed webhooks. Integration scope is quoted per system.' },
+    { q: 'Can it connect to other software?', a: 'Yes, through a standard API and signed webhooks. Integration scope is quoted per system.' },
   ],
 };

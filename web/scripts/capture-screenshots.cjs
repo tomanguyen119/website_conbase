@@ -84,6 +84,10 @@ const SHOTS = [
   ['work', 'conbase-work-task', '/work-management?view=board&project=35&task=10008', { action: 'task-checklist' }],
   ['work', 'conbase-work-workflow', '/work-management?view=settings'],
   ['work', 'conbase-mobile-work', '/work-management?view=board&project=35', { mobile: true }],
+  ['assets', 'conbase-assets', '/equipment'],
+  ['assets', 'conbase-asset-detail', '/equipment/125'],
+  ['assets', 'conbase-asset-count', '/asset-counts/2'],
+  ['assets', 'conbase-depreciation', '/equipment-depreciation', { action: 'depreciation-preview' }],
   ['dashboard', 'conbase-mobile-dashboard', '/', { mobile: true }],
   ['construction', 'conbase-mobile-field', '/projects/35?tab=field', { mobile: true }],
 ];
@@ -119,6 +123,17 @@ async function runAction(page, action) {
   if (action === 'task-checklist') {
     await page.getByRole('dialog').getByRole('tab', { name: /Kiểm tra/ }).click();
     await page.waitForTimeout(800);
+  }
+  if (action === 'depreciation-preview') {
+    // preview only – "Xem trước" writes nothing; the run itself is never clicked
+    await page.getByRole('button', { name: 'Trích khấu hao' }).click();
+    const dlg = page.getByRole('dialog');
+    const period = dlg.getByLabel(/Kỳ kế toán/);
+    // pick a demo period that has already ended (the dialog refuses periods still running)
+    const label = await period.locator('option').evaluateAll(os => (os.find(o => o.textContent.includes('CFP-D00017')) || os[1]).textContent);
+    await period.selectOption({ label });
+    await dlg.getByRole('button', { name: 'Xem trước' }).click();
+    await page.waitForTimeout(1800);
   }
   if (action === 'analysis') {
     const grid = page.getByRole('grid');

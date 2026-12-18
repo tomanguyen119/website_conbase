@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Check, Info } from 'lucide-react';
+import { ArrowRight, Bot, Check, Info } from 'lucide-react';
 import { solutionKeys, type PageDef, type SolutionKey } from '../i18n/routes';
 import { useLocale } from '../i18n/context';
 import { trailFor } from '../seo/head';
@@ -79,6 +79,18 @@ export function Solution({ page }: { page: PageDef }) {
         </div>
         <p className="mt-6 flex items-center gap-2 text-sm text-ink-soft"><Info className="h-4 w-4" aria-hidden="true" />{c.ui.statusLegend}</p>
       </Section>
+
+      {s.key === 'ai' && (
+        <section className="bg-navy" data-testid="ai-agents-banner">
+          <div className="mx-auto flex w-full max-w-site flex-col gap-5 px-5 py-10 sm:px-8 md:flex-row md:items-center md:justify-between">
+            <div className="flex gap-4">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/10"><Bot className="h-7 w-7 text-accent" aria-hidden="true" /></span>
+              <div><h2 className="font-display text-xl font-bold text-white">{c.agents.banner.title}</h2><p className="mt-1 max-w-3xl text-[15px] leading-relaxed text-white/80">{c.agents.banner.text}</p></div>
+            </div>
+            <LinkButton to={path('ai-agents')} variant="accent" arrow>{c.agents.banner.cta}</LinkButton>
+          </div>
+        </section>
+      )}
 
       <Section tone="canvas" labelledBy="h-benefits">
         <SectionHead title={u.benefits} id="h-benefits" />

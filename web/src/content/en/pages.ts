@@ -9,7 +9,7 @@ export const pages: PagesContent = {
     heroLead: 'Connect bidding, estimating, project execution, procurement, cost management, finance and project settlement in one integrated Construction ERP platform.',
     heroNote: 'Screenshot from the live ConBase system, demo data.',
     proof: [
-      { value: '12', label: 'business modules on one database' },
+      { value: '13', label: 'business modules on one database' },
       { value: '358', label: 'data tables, one unified model' },
       { value: '3 axes', label: 'WBS × CBS × Budget – Actual – Forecast' },
       { value: '1,500+', label: 'automated tests on every release' },
@@ -67,10 +67,10 @@ export const pages: PagesContent = {
   },
 
   solutionsIndex: {
-    metaTitle: 'Construction ERP Solutions – 12 Integrated Modules | ConBase',
-    metaDescription: 'Explore the 12 ConBase modules: bidding, estimating, project management, task management, construction, procurement, materials & warehouse, contracts, cost management, finance, reporting and AI.',
+    metaTitle: 'Construction ERP Solutions – 13 Integrated Modules | ConBase',
+    metaDescription: 'Explore the 13 ConBase modules: bidding, estimating, project management, task management, construction, assets & equipment, procurement, materials & warehouse, contracts, cost management, finance, reporting and AI.',
     eyebrow: 'Solutions',
-    title: 'One platform – twelve connected modules',
+    title: 'One platform – thirteen connected modules',
     lead: 'Roll out the modules you need and extend over time without data migration: they all share one data model.',
   },
 
@@ -182,7 +182,7 @@ export const pages: PagesContent = {
       legalEntities: [['1', '1 legal entity'], ['2-3', '2 – 3 legal entities'], ['4-10', '4 – 10 legal entities'], ['10+', 'More than 10 legal entities']],
       contactTime: [['ANY', 'Any time during business hours'], ['MORNING', 'Morning (8:00 – 12:00)'], ['AFTERNOON', 'Afternoon (13:30 – 17:30)'], ['EVENING', 'After business hours']],
       modules: [
-        ['BIDDING', 'Bidding'], ['ESTIMATION', 'Estimating'], ['PROJECT', 'Project management'], ['WORK', 'Task management'], ['CONSTRUCTION', 'Construction'], ['PROCUREMENT', 'Procurement'], ['MATERIALS', 'Materials & warehouse'],
+        ['BIDDING', 'Bidding'], ['ESTIMATION', 'Estimating'], ['PROJECT', 'Project management'], ['WORK', 'Task management'], ['CONSTRUCTION', 'Construction'], ['ASSETS', 'Assets & equipment'], ['PROCUREMENT', 'Procurement'], ['MATERIALS', 'Materials & warehouse'],
         ['CONTRACTS', 'Contracts'], ['COST', 'Cost management'], ['FINANCE', 'Finance'], ['REPORTING', 'Reporting'], ['AI', 'AI'],
       ],
     },

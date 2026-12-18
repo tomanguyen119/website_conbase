@@ -119,14 +119,14 @@ public sealed class LeadApiTests(ApiFactory f)
     }
 
     [Fact]
-    public async Task Work_management_module_is_accepted_and_unknown_modules_are_rejected()
+    public async Task Work_and_assets_modules_are_accepted_and_unknown_modules_are_rejected()
     {
-        var body = ValidLead(); body["modules"] = new[] { "WORK", "PROJECT" };
+        var body = ValidLead(); body["modules"] = new[] { "WORK", "PROJECT", "ASSETS" };
         var ok = await f.Https().PostAsJsonAsync("/api/leads", body);
         Assert.Equal(HttpStatusCode.OK, ok.StatusCode);
         var code = (await Json(ok)).GetProperty("data").GetProperty("code").GetString()!;
         await using var c = f.Sql();
-        Assert.Equal("WORK,PROJECT", await c.ExecuteScalarAsync<string>("SELECT Modules FROM web.Lead WHERE Code = @code", new { code }));
+        Assert.Equal("WORK,PROJECT,ASSETS", await c.ExecuteScalarAsync<string>("SELECT Modules FROM web.Lead WHERE Code = @code", new { code }));
 
         body = ValidLead(); body["modules"] = new[] { "TASKS" };
         var bad = await f.Https().PostAsJsonAsync("/api/leads", body);
