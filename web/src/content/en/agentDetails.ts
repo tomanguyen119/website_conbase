@@ -148,7 +148,7 @@ export const agentDetails: Record<AgentCode, AgentDetail> = {
       'The agent sees unusually high diesel use on one excavator and 8 material records without a factor',
       'The ESG team receives the list to add factors – the agent never invents a factor',
     ],
-    related: 'ai',
+    related: 'carbon',
   },
   TENDER_AGENT: {
     summary: 'As a tender deadline approaches, the bidding agent reviews the bid: which requirements are still unconfirmed, which mandatory ones are unmet, what must be done before the deadline – and it never sees prices.',

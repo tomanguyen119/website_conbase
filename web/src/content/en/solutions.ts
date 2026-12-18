@@ -1,7 +1,7 @@
 import type { SolutionKey } from '../../i18n/routes';
 import type { SolutionContent } from '../types';
 
-/** English content of the 18 modules. Same scope and statuses as the Vietnamese source (CONBASE_FEATURE_INVENTORY.md). */
+/** English content of the 19 modules. Same scope and statuses as the Vietnamese source (CONBASE_FEATURE_INVENTORY.md). */
 export const solutions: Record<SolutionKey, SolutionContent> = {
   bidding: {
     key: 'bidding', product: 'ConBase Business & Bidding', name: 'Business & Bidding',
@@ -834,6 +834,62 @@ export const solutions: Record<SolutionKey, SolutionContent> = {
     shots: ['clientPortal', 'supplierRegistry'],
     notes: ['Screenshots of the real ConBase system with demo sample data.', 'The portals currently have a Vietnamese interface.'],
     related: ['quality', 'procurement', 'approvals'],
+  },
+
+  carbon: {
+    key: 'carbon', product: 'ConBase Carbon', name: 'Sustainability & Carbon',
+    short: 'Project greenhouse-gas emissions by Scope 1 – 2 – 3 from the ERP’s own data: materials issued, machine fuel, electricity, transport and waste – using factors the company enters with their source.',
+    metaTitle: 'Construction project carbon accounting software – Scope 1, 2, 3 | ConBase',
+    metaDescription: 'ConBase Carbon calculates CO2e by Scope 1, 2 and 3 per project from issued materials, machine fuel, electricity, transport and waste; emission factors with source and version, two-person verification, fuel anomaly alerts, targets and draft ESG reports.',
+    eyebrow: 'ConBase Carbon',
+    heroTitle: 'Know how much a project emits and where from – using the ERP data you already have, not a separate spreadsheet.',
+    heroLead: 'Materials issued from stock, machine fuel, site electricity, transport and waste are already in ConBase. The company enters emission factors with their source; the system computes Emission = Activity data × Factor by scope, project, material and machine – and says what could not be calculated, never counting it as zero.',
+    highlights: ['Scope 1 – 2 – 3 per project', 'Materials and fuel taken automatically from stock and machine logs', 'A missing factor is reported, never counted as zero'],
+    groups: [
+      { title: 'Activity data', items: [
+        'Materials taken automatically from stock issues, returns from site and order lines delivered straight to site – never typed in, so nothing is counted twice',
+        'Machine fuel from machine logs using each machine’s fuel type; rented machines operated by the lessor go to Scope 3',
+        'Electricity, water, outsourced transport, waste, subcontractors and rented equipment entered per period; linked to WBS items',
+        'Data quality: measured / invoiced (supporting document required) / estimated',
+        'A second person verifies records; authors cannot verify their own',
+      ] },
+      { title: 'Emission factors', items: [
+        'The company enters factors per material, material group, fuel type, or electricity / transport / waste type',
+        'Each factor has source, year, version, method, boundary (combustion, cradle to gate…) and validity period',
+        'New factors supersede old ones by validity date; calculation history keeps the factor used',
+        'Verifying a factor needs a source document and a person other than its author',
+        'Units are converted only when exact (t ↔ kg, m³ ↔ litre) or configured for the material; mismatches are reported, never guessed',
+      ] },
+      { title: 'Analysis & targets', items: [
+        'Overview by scope, emission source, project, material, machine, subcontractor and month',
+        'Emission intensity in kg CO2e per m² of floor area per project',
+        'Data completeness: share calculated, verified, estimated; lists of records missing a factor or data',
+        'Alerts for fuel use above 2× a machine’s usual rate, fuel without machine hours, electricity 1.5× the previous 3 months',
+        'Compare material options with the declared factors; absolute (t CO2e) or intensity (kg CO2e/m²) targets per year',
+        'The carbon emissions agent summarises figures, anomalies and missing factors – it never creates factors or verifies on anyone’s behalf',
+      ] },
+      { title: 'Reports', items: [
+        'Draft ESG report per project or company: figures, factors used, assumptions, data gaps, what is not included',
+        { text: 'PDF / Excel export to external reporting frameworks (GHG Protocol, GRI…)', status: 'roadmap' },
+        { text: 'Built-in emission factor library; importing supplier material EPDs', status: 'roadmap' },
+        { text: 'Automatic electricity meter and fuel sensor readings', status: 'roadmap' },
+      ] },
+    ],
+    benefits: [
+      { title: 'No separate spreadsheet', text: 'Materials, fuel and electricity already in the ERP feed the emission calculation directly.' },
+      { title: 'Traceable figures', text: 'Every number traces back to documents, factors, sources and factor versions.' },
+      { title: 'Know where to cut', text: 'Largest sources, machines with abnormal consumption, lower-carbon material options.' },
+      { title: 'Ready when asked', text: 'When owners or banks ask about emissions, a draft report states its assumptions and gaps.' },
+    ],
+    flowTitle: 'From documents to an emissions report',
+    flow: ['Enter factors with their source', 'Stock issues, machine logs, utilities create activity data', 'Emissions calculated, missing factors flagged', 'A second person verifies', 'Track targets, prepare a draft report'],
+    shots: ['carbonProject', 'carbonDashboard', 'emissionFactors', 'carbonInsights', 'carbonTargets'],
+    notes: [
+      'Emission figures are internal management figures based on factors the company declares; they are not audited or independently verified. ConBase claims no green certification or ESG standard and does not replace a greenhouse-gas inventory body.',
+      'ConBase ships no emission factors. Factors and figures in the screenshots are illustrative values for demo sample data, not for real reporting.',
+      'Employee travel, head-office activity outside projects and the building’s use phase are not collected yet.',
+    ],
+    related: ['materials', 'assets', 'reporting'],
   },
 
   reporting: {

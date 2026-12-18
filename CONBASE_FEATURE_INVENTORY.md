@@ -286,9 +286,9 @@ Không có ảnh minh họa, ảnh mua, hay ảnh dựng cho chức năng chưa 
 | Platform | Demo data | `database/demo/seed-demo-data.sql` (~66k rows, 244 tables; excludes estimate library norms) | Available | — |
 | Platform | Production deployment | Late phases marked "chưa triển khai production" | Not confirmed | — |
 
-## Bổ sung 12/2026 – 5 phân hệ có trang riêng trên website
+## Bổ sung 12/2026 – 6 phân hệ có trang riêng trên website
 
-Rà soát mã nguồn ERP (`master` @ 62876cd) cho 5 nhóm chức năng trước đây chỉ nằm rải rác trong các phân hệ khác; nay có trang giải pháp riêng. Trạng thái trên website lấy theo bảng dưới.
+Rà soát mã nguồn ERP (`master` @ 62876cd) cho 6 nhóm chức năng trước đây chỉ nằm rải rác trong các phân hệ khác; nay có trang giải pháp riêng. Trạng thái trên website lấy theo bảng dưới.
 
 | Phân hệ website | Đã có trong ERP | Chưa có (gắn nhãn Lộ trình trên website) | Ảnh chụp |
 |---|---|---|---|
@@ -298,4 +298,6 @@ Rà soát mã nguồn ERP (`master` @ 62876cd) cho 5 nhóm chức năng trước
 | Chất lượng & An toàn (`/vi/giai-phap/chat-luong-an-toan`) | Kiểm tra WORK/HOLD_POINT/FINAL/MATERIAL_INCOMING (PASS/CONDITIONAL/FAIL, gắn WBS); NCR mức độ, đơn vị chịu trách nhiệm, hạn, OPEN→IN_PROGRESS→CLOSED; sự cố REPORTED→INVESTIGATING→RESOLVED→CLOSED bắt buộc nguyên nhân gốc, báo PM; hồ sơ an toàn (kiểm tra, toolbox, vi phạm, huấn luyện, giấy phép); nhật ký xác nhận 4 mắt; vấn đề hiện trường ảnh + GPS + offline | Mẫu ITP, ảnh trên phiếu kiểm tra/NCR, thống kê LTI, quy trình duyệt giấy phép, chi phí khắc phục NCR | `quality-safety/conbase-safety` + ảnh thi công sẵn có |
 | Cổng chủ đầu tư & nhà cung cấp (`/vi/giai-phap/cong-chu-dau-tu-nha-cung-cap`) | Tài khoản CLIENT (VIEWER/REVIEWER/APPROVER), nội dung công bố chọn lọc, viewer BIM, trao đổi, duyệt có nhập lại mật khẩu; nhà cung cấp tự đăng ký, giấy tờ có hạn, RFQ được mời, báo giá niêm phong, kết quả của mình, PO, xác nhận giao hàng | Nhà cung cấp gửi đề nghị thanh toán/hóa đơn, ký số/OTP; giao diện cổng mới có tiếng Việt | `portals/*` |
 
-Chưa làm trang riêng (đề xuất bước sau): Phát triển bền vững/carbon (ERP có hệ số do người dùng nhập, dữ liệu hoạt động tự động, xác nhận 4 mắt; báo cáo ESG là bản nháp nội bộ). Tài liệu dự án và HrOnline (phòng ban, nhân viên, chi phí nhân công; không có tính lương) đã được nhắc trong các phân hệ hiện có.
+| Phát triển bền vững & Carbon (`/vi/giai-phap/phat-trien-ben-vung-carbon`) | Phát thải = Dữ liệu hoạt động × Hệ số do doanh nghiệp khai báo (không có hệ số dựng sẵn); Scope 1/2/3 theo loại nguồn; vật liệu tự động từ phiếu xuất/nhập trả công trình và dòng PO giao thẳng (V073); nhiên liệu từ nhật ký máy theo loại nhiên liệu thiết bị; nhập tay điện, nước, vận chuyển, chất thải, thầu phụ, thiết bị thuê; mức tin cậy MEASURED/INVOICED (bắt buộc chứng từ)/ESTIMATED; xác minh 4 mắt cho bản ghi và hệ số (hệ số cần tài liệu nguồn); hệ số có nguồn, năm, phiên bản, phạm vi, hiệu lực, thay thế; quy đổi đơn vị chính xác; thiếu hệ số → MISSING_FACTOR, không tính 0; tổng quan theo Scope/nguồn/dự án/vật liệu/thiết bị/thầu phụ/tháng, kg CO2e/m²; mức đầy đủ dữ liệu; bất thường FUEL_RATE_HIGH (≥2× trung vị máy), FUEL_WITHOUT_HOURS, ELECTRICITY_JUMP (≥1,5× TB 3 tháng); gợi ý; so sánh phương án vật liệu; mục tiêu ABSOLUTE/INTENSITY; báo cáo ESG nháp (hệ số đã dùng, giả định, khoảng trống, phần chưa bao gồm); agent SUSTAINABILITY | Xuất PDF/Excel theo GHG Protocol/GRI, thư viện hệ số, nhập EPD, đọc công tơ/cảm biến tự động; đi lại nhân viên, trụ sở, vòng đời sử dụng | `carbon/*` (hệ số minh họa `DEMO_*`) |
+
+Tài liệu dự án và HrOnline (phòng ban, nhân viên, chi phí nhân công; không có tính lương) đã được nhắc trong các phân hệ hiện có.

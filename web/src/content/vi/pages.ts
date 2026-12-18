@@ -9,7 +9,7 @@ export const pages = {
     heroLead: 'Kết nối toàn bộ hoạt động từ đấu thầu, dự toán, thi công, mua hàng, quản trị chi phí đến tài chính và quyết toán. Giúp doanh nghiệp kiểm soát dự án, tối ưu nguồn lực và nâng cao hiệu quả kinh doanh.',
     heroNote: 'Ảnh chụp từ hệ thống ConBase thực tế, dữ liệu demo.',
     proof: [
-      { value: '18', label: 'phân hệ nghiệp vụ trên một CSDL' },
+      { value: '19', label: 'phân hệ nghiệp vụ trên một CSDL' },
       { value: '358', label: 'bảng dữ liệu, một mô hình thống nhất' },
       { value: '3 trục', label: 'WBS × CBS × Ngân sách – Thực tế – Dự báo' },
       { value: '1.500+', label: 'kiểm thử tự động mỗi lần phát hành' },
@@ -67,8 +67,8 @@ export const pages = {
   },
 
   solutionsIndex: {
-    metaTitle: 'Giải pháp ERP xây dựng – 18 phân hệ quản trị | ConBase',
-    metaDescription: 'Khám phá 18 phân hệ ConBase: đấu thầu, dự toán, quản lý dự án, công việc, thi công, chất lượng – an toàn, BIM, tài sản, mua hàng, vật tư – kho, hợp đồng, quy trình phê duyệt, chi phí, tài chính, kế toán, cổng chủ đầu tư – nhà cung cấp, báo cáo và AI.',
+    metaTitle: 'Giải pháp ERP xây dựng – 19 phân hệ quản trị | ConBase',
+    metaDescription: 'Khám phá 19 phân hệ ConBase: đấu thầu, dự toán, quản lý dự án, công việc, thi công, chất lượng – an toàn, BIM, tài sản, mua hàng, vật tư – kho, hợp đồng, quy trình phê duyệt, chi phí, tài chính, kế toán, cổng chủ đầu tư – nhà cung cấp, carbon, báo cáo và AI.',
     eyebrow: 'Giải pháp',
     title: 'Một nền tảng – mười ba phân hệ kết nối',
     lead: 'Triển khai từng phân hệ theo nhu cầu, mở rộng dần mà không phải chuyển đổi dữ liệu: tất cả dùng chung một mô hình dữ liệu.',
@@ -184,7 +184,7 @@ export const pages = {
       modules: [
         ['BIDDING', 'Đấu thầu'], ['ESTIMATION', 'Dự toán'], ['PROJECT', 'Quản lý dự án'], ['WORK', 'Quản lý công việc'], ['CONSTRUCTION', 'Thi công'], ['QUALITY', 'Chất lượng & an toàn'], ['BIM', 'Mô hình BIM'], ['ASSETS', 'Tài sản & thiết bị'], ['PROCUREMENT', 'Mua hàng'], ['MATERIALS', 'Vật tư và kho'],
         ['CONTRACTS', 'Hợp đồng'], ['APPROVALS', 'Quy trình phê duyệt'], ['COST', 'Quản lý chi phí'], ['FINANCE', 'Tài chính'], ['ACCOUNTING', 'Kế toán'],
-        ['PORTALS', 'Cổng chủ đầu tư & nhà cung cấp'], ['REPORTING', 'Báo cáo'], ['AI', 'AI'],
+        ['PORTALS', 'Cổng chủ đầu tư & nhà cung cấp'], ['CARBON', 'Phát triển bền vững & carbon'], ['REPORTING', 'Báo cáo'], ['AI', 'AI'],
       ],
     },
     errors: {

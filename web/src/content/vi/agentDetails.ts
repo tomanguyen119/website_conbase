@@ -173,7 +173,7 @@ export const agentDetails: Record<AgentCode, AgentDetail> = {
       'Agent thấy một máy đào tiêu hao dầu cao bất thường và 8 bản ghi vật liệu chưa có hệ số',
       'Bộ phận ESG nhận danh sách để bổ sung hệ số – agent không tự đặt hệ số',
     ],
-    related: 'ai',
+    related: 'carbon',
   },
   TENDER_AGENT: {
     summary: 'Khi gói thầu sắp đến hạn nộp, agent đấu thầu rà lại hồ sơ: yêu cầu nào còn chờ xác nhận, yêu cầu bắt buộc nào chưa đáp ứng, việc gì phải làm trước hạn – và không bao giờ nhìn thấy giá.',

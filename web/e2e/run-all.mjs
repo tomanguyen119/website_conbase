@@ -393,7 +393,8 @@ await run('growth', async () => {
   record('growth', 'assets module page: 4 real screenshots load, consult link carries ASSETS', assetImgs >= 4 && assetHref.endsWith('module=ASSETS'), `${assetImgs} shots, ${assetHref}`);
   // modules added for accounting, approvals, BIM, quality & safety and portals: real screenshots load, consult link carries the module code
   for (const [url, folder, code, min] of [['/vi/giai-phap/ke-toan', 'accounting', 'ACCOUNTING', 4], ['/vi/giai-phap/quy-trinh-phe-duyet', 'approvals', 'APPROVALS', 3],
-    ['/en/solutions/bim', 'bim', 'BIM', 4], ['/vi/giai-phap/chat-luong-an-toan', 'quality-safety', 'QUALITY', 1], ['/en/solutions/client-supplier-portals', 'portals', 'PORTALS', 2]]) {
+    ['/en/solutions/bim', 'bim', 'BIM', 4], ['/vi/giai-phap/chat-luong-an-toan', 'quality-safety', 'QUALITY', 1], ['/en/solutions/client-supplier-portals', 'portals', 'PORTALS', 2],
+    ['/vi/giai-phap/phat-trien-ben-vung-carbon', 'carbon', 'CARBON', 4]]) {
     await page.goto(BASE + url, { waitUntil: 'networkidle' });
     for (const img of await page.locator(`img[src*="/images/product/${folder}/"]`).all()) await img.scrollIntoViewIfNeeded();
     await page.waitForLoadState('networkidle');
@@ -403,6 +404,11 @@ await run('growth', async () => {
   }
   await page.goto(BASE + '/vi/giai-phap/mo-hinh-bim', { waitUntil: 'networkidle' });
   const bimNote = await page.locator('main').innerText();
+  const carbonText = await (async () => { await page.goto(BASE + '/vi/giai-phap/phat-trien-ben-vung-carbon', { waitUntil: 'networkidle' }); return page.locator('main').innerText(); })();
+  record('growth', 'carbon page states figures are internal, unverified and factors illustrative', carbonText.includes('chưa được kiểm toán') && carbonText.includes('không cung cấp sẵn hệ số'), 'disclaimer');
+  await page.goto(BASE + '/vi/giai-phap/ai/ai-agent/agent-phat-thai-carbon', { waitUntil: 'networkidle' });
+  const carbonAgentRel = await page.locator('[data-testid=agent-related]').first().getAttribute('href');
+  record('growth', 'carbon agent page links to the carbon module', carbonAgentRel === '/vi/giai-phap/phat-trien-ben-vung-carbon', carbonAgentRel);
   record('growth', 'BIM page credits the public IFC model licence', bimNote.includes('CC BY-SA 4.0') && bimNote.includes('Nordic Innovation'), 'licence note');
   await page.goto(BASE + '/vi/nen-tang', { waitUntil: 'networkidle' });
   const deep = await page.locator('[data-testid=platform-deep-links] a').evaluateAll(as => as.map(a => a.getAttribute('href')));
@@ -459,7 +465,7 @@ await run('responsive', async () => {
 await run('a11y', async () => {
   const a11yCtx = await browser.newContext();
   const page = await a11yCtx.newPage();
-  for (const p of ['/vi', '/en', '/vi/giai-phap/quan-ly-chi-phi', '/en/industries/mep-contractors', '/vi/dang-ky-tu-van', '/en/book-a-demo', '/vi/kien-thuc/chuan-hoa-du-toan-dinh-muc-don-gia', '/en/about', '/vi/chinh-sach-bao-mat', '/en/insights', '/vi/bang-gia', '/en/pricing', '/vi/bang-gia/nhan-bao-gia', '/vi/so-sanh/conbase-va-excel', '/en/compare/conbase-vs-spreadsheets', '/vi/tai-lieu', '/en/resources', '/vi/giai-phap/quan-ly-cong-viec', '/en/solutions/task-management', '/vi/nen-tang/bao-mat-he-thong', '/en/platform/security', '/vi/nen-tang/kien-truc-cong-nghe', '/en/platform/technology-architecture', '/vi/giai-phap/ai/ai-agent', '/en/solutions/ai/ai-agents', '/vi/giai-phap/tai-san-thiet-bi', '/en/solutions/assets-equipment', '/vi/giai-phap/ai/ai-agent/agent-hop-dong', '/en/solutions/ai/ai-agents/cash-flow-agent', '/vi/giai-phap/ke-toan', '/en/solutions/approval-workflows', '/vi/giai-phap/mo-hinh-bim', '/vi/giai-phap/chat-luong-an-toan', '/en/solutions/client-supplier-portals']) {
+  for (const p of ['/vi', '/en', '/vi/giai-phap/quan-ly-chi-phi', '/en/industries/mep-contractors', '/vi/dang-ky-tu-van', '/en/book-a-demo', '/vi/kien-thuc/chuan-hoa-du-toan-dinh-muc-don-gia', '/en/about', '/vi/chinh-sach-bao-mat', '/en/insights', '/vi/bang-gia', '/en/pricing', '/vi/bang-gia/nhan-bao-gia', '/vi/so-sanh/conbase-va-excel', '/en/compare/conbase-vs-spreadsheets', '/vi/tai-lieu', '/en/resources', '/vi/giai-phap/quan-ly-cong-viec', '/en/solutions/task-management', '/vi/nen-tang/bao-mat-he-thong', '/en/platform/security', '/vi/nen-tang/kien-truc-cong-nghe', '/en/platform/technology-architecture', '/vi/giai-phap/ai/ai-agent', '/en/solutions/ai/ai-agents', '/vi/giai-phap/tai-san-thiet-bi', '/en/solutions/assets-equipment', '/vi/giai-phap/ai/ai-agent/agent-hop-dong', '/en/solutions/ai/ai-agents/cash-flow-agent', '/vi/giai-phap/ke-toan', '/en/solutions/approval-workflows', '/vi/giai-phap/mo-hinh-bim', '/vi/giai-phap/chat-luong-an-toan', '/en/solutions/client-supplier-portals', '/vi/giai-phap/phat-trien-ben-vung-carbon', '/en/solutions/sustainability-carbon']) {
     await page.goto(BASE + p, { waitUntil: 'networkidle' });
     const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
     const serious = r.violations.filter(v => v.impact === 'serious' || v.impact === 'critical');

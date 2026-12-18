@@ -22,6 +22,8 @@ export const shotFiles = {
   approvalInbox: 'approvals/conbase-approval-inbox', approvalWorkflows: 'approvals/conbase-approval-workflows', approvalSteps: 'approvals/conbase-approval-steps',
   bim4d: 'bim/conbase-bim-4d-model', bimModel: 'bim/conbase-bim-model', bimSchedule: 'bim/conbase-bim-schedule', bimLinks: 'bim/conbase-bim-links',
   safety: 'quality-safety/conbase-safety', clientPortal: 'portals/conbase-client-portal', supplierRegistry: 'portals/conbase-supplier-registry',
+  carbonProject: 'carbon/conbase-carbon-project', carbonDashboard: 'carbon/conbase-carbon-dashboard', emissionFactors: 'carbon/conbase-emission-factors',
+  carbonInsights: 'carbon/conbase-carbon-insights', carbonTargets: 'carbon/conbase-carbon-targets',
   aiOs: 'ai/conbase-ai', aiAssistant: 'ai/conbase-ai-assistant',
   mobileDashboard: 'dashboard/conbase-mobile-dashboard', mobileField: 'construction/conbase-mobile-field', mobileWork: 'work/conbase-mobile-work', mobileApprovals: 'approvals/conbase-mobile-approvals',
 } as const;

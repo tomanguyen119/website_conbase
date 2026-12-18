@@ -4,7 +4,7 @@ export type Locale = 'vi' | 'en';
 export const locales: Locale[] = ['vi', 'en'];
 
 export const solutionKeys = ['bidding', 'estimation', 'project', 'work', 'construction', 'quality', 'bim', 'assets', 'procurement', 'materials', 'contracts', 'approvals',
-  'cost', 'finance', 'accounting', 'portals', 'reporting', 'ai'] as const;
+  'cost', 'finance', 'accounting', 'portals', 'carbon', 'reporting', 'ai'] as const;
 export type SolutionKey = (typeof solutionKeys)[number];
 export const industryKeys = ['general-contractor', 'contractor', 'building', 'industrial', 'infrastructure', 'mep', 'consulting'] as const;
 /** AI agent templates (codes as in the ERP); each has its own detail page under the AI agents page. */
@@ -29,6 +29,7 @@ const solutionSlugs: Record<SolutionKey, [string, string]> = {
   reporting: ['bao-cao', 'reporting'], ai: ['ai', 'ai'],
   quality: ['chat-luong-an-toan', 'quality-safety'], bim: ['mo-hinh-bim', 'bim'], approvals: ['quy-trinh-phe-duyet', 'approval-workflows'],
   accounting: ['ke-toan', 'accounting'], portals: ['cong-chu-dau-tu-nha-cung-cap', 'client-supplier-portals'],
+  carbon: ['phat-trien-ben-vung-carbon', 'sustainability-carbon'],
 };
 const agentSlugs: Record<AgentCode, [string, string]> = {
   UNIFIED_INTELLIGENCE_AGENT: ['agent-tong-hop-dieu-hanh', 'executive-summary-agent'], PROFIT_PROTECTION_AGENT: ['agent-bao-ve-loi-nhuan', 'profit-protection-agent'],

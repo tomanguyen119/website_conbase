@@ -9,7 +9,7 @@ export const pages: PagesContent = {
     heroLead: 'Connect bidding, estimating, project execution, procurement, cost management, finance and project settlement in one integrated Construction ERP platform.',
     heroNote: 'Screenshot from the live ConBase system, demo data.',
     proof: [
-      { value: '18', label: 'business modules on one database' },
+      { value: '19', label: 'business modules on one database' },
       { value: '358', label: 'data tables, one unified model' },
       { value: '3 axes', label: 'WBS × CBS × Budget – Actual – Forecast' },
       { value: '1,500+', label: 'automated tests on every release' },
@@ -67,8 +67,8 @@ export const pages: PagesContent = {
   },
 
   solutionsIndex: {
-    metaTitle: 'Construction ERP Solutions – 18 Integrated Modules | ConBase',
-    metaDescription: 'Explore the 18 ConBase modules: bidding, estimating, project management, task management, construction, quality & safety, BIM, assets, procurement, materials, contracts, approval workflows, cost, finance, accounting, client & supplier portals, reporting and AI.',
+    metaTitle: 'Construction ERP Solutions – 19 Integrated Modules | ConBase',
+    metaDescription: 'Explore the 19 ConBase modules: bidding, estimating, project management, task management, construction, quality & safety, BIM, assets, procurement, materials, contracts, approval workflows, cost, finance, accounting, client & supplier portals, carbon, reporting and AI.',
     eyebrow: 'Solutions',
     title: 'One platform – thirteen connected modules',
     lead: 'Roll out the modules you need and extend over time without data migration: they all share one data model.',
@@ -184,7 +184,7 @@ export const pages: PagesContent = {
       modules: [
         ['BIDDING', 'Bidding'], ['ESTIMATION', 'Estimating'], ['PROJECT', 'Project management'], ['WORK', 'Task management'], ['CONSTRUCTION', 'Construction'], ['QUALITY', 'Quality & safety'], ['BIM', 'BIM model'], ['ASSETS', 'Assets & equipment'], ['PROCUREMENT', 'Procurement'], ['MATERIALS', 'Materials & warehouse'],
         ['CONTRACTS', 'Contracts'], ['APPROVALS', 'Approval workflows'], ['COST', 'Cost management'], ['FINANCE', 'Finance'], ['ACCOUNTING', 'Accounting'],
-        ['PORTALS', 'Client & supplier portals'], ['REPORTING', 'Reporting'], ['AI', 'AI'],
+        ['PORTALS', 'Client & supplier portals'], ['CARBON', 'Sustainability & carbon'], ['REPORTING', 'Reporting'], ['AI', 'AI'],
       ],
     },
     errors: {

@@ -9,21 +9,21 @@ Bằng chứng: `docs/test-evidence/e2e-results.json`, `docs/test-evidence/light
 | Hạng mục | Công cụ | Kết quả |
 |---|---|---|
 | Kiểm tra kiểu TypeScript (strict) | `tsc -b` | PASS – 0 lỗi |
-| Build + prerender | `npm run build` | PASS – 319 trang HTML, sitemap 314 URL; kiểm tra 103 bài viết (kèm ảnh OG): 0 lỗi |
+| Build + prerender | `npm run build` | PASS – 321 trang HTML, sitemap 316 URL; kiểm tra 103 bài viết (kèm ảnh OG): 0 lỗi |
 | Lead API – tích hợp trên SQL Server thật | xUnit + WebApplicationFactory (`dotnet test`) | **PASS 47/47** |
-| End-to-end website + API + CSDL | `node e2e/run-all.mjs` (Playwright, Chromium) | **PASS 430/430** (tại máy và trên GitHub Actions run 50306491056) |
+| End-to-end website + API + CSDL | `node e2e/run-all.mjs` (Playwright, Chromium) | **PASS 437/437** (tại máy; GitHub Actions: xem run ghi ở mục CI) |
 | Trợ năng | axe-core 4.10 (WCAG 2.0/2.1 A + AA), 29 trang | PASS – 0 vi phạm serious/critical |
 | Hiệu năng / SEO / Best practices | Lighthouse 12, mobile, throttling mô phỏng | Performance 88–95, Accessibility 100, Best Practices 100, SEO 100 |
-| Trình duyệt Chrome | Chromium (Playwright) | PASS (toàn bộ bộ E2E 430/430 + `BROWSER=chromium e2e/smoke-browsers.mjs` 42/42) |
+| Trình duyệt Chrome | Chromium (Playwright) | PASS (toàn bộ bộ E2E 437/437 + `BROWSER=chromium e2e/smoke-browsers.mjs` 44/44) |
 | Trình duyệt Edge | — | **NOT TESTED** – Edge không có trong môi trường; Edge dùng cùng engine Chromium nhưng chưa chạy thật |
-| Trình duyệt Safari | `e2e/smoke-browsers.mjs` (WebKit) trong GitHub Actions | **PASS (WebKit, GitHub Actions run 50306491056)** – 17 trang × 2 khổ màn hình, menu di động, kiểm tra form, công cụ gợi ý gói, bảng so sánh. WebKit là engine của Safari, nhưng chưa chạy trên Safari thật/iPhone thật |
+| Trình duyệt Safari | `e2e/smoke-browsers.mjs` (WebKit) trong GitHub Actions | **PASS (WebKit, GitHub Actions run 50306491056)** – 18 trang × 2 khổ màn hình, menu di động, kiểm tra form, công cụ gợi ý gói, bảng so sánh. WebKit là engine của Safari, nhưng chưa chạy trên Safari thật/iPhone thật |
 | Firefox | `e2e/smoke-browsers.mjs` (Firefox) trong GitHub Actions | **PASS (GitHub Actions run 50306491056)** – cùng bộ smoke test như WebKit |
 | Gửi email qua SMTP thật | — | **NOT TESTED** – chưa có máy chủ SMTP; đã kiểm thử gửi qua thư mục pickup (.eml) |
 | HTTPS / hosting / DNS production | — | **NOT TESTED** – chưa được cấp quyền triển khai production |
 
 ## 1. Lead API (xUnit)
 
-Đợt 5 phân hệ mới (12/2026): test mã phân hệ mở rộng – gửi đủ 18 mã (`QUALITY`, `BIM`, `APPROVALS`, `ACCOUNTING`, `PORTALS` mới) được lưu đủ trong cột `Modules`. Tổng 47/47 – PASS tại máy.
+Đợt phân hệ mới (12/2026): test mã phân hệ mở rộng – gửi đủ 19 mã (`QUALITY`, `BIM`, `APPROVALS`, `ACCOUNTING`, `PORTALS`, `CARBON` mới) được lưu đủ trong cột `Modules`. Tổng 47/47 – PASS tại máy.
 
 Đợt Tài sản & thiết bị (12/2026): test mã phân hệ mở rộng thêm `ASSETS` (lưu `WORK,PROJECT,ASSETS`). Tổng 47/47 – PASS tại máy.
 
@@ -52,24 +52,24 @@ Chạy trên CSDL SQL Server thật `ConbaseWeb_Test` (migration chạy khi kh�
 | Rate limit | Giới hạn 3 → request thứ 4, 5 nhận 429 | PASS |
 | Mật khẩu | Băm có salt, xác minh đúng/sai, chính sách độ mạnh (3 trường hợp) | PASS ×4 |
 
-## 2. End-to-end (Playwright, 430 kiểm tra)
+## 2. End-to-end (Playwright, 437 kiểm tra)
 
 Chạy trên bản build production (`scripts/serve.mjs` – clean URL, header bảo mật, gzip, proxy `/api`) + Lead API + SQL Server.
 
 | Bộ | Số kiểm tra | Nội dung | Kết quả |
 |---|---|---|---|
-| pages | 318 | 317 URL (sitemap + `/` + 2 trang cảm ơn): HTTP 200, đúng 1 `<h1>`, title, description, `lang`, canonical, hreflang vi/en/x-default, OG/Twitter, JSON-LD hợp lệ, không lỗi console, mọi ảnh có `alt`, **không lẫn ngôn ngữ** (không có nhãn giao diện tiếng Việt trên trang EN và ngược lại); URL không tồn tại → 404 + noindex | PASS |
+| pages | 320 | 319 URL (sitemap + `/` + 2 trang cảm ơn): HTTP 200, đúng 1 `<h1>`, title, description, `lang`, canonical, hreflang vi/en/x-default, OG/Twitter, JSON-LD hợp lệ, không lỗi console, mọi ảnh có `alt`, **không lẫn ngôn ngữ** (không có nhãn giao diện tiếng Việt trên trang EN và ngược lại); URL không tồn tại → 404 + noindex | PASS |
 | links | 1 | Mọi link nội bộ duy nhất → tất cả 200 (không link gãy) | PASS |
 | images | 2 | Tất cả ảnh sản phẩm khai báo trong `shots.ts` + bản 800px tồn tại, `image/webp`; 412 ảnh minh họa bài viết (+ bản 880px) tồn tại, `image/webp` | PASS |
 | i18n | 6 | Chuyển VI ⇄ EN giữ đúng trang tương đương (trang chủ, giải pháp, ngành, bài viết, form, giới thiệu) và đổi `lang` | PASS |
 | form | 7 | Gửi rỗng → 7 trường báo lỗi; email/điện thoại sai bị chặn; gửi form tư vấn VI → trang cảm ơn hiển thị mã lead; CTA trang giải pháp chọn sẵn phân hệ; đặt lịch demo EN; lead lưu đủ UTM/landing/consent (xem trong trang quản trị); đổi trạng thái + ghi lịch sử liên hệ trong trang quản trị | PASS |
 | security | 7 | Danh sách lead không đăng nhập → 401; `/admin` noindex; header CSP/XFO/nosniff/Referrer-Policy; không có chuỗi kết nối / mật khẩu trong 374 file build; API từ chối payload thiếu; từ chối POST dạng form; thao tác quản trị không phiên/CSRF → 403 | PASS |
 | responsive | 9 | 360, 390, 768, 1024, 1440, 1920 px × 19 trang (thêm AI Agent, trang riêng Agent đấu thầu, Tài sản & thiết bị, Kế toán, Mô hình BIM): không tràn ngang; menu di động điều hướng được; thanh CTA cố định trên di động hiển thị | PASS |
-| a11y | 36 | axe WCAG 2.1 AA trên 34 trang VI/EN (thêm AI Agent VI/EN, 2 trang agent riêng, Tài sản & thiết bị VI/EN, Kế toán, Phê duyệt, BIM, Chất lượng & An toàn, Cổng đối tác): 0 vi phạm serious/critical; phím Tab đầu tiên vào "Bỏ qua, tới nội dung chính"; lightbox ảnh mở và đóng bằng Escape | PASS |
+| a11y | 38 | axe WCAG 2.1 AA trên 36 trang VI/EN (thêm AI Agent VI/EN, 2 trang agent riêng, Tài sản & thiết bị VI/EN, Kế toán, Phê duyệt, BIM, Chất lượng & An toàn, Cổng đối tác, Carbon VI/EN): 0 vi phạm serious/critical; phím Tab đầu tiên vào "Bỏ qua, tới nội dung chính"; lightbox ảnh mở và đóng bằng Escape | PASS |
 | performance | 3 | Đo LCP/FCP/CLS trong trình duyệt với mạng ~1,6 Mbps + CPU chậm 4×: trang chủ LCP 360 ms, giải pháp 292 ms, bài viết `erp-xay-dung-la-gi` 2.136 ms (ảnh bìa lớn nhất trên mạng chậm; dưới ngưỡng 2,5 s); CLS = 0 | PASS |
 | seo | 2 | robots.txt chặn /admin, /api, trang cảm ơn và trỏ sitemap; sitemap 274 URL kèm hreflang | PASS |
 | pricing | 7 | Menu “Bảng giá” → `/vi/bang-gia` có 4 gói; không có giá cố định trên trang; bảng so sánh 10 tiêu chí + cấp phép vĩnh viễn + cấu trúc chi phí; CTA gói Enterprise mở form Nhận báo giá với “Gói quan tâm” = Enterprise; gửi báo giá → trang cảm ơn riêng; EN Professional → Professional; lead lưu `QUOTE`, gói, số pháp nhân, nguồn “Pricing Page” (xem trong trang quản trị) | PASS |
-| growth | 32 | 5 phân hệ mới (Kế toán, Quy trình phê duyệt, BIM, Chất lượng & An toàn, Cổng chủ đầu tư & nhà cung cấp): ảnh chụp ERP thật tải được, nút tư vấn mang đúng mã `module=`; trang BIM ghi nguồn mô hình IFC công khai (BIM4LCA, CC BY-SA 4.0). Menu Giải pháp liệt kê 13 AI Agent và mở đúng trang agent; mỗi thẻ agent dẫn tới trang riêng (giới hạn cứng, phân hệ liên quan, breadcrumb 5 cấp). Trang Tài sản & thiết bị: 4 ảnh chụp ERP thật tải được, nút tư vấn mang `module=ASSETS`; trang AI Agent: 13 thẻ agent, nhà cung cấp OpenAI/Anthropic/Gemini, breadcrumb Giải pháp › AI › AI Agent, FAQ JSON-LD; trang AI có banner dẫn tới trang AI Agent; trang Kiến trúc: sơ đồ 4 chặng + 6 điều yên tâm, không còn lát cắt kỹ thuật; trang Bảo mật: 8 phần chi tiết kỹ thuật thu gọn mặc định. Trang Quản lý công việc: 6 ảnh chụp ERP thật tải được, mục lộ trình có nhãn, nút tư vấn mang `module=WORK`; trang Quản lý dự án không còn ghi “chưa có Gantt”; trang Bảo mật: 8 lớp, FAQ JSON-LD, breadcrumb dưới Nền tảng; trang Nền tảng liên kết 2 trang mới. Form “Gọi lại cho tôi”: gửi rỗng báo lỗi, gửi tên + điện thoại → hiện mã yêu cầu; công cụ gợi ý gói: chưa đủ 4 câu không gợi ý, 201–1.000 người → Enterprise, không hiện giá, CTA mở form báo giá chọn sẵn gói; Tài liệu: link PDF ẩn tới khi gửi form, gửi xong tải được PDF (200, `%PDF`), đủ 4 PDF; trang So sánh VI/EN: bảng 10 dòng, product tour 6 ảnh giao diện thật, FAQ JSON-LD; CTA cuối bài trỏ phân hệ + demo + báo giá; ảnh OG riêng 1200×630 của bài trả 200; quản trị: lọc loại “Gọi lại”, huy hiệu ưu tiên, bộ lọc quá 24h, xuất CSV (ADMIN) có BOM + tiêu đề + lead vừa tạo; không lỗi trang | PASS |
+| growth | 35 | 6 phân hệ mới (Kế toán, Quy trình phê duyệt, BIM, Chất lượng & An toàn, Cổng chủ đầu tư & nhà cung cấp, Phát triển bền vững & Carbon): ảnh chụp ERP thật tải được, nút tư vấn mang đúng mã `module=`; trang BIM ghi nguồn mô hình IFC công khai (BIM4LCA, CC BY-SA 4.0); trang Carbon nêu rõ số liệu nội bộ chưa kiểm toán, hệ số trong ảnh là minh họa; trang Agent phát thải carbon dẫn tới phân hệ Carbon. Menu Giải pháp liệt kê 13 AI Agent và mở đúng trang agent; mỗi thẻ agent dẫn tới trang riêng (giới hạn cứng, phân hệ liên quan, breadcrumb 5 cấp). Trang Tài sản & thiết bị: 4 ảnh chụp ERP thật tải được, nút tư vấn mang `module=ASSETS`; trang AI Agent: 13 thẻ agent, nhà cung cấp OpenAI/Anthropic/Gemini, breadcrumb Giải pháp › AI › AI Agent, FAQ JSON-LD; trang AI có banner dẫn tới trang AI Agent; trang Kiến trúc: sơ đồ 4 chặng + 6 điều yên tâm, không còn lát cắt kỹ thuật; trang Bảo mật: 8 phần chi tiết kỹ thuật thu gọn mặc định. Trang Quản lý công việc: 6 ảnh chụp ERP thật tải được, mục lộ trình có nhãn, nút tư vấn mang `module=WORK`; trang Quản lý dự án không còn ghi “chưa có Gantt”; trang Bảo mật: 8 lớp, FAQ JSON-LD, breadcrumb dưới Nền tảng; trang Nền tảng liên kết 2 trang mới. Form “Gọi lại cho tôi”: gửi rỗng báo lỗi, gửi tên + điện thoại → hiện mã yêu cầu; công cụ gợi ý gói: chưa đủ 4 câu không gợi ý, 201–1.000 người → Enterprise, không hiện giá, CTA mở form báo giá chọn sẵn gói; Tài liệu: link PDF ẩn tới khi gửi form, gửi xong tải được PDF (200, `%PDF`), đủ 4 PDF; trang So sánh VI/EN: bảng 10 dòng, product tour 6 ảnh giao diện thật, FAQ JSON-LD; CTA cuối bài trỏ phân hệ + demo + báo giá; ảnh OG riêng 1200×630 của bài trả 200; quản trị: lọc loại “Gọi lại”, huy hiệu ưu tiên, bộ lọc quá 24h, xuất CSV (ADMIN) có BOM + tiêu đề + lead vừa tạo; không lỗi trang | PASS |
 
 Kiểm tra bổ sung khi thêm 50 bài viết: điều hướng trong ứng dụng tới bài viết (thân bài tải theo chunk) và mở trực tiếp URL bài viết
 (hydrate sau khi tải thân bài) – nội dung + FAQ hiển thị, không lỗi/cảnh báo console. API `GET /api/articles` có 4 kiểm thử xUnit

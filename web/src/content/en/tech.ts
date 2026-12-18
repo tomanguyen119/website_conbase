@@ -169,7 +169,7 @@ export const architecture: ArchitectureContent = {
   numbersTitle: 'A proven platform',
   numbersNote: 'Counted on the source code and the demo database on 18 December 2026.',
   numbers: [
-    { value: '18', label: 'modules on one database' },
+    { value: '19', label: 'modules on one database' },
     { value: '163', label: 'fine-grained permissions for the right access' },
     { value: '600+', label: 'automated server tests on a real SQL Server' },
     { value: '85', label: 'controlled database upgrades' },

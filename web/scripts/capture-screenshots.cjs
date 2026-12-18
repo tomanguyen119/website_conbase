@@ -7,6 +7,7 @@
  * Requirements: Playwright (Chromium) and ImageMagick `convert` with WebP support.
  * Output: public/images/product/<module>/<name>.webp (1600 px wide) and <name>-800.webp (800 px wide).
  * BIM shots use model 10004 (public BIM4LCA office IFC, © 2024 Nordic Innovation, CC BY-SA 4.0) uploaded to project 57 and linked to its WBS;
+ * carbon shots use the illustrative emission factors and activity data prepared for project 57 (factors DEMO_*, values for demo only);
  * the VAT return shot needs one draft return (Sổ sách kế toán → Tờ khai thuế → Lập bản nháp).
  * Work-management shots need scripts/demo-data/seed-work-demo.mjs (+ backdate-work-demo.sql) on project 35; task 10008 is the task it
  * gives a checklist and comments (adjust the id to the one the seed prints).
@@ -105,6 +106,11 @@ const SHOTS = [
   ['quality-safety', 'conbase-safety', '/projects/35?tab=safety'],
   ['portals', 'conbase-client-portal', '/projects/57?tab=client-portal'],
   ['portals', 'conbase-supplier-registry', '/vendors'],
+  ['carbon', 'conbase-carbon-project', '/projects/57?tab=carbon'],
+  ['carbon', 'conbase-carbon-dashboard', '/sustainability', { action: 'scroll-chart' }],
+  ['carbon', 'conbase-emission-factors', '/sustainability?tab=factors'],
+  ['carbon', 'conbase-carbon-insights', '/sustainability?tab=insights'],
+  ['carbon', 'conbase-carbon-targets', '/sustainability?tab=targets'],
   ['dashboard', 'conbase-mobile-dashboard', '/', { mobile: true }],
   ['construction', 'conbase-mobile-field', '/projects/35?tab=field', { mobile: true }],
 ];
@@ -166,6 +172,11 @@ async function runAction(page, action) {
     await page.getByRole('button', { name: 'Phóng to' }).click(); await page.waitForTimeout(500);
     if (action === 'bim-4d') await page.locator('canvas').first().evaluate(el => el.scrollIntoView({ block: 'center' }));
     await page.waitForTimeout(1500);
+  }
+  if (action === 'scroll-chart') {
+    // monthly trend chart below the KPI cards
+    await page.getByText('Xu hướng theo tháng').first().evaluate(el => el.scrollIntoView({ block: 'start' }));
+    await page.waitForTimeout(800);
   }
   if (action === 'analysis') {
     const grid = page.getByRole('grid');

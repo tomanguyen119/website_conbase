@@ -2,7 +2,7 @@ import type { SolutionKey } from '../../i18n/routes';
 import type { SolutionContent } from '../types';
 
 /**
- * Nội dung 18 phân hệ. Mọi chức năng và trạng thái được đối chiếu với CONBASE_FEATURE_INVENTORY.md
+ * Nội dung 19 phân hệ. Mọi chức năng và trạng thái được đối chiếu với CONBASE_FEATURE_INVENTORY.md
  * (rà soát mã nguồn ConBase). Không thêm chức năng chưa có; chức năng một phần / lộ trình phải gắn trạng thái.
  */
 export const solutions: Record<SolutionKey, SolutionContent> = {
@@ -837,6 +837,62 @@ export const solutions: Record<SolutionKey, SolutionContent> = {
     shots: ['clientPortal', 'supplierRegistry'],
     notes: ['Ảnh chụp từ hệ thống ConBase thực tế, dữ liệu mẫu demo.', 'Cổng hiện có giao diện tiếng Việt.'],
     related: ['quality', 'procurement', 'approvals'],
+  },
+
+  carbon: {
+    key: 'carbon', product: 'ConBase Carbon', name: 'Phát triển bền vững & Carbon',
+    short: 'Tính phát thải khí nhà kính của dự án theo Scope 1 – 2 – 3 từ chính dữ liệu ERP: vật liệu xuất kho, nhiên liệu máy, điện, vận chuyển, chất thải – với hệ số do doanh nghiệp khai báo kèm nguồn.',
+    metaTitle: 'Phần mềm tính phát thải carbon công trình xây dựng – Scope 1, 2, 3 | ConBase',
+    metaDescription: 'ConBase Carbon tính phát thải CO2e theo Scope 1, 2, 3 cho từng dự án từ vật liệu xuất kho, nhiên liệu máy thi công, điện, vận chuyển, chất thải; hệ số phát thải có nguồn và phiên bản, xác minh hai người, cảnh báo tiêu hao bất thường, mục tiêu và báo cáo ESG nháp.',
+    eyebrow: 'ConBase Carbon',
+    heroTitle: 'Biết công trình phát thải bao nhiêu, từ đâu – bằng dữ liệu ERP đã có, không phải bảng tính riêng.',
+    heroLead: 'Vật liệu xuất kho, nhiên liệu máy thi công, điện công trường, vận chuyển, chất thải… vốn đã nằm trong ConBase. Doanh nghiệp khai báo hệ số phát thải kèm nguồn; hệ thống tính Phát thải = Dữ liệu hoạt động × Hệ số, chia theo Scope, dự án, vật liệu, thiết bị – và nói rõ phần nào chưa tính được, không bao giờ tính bằng 0.',
+    highlights: ['Scope 1 – 2 – 3 theo từng dự án', 'Vật liệu và nhiên liệu lấy tự động từ kho và nhật ký máy', 'Thiếu hệ số thì báo thiếu, không tính bằng 0'],
+    groups: [
+      { title: 'Dữ liệu hoạt động', items: [
+        'Vật liệu lấy tự động từ phiếu xuất kho cho dự án (trừ phần nhập trả từ công trình) và vật liệu giao thẳng công trường theo đơn hàng – không nhập tay để tránh tính hai lần',
+        'Nhiên liệu máy thi công lấy từ nhật ký máy theo loại nhiên liệu của thiết bị; máy thuê có người vận hành tính vào Scope 3',
+        'Nhập điện, nước, vận chuyển thuê ngoài, chất thải, thầu phụ, thiết bị thuê theo kỳ; gắn hạng mục WBS',
+        'Mức tin cậy: đo đếm / theo hóa đơn (bắt buộc đính kèm chứng từ) / ước tính',
+        'Người thứ hai xác minh bản ghi; người nhập không tự xác minh',
+      ] },
+      { title: 'Hệ số phát thải', items: [
+        'Doanh nghiệp tự khai báo hệ số theo vật tư, nhóm vật tư, loại nhiên liệu, loại điện / vận chuyển / chất thải',
+        'Mỗi hệ số có nguồn, năm, phiên bản, phương pháp, phạm vi tính (đốt tại nguồn, khai thác → cổng nhà máy…), thời gian hiệu lực',
+        'Hệ số mới thay thế hệ số cũ theo ngày hiệu lực; lịch sử tính giữ lại hệ số đã dùng',
+        'Xác minh hệ số cần tài liệu nguồn và người khác người nhập',
+        'Quy đổi đơn vị chỉ khi chính xác (tấn ↔ kg, m³ ↔ lít) hoặc đã cấu hình cho vật tư; lệch đơn vị thì báo, không đoán',
+      ] },
+      { title: 'Phân tích & mục tiêu', items: [
+        'Tổng quan theo Scope, nguồn phát thải, dự án, vật liệu, thiết bị, thầu phụ và theo tháng',
+        'Cường độ phát thải kg CO2e/m² sàn theo dự án',
+        'Mức đầy đủ dữ liệu: tỷ lệ đã tính, đã xác minh, phần ước tính; danh sách bản ghi thiếu hệ số, thiếu dữ liệu',
+        'Cảnh báo tiêu hao nhiên liệu gấp 2 lần mức thường của máy, nhiên liệu không có giờ máy, điện tăng 1,5 lần so với 3 tháng trước',
+        'So sánh phương án vật liệu theo hệ số đã khai báo; mục tiêu tuyệt đối (t CO2e) hoặc cường độ (kg CO2e/m²) theo năm',
+        'Agent phát thải carbon tóm tắt số liệu, bất thường và hệ số còn thiếu – không tạo hệ số, không xác minh thay người',
+      ] },
+      { title: 'Báo cáo', items: [
+        'Báo cáo ESG nháp theo dự án hoặc toàn doanh nghiệp: số liệu, hệ số đã dùng, giả định, khoảng trống dữ liệu, phần chưa bao gồm',
+        { text: 'Xuất báo cáo PDF / Excel theo khung báo cáo bên ngoài (GHG Protocol, GRI…)', status: 'roadmap' },
+        { text: 'Thư viện hệ số phát thải dựng sẵn; nhập EPD vật liệu từ nhà cung cấp', status: 'roadmap' },
+        { text: 'Đọc công tơ điện, thiết bị đo nhiên liệu tự động', status: 'roadmap' },
+      ] },
+    ],
+    benefits: [
+      { title: 'Không làm bảng tính riêng', text: 'Vật liệu, nhiên liệu, điện đã có trong ERP được dùng thẳng cho tính phát thải.' },
+      { title: 'Số liệu có căn cứ', text: 'Mỗi con số truy được về chứng từ, hệ số, nguồn và phiên bản hệ số đã dùng.' },
+      { title: 'Biết phải giảm ở đâu', text: 'Nguồn phát thải lớn nhất, máy tiêu hao bất thường, phương án vật liệu thấp carbon hơn.' },
+      { title: 'Sẵn sàng khi được hỏi', text: 'Chủ đầu tư, ngân hàng hỏi về phát thải – có báo cáo nháp nêu rõ giả định và phần còn thiếu.' },
+    ],
+    flowTitle: 'Từ chứng từ đến báo cáo phát thải',
+    flow: ['Khai báo hệ số kèm nguồn', 'Xuất kho, nhật ký máy, nhập điện nước… tạo dữ liệu hoạt động', 'Hệ thống tính phát thải, báo thiếu hệ số', 'Người thứ hai xác minh', 'Theo dõi mục tiêu, lập báo cáo nháp'],
+    shots: ['carbonProject', 'carbonDashboard', 'emissionFactors', 'carbonInsights', 'carbonTargets'],
+    notes: [
+      'Số liệu phát thải là số liệu quản trị nội bộ, tính theo hệ số do doanh nghiệp tự khai báo; chưa được kiểm toán hay xác minh độc lập. ConBase không tuyên bố đạt chứng nhận xanh hay tiêu chuẩn ESG nào và không thay thế đơn vị kiểm kê khí nhà kính.',
+      'ConBase không cung cấp sẵn hệ số phát thải. Hệ số và số liệu trong ảnh là giá trị minh họa cho dữ liệu mẫu demo, không dùng cho báo cáo thật.',
+      'Đi lại của nhân viên, hoạt động trụ sở ngoài dự án và vòng đời sử dụng công trình chưa được thu thập.',
+    ],
+    related: ['materials', 'assets', 'reporting'],
   },
 
   reporting: {
