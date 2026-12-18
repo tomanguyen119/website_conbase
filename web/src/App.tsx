@@ -19,7 +19,7 @@ import { Pricing } from './pages/Pricing';
 import { Compare } from './pages/Compare';
 import { Resources } from './pages/Resources';
 import { Architecture, Security } from './pages/Technology';
-import { Agents } from './pages/Agents';
+import { AgentDetail, Agents } from './pages/Agents';
 
 function PageView({ page }: { page?: PageDef }) {
   if (!page) return <NotFound />;
@@ -38,6 +38,7 @@ function PageView({ page }: { page?: PageDef }) {
     case 'security': return <Security page={page} />;
     case 'architecture': return <Architecture page={page} />;
     case 'agents': return <Agents page={page} />;
+    case 'agent': return <AgentDetail page={page} />;
     case 'thanks': return <Thanks />;
     case 'insights': return <InsightsIndex page={page} />;
     case 'article': return <Article page={page} />;

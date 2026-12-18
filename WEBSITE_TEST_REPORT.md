@@ -1,6 +1,6 @@
 # ConBase website – Báo cáo kiểm thử
 
-Ngày chạy: 18/12/2026 (chạy lại toàn bộ sau đợt bổ sung phân hệ Tài sản & thiết bị, trang AI Agent, đơn giản hóa trang Kiến trúc công nghệ và Bảo mật hệ thống) · Môi trường: container Linux, Node 22, .NET 8.0.428, SQL Server 2022 (Docker), Chromium (Playwright 1.63).
+Ngày chạy: 18/12/2026 (chạy lại toàn bộ sau đợt bổ sung phân hệ Tài sản & thiết bị, trang AI Agent + 13 trang riêng từng agent, menu Giải pháp mới, icon đồng bộ nhận diện, đơn giản hóa trang Kiến trúc công nghệ và Bảo mật hệ thống) · Môi trường: container Linux, Node 22, .NET 8.0.428, SQL Server 2022 (Docker), Chromium (Playwright 1.63).
 Mọi kết quả dưới đây là kết quả **đã chạy thật**; mục không chạy được ghi rõ **NOT TESTED** kèm lý do.
 Bằng chứng: `docs/test-evidence/e2e-results.json`, `docs/test-evidence/lighthouse-summary.json`, `docs/test-evidence/screens/`.
 
@@ -9,12 +9,12 @@ Bằng chứng: `docs/test-evidence/e2e-results.json`, `docs/test-evidence/light
 | Hạng mục | Công cụ | Kết quả |
 |---|---|---|
 | Kiểm tra kiểu TypeScript (strict) | `tsc -b` | PASS – 0 lỗi |
-| Build + prerender | `npm run build` | PASS – 283 trang HTML, sitemap 278 URL; kiểm tra 103 bài viết (kèm ảnh OG): 0 lỗi |
+| Build + prerender | `npm run build` | PASS – 309 trang HTML, sitemap 304 URL; kiểm tra 103 bài viết (kèm ảnh OG): 0 lỗi |
 | Lead API – tích hợp trên SQL Server thật | xUnit + WebApplicationFactory (`dotnet test`) | **PASS 47/47** |
-| End-to-end website + API + CSDL | `node e2e/run-all.mjs` (Playwright, Chromium) | **PASS 379/379** (tại máy; GitHub Actions: xem mục CI) |
-| Trợ năng | axe-core 4.10 (WCAG 2.0/2.1 A + AA), 27 trang | PASS – 0 vi phạm serious/critical |
+| End-to-end website + API + CSDL | `node e2e/run-all.mjs` (Playwright, Chromium) | **PASS 409/409** (tại máy; GitHub Actions: xem mục CI) |
+| Trợ năng | axe-core 4.10 (WCAG 2.0/2.1 A + AA), 29 trang | PASS – 0 vi phạm serious/critical |
 | Hiệu năng / SEO / Best practices | Lighthouse 12, mobile, throttling mô phỏng | Performance 88–95, Accessibility 100, Best Practices 100, SEO 100 |
-| Trình duyệt Chrome | Chromium (Playwright) | PASS (toàn bộ bộ E2E + `BROWSER=chromium e2e/smoke-browsers.mjs` 38/38) |
+| Trình duyệt Chrome | Chromium (Playwright) | PASS (toàn bộ bộ E2E 409/409 + `BROWSER=chromium e2e/smoke-browsers.mjs` 38/38) |
 | Trình duyệt Edge | — | **NOT TESTED** – Edge không có trong môi trường; Edge dùng cùng engine Chromium nhưng chưa chạy thật |
 | Trình duyệt Safari | `e2e/smoke-browsers.mjs` (WebKit) trong GitHub Actions | **PASS (WebKit, GitHub Actions run 50286058877)** – 15 trang × 2 khổ màn hình, menu di động, kiểm tra form, công cụ gợi ý gói, bảng so sánh. WebKit là engine của Safari, nhưng chưa chạy trên Safari thật/iPhone thật |
 | Firefox | `e2e/smoke-browsers.mjs` (Firefox) trong GitHub Actions | **PASS (GitHub Actions run 50286058877)** – cùng bộ smoke test như WebKit |
@@ -50,24 +50,24 @@ Chạy trên CSDL SQL Server thật `ConbaseWeb_Test` (migration chạy khi kh�
 | Rate limit | Giới hạn 3 → request thứ 4, 5 nhận 429 | PASS |
 | Mật khẩu | Băm có salt, xác minh đúng/sai, chính sách độ mạnh (3 trường hợp) | PASS ×4 |
 
-## 2. End-to-end (Playwright, 379 kiểm tra)
+## 2. End-to-end (Playwright, 409 kiểm tra)
 
 Chạy trên bản build production (`scripts/serve.mjs` – clean URL, header bảo mật, gzip, proxy `/api`) + Lead API + SQL Server.
 
 | Bộ | Số kiểm tra | Nội dung | Kết quả |
 |---|---|---|---|
-| pages | 282 | 281 URL (sitemap + `/` + 2 trang cảm ơn): HTTP 200, đúng 1 `<h1>`, title, description, `lang`, canonical, hreflang vi/en/x-default, OG/Twitter, JSON-LD hợp lệ, không lỗi console, mọi ảnh có `alt`, **không lẫn ngôn ngữ** (không có nhãn giao diện tiếng Việt trên trang EN và ngược lại); URL không tồn tại → 404 + noindex | PASS |
+| pages | 308 | 307 URL (sitemap + `/` + 2 trang cảm ơn): HTTP 200, đúng 1 `<h1>`, title, description, `lang`, canonical, hreflang vi/en/x-default, OG/Twitter, JSON-LD hợp lệ, không lỗi console, mọi ảnh có `alt`, **không lẫn ngôn ngữ** (không có nhãn giao diện tiếng Việt trên trang EN và ngược lại); URL không tồn tại → 404 + noindex | PASS |
 | links | 1 | Mọi link nội bộ duy nhất → tất cả 200 (không link gãy) | PASS |
 | images | 2 | Tất cả ảnh sản phẩm khai báo trong `shots.ts` + bản 800px tồn tại, `image/webp`; 412 ảnh minh họa bài viết (+ bản 880px) tồn tại, `image/webp` | PASS |
 | i18n | 6 | Chuyển VI ⇄ EN giữ đúng trang tương đương (trang chủ, giải pháp, ngành, bài viết, form, giới thiệu) và đổi `lang` | PASS |
 | form | 7 | Gửi rỗng → 7 trường báo lỗi; email/điện thoại sai bị chặn; gửi form tư vấn VI → trang cảm ơn hiển thị mã lead; CTA trang giải pháp chọn sẵn phân hệ; đặt lịch demo EN; lead lưu đủ UTM/landing/consent (xem trong trang quản trị); đổi trạng thái + ghi lịch sử liên hệ trong trang quản trị | PASS |
 | security | 7 | Danh sách lead không đăng nhập → 401; `/admin` noindex; header CSP/XFO/nosniff/Referrer-Policy; không có chuỗi kết nối / mật khẩu trong 374 file build; API từ chối payload thiếu; từ chối POST dạng form; thao tác quản trị không phiên/CSRF → 403 | PASS |
-| responsive | 9 | 360, 390, 768, 1024, 1440, 1920 px × 16 trang (thêm AI Agent, Tài sản & thiết bị): không tràn ngang; menu di động điều hướng được; thanh CTA cố định trên di động hiển thị | PASS |
-| a11y | 29 | axe WCAG 2.1 AA trên 27 trang VI/EN (thêm AI Agent VI/EN, Tài sản & thiết bị VI/EN): 0 vi phạm serious/critical; phím Tab đầu tiên vào "Bỏ qua, tới nội dung chính"; lightbox ảnh mở và đóng bằng Escape | PASS |
+| responsive | 9 | 360, 390, 768, 1024, 1440, 1920 px × 17 trang (thêm AI Agent, trang riêng Agent đấu thầu, Tài sản & thiết bị): không tràn ngang; menu di động điều hướng được; thanh CTA cố định trên di động hiển thị | PASS |
+| a11y | 31 | axe WCAG 2.1 AA trên 29 trang VI/EN (thêm AI Agent VI/EN, 2 trang agent riêng, Tài sản & thiết bị VI/EN): 0 vi phạm serious/critical; phím Tab đầu tiên vào "Bỏ qua, tới nội dung chính"; lightbox ảnh mở và đóng bằng Escape | PASS |
 | performance | 3 | Đo LCP/FCP/CLS trong trình duyệt với mạng ~1,6 Mbps + CPU chậm 4×: trang chủ LCP 360 ms, giải pháp 292 ms, bài viết `erp-xay-dung-la-gi` 2.136 ms (ảnh bìa lớn nhất trên mạng chậm; dưới ngưỡng 2,5 s); CLS = 0 | PASS |
 | seo | 2 | robots.txt chặn /admin, /api, trang cảm ơn và trỏ sitemap; sitemap 274 URL kèm hreflang | PASS |
 | pricing | 7 | Menu “Bảng giá” → `/vi/bang-gia` có 4 gói; không có giá cố định trên trang; bảng so sánh 10 tiêu chí + cấp phép vĩnh viễn + cấu trúc chi phí; CTA gói Enterprise mở form Nhận báo giá với “Gói quan tâm” = Enterprise; gửi báo giá → trang cảm ơn riêng; EN Professional → Professional; lead lưu `QUOTE`, gói, số pháp nhân, nguồn “Pricing Page” (xem trong trang quản trị) | PASS |
-| growth | 24 | Trang Tài sản & thiết bị: 4 ảnh chụp ERP thật tải được, nút tư vấn mang `module=ASSETS`; trang AI Agent: 13 thẻ agent, nhà cung cấp OpenAI/Anthropic/Gemini, breadcrumb Giải pháp › AI › AI Agent, FAQ JSON-LD; trang AI có banner dẫn tới trang AI Agent; trang Kiến trúc: sơ đồ 4 chặng + 6 điều yên tâm, không còn lát cắt kỹ thuật; trang Bảo mật: 8 phần chi tiết kỹ thuật thu gọn mặc định. Trang Quản lý công việc: 6 ảnh chụp ERP thật tải được, mục lộ trình có nhãn, nút tư vấn mang `module=WORK`; trang Quản lý dự án không còn ghi “chưa có Gantt”; trang Bảo mật: 8 lớp, FAQ JSON-LD, breadcrumb dưới Nền tảng; trang Nền tảng liên kết 2 trang mới. Form “Gọi lại cho tôi”: gửi rỗng báo lỗi, gửi tên + điện thoại → hiện mã yêu cầu; công cụ gợi ý gói: chưa đủ 4 câu không gợi ý, 201–1.000 người → Enterprise, không hiện giá, CTA mở form báo giá chọn sẵn gói; Tài liệu: link PDF ẩn tới khi gửi form, gửi xong tải được PDF (200, `%PDF`), đủ 4 PDF; trang So sánh VI/EN: bảng 10 dòng, product tour 6 ảnh giao diện thật, FAQ JSON-LD; CTA cuối bài trỏ phân hệ + demo + báo giá; ảnh OG riêng 1200×630 của bài trả 200; quản trị: lọc loại “Gọi lại”, huy hiệu ưu tiên, bộ lọc quá 24h, xuất CSV (ADMIN) có BOM + tiêu đề + lead vừa tạo; không lỗi trang | PASS |
+| growth | 26 | Menu Giải pháp liệt kê 13 AI Agent và mở đúng trang agent; mỗi thẻ agent dẫn tới trang riêng (giới hạn cứng, phân hệ liên quan, breadcrumb 5 cấp). Trang Tài sản & thiết bị: 4 ảnh chụp ERP thật tải được, nút tư vấn mang `module=ASSETS`; trang AI Agent: 13 thẻ agent, nhà cung cấp OpenAI/Anthropic/Gemini, breadcrumb Giải pháp › AI › AI Agent, FAQ JSON-LD; trang AI có banner dẫn tới trang AI Agent; trang Kiến trúc: sơ đồ 4 chặng + 6 điều yên tâm, không còn lát cắt kỹ thuật; trang Bảo mật: 8 phần chi tiết kỹ thuật thu gọn mặc định. Trang Quản lý công việc: 6 ảnh chụp ERP thật tải được, mục lộ trình có nhãn, nút tư vấn mang `module=WORK`; trang Quản lý dự án không còn ghi “chưa có Gantt”; trang Bảo mật: 8 lớp, FAQ JSON-LD, breadcrumb dưới Nền tảng; trang Nền tảng liên kết 2 trang mới. Form “Gọi lại cho tôi”: gửi rỗng báo lỗi, gửi tên + điện thoại → hiện mã yêu cầu; công cụ gợi ý gói: chưa đủ 4 câu không gợi ý, 201–1.000 người → Enterprise, không hiện giá, CTA mở form báo giá chọn sẵn gói; Tài liệu: link PDF ẩn tới khi gửi form, gửi xong tải được PDF (200, `%PDF`), đủ 4 PDF; trang So sánh VI/EN: bảng 10 dòng, product tour 6 ảnh giao diện thật, FAQ JSON-LD; CTA cuối bài trỏ phân hệ + demo + báo giá; ảnh OG riêng 1200×630 của bài trả 200; quản trị: lọc loại “Gọi lại”, huy hiệu ưu tiên, bộ lọc quá 24h, xuất CSV (ADMIN) có BOM + tiêu đề + lead vừa tạo; không lỗi trang | PASS |
 
 Kiểm tra bổ sung khi thêm 50 bài viết: điều hướng trong ứng dụng tới bài viết (thân bài tải theo chunk) và mở trực tiếp URL bài viết
 (hydrate sau khi tải thân bài) – nội dung + FAQ hiển thị, không lỗi/cảnh báo console. API `GET /api/articles` có 4 kiểm thử xUnit

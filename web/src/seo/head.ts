@@ -4,7 +4,8 @@ import type { ShotId } from '../content/shots';
 import { shotSrc } from '../content/shots';
 import { getArticleBody } from '../content/articles';
 import { figureImagePath } from '../components/diagrams/types';
-import { locales, matchPath, localeOfPath, pathOf, type Locale, type PageDef, type SolutionKey, type IndustryKey, type ArticleKey } from '../i18n/routes';
+import { locales, matchPath, localeOfPath, pathOf, type Locale, type PageDef, type SolutionKey, type IndustryKey, type ArticleKey, type AgentCode } from '../i18n/routes';
+import { agentCard } from '../content/vi/agents';
 
 export interface Crumb { name: string; path: string }
 export interface HeadData {
@@ -38,6 +39,7 @@ function nameOf(page: PageDef, locale: Locale): string {
     case 'security': return c.security.eyebrow;
     case 'architecture': return c.architecture.eyebrow;
     case 'agents': return c.agents.eyebrow;
+    case 'agent': return agentCard(c, page.param as AgentCode).name;
   }
 }
 
@@ -45,10 +47,11 @@ export function trailFor(page: PageDef, locale: Locale): Crumb[] {
   const t: Crumb[] = [{ name: nameOf({ id: 'home', kind: 'home', paths: { vi: '/vi', en: '/en' } }, locale), path: pathOf('home', locale) }];
   if (page.kind === 'home') return t;
   const parent = page.kind === 'solution' ? 'solutions' : page.kind === 'industry' ? 'industries' : page.kind === 'article' ? 'insights' : page.kind === 'quote' ? 'pricing' : page.kind === 'security' || page.kind === 'architecture' ? 'platform' : undefined;
-  if (page.kind === 'agents') {
+  if (page.kind === 'agents' || page.kind === 'agent') {
     t.push({ name: nameOf({ id: 'solutions', kind: 'solutions', paths: { vi: '', en: '' } }, locale), path: pathOf('solutions', locale) });
     t.push({ name: nameOf({ id: 'solution:ai', kind: 'solution', param: 'ai', paths: { vi: '', en: '' } }, locale), path: pathOf('solution:ai', locale) });
   }
+  if (page.kind === 'agent') t.push({ name: nameOf({ id: 'ai-agents', kind: 'agents', paths: { vi: '', en: '' } }, locale), path: pathOf('ai-agents', locale) });
   if (parent) t.push({ name: nameOf({ id: parent, kind: parent, paths: { vi: '', en: '' } } as PageDef, locale), path: pathOf(parent, locale) });
   t.push({ name: nameOf(page, locale), path: page.paths[locale] });
   return t;
@@ -78,6 +81,7 @@ function meta(page: PageDef, locale: Locale): { title: string; description: stri
     case 'security': return { title: c.security.metaTitle, description: c.security.metaDescription, shot: 'executive360' };
     case 'architecture': return { title: c.architecture.metaTitle, description: c.architecture.metaDescription, shot: 'apps' };
     case 'agents': return { title: c.agents.metaTitle, description: c.agents.metaDescription, shot: 'aiOs' };
+    case 'agent': { const code = page.param as AgentCode; return { title: `${agentCard(c, code).name} | ${c.agents.eyebrow} ConBase`, description: c.agents.details[code].summary, shot: 'aiOs' }; }
   }
 }
 

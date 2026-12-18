@@ -6,6 +6,10 @@ export const locales: Locale[] = ['vi', 'en'];
 export const solutionKeys = ['bidding', 'estimation', 'project', 'work', 'construction', 'assets', 'procurement', 'materials', 'contracts', 'cost', 'finance', 'reporting', 'ai'] as const;
 export type SolutionKey = (typeof solutionKeys)[number];
 export const industryKeys = ['general-contractor', 'contractor', 'building', 'industrial', 'infrastructure', 'mep', 'consulting'] as const;
+/** AI agent templates (codes as in the ERP); each has its own detail page under the AI agents page. */
+export const agentKeys = ['UNIFIED_INTELLIGENCE_AGENT', 'PROFIT_PROTECTION_AGENT', 'FIELD_AGENT', 'DIGITAL_TWIN_AGENT', 'BENCHMARK_AGENT', 'SUSTAINABILITY_AGENT',
+  'TENDER_AGENT', 'CONTRACT_AGENT', 'MATERIAL_AGENT', 'FINANCE_AGENT', 'PROCUREMENT_AGENT', 'SUPPLIER_AGENT', 'FINANCING_AGENT'] as const;
+export type AgentCode = (typeof agentKeys)[number];
 export type IndustryKey = (typeof industryKeys)[number];
 export type ArticleKey = string;
 export const articleKeys: ArticleKey[] = articleRecords.map(a => a.key);
@@ -13,7 +17,7 @@ export const articleKeys: ArticleKey[] = articleRecords.map(a => a.key);
 export const featuredArticleKeys: ArticleKey[] = ['construction-erp-guide', 'cost-control-wbs-cbs', 'estimating-library'];
 
 export type PageKind = 'home' | 'solutions' | 'solution' | 'industries' | 'industry' | 'platform' | 'about' | 'consultation' | 'demo'
-  | 'thanks' | 'insights' | 'article' | 'privacy' | 'pricing' | 'quote' | 'compare' | 'resources' | 'security' | 'architecture' | 'agents';
+  | 'thanks' | 'insights' | 'article' | 'privacy' | 'pricing' | 'quote' | 'compare' | 'resources' | 'security' | 'architecture' | 'agents' | 'agent';
 
 export interface PageDef { id: string; kind: PageKind; param?: string; paths: Record<Locale, string>; noindex?: boolean }
 
@@ -22,6 +26,14 @@ const solutionSlugs: Record<SolutionKey, [string, string]> = {
   construction: ['thi-cong', 'construction'], assets: ['tai-san-thiet-bi', 'assets-equipment'], procurement: ['mua-hang', 'procurement'], materials: ['vat-tu-kho', 'materials-warehouse'],
   contracts: ['quan-ly-hop-dong', 'contract-management'], cost: ['quan-ly-chi-phi', 'cost-management'], finance: ['tai-chinh', 'finance'],
   reporting: ['bao-cao', 'reporting'], ai: ['ai', 'ai'],
+};
+const agentSlugs: Record<AgentCode, [string, string]> = {
+  UNIFIED_INTELLIGENCE_AGENT: ['agent-tong-hop-dieu-hanh', 'executive-summary-agent'], PROFIT_PROTECTION_AGENT: ['agent-bao-ve-loi-nhuan', 'profit-protection-agent'],
+  FIELD_AGENT: ['agent-hien-truong', 'field-agent'], DIGITAL_TWIN_AGENT: ['agent-mo-hinh-bim', 'bim-model-agent'],
+  BENCHMARK_AGENT: ['agent-so-sanh-hieu-qua-du-an', 'project-benchmark-agent'], SUSTAINABILITY_AGENT: ['agent-phat-thai-carbon', 'carbon-emissions-agent'],
+  TENDER_AGENT: ['agent-dau-thau', 'bidding-agent'], CONTRACT_AGENT: ['agent-hop-dong', 'contract-agent'], MATERIAL_AGENT: ['agent-vat-tu', 'materials-agent'],
+  FINANCE_AGENT: ['agent-ngan-sach', 'budget-agent'], PROCUREMENT_AGENT: ['agent-mua-hang', 'procurement-agent'], SUPPLIER_AGENT: ['agent-nha-cung-cap', 'supplier-agent'],
+  FINANCING_AGENT: ['agent-dong-tien', 'cash-flow-agent'],
 };
 const industrySlugs: Record<IndustryKey, [string, string]> = {
   'general-contractor': ['tong-thau-xay-dung', 'general-contractors'], contractor: ['nha-thau-thi-cong', 'construction-contractors'],
@@ -35,6 +47,7 @@ export const pages: PageDef[] = [
   { id: 'solutions', kind: 'solutions', paths: { vi: '/vi/giai-phap', en: '/en/solutions' } },
   ...solutionKeys.map(k => ({ id: `solution:${k}`, kind: 'solution' as const, param: k, paths: { vi: `/vi/giai-phap/${solutionSlugs[k][0]}`, en: `/en/solutions/${solutionSlugs[k][1]}` } })),
   { id: 'ai-agents', kind: 'agents', paths: { vi: '/vi/giai-phap/ai/ai-agent', en: '/en/solutions/ai/ai-agents' } },
+  ...agentKeys.map(k => ({ id: `agent:${k}`, kind: 'agent' as const, param: k, paths: { vi: `/vi/giai-phap/ai/ai-agent/${agentSlugs[k][0]}`, en: `/en/solutions/ai/ai-agents/${agentSlugs[k][1]}` } })),
   { id: 'industries', kind: 'industries', paths: { vi: '/vi/nganh-nghe', en: '/en/industries' } },
   ...industryKeys.map(k => ({ id: `industry:${k}`, kind: 'industry' as const, param: k, paths: { vi: `/vi/nganh-nghe/${industrySlugs[k][0]}`, en: `/en/industries/${industrySlugs[k][1]}` } })),
   { id: 'platform', kind: 'platform', paths: { vi: '/vi/nen-tang', en: '/en/platform' } },

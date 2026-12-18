@@ -75,6 +75,8 @@ component dùng chung là `web/src/components/Logo.tsx`.
 Biểu tượng các phân hệ cũng cắt từ mục "Biểu tượng phân hệ (Module)" của bộ nhận diện (nét xanh navy, điểm nhấn cam),
 tách nền, lưu tại `web/public/images/branding/modules/<key>.webp` (48×48, kèm bản `.png`). Component: `web/src/components/icons.tsx`.
 
+Phân hệ Quản lý công việc (`work`), Tài sản & thiết bị (`assets`), Trí tuệ nhân tạo (`ai`) và 13 AI Agent **không có trên bộ nhận diện**: website vẽ icon SVG riêng cùng phong cách (nét navy `#0A1F5C` + điểm nhấn cam `#F77A00`, nét 3/48, đầu bo tròn) trong `web/src/components/brandGlyphs.tsx`. Đây là icon minh họa của website, không phải icon chính thức trên bộ nhận diện; logo ConBase không bị vẽ lại. Khi bộ nhận diện bổ sung icon chính thức cho các mục này, thay bằng file cắt từ bộ nhận diện.
+
 | Phân hệ website (`key`) | Biểu tượng trên bộ nhận diện |
 |---|---|
 | `bidding` – Kinh doanh & Đấu thầu | Thầu phụ & Nhà thầu |
@@ -100,7 +102,7 @@ Khi có biểu tượng AI chính thức hoặc bản vector, đặt file vào t
 | 13 giải pháp (chức năng + trạng thái) | `web/src/content/{vi,en}/solutions.ts` – trạng thái phải khớp `CONBASE_FEATURE_INVENTORY.md` |
 | 7 ngành | `web/src/content/{vi,en}/industries.ts` |
 | Bảo mật hệ thống, Kiến trúc công nghệ (sơ đồ 4 chặng) | `web/src/content/{vi,en}/tech.ts` – số liệu (migration, quyền, kiểm thử) đếm lại từ mã nguồn ERP khi cập nhật; không nêu chứng nhận chưa có |
-| AI Agent (13 agent, mức tự chủ, nhà cung cấp AI) | `web/src/content/{vi,en}/agents.ts` – đối chiếu mẫu agent và `AiModels.cs` trong ERP; chỉ ghi nhà cung cấp mà AI Gateway hỗ trợ (Gemini qua API tương thích OpenAI, cần chạy thử) |
+| AI Agent (13 agent, mức tự chủ, nhà cung cấp AI) | `web/src/content/{vi,en}/agents.ts` (thẻ agent) + `agentDetails.ts` (trang riêng từng agent: dữ liệu được đọc, kết quả, ví dụ, phân hệ liên quan); đường dẫn trong `i18n/routes.ts` (`agentSlugs`) – đối chiếu mẫu agent và `AiModels.cs` trong ERP; chỉ ghi nhà cung cấp mà AI Gateway hỗ trợ (Gemini qua API tương thích OpenAI, cần chạy thử) |
 | Bài viết (Trung tâm kiến thức) | `web/src/content/articles/<key>.json` – xem §6 |
 | Chính sách bảo mật | `web/src/content/{vi,en}/legal.ts`; khi đổi nội dung, tăng `consentVersion` trong `web/src/config/site.ts` |
 | Ảnh sản phẩm | chạy lại `npm run screenshots` (xem script) – chỉ chụp từ ConBase thật. Ảnh Quản lý công việc (`images/product/work/`) cần dữ liệu demo: `ERP_PASS=… node scripts/demo-data/seed-work-demo.mjs`, rồi `backdate-work-demo.sql` **chỉ trên CSDL demo** |

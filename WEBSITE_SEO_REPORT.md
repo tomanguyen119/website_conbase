@@ -2,7 +2,7 @@
 
 Trạng thái kiểm tra: tự động bằng `web/e2e/run-all.mjs` (bộ `pages`, `links`, `seo`) và Lighthouse SEO = 100 trên 4 trang mẫu (xem WEBSITE_TEST_REPORT.md).
 
-## 1. Danh sách URL (278 URL được lập chỉ mục + 2 trang cảm ơn noindex)
+## 1. Danh sách URL (304 URL được lập chỉ mục + 2 trang cảm ơn noindex)
 
 | Nhóm | Tiếng Việt | English |
 |---|---|---|
@@ -15,6 +15,7 @@ Trạng thái kiểm tra: tự động bằng `web/e2e/run-all.mjs` (bộ `pages
 | Bảo mật hệ thống | `/vi/nen-tang/bao-mat-he-thong` | `/en/platform/security` |
 | Kiến trúc công nghệ (sơ đồ 4 chặng, ngôn ngữ dễ hiểu) | `/vi/nen-tang/kien-truc-cong-nghe` | `/en/platform/technology-architecture` |
 | AI Agent (13 agent, nhà cung cấp AI) | `/vi/giai-phap/ai/ai-agent` | `/en/solutions/ai/ai-agents` |
+| 13 trang AI Agent riêng | `/vi/giai-phap/ai/ai-agent/{agent-tong-hop-dieu-hanh, agent-bao-ve-loi-nhuan, agent-hien-truong, agent-mo-hinh-bim, agent-so-sanh-hieu-qua-du-an, agent-phat-thai-carbon, agent-dau-thau, agent-hop-dong, agent-vat-tu, agent-ngan-sach, agent-mua-hang, agent-nha-cung-cap, agent-dong-tien}` | `/en/solutions/ai/ai-agents/{executive-summary-agent, profit-protection-agent, field-agent, bim-model-agent, project-benchmark-agent, carbon-emissions-agent, bidding-agent, contract-agent, materials-agent, budget-agent, procurement-agent, supplier-agent, cash-flow-agent}` |
 | Bảng giá | `/vi/bang-gia` | `/en/pricing` |
 | Nhận báo giá | `/vi/bang-gia/nhan-bao-gia` | `/en/pricing/request-a-quote` |
 | So sánh ConBase vs Excel | `/vi/so-sanh/conbase-va-excel` | `/en/compare/conbase-vs-spreadsheets` |
@@ -46,7 +47,7 @@ Không khai báo `aggregateRating`, `review` hay `offers` vì không có số li
 
 ## 3. Sitemap & robots
 
-- `sitemap.xml` sinh tự động khi build (`scripts/prerender.mjs`): 278 URL, mỗi URL kèm `xhtml:link` hreflang vi/en/x-default và `lastmod`.
+- `sitemap.xml` sinh tự động khi build (`scripts/prerender.mjs`): 304 URL, mỗi URL kèm `xhtml:link` hreflang vi/en/x-default và `lastmod`.
 - `robots.txt`: cho phép toàn bộ, chặn `/admin`, `/api/`, trang cảm ơn; trỏ tới sitemap. API còn gửi `X-Robots-Tag: noindex`; trang `/admin` có `meta robots noindex, nofollow`.
 - Domain trong sitemap/canonical lấy từ `VITE_SITE_URL` (mặc định `https://www.conbase.vn`).
 

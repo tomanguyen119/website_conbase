@@ -1,17 +1,21 @@
-import { ArrowRight, BarChart3, Boxes, Building, Calculator, Check, ClipboardList, Cpu, FileSignature, Gavel, HardHat, Info, Leaf, Network, ShieldCheck, ShieldOff, ShoppingCart, TrendingUp, Truck, Wallet, Zap, type LucideIcon } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, ClipboardList, Cpu, Eye, Info, ShieldCheck, ShieldOff, Zap, type LucideIcon } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import type { PageDef } from '../i18n/routes';
+import type { AgentCode, PageDef } from '../i18n/routes';
 import { useLocale } from '../i18n/context';
 import { trailFor } from '../seo/head';
 import { PageHero } from '../components/PageHero';
 import { CtaBand } from '../components/CtaBand';
 import { Gallery } from '../components/Shot';
 import { LinkButton, Section, SectionHead } from '../components/ui';
-import type { AgentIcon, AgentLevel } from '../content/vi/agents';
+import { agentCard, type AgentIcon, type AgentLevel } from '../content/vi/agents';
+import { SolutionIcon } from '../components/icons';
+import { BrandGlyph } from '../components/brandGlyphs';
 
-const agentIcons: Record<AgentIcon, LucideIcon> = {
-  intel: Network, profit: TrendingUp, field: HardHat, bim: Building, benchmark: BarChart3, carbon: Leaf, tender: Gavel,
-  contract: FileSignature, material: Boxes, budget: Calculator, purchase: ShoppingCart, supplier: Truck, cash: Wallet,
+type GlyphIcon = (p: { className?: string; 'aria-hidden'?: boolean | 'true' | 'false' }) => JSX.Element;
+const glyph = (n: AgentIcon): GlyphIcon => function AgentGlyph({ className }) { return <BrandGlyph name={n} className={className} />; };
+export const agentIcons: Record<AgentIcon, GlyphIcon> = {
+  intel: glyph('intel'), profit: glyph('profit'), field: glyph('field'), bim: glyph('bim'), benchmark: glyph('benchmark'), carbon: glyph('carbon'), tender: glyph('tender'),
+  contract: glyph('contract'), material: glyph('material'), budget: glyph('budget'), purchase: glyph('purchase'), supplier: glyph('supplier'), cash: glyph('cash'),
 };
 const levelOrder: AgentLevel[] = ['observe', 'recommend', 'propose', 'execute'];
 const levelCls: Record<AgentLevel, string> = {
@@ -67,7 +71,7 @@ export function Agents({ page }: { page: PageDef }) {
                       <div className="flex items-start gap-3">
                         <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-50"><Icon className="h-6 w-6 text-brand" aria-hidden="true" /></span>
                         <div className="min-w-0">
-                          <h4 className="font-display text-[17px] font-bold leading-snug text-ink">{ag.name}</h4>
+                          <h4 className="font-display text-[17px] font-bold leading-snug text-ink"><Link to={path(`agent:${ag.code}`)} className="hover:text-brand hover:underline underline-offset-4">{ag.name}</Link></h4>
                           <span className={`mt-1 inline-block rounded-full px-2.5 py-0.5 text-xs font-semibold ring-1 ring-inset ${levelCls[ag.level]}`}>{a.labels.level}: {a.levels[ag.level].name}</span>
                         </div>
                       </div>
@@ -77,6 +81,7 @@ export function Agents({ page }: { page: PageDef }) {
                           <dd><ul className="mt-1 space-y-1.5">{ag.does.map(d => <li key={d} className="flex gap-2 text-ink"><Check className="mt-1 h-4 w-4 shrink-0 text-brand" aria-hidden="true" />{d}</li>)}</ul></dd></div>
                         <div className="rounded-lg bg-red-50 p-3 ring-1 ring-red-100"><dt className="text-xs font-bold uppercase tracking-wide text-red-800">{a.labels.never}</dt><dd className="mt-0.5 text-ink">{ag.never}</dd></div>
                       </dl>
+                      <Link to={path(`agent:${ag.code}`)} data-testid="agent-detail-link" className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand underline-offset-4 hover:underline">{a.detailLabels.more}<span className="sr-only">: {ag.name}</span><ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
                     </li>
                   );
                 })}
@@ -152,6 +157,126 @@ export function Agents({ page }: { page: PageDef }) {
       <Section tone="canvas" labelledBy="h-agent-gallery">
         <SectionHead title={c.ui.solution.gallery} lead={c.ui.solution.galleryNote} id="h-agent-gallery" />
         <Gallery ids={['aiOs', 'aiAssistant']} />
+      </Section>
+      <CtaBand />
+    </>
+  );
+}
+
+export function AgentDetail({ page }: { page: PageDef }) {
+  const { c, locale, path } = useLocale();
+  const a = c.agents;
+  const L = a.detailLabels;
+  const code = page.param as AgentCode;
+  const card = agentCard(c, code);
+  const d = a.details[code];
+  const group = a.groups.find(g => g.agents.some(x => x.code === code))!;
+  const Icon = agentIcons[card.icon];
+  const levelIdx = levelOrder.indexOf(card.level);
+  return (
+    <>
+      <PageHero trail={trailFor(page, locale)} eyebrow={`${a.eyebrow} · ${group.title}`} title={card.name} lead={d.summary}
+        aside={
+          <div className="rounded-2xl bg-white p-6 shadow-card ring-1 ring-slate-200" data-testid="agent-level">
+            <div className="flex items-center gap-3">
+              <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-50"><Icon className="h-8 w-8 text-brand" aria-hidden="true" /></span>
+              <div><p className="text-xs font-bold uppercase tracking-wide text-ink-soft">{L.levelTitle}</p><p className="font-display text-lg font-bold text-ink">{a.levels[card.level].name}</p></div>
+            </div>
+            <ol className="mt-5 grid grid-cols-4 gap-1.5" aria-label={a.levelsTitle}>
+              {levelOrder.map((k, i) => (
+                <li key={k} className={`rounded-lg px-1.5 py-2 text-center text-[12px] font-semibold leading-tight ring-1 ring-inset ${i === levelIdx ? levelCls[k] + ' ring-2' : i < levelIdx ? 'bg-brand-50 text-brand ring-brand-100' : 'bg-white text-ink-soft ring-slate-200'}`} aria-current={i === levelIdx ? 'step' : undefined}>{a.levels[k].name}</li>
+              ))}
+            </ol>
+            <p className="mt-3 text-[14px] leading-relaxed text-ink-muted">{a.levels[card.level].text}</p>
+            <p className="mt-2 text-[13px] text-ink-soft">{L.levelNote}</p>
+          </div>
+        }>
+        <dl className="mt-6 space-y-2 text-[15px]">
+          <div className="flex flex-wrap gap-x-2"><dt className="font-semibold text-ink">{a.labels.trigger}:</dt><dd className="text-ink-muted">{card.trigger}</dd></div>
+          <div className="flex flex-wrap gap-x-2"><dt className="font-semibold text-ink">{L.who}:</dt><dd className="text-ink-muted">{d.who}</dd></div>
+        </dl>
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <LinkButton to={`${path('demo')}?module=AI`} variant="accent" event="click_demo" arrow>{c.ui.cta.demo}</LinkButton>
+          <LinkButton to={path('ai-agents')} variant="outline">{L.allAgents}</LinkButton>
+        </div>
+      </PageHero>
+
+      <Section labelledBy="h-agent-what">
+        <div className="grid gap-6 lg:grid-cols-3">
+          <div className="rounded-2xl border border-slate-200 p-6">
+            <h2 id="h-agent-what" className="font-display text-xl font-bold text-ink">{a.labels.does}</h2>
+            <ul className="mt-4 space-y-2.5">{card.does.map(x => <li key={x} className="flex gap-2.5 text-[15px] leading-relaxed text-ink"><Check className="mt-1 h-4 w-4 shrink-0 text-brand" aria-hidden="true" />{x}</li>)}</ul>
+          </div>
+          <div className="rounded-2xl border border-slate-200 p-6">
+            <h2 className="font-display text-xl font-bold text-ink">{L.reads}</h2>
+            <ul className="mt-4 space-y-2.5" data-testid="agent-reads">{d.reads.map(x => <li key={x} className="flex gap-2.5 text-[15px] leading-relaxed text-ink"><Eye className="mt-1 h-4 w-4 shrink-0 text-brand" aria-hidden="true" />{x}</li>)}</ul>
+          </div>
+          <div className="rounded-2xl border border-slate-200 p-6">
+            <h2 className="font-display text-xl font-bold text-ink">{L.result}</h2>
+            <ul className="mt-4 space-y-2.5">{d.result.map(x => <li key={x} className="flex gap-2.5 text-[15px] leading-relaxed text-ink"><ClipboardList className="mt-1 h-4 w-4 shrink-0 text-brand" aria-hidden="true" />{x}</li>)}</ul>
+          </div>
+        </div>
+      </Section>
+
+      <Section tone="canvas" labelledBy="h-agent-example">
+        <SectionHead title={L.example} lead={L.exampleNote} id="h-agent-example" />
+        <ol className={`grid gap-4 ${d.example.length >= 4 ? 'md:grid-cols-4' : 'md:grid-cols-3'}`}>
+          {d.example.map((f, i) => (
+            <li key={f} className="rounded-2xl bg-white p-5 ring-1 ring-slate-200">
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-brand text-sm font-bold text-white">{i + 1}</span>
+              <p className="mt-3 text-[15px] font-medium leading-snug text-ink">{f}</p>
+            </li>
+          ))}
+        </ol>
+      </Section>
+
+      <Section labelledBy="h-agent-guard">
+        <div className="grid gap-8 lg:grid-cols-2">
+          <div>
+            <h2 id="h-agent-guard" className="font-display text-2xl font-bold text-ink">{L.guardTitle}</h2>
+            <p className="mt-3 text-[15.5px] leading-relaxed text-ink-muted">{L.guardLead}</p>
+            <div className="mt-5 rounded-2xl bg-red-50 p-5 ring-1 ring-red-100" data-testid="agent-never">
+              <p className="flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-red-800"><ShieldOff className="h-5 w-5" aria-hidden="true" />{a.labels.never}</p>
+              <p className="mt-2 text-[15.5px] leading-relaxed text-ink">{card.never}</p>
+            </div>
+            <ul className="mt-5 space-y-2.5">{L.guards.map(x => <li key={x} className="flex gap-2.5 text-[15px] leading-relaxed text-ink"><ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-brand" aria-hidden="true" />{x}</li>)}</ul>
+          </div>
+          <div className="rounded-2xl bg-navy p-6 text-white">
+            <h2 className="font-display text-xl font-bold">{L.providersTitle}</h2>
+            <ul className="mt-4 space-y-3">
+              {a.providers.map(p => <li key={p.name} className="flex gap-2.5"><Cpu className="mt-0.5 h-5 w-5 shrink-0 text-accent" aria-hidden="true" /><span><span className="font-semibold">{p.name}</span><span className="block text-[14px] text-white/75">{p.models}{p.note ? ` – ${p.note}` : ''}</span></span></li>)}
+            </ul>
+            <p className="mt-4 text-[14px] leading-relaxed text-white/75">{a.providersNote}</p>
+          </div>
+        </div>
+      </Section>
+
+      <Section tone="canvas" labelledBy="h-agent-more">
+        <div className="grid gap-10 lg:grid-cols-[1fr_2fr]">
+          <div>
+            <h2 id="h-agent-more" className="font-display text-xl font-bold text-ink">{L.related}</h2>
+            <Link to={path(`solution:${d.related}`)} className="mt-4 flex items-center gap-3 rounded-2xl bg-white p-4 ring-1 ring-slate-200 hover:ring-brand" data-testid="agent-related">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-50"><SolutionIcon k={d.related} className="h-7 w-7" /></span>
+              <span className="font-semibold text-ink">{c.solutions[d.related].name}</span><ArrowRight className="ml-auto h-4 w-4 text-brand" aria-hidden="true" />
+            </Link>
+            <p className="mt-5"><Link to={path('ai-agents')} className="inline-flex items-center gap-1.5 font-semibold text-brand underline-offset-4 hover:underline"><ArrowLeft className="h-4 w-4" aria-hidden="true" />{L.allAgents}</Link></p>
+          </div>
+          <div>
+            <h2 className="font-display text-xl font-bold text-ink">{L.sameGroup}: {group.title}</h2>
+            <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+              {group.agents.filter(x => x.code !== code).map(x => { const I = agentIcons[x.icon]; return (
+                <li key={x.code}><Link to={path(`agent:${x.code}`)} className="flex items-center gap-3 rounded-xl bg-white p-3 ring-1 ring-slate-200 hover:ring-brand">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-50"><I className="h-5 w-5 text-brand" aria-hidden="true" /></span>
+                  <span className="text-[15px] font-semibold text-ink">{x.name}</span></Link></li>
+              ); })}
+              {group.agents.length === 1 && a.groups.filter(g => g !== group).flatMap(g => g.agents).slice(0, 4).map(x => { const I = agentIcons[x.icon]; return (
+                <li key={x.code}><Link to={path(`agent:${x.code}`)} className="flex items-center gap-3 rounded-xl bg-white p-3 ring-1 ring-slate-200 hover:ring-brand">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-50"><I className="h-5 w-5 text-brand" aria-hidden="true" /></span>
+                  <span className="text-[15px] font-semibold text-ink">{x.name}</span></Link></li>
+              ); })}
+            </ul>
+          </div>
+        </div>
       </Section>
       <CtaBand />
     </>

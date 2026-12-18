@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ChevronDown, Globe, Menu, X } from 'lucide-react';
-import { industryKeys, solutionKeys, alternatePath } from '../i18n/routes';
+import { agentKeys, industryKeys, solutionKeys, alternatePath } from '../i18n/routes';
+import { agentCard } from '../content/vi/agents';
+import { agentIcons } from '../pages/Agents';
 import { useLocale } from '../i18n/context';
 import { loadContent } from '../content';
 import { site } from '../config/site';
@@ -76,19 +78,35 @@ export function Header() {
           </ul>
 
           {open === 'solutions' && (
-            <div id="menu-solutions" className="absolute left-1/2 top-full mt-3 w-[760px] -translate-x-1/2 rounded-2xl border border-slate-200 bg-white p-5 shadow-xl">
-              <ul className="grid grid-cols-2 gap-1">
-                {solutionKeys.map(k => (
-                  <li key={k}>
-                    <Link to={path(`solution:${k}`)} className="flex gap-3 rounded-lg p-3 hover:bg-canvas">
-                      <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-50"><SolutionIcon k={k} className="h-7 w-7" /></span>
-                      <span><span className="block text-[14.5px] font-semibold text-ink">{c.solutions[k].name}</span>
-                        <span className="mt-0.5 line-clamp-1 block text-[13px] text-ink-muted">{c.solutions[k].product}</span></span>
-                    </Link>
-                  </li>
-                ))}
-                <li><Link to={path('solutions')} className="flex h-full items-center rounded-lg p-3 text-[14.5px] font-semibold text-brand hover:bg-canvas">{c.ui.nav.allSolutions} →</Link></li>
-              </ul>
+            <div id="menu-solutions" className="fixed left-1/2 top-[68px] mt-2 grid max-h-[calc(100vh-84px)] w-[min(1176px,calc(100vw-64px))] -translate-x-1/2 grid-cols-[3fr_2fr] gap-5 overflow-y-auto rounded-2xl border border-slate-200 bg-white p-5 shadow-xl">
+              <div>
+                <p className="flex items-center justify-between px-3 pb-1.5">
+                  <Link to={path('solutions')} className="text-xs font-bold uppercase tracking-wider text-ink-soft hover:text-brand">{c.ui.nav.solutions}</Link>
+                  <Link to={path('solutions')} className="text-[13px] font-semibold text-brand hover:underline">{c.ui.nav.allSolutions} →</Link>
+                </p>
+                <ul className="grid grid-cols-3 gap-0.5">
+                  {solutionKeys.map(k => (
+                    <li key={k}>
+                      <Link to={path(`solution:${k}`)} className="flex items-center gap-2.5 rounded-lg p-2.5 hover:bg-canvas">
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-50"><SolutionIcon k={k} className="h-6 w-6" /></span>
+                        <span className="min-w-0"><span className="block text-[14px] font-semibold leading-snug text-ink">{c.solutions[k].name}</span>
+                          <span className="line-clamp-1 block text-[12.5px] text-ink-muted">{c.solutions[k].product}</span></span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="rounded-xl bg-canvas p-3" data-testid="menu-agents">
+                <p className="flex items-center justify-between px-2 pb-1.5">
+                  <Link to={path('ai-agents')} className="text-xs font-bold uppercase tracking-wider text-ink-soft hover:text-brand">{c.agents.eyebrow}</Link>
+                  <Link to={path('ai-agents')} className="text-[13px] font-semibold text-brand hover:underline">{c.agents.detailLabels.allAgents} →</Link>
+                </p>
+                <ul className="grid grid-cols-2 gap-0.5">
+                  {agentKeys.map(k => { const ag = agentCard(c, k); const I = agentIcons[ag.icon]; return (
+                    <li key={k}><Link to={path(`agent:${k}`)} title={ag.name} className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-[13.5px] font-medium text-ink hover:bg-white"><I className="h-5 w-5 shrink-0" aria-hidden="true" /><span className="line-clamp-1">{ag.name}</span></Link></li>
+                  ); })}
+                </ul>
+              </div>
             </div>
           )}
           {open === 'industries' && (
@@ -130,6 +148,15 @@ export function Header() {
           <ul className="grid grid-cols-1 gap-0.5 sm:grid-cols-2">
             {solutionKeys.map(k => <li key={k}><Link to={path(`solution:${k}`)} className="flex items-center gap-3 rounded-lg px-2 py-2.5 text-[15px] font-medium text-ink"><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-50"><SolutionIcon k={k} className="h-6 w-6" /></span>{c.solutions[k].name}</Link></li>)}
           </ul>
+          <details className="mt-3 rounded-lg bg-canvas px-2 py-1" data-testid="mobile-menu-agents">
+            <summary className="cursor-pointer py-2 text-[15px] font-semibold text-ink">{c.agents.eyebrow} ({agentKeys.length})</summary>
+            <ul className="pb-2">
+              {agentKeys.map(k => { const ag = agentCard(c, k); const I = agentIcons[ag.icon]; return (
+                <li key={k}><Link to={path(`agent:${k}`)} className="flex items-center gap-2.5 rounded-lg px-1 py-2 text-[15px] text-ink"><I className="h-4 w-4 shrink-0 text-brand" aria-hidden="true" />{ag.name}</Link></li>
+              ); })}
+              <li><Link to={path('ai-agents')} className="block px-1 py-2 text-[15px] font-semibold text-brand">{c.agents.detailLabels.allAgents} →</Link></li>
+            </ul>
+          </details>
           <p className="px-2 pb-1 pt-5 text-xs font-semibold uppercase tracking-wider text-ink-soft">{c.ui.nav.industries}</p>
           <ul>{industryKeys.map(k => <li key={k}><Link to={path(`industry:${k}`)} className="block rounded-lg px-2 py-2.5 text-[15px] font-medium text-ink">{c.industries[k].name}</Link></li>)}</ul>
           {site.appUrl && <ul className="mt-4 border-t border-slate-200 pt-4"><li><a href={site.appUrl} className="block rounded-lg px-2 py-2.5 text-[15px] font-medium text-ink">{c.ui.nav.signIn}</a></li></ul>}

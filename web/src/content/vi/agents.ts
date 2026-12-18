@@ -2,9 +2,12 @@
 // Nguồn: tài liệu ERP docs/02-modules-and-flows (Pilot S1–S7, agent tổng hợp), docs/09-ai-os-architecture (pilot mua hàng),
 // mã nguồn AiModels.cs / LlmClient.cs (nhà cung cấp). Agent được cài ở trạng thái NHÁP; doanh nghiệp xem lại rồi mới kích hoạt.
 
+import type { AgentCode } from '../../i18n/routes';
+import { agentDetailLabels, agentDetails, type AgentDetail, type AgentDetailLabels } from './agentDetails';
+
 export type AgentLevel = 'observe' | 'recommend' | 'propose' | 'execute';
 export type AgentIcon = 'intel' | 'profit' | 'field' | 'bim' | 'benchmark' | 'carbon' | 'tender' | 'contract' | 'material' | 'budget' | 'purchase' | 'supplier' | 'cash';
-export interface AgentCard { code: string; icon: AgentIcon; name: string; trigger: string; does: string[]; never: string; level: AgentLevel }
+export interface AgentCard { code: AgentCode; icon: AgentIcon; name: string; trigger: string; does: string[]; never: string; level: AgentLevel }
 export interface AgentGroup { title: string; lead: string; agents: AgentCard[] }
 export interface Provider { name: string; models: string; how: string; note?: string }
 
@@ -22,7 +25,11 @@ export interface AgentsContent {
   backToAi: string;
   banner: { title: string; text: string; cta: string };
   faqTitle: string; faq: { q: string; a: string }[];
+  detailLabels: AgentDetailLabels; details: Record<AgentCode, AgentDetail>;
 }
+
+/** Looks up an agent card by its code in a locale's agents content. */
+export const agentCard = (c: { agents: AgentsContent }, code: AgentCode): AgentCard => c.agents.groups.flatMap(g => g.agents).find(a => a.code === code)!;
 
 export const agents: AgentsContent = {
   metaTitle: 'AI Agent trong ConBase – 13 agent cho dự án, mua hàng, tài chính, đấu thầu | ConBase',
@@ -48,7 +55,7 @@ export const agents: AgentsContent = {
     { title: 'Điều hành & dự án', lead: 'Giúp ban giám đốc và giám đốc dự án thấy sớm vấn đề.', agents: [
       { code: 'UNIFIED_INTELLIGENCE_AGENT', icon: 'intel', name: 'Agent tổng hợp điều hành', trigger: 'Khi một dự án tăng mức rủi ro, hoặc khi được hỏi.', does: ['Tóm tắt tổng quan dự án và rủi ro của danh mục dự án', 'Chuyển việc chi tiết cho agent chuyên trách phù hợp'], never: 'Chỉ có quyền xem; chạy bằng quyền của người yêu cầu.', level: 'observe' },
       { code: 'PROFIT_PROTECTION_AGENT', icon: 'profit', name: 'Agent bảo vệ lợi nhuận', trigger: 'Khi phát hiện bất thường chi phí mức trung bình hoặc cao.', does: ['Giải thích bất thường dựa trên dữ liệu chi phí, ngân sách', 'Gợi ý hướng xử lý cho người phụ trách'], never: 'Không sửa ngân sách, không tạo hay hủy chứng từ.', level: 'recommend' },
-      { code: 'FIELD_AGENT', icon: 'field', name: 'Agent hiện trường', trigger: 'Khi có sự cố hiện trường mức cao / nghiêm trọng.', does: ['Theo dõi và tóm tắt sự cố cho giám đốc dự án'], never: 'Không đóng sự cố, không thay đổi dữ liệu hiện trường.', level: 'observe' },
+      { code: 'FIELD_AGENT', icon: 'field', name: 'Agent hiện trường', trigger: 'Khi có vấn đề hiện trường mới được ghi nhận.', does: ['Nhận định mức ưu tiên của vấn đề', 'Nhắc các vấn đề / NCR liên quan còn mở, nhật ký hoặc ảnh còn thiếu'], never: 'Không đóng sự cố, không thay đổi dữ liệu hiện trường.', level: 'observe' },
       { code: 'DIGITAL_TWIN_AGENT', icon: 'bim', name: 'Agent mô hình BIM', trigger: 'Khi một phiên bản mô hình IFC xử lý xong.', does: ['Kiểm tra “sức khỏe” mô hình, liên kết bị mất kèm gợi ý', 'Đối chiếu tiến độ 4D, chi phí 5D, khối lượng'], never: 'Không tạo hay gán lại liên kết, không xác nhận khối lượng, chất lượng hay nghiệm thu.', level: 'observe' },
       { code: 'BENCHMARK_AGENT', icon: 'benchmark', name: 'Agent so sánh hiệu quả dự án', trigger: 'Khi bộ chỉ số so sánh được tính lại.', does: ['Cho biết dự án đứng ở đâu so với các dự án tương tự', 'Xếp hạng, rủi ro chi phí, đánh giá nhà cung cấp'], never: 'Không sửa số liệu; kết quả theo đúng quyền của người hỏi.', level: 'observe' },
       { code: 'SUSTAINABILITY_AGENT', icon: 'carbon', name: 'Agent phát thải carbon', trigger: 'Khi số liệu phát thải được tính.', does: ['Tóm tắt phát thải, bất thường, hệ số còn thiếu', 'So sánh phương án vật liệu; luôn nêu giả định và mức đầy đủ dữ liệu'], never: 'Không tạo hệ số, không xác minh số liệu, không tuyên bố đạt chứng nhận xanh.', level: 'observe' },
@@ -61,7 +68,7 @@ export const agents: AgentsContent = {
       { code: 'MATERIAL_AGENT', icon: 'material', name: 'Agent vật tư', trigger: 'Khi tồn kho xuống dưới định mức.', does: ['Lập danh sách vật tư thiếu và số lượng cần mua đến mức đặt hàng lại'], never: 'Chỉ đọc tồn kho và danh mục vật tư.', level: 'observe' },
       { code: 'FINANCE_AGENT', icon: 'budget', name: 'Agent ngân sách', trigger: 'Bước tiếp theo của quy trình bổ sung tồn kho.', does: ['Ước tính giá trị cần mua và kiểm tra còn trong ngân sách dự án hay không'], never: 'Không sửa ngân sách, không duyệt chi.', level: 'observe' },
       { code: 'PROCUREMENT_AGENT', icon: 'purchase', name: 'Agent mua hàng', trigger: 'Khi đã có danh sách thiếu và kết quả kiểm tra ngân sách.', does: ['Tạo đề nghị mua hàng NHÁP', 'Vượt ngân sách thì luôn chuyển người duyệt'], never: 'Không gửi duyệt, không đặt hàng, không thanh toán.', level: 'propose' },
-      { code: 'SUPPLIER_AGENT', icon: 'supplier', name: 'Agent nhà cung cấp', trigger: 'Khi một đề nghị mua được gửi.', does: ['Gợi ý nhà cung cấp từ lịch sử giá và đánh giá, gửi cho người lập đề nghị'], never: 'Không ghi chứng từ, không liên hệ nhà cung cấp.', level: 'recommend' },
+      { code: 'SUPPLIER_AGENT', icon: 'supplier', name: 'Agent nhà cung cấp', trigger: 'Khi một đề nghị mua được gửi.', does: ['So sánh đơn giá ước tính với lịch sử giá và nhà cung cấp đã đăng ký', 'Chỉ gửi khuyến nghị cho người lập đề nghị khi có phát hiện cụ thể'], never: 'Không sửa đề nghị mua, không liên hệ nhà cung cấp, không tiết lộ báo giá của nhà cung cấp này cho nhà cung cấp khác.', level: 'recommend' },
     ] },
     { title: 'Tài chính', lead: 'Cảnh báo sớm về tiền, không bao giờ động vào tiền.', agents: [
       { code: 'FINANCING_AGENT', icon: 'cash', name: 'Agent dòng tiền', trigger: 'Khi dự báo dòng tiền cho thấy thiếu hụt.', does: ['Tóm tắt dòng tiền, vốn lưu động', 'Gợi ý thứ tự ưu tiên thanh toán'], never: 'Không vay vốn, không cam kết tín dụng, không chuyển tiền.', level: 'observe' },
@@ -120,4 +127,6 @@ export const agents: AgentsContent = {
     { q: 'AI Agent có tự đặt hàng hay chuyển tiền không?', a: 'Không. Mức cao nhất chỉ cho phép tạo chứng từ NHÁP trong giới hạn đã đặt; gửi duyệt, phê duyệt, đặt hàng và thanh toán vẫn do con người thực hiện.' },
     { q: 'Chi phí AI được kiểm soát thế nào?', a: 'Doanh nghiệp đặt giới hạn token và chi phí theo tháng; mỗi agent có giới hạn số lần chạy mỗi giờ; báo cáo chi phí theo agent và theo mô hình.' },
   ],
+  detailLabels: agentDetailLabels,
+  details: agentDetails,
 };

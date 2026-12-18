@@ -365,6 +365,22 @@ await run('growth', async () => {
   const agentLd = await page.locator('script[type="application/ld+json"]').innerText();
   record('growth', 'AI agents page: 13 agents, OpenAI/Anthropic/Gemini providers, breadcrumb under AI, FAQ JSON-LD',
     agentCards === 13 && ['OpenAI', 'Anthropic', 'Gemini'].every(x => provText.includes(x)) && agentCrumbs.length === 4 && agentLd.includes('FAQPage'), `${agentCards} agents; ${agentCrumbs.join(' > ')}`);
+  const detailLinks = await page.locator('[data-testid=agent-detail-link]').count();
+  await page.locator('[data-testid=agent-detail-link]').nth(7).click();
+  await page.waitForURL('**/ai-agent/agent-hop-dong');
+  const neverTxt = await page.locator('[data-testid=agent-never]').innerText();
+  const relHref = await page.locator('[data-testid=agent-related]').getAttribute('href');
+  const dCrumbs = await page.locator('nav[aria-label="Trang chủ"] li').allInnerTexts();
+  record('growth', 'each AI agent has its own page: card link → detail with limits, related module, 5-level breadcrumb',
+    detailLinks === 13 && neverTxt.includes('Không duyệt') && relHref === '/vi/giai-phap/quan-ly-hop-dong' && dCrumbs.length === 5, `${detailLinks} links; ${dCrumbs.join(' > ')}; ${relHref}`);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(BASE + '/vi', { waitUntil: 'networkidle' });
+  await page.getByRole('button', { name: 'Giải pháp' }).click();
+  const menuAgents = await page.locator('[data-testid=menu-agents] li a').count();
+  await page.locator('[data-testid=menu-agents] li a', { hasText: 'Agent dòng tiền' }).click();
+  await page.waitForURL('**/agent-dong-tien');
+  const h1 = await page.locator('h1', { hasText: 'Agent dòng tiền' }).innerText({ timeout: 10000 }).catch(() => page.locator('h1').innerText());
+  record('growth', 'Solutions menu lists the 13 AI agents and opens an agent page', menuAgents === 13 && h1.includes('Agent dòng tiền'), `${menuAgents} links; h1 ${h1}`);
   await page.goto(BASE + '/vi/giai-phap/ai', { waitUntil: 'networkidle' });
   const bannerHref = await page.locator('[data-testid=ai-agents-banner] a').getAttribute('href');
   record('growth', 'AI module page links to the agents page', bannerHref === '/vi/giai-phap/ai/ai-agent', bannerHref);
@@ -401,7 +417,7 @@ await run('growth', async () => {
 
 // 4. Responsive: no horizontal overflow, mobile menu & CTA bar.
 await run('responsive', async () => {
-  const pagesToCheck = ['/vi', '/en/solutions/estimation', '/vi/nganh-nghe/tong-thau-xay-dung', '/vi/dang-ky-tu-van', '/en/insights/construction-cost-control-wbs-cbs', '/vi/gioi-thieu', '/vi/bang-gia', '/en/pricing', '/vi/bang-gia/nhan-bao-gia', '/vi/so-sanh/conbase-va-excel', '/en/resources', '/vi/giai-phap/quan-ly-cong-viec', '/vi/nen-tang/bao-mat-he-thong', '/en/platform/technology-architecture', '/vi/giai-phap/ai/ai-agent', '/vi/giai-phap/tai-san-thiet-bi'];
+  const pagesToCheck = ['/vi', '/en/solutions/estimation', '/vi/nganh-nghe/tong-thau-xay-dung', '/vi/dang-ky-tu-van', '/en/insights/construction-cost-control-wbs-cbs', '/vi/gioi-thieu', '/vi/bang-gia', '/en/pricing', '/vi/bang-gia/nhan-bao-gia', '/vi/so-sanh/conbase-va-excel', '/en/resources', '/vi/giai-phap/quan-ly-cong-viec', '/vi/nen-tang/bao-mat-he-thong', '/en/platform/technology-architecture', '/vi/giai-phap/ai/ai-agent', '/vi/giai-phap/tai-san-thiet-bi', '/vi/giai-phap/ai/ai-agent/agent-dau-thau'];
   for (const [w, h] of [[360, 780], [390, 844], [768, 1024], [1024, 768], [1440, 900], [1920, 1080]]) {
     const ctx = await browser.newContext({ viewport: { width: w, height: h } });
     const page = await ctx.newPage();
@@ -430,7 +446,7 @@ await run('responsive', async () => {
 await run('a11y', async () => {
   const a11yCtx = await browser.newContext();
   const page = await a11yCtx.newPage();
-  for (const p of ['/vi', '/en', '/vi/giai-phap/quan-ly-chi-phi', '/en/industries/mep-contractors', '/vi/dang-ky-tu-van', '/en/book-a-demo', '/vi/kien-thuc/chuan-hoa-du-toan-dinh-muc-don-gia', '/en/about', '/vi/chinh-sach-bao-mat', '/en/insights', '/vi/bang-gia', '/en/pricing', '/vi/bang-gia/nhan-bao-gia', '/vi/so-sanh/conbase-va-excel', '/en/compare/conbase-vs-spreadsheets', '/vi/tai-lieu', '/en/resources', '/vi/giai-phap/quan-ly-cong-viec', '/en/solutions/task-management', '/vi/nen-tang/bao-mat-he-thong', '/en/platform/security', '/vi/nen-tang/kien-truc-cong-nghe', '/en/platform/technology-architecture', '/vi/giai-phap/ai/ai-agent', '/en/solutions/ai/ai-agents', '/vi/giai-phap/tai-san-thiet-bi', '/en/solutions/assets-equipment']) {
+  for (const p of ['/vi', '/en', '/vi/giai-phap/quan-ly-chi-phi', '/en/industries/mep-contractors', '/vi/dang-ky-tu-van', '/en/book-a-demo', '/vi/kien-thuc/chuan-hoa-du-toan-dinh-muc-don-gia', '/en/about', '/vi/chinh-sach-bao-mat', '/en/insights', '/vi/bang-gia', '/en/pricing', '/vi/bang-gia/nhan-bao-gia', '/vi/so-sanh/conbase-va-excel', '/en/compare/conbase-vs-spreadsheets', '/vi/tai-lieu', '/en/resources', '/vi/giai-phap/quan-ly-cong-viec', '/en/solutions/task-management', '/vi/nen-tang/bao-mat-he-thong', '/en/platform/security', '/vi/nen-tang/kien-truc-cong-nghe', '/en/platform/technology-architecture', '/vi/giai-phap/ai/ai-agent', '/en/solutions/ai/ai-agents', '/vi/giai-phap/tai-san-thiet-bi', '/en/solutions/assets-equipment', '/vi/giai-phap/ai/ai-agent/agent-hop-dong', '/en/solutions/ai/ai-agents/cash-flow-agent']) {
     await page.goto(BASE + p, { waitUntil: 'networkidle' });
     const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
     const serious = r.violations.filter(v => v.impact === 'serious' || v.impact === 'critical');

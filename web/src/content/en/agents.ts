@@ -1,6 +1,7 @@
 // "AI Agents" page – same scope and facts as content/vi/agents.ts.
 import type { AgentsContent } from '../vi/agents';
 
+import { agentDetailLabels, agentDetails } from './agentDetails';
 export const agents: AgentsContent = {
   metaTitle: 'AI Agents in ConBase – 13 agents for projects, procurement, finance and bidding | ConBase',
   metaDescription: 'The 13 ConBase AI agent templates in detail: executive summary, profit protection, field, BIM, bidding, contracts, materials, procurement, suppliers, cash flow and carbon. Powered by AI APIs from OpenAI, Anthropic (Claude), Azure OpenAI and Google Gemini.',
@@ -25,7 +26,7 @@ export const agents: AgentsContent = {
     { title: 'Management & projects', lead: 'Help the board and project directors see problems early.', agents: [
       { code: 'UNIFIED_INTELLIGENCE_AGENT', icon: 'intel', name: 'Executive summary agent', trigger: 'When a project’s risk level rises, or on request.', does: ['Summarises the project overview and portfolio risk', 'Hands detailed work to the right specialist agent'], never: 'View-only; runs with the requester’s permissions.', level: 'observe' },
       { code: 'PROFIT_PROTECTION_AGENT', icon: 'profit', name: 'Profit protection agent', trigger: 'When a medium or high cost anomaly is detected.', does: ['Explains the anomaly from cost and budget data', 'Suggests next steps to the person in charge'], never: 'Does not change budgets or create / cancel documents.', level: 'recommend' },
-      { code: 'FIELD_AGENT', icon: 'field', name: 'Field agent', trigger: 'When a high / critical site issue is raised.', does: ['Follows and summarises the issue for the project director'], never: 'Does not close issues or change site data.', level: 'observe' },
+      { code: 'FIELD_AGENT', icon: 'field', name: 'Field agent', trigger: 'When a new site issue is recorded.', does: ['Assesses the priority of the issue', 'Flags related open issues / NCRs and missing diary entries or photos'], never: 'Does not close issues or change site data.', level: 'observe' },
       { code: 'DIGITAL_TWIN_AGENT', icon: 'bim', name: 'BIM model agent', trigger: 'When an IFC model version finishes processing.', does: ['Checks model “health” and broken links with suggestions', 'Cross-checks 4D progress, 5D cost and quantities'], never: 'Does not create or re-map links, confirm quantities, quality or acceptance.', level: 'observe' },
       { code: 'BENCHMARK_AGENT', icon: 'benchmark', name: 'Project benchmark agent', trigger: 'When the benchmark data set is recalculated.', does: ['Shows where a project stands against similar projects', 'Rankings, cost risk, supplier ratings'], never: 'Does not change figures; results follow the requester’s permissions.', level: 'observe' },
       { code: 'SUSTAINABILITY_AGENT', icon: 'carbon', name: 'Carbon emissions agent', trigger: 'When emissions are calculated.', does: ['Summarises emissions, anomalies and missing factors', 'Compares material options; always states assumptions and data completeness'], never: 'Does not create factors, verify data or claim green certification.', level: 'observe' },
@@ -38,7 +39,7 @@ export const agents: AgentsContent = {
       { code: 'MATERIAL_AGENT', icon: 'material', name: 'Materials agent', trigger: 'When stock falls below the minimum level.', does: ['Lists short materials and the quantity needed to reach the reorder level'], never: 'Reads stock and the material catalogue only.', level: 'observe' },
       { code: 'FINANCE_AGENT', icon: 'budget', name: 'Budget agent', trigger: 'Next step of the replenishment workflow.', does: ['Estimates the purchase value and checks it against the project budget'], never: 'Does not change budgets or approve spending.', level: 'observe' },
       { code: 'PROCUREMENT_AGENT', icon: 'purchase', name: 'Procurement agent', trigger: 'Once the shortage list and budget check are ready.', does: ['Creates a DRAFT purchase request', 'Always routes to an approver when over budget'], never: 'Never submits for approval, places orders or pays.', level: 'propose' },
-      { code: 'SUPPLIER_AGENT', icon: 'supplier', name: 'Supplier agent', trigger: 'When a purchase request is submitted.', does: ['Suggests suppliers from price history and ratings to the requester'], never: 'Writes no documents and never contacts suppliers.', level: 'recommend' },
+      { code: 'SUPPLIER_AGENT', icon: 'supplier', name: 'Supplier agent', trigger: 'When a purchase request is submitted.', does: ['Compares estimated unit prices with price history and registered suppliers', 'Notifies the requester only when there is a concrete finding'], never: 'Does not edit the request, never contacts suppliers, never reveals one supplier’s quote to another.', level: 'recommend' },
     ] },
     { title: 'Finance', lead: 'Early warnings about cash – never touches cash.', agents: [
       { code: 'FINANCING_AGENT', icon: 'cash', name: 'Cash flow agent', trigger: 'When the cash flow forecast shows a shortfall.', does: ['Summarises cash flow and working capital', 'Suggests a payment priority order'], never: 'Never borrows, commits credit or transfers money.', level: 'observe' },
@@ -97,4 +98,6 @@ export const agents: AgentsContent = {
     { q: 'Can an AI agent place orders or move money?', a: 'No. The highest level only allows DRAFT documents within set limits; submission, approval, ordering and payment are always done by people.' },
     { q: 'How is AI cost controlled?', a: 'Companies set monthly token and cost limits; each agent has a runs-per-hour limit; cost is reported per agent and per model.' },
   ],
+  detailLabels: agentDetailLabels,
+  details: agentDetails,
 };

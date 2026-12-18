@@ -1,4 +1,4 @@
-import { Bot, ListChecks, Truck } from 'lucide-react';
+import { BrandGlyph } from './brandGlyphs';
 import type { SolutionKey } from '../i18n/routes';
 
 /**
@@ -6,8 +6,8 @@ import type { SolutionKey } from '../i18n/routes';
  * The board has 10 module icons; the website has 13 solutions:
  *  - bidding uses the board's "Thầu phụ & Nhà thầu" icon (estimation keeps "Dự toán & Đấu thầu"),
  *  - finance uses "Kiểm soát Ngân sách",
- *  - ai, work (task management) and assets have no board icon, so they fall back to outline icons in the brand colours
- *    (no new brand icon is invented).
+ *  - ai, work (task management) and assets have no board icon: they use website-drawn two-tone glyphs in the same
+ *    navy + orange outline style (see brandGlyphs.tsx).
  */
 const brandIcons: Partial<Record<SolutionKey, string>> = {
   project: 'project', estimation: 'estimation', procurement: 'procurement', construction: 'construction',
@@ -19,7 +19,5 @@ export function SolutionIcon({ k, className = 'h-6 w-6' }: { k: SolutionKey; cla
   if (file) {
     return <img src={`/images/branding/modules/${file}.webp`} width={48} height={48} alt="" aria-hidden="true" loading="lazy" decoding="async" className={`object-contain ${className}`} />;
   }
-  if (k === 'assets') return <Truck className={`text-brand ${className}`} strokeWidth={1.6} aria-hidden="true" />;
-  if (k === 'work') return <ListChecks className={`text-brand ${className}`} strokeWidth={1.6} aria-hidden="true" />;
-  return <Bot className={`text-brand ${className}`} strokeWidth={1.6} aria-hidden="true" />;
+  return <BrandGlyph name={k === 'assets' ? 'assets' : k === 'work' ? 'work' : 'ai'} className={className} />;
 }

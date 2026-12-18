@@ -1,6 +1,6 @@
 {
   "base": "http://localhost:4173",
-  "at": "2026-12-18T11:56:50.078Z",
+  "at": "2026-12-18T12:39:10.534Z",
   "browser": "Chromium (Playwright)",
   "results": [
     {
@@ -198,6 +198,162 @@
     {
       "suite": "pages",
       "name": "/en/solutions/ai/ai-agents",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/vi/giai-phap/ai/ai-agent/agent-tong-hop-dieu-hanh",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/solutions/ai/ai-agents/executive-summary-agent",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/vi/giai-phap/ai/ai-agent/agent-bao-ve-loi-nhuan",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/solutions/ai/ai-agents/profit-protection-agent",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/vi/giai-phap/ai/ai-agent/agent-hien-truong",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/solutions/ai/ai-agents/field-agent",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/vi/giai-phap/ai/ai-agent/agent-mo-hinh-bim",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/solutions/ai/ai-agents/bim-model-agent",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/vi/giai-phap/ai/ai-agent/agent-so-sanh-hieu-qua-du-an",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/solutions/ai/ai-agents/project-benchmark-agent",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/vi/giai-phap/ai/ai-agent/agent-phat-thai-carbon",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/solutions/ai/ai-agents/carbon-emissions-agent",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/vi/giai-phap/ai/ai-agent/agent-dau-thau",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/solutions/ai/ai-agents/bidding-agent",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/vi/giai-phap/ai/ai-agent/agent-hop-dong",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/solutions/ai/ai-agents/contract-agent",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/vi/giai-phap/ai/ai-agent/agent-vat-tu",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/solutions/ai/ai-agents/materials-agent",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/vi/giai-phap/ai/ai-agent/agent-ngan-sach",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/solutions/ai/ai-agents/budget-agent",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/vi/giai-phap/ai/ai-agent/agent-mua-hang",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/solutions/ai/ai-agents/procurement-agent",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/vi/giai-phap/ai/ai-agent/agent-nha-cung-cap",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/solutions/ai/ai-agents/supplier-agent",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/vi/giai-phap/ai/ai-agent/agent-dong-tien",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/solutions/ai/ai-agents/cash-flow-agent",
       "ok": true,
       "detail": ""
     },
@@ -1691,7 +1847,7 @@
     },
     {
       "suite": "links",
-      "name": "556 unique internal links return 200",
+      "name": "582 unique internal links return 200",
       "ok": true,
       "detail": ""
     },
@@ -1765,7 +1921,7 @@
       "suite": "form",
       "name": "consultation submitted → thank-you page with lead code",
       "ok": true,
-      "detail": "LD-2026-000139"
+      "detail": "LD-2026-000175"
     },
     {
       "suite": "form",
@@ -1777,7 +1933,7 @@
       "suite": "form",
       "name": "demo booking (EN) submitted",
       "ok": true,
-      "detail": "LD-2026-000140"
+      "detail": "LD-2026-000176"
     },
     {
       "suite": "pricing",
@@ -1807,7 +1963,7 @@
       "suite": "pricing",
       "name": "quote submitted → thank-you message for quote requests",
       "ok": true,
-      "detail": "LD-2026-000141"
+      "detail": "LD-2026-000177"
     },
     {
       "suite": "pricing",
@@ -1837,7 +1993,7 @@
       "suite": "pricing",
       "name": "quote lead stored with package, legal entities and source \"Pricing Page\"",
       "ok": true,
-      "detail": "LD-2026-000141 · Báo giá E2E Kiểm thử 1797594882403 Báo giá Trạng thái Mới Đã liên hệ Đủ điều kiện Đã hẹn demo Đã gửi đề xuất Đàm phán Thành công Thất bại Người phụ trách — Chưa giao — Administrator Loại yêu cầu Báo giá Điểm ưu tiên 80/100 (Ưu tiên cao) Gói quan tâm ENTERPRISE Số pháp nhân 2-3 Nguồn lead Pricing Page Doanh nghiệp Tổng công ty Demo E2E Chức vụ Giám đốc tài chính Điện thoại 0901 234"
+      "detail": "LD-2026-000177 · Báo giá E2E Kiểm thử 1797597419824 Báo giá Trạng thái Mới Đã liên hệ Đủ điều kiện Đã hẹn demo Đã gửi đề xuất Đàm phán Thành công Thất bại Người phụ trách — Chưa giao — Administrator Loại yêu cầu Báo giá Điểm ưu tiên 80/100 (Ưu tiên cao) Gói quan tâm ENTERPRISE Số pháp nhân 2-3 Nguồn lead Pricing Page Doanh nghiệp Tổng công ty Demo E2E Chức vụ Giám đốc tài chính Điện thoại 0901 234"
     },
     {
       "suite": "security",
@@ -1855,7 +2011,7 @@
       "suite": "growth",
       "name": "callback: name + phone submitted → request code shown inline",
       "ok": true,
-      "detail": "LD-2026-000142"
+      "detail": "LD-2026-000178"
     },
     {
       "suite": "growth",
@@ -1949,6 +2105,18 @@
     },
     {
       "suite": "growth",
+      "name": "each AI agent has its own page: card link → detail with limits, related module, 5-level breadcrumb",
+      "ok": true,
+      "detail": "13 links; Trang chủ > Giải pháp > Trí tuệ nhân tạo > AI Agent > Agent hợp đồng; /vi/giai-phap/quan-ly-hop-dong"
+    },
+    {
+      "suite": "growth",
+      "name": "Solutions menu lists the 13 AI agents and opens an agent page",
+      "ok": true,
+      "detail": "13 links; h1 Agent dòng tiền"
+    },
+    {
+      "suite": "growth",
       "name": "AI module page links to the agents page",
       "ok": true,
       "detail": "/vi/giai-phap/ai/ai-agent"
@@ -1991,7 +2159,7 @@
     },
     {
       "suite": "responsive",
-      "name": "360×780: no horizontal overflow on 16 pages",
+      "name": "360×780: no horizontal overflow on 17 pages",
       "ok": true,
       "detail": ""
     },
@@ -2003,7 +2171,7 @@
     },
     {
       "suite": "responsive",
-      "name": "390×844: no horizontal overflow on 16 pages",
+      "name": "390×844: no horizontal overflow on 17 pages",
       "ok": true,
       "detail": ""
     },
@@ -2015,7 +2183,7 @@
     },
     {
       "suite": "responsive",
-      "name": "768×1024: no horizontal overflow on 16 pages",
+      "name": "768×1024: no horizontal overflow on 17 pages",
       "ok": true,
       "detail": ""
     },
@@ -2027,19 +2195,19 @@
     },
     {
       "suite": "responsive",
-      "name": "1024×768: no horizontal overflow on 16 pages",
+      "name": "1024×768: no horizontal overflow on 17 pages",
       "ok": true,
       "detail": ""
     },
     {
       "suite": "responsive",
-      "name": "1440×900: no horizontal overflow on 16 pages",
+      "name": "1440×900: no horizontal overflow on 17 pages",
       "ok": true,
       "detail": ""
     },
     {
       "suite": "responsive",
-      "name": "1920×1080: no horizontal overflow on 16 pages",
+      "name": "1920×1080: no horizontal overflow on 17 pages",
       "ok": true,
       "detail": ""
     },
@@ -2207,6 +2375,18 @@
     },
     {
       "suite": "a11y",
+      "name": "/vi/giai-phap/ai/ai-agent/agent-hop-dong: no serious/critical WCAG violations",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "a11y",
+      "name": "/en/solutions/ai/ai-agents/cash-flow-agent: no serious/critical WCAG violations",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "a11y",
       "name": "first Tab focuses the skip link",
       "ok": true,
       "detail": ""
@@ -2219,21 +2399,21 @@
     },
     {
       "suite": "performance",
-      "name": "/vi (Slow 4G-ish, 4× CPU): LCP 340 ms, FCP 340 ms, CLS 0",
+      "name": "/vi (Slow 4G-ish, 4× CPU): LCP 312 ms, FCP 312 ms, CLS 0",
       "ok": true,
-      "detail": "~417 KB"
+      "detail": "~434 KB"
     },
     {
       "suite": "performance",
-      "name": "/en/solutions/cost-management (Slow 4G-ish, 4× CPU): LCP 360 ms, FCP 360 ms, CLS 0",
+      "name": "/en/solutions/cost-management (Slow 4G-ish, 4× CPU): LCP 280 ms, FCP 280 ms, CLS 0",
       "ok": true,
-      "detail": "~314 KB"
+      "detail": "~329 KB"
     },
     {
       "suite": "performance",
-      "name": "/vi/kien-thuc/erp-xay-dung-la-gi (Slow 4G-ish, 4× CPU): LCP 948 ms, FCP 300 ms, CLS 0",
+      "name": "/vi/kien-thuc/erp-xay-dung-la-gi (Slow 4G-ish, 4× CPU): LCP 976 ms, FCP 300 ms, CLS 0",
       "ok": true,
-      "detail": "~439 KB"
+      "detail": "~456 KB"
     },
     {
       "suite": "security",
@@ -2249,13 +2429,13 @@
     },
     {
       "suite": "seo",
-      "name": "sitemap.xml lists 278 URLs with hreflang alternates",
+      "name": "sitemap.xml lists 304 URLs with hreflang alternates",
       "ok": true,
       "detail": ""
     },
     {
       "suite": "security",
-      "name": "no secrets / connection strings in 394 built files",
+      "name": "no secrets / connection strings in 420 built files",
       "ok": true,
       "detail": ""
     },
