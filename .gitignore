@@ -1,0 +1,15 @@
+node_modules/
+dist/
+dist-ssr/
+web/e2e/results/
+.env
+.env.*
+!.env.example
+bin/
+obj/
+.mail-pickup/
+*.user
+.vs/
+TestResults/
+appsettings.Production.json
+appsettings.*.local.json

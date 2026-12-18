@@ -1,0 +1,27 @@
+/**
+ * Registry of the REAL product screenshots captured from the ConBase ERP (scripts/capture-screenshots.cjs).
+ * Desktop: 1600×1000 (+ "-800" variant 800×500). Mobile: 780×1688.
+ */
+export const shotFiles = {
+  dashboard: 'dashboard/conbase-dashboard', executive360: 'dashboard/conbase-executive-360', apps: 'dashboard/conbase-apps',
+  opportunities: 'bidding/conbase-opportunities', tenderPackages: 'bidding/conbase-tender-packages', tenderDetail: 'bidding/conbase-tender-detail', bidResults: 'bidding/conbase-bid-results',
+  estimate: 'estimate/conbase-estimate', estimateDossier: 'estimate/conbase-estimate-dossier', estimateCompare: 'estimate/conbase-estimate-compare',
+  normLibrary: 'estimate/conbase-norm-library', priceLibrary: 'estimate/conbase-price-library', estimateBoq: 'estimate/conbase-estimate-boq', unitPriceAnalysis: 'estimate/conbase-unit-price-analysis',
+  projects: 'project/conbase-project-management', projectOverview: 'project/conbase-project-overview', wbsProgress: 'project/conbase-wbs-progress', project360: 'project/conbase-project-360',
+  field: 'construction/conbase-construction', siteDiary: 'construction/conbase-site-diary', quality: 'construction/conbase-quality', subcontract: 'construction/conbase-subcontract-packages',
+  acceptance: 'construction/conbase-acceptance', equipment: 'construction/conbase-equipment',
+  purchaseRequests: 'procurement/conbase-procurement', rfq: 'procurement/conbase-rfq', purchaseOrder: 'procurement/conbase-purchase-order', purchasePlan: 'procurement/conbase-purchase-plan',
+  materials: 'materials/conbase-materials', warehouses: 'materials/conbase-warehouses', stockDocuments: 'materials/conbase-stock-documents', stockCount: 'materials/conbase-stock-count',
+  contracts: 'contracts/conbase-contracts', investorContracts: 'contracts/conbase-investor-contracts', contractDetail: 'contracts/conbase-contract-detail',
+  costControl: 'cost-management/conbase-cost-control', projectLedger: 'cost-management/conbase-project-ledger', profitability: 'cost-management/conbase-profitability', costCodes: 'cost-management/conbase-cost-codes',
+  paymentClaims: 'finance/conbase-finance', paymentPlan: 'finance/conbase-payment-plan', payables: 'finance/conbase-payables', cashflow: 'finance/conbase-cashflow', projectCashflow: 'finance/conbase-project-cashflow',
+  studio: 'reports/conbase-reporting', dashboards: 'reports/conbase-dashboards', reports: 'reports/conbase-reports', benchmark: 'reports/conbase-benchmark', statements: 'reports/conbase-financial-statements',
+  aiOs: 'ai/conbase-ai', aiAssistant: 'ai/conbase-ai-assistant',
+  mobileDashboard: 'dashboard/conbase-mobile-dashboard', mobileField: 'construction/conbase-mobile-field',
+} as const;
+export type ShotId = keyof typeof shotFiles;
+
+export const isMobileShot = (id: ShotId) => id.startsWith('mobile');
+export const shotSrc = (id: ShotId, small = false) => `/images/product/${shotFiles[id]}${small && !isMobileShot(id) ? '-800' : ''}.webp`;
+export const shotSize = (id: ShotId) => (isMobileShot(id) ? { width: 780, height: 1688 } : { width: 1600, height: 1000 });
+export const shotSrcSet = (id: ShotId) => (isMobileShot(id) ? undefined : `${shotSrc(id, true)} 800w, ${shotSrc(id)} 1600w`);

@@ -1,0 +1,139 @@
+/*
+ * Captures the product screenshots used by the website from a RUNNING ConBase ERP (web + API) with DEMO data.
+ * Nothing here is mocked: every image is the real ERP screen.
+ *
+ *   ERP_WEB=http://localhost:5173 ERP_TENANT=DEMO ERP_USER=admin ERP_PASS=... node scripts/capture-screenshots.cjs
+ *
+ * Requirements: Playwright (Chromium) and ImageMagick `convert` with WebP support.
+ * Output: public/images/product/<module>/<name>.webp (1600 px wide) and <name>-800.webp (800 px wide).
+ * Ids in the manifest (project 35, BOQ 155/156, …) are the DEMO database prepared by scripts/demo-data/seed-estimate-demo.mjs
+ * on top of the ERP demo seed (database/demo/seed-demo-data.sql in the ERP repository). Adjust them for another demo database.
+ */
+const { chromium } = require('playwright');
+const { execFileSync } = require('child_process');
+const fs = require('fs');
+const path = require('path');
+
+const WEB = process.env.ERP_WEB || 'http://localhost:5173';
+const TENANT = process.env.ERP_TENANT || 'DEMO';
+const USER = process.env.ERP_USER || 'admin';
+const PASS = process.env.ERP_PASS;
+if (!PASS) { console.error('Set ERP_PASS (demo admin password).'); process.exit(1); }
+const OUT = path.join(__dirname, '..', 'public', 'images', 'product');
+const TMP = fs.mkdtempSync(path.join(require('os').tmpdir(), 'cb-shots-'));
+const only = process.argv.slice(2);
+
+/** [folder, file, route, options] */
+const SHOTS = [
+  ['dashboard', 'conbase-dashboard', '/'],
+  ['dashboard', 'conbase-executive-360', '/intelligence'],
+  ['dashboard', 'conbase-apps', '/apps'],
+  ['bidding', 'conbase-opportunities', '/crm'],
+  ['bidding', 'conbase-tender-packages', '/tenders'],
+  ['bidding', 'conbase-tender-detail', '/tenders/70'],
+  ['bidding', 'conbase-bid-results', '/tenders/results'],
+  ['estimate', 'conbase-estimate', '/boqs/155/sheet'],
+  ['estimate', 'conbase-estimate-dossier', '/estimate-files/4'],
+  ['estimate', 'conbase-estimate-compare', '/boqs/155/compare/156'],
+  ['estimate', 'conbase-norm-library', '/est-library/norm-sets/5'],
+  ['estimate', 'conbase-price-library', '/est-library/price-sets/6'],
+  ['estimate', 'conbase-estimate-boq', '/boqs/155'],
+  ['estimate', 'conbase-unit-price-analysis', '/boqs/155/sheet', { action: 'analysis' }],
+  ['project', 'conbase-project-management', '/projects'],
+  ['project', 'conbase-project-overview', '/projects/35'],
+  ['project', 'conbase-wbs-progress', '/projects/35?tab=progress'],
+  ['project', 'conbase-project-360', '/projects/35?tab=intel'],
+  ['construction', 'conbase-construction', '/projects/35?tab=field'],
+  ['construction', 'conbase-site-diary', '/projects/35?tab=diary'],
+  ['construction', 'conbase-quality', '/projects/35?tab=quality'],
+  ['construction', 'conbase-subcontract-packages', '/work-packages'],
+  ['construction', 'conbase-acceptance', '/acceptances'],
+  ['construction', 'conbase-equipment', '/equipment'],
+  ['procurement', 'conbase-procurement', '/purchase-requests'],
+  ['procurement', 'conbase-rfq', '/rfqs'],
+  ['procurement', 'conbase-purchase-order', '/purchase-orders/1'],
+  ['procurement', 'conbase-purchase-plan', '/purchase-plans'],
+  ['materials', 'conbase-materials', '/materials'],
+  ['materials', 'conbase-warehouses', '/warehouses'],
+  ['materials', 'conbase-stock-documents', '/stock-documents'],
+  ['materials', 'conbase-stock-count', '/stock-counts'],
+  ['contracts', 'conbase-contracts', '/contracts'],
+  ['contracts', 'conbase-investor-contracts', '/contracts/revenue'],
+  ['contracts', 'conbase-contract-detail', '/contracts/120'],
+  ['cost-management', 'conbase-cost-control', '/projects/35?tab=finance'],
+  ['cost-management', 'conbase-project-ledger', '/projects/35?tab=cost'],
+  ['cost-management', 'conbase-profitability', '/projects/35?tab=profit'],
+  ['cost-management', 'conbase-cost-codes', '/cost-codes'],
+  ['finance', 'conbase-finance', '/payment-claims'],
+  ['finance', 'conbase-payment-plan', '/payment-plans'],
+  ['finance', 'conbase-payables', '/payables'],
+  ['finance', 'conbase-cashflow', '/cashflow'],
+  ['finance', 'conbase-project-cashflow', '/projects/35?tab=cashflow'],
+  ['reports', 'conbase-reporting', '/studio'],
+  ['reports', 'conbase-dashboards', '/dashboards'],
+  ['reports', 'conbase-reports', '/reports'],
+  ['reports', 'conbase-benchmark', '/benchmark'],
+  ['reports', 'conbase-financial-statements', '/gl/statements'],
+  ['ai', 'conbase-ai', '/ai/os'],
+  ['ai', 'conbase-ai-assistant', '/ai'],
+  ['dashboard', 'conbase-mobile-dashboard', '/', { mobile: true }],
+  ['construction', 'conbase-mobile-field', '/projects/35?tab=field', { mobile: true }],
+];
+
+async function login(page) {
+  await page.goto(`${WEB}/login`);
+  await page.getByLabel('Mã doanh nghiệp').fill(TENANT);
+  await page.getByLabel('Tên đăng nhập').fill(USER);
+  await page.getByLabel(/^Mật khẩu\*?$/).fill(PASS);
+  await page.getByRole('button', { name: 'Đăng nhập' }).click();
+  await page.getByRole('heading', { name: 'Bảng điều khiển' }).waitFor({ timeout: 30000 });
+}
+
+async function settle(page) {
+  await page.waitForLoadState('networkidle').catch(() => {});
+  await page.waitForTimeout(1200);
+  // hide toasts / the "skip to content" link so they never appear in marketing images
+  await page.addStyleTag({ content: '[role=status][aria-live]{display:none!important}' }).catch(() => {});
+}
+
+async function runAction(page, action) {
+  if (action === 'analysis') {
+    const grid = page.getByRole('grid');
+    await grid.waitFor();
+    // row 7 = line 5 (bê tông móng); column 2 = description
+    await page.locator('[role=row][aria-rowindex="8"] [role=gridcell][aria-colindex="3"]').click();
+    await page.getByRole('button', { name: 'Phân tích đơn giá' }).click();
+    await page.getByRole('dialog').waitFor();
+    await page.waitForTimeout(1500);
+  }
+}
+
+function toWebp(png, dest, width) {
+  execFileSync('convert', [png, '-resize', `${width}x`, '-strip', '-quality', '82', '-define', 'webp:method=6', dest]);
+}
+
+(async () => {
+  const browser = await chromium.launch();
+  const desk = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2, locale: 'vi-VN' });
+  const mob = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'vi-VN' });
+  const dp = await desk.newPage(); await login(dp);
+  const mp = await mob.newPage(); await login(mp);
+  const problems = [];
+  for (const p of [dp, mp]) p.on('pageerror', e => problems.push(e.message));
+  for (const [folder, name, route, opt = {}] of SHOTS) {
+    if (only.length && !only.includes(name)) continue;
+    const page = opt.mobile ? mp : dp;
+    await page.goto(WEB + route);
+    await settle(page);
+    if (opt.action) await runAction(page, opt.action);
+    const png = path.join(TMP, `${name}.png`);
+    await page.screenshot({ path: png });
+    fs.mkdirSync(path.join(OUT, folder), { recursive: true });
+    if (opt.mobile) toWebp(png, path.join(OUT, folder, `${name}.webp`), 780);
+    else { toWebp(png, path.join(OUT, folder, `${name}.webp`), 1600); toWebp(png, path.join(OUT, folder, `${name}-800.webp`), 800); }
+    console.log(`✔ ${folder}/${name}  ←  ${route}`);
+  }
+  await browser.close();
+  fs.rmSync(TMP, { recursive: true, force: true });
+  if (problems.length) { console.error('Page errors:\n' + problems.join('\n')); process.exitCode = 1; }
+})();

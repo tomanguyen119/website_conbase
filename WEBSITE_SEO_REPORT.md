@@ -1,0 +1,59 @@
+# ConBase website – Báo cáo SEO
+
+Trạng thái kiểm tra: tự động bằng `web/e2e/run-all.mjs` (bộ `pages`, `links`, `seo`) và Lighthouse SEO = 100 trên 4 trang mẫu (xem WEBSITE_TEST_REPORT.md).
+
+## 1. Danh sách URL (60 URL được lập chỉ mục + 2 trang cảm ơn noindex)
+
+| Nhóm | Tiếng Việt | English |
+|---|---|---|
+| Trang chủ | `/vi` (và `/`, canonical `/vi`) | `/en` |
+| Giải pháp (mục lục) | `/vi/giai-phap` | `/en/solutions` |
+| 11 giải pháp | `/vi/giai-phap/{dau-thau, du-toan, quan-ly-du-an, thi-cong, mua-hang, vat-tu-kho, quan-ly-hop-dong, quan-ly-chi-phi, tai-chinh, bao-cao, ai}` | `/en/solutions/{bidding, estimation, project-management, construction, procurement, materials-warehouse, contract-management, cost-management, finance, reporting, ai}` |
+| Ngành nghề (mục lục) | `/vi/nganh-nghe` | `/en/industries` |
+| 7 ngành | `/vi/nganh-nghe/{tong-thau-xay-dung, nha-thau-thi-cong, xay-dung-dan-dung, xay-dung-cong-nghiep, ha-tang, co-dien-me, tu-van-quan-ly-du-an}` | `/en/industries/{general-contractors, construction-contractors, building-construction, industrial-construction, infrastructure, mep-contractors, consulting-project-management}` |
+| Nền tảng | `/vi/nen-tang` | `/en/platform` |
+| Giới thiệu | `/vi/gioi-thieu` | `/en/about` |
+| Đăng ký tư vấn | `/vi/dang-ky-tu-van` | `/en/request-consultation` |
+| Đặt lịch demo | `/vi/dat-lich-demo` | `/en/book-a-demo` |
+| Kiến thức | `/vi/kien-thuc` + 3 bài | `/en/insights` + 3 bài |
+| Chính sách bảo mật | `/vi/chinh-sach-bao-mat` | `/en/privacy-policy` |
+| Cảm ơn (noindex) | `/vi/cam-on` | `/en/thank-you` |
+
+URL dùng chữ thường, không dấu, gạch ngang, không có dấu `/` cuối (server preview chuyển hướng 301 khi có).
+
+## 2. Thẻ trong `<head>` (mọi trang, sinh lúc build)
+
+| Thẻ | Cách làm |
+|---|---|
+| `<html lang>` | `vi` hoặc `en` theo trang |
+| `<title>` | riêng từng trang và từng ngôn ngữ, chứa từ khóa chính + "ConBase" |
+| `meta description` | riêng từng trang/ngôn ngữ (kiểm tra độ dài 50–320 ký tự) |
+| `canonical` | URL tuyệt đối của chính trang (`/` → `/vi`); trang noindex không có canonical |
+| `hreflang` | `vi`, `en`, `x-default` (→ bản VI) trên mọi trang được lập chỉ mục |
+| `robots` | `index, follow, max-image-preview:large`; trang cảm ơn và 404 `noindex` |
+| Open Graph | `og:type` (website/article), `og:title`, `og:description`, `og:url`, `og:locale` (vi_VN / en_US), `og:image` = ảnh chụp thật của phân hệ (1600×1000) + `og:image:alt` |
+| Twitter | `summary_large_image` + title/description/image |
+| JSON-LD | `@graph`: **Organization** (mọi trang; `contactPoint` chỉ khi đã cấu hình email/điện thoại thật), **WebSite** + **SoftwareApplication** (trang chủ), **SoftwareApplication** (mỗi trang giải pháp), **BreadcrumbList** (mọi trang trừ trang chủ), **Article** (bài viết: headline, tác giả, ngày xuất bản, ảnh, chuyên mục) |
+
+Không khai báo `aggregateRating`, `review` hay `offers` vì không có số liệu thật.
+
+## 3. Sitemap & robots
+
+- `sitemap.xml` sinh tự động khi build (`scripts/prerender.mjs`): 60 URL, mỗi URL kèm `xhtml:link` hreflang vi/en/x-default và `lastmod`.
+- `robots.txt`: cho phép toàn bộ, chặn `/admin`, `/api/`, trang cảm ơn; trỏ tới sitemap. API còn gửi `X-Robots-Tag: noindex`; trang `/admin` có `meta robots noindex, nofollow`.
+- Domain trong sitemap/canonical lấy từ `VITE_SITE_URL` (mặc định `https://www.conbase.vn`).
+
+## 4. Nội dung & cấu trúc
+
+- Mỗi trang đúng một `<h1>`, các mục dùng `<h2>/<h3>` theo thứ tự; breadcrumb hiển thị + BreadcrumbList.
+- HTML được prerender đầy đủ (không phụ thuộc JavaScript để hiển thị nội dung).
+- Ảnh: WebP, `alt` mô tả đúng màn hình, `width/height`, `srcset` 800/1600, lazy-load ngoài màn hình đầu.
+- Liên kết nội bộ: menu, footer, thẻ phân hệ liên quan, ngành → phân hệ, bài viết → phân hệ và bài liên quan; 106 link nội bộ đều trả 200.
+- Từ khóa chính theo trang (ví dụ): "phần mềm ERP xây dựng", "phần mềm dự toán xây dựng", "quản lý chi phí công trình", "phần mềm quản lý đấu thầu", "construction ERP", "construction cost control".
+
+## 5. Việc cần làm khi đưa lên production
+
+1. Trỏ `www.conbase.vn` về hosting, bật HTTPS, chuyển hướng `conbase.vn` → `https://www.conbase.vn` (301).
+2. Khai báo website và gửi `https://www.conbase.vn/sitemap.xml` trong Google Search Console và Bing Webmaster Tools.
+3. Cấu hình GA4/GTM (biến môi trường) nếu doanh nghiệp muốn đo lường.
+4. Bổ sung bài viết mới vào `content/{vi,en}/articles.ts` + `articleKeys` – sitemap tự cập nhật khi build.

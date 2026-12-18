@@ -1,0 +1,72 @@
+export type Locale = 'vi' | 'en';
+export const locales: Locale[] = ['vi', 'en'];
+
+export const solutionKeys = ['bidding', 'estimation', 'project', 'construction', 'procurement', 'materials', 'contracts', 'cost', 'finance', 'reporting', 'ai'] as const;
+export type SolutionKey = (typeof solutionKeys)[number];
+export const industryKeys = ['general-contractor', 'contractor', 'building', 'industrial', 'infrastructure', 'mep', 'consulting'] as const;
+export type IndustryKey = (typeof industryKeys)[number];
+export const articleKeys = ['construction-erp-guide', 'cost-control-wbs-cbs', 'estimating-library'] as const;
+export type ArticleKey = (typeof articleKeys)[number];
+
+export type PageKind = 'home' | 'solutions' | 'solution' | 'industries' | 'industry' | 'platform' | 'about' | 'consultation' | 'demo'
+  | 'thanks' | 'insights' | 'article' | 'privacy';
+
+export interface PageDef { id: string; kind: PageKind; param?: string; paths: Record<Locale, string>; noindex?: boolean }
+
+const solutionSlugs: Record<SolutionKey, [string, string]> = {
+  bidding: ['dau-thau', 'bidding'], estimation: ['du-toan', 'estimation'], project: ['quan-ly-du-an', 'project-management'],
+  construction: ['thi-cong', 'construction'], procurement: ['mua-hang', 'procurement'], materials: ['vat-tu-kho', 'materials-warehouse'],
+  contracts: ['quan-ly-hop-dong', 'contract-management'], cost: ['quan-ly-chi-phi', 'cost-management'], finance: ['tai-chinh', 'finance'],
+  reporting: ['bao-cao', 'reporting'], ai: ['ai', 'ai'],
+};
+const industrySlugs: Record<IndustryKey, [string, string]> = {
+  'general-contractor': ['tong-thau-xay-dung', 'general-contractors'], contractor: ['nha-thau-thi-cong', 'construction-contractors'],
+  building: ['xay-dung-dan-dung', 'building-construction'], industrial: ['xay-dung-cong-nghiep', 'industrial-construction'],
+  infrastructure: ['ha-tang', 'infrastructure'], mep: ['co-dien-me', 'mep-contractors'], consulting: ['tu-van-quan-ly-du-an', 'consulting-project-management'],
+};
+const articleSlugs: Record<ArticleKey, [string, string]> = {
+  'construction-erp-guide': ['erp-xay-dung-la-gi', 'what-is-construction-erp'],
+  'cost-control-wbs-cbs': ['kiem-soat-chi-phi-cong-trinh-wbs-cbs', 'construction-cost-control-wbs-cbs'],
+  'estimating-library': ['chuan-hoa-du-toan-dinh-muc-don-gia', 'standardising-construction-estimating'],
+};
+
+export const pages: PageDef[] = [
+  { id: 'home', kind: 'home', paths: { vi: '/vi', en: '/en' } },
+  { id: 'solutions', kind: 'solutions', paths: { vi: '/vi/giai-phap', en: '/en/solutions' } },
+  ...solutionKeys.map(k => ({ id: `solution:${k}`, kind: 'solution' as const, param: k, paths: { vi: `/vi/giai-phap/${solutionSlugs[k][0]}`, en: `/en/solutions/${solutionSlugs[k][1]}` } })),
+  { id: 'industries', kind: 'industries', paths: { vi: '/vi/nganh-nghe', en: '/en/industries' } },
+  ...industryKeys.map(k => ({ id: `industry:${k}`, kind: 'industry' as const, param: k, paths: { vi: `/vi/nganh-nghe/${industrySlugs[k][0]}`, en: `/en/industries/${industrySlugs[k][1]}` } })),
+  { id: 'platform', kind: 'platform', paths: { vi: '/vi/nen-tang', en: '/en/platform' } },
+  { id: 'about', kind: 'about', paths: { vi: '/vi/gioi-thieu', en: '/en/about' } },
+  { id: 'consultation', kind: 'consultation', paths: { vi: '/vi/dang-ky-tu-van', en: '/en/request-consultation' } },
+  { id: 'demo', kind: 'demo', paths: { vi: '/vi/dat-lich-demo', en: '/en/book-a-demo' } },
+  { id: 'thanks', kind: 'thanks', paths: { vi: '/vi/cam-on', en: '/en/thank-you' }, noindex: true },
+  { id: 'insights', kind: 'insights', paths: { vi: '/vi/kien-thuc', en: '/en/insights' } },
+  ...articleKeys.map(k => ({ id: `article:${k}`, kind: 'article' as const, param: k, paths: { vi: `/vi/kien-thuc/${articleSlugs[k][0]}`, en: `/en/insights/${articleSlugs[k][1]}` } })),
+  { id: 'privacy', kind: 'privacy', paths: { vi: '/vi/chinh-sach-bao-mat', en: '/en/privacy-policy' } },
+];
+
+const byId = new Map(pages.map(p => [p.id, p]));
+export const pathOf = (id: string, locale: Locale): string => {
+  const p = byId.get(id);
+  if (!p) throw new Error(`Unknown page ${id}`);
+  return p.paths[locale];
+};
+export const pageById = (id: string) => byId.get(id);
+
+/** Normalises a URL path (no trailing slash, no query) and finds its page + locale. */
+export function matchPath(pathname: string): { page: PageDef; locale: Locale } | undefined {
+  const clean = pathname.replace(/\/+$/, '') || '/';
+  if (clean === '/') return { page: byId.get('home')!, locale: 'vi' };
+  for (const p of pages) for (const l of locales) if (p.paths[l] === clean) return { page: p, locale: l };
+  return undefined;
+}
+
+/** Locale of an arbitrary path (for 404 pages): /en/... → en, otherwise vi. */
+export const localeOfPath = (pathname: string): Locale => (pathname.startsWith('/en') ? 'en' : 'vi');
+
+/** The equivalent page in the other language; falls back to that language's home when there is none. */
+export const alternatePath = (pathname: string, target: Locale): string => {
+  const m = matchPath(pathname);
+  return m ? m.page.paths[target] : pathOf('home', target);
+};

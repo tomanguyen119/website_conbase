@@ -1,0 +1,107 @@
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { CalendarDays, Clock, UserRound } from 'lucide-react';
+import { articleKeys, type ArticleKey, type PageDef } from '../i18n/routes';
+import { formatDate, useLocale } from '../i18n/context';
+import { trailFor } from '../seo/head';
+import { shotSize, shotSrc, shotSrcSet } from '../content/shots';
+import type { ArticleBlock } from '../content/types';
+import { Container, Section, SectionHead } from '../components/ui';
+import { Breadcrumbs } from '../components/Breadcrumbs';
+import { PageHero } from '../components/PageHero';
+import { ShotFrame } from '../components/Shot';
+import { CtaBand } from '../components/CtaBand';
+import { SolutionCard } from './Solutions';
+
+export function ArticleCard({ k }: { k: ArticleKey }) {
+  const { c, locale, path } = useLocale();
+  const a = c.articles[k];
+  const { width, height } = shotSize(a.cover);
+  return (
+    <Link to={path(`article:${k}`)} className="group flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-card ring-1 ring-slate-200 transition hover:ring-brand/40">
+      <img src={shotSrc(a.cover, true)} srcSet={shotSrcSet(a.cover)} sizes="(min-width: 768px) 400px, 100vw" width={width} height={height} alt="" loading="lazy" decoding="async" className="aspect-[16/9] w-full object-cover object-left-top" />
+      <div className="flex flex-1 flex-col p-6">
+        <span className="text-xs font-semibold uppercase tracking-wider text-accent-700">{a.category}</span>
+        <h3 className="mt-2 font-display text-lg font-bold leading-snug text-ink group-hover:text-brand">{a.title}</h3>
+        <p className="mt-2 line-clamp-3 flex-1 text-[14.5px] leading-relaxed text-ink-muted">{a.description}</p>
+        <p className="mt-4 text-[13px] text-ink-soft">{formatDate(a.published, locale)} · {a.readingMinutes} {c.ui.article.minutes}</p>
+      </div>
+    </Link>
+  );
+}
+
+export function InsightsIndex({ page }: { page: PageDef }) {
+  const { c, locale } = useLocale();
+  const p = c.pages.insights;
+  const [cat, setCat] = useState<string | null>(null);
+  const list = articleKeys.filter(k => !cat || c.articles[k].category === cat);
+  const count = (x: string) => articleKeys.filter(k => c.articles[k].category === x).length;
+  return (
+    <>
+      <PageHero trail={trailFor(page, locale)} eyebrow={p.eyebrow} title={p.title} lead={p.lead} />
+      <Section tone="canvas" className="!pt-12">
+        <div className="mb-8" role="group" aria-label={c.ui.article.categories}>
+          <div className="flex flex-wrap gap-2">
+            <button type="button" aria-pressed={cat === null} onClick={() => setCat(null)} className={`rounded-full px-4 py-2 text-sm font-semibold ${cat === null ? 'bg-brand text-white' : 'bg-white text-ink ring-1 ring-slate-200'}`}>{c.ui.cta.allArticles} ({articleKeys.length})</button>
+            {p.categories.map(x => (
+              <button key={x} type="button" aria-pressed={cat === x} disabled={count(x) === 0} onClick={() => setCat(x)}
+                className={`rounded-full px-4 py-2 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-50 ${cat === x ? 'bg-brand text-white' : 'bg-white text-ink ring-1 ring-slate-200'}`}>{x} ({count(x)})</button>
+            ))}
+          </div>
+        </div>
+        <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">{list.map(k => <li key={k}><ArticleCard k={k} /></li>)}</ul>
+      </Section>
+      <CtaBand />
+    </>
+  );
+}
+
+function Block({ b }: { b: ArticleBlock }) {
+  switch (b.type) {
+    case 'h2': return <h2 className="mt-12 font-display text-2xl font-bold text-ink sm:text-[28px]">{b.text}</h2>;
+    case 'h3': return <h3 className="mt-8 font-display text-xl font-bold text-ink">{b.text}</h3>;
+    case 'ul': return <ul className="mt-5 list-disc space-y-2 pl-6 text-[17px] leading-relaxed text-ink marker:text-brand">{b.items?.map(i => <li key={i}>{i}</li>)}</ul>;
+    case 'ol': return <ol className="mt-5 list-decimal space-y-2 pl-6 text-[17px] leading-relaxed text-ink marker:font-semibold marker:text-brand">{b.items?.map(i => <li key={i}>{i}</li>)}</ol>;
+    case 'quote': return <blockquote className="mt-10 border-l-4 border-accent bg-canvas px-6 py-5 font-display text-xl font-semibold leading-relaxed text-brand-800">{b.text}</blockquote>;
+    default: return <p className="mt-5 text-[17px] leading-[1.75] text-ink">{b.text}</p>;
+  }
+}
+
+export function Article({ page }: { page: PageDef }) {
+  const { c, locale } = useLocale();
+  const a = c.articles[page.param as ArticleKey];
+  const u = c.ui.article;
+  return (
+    <>
+      <article>
+        <header className="bg-gradient-to-b from-brand-50 to-white pb-10 pt-8 sm:pt-10">
+          <Container className="max-w-[860px]">
+            <Breadcrumbs trail={trailFor(page, locale)} label={c.ui.breadcrumbHome} />
+            <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-accent-700">{a.category}</p>
+            <h1 className="mt-3 font-display text-[30px] font-extrabold leading-[1.18] tracking-tight text-ink sm:text-[42px]">{a.title}</h1>
+            <p className="mt-5 text-lg leading-relaxed text-ink-muted">{a.description}</p>
+            <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink-muted">
+              <li className="inline-flex items-center gap-1.5"><UserRound className="h-4 w-4" aria-hidden="true" /><span className="sr-only">{u.by}: </span>{a.author}</li>
+              <li className="inline-flex items-center gap-1.5"><CalendarDays className="h-4 w-4" aria-hidden="true" /><span className="sr-only">{u.published}: </span><time dateTime={a.published}>{formatDate(a.published, locale)}</time></li>
+              {a.updated && <li>{u.updated}: <time dateTime={a.updated}>{formatDate(a.updated, locale)}</time></li>}
+              <li className="inline-flex items-center gap-1.5"><Clock className="h-4 w-4" aria-hidden="true" />{a.readingMinutes} {u.minutes}</li>
+            </ul>
+          </Container>
+        </header>
+        <Container className="max-w-[860px] pb-16">
+          <ShotFrame id={a.cover} priority caption sizes="(min-width: 860px) 800px, 100vw" />
+          <div className="mt-6">{a.body.map((b, i) => <Block key={i} b={b} />)}</div>
+        </Container>
+      </article>
+      <Section tone="canvas" labelledBy="h-modules">
+        <SectionHead title={u.modules} id="h-modules" />
+        <ul className="grid gap-6 md:grid-cols-3">{a.modules.map(k => <li key={k}><SolutionCard k={k} /></li>)}</ul>
+      </Section>
+      <Section labelledBy="h-related">
+        <SectionHead title={u.related} id="h-related" />
+        <ul className="grid gap-6 md:grid-cols-2">{a.related.map(k => <li key={k}><ArticleCard k={k} /></li>)}</ul>
+      </Section>
+      <CtaBand />
+    </>
+  );
+}

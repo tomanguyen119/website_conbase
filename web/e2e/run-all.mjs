@@ -1,0 +1,302 @@
+// End-to-end checks for the ConBase website. Run against a production build:
+//   npm run build && node scripts/serve.mjs &   (API on :5090, see docs/DEPLOYMENT.md)
+//   BASE=http://localhost:4173 ADMIN_EMAIL=... ADMIN_PASSWORD=... node e2e/run-all.mjs
+// Writes e2e/results/results.json + screenshots. Exit code 1 when any check fails.
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
+// CommonJS require so a globally installed Playwright (NODE_PATH) also works.
+const require = createRequire(import.meta.url);
+const { chromium } = require('playwright');
+const AxeBuilder = require('@axe-core/playwright').default;
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const out = path.join(root, 'e2e', 'results');
+fs.mkdirSync(path.join(out, 'screens'), { recursive: true });
+const BASE = process.env.BASE || 'http://localhost:4173';
+const SITE = (process.env.SITE_URL || 'https://www.conbase.vn').replace(/\/$/, '');
+const results = [];
+const record = (suite, name, ok, detail = '') => { results.push({ suite, name, ok, detail }); console.log(`${ok ? 'PASS' : 'FAIL'}  [${suite}] ${name}${detail ? ' — ' + detail : ''}`); };
+const only = process.env.ONLY ? process.env.ONLY.split(',') : null;
+const run = async (suite, fn) => { if (only && !only.includes(suite)) return; try { await fn(); } catch (e) { record(suite, 'suite crashed', false, e.stack?.split('\n').slice(0, 3).join(' | ')); } };
+
+const sitemap = fs.readFileSync(path.join(root, 'dist', 'sitemap.xml'), 'utf8');
+const sitemapPaths = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1].replace(SITE, ''));
+const allPaths = ['/', ...sitemapPaths, '/vi/cam-on', '/en/thank-you'];
+
+const browser = await chromium.launch();
+
+// 1. Every URL: status, single h1, SEO head, JSON-LD, console errors, images.
+await run('pages', async () => {
+  const ctx = await browser.newContext();
+  const page = await ctx.newPage();
+  const links = new Set();
+  for (const p of allPaths) {
+    const errors = [];
+    const onConsole = m => { if (m.type() === 'error') errors.push(m.text()); };
+    const onPageError = e => errors.push(e.message);
+    page.on('console', onConsole); page.on('pageerror', onPageError);
+    const res = await page.goto(BASE + p, { waitUntil: 'networkidle' });
+    const info = await page.evaluate(() => ({
+      lang: document.documentElement.lang, title: document.title, h1: document.querySelectorAll('h1').length,
+      desc: document.querySelector('meta[name=description]')?.getAttribute('content') || '',
+      canonical: document.querySelector('link[rel=canonical]')?.getAttribute('href') || '',
+      robots: document.querySelector('meta[name=robots]')?.getAttribute('content') || '',
+      hreflang: [...document.querySelectorAll('link[rel=alternate][hreflang]')].map(l => l.getAttribute('hreflang')),
+      og: !!document.querySelector('meta[property="og:image"]'), twitter: !!document.querySelector('meta[name="twitter:card"]'),
+      ld: [...document.querySelectorAll('script[type="application/ld+json"]')].map(s => s.textContent),
+      links: [...document.querySelectorAll('a[href]')].map(a => a.getAttribute('href')),
+      imgs: [...document.images].map(i => ({ src: i.currentSrc || i.src, alt: i.getAttribute('alt'), lazy: i.loading })),
+      bodyText: document.body.innerText,
+    }));
+    page.off('console', onConsole); page.off('pageerror', onPageError);
+    info.links.filter(h => h.startsWith('/')).forEach(h => links.add(h.split('#')[0]));
+    const noindex = info.robots.includes('noindex');
+    const problems = [];
+    if (res.status() !== 200) problems.push(`status ${res.status()}`);
+    if (info.h1 !== 1) problems.push(`${info.h1} h1`);
+    if (!info.title || info.title.length > 110) problems.push(`title length ${info.title.length}`);
+    if (info.desc.length < 50 || info.desc.length > 320) problems.push(`description length ${info.desc.length}`);
+    const expectLang = p.startsWith('/en') ? 'en' : 'vi';
+    if (info.lang !== expectLang) problems.push(`lang=${info.lang}`);
+    if (!noindex) {
+      const expectCanon = SITE + (p === '/' ? '/vi' : p);
+      if (info.canonical !== expectCanon) problems.push(`canonical ${info.canonical}`);
+      for (const h of ['vi', 'en', 'x-default']) if (!info.hreflang.includes(h)) problems.push(`missing hreflang ${h}`);
+      if (!info.og || !info.twitter) problems.push('missing OG/Twitter');
+      try { const g = info.ld.map(t => JSON.parse(t)); if (!g.length) problems.push('no JSON-LD'); } catch { problems.push('invalid JSON-LD'); }
+    }
+    if (errors.length) problems.push(`console: ${errors.join(' | ').slice(0, 200)}`);
+    const badAlt = info.imgs.filter(i => i.alt === null);
+    if (badAlt.length) problems.push(`${badAlt.length} img without alt`);
+    // no mixed language: English pages must not contain common Vietnamese UI words, and vice versa
+    if (expectLang === 'en' && /(Đăng ký tư vấn|Giải pháp|Trang chủ|Ngành nghề)/.test(info.bodyText)) problems.push('Vietnamese UI text on EN page');
+    if (expectLang === 'vi' && /(Request a Consultation|Book a Demo|Solutions|Industries)\b/.test(info.bodyText)) problems.push('English UI text on VI page');
+    record('pages', p, problems.length === 0, problems.join('; '));
+  }
+  // broken internal links
+  const broken = [];
+  for (const l of links) { const r = await page.request.get(BASE + l, { maxRedirects: 0 }); if (r.status() !== 200) broken.push(`${l} → ${r.status()}`); }
+  record('links', `${links.size} unique internal links return 200`, broken.length === 0, broken.join(', '));
+  // every product image referenced by the content exists and is WebP
+  const shots = fs.readFileSync(path.join(root, 'src', 'content', 'shots.ts'), 'utf8');
+  const files = [...shots.matchAll(/'([a-z-]+\/conbase-[a-z0-9-]+)'/g)].map(m => m[1]);
+  const missing = [];
+  for (const f of files) for (const suf of f.includes('mobile') ? [''] : ['', '-800']) {
+    const r = await page.request.get(`${BASE}/images/product/${f}${suf}.webp`);
+    if (r.status() !== 200 || !(r.headers()['content-type'] || '').includes('webp')) missing.push(f + suf);
+  }
+  record('images', `${files.length} screenshots (+800w variants) served as WebP`, missing.length === 0, missing.join(', '));
+  const r404 = await page.request.get(BASE + '/vi/khong-ton-tai');
+  record('pages', 'unknown URL returns 404 page', r404.status() === 404 && (await r404.text()).includes('noindex'));
+  await ctx.close();
+});
+
+// 2. Language switch keeps the equivalent page.
+await run('i18n', async () => {
+  const page = await browser.newPage();
+  const pairs = [['/vi', '/en'], ['/vi/giai-phap/du-toan', '/en/solutions/estimation'], ['/vi/nganh-nghe/ha-tang', '/en/industries/infrastructure'],
+    ['/vi/kien-thuc/erp-xay-dung-la-gi', '/en/insights/what-is-construction-erp'], ['/vi/dang-ky-tu-van', '/en/request-consultation'], ['/vi/gioi-thieu', '/en/about']];
+  for (const [vi, en] of pairs) {
+    await page.goto(BASE + vi, { waitUntil: 'networkidle' });
+    await page.locator('header').getByRole('link', { name: /tiếng Anh|English/i }).first().click();
+    await page.waitForURL(BASE + en);
+    await page.waitForFunction(() => document.documentElement.lang === 'en', null, { timeout: 5000 }).catch(() => {});
+    const lang1 = await page.evaluate(() => document.documentElement.lang);
+    await page.locator('header').getByRole('link', { name: /Vietnamese|tiếng Việt/i }).first().click();
+    await page.waitForURL(BASE + vi);
+    await page.waitForFunction(() => document.documentElement.lang === 'vi', null, { timeout: 5000 }).catch(() => {});
+    const lang2 = await page.evaluate(() => document.documentElement.lang);
+    record('i18n', `${vi} ⇄ ${en}`, lang1 === 'en' && lang2 === 'vi', `${lang1}/${lang2}`);
+  }
+  await page.close();
+});
+
+// 3. Lead forms: validation, submission, thank-you page, data stored, admin workflow.
+await run('form', async () => {
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const page = await ctx.newPage();
+  await page.goto(BASE + '/vi/dang-ky-tu-van?utm_source=e2e&utm_medium=test&utm_campaign=website-qa', { waitUntil: 'networkidle' });
+  await page.getByRole('button', { name: 'ĐĂNG KÝ TƯ VẤN NGAY' }).click();
+  const alert = await page.getByRole('alert').innerText();
+  const invalid = await page.locator('[aria-invalid=true]').count();
+  record('form', 'empty submit shows validation errors', alert.length > 0 && invalid >= 6, `${invalid} invalid fields`);
+  await page.fill('#f-email', 'khong-hop-le');
+  await page.fill('#f-phone', '12');
+  await page.getByRole('button', { name: 'ĐĂNG KÝ TƯ VẤN NGAY' }).click();
+  record('form', 'invalid email / phone rejected client-side', (await page.locator('#err-email').innerText()).length > 0 && (await page.locator('#err-phone').innerText()).length > 0);
+
+  const marker = 'E2E Kiểm thử ' + Date.now();
+  await page.fill('#f-fullName', marker);
+  await page.fill('#f-companyName', 'Công ty Demo E2E');
+  await page.fill('#f-jobTitle', 'Giám đốc dự án');
+  await page.fill('#f-phone', '0901 234 567');
+  await page.fill('#f-email', 'e2e@example.test');
+  await page.selectOption('#f-industry', 'CONTRACTOR');
+  await page.selectOption('#f-companySize', '51-200');
+  await page.selectOption('#f-activeProjects', '6-20');
+  await page.selectOption('#f-contactTime', 'MORNING');
+  await page.getByLabel('Dự toán').check();
+  await page.getByLabel('Quản lý chi phí').check();
+  await page.fill('#f-requirements', 'Kiểm thử tự động – vui lòng bỏ qua.');
+  await page.locator('#f-consent').check();
+  await page.waitForTimeout(2100); // the anti-bot minimum fill time
+  await page.getByRole('button', { name: 'ĐĂNG KÝ TƯ VẤN NGAY' }).click();
+  await page.waitForURL(BASE + '/vi/cam-on', { timeout: 15000 });
+  const code = await page.getByTestId('lead-code').innerText();
+  record('form', 'consultation submitted → thank-you page with lead code', /^LD-\d{4}-\d{6}$/.test(code), code);
+  await page.screenshot({ path: path.join(out, 'screens', 'thank-you.png') });
+
+  // demo booking in English, preselected module from a solution page CTA
+  await page.goto(BASE + '/en/solutions/cost-management', { waitUntil: 'networkidle' });
+  await page.locator('main').getByRole('link', { name: 'Book a Demo' }).first().click();
+  await page.waitForURL(/\/en\/book-a-demo\?module=COST/);
+  await page.waitForTimeout(300);
+  const preChecked = await page.locator('input[name=modules][value=COST]').isChecked();
+  record('form', 'solution CTA preselects the module', preChecked);
+  await page.fill('#f-fullName', marker + ' EN');
+  await page.fill('#f-companyName', 'Demo Co E2E');
+  await page.fill('#f-phone', '+84 901 234 568');
+  await page.fill('#f-email', 'e2e-en@example.test');
+  await page.selectOption('#f-industry', 'MEP');
+  await page.selectOption('#f-companySize', '1-50');
+  await page.locator('#f-consent').check();
+  await page.waitForTimeout(2100);
+  await page.getByRole('button', { name: 'BOOK A DEMO' }).click();
+  await page.waitForURL(BASE + '/en/thank-you', { timeout: 15000 });
+  const code2 = await page.getByTestId('lead-code').innerText();
+  record('form', 'demo booking (EN) submitted', /^LD-/.test(code2), code2);
+
+  // data checks through the protected admin API
+  const anon = await page.request.get(BASE + '/api/admin/leads');
+  record('security', 'lead list without login → 401', anon.status() === 401, String(anon.status()));
+  if (process.env.ADMIN_EMAIL && process.env.ADMIN_PASSWORD) {
+    const admin = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    const ap = await admin.newPage();
+    await ap.goto(BASE + '/admin');
+    await ap.fill('#a-email', process.env.ADMIN_EMAIL);
+    await ap.fill('#a-pass', process.env.ADMIN_PASSWORD);
+    await ap.getByRole('button', { name: 'Đăng nhập' }).click();
+    await ap.getByRole('button', { name: code }).click();
+    await ap.locator('aside h2', { hasText: marker }).waitFor();
+    const detail = await ap.locator('aside').innerText();
+    const okAttr = detail.includes('e2e / test / website-qa') && detail.includes('2026-12-v1') && detail.includes('COST');
+    record('form', 'lead stored with attribution (UTM, landing page, consent)', okAttr, okAttr ? '' : detail.replace(/\s+/g, ' ').slice(0, 600));
+    await ap.locator('aside select').first().selectOption('CONTACTED');
+    await ap.getByText('Mới → Đã liên hệ').waitFor();
+    await ap.fill('aside input[aria-label="Nội dung"]', 'Đã gọi điện – E2E');
+    await ap.getByRole('button', { name: 'Lưu' }).click();
+    await ap.getByText('Đã gọi điện – E2E').first().waitFor();
+    record('form', 'admin: status change + contact history recorded', true);
+    await ap.screenshot({ path: path.join(out, 'screens', 'admin.png') });
+    const robots = await ap.evaluate(() => document.querySelector('meta[name=robots]')?.getAttribute('content'));
+    record('security', '/admin is noindex', robots === 'noindex, nofollow');
+    await admin.close();
+  } else record('form', 'admin checks skipped (ADMIN_EMAIL/ADMIN_PASSWORD not set)', false);
+  await ctx.close();
+});
+
+// 4. Responsive: no horizontal overflow, mobile menu & CTA bar.
+await run('responsive', async () => {
+  const pagesToCheck = ['/vi', '/en/solutions/estimation', '/vi/nganh-nghe/tong-thau-xay-dung', '/vi/dang-ky-tu-van', '/en/insights/construction-cost-control-wbs-cbs', '/vi/gioi-thieu'];
+  for (const [w, h] of [[360, 780], [390, 844], [768, 1024], [1024, 768], [1440, 900], [1920, 1080]]) {
+    const ctx = await browser.newContext({ viewport: { width: w, height: h } });
+    const page = await ctx.newPage();
+    const over = [];
+    for (const p of pagesToCheck) {
+      await page.goto(BASE + p, { waitUntil: 'networkidle' });
+      const o = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      if (o > 0) over.push(`${p} +${o}px`);
+    }
+    await page.goto(BASE + '/vi', { waitUntil: 'networkidle' });
+    await page.screenshot({ path: path.join(out, 'screens', `home-${w}.png`) });
+    record('responsive', `${w}×${h}: no horizontal overflow on ${pagesToCheck.length} pages`, over.length === 0, over.join(', '));
+    if (w < 1024) {
+      await page.getByRole('button', { name: 'Mở menu' }).click();
+      const visible = await page.locator('#mobile-menu').isVisible();
+      await page.locator('#mobile-menu').getByRole('link', { name: 'Dự toán công trình' }).click();
+      await page.waitForURL(BASE + '/vi/giai-phap/du-toan');
+      const bar = await page.locator('div.fixed.bottom-0').getByRole('link', { name: 'Tư vấn' }).isVisible();
+      record('responsive', `${w}px: mobile menu navigates, sticky mobile CTA visible`, visible && bar);
+    }
+    await ctx.close();
+  }
+});
+
+// 5. Accessibility (axe-core, WCAG 2.1 A/AA).
+await run('a11y', async () => {
+  const a11yCtx = await browser.newContext();
+  const page = await a11yCtx.newPage();
+  for (const p of ['/vi', '/en', '/vi/giai-phap/quan-ly-chi-phi', '/en/industries/mep-contractors', '/vi/dang-ky-tu-van', '/en/book-a-demo', '/vi/kien-thuc/chuan-hoa-du-toan-dinh-muc-don-gia', '/en/about', '/vi/chinh-sach-bao-mat', '/en/insights']) {
+    await page.goto(BASE + p, { waitUntil: 'networkidle' });
+    const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+    const serious = r.violations.filter(v => v.impact === 'serious' || v.impact === 'critical');
+    record('a11y', `${p}: no serious/critical WCAG violations`, serious.length === 0,
+      r.violations.map(v => `${v.id}(${v.impact},${v.nodes.length})`).join(' '));
+  }
+  // keyboard: skip link + lightbox
+  await page.goto(BASE + '/vi', { waitUntil: 'networkidle' });
+  await page.keyboard.press('Tab');
+  const skip = await page.evaluate(() => document.activeElement?.getAttribute('href'));
+  record('a11y', 'first Tab focuses the skip link', skip === '#main');
+  await page.locator('#showcase-panel button').first().click();
+  const dialog = await page.getByRole('dialog').isVisible();
+  await page.keyboard.press('Escape');
+  const closed = !(await page.getByRole('dialog').isVisible().catch(() => false));
+  record('a11y', 'screenshot lightbox opens and closes with Escape', dialog && closed);
+  await a11yCtx.close();
+});
+
+// 6. Performance (lab): LCP, CLS, transfer size on a throttled mobile profile.
+await run('performance', async () => {
+  for (const p of ['/vi', '/en/solutions/cost-management', '/vi/kien-thuc/erp-xay-dung-la-gi']) {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true });
+    const page = await ctx.newPage();
+    const cdp = await ctx.newCDPSession(page);
+    await cdp.send('Network.enable');
+    await cdp.send('Network.emulateNetworkConditions', { offline: false, latency: 150, downloadThroughput: 1.6 * 1024 * 1024 / 8, uploadThroughput: 750 * 1024 / 8 });
+    await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+    let bytes = 0;
+    cdp.on('Network.loadingFinished', e => { bytes += e.encodedDataLength; });
+    await page.addInitScript(() => {
+      window.__lcp = 0; window.__cls = 0;
+      new PerformanceObserver(l => { for (const e of l.getEntries()) window.__lcp = e.startTime; }).observe({ type: 'largest-contentful-paint', buffered: true });
+      new PerformanceObserver(l => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__cls += e.value; }).observe({ type: 'layout-shift', buffered: true });
+    });
+    await page.goto(BASE + p, { waitUntil: 'networkidle' });
+    await page.waitForTimeout(1000);
+    const m = await page.evaluate(() => ({ lcp: Math.round(window.__lcp), cls: +window.__cls.toFixed(3), fcp: Math.round(performance.getEntriesByName('first-contentful-paint')[0]?.startTime || 0) }));
+    record('performance', `${p} (Slow 4G-ish, 4× CPU): LCP ${m.lcp} ms, FCP ${m.fcp} ms, CLS ${m.cls}`, m.lcp < 4000 && m.cls < 0.1, `~${Math.round(bytes / 1024)} KB`);
+    await ctx.close();
+  }
+});
+
+// 7. Security & SEO plumbing of the build.
+await run('security', async () => {
+  const page = await browser.newPage();
+  const r = await page.request.get(BASE + '/vi');
+  const h = r.headers();
+  record('security', 'static pages send CSP, X-Frame-Options, nosniff, Referrer-Policy', !!h['content-security-policy'] && h['x-frame-options'] === 'DENY' && h['x-content-type-options'] === 'nosniff' && !!h['referrer-policy']);
+  const robots = await (await page.request.get(BASE + '/robots.txt')).text();
+  record('seo', 'robots.txt disallows /admin and /api, links sitemap', robots.includes('Disallow: /admin') && robots.includes('Disallow: /api/') && robots.includes('Sitemap:'));
+  record('seo', `sitemap.xml lists ${sitemapPaths.length} URLs with hreflang alternates`, sitemapPaths.length >= 60 && sitemap.includes('hreflang="x-default"'));
+  const distFiles = [];
+  const walk = d => fs.readdirSync(d, { withFileTypes: true }).forEach(e => e.isDirectory() ? walk(path.join(d, e.name)) : /\.(js|html|css)$/.test(e.name) && distFiles.push(path.join(d, e.name)));
+  walk(path.join(root, 'dist'));
+  const leaks = distFiles.filter(f => /Password=|ConnectionString|User Id=|SmtpPassword|IpHashSalt|Conbase@Dev/i.test(fs.readFileSync(f, 'utf8')));
+  record('security', `no secrets / connection strings in ${distFiles.length} built files`, leaks.length === 0, leaks.join(', '));
+  const xss = await page.request.post(BASE + '/api/leads', { data: { type: 'CONSULTATION', fullName: '<script>alert(1)</script>', website: '', elapsedMs: 5000 } });
+  record('security', 'API rejects incomplete payload (400)', xss.status() === 400);
+  const form = await page.request.post(BASE + '/api/leads', { form: { fullName: 'x' } });
+  record('security', 'API refuses form-encoded (CSRF-style) posts', form.status() >= 400, String(form.status()));
+  const csrf = await page.request.patch(BASE + '/api/admin/leads/1', { data: { status: 'WON' } });
+  record('security', 'admin mutation without session/CSRF header refused', csrf.status() === 401 || csrf.status() === 403, String(csrf.status()));
+  await page.close();
+});
+
+await browser.close();
+fs.writeFileSync(path.join(out, 'results.json'), JSON.stringify({ base: BASE, at: new Date().toISOString(), browser: 'Chromium (Playwright)', results }, null, 2));
+const failed = results.filter(r => !r.ok);
+console.log(`\n${results.length - failed.length}/${results.length} checks passed`);
+process.exit(failed.length ? 1 : 0);

@@ -1,0 +1,36 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{8341069D-2AE3-4183-AE40-AEA08AF84840}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ConbaseWeb.Api", "src\ConbaseWeb.Api\ConbaseWeb.Api.csproj", "{B19D8990-C6E6-43FB-B6C4-3CB688137B8A}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{5B626563-FD98-417E-9DC8-C0DEB6B8D080}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ConbaseWeb.Api.Tests", "tests\ConbaseWeb.Api.Tests\ConbaseWeb.Api.Tests.csproj", "{0729538E-5CBC-410B-9529-45437DE38101}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{B19D8990-C6E6-43FB-B6C4-3CB688137B8A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B19D8990-C6E6-43FB-B6C4-3CB688137B8A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B19D8990-C6E6-43FB-B6C4-3CB688137B8A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B19D8990-C6E6-43FB-B6C4-3CB688137B8A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0729538E-5CBC-410B-9529-45437DE38101}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0729538E-5CBC-410B-9529-45437DE38101}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0729538E-5CBC-410B-9529-45437DE38101}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0729538E-5CBC-410B-9529-45437DE38101}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{B19D8990-C6E6-43FB-B6C4-3CB688137B8A} = {8341069D-2AE3-4183-AE40-AEA08AF84840}
+		{0729538E-5CBC-410B-9529-45437DE38101} = {5B626563-FD98-417E-9DC8-C0DEB6B8D080}
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,137 @@
+import { useEffect, useRef, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { ChevronDown, Globe, Menu, X } from 'lucide-react';
+import { industryKeys, solutionKeys, alternatePath } from '../i18n/routes';
+import { useLocale } from '../i18n/context';
+import { site } from '../config/site';
+import { track } from '../lib/analytics';
+import { Logo } from './Logo';
+import { LinkButton } from './ui';
+import { SolutionIcon } from './icons';
+
+type Menu = 'solutions' | 'industries' | 'resources' | null;
+
+export function Header() {
+  const { c, locale, path } = useLocale();
+  const { pathname } = useLocation();
+  const [open, setOpen] = useState<Menu>(null);
+  const [mobile, setMobile] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const navRef = useRef<HTMLElement>(null);
+  const other = locale === 'vi' ? 'en' : 'vi';
+
+  useEffect(() => { setOpen(null); setMobile(false); }, [pathname]);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { setOpen(null); setMobile(false); } };
+    const onClick = (e: MouseEvent) => { if (navRef.current && !navRef.current.contains(e.target as Node)) setOpen(null); };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    document.addEventListener('keydown', onKey);
+    document.addEventListener('click', onClick);
+    return () => { window.removeEventListener('scroll', onScroll); document.removeEventListener('keydown', onKey); document.removeEventListener('click', onClick); };
+  }, []);
+  useEffect(() => { document.body.style.overflow = mobile ? 'hidden' : ''; }, [mobile]);
+
+  const toggle = (m: Menu) => setOpen(o => (o === m ? null : m));
+  const trigger = (m: Exclude<Menu, null>, label: string) => (
+    <button type="button" aria-expanded={open === m} aria-controls={`menu-${m}`} onClick={() => toggle(m)}
+      className={`inline-flex items-center gap-1 rounded-md px-3 py-2 text-[15px] font-medium transition-colors hover:text-brand ${open === m ? 'text-brand' : 'text-ink'}`}>
+      {label}<ChevronDown className={`h-4 w-4 transition-transform ${open === m ? 'rotate-180' : ''}`} aria-hidden="true" />
+    </button>
+  );
+  const langLink = (
+    <Link to={alternatePath(pathname, other)} hrefLang={other} title={c.ui.switchLabel}
+      onClick={() => track('switch_language', { to: other })}
+      className="inline-flex items-center gap-1.5 rounded-md px-2.5 py-2 text-sm font-semibold text-ink-muted hover:text-brand">
+      <Globe className="h-4 w-4" aria-hidden="true" />{other.toUpperCase()}<span className="sr-only" lang={other}> – {c.ui.switchTo}</span>
+    </Link>
+  );
+
+  return (
+    <header className={`sticky top-0 z-50 border-b bg-white/95 backdrop-blur transition-shadow ${scrolled ? 'border-slate-200 shadow-sm' : 'border-transparent'}`}>
+      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-2 focus:z-[60] focus:rounded focus:bg-white focus:px-3 focus:py-2 focus:shadow">{c.ui.skip}</a>
+      <div className="mx-auto flex h-[68px] max-w-site items-center justify-between gap-4 px-5 sm:px-8">
+        <Link to={path('home')} className="shrink-0 rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
+          <Logo tagline="Construction ERP" />
+        </Link>
+
+        <nav ref={navRef} aria-label={c.ui.nav.main} className="relative hidden lg:block">
+          <ul className="flex items-center gap-1">
+            <li>{trigger('solutions', c.ui.nav.solutions)}</li>
+            <li>{trigger('industries', c.ui.nav.industries)}</li>
+            <li><Link to={path('platform')} className="rounded-md px-3 py-2 text-[15px] font-medium text-ink hover:text-brand">{c.ui.nav.product}</Link></li>
+            <li>{trigger('resources', c.ui.nav.resources)}</li>
+            <li><Link to={path('about')} className="rounded-md px-3 py-2 text-[15px] font-medium text-ink hover:text-brand">{c.ui.nav.about}</Link></li>
+          </ul>
+
+          {open === 'solutions' && (
+            <div id="menu-solutions" className="absolute left-1/2 top-full mt-3 w-[760px] -translate-x-1/2 rounded-2xl border border-slate-200 bg-white p-5 shadow-xl">
+              <ul className="grid grid-cols-2 gap-1">
+                {solutionKeys.map(k => (
+                  <li key={k}>
+                    <Link to={path(`solution:${k}`)} className="flex gap-3 rounded-lg p-3 hover:bg-canvas">
+                      <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand"><SolutionIcon k={k} className="h-[18px] w-[18px]" /></span>
+                      <span><span className="block text-[14.5px] font-semibold text-ink">{c.solutions[k].name}</span>
+                        <span className="mt-0.5 line-clamp-1 block text-[13px] text-ink-muted">{c.solutions[k].product}</span></span>
+                    </Link>
+                  </li>
+                ))}
+                <li><Link to={path('solutions')} className="flex h-full items-center rounded-lg p-3 text-[14.5px] font-semibold text-brand hover:bg-canvas">{c.ui.nav.allSolutions} →</Link></li>
+              </ul>
+            </div>
+          )}
+          {open === 'industries' && (
+            <div id="menu-industries" className="absolute left-1/2 top-full mt-3 w-[340px] -translate-x-1/2 rounded-2xl border border-slate-200 bg-white p-3 shadow-xl">
+              <ul>
+                {industryKeys.map(k => <li key={k}><Link to={path(`industry:${k}`)} className="block rounded-lg px-3 py-2.5 text-[14.5px] font-medium text-ink hover:bg-canvas">{c.industries[k].name}</Link></li>)}
+                <li><Link to={path('industries')} className="block rounded-lg px-3 py-2.5 text-[14.5px] font-semibold text-brand hover:bg-canvas">{c.ui.nav.allIndustries} →</Link></li>
+              </ul>
+            </div>
+          )}
+          {open === 'resources' && (
+            <div id="menu-resources" className="absolute right-0 top-full mt-3 w-[340px] rounded-2xl border border-slate-200 bg-white p-3 shadow-xl">
+              <Link to={path('insights')} className="block rounded-lg p-3 hover:bg-canvas"><span className="block text-[14.5px] font-semibold text-ink">{c.ui.nav.insights}</span><span className="text-[13px] text-ink-muted">{c.ui.nav.insightsDesc}</span></Link>
+              <Link to={path('platform')} className="block rounded-lg p-3 hover:bg-canvas"><span className="block text-[14.5px] font-semibold text-ink">{c.ui.nav.platform}</span><span className="text-[13px] text-ink-muted">{c.ui.nav.platformDesc}</span></Link>
+            </div>
+          )}
+        </nav>
+
+        <div className="hidden items-center gap-2 lg:flex">
+          {langLink}
+          {site.appUrl && <a href={site.appUrl} className="px-2 text-sm font-medium text-ink-muted hover:text-brand" rel="noopener">{c.ui.nav.signIn}</a>}
+          <LinkButton to={path('demo')} variant="outline" size="sm" event="click_demo">{c.ui.cta.demo}</LinkButton>
+          <LinkButton to={path('consultation')} variant="accent" size="sm" event="click_consultation">{c.ui.cta.consult}</LinkButton>
+        </div>
+
+        <div className="flex items-center gap-1 lg:hidden">
+          {langLink}
+          <button type="button" onClick={() => setMobile(m => !m)} aria-expanded={mobile} aria-controls="mobile-menu" aria-label={mobile ? c.ui.nav.close : c.ui.nav.menu} className="rounded-md p-2 text-ink">
+            {mobile ? <X className="h-6 w-6" aria-hidden="true" /> : <Menu className="h-6 w-6" aria-hidden="true" />}
+          </button>
+        </div>
+      </div>
+
+      {mobile && (
+        <nav id="mobile-menu" aria-label={c.ui.nav.main} className="fixed inset-x-0 bottom-0 top-[68px] overflow-y-auto border-t border-slate-200 bg-white px-5 pb-28 pt-4 lg:hidden">
+          <p className="px-2 pb-1 pt-2 text-xs font-semibold uppercase tracking-wider text-ink-soft">{c.ui.nav.solutions}</p>
+          <ul className="grid grid-cols-1 gap-0.5 sm:grid-cols-2">
+            {solutionKeys.map(k => <li key={k}><Link to={path(`solution:${k}`)} className="flex items-center gap-3 rounded-lg px-2 py-2.5 text-[15px] font-medium text-ink"><SolutionIcon k={k} className="h-[18px] w-[18px] text-brand" />{c.solutions[k].name}</Link></li>)}
+          </ul>
+          <p className="px-2 pb-1 pt-5 text-xs font-semibold uppercase tracking-wider text-ink-soft">{c.ui.nav.industries}</p>
+          <ul>{industryKeys.map(k => <li key={k}><Link to={path(`industry:${k}`)} className="block rounded-lg px-2 py-2.5 text-[15px] font-medium text-ink">{c.industries[k].name}</Link></li>)}</ul>
+          <ul className="mt-4 border-t border-slate-200 pt-4">
+            <li><Link to={path('platform')} className="block rounded-lg px-2 py-2.5 text-[15px] font-medium text-ink">{c.ui.nav.platform}</Link></li>
+            <li><Link to={path('insights')} className="block rounded-lg px-2 py-2.5 text-[15px] font-medium text-ink">{c.ui.nav.insights}</Link></li>
+            <li><Link to={path('about')} className="block rounded-lg px-2 py-2.5 text-[15px] font-medium text-ink">{c.ui.nav.about}</Link></li>
+            {site.appUrl && <li><a href={site.appUrl} className="block rounded-lg px-2 py-2.5 text-[15px] font-medium text-ink">{c.ui.nav.signIn}</a></li>}
+          </ul>
+          <div className="mt-6 grid gap-3">
+            <LinkButton to={path('consultation')} variant="accent" event="click_consultation">{c.ui.cta.consult}</LinkButton>
+            <LinkButton to={path('demo')} variant="outline" event="click_demo">{c.ui.cta.demo}</LinkButton>
+          </div>
+        </nav>
+      )}
+    </header>
+  );
+}

@@ -1,0 +1,679 @@
+{
+  "base": "http://localhost:4173",
+  "at": "2026-12-18T08:13:52.653Z",
+  "browser": "Chromium (Playwright)",
+  "results": [
+    {
+      "suite": "pages",
+      "name": "/",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/vi",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/vi/giai-phap",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/solutions",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/vi/giai-phap/dau-thau",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/solutions/bidding",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/vi/giai-phap/du-toan",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/solutions/estimation",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/vi/giai-phap/quan-ly-du-an",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/solutions/project-management",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/vi/giai-phap/thi-cong",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/solutions/construction",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/vi/giai-phap/mua-hang",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/solutions/procurement",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/vi/giai-phap/vat-tu-kho",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/solutions/materials-warehouse",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/vi/giai-phap/quan-ly-hop-dong",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/solutions/contract-management",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/vi/giai-phap/quan-ly-chi-phi",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/solutions/cost-management",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/vi/giai-phap/tai-chinh",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/solutions/finance",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/vi/giai-phap/bao-cao",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/solutions/reporting",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/vi/giai-phap/ai",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/solutions/ai",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/vi/nganh-nghe",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/industries",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/vi/nganh-nghe/tong-thau-xay-dung",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/industries/general-contractors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/vi/nganh-nghe/nha-thau-thi-cong",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/industries/construction-contractors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/vi/nganh-nghe/xay-dung-dan-dung",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/industries/building-construction",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/vi/nganh-nghe/xay-dung-cong-nghiep",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/industries/industrial-construction",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/vi/nganh-nghe/ha-tang",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/industries/infrastructure",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/vi/nganh-nghe/co-dien-me",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/industries/mep-contractors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/vi/nganh-nghe/tu-van-quan-ly-du-an",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/industries/consulting-project-management",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/vi/nen-tang",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/platform",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/vi/gioi-thieu",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/about",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/vi/dang-ky-tu-van",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/request-consultation",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/vi/dat-lich-demo",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/book-a-demo",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/vi/kien-thuc",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/insights",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/vi/kien-thuc/erp-xay-dung-la-gi",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/insights/what-is-construction-erp",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/vi/kien-thuc/kiem-soat-chi-phi-cong-trinh-wbs-cbs",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/insights/construction-cost-control-wbs-cbs",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/vi/kien-thuc/chuan-hoa-du-toan-dinh-muc-don-gia",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/insights/standardising-construction-estimating",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/vi/chinh-sach-bao-mat",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/privacy-policy",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/vi/cam-on",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/thank-you",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "links",
+      "name": "106 unique internal links return 200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "images",
+      "name": "53 screenshots (+800w variants) served as WebP",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "unknown URL returns 404 page",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "i18n",
+      "name": "/vi ⇄ /en",
+      "ok": true,
+      "detail": "en/vi"
+    },
+    {
+      "suite": "i18n",
+      "name": "/vi/giai-phap/du-toan ⇄ /en/solutions/estimation",
+      "ok": true,
+      "detail": "en/vi"
+    },
+    {
+      "suite": "i18n",
+      "name": "/vi/nganh-nghe/ha-tang ⇄ /en/industries/infrastructure",
+      "ok": true,
+      "detail": "en/vi"
+    },
+    {
+      "suite": "i18n",
+      "name": "/vi/kien-thuc/erp-xay-dung-la-gi ⇄ /en/insights/what-is-construction-erp",
+      "ok": true,
+      "detail": "en/vi"
+    },
+    {
+      "suite": "i18n",
+      "name": "/vi/dang-ky-tu-van ⇄ /en/request-consultation",
+      "ok": true,
+      "detail": "en/vi"
+    },
+    {
+      "suite": "i18n",
+      "name": "/vi/gioi-thieu ⇄ /en/about",
+      "ok": true,
+      "detail": "en/vi"
+    },
+    {
+      "suite": "form",
+      "name": "empty submit shows validation errors",
+      "ok": true,
+      "detail": "7 invalid fields"
+    },
+    {
+      "suite": "form",
+      "name": "invalid email / phone rejected client-side",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "form",
+      "name": "consultation submitted → thank-you page with lead code",
+      "ok": true,
+      "detail": "LD-2026-000008"
+    },
+    {
+      "suite": "form",
+      "name": "solution CTA preselects the module",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "form",
+      "name": "demo booking (EN) submitted",
+      "ok": true,
+      "detail": "LD-2026-000009"
+    },
+    {
+      "suite": "security",
+      "name": "lead list without login → 401",
+      "ok": true,
+      "detail": "401"
+    },
+    {
+      "suite": "form",
+      "name": "lead stored with attribution (UTM, landing page, consent)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "form",
+      "name": "admin: status change + contact history recorded",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "security",
+      "name": "/admin is noindex",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "responsive",
+      "name": "360×780: no horizontal overflow on 6 pages",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "responsive",
+      "name": "360px: mobile menu navigates, sticky mobile CTA visible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "responsive",
+      "name": "390×844: no horizontal overflow on 6 pages",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "responsive",
+      "name": "390px: mobile menu navigates, sticky mobile CTA visible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "responsive",
+      "name": "768×1024: no horizontal overflow on 6 pages",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "responsive",
+      "name": "768px: mobile menu navigates, sticky mobile CTA visible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "responsive",
+      "name": "1024×768: no horizontal overflow on 6 pages",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "responsive",
+      "name": "1440×900: no horizontal overflow on 6 pages",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "responsive",
+      "name": "1920×1080: no horizontal overflow on 6 pages",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "a11y",
+      "name": "/vi: no serious/critical WCAG violations",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "a11y",
+      "name": "/en: no serious/critical WCAG violations",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "a11y",
+      "name": "/vi/giai-phap/quan-ly-chi-phi: no serious/critical WCAG violations",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "a11y",
+      "name": "/en/industries/mep-contractors: no serious/critical WCAG violations",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "a11y",
+      "name": "/vi/dang-ky-tu-van: no serious/critical WCAG violations",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "a11y",
+      "name": "/en/book-a-demo: no serious/critical WCAG violations",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "a11y",
+      "name": "/vi/kien-thuc/chuan-hoa-du-toan-dinh-muc-don-gia: no serious/critical WCAG violations",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "a11y",
+      "name": "/en/about: no serious/critical WCAG violations",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "a11y",
+      "name": "/vi/chinh-sach-bao-mat: no serious/critical WCAG violations",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "a11y",
+      "name": "/en/insights: no serious/critical WCAG violations",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "a11y",
+      "name": "first Tab focuses the skip link",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "a11y",
+      "name": "screenshot lightbox opens and closes with Escape",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "performance",
+      "name": "/vi (Slow 4G-ish, 4× CPU): LCP 404 ms, FCP 404 ms, CLS 0",
+      "ok": true,
+      "detail": "~370 KB"
+    },
+    {
+      "suite": "performance",
+      "name": "/en/solutions/cost-management (Slow 4G-ish, 4× CPU): LCP 360 ms, FCP 360 ms, CLS 0",
+      "ok": true,
+      "detail": "~269 KB"
+    },
+    {
+      "suite": "performance",
+      "name": "/vi/kien-thuc/erp-xay-dung-la-gi (Slow 4G-ish, 4× CPU): LCP 896 ms, FCP 336 ms, CLS 0",
+      "ok": true,
+      "detail": "~366 KB"
+    },
+    {
+      "suite": "security",
+      "name": "static pages send CSP, X-Frame-Options, nosniff, Referrer-Policy",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "seo",
+      "name": "robots.txt disallows /admin and /api, links sitemap",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "seo",
+      "name": "sitemap.xml lists 60 URLs with hreflang alternates",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "security",
+      "name": "no secrets / connection strings in 71 built files",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "security",
+      "name": "API rejects incomplete payload (400)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "security",
+      "name": "API refuses form-encoded (CSRF-style) posts",
+      "ok": true,
+      "detail": "404"
+    },
+    {
+      "suite": "security",
+      "name": "admin mutation without session/CSRF header refused",
+      "ok": true,
+      "detail": "403"
+    }
+  ]
+}
