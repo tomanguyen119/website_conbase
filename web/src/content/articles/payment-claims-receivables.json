@@ -64,6 +64,49 @@
         ]
       },
       {
+        "type": "figure",
+        "figure": {
+          "id": "claim-dossier",
+          "kind": "tree",
+          "title": "Các nhóm tài liệu trong hồ sơ thanh toán",
+          "caption": "Thành phần cụ thể tùy hợp đồng và chủ đầu tư; lập checklist cho từng hợp đồng ngay từ khi ký giúp hồ sơ đủ ngay lần đầu.",
+          "alt": "Sơ đồ cây bộ hồ sơ thanh toán công trình gồm bốn nhóm: khối lượng và giá trị, khấu trừ, đề nghị thanh toán và hóa đơn, tài liệu bổ trợ như phụ lục phát sinh, bảo lãnh và hồ sơ chất lượng.",
+          "root": "Hồ sơ thanh toán một đợt",
+          "children": [
+            {
+              "label": "Khối lượng và giá trị",
+              "children": [
+                "Biên bản nghiệm thu",
+                "Bảng giá trị hoàn thành"
+              ]
+            },
+            {
+              "label": "Khấu trừ",
+              "children": [
+                "Thu hồi tạm ứng",
+                "Tiền giữ lại",
+                "Đã thanh toán kỳ trước"
+              ]
+            },
+            {
+              "label": "Đề nghị thanh toán",
+              "children": [
+                "Đề nghị của nhà thầu",
+                "Hóa đơn theo thỏa thuận"
+              ]
+            },
+            {
+              "label": "Tài liệu bổ trợ",
+              "children": [
+                "Phụ lục phát sinh",
+                "Bảo lãnh còn hiệu lực",
+                "Hồ sơ chất lượng"
+              ]
+            }
+          ]
+        }
+      },
+      {
         "type": "p",
         "text": "Cách làm hiệu quả là lập một danh mục kiểm tra (checklist) chứng từ cho từng hợp đồng ngay từ khi ký. Mỗi đợt thanh toán chỉ cần đánh dấu tài liệu nào đã đủ, tài liệu nào còn thiếu, thay vì mỗi lần lại hỏi “chủ đầu tư này cần những gì?”."
       },
@@ -83,6 +126,38 @@
           "Tiền giữ lại 5%: 200 triệu đồng.",
           "Giá trị đề nghị thanh toán trước thuế: 3,2 tỷ đồng; thuế GTGT tính theo hợp đồng và quy định áp dụng."
         ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "claim-value",
+          "kind": "bars",
+          "title": "Từ giá trị nghiệm thu đến giá trị đề nghị thanh toán",
+          "caption": "Sau khi trừ thu hồi tạm ứng và tiền giữ lại, giá trị đề nghị thanh toán trước thuế thấp hơn đáng kể so với giá trị khối lượng nghiệm thu.",
+          "alt": "Biểu đồ cột ví dụ giả định về hồ sơ thanh toán công trình: giá trị nghiệm thu 4.000 triệu đồng, thu hồi tạm ứng 600 triệu, giữ lại 200 triệu, giá trị đề nghị thanh toán trước thuế 3.200 triệu đồng.",
+          "note": "Ví dụ giả định",
+          "unit": "triệu đ",
+          "items": [
+            {
+              "label": "Giá trị nghiệm thu kỳ này",
+              "value": 4000,
+              "tone": "muted"
+            },
+            {
+              "label": "Thu hồi tạm ứng 15%",
+              "value": 600
+            },
+            {
+              "label": "Tiền giữ lại 5%",
+              "value": 200
+            },
+            {
+              "label": "Đề nghị trước thuế",
+              "value": 3200,
+              "tone": "accent"
+            }
+          ]
+        }
       },
       {
         "type": "p",
@@ -229,6 +304,49 @@
         ]
       },
       {
+        "type": "figure",
+        "figure": {
+          "id": "claim-dossier",
+          "kind": "tree",
+          "title": "Document groups in a payment claim",
+          "caption": "Exact contents depend on the contract and the client; a checklist per contract, set up at signing, helps the claim go through the first time.",
+          "alt": "Tree diagram of a construction payment claim with four groups: quantities and valuation, deductions, payment request and invoice, and supporting documents such as variations, guarantees and quality records.",
+          "root": "Payment claim for one period",
+          "children": [
+            {
+              "label": "Quantities and valuation",
+              "children": [
+                "Acceptance records",
+                "Valuation of completed work"
+              ]
+            },
+            {
+              "label": "Deductions",
+              "children": [
+                "Advance recovery",
+                "Retention",
+                "Paid in earlier periods"
+              ]
+            },
+            {
+              "label": "Payment request",
+              "children": [
+                "Contractor’s request",
+                "Invoice as agreed"
+              ]
+            },
+            {
+              "label": "Supporting documents",
+              "children": [
+                "Signed variations",
+                "Valid guarantees",
+                "Quality records"
+              ]
+            }
+          ]
+        }
+      },
+      {
         "type": "p",
         "text": "A practical approach is to create a document checklist for each contract when it is signed. Each payment period then only needs to tick which documents are complete and which are missing, instead of asking every time “what does this owner need?”."
       },
@@ -248,6 +366,38 @@
           "Retention at 5%: VND 200 million.",
           "Amount claimed before tax: VND 3.2 billion; VAT applied according to the contract and applicable rules."
         ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "claim-value",
+          "kind": "bars",
+          "title": "From accepted value to the amount claimed",
+          "caption": "After advance recovery and retention, the amount claimed before tax is well below the value of the work accepted.",
+          "alt": "Bar chart of a hypothetical construction payment claim: accepted value 4,000 million VND, advance recovery 600 million, retention 200 million, amount claimed before tax 3,200 million VND.",
+          "note": "Hypothetical example",
+          "unit": "million VND",
+          "items": [
+            {
+              "label": "Value accepted this period",
+              "value": 4000,
+              "tone": "muted"
+            },
+            {
+              "label": "Advance recovery 15%",
+              "value": 600
+            },
+            {
+              "label": "Retention 5%",
+              "value": 200
+            },
+            {
+              "label": "Claimed before tax",
+              "value": 3200,
+              "tone": "accent"
+            }
+          ]
+        }
       },
       {
         "type": "p",

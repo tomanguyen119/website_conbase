@@ -2,8 +2,14 @@
   "key": "ceo-dashboard-kpis",
   "published": "2026-12-18",
   "cover": "dashboards",
-  "modules": ["reporting"],
-  "related": ["project-profitability", "project-360-report", "self-service-reporting"],
+  "modules": [
+    "reporting"
+  ],
+  "related": [
+    "project-profitability",
+    "project-360-report",
+    "self-service-reporting"
+  ],
   "vi": {
     "slug": "chi-so-dashboard-giam-doc-xay-dung",
     "title": "Dashboard quản trị xây dựng: các chỉ số giám đốc cần theo dõi",
@@ -65,6 +71,38 @@
       {
         "type": "p",
         "text": "Từ một con số cấp công ty, người xem phải bấm xuống được danh sách dự án, rồi đến hạng mục WBS, mã chi phí CBS và cuối cùng là chứng từ gốc. Nếu không truy được đến chứng từ, cuộc họp sẽ lại chuyển thành tranh luận về việc số nào đúng."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "drill-down",
+          "kind": "stack",
+          "title": "Đi từ con số công ty xuống chứng từ gốc",
+          "caption": "Mỗi chỉ số trên dashboard phải truy được xuống đến chứng từ; nếu không, cuộc họp sẽ tranh cãi về số liệu thay vì hành động.",
+          "alt": "Sơ đồ các tầng đi xuống chi tiết trên dashboard quản trị xây dựng: công ty, dự án, hạng mục WBS, mã chi phí CBS và chứng từ gốc.",
+          "layers": [
+            {
+              "label": "Công ty",
+              "detail": "Chỉ số tổng hợp có ngưỡng cảnh báo"
+            },
+            {
+              "label": "Dự án",
+              "detail": "Dự án nào kéo chỉ số đi xuống"
+            },
+            {
+              "label": "Hạng mục WBS",
+              "detail": "Lệch tập trung ở phần việc nào"
+            },
+            {
+              "label": "Mã chi phí CBS",
+              "detail": "Vật tư, nhân công, thầu phụ hay máy"
+            },
+            {
+              "label": "Chứng từ gốc",
+              "detail": "Đơn hàng, hóa đơn, biên bản nghiệm thu"
+            }
+          ]
+        }
       },
       {
         "type": "h2",
@@ -141,6 +179,30 @@
       {
         "type": "p",
         "text": "Giả sử một tổng thầu có 8 dự án đang thi công. Dashboard cho thấy biên lợi nhuận dự báo toàn công ty là 7,5%, thấp hơn mức 9% khi ký hợp đồng. Giám đốc bấm vào chỉ số này và thấy phần sụt giảm đến chủ yếu từ dự án C: chi phí đã cam kết đạt 82% ngân sách trong khi khối lượng xác nhận mới đạt 60%."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "project-c-signal",
+          "kind": "bars",
+          "title": "Dự án C: chi phí cam kết đi trước khối lượng",
+          "caption": "Cam kết đã đạt 82% ngân sách trong khi khối lượng xác nhận mới 60% – tín hiệu sớm khiến biên lợi nhuận dự báo giảm.",
+          "alt": "Biểu đồ cột ví dụ giả định trên dashboard quản trị xây dựng: dự án C có chi phí cam kết bằng 82% ngân sách trong khi khối lượng xác nhận mới đạt 60%.",
+          "note": "Ví dụ giả định",
+          "unit": "%",
+          "items": [
+            {
+              "label": "Khối lượng đã xác nhận",
+              "value": 60,
+              "tone": "muted"
+            },
+            {
+              "label": "Cam kết trên ngân sách",
+              "value": 82,
+              "tone": "accent"
+            }
+          ]
+        }
       },
       {
         "type": "p",
@@ -264,6 +326,38 @@
         "text": "From a company-level figure, the reader must be able to click down to the project list, then to the WBS item, the CBS cost code and finally the source document. If figures cannot be traced to documents, the meeting turns back into an argument about which number is right."
       },
       {
+        "type": "figure",
+        "figure": {
+          "id": "drill-down",
+          "kind": "stack",
+          "title": "From company figure down to source document",
+          "caption": "Every dashboard KPI must trace down to documents; otherwise meetings argue about the numbers instead of acting on them.",
+          "alt": "Layered diagram of drill-down levels on a construction management dashboard: company, project, WBS item, CBS cost code and source document.",
+          "layers": [
+            {
+              "label": "Company",
+              "detail": "Summary KPIs with alert thresholds"
+            },
+            {
+              "label": "Project",
+              "detail": "Which project pulls the KPI down"
+            },
+            {
+              "label": "WBS item",
+              "detail": "Which work package holds the variance"
+            },
+            {
+              "label": "CBS cost code",
+              "detail": "Materials, labour, subcontract or plant"
+            },
+            {
+              "label": "Source document",
+              "detail": "Orders, invoices, acceptance records"
+            }
+          ]
+        }
+      },
+      {
         "type": "h2",
         "text": "Suggested KPIs for a construction management dashboard"
       },
@@ -338,6 +432,30 @@
       {
         "type": "p",
         "text": "Suppose a main contractor has eight projects under construction. The dashboard shows a company-wide forecast margin of 7.5%, below the 9% at contract award. The CEO clicks into this figure and sees that most of the drop comes from project C: committed cost has reached 82% of budget while verified progress is only 60%."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "project-c-signal",
+          "kind": "bars",
+          "title": "Project C: committed cost running ahead of work",
+          "caption": "Commitments already reach 82% of budget while confirmed quantities are only 60% – an early signal behind the lower forecast margin.",
+          "alt": "Hypothetical bar chart from a construction management dashboard: project C has committed cost at 82% of budget while confirmed quantities have reached only 60%.",
+          "note": "Hypothetical example",
+          "unit": "%",
+          "items": [
+            {
+              "label": "Confirmed quantities",
+              "value": 60,
+              "tone": "muted"
+            },
+            {
+              "label": "Committed vs budget",
+              "value": 82,
+              "tone": "accent"
+            }
+          ]
+        }
       },
       {
         "type": "p",

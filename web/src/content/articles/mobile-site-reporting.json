@@ -46,6 +46,34 @@
         ]
       },
       {
+        "type": "figure",
+        "figure": {
+          "id": "chat-vs-structured",
+          "kind": "compare",
+          "title": "Nhóm chat so với báo cáo hiện trường có cấu trúc",
+          "caption": "Nhóm chat tiện để trao đổi nhanh, nhưng chỉ báo cáo có cấu trúc, có trạng thái và người xác nhận mới trở thành hồ sơ tra cứu được.",
+          "alt": "Sơ đồ so sánh báo cáo hiện trường qua nhóm chat và Excel với báo cáo hiện trường có cấu trúc: gắn dự án, hạng mục WBS, có trạng thái, dữ liệu kịp thời và có dấu vết xác nhận.",
+          "left": {
+            "title": "Nhóm chat và Excel",
+            "items": [
+              "Không gắn dự án, hạng mục, người phụ trách",
+              "Trạng thái nằm trong trí nhớ",
+              "Văn phòng nhận số liệu cuối ngày, cuối tuần",
+              "Không biết ai nhập, ai xác nhận"
+            ]
+          },
+          "right": {
+            "title": "Báo cáo có cấu trúc",
+            "items": [
+              "Gắn dự án, hạng mục WBS, vị trí",
+              "Mỗi vấn đề có trạng thái đến khi đóng",
+              "Ghi một lần, ngay tại hiện trường",
+              "Có dấu vết người lập và người xác nhận"
+            ]
+          }
+        }
+      },
+      {
         "type": "h2",
         "text": "Một báo cáo hiện trường tốt cần những dữ liệu gì"
       },
@@ -102,6 +130,35 @@
           "Chỉ dữ liệu đã xác nhận mới được cộng vào tiến độ dự án và báo cáo quản trị.",
           "Vấn đề hiện trường được theo dõi đến khi có ảnh sau khắc phục và được đóng."
         ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "verification-flow",
+          "kind": "flow",
+          "title": "Người nhập không tự duyệt: luồng xác nhận dữ liệu",
+          "caption": "Bước xác nhận của người thứ hai là chốt chặn để chỉ dữ liệu hiện trường đã kiểm tra mới đi vào tiến độ và báo cáo quản trị.",
+          "alt": "Sơ đồ luồng báo cáo hiện trường trên điện thoại theo nguyên tắc bốn mắt: kỹ sư ghi nhận tại công trường, gửi chờ duyệt, người có thẩm quyền xác nhận hoặc trả lại, dữ liệu xác nhận được cộng vào báo cáo.",
+          "highlight": 2,
+          "steps": [
+            {
+              "label": "Ghi tại hiện trường",
+              "detail": "Nhật ký, khối lượng, vấn đề, kèm ảnh"
+            },
+            {
+              "label": "Gửi xác nhận",
+              "detail": "Chờ duyệt, không còn sửa tự do"
+            },
+            {
+              "label": "Xác nhận hoặc trả lại",
+              "detail": "Người thứ hai đối chiếu ảnh, chứng từ"
+            },
+            {
+              "label": "Cộng vào báo cáo",
+              "detail": "Chỉ dữ liệu đã xác nhận"
+            }
+          ]
+        }
       },
       {
         "type": "p",
@@ -208,6 +265,34 @@
         ]
       },
       {
+        "type": "figure",
+        "figure": {
+          "id": "chat-vs-structured",
+          "kind": "compare",
+          "title": "Chat groups versus structured site reporting",
+          "caption": "Chat groups are fine for quick talk, but only structured reports with a status and a verifier become a record you can look up later.",
+          "alt": "Comparison diagram of site reporting through chat groups and Excel versus structured site reporting linked to project and WBS item, with status, timely data and a verification trail.",
+          "left": {
+            "title": "Chat groups and Excel",
+            "items": [
+              "Not linked to project, item or owner",
+              "Status lives in people’s memory",
+              "Office sees data at day or week end",
+              "No trace of who entered or approved"
+            ]
+          },
+          "right": {
+            "title": "Structured reports",
+            "items": [
+              "Linked to project, WBS item, location",
+              "Each issue has a status until closed",
+              "Captured once, on site",
+              "Trail of who entered and who verified"
+            ]
+          }
+        }
+      },
+      {
         "type": "h2",
         "text": "What a good site report should capture"
       },
@@ -264,6 +349,35 @@
           "Only verified data rolls up into project progress and management reports.",
           "Field issues stay open until an after-fix photo is attached and the issue is closed."
         ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "verification-flow",
+          "kind": "flow",
+          "title": "The person who enters does not approve",
+          "caption": "A second person’s verification is the gate that lets only checked site data into progress and management reports.",
+          "alt": "Flow diagram of mobile site reporting under the four-eyes principle: the engineer records on site, submits for verification, an authorised person verifies or returns it, and verified data rolls up into reports.",
+          "highlight": 2,
+          "steps": [
+            {
+              "label": "Record on site",
+              "detail": "Diary, quantities, issues, with photos"
+            },
+            {
+              "label": "Submit",
+              "detail": "Pending; no longer freely editable"
+            },
+            {
+              "label": "Verify or return",
+              "detail": "A second person checks photos and records"
+            },
+            {
+              "label": "Roll up into reports",
+              "detail": "Verified data only"
+            }
+          ]
+        }
       },
       {
         "type": "p",

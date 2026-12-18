@@ -42,6 +42,38 @@
         ]
       },
       {
+        "type": "figure",
+        "figure": {
+          "id": "inspection-layers",
+          "kind": "stack",
+          "title": "Các lớp kiểm tra và nghiệm thu chất lượng",
+          "caption": "Chất lượng được kiểm soát từ đầu vào đến hoàn thành; mỗi lớp dưới là nền cho lớp trên, và nghiệm thu khối lượng được theo dõi tách riêng.",
+          "alt": "Sơ đồ các lớp nghiệm thu công trình: kiểm tra vật liệu đầu vào, kiểm tra nội bộ QA/QC, nghiệm thu công việc xây dựng, nghiệm thu giai đoạn và nghiệm thu hoàn thành hạng mục hoặc công trình.",
+          "layers": [
+            {
+              "label": "Nghiệm thu hoàn thành",
+              "detail": "Hạng mục hoặc công trình đưa vào sử dụng"
+            },
+            {
+              "label": "Nghiệm thu giai đoạn",
+              "detail": "Phần móng, phần thân…"
+            },
+            {
+              "label": "Nghiệm thu công việc",
+              "detail": "Cốt thép, ván khuôn, bê tông, việc bị che khuất"
+            },
+            {
+              "label": "Kiểm tra nội bộ QA/QC",
+              "detail": "Tự kiểm tra trước khi mời giám sát"
+            },
+            {
+              "label": "Kiểm tra đầu vào",
+              "detail": "Vật liệu, cấu kiện, thiết bị trước khi dùng"
+            }
+          ]
+        }
+      },
+      {
         "type": "p",
         "text": "Việc tách bạch nghiệm thu chất lượng và nghiệm thu khối lượng rất quan trọng. Một công việc có thể đạt khối lượng nhưng chưa đạt chất lượng; nếu gộp chung, doanh nghiệp dễ thanh toán cho công việc còn tồn tại lỗi."
       },
@@ -78,6 +110,39 @@
       {
         "type": "p",
         "text": "Giá trị của NCR nằm ở việc đóng vòng: sai lỗi chỉ được coi là xử lý xong khi có người kiểm tra lại và xác nhận. Tổng hợp NCR theo hạng mục, theo thầu phụ hay theo loại lỗi giúp doanh nghiệp nhận ra vấn đề hệ thống, ví dụ một thầu phụ liên tục có lỗi về lớp bê tông bảo vệ cốt thép."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "ncr-loop",
+          "kind": "flow",
+          "title": "Vòng xử lý một phiếu NCR",
+          "caption": "Sai lỗi chỉ được coi là xử lý xong khi có người kiểm tra lại và xác nhận – đó là giá trị của việc đóng vòng NCR.",
+          "alt": "Sơ đồ quy trình xử lý phiếu báo cáo không phù hợp NCR trong nghiệm thu công trình: ghi nhận sai lỗi kèm ảnh, phân tích nguyên nhân, khắc phục theo hạn, kiểm tra lại và đóng NCR.",
+          "highlight": 3,
+          "steps": [
+            {
+              "label": "Ghi nhận sai lỗi",
+              "detail": "Mô tả, vị trí, ảnh hiện trường"
+            },
+            {
+              "label": "Phân tích nguyên nhân",
+              "detail": "Xác định biện pháp khắc phục"
+            },
+            {
+              "label": "Khắc phục",
+              "detail": "Người chịu trách nhiệm, hạn xử lý"
+            },
+            {
+              "label": "Kiểm tra lại",
+              "detail": "Người độc lập xác nhận kết quả"
+            },
+            {
+              "label": "Đóng NCR",
+              "detail": "Tổng hợp theo hạng mục, thầu phụ, loại lỗi"
+            }
+          ]
+        }
       },
       {
         "type": "h3",
@@ -185,6 +250,38 @@
         ]
       },
       {
+        "type": "figure",
+        "figure": {
+          "id": "inspection-layers",
+          "kind": "stack",
+          "title": "Layers of inspection and quality acceptance",
+          "caption": "Quality is controlled from incoming materials to completion; each layer underpins the one above, while quantity acceptance is tracked separately.",
+          "alt": "Layers of construction quality inspection and acceptance: incoming material inspection, contractor QA/QC internal checks, acceptance of work items, stage acceptance and completion acceptance of an item or the works.",
+          "layers": [
+            {
+              "label": "Completion acceptance",
+              "detail": "Item or works handed over for use"
+            },
+            {
+              "label": "Stage acceptance",
+              "detail": "Foundations, superstructure…"
+            },
+            {
+              "label": "Work item acceptance",
+              "detail": "Rebar, formwork, concrete, work to be covered"
+            },
+            {
+              "label": "Internal QA/QC check",
+              "detail": "Self-check before inviting the supervisor"
+            },
+            {
+              "label": "Incoming inspection",
+              "detail": "Materials, components, equipment before use"
+            }
+          ]
+        }
+      },
+      {
         "type": "p",
         "text": "Separating quality acceptance from quantity acceptance matters. Work can be complete in quantity but not yet acceptable in quality; if the two are merged, companies easily pay for work that still has defects."
       },
@@ -221,6 +318,39 @@
       {
         "type": "p",
         "text": "The value of an NCR lies in closing the loop: a defect only counts as resolved when someone re-inspects and confirms it. Summarising NCRs by item, by subcontractor or by defect type helps a company spot systemic problems, such as one subcontractor repeatedly failing on concrete cover to reinforcement."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "ncr-loop",
+          "kind": "flow",
+          "title": "Closing the loop on an NCR",
+          "caption": "A defect only counts as resolved once someone re-inspects and confirms it – that is the value of closing the NCR loop.",
+          "alt": "Non-conformance report (NCR) process in construction quality acceptance: record the defect with photos, analyse the cause, correct it by a deadline, re-inspect and close the NCR.",
+          "highlight": 3,
+          "steps": [
+            {
+              "label": "Record the defect",
+              "detail": "Description, location, site photos"
+            },
+            {
+              "label": "Analyse the cause",
+              "detail": "Decide the corrective action"
+            },
+            {
+              "label": "Correct",
+              "detail": "Responsible person and deadline"
+            },
+            {
+              "label": "Re-inspect",
+              "detail": "Someone independent confirms the result"
+            },
+            {
+              "label": "Close the NCR",
+              "detail": "Summarise by item, subcontractor, defect type"
+            }
+          ]
+        }
       },
       {
         "type": "h3",

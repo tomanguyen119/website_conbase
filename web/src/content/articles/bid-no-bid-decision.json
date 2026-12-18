@@ -2,8 +2,14 @@
   "key": "bid-no-bid-decision",
   "published": "2026-12-18",
   "cover": "tenderDetail",
-  "modules": ["bidding"],
-  "related": ["tender-pricing-strategy", "crm-pipeline-contractors", "ai-tender-contract-reading"],
+  "modules": [
+    "bidding"
+  ],
+  "related": [
+    "tender-pricing-strategy",
+    "crm-pipeline-contractors",
+    "ai-tender-contract-reading"
+  ],
   "vi": {
     "slug": "quyet-dinh-bid-no-bid",
     "title": "Đánh giá gói thầu: ra quyết định Bid/No-Bid có tiêu chí rõ ràng",
@@ -102,12 +108,91 @@
         "text": "Ngoài điểm số, cần có những “điều kiện loại trực tiếp” không thể bù bằng điểm cao ở tiêu chí khác: thiếu giấy phép hoặc chứng chỉ năng lực bắt buộc, không đáp ứng yêu cầu về hợp đồng tương tự, hoặc thời gian chuẩn bị quá ngắn."
       },
       {
+        "type": "figure",
+        "figure": {
+          "id": "decision-flow",
+          "kind": "flow",
+          "title": "Quy trình ra quyết định Bid/No-Bid",
+          "caption": "Điều kiện loại trực tiếp được xét trước điểm số, vì không thể bù bằng điểm cao ở tiêu chí khác.",
+          "alt": "Quy trình đánh giá gói thầu Bid/No-Bid: thu thập thông tin, xét điều kiện loại trực tiếp, chấm điểm có trọng số, quyết định ba mức và lưu lý do.",
+          "highlight": 1,
+          "steps": [
+            {
+              "label": "Thu thập thông tin",
+              "detail": "Hồ sơ mời thầu, chủ đầu tư, nguồn lực"
+            },
+            {
+              "label": "Điều kiện loại",
+              "detail": "Thiếu chứng chỉ, năng lực bắt buộc"
+            },
+            {
+              "label": "Chấm điểm có trọng số",
+              "detail": "Thang 1–5 nhân trọng số"
+            },
+            {
+              "label": "Quyết định",
+              "detail": "Bid, Bid có điều kiện hoặc No-Bid"
+            },
+            {
+              "label": "Lưu lý do và kết quả",
+              "detail": "Để hiệu chỉnh tiêu chí sau này"
+            }
+          ]
+        }
+      },
+      {
         "type": "h3",
         "text": "Ví dụ giả định"
       },
       {
         "type": "p",
         "text": "Một nhà thầu đặt năm tiêu chí với trọng số: phù hợp chiến lược 20%, năng lực đáp ứng 25%, chủ đầu tư và hợp đồng 25%, cạnh tranh và lợi nhuận 20%, nguồn lực 10%. Gói thầu A đạt 4,1/5 nhưng yêu cầu bảo lãnh thực hiện lớn hơn hạn mức tín dụng còn lại; quyết định là Bid có điều kiện – chỉ tham dự nếu ngân hàng xác nhận nâng hạn mức. Gói thầu B đạt 2,6/5 do chủ đầu tư có lịch sử chậm thanh toán và biên lợi nhuận ước tính thấp; quyết định No-Bid, lý do được lưu lại."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "two-tenders",
+          "kind": "matrix",
+          "title": "Hai gói thầu, hai quyết định khác nhau",
+          "caption": "Điểm số chỉ là một phần: gói A điểm cao vẫn kèm điều kiện, gói B bị từ chối với lý do được lưu lại.",
+          "alt": "Bảng ví dụ giả định đánh giá gói thầu: gói A đạt 4,1/5, Bid có điều kiện vì bảo lãnh vượt hạn mức; gói B đạt 2,6/5, No-Bid vì chủ đầu tư chậm thanh toán.",
+          "note": "Ví dụ giả định",
+          "corner": "Tiêu chí",
+          "columns": [
+            "Gói thầu A",
+            "Gói thầu B"
+          ],
+          "rows": [
+            {
+              "label": "Điểm có trọng số",
+              "cells": [
+                "4,1/5",
+                "2,6/5"
+              ]
+            },
+            {
+              "label": "Vấn đề chính",
+              "cells": [
+                "Bảo lãnh vượt hạn mức",
+                "CĐT chậm thanh toán"
+              ]
+            },
+            {
+              "label": "Quyết định",
+              "cells": [
+                "Bid có điều kiện",
+                "No-Bid"
+              ]
+            },
+            {
+              "label": "Ghi chú",
+              "cells": [
+                "Chờ ngân hàng nâng hạn mức",
+                "Lý do được lưu lại"
+              ]
+            }
+          ]
+        }
       },
       {
         "type": "quote",
@@ -259,12 +344,91 @@
         "text": "Beyond the score, define “knock-out conditions” that a high score elsewhere cannot offset: missing a mandatory licence or capability certificate, failing the similar-contract requirement, or a preparation window that is simply too short."
       },
       {
+        "type": "figure",
+        "figure": {
+          "id": "decision-flow",
+          "kind": "flow",
+          "title": "The Bid/No-Bid decision process",
+          "caption": "Knock-out conditions are checked before scoring, because a high score elsewhere cannot make up for them.",
+          "alt": "Tender evaluation Bid/No-Bid process: gather information, check knock-out conditions, weighted scoring, three-level decision, record reasons and outcome.",
+          "highlight": 1,
+          "steps": [
+            {
+              "label": "Gather information",
+              "detail": "Tender documents, client, resources"
+            },
+            {
+              "label": "Knock-out check",
+              "detail": "Missing licences or mandatory capacity"
+            },
+            {
+              "label": "Weighted scoring",
+              "detail": "1–5 scale times weight"
+            },
+            {
+              "label": "Decide",
+              "detail": "Bid, conditional Bid or No-Bid"
+            },
+            {
+              "label": "Record reasons",
+              "detail": "To refine criteria over time"
+            }
+          ]
+        }
+      },
+      {
         "type": "h3",
         "text": "A hypothetical example"
       },
       {
         "type": "p",
         "text": "A contractor uses five weighted criteria: strategic fit 20%, capability 25%, investor and contract 25%, competitiveness and margin 20%, resources 10%. Tender A scores 4.1/5 but requires a performance bond larger than the remaining credit line; the decision is Conditional Bid – proceed only if the bank confirms a higher limit. Tender B scores 2.6/5 because the investor has a record of late payment and the estimated margin is low; the decision is No-Bid, and the reason is saved."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "two-tenders",
+          "kind": "matrix",
+          "title": "Two tenders, two different decisions",
+          "caption": "The score is only part of it: tender A scores high but carries a condition, tender B is declined with the reason recorded.",
+          "alt": "Hypothetical tender evaluation table: tender A scores 4.1/5, conditional Bid because the bond exceeds the credit line; tender B scores 2.6/5, No-Bid due to a slow-paying client.",
+          "note": "Hypothetical example",
+          "corner": "Criterion",
+          "columns": [
+            "Tender A",
+            "Tender B"
+          ],
+          "rows": [
+            {
+              "label": "Weighted score",
+              "cells": [
+                "4.1/5",
+                "2.6/5"
+              ]
+            },
+            {
+              "label": "Main issue",
+              "cells": [
+                "Bond above credit line",
+                "Client pays late"
+              ]
+            },
+            {
+              "label": "Decision",
+              "cells": [
+                "Conditional Bid",
+                "No-Bid"
+              ]
+            },
+            {
+              "label": "Note",
+              "cells": [
+                "Needs bank to raise limit",
+                "Reason recorded"
+              ]
+            }
+          ]
+        }
       },
       {
         "type": "quote",

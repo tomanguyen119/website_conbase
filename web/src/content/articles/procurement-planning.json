@@ -73,6 +73,39 @@
         "text": "Nguyên tắc cốt lõi: ngày phải bắt đầu quy trình mua = ngày cần hàng tại công trường – thời gian giao – thời gian sản xuất – thời gian chào giá và phê duyệt – thời gian dự phòng."
       },
       {
+        "type": "figure",
+        "figure": {
+          "id": "backward-scheduling",
+          "kind": "flow",
+          "title": "Tính ngược ngày bắt đầu mua từ ngày cần hàng",
+          "caption": "Ngày bắt đầu quy trình mua được tính ngược từ tiến độ, không phải từ ngày công trường gửi phiếu yêu cầu.",
+          "alt": "Sơ đồ tính ngược trong kế hoạch mua vật tư theo tiến độ: từ ngày cần hàng tại công trường trừ thời gian giao, thời gian sản xuất, chào giá và phê duyệt, dự phòng để ra ngày phải bắt đầu mua.",
+          "highlight": 4,
+          "steps": [
+            {
+              "label": "Ngày cần hàng",
+              "detail": "Ngày bắt đầu hạng mục theo tiến độ"
+            },
+            {
+              "label": "Trừ thời gian giao",
+              "detail": "Vận chuyển đến công trường"
+            },
+            {
+              "label": "Trừ thời gian sản xuất",
+              "detail": "Theo cam kết của nhà cung cấp"
+            },
+            {
+              "label": "Trừ chào giá, phê duyệt",
+              "detail": "Kèm thời gian dự phòng"
+            },
+            {
+              "label": "Ngày bắt đầu mua",
+              "detail": "Mốc chậm nhất phải khởi động"
+            }
+          ]
+        }
+      },
+      {
         "type": "p",
         "text": "Ví dụ giả định: hạng mục lắp cửa nhôm kính tầng 1–5 dự kiến bắt đầu ngày 15/6. Nhà cung cấp cần 5 tuần sản xuất và 1 tuần vận chuyển, lắp đặt; chào giá và phê duyệt mất khoảng 2 tuần; dự phòng 1 tuần cho việc duyệt mẫu và đo đạc lại. Như vậy quy trình mua phải bắt đầu chậm nhất khoảng 9 tuần trước, tức giữa tháng 4. Nếu chờ công trường gửi yêu cầu vào đầu tháng 6, hạng mục chắc chắn sẽ trễ."
       },
@@ -92,6 +125,51 @@
           "Nhóm thông dụng, sẵn hàng: quản lý bằng mức tồn tối thiểu tại kho và phiếu yêu cầu thông thường.",
           "Nhóm do chủ đầu tư cấp hoặc chỉ định: theo dõi ngày bàn giao để không ảnh hưởng tiến độ."
         ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "material-classes",
+          "kind": "matrix",
+          "title": "Phân loại vật tư để ưu tiên nguồn lực mua hàng",
+          "caption": "Chỉ nhóm vật tư rủi ro mới cần kế hoạch chi tiết từng mặt hàng; vật tư thông dụng quản lý bằng mức tồn tối thiểu.",
+          "alt": "Bảng phân loại vật tư trong kế hoạch mua vật tư theo tiến độ: vật tư sản xuất dài, vật tư giá trị lớn giá biến động, vật tư thông dụng và vật tư chủ đầu tư cấp, kèm cách lập kế hoạch cho từng nhóm.",
+          "corner": "Nhóm vật tư",
+          "columns": [
+            "Cách lập kế hoạch",
+            "Cần theo dõi"
+          ],
+          "rows": [
+            {
+              "label": "Sản xuất dài, theo quy cách",
+              "cells": [
+                "Từng mặt hàng",
+                "Duyệt mẫu, sản xuất, giao"
+              ]
+            },
+            {
+              "label": "Giá trị lớn, giá biến động",
+              "cells": [
+                "Gom nhu cầu theo giai đoạn",
+                "Chào giá, hợp đồng nguyên tắc"
+              ]
+            },
+            {
+              "label": "Thông dụng, sẵn hàng",
+              "cells": [
+                "Mức tồn tối thiểu",
+                "Phiếu yêu cầu thông thường"
+              ]
+            },
+            {
+              "label": "Chủ đầu tư cấp, chỉ định",
+              "cells": [
+                "Theo mốc bàn giao",
+                "Ngày bàn giao"
+              ]
+            }
+          ]
+        }
       },
       {
         "type": "h2",
@@ -219,6 +297,39 @@
         "text": "The core rule: the date procurement must start = date needed on site – delivery time – manufacturing time – quotation and approval time – contingency."
       },
       {
+        "type": "figure",
+        "figure": {
+          "id": "backward-scheduling",
+          "kind": "flow",
+          "title": "Working back from the date needed on site",
+          "caption": "The procurement start date is worked back from the programme, not from the day the site sends a purchase request.",
+          "alt": "Diagram of backward scheduling in a material procurement plan: from the date needed on site, subtract delivery, manufacturing, quotation and approval and contingency to find the latest procurement start date.",
+          "highlight": 4,
+          "steps": [
+            {
+              "label": "Date needed on site",
+              "detail": "Start date of the item in the programme"
+            },
+            {
+              "label": "Minus delivery time",
+              "detail": "Transport to site"
+            },
+            {
+              "label": "Minus manufacturing",
+              "detail": "As committed by the supplier"
+            },
+            {
+              "label": "Minus quote and approval",
+              "detail": "Plus contingency"
+            },
+            {
+              "label": "Procurement start",
+              "detail": "Latest date to get going"
+            }
+          ]
+        }
+      },
+      {
         "type": "p",
         "text": "Hypothetical example: installation of aluminium windows on levels 1–5 is due to start on 15 June. The supplier needs five weeks to manufacture and one week to deliver; quotation and approval take about two weeks; allow one week contingency for sample approval and site re-measurement. Procurement must therefore start about nine weeks earlier – mid-April. If you wait for the site to raise a request in early June, the item will certainly be late."
       },
@@ -238,6 +349,51 @@
           "Common, readily available items: manage through minimum stock levels and normal purchase requests.",
           "Client-supplied or nominated items: track handover dates so they do not hold up the programme."
         ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "material-classes",
+          "kind": "matrix",
+          "title": "Classifying materials to focus buying effort",
+          "caption": "Only the risky material groups need item-by-item planning; common materials can be run on minimum stock levels.",
+          "alt": "Table classifying materials in a procurement plan driven by the schedule: long-lead items, high-value volatile items, common items and client-supplied items, with how to plan and what to track for each.",
+          "corner": "Material group",
+          "columns": [
+            "How to plan",
+            "What to track"
+          ],
+          "rows": [
+            {
+              "label": "Long-lead, made to spec",
+              "cells": [
+                "Item by item",
+                "Samples, manufacture, delivery"
+              ]
+            },
+            {
+              "label": "High-value, volatile price",
+              "cells": [
+                "Bundle demand by phase",
+                "Tenders, framework agreements"
+              ]
+            },
+            {
+              "label": "Common, readily available",
+              "cells": [
+                "Minimum stock levels",
+                "Normal purchase requests"
+              ]
+            },
+            {
+              "label": "Client-supplied, nominated",
+              "cells": [
+                "By handover milestones",
+                "Handover dates"
+              ]
+            }
+          ]
+        }
       },
       {
         "type": "h2",

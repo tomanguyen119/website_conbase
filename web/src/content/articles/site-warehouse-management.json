@@ -70,6 +70,47 @@
         "text": "Mỗi chứng từ nên có trạng thái rõ ràng: nháp, đã ghi sổ, đã hủy. Chứng từ đã ghi sổ không sửa trực tiếp; nếu sai thì hủy hoặc lập chứng từ điều chỉnh. Cách làm này giữ lại dấu vết kiểm toán, giúp đối chiếu khi quyết toán vật tư với chủ đầu tư hoặc với thầu phụ."
       },
       {
+        "type": "figure",
+        "figure": {
+          "id": "documents",
+          "kind": "tree",
+          "title": "Sáu nghiệp vụ chứng từ kho công trình",
+          "caption": "Mọi biến động vật tư đều đi qua một loại chứng từ; chuyển kho luôn gồm hai vế để biết hàng đang trên đường.",
+          "alt": "Sơ đồ cây các chứng từ quản lý kho công trình: nhập kho, xuất kho, chuyển kho hai vế và điều chỉnh sau kiểm kê.",
+          "root": "Chứng từ kho",
+          "children": [
+            {
+              "label": "Nhập",
+              "children": [
+                "Từ đơn mua hàng",
+                "Hoàn trả từ công trường"
+              ]
+            },
+            {
+              "label": "Xuất",
+              "children": [
+                "Xuất cho thi công",
+                "Trả nhà cung cấp"
+              ]
+            },
+            {
+              "label": "Chuyển kho",
+              "children": [
+                "Xuất khỏi kho đi",
+                "Nhập vào kho đến"
+              ]
+            },
+            {
+              "label": "Điều chỉnh",
+              "children": [
+                "Chênh lệch kiểm kê",
+                "Hao hụt được duyệt"
+              ]
+            }
+          ]
+        }
+      },
+      {
         "type": "h2",
         "text": "Gắn xuất kho với dự án và WBS"
       },
@@ -80,6 +121,35 @@
       {
         "type": "p",
         "text": "Ví dụ giả định: công trình nhà xưởng có hạng mục “Móng M1–M12” với dự toán 48 tấn thép. Sau ba đợt xuất kho, tổng thép xuất cho hạng mục này đã là 53 tấn trong khi khối lượng móng mới hoàn thành khoảng 80%. Nếu phiếu xuất ghi đúng WBS, chỉ huy trưởng sẽ thấy cảnh báo ngay – có thể do cắt thép lãng phí, ghi sai hạng mục hoặc thất thoát – thay vì phát hiện khi quyết toán."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "rebar-overrun",
+          "kind": "bars",
+          "title": "Thép xuất cho hạng mục Móng M1–M12 so với dự toán",
+          "caption": "Khi phiếu xuất ghi đúng WBS, lượng thép xuất vượt dự toán dù móng mới xong khoảng 80% được phát hiện ngay, không đợi quyết toán.",
+          "alt": "Biểu đồ cột giả định trong quản lý kho công trình: dự toán 48 tấn thép, tương ứng 80% khối lượng 38,4 tấn, thực tế đã xuất 53 tấn.",
+          "note": "Ví dụ giả định",
+          "unit": "tấn thép",
+          "items": [
+            {
+              "label": "Dự toán hạng mục",
+              "value": 48,
+              "tone": "muted"
+            },
+            {
+              "label": "Tương ứng 80% hoàn thành",
+              "value": 38.4,
+              "tone": "base"
+            },
+            {
+              "label": "Đã xuất sau 3 đợt",
+              "value": 53,
+              "tone": "accent"
+            }
+          ]
+        }
       },
       {
         "type": "h3",
@@ -224,6 +294,47 @@
         "text": "Each document should have a clear status: draft, posted, cancelled. Posted documents are not edited directly; mistakes are cancelled or corrected with an adjustment. This preserves the audit trail and makes it much easier to reconcile materials with the client or with subcontractors at final account."
       },
       {
+        "type": "figure",
+        "figure": {
+          "id": "documents",
+          "kind": "tree",
+          "title": "Six core site warehouse transactions",
+          "caption": "Every material movement goes through a document type; a transfer always has two legs so goods in transit stay visible.",
+          "alt": "Tree diagram of site warehouse management documents: receipts, issues, two-leg transfers and adjustments after stock counts.",
+          "root": "Warehouse documents",
+          "children": [
+            {
+              "label": "Receipt",
+              "children": [
+                "Against a purchase order",
+                "Return from site"
+              ]
+            },
+            {
+              "label": "Issue",
+              "children": [
+                "Issue to construction",
+                "Return to supplier"
+              ]
+            },
+            {
+              "label": "Transfer",
+              "children": [
+                "Out of sending store",
+                "Into receiving store"
+              ]
+            },
+            {
+              "label": "Adjustment",
+              "children": [
+                "Stock count difference",
+                "Approved wastage"
+              ]
+            }
+          ]
+        }
+      },
+      {
         "type": "h2",
         "text": "Linking issues to projects and the WBS"
       },
@@ -234,6 +345,35 @@
       {
         "type": "p",
         "text": "Hypothetical example: a factory project has a “Footings F1–F12” package estimated at 48 tonnes of rebar. After three issues, 53 tonnes have gone to this package while the footings are only about 80% complete. If issues are recorded against the WBS, the site manager sees the warning immediately – wasteful cutting, a wrong allocation or loss – instead of discovering it at final account."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "rebar-overrun",
+          "kind": "bars",
+          "title": "Rebar issued to Footings F1–F12 versus the estimate",
+          "caption": "With issues recorded against the WBS, rebar issued above the estimate while footings are only about 80% done is spotted at once, not at final account.",
+          "alt": "Hypothetical bar chart for site warehouse management: 48 tonnes of rebar estimated, 38.4 tonnes matching 80% completion, 53 tonnes actually issued.",
+          "note": "Hypothetical example",
+          "unit": "tonnes of rebar",
+          "items": [
+            {
+              "label": "Package estimate",
+              "value": 48,
+              "tone": "muted"
+            },
+            {
+              "label": "Equivalent to 80% complete",
+              "value": 38.4,
+              "tone": "base"
+            },
+            {
+              "label": "Issued after 3 issues",
+              "value": 53,
+              "tone": "accent"
+            }
+          ]
+        }
       },
       {
         "type": "h3",

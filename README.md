@@ -15,7 +15,7 @@ kèm hệ thống tiếp nhận và quản lý yêu cầu tư vấn / đặt l�
 
 - [CONBASE_FEATURE_INVENTORY.md](CONBASE_FEATURE_INVENTORY.md) – kiểm kê chức năng ConBase từ mã nguồn (cơ sở cho mọi nội dung website) + ảnh chụp tương ứng
 - [WEBSITE_ARCHITECTURE.md](WEBSITE_ARCHITECTURE.md) – kiến trúc
-- [WEBSITE_TEST_REPORT.md](WEBSITE_TEST_REPORT.md) – kết quả kiểm thử (29/29 API, 212/212 E2E, Lighthouse)
+- [WEBSITE_TEST_REPORT.md](WEBSITE_TEST_REPORT.md) – kết quả kiểm thử (29/29 API, 213/213 E2E, Lighthouse)
 - [WEBSITE_SEO_REPORT.md](WEBSITE_SEO_REPORT.md) – SEO
 - [WEBSITE_SECURITY_REPORT.md](WEBSITE_SECURITY_REPORT.md) – bảo mật & bảo vệ dữ liệu cá nhân
 - [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) – triển khai

@@ -69,6 +69,51 @@
         ]
       },
       {
+        "type": "figure",
+        "figure": {
+          "id": "record-tree",
+          "kind": "tree",
+          "title": "Khung phân loại hồ sơ theo vòng đời dự án",
+          "caption": "Một khung phân loại dùng chung cho mọi dự án giúp ai cũng biết tài liệu nằm ở đâu, từ hồ sơ pháp lý đến hồ sơ quyết toán.",
+          "alt": "Sơ đồ cây quản lý hồ sơ dự án xây dựng theo vòng đời: hồ sơ pháp lý, thầu và hợp đồng, thiết kế kỹ thuật, thi công và chất lượng, thanh toán và quyết toán cùng các loại tài liệu tiêu biểu.",
+          "root": "Hồ sơ dự án",
+          "children": [
+            {
+              "label": "Pháp lý & hợp đồng",
+              "children": [
+                "Giấy phép, thiết kế duyệt",
+                "Hợp đồng, phụ lục",
+                "Bảo lãnh, thư từ"
+              ]
+            },
+            {
+              "label": "Thiết kế & kỹ thuật",
+              "children": [
+                "Bản vẽ thi công",
+                "Chỉ dẫn kỹ thuật",
+                "Biện pháp thi công"
+              ]
+            },
+            {
+              "label": "Thi công & chất lượng",
+              "children": [
+                "Nhật ký công trường",
+                "Biên bản nghiệm thu",
+                "Phiếu không phù hợp"
+              ]
+            },
+            {
+              "label": "Thanh toán & quyết toán",
+              "children": [
+                "Xác nhận khối lượng",
+                "Đề nghị thanh toán",
+                "Bản vẽ hoàn công"
+              ]
+            }
+          ]
+        }
+      },
+      {
         "type": "p",
         "text": "Danh mục hồ sơ bắt buộc phụ thuộc loại công trình, nguồn vốn và quy định hiện hành về quản lý chất lượng, hợp đồng và lưu trữ. Các quy định này thay đổi theo thời gian, vì vậy doanh nghiệp nên đối chiếu với văn bản đang có hiệu lực và tham khảo ý kiến chuyên gia pháp lý khi xây dựng danh mục chuẩn."
       },
@@ -97,6 +142,35 @@
           "Bị thay thế: đã có phiên bản mới hơn, vẫn được giữ lại để truy vết.",
           "Hủy: không còn giá trị, ghi rõ lý do."
         ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "status-flow",
+          "kind": "flow",
+          "title": "Vòng đời trạng thái của một tài liệu",
+          "caption": "Bản cũ không bị xóa mà chuyển sang “Bị thay thế”, để vẫn chứng minh được phần việc đã thi công theo phiên bản nào.",
+          "alt": "Sơ đồ quy trình kiểm soát phiên bản hồ sơ dự án: tài liệu đi từ nháp, trình duyệt, đã phát hành đến bị thay thế khi có phiên bản mới, bản cũ được giữ lại để truy vết.",
+          "highlight": 3,
+          "steps": [
+            {
+              "label": "Nháp",
+              "detail": "Chỉ người soạn và nhóm nội bộ thấy"
+            },
+            {
+              "label": "Trình duyệt",
+              "detail": "Gửi người có thẩm quyền xem xét"
+            },
+            {
+              "label": "Đã phát hành",
+              "detail": "Có hiệu lực, dùng để thi công"
+            },
+            {
+              "label": "Bị thay thế",
+              "detail": "Có bản mới, bản cũ giữ để truy vết"
+            }
+          ]
+        }
       },
       {
         "type": "p",
@@ -247,6 +321,51 @@
         ]
       },
       {
+        "type": "figure",
+        "figure": {
+          "id": "record-tree",
+          "kind": "tree",
+          "title": "Classifying records along the project life cycle",
+          "caption": "One classification scheme shared by every project means everyone knows where a document belongs, from legal records to the final account.",
+          "alt": "Tree diagram for construction document control by project life cycle: legal and contract, design and technical, construction and quality, payment and final account records with typical documents.",
+          "root": "Project records",
+          "children": [
+            {
+              "label": "Legal & contract",
+              "children": [
+                "Permits, approved design",
+                "Contract, appendices",
+                "Guarantees, letters"
+              ]
+            },
+            {
+              "label": "Design & technical",
+              "children": [
+                "Construction drawings",
+                "Specifications",
+                "Method statements"
+              ]
+            },
+            {
+              "label": "Construction & quality",
+              "children": [
+                "Site diary",
+                "Acceptance records",
+                "Non-conformance reports"
+              ]
+            },
+            {
+              "label": "Payment & final account",
+              "children": [
+                "Quantity certificates",
+                "Payment applications",
+                "As-built drawings"
+              ]
+            }
+          ]
+        }
+      },
+      {
         "type": "p",
         "text": "Which records are mandatory depends on the type of works, the funding source and current regulations on quality, contracts and archiving. These rules change over time, so check the regulations in force and seek professional advice when defining your standard list."
       },
@@ -275,6 +394,35 @@
           "Superseded: replaced by a newer revision but kept for traceability.",
           "Cancelled: no longer valid, with a recorded reason."
         ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "status-flow",
+          "kind": "flow",
+          "title": "The status life cycle of a document",
+          "caption": "Old revisions are not deleted but marked “Superseded”, so the team can still prove which revision the work was built to.",
+          "alt": "Construction document control flow: a document moves from draft to submitted for review, issued, and superseded when a new revision appears, with the old revision kept for traceability.",
+          "highlight": 3,
+          "steps": [
+            {
+              "label": "Draft",
+              "detail": "Visible only to the author and internal team"
+            },
+            {
+              "label": "Submitted",
+              "detail": "Sent to the authorised reviewer"
+            },
+            {
+              "label": "Issued",
+              "detail": "In force, used for construction"
+            },
+            {
+              "label": "Superseded",
+              "detail": "Newer revision exists, old one kept"
+            }
+          ]
+        }
       },
       {
         "type": "p",

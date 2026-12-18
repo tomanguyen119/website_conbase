@@ -58,6 +58,34 @@
         "text": "Nếu doanh nghiệp nhận ra mình ở vài dấu hiệu trên, việc thêm một phần mềm rời rạc nữa khó cải thiện tình hình. Cần bắt đầu từ nền móng dữ liệu."
       },
       {
+        "type": "figure",
+        "figure": {
+          "id": "digitised-vs-transformed",
+          "kind": "compare",
+          "title": "Số hóa rời rạc và chuyển đổi dựa trên dữ liệu",
+          "caption": "Thêm phần mềm không tự tạo ra chuyển đổi; khác biệt nằm ở dữ liệu gốc dùng chung, quy trình sinh dữ liệu và trách nhiệm rõ ràng.",
+          "alt": "Sơ đồ so sánh doanh nghiệp xây dựng mới số hóa rời rạc với chuyển đổi số dựa trên dữ liệu: file riêng từng công trình so với danh mục dùng chung, báo cáo chậm so với dữ liệu sinh ra từ quy trình.",
+          "left": {
+            "title": "Số hóa rời rạc",
+            "items": [
+              "Mỗi công trình một bộ file Excel",
+              "Một vật tư nhiều tên, nhiều mã",
+              "Báo cáo lãi lỗ chậm vài tuần",
+              "Duyệt qua tin nhắn, không truy vết"
+            ]
+          },
+          "right": {
+            "title": "Chuyển đổi dựa trên dữ liệu",
+            "items": [
+              "Danh mục gốc dùng chung",
+              "Dữ liệu sinh ra từ việc hằng ngày",
+              "Chi phí cập nhật liên tục",
+              "Mỗi dữ liệu có người chịu trách nhiệm"
+            ]
+          }
+        }
+      },
+      {
         "type": "h2",
         "text": "Lộ trình bốn giai đoạn đặt dữ liệu ở trung tâm"
       },
@@ -92,6 +120,34 @@
       {
         "type": "p",
         "text": "Khi dữ liệu đã đủ và sạch, báo cáo quản trị, bảng điều khiển cho giám đốc, cảnh báo bất thường và các công cụ AI mới thực sự có giá trị. Đảo ngược thứ tự – làm dashboard trước khi có dữ liệu chuẩn – thường tạo ra những biểu đồ đẹp nhưng không ai tin."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "roadmap-layers",
+          "kind": "stack",
+          "title": "Lộ trình bốn giai đoạn, dữ liệu gốc là nền móng",
+          "caption": "Mỗi tầng chỉ vững khi tầng bên dưới đã sẵn sàng: báo cáo và AI chỉ có giá trị khi dữ liệu gốc và quy trình đã chuẩn.",
+          "alt": "Sơ đồ các tầng của lộ trình chuyển đổi số xây dựng: dữ liệu gốc chuẩn hóa ở nền, số hóa quy trình sinh ra tiền, đưa hiện trường vào hệ thống, và báo cáo, phân tích, AI hỗ trợ ở trên cùng.",
+          "layers": [
+            {
+              "label": "4. Báo cáo, phân tích, AI",
+              "detail": "Bảng điều khiển, cảnh báo bất thường"
+            },
+            {
+              "label": "3. Hiện trường",
+              "detail": "Nhật ký, tiến độ theo khối lượng, chất lượng"
+            },
+            {
+              "label": "2. Quy trình sinh ra tiền",
+              "detail": "Dự toán, mua hàng, hợp đồng, thanh toán"
+            },
+            {
+              "label": "1. Dữ liệu gốc",
+              "detail": "Đối tác, vật tư, CBS, WBS, định mức, giá"
+            }
+          ]
+        }
       },
       {
         "type": "quote",
@@ -207,6 +263,34 @@
         "text": "If several of these sound familiar, adding yet another standalone tool will not help much. Start with the data foundation."
       },
       {
+        "type": "figure",
+        "figure": {
+          "id": "digitised-vs-transformed",
+          "kind": "compare",
+          "title": "Scattered digitising vs data-led transformation",
+          "caption": "Adding software does not create transformation; the difference is shared master data, processes that create data and clear ownership.",
+          "alt": "Comparison of a construction company that only digitises in silos with data-led digital transformation: per-project files versus shared master data, late reports versus data created by daily processes.",
+          "left": {
+            "title": "Scattered digitising",
+            "items": [
+              "Separate spreadsheets per project",
+              "One material, many names and codes",
+              "Profit reports weeks late",
+              "Approvals in chat, no audit trail"
+            ]
+          },
+          "right": {
+            "title": "Data-led transformation",
+            "items": [
+              "Shared master data",
+              "Data created by daily work",
+              "Cost updated continuously",
+              "Every data type has an owner"
+            ]
+          }
+        }
+      },
+      {
         "type": "h2",
         "text": "A four-stage roadmap with data at the centre"
       },
@@ -241,6 +325,34 @@
       {
         "type": "p",
         "text": "Once data is complete and clean, management reports, executive dashboards, anomaly warnings and AI tools start to deliver real value. Reversing the order – building dashboards before the data is standardised – usually produces attractive charts nobody trusts."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "roadmap-layers",
+          "kind": "stack",
+          "title": "A four-stage roadmap built on master data",
+          "caption": "Each layer only holds when the one below is ready: reporting and AI add value only once master data and processes are standardised.",
+          "alt": "Layered diagram of a construction digital transformation roadmap: standardised master data at the base, digitised money processes, the site brought into the system, and reporting, analytics and AI on top.",
+          "layers": [
+            {
+              "label": "4. Reporting, analytics, AI",
+              "detail": "Dashboards, anomaly alerts"
+            },
+            {
+              "label": "3. Site",
+              "detail": "Diaries, quantity-based progress, quality"
+            },
+            {
+              "label": "2. Money processes",
+              "detail": "Estimate, purchasing, contracts, payment"
+            },
+            {
+              "label": "1. Master data",
+              "detail": "Partners, materials, CBS, WBS, norms, prices"
+            }
+          ]
+        }
       },
       {
         "type": "quote",

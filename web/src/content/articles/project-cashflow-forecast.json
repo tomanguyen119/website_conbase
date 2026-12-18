@@ -90,6 +90,34 @@
         ]
       },
       {
+        "type": "figure",
+        "figure": {
+          "id": "certainty",
+          "kind": "stack",
+          "title": "Bốn mức độ chắc chắn của dòng tiền dự án",
+          "caption": "Gắn nhãn từng con số theo mức độ chắc chắn giúp ban tài chính biết phần nào của dòng tiền tháng tới thực sự đáng tin.",
+          "alt": "Sơ đồ phân loại dòng tiền dự án xây dựng theo mức độ chắc chắn: thực tế đã thu chi, đã xác nhận có căn cứ, dự báo từ tiến độ và ngân sách, kịch bản giả định nếu – thì.",
+          "layers": [
+            {
+              "label": "Thực tế",
+              "detail": "Tiền đã thu hoặc đã chi, có chứng từ"
+            },
+            {
+              "label": "Đã xác nhận",
+              "detail": "Hồ sơ thanh toán được xác nhận, hóa đơn đến hạn"
+            },
+            {
+              "label": "Dự báo",
+              "detail": "Ước tính từ tiến độ, ngân sách, điều khoản hợp đồng"
+            },
+            {
+              "label": "Kịch bản",
+              "detail": "Giả định “nếu – thì”, không trộn vào số chính"
+            }
+          ]
+        }
+      },
+      {
         "type": "p",
         "text": "Cách phân loại này giúp giám đốc tài chính biết bao nhiêu phần trăm dòng tiền tháng tới thực sự chắc chắn, và tránh ra quyết định dựa trên những khoản tiền “hy vọng sẽ về”."
       },
@@ -108,6 +136,35 @@
           "Tháng 2: chưa có tiền về vì hồ sơ đợt 1 đang xét duyệt, chi 7 tỷ. Lũy kế: −5 tỷ.",
           "Tháng 3: nhận thanh toán đợt 1 cho khối lượng 4,5 tỷ, trừ thu hồi tạm ứng 0,45 tỷ và giữ lại 0,225 tỷ, thực nhận 3,825 tỷ; chi 8 tỷ. Lũy kế: khoảng −9,2 tỷ."
         ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "funding-gap",
+          "kind": "bars",
+          "title": "Khoảng thiếu vốn lũy kế đến tháng thứ ba",
+          "caption": "Dù công trình có lãi, chi lũy kế đến tháng 3 vượt thu lũy kế khoảng 9,2 tỷ đồng – đây là vốn lưu động cần chuẩn bị trước.",
+          "alt": "Biểu đồ cột dự báo dòng tiền dự án xây dựng giả định: chi lũy kế 19 tỷ, thu lũy kế khoảng 9,8 tỷ, khoảng thiếu hụt vốn khoảng 9,2 tỷ đồng vào tháng thứ ba.",
+          "note": "Ví dụ giả định, hợp đồng 60 tỷ đồng, bỏ qua thuế GTGT",
+          "unit": "tỷ đ",
+          "items": [
+            {
+              "label": "Chi lũy kế đến T3",
+              "value": 19,
+              "tone": "muted"
+            },
+            {
+              "label": "Thu lũy kế đến T3",
+              "value": 9.8,
+              "tone": "base"
+            },
+            {
+              "label": "Khoảng thiếu vốn",
+              "value": 9.2,
+              "tone": "accent"
+            }
+          ]
+        }
       },
       {
         "type": "p",
@@ -249,6 +306,34 @@
         ]
       },
       {
+        "type": "figure",
+        "figure": {
+          "id": "certainty",
+          "kind": "stack",
+          "title": "Four levels of certainty in project cash flow",
+          "caption": "Labelling every figure by how certain it is shows the finance team how much of next month’s cash can really be relied on.",
+          "alt": "Classification of construction project cash flow by certainty: actual cash received or paid, confirmed amounts with firm evidence, forecasts from schedule and budget, and what-if scenarios kept apart.",
+          "layers": [
+            {
+              "label": "Actual",
+              "detail": "Money already received or paid, with documents"
+            },
+            {
+              "label": "Confirmed",
+              "detail": "Certified payment claims, supplier invoices due"
+            },
+            {
+              "label": "Forecast",
+              "detail": "Estimated from schedule, budget and contract terms"
+            },
+            {
+              "label": "Scenario",
+              "detail": "What-if assumptions, kept out of the main forecast"
+            }
+          ]
+        }
+      },
+      {
         "type": "p",
         "text": "This lets the finance director see how much of next month’s cash is genuinely certain and avoid decisions based on money that is merely hoped for."
       },
@@ -267,6 +352,35 @@
           "Month 2: nothing received as the first claim is under review, VND 7 billion spent. Cumulative: −5 billion.",
           "Month 3: first payment for VND 4.5 billion of work, less 0.45 billion advance recovery and 0.225 billion retention, so 3.825 billion received; VND 8 billion spent. Cumulative: about −9.2 billion."
         ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "funding-gap",
+          "kind": "bars",
+          "title": "Cumulative funding gap by month three",
+          "caption": "Even on a profitable project, cumulative cash out by month 3 exceeds cash in by about VND 9.2 billion – working capital to arrange in advance.",
+          "alt": "Bar chart of a hypothetical construction project cash flow forecast: cumulative cash out of VND 19 billion, cumulative cash in of about 9.8 billion and a funding gap of about 9.2 billion in month three.",
+          "note": "Hypothetical VND 60 billion contract, VAT ignored",
+          "unit": "billion VND",
+          "items": [
+            {
+              "label": "Cash out to month 3",
+              "value": 19,
+              "tone": "muted"
+            },
+            {
+              "label": "Cash in to month 3",
+              "value": 9.8,
+              "tone": "base"
+            },
+            {
+              "label": "Funding gap",
+              "value": 9.2,
+              "tone": "accent"
+            }
+          ]
+        }
       },
       {
         "type": "p",

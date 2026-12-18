@@ -2,8 +2,14 @@
   "key": "crm-pipeline-contractors",
   "published": "2026-12-18",
   "cover": "opportunities",
-  "modules": ["bidding"],
-  "related": ["bid-no-bid-decision", "tender-pricing-strategy", "construction-erp-guide"],
+  "modules": [
+    "bidding"
+  ],
+  "related": [
+    "bid-no-bid-decision",
+    "tender-pricing-strategy",
+    "construction-erp-guide"
+  ],
   "vi": {
     "slug": "quan-ly-co-hoi-kinh-doanh-nha-thau",
     "title": "CRM cho nhà thầu xây dựng: quản lý cơ hội kinh doanh theo pipeline",
@@ -12,59 +18,214 @@
     "author": "Đội ngũ ConBase",
     "readingMinutes": 6,
     "body": [
-      { "type": "p", "text": "CRM cho nhà thầu xây dựng khác khá nhiều so với CRM bán lẻ hay dịch vụ: mỗi cơ hội có giá trị lớn, thời gian theo đuổi kéo dài hàng tháng, liên quan đến nhiều bên như chủ đầu tư, đơn vị tư vấn, ban quản lý dự án, và thường kết thúc bằng một gói thầu chứ không phải một đơn hàng. Khi thông tin cơ hội chỉ nằm trong sổ tay hoặc điện thoại của giám đốc kinh doanh, doanh nghiệp không biết mình đang theo đuổi bao nhiêu việc, giá trị kỳ vọng là bao nhiêu và vì sao lại trượt." },
-      { "type": "p", "text": "Bài viết này hướng dẫn cách tổ chức pipeline (phễu) cơ hội kinh doanh cho nhà thầu: định nghĩa các giai đoạn, cách ước lượng doanh thu kỳ vọng, ghi nhận hoạt động chăm sóc và chuyển cơ hội đã thắng thành dự án mà không phải nhập lại dữ liệu." },
-      { "type": "h2", "text": "Vì sao nhà thầu cần quản lý pipeline" },
-      { "type": "p", "text": "Doanh nghiệp xây dựng sống bằng khối lượng công việc gối đầu. Nếu chỉ nhìn vào hợp đồng đã ký, ban giám đốc thường phát hiện “hụt việc” khi đã quá muộn – lúc đội thi công sắp rảnh mà chưa có công trình mới. Một pipeline được quản lý tốt cho phép nhìn trước sáu đến mười hai tháng: có bao nhiêu cơ hội ở từng giai đoạn, tổng giá trị kỳ vọng ra sao, nguồn lực dự toán và đấu thầu có đủ để đáp ứng không." },
-      { "type": "ul", "items": [
-        "Dự báo doanh thu và khối lượng việc trong các quý tới.",
-        "Phân bổ nhân sự dự toán, đấu thầu cho những cơ hội đáng theo đuổi nhất.",
-        "Giữ lại lịch sử quan hệ với chủ đầu tư khi nhân sự kinh doanh nghỉ việc.",
-        "Học từ các cơ hội thua: thua vì giá, vì năng lực, hay vì tham gia quá muộn."
-      ] },
-      { "type": "h2", "text": "Thiết kế các giai đoạn của pipeline" },
-      { "type": "p", "text": "Mỗi giai đoạn cần có tiêu chí vào và ra rõ ràng, để hai người khác nhau đặt cùng một cơ hội vào cùng một giai đoạn. Một cấu trúc phù hợp với nhà thầu thường gồm:" },
-      { "type": "ol", "items": [
-        "Đầu mối (Lead): mới có thông tin về dự án tiềm năng – từ quan hệ, tin đăng, giới thiệu.",
-        "Đã xác minh (Qualified): đã xác nhận chủ đầu tư, nguồn vốn, quy mô, thời điểm dự kiến và loại hình phù hợp năng lực.",
-        "Đề xuất (Proposal): đang tiếp xúc kỹ thuật, gửi hồ sơ năng lực, phương án sơ bộ hoặc báo giá tham khảo.",
-        "Đấu thầu (Tendering): đã có hồ sơ mời thầu hoặc yêu cầu chào giá chính thức, đang lập hồ sơ dự thầu.",
-        "Đàm phán (Negotiation): đã nộp, đang thương thảo giá, điều khoản, tiến độ.",
-        "Kết thúc: Thắng (Won), Thua (Lost) hoặc Hủy (Cancelled) – kèm lý do."
-      ] },
-      { "type": "p", "text": "Giai đoạn “Hủy” nên tách khỏi “Thua”: dự án bị dừng vì chủ đầu tư thiếu vốn khác hẳn với việc thua vì giá cao hơn đối thủ. Gộp hai loại này sẽ làm sai lệch tỷ lệ trúng thầu." },
-      { "type": "h2", "text": "Doanh thu kỳ vọng và xác suất thắng" },
-      { "type": "p", "text": "Tổng giá trị pipeline thường gây ảo giác: mười cơ hội, mỗi cơ hội 50 tỷ đồng, không có nghĩa doanh nghiệp sắp có 500 tỷ việc. Cách thực tế hơn là gán cho mỗi cơ hội một xác suất thắng và tính doanh thu kỳ vọng bằng giá trị ước tính nhân xác suất." },
-      { "type": "p", "text": "Ví dụ giả định: cơ hội A trị giá 40 tỷ đồng ở giai đoạn Đề xuất, xác suất 20% – kỳ vọng 8 tỷ. Cơ hội B trị giá 25 tỷ đồng ở giai đoạn Đàm phán, xác suất 60% – kỳ vọng 15 tỷ. Dù A lớn hơn, B mới là cơ hội cần dồn nguồn lực trong tháng này. Xác suất ban đầu có thể gắn theo giai đoạn, sau đó người phụ trách điều chỉnh theo hiểu biết thực tế – nhưng nên ghi lý do để ban giám đốc đánh giá được độ lạc quan của từng người." },
-      { "type": "quote", "text": "Pipeline tốt không phải pipeline lớn, mà là pipeline trung thực – nơi mỗi con số đều giải thích được." },
-      { "type": "h2", "text": "Ghi nhận hoạt động và quan hệ khách hàng" },
-      { "type": "p", "text": "Với nhà thầu, quan hệ với chủ đầu tư và đơn vị tư vấn là tài sản. Mỗi cuộc gọi, buổi gặp, lần gửi hồ sơ năng lực nên được ghi lại như một hoạt động gắn với cơ hội, có người phụ trách và hạn hoàn thành. Khi một cơ hội chuyển giao giữa các nhân sự, người mới đọc được toàn bộ lịch sử thay vì bắt đầu lại từ đầu." },
-      { "type": "p", "text": "Danh mục đối tác nên dùng chung cho cả doanh nghiệp: cùng một chủ đầu tư xuất hiện trong cơ hội kinh doanh, gói thầu, hợp đồng và công nợ phải thu. Nếu mỗi phòng tự quản lý một danh sách khách hàng, việc trả lời câu hỏi “chúng ta đã làm bao nhiêu công trình cho chủ đầu tư này, thu tiền có đúng hạn không” sẽ tốn nhiều công sức." },
-      { "type": "h2", "text": "Từ cơ hội đến gói thầu và dự án" },
-      { "type": "p", "text": "Điểm yếu lớn nhất của việc quản lý cơ hội bằng bảng tính là sự đứt gãy dữ liệu. Thông tin cơ hội nằm ở phòng kinh doanh, hồ sơ dự thầu ở phòng dự toán, còn khi trúng thầu thì phòng dự án lại nhập lại tên công trình, chủ đầu tư, giá trị hợp đồng. Mỗi lần nhập lại là một lần có thể sai." },
-      { "type": "ol", "items": [
-        "Khi cơ hội vào giai đoạn Đấu thầu, tạo gói thầu liên kết với cơ hội để theo dõi hồ sơ, việc cần làm, bảo lãnh dự thầu.",
-        "Trước khi đầu tư nguồn lực lập hồ sơ, đánh giá Bid/No-Bid theo tiêu chí có trọng số và để người có thẩm quyền quyết định.",
-        "Khi có kết quả, ghi nhận Thắng/Thua kèm giá trúng thầu và chênh lệch so với đơn vị trúng (nếu có thông tin công khai).",
-        "Khi thắng, chuyển cơ hội hoặc gói thầu thành dự án, kế thừa chủ đầu tư và thông tin cơ bản."
-      ] },
-      { "type": "h2", "text": "Các chỉ số nên theo dõi" },
-      { "type": "ul", "items": [
-        "Tổng doanh thu kỳ vọng theo giai đoạn và theo quý dự kiến ký.",
-        "Tỷ lệ chuyển đổi giữa các giai đoạn, đặc biệt từ Đấu thầu sang Thắng.",
-        "Tỷ lệ trúng thầu theo kỳ và theo chủ đầu tư.",
-        "Thời gian trung bình một cơ hội nằm ở mỗi giai đoạn – cơ hội “đứng yên” quá lâu thường cần được đóng lại.",
-        "Lý do thua phổ biến, để điều chỉnh chiến lược giá hoặc năng lực."
-      ] },
-      { "type": "h2", "text": "ConBase hỗ trợ quản lý cơ hội kinh doanh như thế nào" },
-      { "type": "p", "text": "Phân hệ Kinh doanh & Đấu thầu của ConBase Construction ERP có quản lý cơ hội theo các giai đoạn Đầu mối → Đã xác minh → Đề xuất → Đấu thầu → Đàm phán → Thắng/Thua/Hủy, hiển thị dạng bảng Kanban, kèm xác suất thắng, doanh thu kỳ vọng và hoạt động chăm sóc (cuộc gọi, công việc) cho từng cơ hội. Chủ đầu tư, nhà cung cấp và thầu phụ dùng chung một danh mục đối tác. Cơ hội có thể chuyển thành dự án; gói thầu có đánh giá Bid/No-Bid theo tiêu chí có trọng số do người có thẩm quyền quyết định, theo dõi kết quả và tỷ lệ trúng thầu theo kỳ, theo chủ đầu tư." },
-      { "type": "p", "text": "Hệ thống không tự mô phỏng xác suất trúng thầu – các con số xác suất do người phụ trách nhập và chịu trách nhiệm. Nếu bạn muốn xem pipeline trên dữ liệu mẫu, có thể đăng ký buổi demo hoặc tư vấn với đội ngũ ConBase." }
+      {
+        "type": "p",
+        "text": "CRM cho nhà thầu xây dựng khác khá nhiều so với CRM bán lẻ hay dịch vụ: mỗi cơ hội có giá trị lớn, thời gian theo đuổi kéo dài hàng tháng, liên quan đến nhiều bên như chủ đầu tư, đơn vị tư vấn, ban quản lý dự án, và thường kết thúc bằng một gói thầu chứ không phải một đơn hàng. Khi thông tin cơ hội chỉ nằm trong sổ tay hoặc điện thoại của giám đốc kinh doanh, doanh nghiệp không biết mình đang theo đuổi bao nhiêu việc, giá trị kỳ vọng là bao nhiêu và vì sao lại trượt."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này hướng dẫn cách tổ chức pipeline (phễu) cơ hội kinh doanh cho nhà thầu: định nghĩa các giai đoạn, cách ước lượng doanh thu kỳ vọng, ghi nhận hoạt động chăm sóc và chuyển cơ hội đã thắng thành dự án mà không phải nhập lại dữ liệu."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao nhà thầu cần quản lý pipeline"
+      },
+      {
+        "type": "p",
+        "text": "Doanh nghiệp xây dựng sống bằng khối lượng công việc gối đầu. Nếu chỉ nhìn vào hợp đồng đã ký, ban giám đốc thường phát hiện “hụt việc” khi đã quá muộn – lúc đội thi công sắp rảnh mà chưa có công trình mới. Một pipeline được quản lý tốt cho phép nhìn trước sáu đến mười hai tháng: có bao nhiêu cơ hội ở từng giai đoạn, tổng giá trị kỳ vọng ra sao, nguồn lực dự toán và đấu thầu có đủ để đáp ứng không."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Dự báo doanh thu và khối lượng việc trong các quý tới.",
+          "Phân bổ nhân sự dự toán, đấu thầu cho những cơ hội đáng theo đuổi nhất.",
+          "Giữ lại lịch sử quan hệ với chủ đầu tư khi nhân sự kinh doanh nghỉ việc.",
+          "Học từ các cơ hội thua: thua vì giá, vì năng lực, hay vì tham gia quá muộn."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Thiết kế các giai đoạn của pipeline"
+      },
+      {
+        "type": "p",
+        "text": "Mỗi giai đoạn cần có tiêu chí vào và ra rõ ràng, để hai người khác nhau đặt cùng một cơ hội vào cùng một giai đoạn. Một cấu trúc phù hợp với nhà thầu thường gồm:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Đầu mối (Lead): mới có thông tin về dự án tiềm năng – từ quan hệ, tin đăng, giới thiệu.",
+          "Đã xác minh (Qualified): đã xác nhận chủ đầu tư, nguồn vốn, quy mô, thời điểm dự kiến và loại hình phù hợp năng lực.",
+          "Đề xuất (Proposal): đang tiếp xúc kỹ thuật, gửi hồ sơ năng lực, phương án sơ bộ hoặc báo giá tham khảo.",
+          "Đấu thầu (Tendering): đã có hồ sơ mời thầu hoặc yêu cầu chào giá chính thức, đang lập hồ sơ dự thầu.",
+          "Đàm phán (Negotiation): đã nộp, đang thương thảo giá, điều khoản, tiến độ.",
+          "Kết thúc: Thắng (Won), Thua (Lost) hoặc Hủy (Cancelled) – kèm lý do."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Giai đoạn “Hủy” nên tách khỏi “Thua”: dự án bị dừng vì chủ đầu tư thiếu vốn khác hẳn với việc thua vì giá cao hơn đối thủ. Gộp hai loại này sẽ làm sai lệch tỷ lệ trúng thầu."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "pipeline-stages",
+          "kind": "flow",
+          "title": "Các giai đoạn pipeline cơ hội của nhà thầu",
+          "caption": "Mỗi giai đoạn có tiêu chí vào và ra rõ ràng, để hai người khác nhau xếp cùng một cơ hội vào cùng một giai đoạn.",
+          "alt": "Sơ đồ pipeline CRM cho nhà thầu xây dựng: đầu mối, đã xác minh, đề xuất, đấu thầu, đàm phán và kết thúc thắng, thua hoặc hủy kèm lý do.",
+          "steps": [
+            {
+              "label": "Đầu mối",
+              "detail": "Mới có thông tin dự án tiềm năng"
+            },
+            {
+              "label": "Đã xác minh",
+              "detail": "Chủ đầu tư, nguồn vốn, quy mô, thời điểm"
+            },
+            {
+              "label": "Đề xuất",
+              "detail": "Hồ sơ năng lực, báo giá tham khảo"
+            },
+            {
+              "label": "Đấu thầu",
+              "detail": "Có hồ sơ mời thầu, đang lập hồ sơ"
+            },
+            {
+              "label": "Đàm phán",
+              "detail": "Thương thảo giá, điều khoản, tiến độ"
+            },
+            {
+              "label": "Thắng / Thua / Hủy",
+              "detail": "Ghi kèm lý do"
+            }
+          ],
+          "highlight": 3
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Doanh thu kỳ vọng và xác suất thắng"
+      },
+      {
+        "type": "p",
+        "text": "Tổng giá trị pipeline thường gây ảo giác: mười cơ hội, mỗi cơ hội 50 tỷ đồng, không có nghĩa doanh nghiệp sắp có 500 tỷ việc. Cách thực tế hơn là gán cho mỗi cơ hội một xác suất thắng và tính doanh thu kỳ vọng bằng giá trị ước tính nhân xác suất."
+      },
+      {
+        "type": "p",
+        "text": "Ví dụ giả định: cơ hội A trị giá 40 tỷ đồng ở giai đoạn Đề xuất, xác suất 20% – kỳ vọng 8 tỷ. Cơ hội B trị giá 25 tỷ đồng ở giai đoạn Đàm phán, xác suất 60% – kỳ vọng 15 tỷ. Dù A lớn hơn, B mới là cơ hội cần dồn nguồn lực trong tháng này. Xác suất ban đầu có thể gắn theo giai đoạn, sau đó người phụ trách điều chỉnh theo hiểu biết thực tế – nhưng nên ghi lý do để ban giám đốc đánh giá được độ lạc quan của từng người."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "expected-revenue",
+          "kind": "bars",
+          "title": "Giá trị cơ hội và doanh thu kỳ vọng",
+          "caption": "Cơ hội nhỏ hơn nhưng xác suất thắng cao có thể mang doanh thu kỳ vọng lớn hơn, nên đáng được ưu tiên nguồn lực.",
+          "alt": "Biểu đồ cột ví dụ giả định về pipeline nhà thầu: cơ hội A 40 tỷ đồng xác suất 20% kỳ vọng 8 tỷ; cơ hội B 25 tỷ đồng xác suất 60% kỳ vọng 15 tỷ.",
+          "note": "Ví dụ giả định",
+          "unit": "tỷ đ",
+          "items": [
+            {
+              "label": "A – giá trị ước tính",
+              "value": 40,
+              "tone": "muted"
+            },
+            {
+              "label": "A – kỳ vọng (20%)",
+              "value": 8,
+              "tone": "base"
+            },
+            {
+              "label": "B – giá trị ước tính",
+              "value": 25,
+              "tone": "muted"
+            },
+            {
+              "label": "B – kỳ vọng (60%)",
+              "value": 15,
+              "tone": "accent"
+            }
+          ]
+        }
+      },
+      {
+        "type": "quote",
+        "text": "Pipeline tốt không phải pipeline lớn, mà là pipeline trung thực – nơi mỗi con số đều giải thích được."
+      },
+      {
+        "type": "h2",
+        "text": "Ghi nhận hoạt động và quan hệ khách hàng"
+      },
+      {
+        "type": "p",
+        "text": "Với nhà thầu, quan hệ với chủ đầu tư và đơn vị tư vấn là tài sản. Mỗi cuộc gọi, buổi gặp, lần gửi hồ sơ năng lực nên được ghi lại như một hoạt động gắn với cơ hội, có người phụ trách và hạn hoàn thành. Khi một cơ hội chuyển giao giữa các nhân sự, người mới đọc được toàn bộ lịch sử thay vì bắt đầu lại từ đầu."
+      },
+      {
+        "type": "p",
+        "text": "Danh mục đối tác nên dùng chung cho cả doanh nghiệp: cùng một chủ đầu tư xuất hiện trong cơ hội kinh doanh, gói thầu, hợp đồng và công nợ phải thu. Nếu mỗi phòng tự quản lý một danh sách khách hàng, việc trả lời câu hỏi “chúng ta đã làm bao nhiêu công trình cho chủ đầu tư này, thu tiền có đúng hạn không” sẽ tốn nhiều công sức."
+      },
+      {
+        "type": "h2",
+        "text": "Từ cơ hội đến gói thầu và dự án"
+      },
+      {
+        "type": "p",
+        "text": "Điểm yếu lớn nhất của việc quản lý cơ hội bằng bảng tính là sự đứt gãy dữ liệu. Thông tin cơ hội nằm ở phòng kinh doanh, hồ sơ dự thầu ở phòng dự toán, còn khi trúng thầu thì phòng dự án lại nhập lại tên công trình, chủ đầu tư, giá trị hợp đồng. Mỗi lần nhập lại là một lần có thể sai."
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Khi cơ hội vào giai đoạn Đấu thầu, tạo gói thầu liên kết với cơ hội để theo dõi hồ sơ, việc cần làm, bảo lãnh dự thầu.",
+          "Trước khi đầu tư nguồn lực lập hồ sơ, đánh giá Bid/No-Bid theo tiêu chí có trọng số và để người có thẩm quyền quyết định.",
+          "Khi có kết quả, ghi nhận Thắng/Thua kèm giá trúng thầu và chênh lệch so với đơn vị trúng (nếu có thông tin công khai).",
+          "Khi thắng, chuyển cơ hội hoặc gói thầu thành dự án, kế thừa chủ đầu tư và thông tin cơ bản."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Các chỉ số nên theo dõi"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Tổng doanh thu kỳ vọng theo giai đoạn và theo quý dự kiến ký.",
+          "Tỷ lệ chuyển đổi giữa các giai đoạn, đặc biệt từ Đấu thầu sang Thắng.",
+          "Tỷ lệ trúng thầu theo kỳ và theo chủ đầu tư.",
+          "Thời gian trung bình một cơ hội nằm ở mỗi giai đoạn – cơ hội “đứng yên” quá lâu thường cần được đóng lại.",
+          "Lý do thua phổ biến, để điều chỉnh chiến lược giá hoặc năng lực."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ quản lý cơ hội kinh doanh như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Phân hệ Kinh doanh & Đấu thầu của ConBase Construction ERP có quản lý cơ hội theo các giai đoạn Đầu mối → Đã xác minh → Đề xuất → Đấu thầu → Đàm phán → Thắng/Thua/Hủy, hiển thị dạng bảng Kanban, kèm xác suất thắng, doanh thu kỳ vọng và hoạt động chăm sóc (cuộc gọi, công việc) cho từng cơ hội. Chủ đầu tư, nhà cung cấp và thầu phụ dùng chung một danh mục đối tác. Cơ hội có thể chuyển thành dự án; gói thầu có đánh giá Bid/No-Bid theo tiêu chí có trọng số do người có thẩm quyền quyết định, theo dõi kết quả và tỷ lệ trúng thầu theo kỳ, theo chủ đầu tư."
+      },
+      {
+        "type": "p",
+        "text": "Hệ thống không tự mô phỏng xác suất trúng thầu – các con số xác suất do người phụ trách nhập và chịu trách nhiệm. Nếu bạn muốn xem pipeline trên dữ liệu mẫu, có thể đăng ký buổi demo hoặc tư vấn với đội ngũ ConBase."
+      }
     ],
     "faq": [
-      { "q": "CRM cho nhà thầu xây dựng khác CRM thông thường ở điểm nào?", "a": "Cơ hội của nhà thầu có giá trị lớn, chu kỳ dài, nhiều bên liên quan và thường đi qua bước đấu thầu. Vì vậy pipeline cần gắn với gói thầu, hồ sơ dự thầu và chuyển được thành dự án khi trúng." },
-      { "q": "Nên chia pipeline cơ hội thành bao nhiêu giai đoạn?", "a": "Khoảng năm đến sáu giai đoạn đang hoạt động cộng với các trạng thái kết thúc Thắng, Thua, Hủy là đủ cho đa số nhà thầu. Quan trọng hơn số giai đoạn là tiêu chí vào – ra rõ ràng." },
-      { "q": "Doanh thu kỳ vọng được tính thế nào?", "a": "Doanh thu kỳ vọng bằng giá trị ước tính của cơ hội nhân với xác suất thắng. Tổng doanh thu kỳ vọng phản ánh thực tế hơn tổng giá trị pipeline." },
-      { "q": "Vì sao phải tách trạng thái Hủy với Thua?", "a": "Dự án bị hủy vì lý do của chủ đầu tư không phản ánh năng lực cạnh tranh của nhà thầu. Gộp chung sẽ làm sai lệch tỷ lệ trúng thầu và phân tích lý do thua." }
+      {
+        "q": "CRM cho nhà thầu xây dựng khác CRM thông thường ở điểm nào?",
+        "a": "Cơ hội của nhà thầu có giá trị lớn, chu kỳ dài, nhiều bên liên quan và thường đi qua bước đấu thầu. Vì vậy pipeline cần gắn với gói thầu, hồ sơ dự thầu và chuyển được thành dự án khi trúng."
+      },
+      {
+        "q": "Nên chia pipeline cơ hội thành bao nhiêu giai đoạn?",
+        "a": "Khoảng năm đến sáu giai đoạn đang hoạt động cộng với các trạng thái kết thúc Thắng, Thua, Hủy là đủ cho đa số nhà thầu. Quan trọng hơn số giai đoạn là tiêu chí vào – ra rõ ràng."
+      },
+      {
+        "q": "Doanh thu kỳ vọng được tính thế nào?",
+        "a": "Doanh thu kỳ vọng bằng giá trị ước tính của cơ hội nhân với xác suất thắng. Tổng doanh thu kỳ vọng phản ánh thực tế hơn tổng giá trị pipeline."
+      },
+      {
+        "q": "Vì sao phải tách trạng thái Hủy với Thua?",
+        "a": "Dự án bị hủy vì lý do của chủ đầu tư không phản ánh năng lực cạnh tranh của nhà thầu. Gộp chung sẽ làm sai lệch tỷ lệ trúng thầu và phân tích lý do thua."
+      }
     ]
   },
   "en": {
@@ -75,59 +236,214 @@
     "author": "ConBase team",
     "readingMinutes": 6,
     "body": [
-      { "type": "p", "text": "CRM for construction contractors is quite different from CRM in retail or services: each opportunity is large, pursued over months, involves several parties such as the client, consultants and the project management unit, and usually ends in a tender rather than an order. When opportunity information lives only in the sales director’s notebook or phone, the company cannot tell how many deals it is pursuing, what the expected revenue is, or why it keeps losing." },
-      { "type": "p", "text": "This article explains how to organise an opportunity pipeline for a contractor: defining stages, estimating expected revenue, logging relationship activities and converting won opportunities into projects without re-entering data." },
-      { "type": "h2", "text": "Why contractors need pipeline management" },
-      { "type": "p", "text": "Construction companies live on a rolling backlog. Looking only at signed contracts, management often discovers a gap in work too late – when crews are about to be idle with no new site lined up. A well-managed pipeline gives six to twelve months of visibility: how many opportunities sit at each stage, what their expected value is, and whether estimating and tendering capacity is sufficient." },
-      { "type": "ul", "items": [
-        "Forecast revenue and workload for the coming quarters.",
-        "Allocate estimating and tendering staff to the opportunities most worth pursuing.",
-        "Keep the history of client relationships when sales staff leave.",
-        "Learn from losses: lost on price, on capability, or by joining too late."
-      ] },
-      { "type": "h2", "text": "Designing pipeline stages" },
-      { "type": "p", "text": "Each stage needs clear entry and exit criteria, so two different people place the same opportunity at the same stage. A structure that suits contractors usually includes:" },
-      { "type": "ol", "items": [
-        "Lead: first information about a potential project – from relationships, announcements or referrals.",
-        "Qualified: client, funding, scale, expected timing and fit with capabilities confirmed.",
-        "Proposal: technical engagement, capability statements, outline solutions or indicative prices sent.",
-        "Tendering: a formal invitation to bid or request for quotation received; the bid is being prepared.",
-        "Negotiation: bid submitted; price, terms and schedule under negotiation.",
-        "Closed: Won, Lost or Cancelled – with a reason."
-      ] },
-      { "type": "p", "text": "“Cancelled” should be separate from “Lost”: a project stopped because the client ran out of funds is very different from losing on price. Mixing the two distorts the win rate." },
-      { "type": "h2", "text": "Expected revenue and win probability" },
-      { "type": "p", "text": "Total pipeline value is often an illusion: ten opportunities worth 50 billion VND each do not mean 500 billion VND of work is coming. A more realistic approach is to give each opportunity a win probability and compute expected revenue as estimated value times probability." },
-      { "type": "p", "text": "Hypothetical example: opportunity A is worth 40 billion VND at the Proposal stage with a 20% probability – 8 billion expected. Opportunity B is worth 25 billion VND at Negotiation with 60% – 15 billion expected. Although A is larger, B deserves the resources this month. An initial probability can be set by stage and then adjusted by the owner – but with a recorded reason, so management can judge how optimistic each person tends to be." },
-      { "type": "quote", "text": "A good pipeline is not a big pipeline but an honest one – where every figure can be explained." },
-      { "type": "h2", "text": "Logging activities and relationships" },
-      { "type": "p", "text": "For a contractor, relationships with clients and consultants are an asset. Every call, meeting and capability submission should be logged as an activity on the opportunity, with an owner and a due date. When an opportunity changes hands, the new owner can read the full history instead of starting over." },
-      { "type": "p", "text": "The partner list should be shared across the company: the same client appears in opportunities, tenders, contracts and receivables. If each department keeps its own customer list, answering “how many projects have we built for this client, and do they pay on time?” takes a lot of effort." },
-      { "type": "h2", "text": "From opportunity to tender and project" },
-      { "type": "p", "text": "The biggest weakness of spreadsheet-based opportunity tracking is broken data flow. Opportunity details sit with sales, the bid with estimating, and when the contract is won the project team re-enters the project name, client and contract value. Every re-entry is a chance for error." },
-      { "type": "ol", "items": [
-        "When an opportunity reaches Tendering, create a linked tender package to track documents, tasks and bid bonds.",
-        "Before committing resources to a bid, run a weighted Bid/No-Bid assessment and let an authorised person decide.",
-        "When results arrive, record Won/Lost with the winning price and the gap to the winner (where public information exists).",
-        "When won, convert the opportunity or tender into a project, carrying over the client and basic details."
-      ] },
-      { "type": "h2", "text": "Metrics worth tracking" },
-      { "type": "ul", "items": [
-        "Total expected revenue by stage and by expected signing quarter.",
-        "Conversion rates between stages, especially from Tendering to Won.",
-        "Win rate by period and by client.",
-        "Average time an opportunity spends in each stage – opportunities that sit still too long usually need closing.",
-        "Common loss reasons, to adjust pricing strategy or capabilities."
-      ] },
-      { "type": "h2", "text": "How ConBase supports opportunity management" },
-      { "type": "p", "text": "The Business & Bidding module of ConBase Construction ERP manages opportunities through the stages Lead → Qualified → Proposal → Tendering → Negotiation → Won/Lost/Cancelled, shown on a Kanban board, with win probability, expected revenue and activities (calls, tasks) for each opportunity. Clients, suppliers and subcontractors share a single partner list. Opportunities can be converted into projects; tenders have a weighted Bid/No-Bid assessment decided by an authorised person, and results and win rates are tracked by period and by client." },
-      { "type": "p", "text": "The system does not simulate win probability – probabilities are entered and owned by the person responsible. If you would like to see the pipeline on sample data, you can request a demo or consultation with the ConBase team." }
+      {
+        "type": "p",
+        "text": "CRM for construction contractors is quite different from CRM in retail or services: each opportunity is large, pursued over months, involves several parties such as the client, consultants and the project management unit, and usually ends in a tender rather than an order. When opportunity information lives only in the sales director’s notebook or phone, the company cannot tell how many deals it is pursuing, what the expected revenue is, or why it keeps losing."
+      },
+      {
+        "type": "p",
+        "text": "This article explains how to organise an opportunity pipeline for a contractor: defining stages, estimating expected revenue, logging relationship activities and converting won opportunities into projects without re-entering data."
+      },
+      {
+        "type": "h2",
+        "text": "Why contractors need pipeline management"
+      },
+      {
+        "type": "p",
+        "text": "Construction companies live on a rolling backlog. Looking only at signed contracts, management often discovers a gap in work too late – when crews are about to be idle with no new site lined up. A well-managed pipeline gives six to twelve months of visibility: how many opportunities sit at each stage, what their expected value is, and whether estimating and tendering capacity is sufficient."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Forecast revenue and workload for the coming quarters.",
+          "Allocate estimating and tendering staff to the opportunities most worth pursuing.",
+          "Keep the history of client relationships when sales staff leave.",
+          "Learn from losses: lost on price, on capability, or by joining too late."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Designing pipeline stages"
+      },
+      {
+        "type": "p",
+        "text": "Each stage needs clear entry and exit criteria, so two different people place the same opportunity at the same stage. A structure that suits contractors usually includes:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Lead: first information about a potential project – from relationships, announcements or referrals.",
+          "Qualified: client, funding, scale, expected timing and fit with capabilities confirmed.",
+          "Proposal: technical engagement, capability statements, outline solutions or indicative prices sent.",
+          "Tendering: a formal invitation to bid or request for quotation received; the bid is being prepared.",
+          "Negotiation: bid submitted; price, terms and schedule under negotiation.",
+          "Closed: Won, Lost or Cancelled – with a reason."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "“Cancelled” should be separate from “Lost”: a project stopped because the client ran out of funds is very different from losing on price. Mixing the two distorts the win rate."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "pipeline-stages",
+          "kind": "flow",
+          "title": "A contractor's opportunity pipeline stages",
+          "caption": "Each stage has clear entry and exit criteria, so two different people put the same opportunity in the same stage.",
+          "alt": "Construction contractor CRM pipeline diagram: lead, qualified, proposal, tendering, negotiation and closed as won, lost or cancelled with a reason.",
+          "steps": [
+            {
+              "label": "Lead",
+              "detail": "First information on a potential project"
+            },
+            {
+              "label": "Qualified",
+              "detail": "Client, funding, scale, timing confirmed"
+            },
+            {
+              "label": "Proposal",
+              "detail": "Capability statement, indicative price"
+            },
+            {
+              "label": "Tendering",
+              "detail": "Formal invitation received, bid in progress"
+            },
+            {
+              "label": "Negotiation",
+              "detail": "Price, terms and schedule negotiated"
+            },
+            {
+              "label": "Won / Lost / Cancelled",
+              "detail": "Recorded with a reason"
+            }
+          ],
+          "highlight": 3
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Expected revenue and win probability"
+      },
+      {
+        "type": "p",
+        "text": "Total pipeline value is often an illusion: ten opportunities worth 50 billion VND each do not mean 500 billion VND of work is coming. A more realistic approach is to give each opportunity a win probability and compute expected revenue as estimated value times probability."
+      },
+      {
+        "type": "p",
+        "text": "Hypothetical example: opportunity A is worth 40 billion VND at the Proposal stage with a 20% probability – 8 billion expected. Opportunity B is worth 25 billion VND at Negotiation with 60% – 15 billion expected. Although A is larger, B deserves the resources this month. An initial probability can be set by stage and then adjusted by the owner – but with a recorded reason, so management can judge how optimistic each person tends to be."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "expected-revenue",
+          "kind": "bars",
+          "title": "Opportunity value vs expected revenue",
+          "caption": "A smaller opportunity with a high win probability can carry more expected revenue, so it deserves the resources first.",
+          "alt": "Hypothetical contractor pipeline bar chart: opportunity A worth VND 40 billion at 20% gives 8 billion expected; opportunity B worth 25 billion at 60% gives 15 billion expected.",
+          "note": "Hypothetical example",
+          "unit": "billion VND",
+          "items": [
+            {
+              "label": "A – estimated value",
+              "value": 40,
+              "tone": "muted"
+            },
+            {
+              "label": "A – expected (20%)",
+              "value": 8,
+              "tone": "base"
+            },
+            {
+              "label": "B – estimated value",
+              "value": 25,
+              "tone": "muted"
+            },
+            {
+              "label": "B – expected (60%)",
+              "value": 15,
+              "tone": "accent"
+            }
+          ]
+        }
+      },
+      {
+        "type": "quote",
+        "text": "A good pipeline is not a big pipeline but an honest one – where every figure can be explained."
+      },
+      {
+        "type": "h2",
+        "text": "Logging activities and relationships"
+      },
+      {
+        "type": "p",
+        "text": "For a contractor, relationships with clients and consultants are an asset. Every call, meeting and capability submission should be logged as an activity on the opportunity, with an owner and a due date. When an opportunity changes hands, the new owner can read the full history instead of starting over."
+      },
+      {
+        "type": "p",
+        "text": "The partner list should be shared across the company: the same client appears in opportunities, tenders, contracts and receivables. If each department keeps its own customer list, answering “how many projects have we built for this client, and do they pay on time?” takes a lot of effort."
+      },
+      {
+        "type": "h2",
+        "text": "From opportunity to tender and project"
+      },
+      {
+        "type": "p",
+        "text": "The biggest weakness of spreadsheet-based opportunity tracking is broken data flow. Opportunity details sit with sales, the bid with estimating, and when the contract is won the project team re-enters the project name, client and contract value. Every re-entry is a chance for error."
+      },
+      {
+        "type": "ol",
+        "items": [
+          "When an opportunity reaches Tendering, create a linked tender package to track documents, tasks and bid bonds.",
+          "Before committing resources to a bid, run a weighted Bid/No-Bid assessment and let an authorised person decide.",
+          "When results arrive, record Won/Lost with the winning price and the gap to the winner (where public information exists).",
+          "When won, convert the opportunity or tender into a project, carrying over the client and basic details."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Metrics worth tracking"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Total expected revenue by stage and by expected signing quarter.",
+          "Conversion rates between stages, especially from Tendering to Won.",
+          "Win rate by period and by client.",
+          "Average time an opportunity spends in each stage – opportunities that sit still too long usually need closing.",
+          "Common loss reasons, to adjust pricing strategy or capabilities."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports opportunity management"
+      },
+      {
+        "type": "p",
+        "text": "The Business & Bidding module of ConBase Construction ERP manages opportunities through the stages Lead → Qualified → Proposal → Tendering → Negotiation → Won/Lost/Cancelled, shown on a Kanban board, with win probability, expected revenue and activities (calls, tasks) for each opportunity. Clients, suppliers and subcontractors share a single partner list. Opportunities can be converted into projects; tenders have a weighted Bid/No-Bid assessment decided by an authorised person, and results and win rates are tracked by period and by client."
+      },
+      {
+        "type": "p",
+        "text": "The system does not simulate win probability – probabilities are entered and owned by the person responsible. If you would like to see the pipeline on sample data, you can request a demo or consultation with the ConBase team."
+      }
     ],
     "faq": [
-      { "q": "How is CRM for contractors different from ordinary CRM?", "a": "Contractor opportunities are large, have long cycles, involve many parties and usually pass through a tender. The pipeline therefore needs to link to tenders and bids and convert into a project when won." },
-      { "q": "How many stages should a contractor pipeline have?", "a": "Around five or six active stages plus the closed states Won, Lost and Cancelled suit most contractors. Clear entry and exit criteria matter more than the number of stages." },
-      { "q": "How is expected revenue calculated?", "a": "Expected revenue is the estimated value of the opportunity multiplied by the win probability. Total expected revenue is more realistic than total pipeline value." },
-      { "q": "Why separate Cancelled from Lost?", "a": "A project cancelled for the client’s own reasons says nothing about the contractor’s competitiveness. Mixing them distorts the win rate and loss analysis." }
+      {
+        "q": "How is CRM for contractors different from ordinary CRM?",
+        "a": "Contractor opportunities are large, have long cycles, involve many parties and usually pass through a tender. The pipeline therefore needs to link to tenders and bids and convert into a project when won."
+      },
+      {
+        "q": "How many stages should a contractor pipeline have?",
+        "a": "Around five or six active stages plus the closed states Won, Lost and Cancelled suit most contractors. Clear entry and exit criteria matter more than the number of stages."
+      },
+      {
+        "q": "How is expected revenue calculated?",
+        "a": "Expected revenue is the estimated value of the opportunity multiplied by the win probability. Total expected revenue is more realistic than total pipeline value."
+      },
+      {
+        "q": "Why separate Cancelled from Lost?",
+        "a": "A project cancelled for the client’s own reasons says nothing about the contractor’s competitiveness. Mixing them distorts the win rate and loss analysis."
+      }
     ]
   }
 }

@@ -2,8 +2,15 @@
   "key": "purchase-request-to-po",
   "published": "2026-12-18",
   "cover": "purchaseRequests",
-  "modules": ["procurement", "materials"],
-  "related": ["rfq-sealed-quotation", "three-way-matching", "procurement-planning"],
+  "modules": [
+    "procurement",
+    "materials"
+  ],
+  "related": [
+    "rfq-sealed-quotation",
+    "three-way-matching",
+    "procurement-planning"
+  ],
   "vi": {
     "slug": "quy-trinh-mua-hang-xay-dung",
     "title": "Quy trình mua hàng công trình: từ phiếu yêu cầu đến đơn hàng",
@@ -54,6 +61,43 @@
         ]
       },
       {
+        "type": "figure",
+        "figure": {
+          "id": "six-steps",
+          "kind": "flow",
+          "title": "Sáu bước từ phiếu yêu cầu đến đơn hàng",
+          "caption": "Điểm kiểm soát quan trọng nhất là trước khi phát hành đơn hàng: giá trị PO được ghi nhận ngay là chi phí cam kết của dự án.",
+          "alt": "Sơ đồ quy trình mua hàng công trình sáu bước: phiếu yêu cầu vật tư, kiểm tra tồn kho, phê duyệt theo ngưỡng, chào giá, so sánh chọn nhà cung cấp, phát hành đơn đặt hàng và ghi chi phí cam kết.",
+          "highlight": 5,
+          "steps": [
+            {
+              "label": "Phiếu yêu cầu",
+              "detail": "Mã vật tư chuẩn, gắn dự án và hạng mục"
+            },
+            {
+              "label": "Kiểm tra tồn kho",
+              "detail": "Kho công trình, kho tổng, kho khác"
+            },
+            {
+              "label": "Phê duyệt",
+              "detail": "Theo ngưỡng giá trị, đối chiếu ngân sách"
+            },
+            {
+              "label": "Chào giá",
+              "detail": "Nhiều nhà cung cấp hoặc hợp đồng nguyên tắc"
+            },
+            {
+              "label": "So sánh và chọn",
+              "detail": "Giá, thời gian giao, điều kiện thanh toán"
+            },
+            {
+              "label": "Đơn đặt hàng (PO)",
+              "detail": "Ghi nhận chi phí cam kết"
+            }
+          ]
+        }
+      },
+      {
         "type": "h3",
         "text": "Bước 1 – Phiếu yêu cầu vật tư"
       },
@@ -68,6 +112,35 @@
       {
         "type": "p",
         "text": "Trước khi mua mới, bộ phận vật tư cần xem kho công trình, kho tổng và các công trình lân cận còn bao nhiêu. Ví dụ giả định: công trình A đề nghị mua 8 tấn thép D16, trong khi công trình B vừa hoàn thành phần thô và còn tồn 3 tấn cùng loại. Điều chuyển 3 tấn và chỉ mua 5 tấn sẽ giảm vốn bị chôn trong kho và giảm hao hụt."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "stock-check",
+          "kind": "bars",
+          "title": "Kiểm tra tồn kho trước khi mua mới",
+          "caption": "Điều chuyển 3 tấn thép còn tồn ở công trình khác giúp chỉ phải mua mới 5 tấn, giảm vốn bị chôn trong kho và hao hụt.",
+          "alt": "Biểu đồ cột ví dụ quy trình mua hàng công trình: đề nghị mua 8 tấn thép D16, tồn kho tại công trình khác 3 tấn được điều chuyển, chỉ cần mua mới 5 tấn.",
+          "note": "Ví dụ giả định",
+          "unit": "tấn",
+          "items": [
+            {
+              "label": "Đề nghị mua",
+              "value": 8,
+              "tone": "muted"
+            },
+            {
+              "label": "Tồn ở công trình khác",
+              "value": 3,
+              "tone": "base"
+            },
+            {
+              "label": "Cần mua mới",
+              "value": 5,
+              "tone": "accent"
+            }
+          ]
+        }
       },
       {
         "type": "h3",
@@ -201,6 +274,43 @@
         ]
       },
       {
+        "type": "figure",
+        "figure": {
+          "id": "six-steps",
+          "kind": "flow",
+          "title": "Six steps from purchase request to PO",
+          "caption": "The key control point comes before the order is issued: the PO value is recorded at once as committed cost on the project.",
+          "alt": "Construction procurement process in six steps: purchase request, stock check, approval by value threshold, request for quotations, comparison and supplier selection, then purchase order with committed cost recorded.",
+          "highlight": 5,
+          "steps": [
+            {
+              "label": "Purchase request",
+              "detail": "Standard item code, project and work item"
+            },
+            {
+              "label": "Stock check",
+              "detail": "Site, central and other stores"
+            },
+            {
+              "label": "Approval",
+              "detail": "By value threshold, against the budget"
+            },
+            {
+              "label": "Quotations",
+              "detail": "Several suppliers or a framework agreement"
+            },
+            {
+              "label": "Compare and select",
+              "detail": "Price, delivery time, payment terms"
+            },
+            {
+              "label": "Purchase order (PO)",
+              "detail": "Committed cost recorded"
+            }
+          ]
+        }
+      },
+      {
         "type": "h3",
         "text": "Step 1 – Purchase request"
       },
@@ -215,6 +325,35 @@
       {
         "type": "p",
         "text": "Before buying, the materials team should see what the site store, central warehouse and nearby sites hold. Hypothetical example: site A requests 8 tonnes of D16 rebar, while site B has just finished its structure and holds 3 tonnes of the same item. Transferring 3 tonnes and buying only 5 reduces cash tied up in stock and reduces wastage."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "stock-check",
+          "kind": "bars",
+          "title": "Checking stock before buying new",
+          "caption": "Transferring 3 tonnes of surplus rebar from another site means only 5 tonnes need buying, cutting capital tied up in stock and waste.",
+          "alt": "Bar chart of a construction procurement example: a request for 8 tonnes of D16 rebar, 3 tonnes transferred from another site’s stock, and only 5 tonnes bought new.",
+          "note": "Hypothetical example",
+          "unit": "tonnes",
+          "items": [
+            {
+              "label": "Requested",
+              "value": 8,
+              "tone": "muted"
+            },
+            {
+              "label": "Stock at another site",
+              "value": 3,
+              "tone": "base"
+            },
+            {
+              "label": "To buy new",
+              "value": 5,
+              "tone": "accent"
+            }
+          ]
+        }
       },
       {
         "type": "h3",

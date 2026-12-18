@@ -65,6 +65,40 @@
         ]
       },
       {
+        "type": "figure",
+        "figure": {
+          "id": "group-structure",
+          "kind": "tree",
+          "title": "Ba cấp phân nhóm trong danh mục vật tư",
+          "caption": "Nhóm lớn chia thành nhóm, nhóm chia thành loại; thương hiệu và nhà sản xuất là thuộc tính riêng, không nằm trong cấu trúc nhóm.",
+          "alt": "Sơ đồ cây phân nhóm danh mục vật tư xây dựng: nhóm lớn vật liệu kết cấu gồm thép, xi măng, cốt liệu và bê tông thương phẩm; nhóm thép chia thành thép thanh vằn, thép cuộn, thép hình, thép tấm.",
+          "root": "Vật liệu kết cấu (nhóm lớn)",
+          "children": [
+            {
+              "label": "Thép",
+              "children": [
+                "Thép thanh vằn",
+                "Thép cuộn",
+                "Thép hình",
+                "Thép tấm"
+              ]
+            },
+            {
+              "label": "Xi măng"
+            },
+            {
+              "label": "Cốt liệu"
+            },
+            {
+              "label": "Bê tông thương phẩm"
+            },
+            {
+              "label": "Phụ gia"
+            }
+          ]
+        }
+      },
+      {
         "type": "p",
         "text": "Bên cạnh nhóm, nên tách riêng các thuộc tính độc lập như thương hiệu, nhà sản xuất, tiêu chuẩn, xuất xứ. Đừng đưa thương hiệu vào cấu trúc nhóm, vì cùng một loại thép có thể mua của nhiều nhà sản xuất khác nhau tùy công trình."
       },
@@ -133,6 +167,39 @@
           "Ngừng sử dụng: vật tư không còn mua thì chuyển sang ngừng hoạt động thay vì xóa, để giữ lịch sử chứng từ.",
           "Rà soát định kỳ: mỗi quý xem lại các mã ít dùng, mã nghi trùng và hợp nhất khi cần."
         ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "governance",
+          "kind": "flow",
+          "title": "Vòng đời một mã vật tư trong danh mục",
+          "caption": "Kiểm tra trùng trước khi duyệt và chuyển ngừng hoạt động thay vì xóa giúp danh mục vật tư sạch mà vẫn giữ lịch sử chứng từ.",
+          "alt": "Sơ đồ quy trình quản trị dữ liệu gốc danh mục vật tư: đề nghị mã mới ở trạng thái nháp, kiểm tra trùng, phê duyệt kích hoạt, ngừng sử dụng thay vì xóa và rà soát định kỳ.",
+          "highlight": 1,
+          "steps": [
+            {
+              "label": "Đề nghị mã mới",
+              "detail": "Tạo ở trạng thái nháp, thông tin tối thiểu"
+            },
+            {
+              "label": "Kiểm tra trùng",
+              "detail": "So tên, quy cách, mã nhà sản xuất"
+            },
+            {
+              "label": "Phê duyệt",
+              "detail": "Người phụ trách dữ liệu gốc kích hoạt mã"
+            },
+            {
+              "label": "Ngừng sử dụng",
+              "detail": "Chuyển ngừng hoạt động, không xóa"
+            },
+            {
+              "label": "Rà soát định kỳ",
+              "detail": "Mỗi quý: mã ít dùng, mã nghi trùng"
+            }
+          ]
+        }
       },
       {
         "type": "p",
@@ -228,6 +295,40 @@
         ]
       },
       {
+        "type": "figure",
+        "figure": {
+          "id": "group-structure",
+          "kind": "tree",
+          "title": "Three levels of grouping in a material catalogue",
+          "caption": "Classes split into groups and groups into categories; brand and manufacturer stay separate attributes, outside the group structure.",
+          "alt": "Tree diagram of material master data grouping: the structural materials class contains steel, cement, aggregates and ready-mix concrete; steel splits into deformed bar, wire rod, sections and plate.",
+          "root": "Structural materials (class)",
+          "children": [
+            {
+              "label": "Steel",
+              "children": [
+                "Deformed bar",
+                "Wire rod",
+                "Sections",
+                "Plate"
+              ]
+            },
+            {
+              "label": "Cement"
+            },
+            {
+              "label": "Aggregates"
+            },
+            {
+              "label": "Ready-mix concrete"
+            },
+            {
+              "label": "Admixtures"
+            }
+          ]
+        }
+      },
+      {
         "type": "p",
         "text": "Alongside groups, keep independent attributes separate: brand, manufacturer, standard, origin. Do not put brand into the group tree, because the same steel type may be bought from different manufacturers on different projects."
       },
@@ -296,6 +397,39 @@
           "Retirement: items no longer bought are set to inactive rather than deleted, preserving document history.",
           "Periodic review: every quarter, review rarely used and suspected duplicate codes and merge where needed."
         ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "governance",
+          "kind": "flow",
+          "title": "The life cycle of a material code",
+          "caption": "Checking for duplicates before approval and retiring codes instead of deleting them keeps the catalogue clean while preserving document history.",
+          "alt": "Process diagram of material master data governance: request a new code in draft, check for duplicates, approve and activate, retire instead of deleting, and review periodically.",
+          "highlight": 1,
+          "steps": [
+            {
+              "label": "Request",
+              "detail": "Created in draft with minimum information"
+            },
+            {
+              "label": "Duplicate check",
+              "detail": "Compare name, specification, manufacturer code"
+            },
+            {
+              "label": "Approval",
+              "detail": "The master data owner activates the code"
+            },
+            {
+              "label": "Retirement",
+              "detail": "Set to inactive, never deleted"
+            },
+            {
+              "label": "Periodic review",
+              "detail": "Quarterly: rarely used and suspected duplicates"
+            }
+          ]
+        }
       },
       {
         "type": "p",

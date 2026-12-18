@@ -2,8 +2,16 @@
   "key": "project-profitability",
   "published": "2026-12-18",
   "cover": "profitability",
-  "modules": ["cost", "reporting", "finance"],
-  "related": ["cost-control-wbs-cbs", "earned-value-management", "project-cashflow-forecast"],
+  "modules": [
+    "cost",
+    "reporting",
+    "finance"
+  ],
+  "related": [
+    "cost-control-wbs-cbs",
+    "earned-value-management",
+    "project-cashflow-forecast"
+  ],
   "vi": {
     "slug": "quan-tri-lai-lo-theo-cong-trinh",
     "title": "Quản trị lãi lỗ công trình: biết sớm công trình nào lãi, công trình nào lỗ",
@@ -12,47 +20,212 @@
     "author": "Đội ngũ ConBase",
     "readingMinutes": 5,
     "body": [
-      { "type": "p", "text": "Lãi lỗ công trình là con số mà ban giám đốc doanh nghiệp xây dựng quan tâm nhất, nhưng lại thường chỉ được biết chắc khi quyết toán – lúc mọi quyết định đã qua. Quản trị lãi lỗ theo từng công trình nghĩa là trả lời được, mỗi tháng, ba câu hỏi: công trình đã lãi bao nhiêu đến hôm nay, dự kiến lãi bao nhiêu khi hoàn thành, và vì sao con số đó thay đổi so với kế hoạch." },
-      { "type": "p", "text": "Bài viết trình bày một khung làm việc thực tế: từ lãi kế hoạch lúc ký hợp đồng, cách ghi nhận doanh thu và chi phí theo công trình, đến cách dự báo và đọc tín hiệu cảnh báo." },
-      { "type": "h2", "text": "Ba con số lãi phải tách bạch: thực tế, kế hoạch, dự báo" },
-      { "type": "p", "text": "Sai lầm phổ biến nhất là trộn lẫn các loại số. Một báo cáo đáng tin cần ghi rõ nhãn cho từng con số:" },
-      { "type": "ul", "items": [
-        "Lãi kế hoạch: chênh lệch giữa giá trị hợp đồng với chủ đầu tư và dự toán nội bộ (giá thành mục tiêu) được duyệt khi bắt đầu dự án.",
-        "Lãi thực tế lũy kế: doanh thu đã được chủ đầu tư nghiệm thu trừ chi phí thực tế đã phát sinh cho phần khối lượng tương ứng.",
-        "Lãi dự báo khi hoàn thành: giá trị hợp đồng dự kiến cuối cùng (gồm phát sinh đã được chấp thuận) trừ chi phí dự báo khi hoàn thành (EAC)."
-      ] },
-      { "type": "p", "text": "Khi ba con số được đặt cạnh nhau, ban giám đốc thấy ngay công trình đang trượt khỏi kế hoạch hay không, thay vì chỉ thấy một con số “lãi” không rõ nguồn gốc." },
-      { "type": "h2", "text": "Bắt đầu từ lãi kế hoạch khi ký hợp đồng" },
-      { "type": "p", "text": "Ngay sau khi trúng thầu, nên lập dự toán nội bộ (dự toán thi công) từ bảng khối lượng hợp đồng: cùng khối lượng nhưng đơn giá theo năng lực thực tế của doanh nghiệp – giá mua vật tư, đơn giá giao khoán thầu phụ, năng suất tổ đội, chi phí máy. Chênh lệch giữa giá hợp đồng và dự toán nội bộ ở cấp chi phí trực tiếp chính là biên lãi gộp kế hoạch." },
-      { "type": "p", "text": "Dự toán nội bộ sau đó trở thành ngân sách gốc, được phân rã theo hạng mục WBS và loại chi phí CBS. Mọi điều chỉnh về sau phải đi qua phiên bản ngân sách điều chỉnh có lý do và phê duyệt, để luôn so được với ngân sách gốc." },
-      { "type": "h2", "text": "Ghi nhận doanh thu và chi phí đúng công trình, đúng kỳ" },
-      { "type": "h3", "text": "Doanh thu" },
-      { "type": "p", "text": "Về mặt quản trị, doanh thu công trình nên gắn với khối lượng đã được chủ đầu tư nghiệm thu trong kỳ, chứ không chỉ theo hóa đơn đã xuất. Phần khối lượng đã thi công nhưng chưa nghiệm thu nên theo dõi riêng như một chỉ số rủi ro: nếu kéo dài, đó là dấu hiệu hồ sơ thanh toán đang chậm hoặc có tranh chấp khối lượng." },
-      { "type": "h3", "text": "Chi phí" },
-      { "type": "p", "text": "Chi phí trực tiếp đến từ vật tư xuất cho công trình, khối lượng thầu phụ nghiệm thu, chi phí máy, nhân công và các khoản chi khác gắn với dự án. Chi phí chung của công ty (bộ máy văn phòng, chi phí tài chính) nên được phân bổ theo một tiêu thức thống nhất, ví dụ theo doanh thu nghiệm thu hoặc theo chi phí trực tiếp, và được trình bày tách riêng để không làm mờ hiệu quả thi công." },
-      { "type": "h2", "text": "Dự báo lãi khi hoàn thành: trọng tâm của quản trị" },
-      { "type": "p", "text": "Lãi lũy kế chỉ cho biết quá khứ. Điều quyết định là chi phí còn lại để hoàn thành (ETC). Có nhiều cách ước tính: lấy ngân sách còn lại, lấy giá trị đã cam kết cộng phần chưa cam kết, ước tính lại theo khối lượng còn lại nhân đơn giá hiện hành, hoặc ngoại suy theo chỉ số hiệu quả chi phí CPI khi dữ liệu tiến độ đủ tin cậy." },
-      { "type": "p", "text": "Ví dụ giả định: một công trình có giá trị hợp đồng 25 tỷ đồng, ngân sách gốc 22,5 tỷ đồng (lãi kế hoạch 10%). Sau tám tháng, chi phí thực tế 13 tỷ đồng, đã cam kết thêm 6 tỷ đồng, phần chưa cam kết ước tính lại 4,2 tỷ đồng do giá thép tăng. EAC = 13 + 6 + 4,2 = 23,2 tỷ đồng. Cộng với phát sinh đã được chủ đầu tư chấp thuận 0,6 tỷ đồng, giá trị hợp đồng dự kiến là 25,6 tỷ đồng, lãi dự báo còn 2,4 tỷ đồng – khoảng 9,4%, thấp hơn kế hoạch. Nếu giá trị phát sinh đang chờ duyệt không được chấp thuận, lãi sẽ còn thấp hơn." },
-      { "type": "quote", "text": "Một công trình không lỗ vào ngày quyết toán; nó bắt đầu lỗ từ những tháng mà không ai cập nhật dự báo." },
-      { "type": "h2", "text": "Tín hiệu cảnh báo sớm cần theo dõi hằng tháng" },
-      { "type": "ol", "items": [
-        "Biên lãi dự báo giảm liên tục hai kỳ trở lên so với kế hoạch.",
-        "Chi phí thực tế đi nhanh hơn tiến độ đã xác nhận – tiền đã tiêu nhưng khối lượng chưa tương xứng.",
-        "Vật tư xuất kho vượt khối lượng dự toán của cùng hạng mục.",
-        "Phát sinh đã thi công nhưng chưa được chủ đầu tư chấp thuận bằng văn bản hoặc phụ lục.",
-        "Khối lượng đã thi công chưa nghiệm thu tăng dần, kéo theo công nợ phải thu chậm.",
-        "Chi phí chưa được gắn vào hạng mục hay mã chi phí nào, khiến báo cáo thiếu chính xác."
-      ] },
-      { "type": "p", "text": "Mỗi tín hiệu nên có người phụ trách xem xét và một hành động cụ thể: đàm phán lại giá mua, đẩy nhanh hồ sơ phát sinh, rà soát định mức tiêu hao, hoặc điều chỉnh dự báo. Cuộc họp lãi lỗ hằng tháng nên xoay quanh các chênh lệch và hành động, không phải đọc lại bảng số." },
-      { "type": "h2", "text": "ConBase hỗ trợ việc này như thế nào" },
-      { "type": "p", "text": "Trong ConBase Construction ERP, dự toán nội bộ có thể lập từ bảng khối lượng hợp đồng và so sánh biên lãi kế hoạch ở cấp chi phí trực tiếp; ngân sách được tạo từ dự toán, có phiên bản gốc và điều chỉnh theo ma trận WBS × CBS. Sổ chi phí dự án nhận dữ liệu từ đơn hàng, hợp đồng, nghiệm thu, xuất kho và cho phép phân bổ chi phí theo chứng từ hoặc theo dòng, kể cả phân bổ chi phí chung. Dự báo chi phí khi hoàn thành có thể tính theo giá trị cam kết, ngân sách còn lại hoặc CPI." },
-      { "type": "p", "text": "Màn hình lợi nhuận dự án tách bạch số thực tế, kế hoạch và dự báo, lưu ảnh chụp lợi nhuận theo kỳ để so sánh, và chỉ hiển thị EV/CPI/SPI khi dữ liệu tiến độ đủ tin cậy. Các quy tắc phát hiện bất thường – như chi phí đi trước tiến độ hay vật tư vượt định mức – dùng ngưỡng cố định và chỉ đưa ra cảnh báo để con người quyết định; hệ thống không tự sửa ngân sách. Bạn có thể đăng ký demo để xem luồng này trên bộ dữ liệu mẫu." }
+      {
+        "type": "p",
+        "text": "Lãi lỗ công trình là con số mà ban giám đốc doanh nghiệp xây dựng quan tâm nhất, nhưng lại thường chỉ được biết chắc khi quyết toán – lúc mọi quyết định đã qua. Quản trị lãi lỗ theo từng công trình nghĩa là trả lời được, mỗi tháng, ba câu hỏi: công trình đã lãi bao nhiêu đến hôm nay, dự kiến lãi bao nhiêu khi hoàn thành, và vì sao con số đó thay đổi so với kế hoạch."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết trình bày một khung làm việc thực tế: từ lãi kế hoạch lúc ký hợp đồng, cách ghi nhận doanh thu và chi phí theo công trình, đến cách dự báo và đọc tín hiệu cảnh báo."
+      },
+      {
+        "type": "h2",
+        "text": "Ba con số lãi phải tách bạch: thực tế, kế hoạch, dự báo"
+      },
+      {
+        "type": "p",
+        "text": "Sai lầm phổ biến nhất là trộn lẫn các loại số. Một báo cáo đáng tin cần ghi rõ nhãn cho từng con số:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Lãi kế hoạch: chênh lệch giữa giá trị hợp đồng với chủ đầu tư và dự toán nội bộ (giá thành mục tiêu) được duyệt khi bắt đầu dự án.",
+          "Lãi thực tế lũy kế: doanh thu đã được chủ đầu tư nghiệm thu trừ chi phí thực tế đã phát sinh cho phần khối lượng tương ứng.",
+          "Lãi dự báo khi hoàn thành: giá trị hợp đồng dự kiến cuối cùng (gồm phát sinh đã được chấp thuận) trừ chi phí dự báo khi hoàn thành (EAC)."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "three-margins",
+          "kind": "matrix",
+          "title": "Ba con số lãi công trình cần tách bạch",
+          "caption": "Lãi kế hoạch, lãi thực tế lũy kế và lãi dự báo dùng nguồn số liệu khác nhau; đặt cạnh nhau mới thấy công trình có trượt khỏi kế hoạch hay không.",
+          "alt": "Bảng so sánh ba loại lãi lỗ công trình: lãi kế hoạch từ giá hợp đồng và dự toán nội bộ, lãi thực tế lũy kế từ doanh thu nghiệm thu và chi phí thực tế, lãi dự báo từ giá trị hợp đồng cuối và EAC.",
+          "corner": "Loại lãi",
+          "columns": [
+            "Phía doanh thu",
+            "Phía chi phí",
+            "Trả lời câu hỏi"
+          ],
+          "rows": [
+            {
+              "label": "Lãi kế hoạch",
+              "cells": [
+                "Giá trị hợp đồng",
+                "Dự toán nội bộ",
+                "Kỳ vọng ban đầu?"
+              ]
+            },
+            {
+              "label": "Lãi thực tế lũy kế",
+              "cells": [
+                "Khối lượng đã nghiệm thu",
+                "Chi phí thực tế",
+                "Đến hôm nay?"
+              ]
+            },
+            {
+              "label": "Lãi dự báo",
+              "cells": [
+                "Giá trị HĐ cuối cùng",
+                "Chi phí dự báo (EAC)",
+                "Khi hoàn thành?"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Khi ba con số được đặt cạnh nhau, ban giám đốc thấy ngay công trình đang trượt khỏi kế hoạch hay không, thay vì chỉ thấy một con số “lãi” không rõ nguồn gốc."
+      },
+      {
+        "type": "h2",
+        "text": "Bắt đầu từ lãi kế hoạch khi ký hợp đồng"
+      },
+      {
+        "type": "p",
+        "text": "Ngay sau khi trúng thầu, nên lập dự toán nội bộ (dự toán thi công) từ bảng khối lượng hợp đồng: cùng khối lượng nhưng đơn giá theo năng lực thực tế của doanh nghiệp – giá mua vật tư, đơn giá giao khoán thầu phụ, năng suất tổ đội, chi phí máy. Chênh lệch giữa giá hợp đồng và dự toán nội bộ ở cấp chi phí trực tiếp chính là biên lãi gộp kế hoạch."
+      },
+      {
+        "type": "p",
+        "text": "Dự toán nội bộ sau đó trở thành ngân sách gốc, được phân rã theo hạng mục WBS và loại chi phí CBS. Mọi điều chỉnh về sau phải đi qua phiên bản ngân sách điều chỉnh có lý do và phê duyệt, để luôn so được với ngân sách gốc."
+      },
+      {
+        "type": "h2",
+        "text": "Ghi nhận doanh thu và chi phí đúng công trình, đúng kỳ"
+      },
+      {
+        "type": "h3",
+        "text": "Doanh thu"
+      },
+      {
+        "type": "p",
+        "text": "Về mặt quản trị, doanh thu công trình nên gắn với khối lượng đã được chủ đầu tư nghiệm thu trong kỳ, chứ không chỉ theo hóa đơn đã xuất. Phần khối lượng đã thi công nhưng chưa nghiệm thu nên theo dõi riêng như một chỉ số rủi ro: nếu kéo dài, đó là dấu hiệu hồ sơ thanh toán đang chậm hoặc có tranh chấp khối lượng."
+      },
+      {
+        "type": "h3",
+        "text": "Chi phí"
+      },
+      {
+        "type": "p",
+        "text": "Chi phí trực tiếp đến từ vật tư xuất cho công trình, khối lượng thầu phụ nghiệm thu, chi phí máy, nhân công và các khoản chi khác gắn với dự án. Chi phí chung của công ty (bộ máy văn phòng, chi phí tài chính) nên được phân bổ theo một tiêu thức thống nhất, ví dụ theo doanh thu nghiệm thu hoặc theo chi phí trực tiếp, và được trình bày tách riêng để không làm mờ hiệu quả thi công."
+      },
+      {
+        "type": "h2",
+        "text": "Dự báo lãi khi hoàn thành: trọng tâm của quản trị"
+      },
+      {
+        "type": "p",
+        "text": "Lãi lũy kế chỉ cho biết quá khứ. Điều quyết định là chi phí còn lại để hoàn thành (ETC). Có nhiều cách ước tính: lấy ngân sách còn lại, lấy giá trị đã cam kết cộng phần chưa cam kết, ước tính lại theo khối lượng còn lại nhân đơn giá hiện hành, hoặc ngoại suy theo chỉ số hiệu quả chi phí CPI khi dữ liệu tiến độ đủ tin cậy."
+      },
+      {
+        "type": "p",
+        "text": "Ví dụ giả định: một công trình có giá trị hợp đồng 25 tỷ đồng, ngân sách gốc 22,5 tỷ đồng (lãi kế hoạch 10%). Sau tám tháng, chi phí thực tế 13 tỷ đồng, đã cam kết thêm 6 tỷ đồng, phần chưa cam kết ước tính lại 4,2 tỷ đồng do giá thép tăng. EAC = 13 + 6 + 4,2 = 23,2 tỷ đồng. Cộng với phát sinh đã được chủ đầu tư chấp thuận 0,6 tỷ đồng, giá trị hợp đồng dự kiến là 25,6 tỷ đồng, lãi dự báo còn 2,4 tỷ đồng – khoảng 9,4%, thấp hơn kế hoạch. Nếu giá trị phát sinh đang chờ duyệt không được chấp thuận, lãi sẽ còn thấp hơn."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "eac-example",
+          "kind": "bars",
+          "title": "Kế hoạch so với dự báo khi hoàn thành",
+          "caption": "Chi phí dự báo tăng lên 23,2 tỷ đồng khiến lãi dự báo chỉ còn 2,4 tỷ đồng (khoảng 9,4%), thấp hơn kế hoạch dù đã có phát sinh được duyệt.",
+          "alt": "Biểu đồ cột ví dụ giả định quản trị lãi lỗ công trình: giá trị hợp đồng dự kiến 25,6 tỷ, ngân sách gốc 22,5 tỷ, chi phí dự báo EAC 23,2 tỷ, lãi kế hoạch 2,5 tỷ và lãi dự báo 2,4 tỷ đồng.",
+          "note": "Ví dụ giả định",
+          "unit": "tỷ đ",
+          "items": [
+            {
+              "label": "Giá trị HĐ dự kiến",
+              "value": 25.6,
+              "tone": "base"
+            },
+            {
+              "label": "Ngân sách gốc",
+              "value": 22.5,
+              "tone": "muted"
+            },
+            {
+              "label": "Chi phí dự báo (EAC)",
+              "value": 23.2,
+              "tone": "base"
+            },
+            {
+              "label": "Lãi kế hoạch",
+              "value": 2.5,
+              "tone": "muted"
+            },
+            {
+              "label": "Lãi dự báo",
+              "value": 2.4,
+              "tone": "accent"
+            }
+          ]
+        }
+      },
+      {
+        "type": "quote",
+        "text": "Một công trình không lỗ vào ngày quyết toán; nó bắt đầu lỗ từ những tháng mà không ai cập nhật dự báo."
+      },
+      {
+        "type": "h2",
+        "text": "Tín hiệu cảnh báo sớm cần theo dõi hằng tháng"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Biên lãi dự báo giảm liên tục hai kỳ trở lên so với kế hoạch.",
+          "Chi phí thực tế đi nhanh hơn tiến độ đã xác nhận – tiền đã tiêu nhưng khối lượng chưa tương xứng.",
+          "Vật tư xuất kho vượt khối lượng dự toán của cùng hạng mục.",
+          "Phát sinh đã thi công nhưng chưa được chủ đầu tư chấp thuận bằng văn bản hoặc phụ lục.",
+          "Khối lượng đã thi công chưa nghiệm thu tăng dần, kéo theo công nợ phải thu chậm.",
+          "Chi phí chưa được gắn vào hạng mục hay mã chi phí nào, khiến báo cáo thiếu chính xác."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Mỗi tín hiệu nên có người phụ trách xem xét và một hành động cụ thể: đàm phán lại giá mua, đẩy nhanh hồ sơ phát sinh, rà soát định mức tiêu hao, hoặc điều chỉnh dự báo. Cuộc họp lãi lỗ hằng tháng nên xoay quanh các chênh lệch và hành động, không phải đọc lại bảng số."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ việc này như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trong ConBase Construction ERP, dự toán nội bộ có thể lập từ bảng khối lượng hợp đồng và so sánh biên lãi kế hoạch ở cấp chi phí trực tiếp; ngân sách được tạo từ dự toán, có phiên bản gốc và điều chỉnh theo ma trận WBS × CBS. Sổ chi phí dự án nhận dữ liệu từ đơn hàng, hợp đồng, nghiệm thu, xuất kho và cho phép phân bổ chi phí theo chứng từ hoặc theo dòng, kể cả phân bổ chi phí chung. Dự báo chi phí khi hoàn thành có thể tính theo giá trị cam kết, ngân sách còn lại hoặc CPI."
+      },
+      {
+        "type": "p",
+        "text": "Màn hình lợi nhuận dự án tách bạch số thực tế, kế hoạch và dự báo, lưu ảnh chụp lợi nhuận theo kỳ để so sánh, và chỉ hiển thị EV/CPI/SPI khi dữ liệu tiến độ đủ tin cậy. Các quy tắc phát hiện bất thường – như chi phí đi trước tiến độ hay vật tư vượt định mức – dùng ngưỡng cố định và chỉ đưa ra cảnh báo để con người quyết định; hệ thống không tự sửa ngân sách. Bạn có thể đăng ký demo để xem luồng này trên bộ dữ liệu mẫu."
+      }
     ],
     "faq": [
-      { "q": "Lãi lỗ công trình nên được tính theo doanh thu hóa đơn hay khối lượng nghiệm thu?", "a": "Về mặt quản trị, nên gắn doanh thu với khối lượng đã được chủ đầu tư nghiệm thu để so khớp với chi phí của cùng phần việc. Doanh thu theo hóa đơn vẫn cần cho sổ kế toán và đối chiếu." },
-      { "q": "EAC là gì trong quản trị lãi lỗ công trình?", "a": "EAC là chi phí dự báo khi hoàn thành, bằng chi phí thực tế đến nay cộng chi phí còn lại để hoàn thành. Lãi dự báo bằng giá trị hợp đồng dự kiến trừ EAC." },
-      { "q": "Có nên phân bổ chi phí quản lý công ty vào từng công trình?", "a": "Nên, nhưng theo một tiêu thức thống nhất và trình bày tách riêng khỏi chi phí trực tiếp, để vẫn đánh giá được hiệu quả thi công của từng công trình." },
-      { "q": "Bao lâu nên cập nhật dự báo lãi lỗ một lần?", "a": "Tối thiểu hằng tháng, gắn với kỳ nghiệm thu và hồ sơ thanh toán. Với công trình có biến động giá vật tư lớn hoặc nhiều phát sinh, nên cập nhật thường xuyên hơn." }
+      {
+        "q": "Lãi lỗ công trình nên được tính theo doanh thu hóa đơn hay khối lượng nghiệm thu?",
+        "a": "Về mặt quản trị, nên gắn doanh thu với khối lượng đã được chủ đầu tư nghiệm thu để so khớp với chi phí của cùng phần việc. Doanh thu theo hóa đơn vẫn cần cho sổ kế toán và đối chiếu."
+      },
+      {
+        "q": "EAC là gì trong quản trị lãi lỗ công trình?",
+        "a": "EAC là chi phí dự báo khi hoàn thành, bằng chi phí thực tế đến nay cộng chi phí còn lại để hoàn thành. Lãi dự báo bằng giá trị hợp đồng dự kiến trừ EAC."
+      },
+      {
+        "q": "Có nên phân bổ chi phí quản lý công ty vào từng công trình?",
+        "a": "Nên, nhưng theo một tiêu thức thống nhất và trình bày tách riêng khỏi chi phí trực tiếp, để vẫn đánh giá được hiệu quả thi công của từng công trình."
+      },
+      {
+        "q": "Bao lâu nên cập nhật dự báo lãi lỗ một lần?",
+        "a": "Tối thiểu hằng tháng, gắn với kỳ nghiệm thu và hồ sơ thanh toán. Với công trình có biến động giá vật tư lớn hoặc nhiều phát sinh, nên cập nhật thường xuyên hơn."
+      }
     ]
   },
   "en": {
@@ -63,47 +236,212 @@
     "author": "ConBase team",
     "readingMinutes": 4,
     "body": [
-      { "type": "p", "text": "Project profit and loss is the figure a contractor’s management cares about most, yet it is often only known for certain at the final account – when every decision is already behind you. Project profitability management means being able to answer three questions every month: how much has the project made to date, how much will it make at completion, and why has that figure moved against plan." },
-      { "type": "p", "text": "This article sets out a practical framework: from planned margin at contract signing, through recording revenue and cost by project, to forecasting and reading warning signals." },
-      { "type": "h2", "text": "Three margins to keep apart: actual, plan, forecast" },
-      { "type": "p", "text": "The most common mistake is mixing types of numbers. A trustworthy report labels each figure clearly:" },
-      { "type": "ul", "items": [
-        "Planned margin: the difference between the client contract value and the internal estimate (target cost) approved at project start.",
-        "Actual margin to date: revenue certified by the client minus actual cost incurred for the corresponding work.",
-        "Forecast margin at completion: expected final contract value (including approved variations) minus estimate at completion (EAC)."
-      ] },
-      { "type": "p", "text": "With the three figures side by side, management sees immediately whether a project is drifting from plan, instead of a single “profit” number of unclear origin." },
-      { "type": "h2", "text": "Start from planned margin at contract signing" },
-      { "type": "p", "text": "Right after winning a tender, prepare an internal construction estimate from the contract bill of quantities: same quantities, but unit rates based on the company’s real capabilities – material purchase prices, subcontract rates, crew productivity, equipment cost. The difference between contract price and internal estimate at direct-cost level is the planned gross margin." },
-      { "type": "p", "text": "The internal estimate then becomes the original budget, broken down by WBS item and CBS cost type. Every later change goes through a revised budget version with a reason and approval, so you can always compare against the original." },
-      { "type": "h2", "text": "Record revenue and cost against the right project and period" },
-      { "type": "h3", "text": "Revenue" },
-      { "type": "p", "text": "For management purposes, project revenue should follow quantities certified by the client in the period, not just invoices issued. Work done but not yet certified should be tracked separately as a risk indicator: if it lingers, payment claims are slow or quantities are in dispute." },
-      { "type": "h3", "text": "Cost" },
-      { "type": "p", "text": "Direct cost comes from materials issued to site, accepted subcontract quantities, equipment, labour and other project expenses. Company overheads (head office, finance cost) should be allocated on one consistent basis – for example certified revenue or direct cost – and shown separately so they do not blur construction performance." },
-      { "type": "h2", "text": "Forecast margin at completion: the heart of the matter" },
-      { "type": "p", "text": "Margin to date only describes the past. What matters is the estimate to complete (ETC). There are several ways to estimate it: remaining budget, committed value plus the uncommitted remainder, re-estimating remaining quantities at current rates, or extrapolating with the cost performance index (CPI) when progress data is reliable." },
-      { "type": "p", "text": "Hypothetical example: a project with a VND 25 billion contract and a VND 22.5 billion original budget (10% planned margin). After eight months, actual cost is VND 13 billion, a further VND 6 billion is committed, and the uncommitted remainder is re-estimated at VND 4.2 billion because steel prices rose. EAC = 13 + 6 + 4.2 = VND 23.2 billion. Adding VND 0.6 billion of variations approved by the client, the expected contract value is VND 25.6 billion and forecast margin is VND 2.4 billion – about 9.4%, below plan. If pending variations are rejected, margin falls further." },
-      { "type": "quote", "text": "A project does not lose money on the day of the final account; it starts losing in the months when nobody updates the forecast." },
-      { "type": "h2", "text": "Early warning signals to review monthly" },
-      { "type": "ol", "items": [
-        "Forecast margin falling against plan for two or more consecutive periods.",
-        "Actual cost running ahead of verified progress – money spent without matching quantities.",
-        "Materials issued above the estimated quantity for the same work item.",
-        "Variations already built but not yet approved by the client in writing or by appendix.",
-        "A growing balance of work done but not certified, dragging receivables.",
-        "Costs not assigned to any WBS item or cost code, making reports unreliable."
-      ] },
-      { "type": "p", "text": "Each signal needs an owner and a concrete action: renegotiate purchase prices, push variation submissions, review consumption norms, or revise the forecast. The monthly P&L meeting should revolve around variances and actions, not reading tables aloud." },
-      { "type": "h2", "text": "How ConBase supports this" },
-      { "type": "p", "text": "In ConBase Construction ERP, an internal estimate can be built from the contract BOQ and compared for planned margin at direct-cost level; budgets are created from the estimate, with original and revised versions on a WBS × CBS matrix. The project cost ledger receives data from purchase orders, contracts, acceptances and stock issues, and supports allocation per document or per line, including spreading overheads. Estimate at completion can be calculated from committed value, remaining budget or CPI." },
-      { "type": "p", "text": "The project profitability view keeps actual, plan and forecast separate, stores profit snapshots by period for comparison, and shows EV/CPI/SPI only when progress data is reliable. Anomaly rules – such as cost ahead of progress or materials over norm – use fixed thresholds and only raise alerts for people to decide; the system never edits the budget. You can request a demo to see this flow on sample data." }
+      {
+        "type": "p",
+        "text": "Project profit and loss is the figure a contractor’s management cares about most, yet it is often only known for certain at the final account – when every decision is already behind you. Project profitability management means being able to answer three questions every month: how much has the project made to date, how much will it make at completion, and why has that figure moved against plan."
+      },
+      {
+        "type": "p",
+        "text": "This article sets out a practical framework: from planned margin at contract signing, through recording revenue and cost by project, to forecasting and reading warning signals."
+      },
+      {
+        "type": "h2",
+        "text": "Three margins to keep apart: actual, plan, forecast"
+      },
+      {
+        "type": "p",
+        "text": "The most common mistake is mixing types of numbers. A trustworthy report labels each figure clearly:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Planned margin: the difference between the client contract value and the internal estimate (target cost) approved at project start.",
+          "Actual margin to date: revenue certified by the client minus actual cost incurred for the corresponding work.",
+          "Forecast margin at completion: expected final contract value (including approved variations) minus estimate at completion (EAC)."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "three-margins",
+          "kind": "matrix",
+          "title": "Three project margins to keep apart",
+          "caption": "Planned, actual-to-date and forecast margin use different sources; only side by side do they show whether a project is drifting from plan.",
+          "alt": "Table comparing three project profitability figures: planned margin from contract value and internal estimate, actual margin to date from certified revenue and actual cost, forecast margin from final contract value and EAC.",
+          "corner": "Margin",
+          "columns": [
+            "Revenue side",
+            "Cost side",
+            "Answers"
+          ],
+          "rows": [
+            {
+              "label": "Planned margin",
+              "cells": [
+                "Contract value",
+                "Internal estimate",
+                "What we expected?"
+              ]
+            },
+            {
+              "label": "Actual to date",
+              "cells": [
+                "Certified quantities",
+                "Actual cost",
+                "Where we are today?"
+              ]
+            },
+            {
+              "label": "Forecast margin",
+              "cells": [
+                "Final contract value",
+                "Forecast cost (EAC)",
+                "At completion?"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "With the three figures side by side, management sees immediately whether a project is drifting from plan, instead of a single “profit” number of unclear origin."
+      },
+      {
+        "type": "h2",
+        "text": "Start from planned margin at contract signing"
+      },
+      {
+        "type": "p",
+        "text": "Right after winning a tender, prepare an internal construction estimate from the contract bill of quantities: same quantities, but unit rates based on the company’s real capabilities – material purchase prices, subcontract rates, crew productivity, equipment cost. The difference between contract price and internal estimate at direct-cost level is the planned gross margin."
+      },
+      {
+        "type": "p",
+        "text": "The internal estimate then becomes the original budget, broken down by WBS item and CBS cost type. Every later change goes through a revised budget version with a reason and approval, so you can always compare against the original."
+      },
+      {
+        "type": "h2",
+        "text": "Record revenue and cost against the right project and period"
+      },
+      {
+        "type": "h3",
+        "text": "Revenue"
+      },
+      {
+        "type": "p",
+        "text": "For management purposes, project revenue should follow quantities certified by the client in the period, not just invoices issued. Work done but not yet certified should be tracked separately as a risk indicator: if it lingers, payment claims are slow or quantities are in dispute."
+      },
+      {
+        "type": "h3",
+        "text": "Cost"
+      },
+      {
+        "type": "p",
+        "text": "Direct cost comes from materials issued to site, accepted subcontract quantities, equipment, labour and other project expenses. Company overheads (head office, finance cost) should be allocated on one consistent basis – for example certified revenue or direct cost – and shown separately so they do not blur construction performance."
+      },
+      {
+        "type": "h2",
+        "text": "Forecast margin at completion: the heart of the matter"
+      },
+      {
+        "type": "p",
+        "text": "Margin to date only describes the past. What matters is the estimate to complete (ETC). There are several ways to estimate it: remaining budget, committed value plus the uncommitted remainder, re-estimating remaining quantities at current rates, or extrapolating with the cost performance index (CPI) when progress data is reliable."
+      },
+      {
+        "type": "p",
+        "text": "Hypothetical example: a project with a VND 25 billion contract and a VND 22.5 billion original budget (10% planned margin). After eight months, actual cost is VND 13 billion, a further VND 6 billion is committed, and the uncommitted remainder is re-estimated at VND 4.2 billion because steel prices rose. EAC = 13 + 6 + 4.2 = VND 23.2 billion. Adding VND 0.6 billion of variations approved by the client, the expected contract value is VND 25.6 billion and forecast margin is VND 2.4 billion – about 9.4%, below plan. If pending variations are rejected, margin falls further."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "eac-example",
+          "kind": "bars",
+          "title": "Plan versus forecast at completion",
+          "caption": "Forecast cost rising to VND 23.2 billion leaves a forecast margin of only VND 2.4 billion (about 9.4%), below plan despite approved variations.",
+          "alt": "Bar chart of a hypothetical project profitability example: expected contract value VND 25.6 billion, original budget 22.5 billion, forecast cost EAC 23.2 billion, planned margin 2.5 billion and forecast margin 2.4 billion.",
+          "note": "Hypothetical example",
+          "unit": "billion VND",
+          "items": [
+            {
+              "label": "Expected contract value",
+              "value": 25.6,
+              "tone": "base"
+            },
+            {
+              "label": "Original budget",
+              "value": 22.5,
+              "tone": "muted"
+            },
+            {
+              "label": "Forecast cost (EAC)",
+              "value": 23.2,
+              "tone": "base"
+            },
+            {
+              "label": "Planned margin",
+              "value": 2.5,
+              "tone": "muted"
+            },
+            {
+              "label": "Forecast margin",
+              "value": 2.4,
+              "tone": "accent"
+            }
+          ]
+        }
+      },
+      {
+        "type": "quote",
+        "text": "A project does not lose money on the day of the final account; it starts losing in the months when nobody updates the forecast."
+      },
+      {
+        "type": "h2",
+        "text": "Early warning signals to review monthly"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Forecast margin falling against plan for two or more consecutive periods.",
+          "Actual cost running ahead of verified progress – money spent without matching quantities.",
+          "Materials issued above the estimated quantity for the same work item.",
+          "Variations already built but not yet approved by the client in writing or by appendix.",
+          "A growing balance of work done but not certified, dragging receivables.",
+          "Costs not assigned to any WBS item or cost code, making reports unreliable."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Each signal needs an owner and a concrete action: renegotiate purchase prices, push variation submissions, review consumption norms, or revise the forecast. The monthly P&L meeting should revolve around variances and actions, not reading tables aloud."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports this"
+      },
+      {
+        "type": "p",
+        "text": "In ConBase Construction ERP, an internal estimate can be built from the contract BOQ and compared for planned margin at direct-cost level; budgets are created from the estimate, with original and revised versions on a WBS × CBS matrix. The project cost ledger receives data from purchase orders, contracts, acceptances and stock issues, and supports allocation per document or per line, including spreading overheads. Estimate at completion can be calculated from committed value, remaining budget or CPI."
+      },
+      {
+        "type": "p",
+        "text": "The project profitability view keeps actual, plan and forecast separate, stores profit snapshots by period for comparison, and shows EV/CPI/SPI only when progress data is reliable. Anomaly rules – such as cost ahead of progress or materials over norm – use fixed thresholds and only raise alerts for people to decide; the system never edits the budget. You can request a demo to see this flow on sample data."
+      }
     ],
     "faq": [
-      { "q": "Should project profit be based on invoiced revenue or certified quantities?", "a": "For management, tie revenue to quantities certified by the client so it matches the cost of the same work. Invoiced revenue is still needed for the books and for reconciliation." },
-      { "q": "What is EAC in project profitability?", "a": "EAC is the estimate at completion: actual cost to date plus the estimate to complete. Forecast margin equals expected contract value minus EAC." },
-      { "q": "Should head office overheads be allocated to projects?", "a": "Yes, but on a consistent basis and shown separately from direct cost, so you can still judge each project’s construction performance." },
-      { "q": "How often should the profit forecast be updated?", "a": "At least monthly, aligned with certification and payment claim cycles. Projects with volatile material prices or many variations warrant more frequent updates." }
+      {
+        "q": "Should project profit be based on invoiced revenue or certified quantities?",
+        "a": "For management, tie revenue to quantities certified by the client so it matches the cost of the same work. Invoiced revenue is still needed for the books and for reconciliation."
+      },
+      {
+        "q": "What is EAC in project profitability?",
+        "a": "EAC is the estimate at completion: actual cost to date plus the estimate to complete. Forecast margin equals expected contract value minus EAC."
+      },
+      {
+        "q": "Should head office overheads be allocated to projects?",
+        "a": "Yes, but on a consistent basis and shown separately from direct cost, so you can still judge each project’s construction performance."
+      },
+      {
+        "q": "How often should the profit forecast be updated?",
+        "a": "At least monthly, aligned with certification and payment claim cycles. Projects with volatile material prices or many variations warrant more frequent updates."
+      }
     ]
   }
 }

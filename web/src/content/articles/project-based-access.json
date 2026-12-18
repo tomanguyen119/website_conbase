@@ -2,8 +2,15 @@
   "key": "project-based-access",
   "published": "2026-12-18",
   "cover": "projects",
-  "modules": ["project", "cost"],
-  "related": ["four-eyes-approval", "erp-selection-checklist", "project-document-control"],
+  "modules": [
+    "project",
+    "cost"
+  ],
+  "related": [
+    "four-eyes-approval",
+    "erp-selection-checklist",
+    "project-document-control"
+  ],
   "vi": {
     "slug": "phan-quyen-du-lieu-theo-du-an",
     "title": "Phân quyền phần mềm quản lý dự án: bảo mật dữ liệu theo công trình",
@@ -12,61 +19,230 @@
     "author": "Đội ngũ ConBase",
     "readingMinutes": 7,
     "body": [
-      { "type": "p", "text": "Phân quyền phần mềm quản lý dự án là chuyện mà nhiều doanh nghiệp xây dựng chỉ nghĩ đến khi đã có sự cố: một chỉ huy trưởng nhìn thấy giá vốn của công trình khác, một nhà cung cấp biết được đơn giá đã ký với đối thủ, hay một khoản chi bị sửa mà không ai biết ai sửa. Khi dữ liệu chuyển từ các tệp Excel rời rạc lên một hệ thống dùng chung, câu hỏi “ai được xem gì, ai được làm gì, ở công trình nào” trở thành câu hỏi quản trị cốt lõi chứ không còn là cài đặt kỹ thuật." },
-      { "type": "p", "text": "Bài viết này trình bày cách thiết kế phân quyền theo dự án cho doanh nghiệp xây dựng: kết hợp vai trò chức năng với phạm vi dữ liệu, bảo vệ thông tin nhạy cảm như giá vốn và lãi kế hoạch, và giữ nhật ký thay đổi để mọi chỉnh sửa đều truy vết được." },
-      { "type": "h2", "text": "Vì sao phân quyền theo chức năng là chưa đủ" },
-      { "type": "p", "text": "Mô hình phân quyền phổ biến trong các phần mềm văn phòng là theo chức năng: nhóm “Kế toán” được vào màn hình công nợ, nhóm “Mua hàng” được tạo đơn hàng. Cách này đúng nhưng thiếu một chiều quan trọng của ngành xây dựng – công trình. Một doanh nghiệp tổng thầu thường chạy song song nhiều dự án, mỗi dự án có ban chỉ huy riêng, thầu phụ riêng, chủ đầu tư riêng. Kỹ sư dự toán của dự án A không có lý do để xem hợp đồng thầu phụ của dự án B; thủ kho công trình C không cần biết ngân sách của công trình D." },
-      { "type": "p", "text": "Nếu chỉ phân quyền theo chức năng, doanh nghiệp buộc phải chọn giữa hai điều không tốt: hoặc mở rộng quyền cho tiện công việc và chấp nhận rò rỉ dữ liệu, hoặc siết quyền chặt đến mức nhân sự phải nhờ người khác xuất báo cáo, quay lại với Excel gửi qua tin nhắn." },
-      { "type": "h2", "text": "Hai trục của phân quyền: vai trò và phạm vi dữ liệu" },
-      { "type": "p", "text": "Thiết kế bền vững là tách quyền thành hai trục độc lập rồi kết hợp lại." },
-      { "type": "ul", "items": [
-        "Vai trò (role): xác định người dùng được làm những thao tác nào – xem, tạo, sửa, gửi duyệt, phê duyệt, xuất dữ liệu – trên từng loại chứng từ như dự toán, đơn hàng, nghiệm thu, lệnh chi.",
-        "Phạm vi dữ liệu (data scope): xác định các thao tác đó áp dụng trên những dữ liệu nào – toàn công ty, một chi nhánh, hay chỉ những dự án mà người đó là thành viên.",
-        "Thành viên dự án: danh sách người tham gia từng công trình và vai trò của họ trong công trình đó, là nguồn để hệ thống quyết định phạm vi."
-      ] },
-      { "type": "p", "text": "Ví dụ giả định: anh Minh có vai trò “Chỉ huy trưởng” và là thành viên của hai dự án. Anh được tạo nhật ký công trường và gửi báo cáo tiến độ, nhưng chỉ trên hai dự án này. Khi anh được điều chuyển sang công trình mới, người quản trị chỉ cần cập nhật danh sách thành viên – không phải tạo lại cả bộ quyền." },
-      { "type": "h3", "text": "Kiểm tra quyền phải nằm ở máy chủ" },
-      { "type": "p", "text": "Một sai lầm hay gặp là chỉ ẩn nút bấm hoặc menu trên giao diện. Người dùng có hiểu biết kỹ thuật vẫn có thể gọi thẳng đến dữ liệu nếu máy chủ không kiểm tra lại. Nguyên tắc an toàn là mọi yêu cầu đọc hay ghi dữ liệu đều được máy chủ kiểm tra cả vai trò lẫn phạm vi, giao diện chỉ phản ánh kết quả kiểm tra đó." },
-      { "type": "h2", "text": "Bảo mật giá vốn và thông tin thương mại" },
-      { "type": "p", "text": "Trong doanh nghiệp xây dựng, thông tin nhạy cảm nhất thường không phải là doanh thu mà là giá vốn: dự toán nội bộ, đơn giá giao khoán thầu phụ, giá mua vật tư, lãi kế hoạch và giá sàn dự thầu. Lộ những con số này có thể khiến doanh nghiệp mất lợi thế khi đàm phán hoặc đấu thầu." },
-      { "type": "ol", "items": [
-        "Xác định danh sách dữ liệu nhạy cảm: giá vốn, đơn giá mua, lãi kế hoạch, giá sàn, lương khoán, điều khoản thanh toán đặc biệt.",
-        "Gắn mỗi loại dữ liệu với nhóm được xem: ban giám đốc, phòng kinh tế – kế hoạch, giám đốc dự án liên quan.",
-        "Tách cổng thông tin cho bên ngoài: chủ đầu tư chỉ thấy dữ liệu đã được công bố cho họ; nhà cung cấp, thầu phụ chỉ thấy chứng từ của chính mình.",
-        "Rà soát quyền xuất dữ liệu: quyền xuất Excel thường nguy hiểm hơn quyền xem trên màn hình, vì tệp có thể bị chuyển tiếp ra ngoài.",
-        "Áp dụng cùng nguyên tắc cho báo cáo tự động và trợ lý AI: báo cáo gửi định kỳ hay câu trả lời của trợ lý không được vượt quá quyền của người nhận."
-      ] },
-      { "type": "quote", "text": "Quyền xem giá vốn nên được cấp theo nhu cầu công việc của từng công trình, không theo chức danh trên danh thiếp." },
-      { "type": "h2", "text": "Nhật ký thay đổi: ai sửa gì, lúc nào" },
-      { "type": "p", "text": "Phân quyền trả lời câu hỏi “ai được làm”, còn nhật ký thay đổi (audit log) trả lời “ai đã làm”. Trong xây dựng, tranh chấp thường xảy ra nhiều tháng sau sự kiện: khối lượng nghiệm thu bị điều chỉnh, đơn giá trong dự toán bị sửa sau khi đã duyệt, hay một khoản thanh toán được đánh dấu đã chi. Nếu hệ thống không lưu được người sửa, thời điểm và giá trị trước – sau, doanh nghiệp chỉ còn biết dựa vào trí nhớ." },
-      { "type": "p", "text": "Một nhật ký thay đổi hữu ích cần ghi lại các thao tác quan trọng như tạo, sửa, xóa, gửi duyệt, phê duyệt, từ chối; được bảo vệ để người dùng thông thường không thể xóa; và tra cứu được theo dự án, theo người dùng, theo loại chứng từ. Kết hợp với quy trình phê duyệt – người lập không tự duyệt chứng từ của mình – nhật ký thay đổi tạo thành lớp kiểm soát nội bộ tối thiểu mà các doanh nghiệp xây dựng nên có." },
-      { "type": "h2", "text": "Các bước triển khai phân quyền theo dự án" },
-      { "type": "ol", "items": [
-        "Vẽ sơ đồ tổ chức thực tế: công ty, chi nhánh, phòng ban, ban chỉ huy công trình.",
-        "Liệt kê vai trò theo công việc, không theo người: chỉ huy trưởng, kỹ sư QS, thủ kho, kế toán công trình, giám đốc dự án, kế toán trưởng.",
-        "Lập ma trận vai trò × thao tác cho từng loại chứng từ, đánh dấu rõ quyền phê duyệt và quyền xuất dữ liệu.",
-        "Quy định phạm vi mặc định: phần lớn nhân sự công trường chỉ thấy dự án mình tham gia; ban giám đốc thấy toàn bộ.",
-        "Gán thành viên cho từng dự án ngay khi dự án được kích hoạt, và có quy trình thu hồi khi nhân sự rời dự án.",
-        "Định kỳ rà soát: mỗi quý, giám đốc dự án xác nhận lại danh sách thành viên và quyền đặc biệt."
-      ] },
-      { "type": "p", "text": "Lưu ý rằng các yêu cầu về bảo vệ dữ liệu cá nhân và lưu trữ chứng từ có thể thay đổi theo quy định hiện hành; doanh nghiệp nên tham khảo bộ phận pháp chế hoặc tư vấn chuyên môn khi xây dựng chính sách nội bộ." },
-      { "type": "h2", "text": "Những lỗi thường gặp" },
-      { "type": "ul", "items": [
-        "Dùng chung tài khoản cho cả ban chỉ huy công trình, khiến nhật ký thay đổi mất ý nghĩa.",
-        "Cấp quyền quản trị cho nhiều người “để tiện xử lý”, sau đó không ai thu hồi.",
-        "Không thu hồi quyền khi nhân sự nghỉ việc hoặc chuyển công trình.",
-        "Phân quyền chặt trên phần mềm nhưng vẫn gửi báo cáo giá vốn qua tin nhắn nhóm.",
-        "Bỏ qua xác thực nhiều lớp cho các tài khoản có quyền duyệt chi."
-      ] },
-      { "type": "h2", "text": "ConBase hỗ trợ phân quyền theo dự án như thế nào" },
-      { "type": "p", "text": "ConBase Construction ERP kết hợp phân quyền theo vai trò với phạm vi dữ liệu, và việc kiểm tra quyền được thực hiện ở máy chủ trên mỗi yêu cầu. Mỗi dự án có danh sách thành viên và vai trò riêng; cơ cấu công ty – chi nhánh – phòng ban được quản lý tập trung. Hệ thống lưu nhật ký thay đổi tra cứu được, hỗ trợ xác thực nhiều lớp (TOTP, mã qua email, passkey), và nguyên tắc bốn mắt được áp dụng ở các điểm quan trọng: người gửi dự toán không tự duyệt, báo cáo tiến độ cần người khác xác nhận, lệnh chi chỉ được đánh dấu đã chi khi một người dùng khác xác nhận kèm số tham chiếu ngân hàng. Cổng chủ đầu tư chỉ hiển thị dữ liệu đã được công bố, cổng nhà cung cấp – thầu phụ tách riêng; lớp dữ liệu báo cáo có đánh dấu độ nhạy cảm của trường dữ liệu, báo cáo gửi định kỳ được tạo theo quyền của từng người nhận, và trợ lý AI (khi doanh nghiệp đã cấu hình nhà cung cấp AI) chạy với quyền của chính người hỏi." },
-      { "type": "p", "text": "Ma trận vai trò cụ thể vẫn cần được doanh nghiệp tự thiết kế theo tổ chức của mình. Nếu bạn muốn xem cách thiết lập này trên dữ liệu mẫu, có thể đăng ký buổi demo hoặc tư vấn với đội ngũ ConBase." }
+      {
+        "type": "p",
+        "text": "Phân quyền phần mềm quản lý dự án là chuyện mà nhiều doanh nghiệp xây dựng chỉ nghĩ đến khi đã có sự cố: một chỉ huy trưởng nhìn thấy giá vốn của công trình khác, một nhà cung cấp biết được đơn giá đã ký với đối thủ, hay một khoản chi bị sửa mà không ai biết ai sửa. Khi dữ liệu chuyển từ các tệp Excel rời rạc lên một hệ thống dùng chung, câu hỏi “ai được xem gì, ai được làm gì, ở công trình nào” trở thành câu hỏi quản trị cốt lõi chứ không còn là cài đặt kỹ thuật."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này trình bày cách thiết kế phân quyền theo dự án cho doanh nghiệp xây dựng: kết hợp vai trò chức năng với phạm vi dữ liệu, bảo vệ thông tin nhạy cảm như giá vốn và lãi kế hoạch, và giữ nhật ký thay đổi để mọi chỉnh sửa đều truy vết được."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao phân quyền theo chức năng là chưa đủ"
+      },
+      {
+        "type": "p",
+        "text": "Mô hình phân quyền phổ biến trong các phần mềm văn phòng là theo chức năng: nhóm “Kế toán” được vào màn hình công nợ, nhóm “Mua hàng” được tạo đơn hàng. Cách này đúng nhưng thiếu một chiều quan trọng của ngành xây dựng – công trình. Một doanh nghiệp tổng thầu thường chạy song song nhiều dự án, mỗi dự án có ban chỉ huy riêng, thầu phụ riêng, chủ đầu tư riêng. Kỹ sư dự toán của dự án A không có lý do để xem hợp đồng thầu phụ của dự án B; thủ kho công trình C không cần biết ngân sách của công trình D."
+      },
+      {
+        "type": "p",
+        "text": "Nếu chỉ phân quyền theo chức năng, doanh nghiệp buộc phải chọn giữa hai điều không tốt: hoặc mở rộng quyền cho tiện công việc và chấp nhận rò rỉ dữ liệu, hoặc siết quyền chặt đến mức nhân sự phải nhờ người khác xuất báo cáo, quay lại với Excel gửi qua tin nhắn."
+      },
+      {
+        "type": "h2",
+        "text": "Hai trục của phân quyền: vai trò và phạm vi dữ liệu"
+      },
+      {
+        "type": "p",
+        "text": "Thiết kế bền vững là tách quyền thành hai trục độc lập rồi kết hợp lại."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Vai trò (role): xác định người dùng được làm những thao tác nào – xem, tạo, sửa, gửi duyệt, phê duyệt, xuất dữ liệu – trên từng loại chứng từ như dự toán, đơn hàng, nghiệm thu, lệnh chi.",
+          "Phạm vi dữ liệu (data scope): xác định các thao tác đó áp dụng trên những dữ liệu nào – toàn công ty, một chi nhánh, hay chỉ những dự án mà người đó là thành viên.",
+          "Thành viên dự án: danh sách người tham gia từng công trình và vai trò của họ trong công trình đó, là nguồn để hệ thống quyết định phạm vi."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "role-scope",
+          "kind": "matrix",
+          "title": "Vai trò × phạm vi dữ liệu theo dự án",
+          "caption": "Vai trò quyết định được làm gì, phạm vi dữ liệu quyết định làm trên công trình nào; hai trục kết hợp mới đủ cho doanh nghiệp xây dựng.",
+          "alt": "Ma trận phân quyền phần mềm quản lý dự án: mỗi vai trò như chỉ huy trưởng, kế toán công trình, giám đốc dự án, ban giám đốc có phạm vi dữ liệu và quyền xem giá vốn, phê duyệt khác nhau.",
+          "note": "Ví dụ giả định",
+          "corner": "Vai trò",
+          "columns": [
+            "Phạm vi dữ liệu",
+            "Xem giá vốn",
+            "Phê duyệt"
+          ],
+          "rows": [
+            {
+              "label": "Chỉ huy trưởng",
+              "cells": [
+                "Dự án tham gia",
+                "—",
+                "—"
+              ]
+            },
+            {
+              "label": "Kế toán công trình",
+              "cells": [
+                "Dự án được giao",
+                "—",
+                "—"
+              ]
+            },
+            {
+              "label": "Giám đốc dự án",
+              "cells": [
+                "Dự án phụ trách",
+                "✓",
+                "✓"
+              ]
+            },
+            {
+              "label": "Ban giám đốc",
+              "cells": [
+                "Toàn công ty",
+                "✓",
+                "✓"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Ví dụ giả định: anh Minh có vai trò “Chỉ huy trưởng” và là thành viên của hai dự án. Anh được tạo nhật ký công trường và gửi báo cáo tiến độ, nhưng chỉ trên hai dự án này. Khi anh được điều chuyển sang công trình mới, người quản trị chỉ cần cập nhật danh sách thành viên – không phải tạo lại cả bộ quyền."
+      },
+      {
+        "type": "h3",
+        "text": "Kiểm tra quyền phải nằm ở máy chủ"
+      },
+      {
+        "type": "p",
+        "text": "Một sai lầm hay gặp là chỉ ẩn nút bấm hoặc menu trên giao diện. Người dùng có hiểu biết kỹ thuật vẫn có thể gọi thẳng đến dữ liệu nếu máy chủ không kiểm tra lại. Nguyên tắc an toàn là mọi yêu cầu đọc hay ghi dữ liệu đều được máy chủ kiểm tra cả vai trò lẫn phạm vi, giao diện chỉ phản ánh kết quả kiểm tra đó."
+      },
+      {
+        "type": "h2",
+        "text": "Bảo mật giá vốn và thông tin thương mại"
+      },
+      {
+        "type": "p",
+        "text": "Trong doanh nghiệp xây dựng, thông tin nhạy cảm nhất thường không phải là doanh thu mà là giá vốn: dự toán nội bộ, đơn giá giao khoán thầu phụ, giá mua vật tư, lãi kế hoạch và giá sàn dự thầu. Lộ những con số này có thể khiến doanh nghiệp mất lợi thế khi đàm phán hoặc đấu thầu."
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Xác định danh sách dữ liệu nhạy cảm: giá vốn, đơn giá mua, lãi kế hoạch, giá sàn, lương khoán, điều khoản thanh toán đặc biệt.",
+          "Gắn mỗi loại dữ liệu với nhóm được xem: ban giám đốc, phòng kinh tế – kế hoạch, giám đốc dự án liên quan.",
+          "Tách cổng thông tin cho bên ngoài: chủ đầu tư chỉ thấy dữ liệu đã được công bố cho họ; nhà cung cấp, thầu phụ chỉ thấy chứng từ của chính mình.",
+          "Rà soát quyền xuất dữ liệu: quyền xuất Excel thường nguy hiểm hơn quyền xem trên màn hình, vì tệp có thể bị chuyển tiếp ra ngoài.",
+          "Áp dụng cùng nguyên tắc cho báo cáo tự động và trợ lý AI: báo cáo gửi định kỳ hay câu trả lời của trợ lý không được vượt quá quyền của người nhận."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "Quyền xem giá vốn nên được cấp theo nhu cầu công việc của từng công trình, không theo chức danh trên danh thiếp."
+      },
+      {
+        "type": "h2",
+        "text": "Nhật ký thay đổi: ai sửa gì, lúc nào"
+      },
+      {
+        "type": "p",
+        "text": "Phân quyền trả lời câu hỏi “ai được làm”, còn nhật ký thay đổi (audit log) trả lời “ai đã làm”. Trong xây dựng, tranh chấp thường xảy ra nhiều tháng sau sự kiện: khối lượng nghiệm thu bị điều chỉnh, đơn giá trong dự toán bị sửa sau khi đã duyệt, hay một khoản thanh toán được đánh dấu đã chi. Nếu hệ thống không lưu được người sửa, thời điểm và giá trị trước – sau, doanh nghiệp chỉ còn biết dựa vào trí nhớ."
+      },
+      {
+        "type": "p",
+        "text": "Một nhật ký thay đổi hữu ích cần ghi lại các thao tác quan trọng như tạo, sửa, xóa, gửi duyệt, phê duyệt, từ chối; được bảo vệ để người dùng thông thường không thể xóa; và tra cứu được theo dự án, theo người dùng, theo loại chứng từ. Kết hợp với quy trình phê duyệt – người lập không tự duyệt chứng từ của mình – nhật ký thay đổi tạo thành lớp kiểm soát nội bộ tối thiểu mà các doanh nghiệp xây dựng nên có."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "control-layers",
+          "kind": "stack",
+          "title": "Các lớp kiểm soát truy cập dữ liệu dự án",
+          "caption": "Mỗi lớp bổ sung cho lớp bên dưới: phân quyền trả lời “ai được làm”, nhật ký thay đổi và phê duyệt bốn mắt trả lời “ai đã làm” và “ai xác nhận”.",
+          "alt": "Sơ đồ các lớp phân quyền theo dự án: vai trò và phạm vi dữ liệu ở nền, kiểm tra quyền tại máy chủ, nhật ký thay đổi ghi người sửa và giá trị trước sau, trên cùng là nguyên tắc bốn mắt khi phê duyệt.",
+          "layers": [
+            {
+              "label": "Nguyên tắc bốn mắt",
+              "detail": "Người lập không tự duyệt chứng từ của mình"
+            },
+            {
+              "label": "Nhật ký thay đổi",
+              "detail": "Ai sửa, lúc nào, giá trị trước – sau"
+            },
+            {
+              "label": "Kiểm tra quyền ở máy chủ",
+              "detail": "Mọi yêu cầu đọc, ghi đều được kiểm tra"
+            },
+            {
+              "label": "Vai trò + phạm vi dữ liệu",
+              "detail": "Được làm gì, trên công trình nào"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Các bước triển khai phân quyền theo dự án"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Vẽ sơ đồ tổ chức thực tế: công ty, chi nhánh, phòng ban, ban chỉ huy công trình.",
+          "Liệt kê vai trò theo công việc, không theo người: chỉ huy trưởng, kỹ sư QS, thủ kho, kế toán công trình, giám đốc dự án, kế toán trưởng.",
+          "Lập ma trận vai trò × thao tác cho từng loại chứng từ, đánh dấu rõ quyền phê duyệt và quyền xuất dữ liệu.",
+          "Quy định phạm vi mặc định: phần lớn nhân sự công trường chỉ thấy dự án mình tham gia; ban giám đốc thấy toàn bộ.",
+          "Gán thành viên cho từng dự án ngay khi dự án được kích hoạt, và có quy trình thu hồi khi nhân sự rời dự án.",
+          "Định kỳ rà soát: mỗi quý, giám đốc dự án xác nhận lại danh sách thành viên và quyền đặc biệt."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Lưu ý rằng các yêu cầu về bảo vệ dữ liệu cá nhân và lưu trữ chứng từ có thể thay đổi theo quy định hiện hành; doanh nghiệp nên tham khảo bộ phận pháp chế hoặc tư vấn chuyên môn khi xây dựng chính sách nội bộ."
+      },
+      {
+        "type": "h2",
+        "text": "Những lỗi thường gặp"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Dùng chung tài khoản cho cả ban chỉ huy công trình, khiến nhật ký thay đổi mất ý nghĩa.",
+          "Cấp quyền quản trị cho nhiều người “để tiện xử lý”, sau đó không ai thu hồi.",
+          "Không thu hồi quyền khi nhân sự nghỉ việc hoặc chuyển công trình.",
+          "Phân quyền chặt trên phần mềm nhưng vẫn gửi báo cáo giá vốn qua tin nhắn nhóm.",
+          "Bỏ qua xác thực nhiều lớp cho các tài khoản có quyền duyệt chi."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ phân quyền theo dự án như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP kết hợp phân quyền theo vai trò với phạm vi dữ liệu, và việc kiểm tra quyền được thực hiện ở máy chủ trên mỗi yêu cầu. Mỗi dự án có danh sách thành viên và vai trò riêng; cơ cấu công ty – chi nhánh – phòng ban được quản lý tập trung. Hệ thống lưu nhật ký thay đổi tra cứu được, hỗ trợ xác thực nhiều lớp (TOTP, mã qua email, passkey), và nguyên tắc bốn mắt được áp dụng ở các điểm quan trọng: người gửi dự toán không tự duyệt, báo cáo tiến độ cần người khác xác nhận, lệnh chi chỉ được đánh dấu đã chi khi một người dùng khác xác nhận kèm số tham chiếu ngân hàng. Cổng chủ đầu tư chỉ hiển thị dữ liệu đã được công bố, cổng nhà cung cấp – thầu phụ tách riêng; lớp dữ liệu báo cáo có đánh dấu độ nhạy cảm của trường dữ liệu, báo cáo gửi định kỳ được tạo theo quyền của từng người nhận, và trợ lý AI (khi doanh nghiệp đã cấu hình nhà cung cấp AI) chạy với quyền của chính người hỏi."
+      },
+      {
+        "type": "p",
+        "text": "Ma trận vai trò cụ thể vẫn cần được doanh nghiệp tự thiết kế theo tổ chức của mình. Nếu bạn muốn xem cách thiết lập này trên dữ liệu mẫu, có thể đăng ký buổi demo hoặc tư vấn với đội ngũ ConBase."
+      }
     ],
     "faq": [
-      { "q": "Phân quyền theo dự án khác gì phân quyền theo chức năng?", "a": "Phân quyền theo chức năng quyết định người dùng được làm thao tác gì, còn phân quyền theo dự án giới hạn thao tác đó trên những công trình mà họ tham gia. Doanh nghiệp xây dựng cần kết hợp cả hai." },
-      { "q": "Ai nên được xem giá vốn công trình?", "a": "Thường là ban giám đốc, phòng kinh tế – kế hoạch và giám đốc dự án liên quan. Nhân sự công trường và đối tác bên ngoài không nên thấy giá vốn trừ khi công việc thực sự cần." },
-      { "q": "Nhật ký thay đổi (audit log) cần ghi những gì?", "a": "Tối thiểu là người thực hiện, thời điểm, chứng từ bị tác động và loại thao tác như tạo, sửa, xóa, gửi duyệt, phê duyệt. Nhật ký cần được bảo vệ để người dùng thông thường không xóa được." },
-      { "q": "Chỉ ẩn menu trên giao diện có đủ bảo mật không?", "a": "Không. Quyền phải được kiểm tra ở máy chủ cho mọi yêu cầu đọc và ghi dữ liệu; ẩn menu chỉ là lớp hiển thị." }
+      {
+        "q": "Phân quyền theo dự án khác gì phân quyền theo chức năng?",
+        "a": "Phân quyền theo chức năng quyết định người dùng được làm thao tác gì, còn phân quyền theo dự án giới hạn thao tác đó trên những công trình mà họ tham gia. Doanh nghiệp xây dựng cần kết hợp cả hai."
+      },
+      {
+        "q": "Ai nên được xem giá vốn công trình?",
+        "a": "Thường là ban giám đốc, phòng kinh tế – kế hoạch và giám đốc dự án liên quan. Nhân sự công trường và đối tác bên ngoài không nên thấy giá vốn trừ khi công việc thực sự cần."
+      },
+      {
+        "q": "Nhật ký thay đổi (audit log) cần ghi những gì?",
+        "a": "Tối thiểu là người thực hiện, thời điểm, chứng từ bị tác động và loại thao tác như tạo, sửa, xóa, gửi duyệt, phê duyệt. Nhật ký cần được bảo vệ để người dùng thông thường không xóa được."
+      },
+      {
+        "q": "Chỉ ẩn menu trên giao diện có đủ bảo mật không?",
+        "a": "Không. Quyền phải được kiểm tra ở máy chủ cho mọi yêu cầu đọc và ghi dữ liệu; ẩn menu chỉ là lớp hiển thị."
+      }
     ]
   },
   "en": {
@@ -77,61 +253,230 @@
     "author": "ConBase team",
     "readingMinutes": 7,
     "body": [
-      { "type": "p", "text": "Permissions in project management software are something many construction companies only think about after an incident: a site manager sees the cost prices of another project, a supplier learns the unit rate agreed with a competitor, or a payment is edited and nobody knows who changed it. Once data moves from scattered Excel files into a shared system, the question “who may see what, do what, on which project” becomes a core governance question rather than a technical setting." },
-      { "type": "p", "text": "This article explains how to design project-based access for a construction business: combining functional roles with data scope, protecting sensitive information such as cost prices and planned margin, and keeping an audit log so every change can be traced." },
-      { "type": "h2", "text": "Why functional permissions are not enough" },
-      { "type": "p", "text": "The common model in office software is functional: the “Accounting” group can open payables, the “Purchasing” group can create purchase orders. That is correct but misses a key dimension of construction – the project. A general contractor usually runs several projects in parallel, each with its own site team, subcontractors and client. The estimator on project A has no reason to see subcontracts on project B; the storekeeper on site C does not need the budget of site D." },
-      { "type": "p", "text": "With functional permissions only, a company must choose between two bad options: widen access for convenience and accept data leakage, or lock it down so tightly that staff have to ask others for reports and drift back to Excel files sent over chat." },
-      { "type": "h2", "text": "Two axes of permission: role and data scope" },
-      { "type": "p", "text": "A durable design separates permissions into two independent axes and then combines them." },
-      { "type": "ul", "items": [
-        "Role: defines which actions a user may perform – view, create, edit, submit, approve, export – on each document type such as estimates, purchase orders, acceptances and payment orders.",
-        "Data scope: defines which data those actions apply to – the whole company, a branch, or only the projects the user is a member of.",
-        "Project membership: the list of people on each project and their role on it, which the system uses to decide scope."
-      ] },
-      { "type": "p", "text": "Hypothetical example: Minh holds the “Site manager” role and is a member of two projects. He can create site diaries and submit progress reports, but only on those two projects. When he is reassigned to a new site, the administrator only updates the membership list – there is no need to rebuild a whole permission set." },
-      { "type": "h3", "text": "Checks must happen on the server" },
-      { "type": "p", "text": "A frequent mistake is to hide buttons or menus in the interface only. A technically capable user can still request the data directly if the server does not check again. The safe principle is that every read or write request is checked on the server for both role and scope; the interface simply reflects the result." },
-      { "type": "h2", "text": "Protecting cost prices and commercial information" },
-      { "type": "p", "text": "In a construction company the most sensitive information is usually not revenue but cost: internal estimates, subcontract unit rates, material purchase prices, planned margin and the internal bid floor. Leaking these figures can cost the company its position in negotiations and tenders." },
-      { "type": "ol", "items": [
-        "List the sensitive data: cost prices, purchase rates, planned margin, bid floor, piece-rate wages, special payment terms.",
-        "Map each data type to the groups allowed to see it: the board, the commercial and planning department, the project director concerned.",
-        "Separate portals for outside parties: the client sees only data published to them; suppliers and subcontractors see only their own documents.",
-        "Review export rights: exporting to Excel is often riskier than viewing on screen, because files can be forwarded outside the company.",
-        "Apply the same principle to scheduled reports and AI assistants: neither a scheduled report nor an assistant’s answer should exceed the recipient’s own permissions."
-      ] },
-      { "type": "quote", "text": "Access to cost prices should follow the work needs of each project, not the job title on a business card." },
-      { "type": "h2", "text": "The audit log: who changed what, and when" },
-      { "type": "p", "text": "Permissions answer “who may do it”; the audit log answers “who did it”. In construction, disputes often surface months later: an accepted quantity was adjusted, a unit price in an approved estimate was edited, or a payment was marked as paid. If the system does not record who made the change, when, and the before and after values, the company is left relying on memory." },
-      { "type": "p", "text": "A useful audit log records key actions such as create, edit, delete, submit, approve and reject; is protected so ordinary users cannot erase it; and can be searched by project, user and document type. Combined with an approval workflow in which the preparer cannot approve their own document, the audit log forms the minimum internal control layer every construction company should have." },
-      { "type": "h2", "text": "Steps to implement project-based access" },
-      { "type": "ol", "items": [
-        "Map the real organisation: company, branches, departments and site teams.",
-        "List roles by job, not by person: site manager, QS engineer, storekeeper, site accountant, project director, chief accountant.",
-        "Build a role × action matrix for each document type, clearly marking approval and export rights.",
-        "Set default scope: most site staff see only their projects; the board sees everything.",
-        "Assign members to each project as soon as it is activated, with a process for removing them when they leave.",
-        "Review periodically: each quarter, project directors reconfirm membership and any special rights."
-      ] },
-      { "type": "p", "text": "Note that requirements on personal data protection and record retention can change with current regulations; companies should consult their legal team or professional advisers when writing internal policy." },
-      { "type": "h2", "text": "Common mistakes" },
-      { "type": "ul", "items": [
-        "Sharing one account across a site team, which makes the audit log meaningless.",
-        "Granting administrator rights to many people “for convenience” and never revoking them.",
-        "Not revoking access when staff resign or move to another project.",
-        "Locking down the software while still sending cost reports over group chat.",
-        "Skipping multi-factor authentication for accounts that approve payments."
-      ] },
-      { "type": "h2", "text": "How ConBase supports project-based access" },
-      { "type": "p", "text": "ConBase Construction ERP combines role-based permissions with data scope, and permission checks are performed on the server for each request. Every project has its own member list and roles; the company – branch – department structure is managed centrally. The system keeps a searchable audit log, supports multi-factor authentication (TOTP, email codes, passkeys), and the four-eyes principle applies at key points: whoever submits an estimate cannot approve it, progress reports need verification by someone else, and a payment order is marked paid only when a different user confirms it with a bank reference. The client portal shows only published data, while the supplier and subcontractor portal is separate; the reporting data layer flags field sensitivity, scheduled reports are generated under each recipient’s own permissions, and the AI assistant (once the company has configured an AI provider) runs with the asker’s permissions." },
-      { "type": "p", "text": "The specific role matrix still has to be designed by each company to fit its organisation. If you would like to see this set up on sample data, you can request a demo or consultation with the ConBase team." }
+      {
+        "type": "p",
+        "text": "Permissions in project management software are something many construction companies only think about after an incident: a site manager sees the cost prices of another project, a supplier learns the unit rate agreed with a competitor, or a payment is edited and nobody knows who changed it. Once data moves from scattered Excel files into a shared system, the question “who may see what, do what, on which project” becomes a core governance question rather than a technical setting."
+      },
+      {
+        "type": "p",
+        "text": "This article explains how to design project-based access for a construction business: combining functional roles with data scope, protecting sensitive information such as cost prices and planned margin, and keeping an audit log so every change can be traced."
+      },
+      {
+        "type": "h2",
+        "text": "Why functional permissions are not enough"
+      },
+      {
+        "type": "p",
+        "text": "The common model in office software is functional: the “Accounting” group can open payables, the “Purchasing” group can create purchase orders. That is correct but misses a key dimension of construction – the project. A general contractor usually runs several projects in parallel, each with its own site team, subcontractors and client. The estimator on project A has no reason to see subcontracts on project B; the storekeeper on site C does not need the budget of site D."
+      },
+      {
+        "type": "p",
+        "text": "With functional permissions only, a company must choose between two bad options: widen access for convenience and accept data leakage, or lock it down so tightly that staff have to ask others for reports and drift back to Excel files sent over chat."
+      },
+      {
+        "type": "h2",
+        "text": "Two axes of permission: role and data scope"
+      },
+      {
+        "type": "p",
+        "text": "A durable design separates permissions into two independent axes and then combines them."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Role: defines which actions a user may perform – view, create, edit, submit, approve, export – on each document type such as estimates, purchase orders, acceptances and payment orders.",
+          "Data scope: defines which data those actions apply to – the whole company, a branch, or only the projects the user is a member of.",
+          "Project membership: the list of people on each project and their role on it, which the system uses to decide scope."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "role-scope",
+          "kind": "matrix",
+          "title": "Role × data scope by project",
+          "caption": "The role decides what a user may do; the data scope decides on which projects. Construction companies need both axes combined.",
+          "alt": "Project-based access matrix for project management software: roles such as site manager, site accountant, project director and board each have a different data scope and different rights to view cost prices and approve.",
+          "note": "Hypothetical example",
+          "corner": "Role",
+          "columns": [
+            "Data scope",
+            "View cost prices",
+            "Approve"
+          ],
+          "rows": [
+            {
+              "label": "Site manager",
+              "cells": [
+                "Projects joined",
+                "—",
+                "—"
+              ]
+            },
+            {
+              "label": "Site accountant",
+              "cells": [
+                "Assigned projects",
+                "—",
+                "—"
+              ]
+            },
+            {
+              "label": "Project director",
+              "cells": [
+                "Projects managed",
+                "✓",
+                "✓"
+              ]
+            },
+            {
+              "label": "Board",
+              "cells": [
+                "Whole company",
+                "✓",
+                "✓"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Hypothetical example: Minh holds the “Site manager” role and is a member of two projects. He can create site diaries and submit progress reports, but only on those two projects. When he is reassigned to a new site, the administrator only updates the membership list – there is no need to rebuild a whole permission set."
+      },
+      {
+        "type": "h3",
+        "text": "Checks must happen on the server"
+      },
+      {
+        "type": "p",
+        "text": "A frequent mistake is to hide buttons or menus in the interface only. A technically capable user can still request the data directly if the server does not check again. The safe principle is that every read or write request is checked on the server for both role and scope; the interface simply reflects the result."
+      },
+      {
+        "type": "h2",
+        "text": "Protecting cost prices and commercial information"
+      },
+      {
+        "type": "p",
+        "text": "In a construction company the most sensitive information is usually not revenue but cost: internal estimates, subcontract unit rates, material purchase prices, planned margin and the internal bid floor. Leaking these figures can cost the company its position in negotiations and tenders."
+      },
+      {
+        "type": "ol",
+        "items": [
+          "List the sensitive data: cost prices, purchase rates, planned margin, bid floor, piece-rate wages, special payment terms.",
+          "Map each data type to the groups allowed to see it: the board, the commercial and planning department, the project director concerned.",
+          "Separate portals for outside parties: the client sees only data published to them; suppliers and subcontractors see only their own documents.",
+          "Review export rights: exporting to Excel is often riskier than viewing on screen, because files can be forwarded outside the company.",
+          "Apply the same principle to scheduled reports and AI assistants: neither a scheduled report nor an assistant’s answer should exceed the recipient’s own permissions."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "Access to cost prices should follow the work needs of each project, not the job title on a business card."
+      },
+      {
+        "type": "h2",
+        "text": "The audit log: who changed what, and when"
+      },
+      {
+        "type": "p",
+        "text": "Permissions answer “who may do it”; the audit log answers “who did it”. In construction, disputes often surface months later: an accepted quantity was adjusted, a unit price in an approved estimate was edited, or a payment was marked as paid. If the system does not record who made the change, when, and the before and after values, the company is left relying on memory."
+      },
+      {
+        "type": "p",
+        "text": "A useful audit log records key actions such as create, edit, delete, submit, approve and reject; is protected so ordinary users cannot erase it; and can be searched by project, user and document type. Combined with an approval workflow in which the preparer cannot approve their own document, the audit log forms the minimum internal control layer every construction company should have."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "control-layers",
+          "kind": "stack",
+          "title": "Layers of control over project data",
+          "caption": "Each layer builds on the one below: permissions answer “who may do it”, while the audit log and four-eyes approval answer “who did it” and “who confirmed it”.",
+          "alt": "Layers of project-based access: role and data scope at the base, server-side permission checks, an audit log recording who changed what with before and after values, and the four-eyes principle for approvals on top.",
+          "layers": [
+            {
+              "label": "Four-eyes principle",
+              "detail": "The preparer never approves their own document"
+            },
+            {
+              "label": "Audit log",
+              "detail": "Who changed it, when, before and after values"
+            },
+            {
+              "label": "Server-side checks",
+              "detail": "Every read and write request is checked"
+            },
+            {
+              "label": "Role + data scope",
+              "detail": "What a user may do, on which projects"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Steps to implement project-based access"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Map the real organisation: company, branches, departments and site teams.",
+          "List roles by job, not by person: site manager, QS engineer, storekeeper, site accountant, project director, chief accountant.",
+          "Build a role × action matrix for each document type, clearly marking approval and export rights.",
+          "Set default scope: most site staff see only their projects; the board sees everything.",
+          "Assign members to each project as soon as it is activated, with a process for removing them when they leave.",
+          "Review periodically: each quarter, project directors reconfirm membership and any special rights."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Note that requirements on personal data protection and record retention can change with current regulations; companies should consult their legal team or professional advisers when writing internal policy."
+      },
+      {
+        "type": "h2",
+        "text": "Common mistakes"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Sharing one account across a site team, which makes the audit log meaningless.",
+          "Granting administrator rights to many people “for convenience” and never revoking them.",
+          "Not revoking access when staff resign or move to another project.",
+          "Locking down the software while still sending cost reports over group chat.",
+          "Skipping multi-factor authentication for accounts that approve payments."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports project-based access"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP combines role-based permissions with data scope, and permission checks are performed on the server for each request. Every project has its own member list and roles; the company – branch – department structure is managed centrally. The system keeps a searchable audit log, supports multi-factor authentication (TOTP, email codes, passkeys), and the four-eyes principle applies at key points: whoever submits an estimate cannot approve it, progress reports need verification by someone else, and a payment order is marked paid only when a different user confirms it with a bank reference. The client portal shows only published data, while the supplier and subcontractor portal is separate; the reporting data layer flags field sensitivity, scheduled reports are generated under each recipient’s own permissions, and the AI assistant (once the company has configured an AI provider) runs with the asker’s permissions."
+      },
+      {
+        "type": "p",
+        "text": "The specific role matrix still has to be designed by each company to fit its organisation. If you would like to see this set up on sample data, you can request a demo or consultation with the ConBase team."
+      }
     ],
     "faq": [
-      { "q": "How does project-based access differ from functional permissions?", "a": "Functional permissions decide which actions a user may perform; project-based access limits those actions to the projects the user works on. Construction companies need both." },
-      { "q": "Who should be able to see project cost prices?", "a": "Usually the board, the commercial and planning department and the project director concerned. Site staff and outside parties should not see cost prices unless their work truly requires it." },
-      { "q": "What should an audit log record?", "a": "At minimum the user, the time, the affected document and the type of action such as create, edit, delete, submit or approve. The log should be protected so ordinary users cannot delete it." },
-      { "q": "Is hiding menus in the interface enough for security?", "a": "No. Permissions must be checked on the server for every read and write request; hiding menus is only a display layer." }
+      {
+        "q": "How does project-based access differ from functional permissions?",
+        "a": "Functional permissions decide which actions a user may perform; project-based access limits those actions to the projects the user works on. Construction companies need both."
+      },
+      {
+        "q": "Who should be able to see project cost prices?",
+        "a": "Usually the board, the commercial and planning department and the project director concerned. Site staff and outside parties should not see cost prices unless their work truly requires it."
+      },
+      {
+        "q": "What should an audit log record?",
+        "a": "At minimum the user, the time, the affected document and the type of action such as create, edit, delete, submit or approve. The log should be protected so ordinary users cannot delete it."
+      },
+      {
+        "q": "Is hiding menus in the interface enough for security?",
+        "a": "No. Permissions must be checked on the server for every read and write request; hiding menus is only a display layer."
+      }
     ]
   }
 }

@@ -84,12 +84,87 @@
         ]
       },
       {
+        "type": "figure",
+        "figure": {
+          "id": "priorities",
+          "kind": "stack",
+          "title": "Thứ tự ưu tiên khi lập kế hoạch chi tuần",
+          "caption": "Bộ tiêu chí ưu tiên được thống nhất trước giúp quyết định trả ai trước khi nhu cầu chi vượt số dư khả dụng.",
+          "alt": "Sơ đồ tầng thứ tự ưu tiên trong kế hoạch thanh toán theo tuần: nghĩa vụ bắt buộc, khoản ảnh hưởng tiến độ, khoản quá hạn, khoản đến hạn và khoản có thể lùi.",
+          "layers": [
+            {
+              "label": "1. Nghĩa vụ bắt buộc",
+              "detail": "Lương, bảo hiểm, thuế, nợ vay đến hạn"
+            },
+            {
+              "label": "2. Ảnh hưởng tiến độ",
+              "detail": "Vật tư chính sắp giao, thầu phụ trên đường găng"
+            },
+            {
+              "label": "3. Quá hạn có phạt",
+              "detail": "Rủi ro bị dừng cung cấp"
+            },
+            {
+              "label": "4. Đến hạn theo hợp đồng"
+            },
+            {
+              "label": "5. Có thể lùi",
+              "detail": "Chưa đến hạn hoặc đàm phán được"
+            }
+          ]
+        }
+      },
+      {
         "type": "h3",
         "text": "Ví dụ giả định"
       },
       {
         "type": "p",
         "text": "Tuần này số dư khả dụng sau khi trừ lương và thuế là 5 tỷ đồng, trong khi tổng đề nghị hợp lệ là 8,3 tỷ đồng. Kế hoạch ưu tiên: 1,6 tỷ cho nhà cung cấp thép để kịp đổ bê tông sàn tầng 5, 1,9 tỷ cho thầu phụ cơ điện đã nghiệm thu đợt 3, 0,8 tỷ cho khoản thuê cẩu tháp đã quá hạn, 0,7 tỷ thanh toán một phần cho nhà cung cấp hoàn thiện. 3,3 tỷ còn lại được lùi sang tuần sau, nhà cung cấp được thông báo trước. Khi lùi chi, cần cập nhật lại dự báo dòng tiền để thấy ảnh hưởng ở các tuần tiếp theo."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "allocation",
+          "kind": "bars",
+          "title": "Phân bổ số dư khả dụng 5 tỷ trong một tuần",
+          "caption": "Đề nghị hợp lệ 8,3 tỷ nhưng chỉ có 5 tỷ khả dụng: chi theo ưu tiên và lùi 3,3 tỷ sang tuần sau, có báo trước cho nhà cung cấp.",
+          "alt": "Biểu đồ cột giả định cho kế hoạch thanh toán theo tuần: số dư khả dụng 5 tỷ, chi thép 1,6 tỷ, thầu phụ cơ điện 1,9 tỷ, cẩu tháp 0,8 tỷ, hoàn thiện 0,7 tỷ, lùi 3,3 tỷ.",
+          "note": "Ví dụ giả định",
+          "unit": "tỷ đ",
+          "items": [
+            {
+              "label": "Số dư khả dụng",
+              "value": 5,
+              "tone": "muted"
+            },
+            {
+              "label": "Nhà cung cấp thép",
+              "value": 1.6,
+              "tone": "base"
+            },
+            {
+              "label": "Thầu phụ cơ điện",
+              "value": 1.9,
+              "tone": "base"
+            },
+            {
+              "label": "Thuê cẩu tháp quá hạn",
+              "value": 0.8,
+              "tone": "base"
+            },
+            {
+              "label": "Hoàn thiện (một phần)",
+              "value": 0.7,
+              "tone": "base"
+            },
+            {
+              "label": "Lùi sang tuần sau",
+              "value": 3.3,
+              "tone": "accent"
+            }
+          ]
+        }
       },
       {
         "type": "h2",
@@ -223,12 +298,87 @@
         ]
       },
       {
+        "type": "figure",
+        "figure": {
+          "id": "priorities",
+          "kind": "stack",
+          "title": "Priority order for the weekly payment plan",
+          "caption": "Priority rules agreed in advance decide who gets paid first when payment requests exceed the available balance.",
+          "alt": "Layered diagram of priorities in a weekly payment plan: statutory obligations, items affecting progress, overdue items, items due, and items that can be deferred.",
+          "layers": [
+            {
+              "label": "1. Statutory obligations",
+              "detail": "Payroll, insurance, taxes, loan repayments due"
+            },
+            {
+              "label": "2. Affects progress",
+              "detail": "Key materials due, critical-path subcontractors"
+            },
+            {
+              "label": "3. Overdue with penalties",
+              "detail": "Risk of supply being stopped"
+            },
+            {
+              "label": "4. Due under contract"
+            },
+            {
+              "label": "5. Can be deferred",
+              "detail": "Not yet due or negotiable"
+            }
+          ]
+        }
+      },
+      {
         "type": "h3",
         "text": "Hypothetical example"
       },
       {
         "type": "p",
         "text": "This week the available balance after payroll and taxes is VND 5 billion, while valid requests total VND 8.3 billion. The plan prioritises VND 1.6 billion for the rebar supplier so the level 5 slab pour stays on track, VND 1.9 billion for the MEP subcontractor’s accepted stage 3, VND 0.8 billion for overdue tower crane hire and VND 0.7 billion as part payment to a finishing supplier. The remaining VND 3.3 billion is deferred to next week and the suppliers are told in advance. Whenever payments are deferred, update the cash flow forecast to see the effect on the following weeks."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "allocation",
+          "kind": "bars",
+          "title": "Allocating a VND 5 billion weekly balance",
+          "caption": "Valid requests total 8.3 billion but only 5 billion is available: pay by priority and defer 3.3 billion to next week, telling suppliers in advance.",
+          "alt": "Hypothetical bar chart for a weekly payment plan: 5 billion available, 1.6 billion rebar, 1.9 billion MEP subcontractor, 0.8 billion tower crane, 0.7 billion finishes, 3.3 billion deferred.",
+          "note": "Hypothetical example",
+          "unit": "billion VND",
+          "items": [
+            {
+              "label": "Available balance",
+              "value": 5,
+              "tone": "muted"
+            },
+            {
+              "label": "Rebar supplier",
+              "value": 1.6,
+              "tone": "base"
+            },
+            {
+              "label": "MEP subcontractor",
+              "value": 1.9,
+              "tone": "base"
+            },
+            {
+              "label": "Overdue tower crane hire",
+              "value": 0.8,
+              "tone": "base"
+            },
+            {
+              "label": "Finishes (part payment)",
+              "value": 0.7,
+              "tone": "base"
+            },
+            {
+              "label": "Deferred to next week",
+              "value": 3.3,
+              "tone": "accent"
+            }
+          ]
+        }
       },
       {
         "type": "h2",

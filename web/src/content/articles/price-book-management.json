@@ -2,8 +2,15 @@
   "key": "price-book-management",
   "published": "2026-12-18",
   "cover": "priceLibrary",
-  "modules": ["estimation", "procurement"],
-  "related": ["unit-price-analysis", "estimating-library", "purchase-request-to-po"],
+  "modules": [
+    "estimation",
+    "procurement"
+  ],
+  "related": [
+    "unit-price-analysis",
+    "estimating-library",
+    "purchase-request-to-po"
+  ],
   "vi": {
     "slug": "quan-ly-bo-don-gia-vat-lieu",
     "title": "Bảng giá vật liệu xây dựng: quản lý theo nguồn, khu vực và thời điểm",
@@ -78,6 +85,52 @@
         "text": "Vì có nhiều nguồn, mỗi loại dự toán cần một thứ tự ưu tiên rõ ràng. Ví dụ, dự toán dự thầu có thể ưu tiên giá công bố của tỉnh nơi có công trình, nếu không có thì dùng báo giá nhà cung cấp còn hiệu lực; còn dự toán thi công nội bộ ưu tiên giá nội bộ dự án, rồi đến giá kế hoạch doanh nghiệp. Thứ tự ưu tiên nên được thiết lập một lần và áp dụng nhất quán, thay vì để từng người tự chọn."
       },
       {
+        "type": "figure",
+        "figure": {
+          "id": "source-priority",
+          "kind": "matrix",
+          "title": "Thứ tự ưu tiên nguồn giá theo loại dự toán",
+          "caption": "Mỗi loại dự toán có thứ tự ưu tiên nguồn giá riêng; khi được quy định rõ, hai người lập dự toán sẽ chọn cùng một đơn giá.",
+          "alt": "Bảng thứ tự ưu tiên nguồn giá trong quản lý bảng giá vật liệu: dự toán dự thầu ưu tiên giá công bố địa phương rồi báo giá nhà cung cấp; dự toán thi công nội bộ ưu tiên giá nội bộ dự án rồi giá kế hoạch doanh nghiệp.",
+          "note": "Ví dụ giả định",
+          "corner": "Nguồn giá",
+          "columns": [
+            "Dự toán dự thầu",
+            "Dự toán thi công nội bộ"
+          ],
+          "rows": [
+            {
+              "label": "Giá công bố địa phương",
+              "cells": [
+                "Ưu tiên 1",
+                "—"
+              ]
+            },
+            {
+              "label": "Báo giá nhà cung cấp",
+              "cells": [
+                "Ưu tiên 2",
+                "—"
+              ]
+            },
+            {
+              "label": "Giá nội bộ dự án",
+              "cells": [
+                "—",
+                "Ưu tiên 1"
+              ]
+            },
+            {
+              "label": "Giá kế hoạch doanh nghiệp",
+              "cells": [
+                "—",
+                "Ưu tiên 2"
+              ]
+            }
+          ]
+        }
+      },
+      {
         "type": "h2",
         "text": "Cập nhật giá theo kỳ mà không phá vỡ dự toán cũ"
       },
@@ -92,6 +145,30 @@
       {
         "type": "p",
         "text": "Một dự toán nhà ở lập vào quý I dùng bộ giá quý I, trong đó thép thanh vằn khoảng 15.500 đồng/kg. Đến quý III, bộ giá mới ghi nhận 16.800 đồng/kg. Thay vì sửa thẳng, đội dự toán tạo phiên bản mới, áp dụng bộ giá quý III và so sánh: chi phí vật liệu phần kết cấu tăng khoảng 8%, các hạng mục khác gần như không đổi. Con số này là căn cứ để trao đổi với chủ đầu tư theo điều khoản điều chỉnh giá của hợp đồng, nếu có."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "price-period",
+          "kind": "bars",
+          "title": "Cùng một vật tư, hai kỳ giá khác nhau",
+          "caption": "Mỗi kỳ giá là một bộ giá riêng; dự toán cũ giữ bộ giá quý I, phiên bản mới áp dụng bộ giá quý III để so sánh chênh lệch.",
+          "alt": "Biểu đồ cột ví dụ giả định về quản lý bảng giá theo kỳ: thép thanh vằn 15.500 đồng/kg trong bộ giá quý I và 16.800 đồng/kg trong bộ giá quý III.",
+          "note": "Ví dụ giả định",
+          "unit": "đồng/kg thép",
+          "items": [
+            {
+              "label": "Bộ giá quý I",
+              "value": 15500,
+              "tone": "muted"
+            },
+            {
+              "label": "Bộ giá quý III",
+              "value": 16800,
+              "tone": "accent"
+            }
+          ]
+        }
       },
       {
         "type": "h2",
@@ -228,6 +305,52 @@
         "text": "With many sources, each estimate type needs a clear priority order. A tender estimate might prefer the published price for the project’s province and fall back to a valid supplier quotation; an internal construction estimate might prefer project-internal prices, then company planned prices. The priority should be set once and applied consistently rather than left to each estimator."
       },
       {
+        "type": "figure",
+        "figure": {
+          "id": "source-priority",
+          "kind": "matrix",
+          "title": "Price source priority by estimate type",
+          "caption": "Each estimate type has its own source priority; once it is written down, two estimators will pick the same unit rate.",
+          "alt": "Table of price source priority in price book management: bid estimates use the local published price first, then supplier quotes; internal construction estimates use the project internal price first, then the company planned price.",
+          "note": "Hypothetical example",
+          "corner": "Price source",
+          "columns": [
+            "Bid estimate",
+            "Internal construction estimate"
+          ],
+          "rows": [
+            {
+              "label": "Local published price",
+              "cells": [
+                "Priority 1",
+                "—"
+              ]
+            },
+            {
+              "label": "Supplier quote",
+              "cells": [
+                "Priority 2",
+                "—"
+              ]
+            },
+            {
+              "label": "Project internal price",
+              "cells": [
+                "—",
+                "Priority 1"
+              ]
+            },
+            {
+              "label": "Company planned price",
+              "cells": [
+                "—",
+                "Priority 2"
+              ]
+            }
+          ]
+        }
+      },
+      {
         "type": "h2",
         "text": "Updating prices by period without breaking old estimates"
       },
@@ -242,6 +365,30 @@
       {
         "type": "p",
         "text": "A housing estimate prepared in Q1 uses the Q1 price set, where deformed rebar is about VND 15,500/kg. In Q3 the new set records VND 16,800/kg. Rather than editing directly, the estimating team creates a new version, applies the Q3 set and compares: structural material cost rises by about 8%, other sections barely change. That figure becomes the basis for discussion with the investor under the contract’s price adjustment clause, if there is one."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "price-period",
+          "kind": "bars",
+          "title": "One material, two price periods",
+          "caption": "Each period is a separate price set; the original estimate keeps the Q1 set, while a new version applies Q3 prices so the difference can be compared.",
+          "alt": "Bar chart of a hypothetical price book by period: deformed rebar at 15,500 VND per kg in the Q1 price set and 16,800 VND per kg in the Q3 price set.",
+          "note": "Hypothetical example",
+          "unit": "VND/kg rebar",
+          "items": [
+            {
+              "label": "Q1 price set",
+              "value": 15500,
+              "tone": "muted"
+            },
+            {
+              "label": "Q3 price set",
+              "value": 16800,
+              "tone": "accent"
+            }
+          ]
+        }
       },
       {
         "type": "h2",

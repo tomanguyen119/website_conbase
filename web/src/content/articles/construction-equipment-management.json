@@ -80,6 +80,39 @@
         "text": "Nhật ký ca máy nên được đối chiếu với nhật ký công trường cùng ngày. Nếu nhật ký công trường ghi đào đất hố móng nhưng nhật ký máy không có ca máy đào nào, một trong hai đang thiếu thông tin."
       },
       {
+        "type": "figure",
+        "figure": {
+          "id": "machine-cycle",
+          "kind": "flow",
+          "title": "Vòng đời một lần điều động máy thi công",
+          "caption": "Mỗi bước tạo ra dữ liệu cho bước sau: thiếu phiếu điều động hay nhật ký ca máy thì không thể phân bổ chi phí máy đúng công trình.",
+          "alt": "Sơ đồ quy trình quản lý thiết bị thi công: phiếu điều động, nhật ký ca máy hằng ngày, đối chiếu nhật ký công trường, tập hợp chi phí máy và thu hồi hoặc chuyển công trường.",
+          "steps": [
+            {
+              "label": "Phiếu điều động",
+              "detail": "Ngày giao, công trình nhận, người chịu trách nhiệm"
+            },
+            {
+              "label": "Nhật ký ca máy",
+              "detail": "Giờ chạy, giờ chờ, nhiên liệu, hạng mục phục vụ"
+            },
+            {
+              "label": "Đối chiếu nhật ký",
+              "detail": "So với nhật ký công trường cùng ngày"
+            },
+            {
+              "label": "Tập hợp chi phí máy",
+              "detail": "Gắn mã chi phí máy và hạng mục WBS"
+            },
+            {
+              "label": "Thu hồi / chuyển",
+              "detail": "Ghi nhận ngày trả hoặc công trường mới"
+            }
+          ],
+          "highlight": 1
+        }
+      },
+      {
         "type": "h2",
         "text": "Bảo dưỡng: chi phí nhỏ để tránh chi phí lớn"
       },
@@ -106,6 +139,35 @@
       {
         "type": "p",
         "text": "Ví dụ giả định: một máy đào thuộc sở hữu công ty có khấu hao theo đường thẳng tương đương 25 triệu đồng/tháng. Trong tháng, máy làm 18 ngày ở công trình A và 8 ngày ở công trình B, nghỉ 4 ngày bảo dưỡng tại bãi. Nếu phân bổ theo số ngày ở công trường, công trình A chịu khoảng 17,3 triệu đồng và công trình B khoảng 7,7 triệu đồng khấu hao; nhiên liệu và sửa chữa phát sinh tại công trường nào thì ghi trực tiếp cho công trường đó. Với máy thuê, chi phí là tiền thuê theo hợp đồng – cần đối chiếu số ca tính tiền với nhật ký máy trước khi chấp nhận hóa đơn."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "depreciation-split",
+          "kind": "bars",
+          "title": "Phân bổ khấu hao máy đào theo ngày ở công trường",
+          "caption": "Phân bổ theo số ngày máy ở từng công trường giúp mỗi công trình chịu đúng phần khấu hao, thay vì một công trình gánh cả tháng.",
+          "alt": "Biểu đồ cột ví dụ giả định về chi phí máy thi công: khấu hao tháng 25 triệu đồng của một máy đào được phân bổ khoảng 17,3 triệu cho công trình A và 7,7 triệu cho công trình B.",
+          "note": "Ví dụ giả định",
+          "unit": "triệu đ",
+          "items": [
+            {
+              "label": "Khấu hao cả tháng",
+              "value": 25,
+              "tone": "muted"
+            },
+            {
+              "label": "Công trình A (18 ngày)",
+              "value": 17.3,
+              "tone": "accent"
+            },
+            {
+              "label": "Công trình B (8 ngày)",
+              "value": 7.7,
+              "tone": "base"
+            }
+          ]
+        }
       },
       {
         "type": "quote",
@@ -216,6 +278,39 @@
         "text": "Machine logs should be checked against the site diary for the same day. If the diary records foundation excavation but the machine log shows no excavator shifts, one of them is missing information."
       },
       {
+        "type": "figure",
+        "figure": {
+          "id": "machine-cycle",
+          "kind": "flow",
+          "title": "One machine deployment cycle",
+          "caption": "Each step feeds the next: without a deployment record or a daily machine log, plant cost cannot be allocated to the right project.",
+          "alt": "Construction equipment management process diagram: deployment record, daily machine log, check against the site diary, plant cost collection, and return or transfer to another site.",
+          "steps": [
+            {
+              "label": "Deployment record",
+              "detail": "Date, receiving project, person responsible"
+            },
+            {
+              "label": "Daily machine log",
+              "detail": "Hours run, idle hours, fuel, items served"
+            },
+            {
+              "label": "Check against diary",
+              "detail": "Compare with the same day's site diary"
+            },
+            {
+              "label": "Collect plant cost",
+              "detail": "Tag plant cost code and WBS item"
+            },
+            {
+              "label": "Return / transfer",
+              "detail": "Record return date or the next site"
+            }
+          ],
+          "highlight": 1
+        }
+      },
+      {
         "type": "h2",
         "text": "Maintenance: small costs that prevent big ones"
       },
@@ -242,6 +337,35 @@
       {
         "type": "p",
         "text": "Hypothetical example: a company-owned excavator has straight-line depreciation of about VND 25 million per month. During the month it works 18 days on project A and 8 days on project B, with 4 days of maintenance at the yard. Allocating by days on site, project A bears about VND 17.3 million and project B about VND 7.7 million of depreciation; fuel and repairs incurred on a site are charged directly to that site. For rented machines, the cost is the contract rental – check the billed shifts against the machine log before accepting the invoice."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "depreciation-split",
+          "kind": "bars",
+          "title": "Excavator depreciation allocated by days on site",
+          "caption": "Allocating by days on each site makes every project carry its fair share of depreciation, instead of one project absorbing the whole month.",
+          "alt": "Hypothetical bar chart of plant cost allocation: an excavator's monthly depreciation of VND 25 million split into about 17.3 million for project A and 7.7 million for project B.",
+          "note": "Hypothetical example",
+          "unit": "million VND",
+          "items": [
+            {
+              "label": "Monthly depreciation",
+              "value": 25,
+              "tone": "muted"
+            },
+            {
+              "label": "Project A (18 days)",
+              "value": 17.3,
+              "tone": "accent"
+            },
+            {
+              "label": "Project B (8 days)",
+              "value": 7.7,
+              "tone": "base"
+            }
+          ]
+        }
       },
       {
         "type": "quote",

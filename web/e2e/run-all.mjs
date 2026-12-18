@@ -88,6 +88,14 @@ await run('pages', async () => {
     if (r.status() !== 200 || !(r.headers()['content-type'] || '').includes('webp')) missing.push(f + suf);
   }
   record('images', `${files.length} screenshots (+800w variants) served as WebP`, missing.length === 0, missing.join(', '));
+  // every article illustration (rendered concept diagram) exists in both sizes and is WebP
+  const figs = Object.keys(JSON.parse(fs.readFileSync(path.join(root, 'src', 'content', 'article-figures.json'), 'utf8')));
+  const missingFigs = [];
+  for (const f of figs) for (const u of [f, f.replace(/\.webp$/, '-880.webp')]) {
+    const r = await page.request.get(BASE + u);
+    if (r.status() !== 200 || !(r.headers()['content-type'] || '').includes('webp')) missingFigs.push(u);
+  }
+  record('images', `${figs.length} article illustrations (+880w variants) served as WebP`, figs.length > 0 && missingFigs.length === 0, missingFigs.slice(0, 10).join(', '));
   const r404 = await page.request.get(BASE + '/vi/khong-ton-tai');
   record('pages', 'unknown URL returns 404 page', r404.status() === 404 && (await r404.text()).includes('noindex'));
   await ctx.close();

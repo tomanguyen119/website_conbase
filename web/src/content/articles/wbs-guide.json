@@ -2,8 +2,15 @@
   "key": "wbs-guide",
   "published": "2026-12-18",
   "cover": "wbsProgress",
-  "modules": ["project", "cost"],
-  "related": ["cost-control-wbs-cbs", "cost-code-structure", "progress-by-verified-quantity"],
+  "modules": [
+    "project",
+    "cost"
+  ],
+  "related": [
+    "cost-control-wbs-cbs",
+    "cost-code-structure",
+    "progress-by-verified-quantity"
+  ],
   "vi": {
     "slug": "huong-dan-lap-wbs-du-an-xay-dung",
     "title": "WBS dự án xây dựng: hướng dẫn lập cấu trúc phân chia công việc",
@@ -12,59 +19,206 @@
     "author": "Đội ngũ ConBase",
     "readingMinutes": 6,
     "body": [
-      { "type": "p", "text": "WBS dự án xây dựng (Work Breakdown Structure – cấu trúc phân chia công việc) là xương sống để lập kế hoạch, giao việc, đo tiến độ và kiểm soát chi phí. Thế nhưng ở nhiều công trình, WBS chỉ là một danh sách hạng mục chép từ dự toán, mỗi bộ phận lại tự chia theo cách riêng: phòng kỹ thuật theo bản vẽ, phòng kinh tế theo bảng khối lượng, kế toán theo tài khoản. Kết quả là ba bộ số không khớp nhau và không ai trả lời được hạng mục nào đang chậm, hạng mục nào đang vượt chi." },
-      { "type": "p", "text": "Bài viết hướng dẫn cách lập một WBS dùng chung cho cả dự án: chọn nguyên tắc phân rã, quyết định độ sâu, mã hóa, và gắn WBS với dự toán, ngân sách, tiến độ." },
-      { "type": "h2", "text": "WBS là gì và không phải là gì" },
-      { "type": "p", "text": "WBS phân rã toàn bộ phạm vi dự án thành các phần nhỏ hơn theo dạng cây, đến khi mỗi nút lá đủ nhỏ để giao cho một người hoặc một tổ đội, đo được khối lượng và ước tính được chi phí. Nguyên tắc quan trọng nhất là “quy tắc 100%”: tổng các nút con phải bằng đúng phạm vi của nút cha – không thiếu, không thừa, không trùng." },
-      { "type": "ul", "items": [
-        "WBS không phải là tiến độ: nó mô tả cái gì phải làm, còn tiến độ mô tả làm khi nào và theo thứ tự nào.",
-        "WBS không phải là cơ cấu tổ chức: một nút WBS có thể do nhiều bộ phận cùng tham gia.",
-        "WBS không phải là danh mục mã chi phí (CBS): WBS trả lời “chi cho công việc nào”, CBS trả lời “chi loại gì” – vật tư, nhân công, máy, thầu phụ, chi phí chung."
-      ] },
-      { "type": "h2", "text": "Chọn nguyên tắc phân rã" },
-      { "type": "p", "text": "Không có một WBS đúng cho mọi công trình, nhưng có những nguyên tắc phân rã phổ biến. Mỗi cấp nên dùng một nguyên tắc nhất quán:" },
-      { "type": "ol", "items": [
-        "Theo giai đoạn: chuẩn bị, phần ngầm, phần thân, hoàn thiện, bàn giao – phù hợp làm cấp 1 vì gắn với mốc thanh toán và nghiệm thu.",
-        "Theo vị trí: khối nhà, tầng, trục, phân khu – hữu ích cho nhà cao tầng hoặc khu đô thị có nhiều hạng mục lặp lại.",
-        "Theo hệ thống, bộ môn: kết cấu, kiến trúc, điện, cấp thoát nước, PCCC, HVAC – hữu ích khi giao cho các thầu phụ chuyên ngành.",
-        "Theo gói thầu, hợp đồng: phù hợp khi dự án được chia thành nhiều gói ký riêng với chủ đầu tư hoặc thầu phụ."
-      ] },
-      { "type": "p", "text": "Ví dụ giả định cho một tòa nhà văn phòng 12 tầng: cấp 1 theo giai đoạn (Phần ngầm, Phần thân, Hoàn thiện, MEP), cấp 2 theo vị trí (Tầng hầm, Tầng 1–4, Tầng 5–8, Tầng 9–12, Mái), cấp 3 theo công việc (Cốt thép, Ván khuôn, Bê tông cột vách, Bê tông dầm sàn). Nút “Bê tông dầm sàn Tầng 5–8” là một gói công việc đủ cụ thể để giao cho tổ đội, đo khối lượng theo m³ và gắn chi phí." },
-      { "type": "h2", "text": "Bao nhiêu cấp là đủ?" },
-      { "type": "p", "text": "WBS quá nông thì không đủ chi tiết để phát hiện vấn đề; quá sâu thì công trường không có thời gian cập nhật. Với đa số công trình dân dụng và công nghiệp, ba đến năm cấp là hợp lý. Một quy tắc thực hành: gói công việc ở cấp lá nên có thời lượng từ vài ngày đến vài tuần, và có một đơn vị đo khối lượng rõ ràng." },
-      { "type": "h3", "text": "Gói công việc và nút chịu chi phí" },
-      { "type": "p", "text": "Không phải nút nào cũng cần nhận chi phí trực tiếp. Thường chỉ các nút lá, hoặc một số nút được chỉ định, là nơi gắn ngân sách và chi phí thực tế; các nút cha chỉ tổng hợp. Đánh dấu rõ nút nào chịu chi phí giúp tránh ghi chi phí vào nút tổng, khiến không phân tích được chi tiết." },
-      { "type": "h2", "text": "Mã hóa WBS" },
-      { "type": "p", "text": "Mã WBS nên phản ánh vị trí trên cây và đọc được bằng mắt. Ví dụ: 02.03.04 là công việc thứ tư, thuộc vị trí thứ ba, thuộc giai đoạn thứ hai. Doanh nghiệp nên chuẩn hóa mẫu mã (số chữ số mỗi cấp, dấu phân cách) và dùng mẫu WBS cho các loại công trình lặp lại như nhà xưởng, nhà ở, trường học, để mỗi dự án mới không phải bắt đầu từ con số không." },
-      { "type": "quote", "text": "Một WBS tốt được lập một lần, nhưng được dùng mỗi ngày – bởi dự toán, mua hàng, công trường và kế toán." },
-      { "type": "h2", "text": "Gắn WBS với dự toán, ngân sách và tiến độ" },
-      { "type": "p", "text": "Giá trị thật của WBS nằm ở chỗ mọi dữ liệu khác đều tham chiếu đến nó." },
-      { "type": "ol", "items": [
-        "Dự toán: mỗi dòng trong bảng khối lượng được gắn với một nút WBS và một mã chi phí. Có thể dựng WBS ban đầu từ cấu trúc hạng mục của dự toán rồi điều chỉnh.",
-        "Ngân sách: lập theo ma trận WBS × CBS, ví dụ nút “Bê tông dầm sàn Tầng 5–8” có ngân sách riêng cho vật tư, nhân công, máy.",
-        "Tiến độ: mỗi nút có ngày bắt đầu, kết thúc kế hoạch và trọng số; tiến độ thực tế được cộng dồn từ các nút lá.",
-        "Mua hàng và kho: phiếu yêu cầu, đơn hàng, phiếu xuất kho ghi rõ nút WBS sử dụng.",
-        "Nghiệm thu và thầu phụ: khối lượng nghiệm thu được gắn với nút WBS, giúp so sánh chi phí thầu phụ với ngân sách từng hạng mục."
-      ] },
-      { "type": "h2", "text": "Đường cơ sở và quản lý thay đổi WBS" },
-      { "type": "p", "text": "WBS sẽ thay đổi trong quá trình thi công: phát sinh hạng mục mới, điều chỉnh thiết kế, tách gói thầu. Vì vậy cần chụp lại đường cơ sở (baseline) khi WBS và kế hoạch được phê duyệt, để sau này so sánh được kế hoạch hiện tại với kế hoạch gốc. Khi thay đổi, nên ghi rõ lý do và tránh xóa nút đã có chi phí phát sinh – thay vào đó đóng nút hoặc chuyển chi phí có kiểm soát." },
-      { "type": "h2", "text": "Những lỗi thường gặp khi lập WBS" },
-      { "type": "ul", "items": [
-        "Trộn nhiều nguyên tắc phân rã trong cùng một cấp, ví dụ vừa có “Tầng 3” vừa có “Hệ thống điện” ở cùng cấp.",
-        "Phân rã theo loại chi phí (vật tư, nhân công) thay vì theo công việc – đây là việc của CBS.",
-        "Quá chi tiết, khiến công trường bỏ cập nhật sau vài tuần.",
-        "Không có đơn vị đo cho gói công việc, nên tiến độ chỉ còn là phần trăm ước lượng.",
-        "Mỗi bộ phận giữ một WBS riêng thay vì dùng chung."
-      ] },
-      { "type": "h2", "text": "ConBase hỗ trợ lập WBS như thế nào" },
-      { "type": "p", "text": "ConBase Construction ERP có trình lập WBS dạng cây kéo – thả đến 10 cấp, hỗ trợ di chuyển, sao chép nút, mẫu WBS, mẫu mã hóa, nhập – xuất Excel, tạo WBS từ cấu trúc dự toán, và lưu đường cơ sở để so sánh. Nút WBS có thể được đánh dấu là nút chịu chi phí; giai đoạn dự án được thể hiện bằng các nút cấp 1. Dòng dự toán gắn được với WBS và mã chi phí, ngân sách lập theo ma trận WBS × CBS, và tiến độ dự án được cộng dồn từ các báo cáo khối lượng đã được xác nhận." },
-      { "type": "p", "text": "Lưu ý ConBase hiện chưa phải công cụ lập tiến độ dạng Gantt đầy đủ như các phần mềm lập kế hoạch chuyên dụng; phụ thuộc công việc và đường găng được thể hiện trong mô-đun BIM 4D. Nếu bạn muốn thử dựng WBS cho một công trình mẫu, có thể đăng ký buổi demo hoặc tư vấn với đội ngũ ConBase." }
+      {
+        "type": "p",
+        "text": "WBS dự án xây dựng (Work Breakdown Structure – cấu trúc phân chia công việc) là xương sống để lập kế hoạch, giao việc, đo tiến độ và kiểm soát chi phí. Thế nhưng ở nhiều công trình, WBS chỉ là một danh sách hạng mục chép từ dự toán, mỗi bộ phận lại tự chia theo cách riêng: phòng kỹ thuật theo bản vẽ, phòng kinh tế theo bảng khối lượng, kế toán theo tài khoản. Kết quả là ba bộ số không khớp nhau và không ai trả lời được hạng mục nào đang chậm, hạng mục nào đang vượt chi."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết hướng dẫn cách lập một WBS dùng chung cho cả dự án: chọn nguyên tắc phân rã, quyết định độ sâu, mã hóa, và gắn WBS với dự toán, ngân sách, tiến độ."
+      },
+      {
+        "type": "h2",
+        "text": "WBS là gì và không phải là gì"
+      },
+      {
+        "type": "p",
+        "text": "WBS phân rã toàn bộ phạm vi dự án thành các phần nhỏ hơn theo dạng cây, đến khi mỗi nút lá đủ nhỏ để giao cho một người hoặc một tổ đội, đo được khối lượng và ước tính được chi phí. Nguyên tắc quan trọng nhất là “quy tắc 100%”: tổng các nút con phải bằng đúng phạm vi của nút cha – không thiếu, không thừa, không trùng."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "WBS không phải là tiến độ: nó mô tả cái gì phải làm, còn tiến độ mô tả làm khi nào và theo thứ tự nào.",
+          "WBS không phải là cơ cấu tổ chức: một nút WBS có thể do nhiều bộ phận cùng tham gia.",
+          "WBS không phải là danh mục mã chi phí (CBS): WBS trả lời “chi cho công việc nào”, CBS trả lời “chi loại gì” – vật tư, nhân công, máy, thầu phụ, chi phí chung."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "what-it-is",
+          "kind": "compare",
+          "title": "WBS là gì và không phải là gì",
+          "caption": "WBS mô tả cái gì phải làm; tiến độ, cơ cấu tổ chức và mã chi phí là những cấu trúc khác tham chiếu đến nó.",
+          "alt": "So sánh WBS dự án xây dựng là gì và không phải là gì: không phải tiến độ, cơ cấu tổ chức hay danh mục mã chi phí; là cây phân rã phạm vi theo quy tắc 100%.",
+          "left": {
+            "title": "WBS không phải là",
+            "items": [
+              "Tiến độ: làm khi nào, thứ tự nào",
+              "Cơ cấu tổ chức, sơ đồ phòng ban",
+              "Mã chi phí (CBS): chi loại gì"
+            ]
+          },
+          "right": {
+            "title": "WBS là",
+            "items": [
+              "Cây phân rã cái gì phải làm",
+              "Quy tắc 100%: con cộng đủ cha",
+              "Nút lá giao được, đo được, ước tính được"
+            ]
+          }
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Chọn nguyên tắc phân rã"
+      },
+      {
+        "type": "p",
+        "text": "Không có một WBS đúng cho mọi công trình, nhưng có những nguyên tắc phân rã phổ biến. Mỗi cấp nên dùng một nguyên tắc nhất quán:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Theo giai đoạn: chuẩn bị, phần ngầm, phần thân, hoàn thiện, bàn giao – phù hợp làm cấp 1 vì gắn với mốc thanh toán và nghiệm thu.",
+          "Theo vị trí: khối nhà, tầng, trục, phân khu – hữu ích cho nhà cao tầng hoặc khu đô thị có nhiều hạng mục lặp lại.",
+          "Theo hệ thống, bộ môn: kết cấu, kiến trúc, điện, cấp thoát nước, PCCC, HVAC – hữu ích khi giao cho các thầu phụ chuyên ngành.",
+          "Theo gói thầu, hợp đồng: phù hợp khi dự án được chia thành nhiều gói ký riêng với chủ đầu tư hoặc thầu phụ."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Ví dụ giả định cho một tòa nhà văn phòng 12 tầng: cấp 1 theo giai đoạn (Phần ngầm, Phần thân, Hoàn thiện, MEP), cấp 2 theo vị trí (Tầng hầm, Tầng 1–4, Tầng 5–8, Tầng 9–12, Mái), cấp 3 theo công việc (Cốt thép, Ván khuôn, Bê tông cột vách, Bê tông dầm sàn). Nút “Bê tông dầm sàn Tầng 5–8” là một gói công việc đủ cụ thể để giao cho tổ đội, đo khối lượng theo m³ và gắn chi phí."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "example-tree",
+          "kind": "tree",
+          "title": "WBS giả định: nhánh Phần thân, tòa văn phòng 12 tầng",
+          "caption": "Cấp 1 theo giai đoạn, cấp 2 theo vị trí, cấp 3 theo công việc; “Bê tông dầm sàn Tầng 5–8” là gói công việc giao được cho tổ đội.",
+          "alt": "Sơ đồ cây WBS dự án xây dựng giả định: nhánh Phần thân chia theo tầng, Tầng 5–8 chia tiếp thành cốt thép, ván khuôn, bê tông cột vách và bê tông dầm sàn.",
+          "root": "Phần thân (cấp 1)",
+          "children": [
+            {
+              "label": "Tầng 1–4"
+            },
+            {
+              "label": "Tầng 5–8",
+              "children": [
+                "Cốt thép",
+                "Ván khuôn",
+                "Bê tông cột vách",
+                "Bê tông dầm sàn"
+              ]
+            },
+            {
+              "label": "Tầng 9–12"
+            },
+            {
+              "label": "Mái"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Bao nhiêu cấp là đủ?"
+      },
+      {
+        "type": "p",
+        "text": "WBS quá nông thì không đủ chi tiết để phát hiện vấn đề; quá sâu thì công trường không có thời gian cập nhật. Với đa số công trình dân dụng và công nghiệp, ba đến năm cấp là hợp lý. Một quy tắc thực hành: gói công việc ở cấp lá nên có thời lượng từ vài ngày đến vài tuần, và có một đơn vị đo khối lượng rõ ràng."
+      },
+      {
+        "type": "h3",
+        "text": "Gói công việc và nút chịu chi phí"
+      },
+      {
+        "type": "p",
+        "text": "Không phải nút nào cũng cần nhận chi phí trực tiếp. Thường chỉ các nút lá, hoặc một số nút được chỉ định, là nơi gắn ngân sách và chi phí thực tế; các nút cha chỉ tổng hợp. Đánh dấu rõ nút nào chịu chi phí giúp tránh ghi chi phí vào nút tổng, khiến không phân tích được chi tiết."
+      },
+      {
+        "type": "h2",
+        "text": "Mã hóa WBS"
+      },
+      {
+        "type": "p",
+        "text": "Mã WBS nên phản ánh vị trí trên cây và đọc được bằng mắt. Ví dụ: 02.03.04 là công việc thứ tư, thuộc vị trí thứ ba, thuộc giai đoạn thứ hai. Doanh nghiệp nên chuẩn hóa mẫu mã (số chữ số mỗi cấp, dấu phân cách) và dùng mẫu WBS cho các loại công trình lặp lại như nhà xưởng, nhà ở, trường học, để mỗi dự án mới không phải bắt đầu từ con số không."
+      },
+      {
+        "type": "quote",
+        "text": "Một WBS tốt được lập một lần, nhưng được dùng mỗi ngày – bởi dự toán, mua hàng, công trường và kế toán."
+      },
+      {
+        "type": "h2",
+        "text": "Gắn WBS với dự toán, ngân sách và tiến độ"
+      },
+      {
+        "type": "p",
+        "text": "Giá trị thật của WBS nằm ở chỗ mọi dữ liệu khác đều tham chiếu đến nó."
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Dự toán: mỗi dòng trong bảng khối lượng được gắn với một nút WBS và một mã chi phí. Có thể dựng WBS ban đầu từ cấu trúc hạng mục của dự toán rồi điều chỉnh.",
+          "Ngân sách: lập theo ma trận WBS × CBS, ví dụ nút “Bê tông dầm sàn Tầng 5–8” có ngân sách riêng cho vật tư, nhân công, máy.",
+          "Tiến độ: mỗi nút có ngày bắt đầu, kết thúc kế hoạch và trọng số; tiến độ thực tế được cộng dồn từ các nút lá.",
+          "Mua hàng và kho: phiếu yêu cầu, đơn hàng, phiếu xuất kho ghi rõ nút WBS sử dụng.",
+          "Nghiệm thu và thầu phụ: khối lượng nghiệm thu được gắn với nút WBS, giúp so sánh chi phí thầu phụ với ngân sách từng hạng mục."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Đường cơ sở và quản lý thay đổi WBS"
+      },
+      {
+        "type": "p",
+        "text": "WBS sẽ thay đổi trong quá trình thi công: phát sinh hạng mục mới, điều chỉnh thiết kế, tách gói thầu. Vì vậy cần chụp lại đường cơ sở (baseline) khi WBS và kế hoạch được phê duyệt, để sau này so sánh được kế hoạch hiện tại với kế hoạch gốc. Khi thay đổi, nên ghi rõ lý do và tránh xóa nút đã có chi phí phát sinh – thay vào đó đóng nút hoặc chuyển chi phí có kiểm soát."
+      },
+      {
+        "type": "h2",
+        "text": "Những lỗi thường gặp khi lập WBS"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Trộn nhiều nguyên tắc phân rã trong cùng một cấp, ví dụ vừa có “Tầng 3” vừa có “Hệ thống điện” ở cùng cấp.",
+          "Phân rã theo loại chi phí (vật tư, nhân công) thay vì theo công việc – đây là việc của CBS.",
+          "Quá chi tiết, khiến công trường bỏ cập nhật sau vài tuần.",
+          "Không có đơn vị đo cho gói công việc, nên tiến độ chỉ còn là phần trăm ước lượng.",
+          "Mỗi bộ phận giữ một WBS riêng thay vì dùng chung."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ lập WBS như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP có trình lập WBS dạng cây kéo – thả đến 10 cấp, hỗ trợ di chuyển, sao chép nút, mẫu WBS, mẫu mã hóa, nhập – xuất Excel, tạo WBS từ cấu trúc dự toán, và lưu đường cơ sở để so sánh. Nút WBS có thể được đánh dấu là nút chịu chi phí; giai đoạn dự án được thể hiện bằng các nút cấp 1. Dòng dự toán gắn được với WBS và mã chi phí, ngân sách lập theo ma trận WBS × CBS, và tiến độ dự án được cộng dồn từ các báo cáo khối lượng đã được xác nhận."
+      },
+      {
+        "type": "p",
+        "text": "Lưu ý ConBase hiện chưa phải công cụ lập tiến độ dạng Gantt đầy đủ như các phần mềm lập kế hoạch chuyên dụng; phụ thuộc công việc và đường găng được thể hiện trong mô-đun BIM 4D. Nếu bạn muốn thử dựng WBS cho một công trình mẫu, có thể đăng ký buổi demo hoặc tư vấn với đội ngũ ConBase."
+      }
     ],
     "faq": [
-      { "q": "WBS dự án xây dựng nên có bao nhiêu cấp?", "a": "Với đa số công trình, ba đến năm cấp là hợp lý. Gói công việc ở cấp lá nên đủ cụ thể để giao việc, đo khối lượng và gắn chi phí." },
-      { "q": "WBS khác CBS thế nào?", "a": "WBS chia dự án theo công việc, trả lời câu hỏi chi phí cho hạng mục nào. CBS phân loại chi phí theo bản chất như vật tư, nhân công, máy, thầu phụ, chi phí chung." },
-      { "q": "Quy tắc 100% trong WBS là gì?", "a": "Tổng phạm vi của các nút con phải bằng đúng phạm vi của nút cha, không thiếu, không thừa, không trùng lặp." },
-      { "q": "Có nên lập WBS từ bảng dự toán?", "a": "Bảng dự toán là điểm khởi đầu tốt vì đã có hạng mục và khối lượng, nhưng nên điều chỉnh lại theo cách công trường thực sự thi công và giao việc." }
+      {
+        "q": "WBS dự án xây dựng nên có bao nhiêu cấp?",
+        "a": "Với đa số công trình, ba đến năm cấp là hợp lý. Gói công việc ở cấp lá nên đủ cụ thể để giao việc, đo khối lượng và gắn chi phí."
+      },
+      {
+        "q": "WBS khác CBS thế nào?",
+        "a": "WBS chia dự án theo công việc, trả lời câu hỏi chi phí cho hạng mục nào. CBS phân loại chi phí theo bản chất như vật tư, nhân công, máy, thầu phụ, chi phí chung."
+      },
+      {
+        "q": "Quy tắc 100% trong WBS là gì?",
+        "a": "Tổng phạm vi của các nút con phải bằng đúng phạm vi của nút cha, không thiếu, không thừa, không trùng lặp."
+      },
+      {
+        "q": "Có nên lập WBS từ bảng dự toán?",
+        "a": "Bảng dự toán là điểm khởi đầu tốt vì đã có hạng mục và khối lượng, nhưng nên điều chỉnh lại theo cách công trường thực sự thi công và giao việc."
+      }
     ]
   },
   "en": {
@@ -75,59 +229,206 @@
     "author": "ConBase team",
     "readingMinutes": 6,
     "body": [
-      { "type": "p", "text": "A construction project WBS (Work Breakdown Structure) is the backbone for planning, assigning work, measuring progress and controlling cost. Yet on many sites the WBS is just a list of items copied from the estimate, and each department splits the work its own way: engineering by drawings, the commercial team by bill of quantities, accounting by ledger accounts. The result is three sets of numbers that never reconcile, and nobody can say which item is late or over budget." },
-      { "type": "p", "text": "This guide shows how to build a single WBS shared across the project: choosing decomposition rules, deciding depth, coding, and linking the WBS to the estimate, budget and progress." },
-      { "type": "h2", "text": "What a WBS is – and is not" },
-      { "type": "p", "text": "A WBS decomposes the full project scope into smaller parts in a tree, until each leaf is small enough to assign to one person or crew, measure in quantities and estimate in cost. The most important principle is the “100% rule”: the children of a node must add up to exactly the scope of the parent – nothing missing, nothing extra, nothing duplicated." },
-      { "type": "ul", "items": [
-        "A WBS is not a schedule: it describes what must be done, while the schedule describes when and in what order.",
-        "A WBS is not an organisation chart: several departments can work on one WBS node.",
-        "A WBS is not a cost code list (CBS): the WBS answers “cost for which work”, the CBS answers “what kind of cost” – materials, labour, equipment, subcontract, overhead."
-      ] },
-      { "type": "h2", "text": "Choosing decomposition rules" },
-      { "type": "p", "text": "There is no single correct WBS for every project, but there are common decomposition rules. Each level should use one rule consistently:" },
-      { "type": "ol", "items": [
-        "By phase: preparation, substructure, superstructure, finishes, handover – a good level 1 because it maps to payment and acceptance milestones.",
-        "By location: block, floor, grid, zone – useful for high-rise buildings or developments with repeated units.",
-        "By system or discipline: structure, architecture, electrical, plumbing, fire protection, HVAC – useful when packages go to specialist subcontractors.",
-        "By package or contract: suitable when the project is split into packages signed separately with the client or subcontractors."
-      ] },
-      { "type": "p", "text": "Hypothetical example for a 12-storey office building: level 1 by phase (Substructure, Superstructure, Finishes, MEP), level 2 by location (Basement, Floors 1–4, Floors 5–8, Floors 9–12, Roof), level 3 by work (Reinforcement, Formwork, Column and wall concrete, Beam and slab concrete). The node “Beam and slab concrete, Floors 5–8” is a work package specific enough to assign to a crew, measure in m³ and attach cost to." },
-      { "type": "h2", "text": "How many levels are enough?" },
-      { "type": "p", "text": "A WBS that is too shallow lacks the detail to reveal problems; one that is too deep is never updated on site. For most building and industrial projects, three to five levels is reasonable. A practical rule: a leaf-level work package should last from a few days to a few weeks and have a clear unit of measure." },
-      { "type": "h3", "text": "Work packages and cost-bearing nodes" },
-      { "type": "p", "text": "Not every node should receive costs directly. Usually only leaf nodes, or designated nodes, carry budget and actual cost; parent nodes simply roll up. Marking clearly which nodes are cost-bearing prevents costs from being booked to summary nodes, where they cannot be analysed." },
-      { "type": "h2", "text": "Coding the WBS" },
-      { "type": "p", "text": "WBS codes should reflect the position in the tree and be human-readable. For example, 02.03.04 is the fourth work item, in the third location, in the second phase. Companies should standardise the code pattern (digits per level, separator) and keep WBS templates for repeated project types such as factories, housing or schools, so a new project never starts from zero." },
-      { "type": "quote", "text": "A good WBS is built once but used every day – by estimating, procurement, the site team and accounting." },
-      { "type": "h2", "text": "Linking the WBS to estimate, budget and progress" },
-      { "type": "p", "text": "The real value of a WBS is that every other piece of data refers to it." },
-      { "type": "ol", "items": [
-        "Estimate: each bill of quantities line is linked to a WBS node and a cost code. The initial WBS can be generated from the estimate’s item structure and then refined.",
-        "Budget: built as a WBS × CBS matrix, so “Beam and slab concrete, Floors 5–8” has its own budget for materials, labour and equipment.",
-        "Progress: each node has planned start and finish dates and a weight; actual progress rolls up from leaf nodes.",
-        "Procurement and stores: purchase requests, purchase orders and stock issues state the WBS node they serve.",
-        "Acceptance and subcontractors: accepted quantities are linked to WBS nodes, so subcontract cost can be compared with each item’s budget."
-      ] },
-      { "type": "h2", "text": "Baselines and WBS change control" },
-      { "type": "p", "text": "The WBS will change during construction: new items, design changes, split packages. So take a baseline when the WBS and plan are approved, to compare the current plan with the original later. When changing it, record the reason and avoid deleting nodes that already carry costs – close them or transfer costs in a controlled way instead." },
-      { "type": "h2", "text": "Common WBS mistakes" },
-      { "type": "ul", "items": [
-        "Mixing decomposition rules in one level, such as “Floor 3” next to “Electrical system”.",
-        "Decomposing by cost type (materials, labour) instead of by work – that is the CBS’s job.",
-        "Too much detail, so the site stops updating after a few weeks.",
-        "No unit of measure for work packages, leaving progress as an estimated percentage.",
-        "Each department keeping its own WBS instead of sharing one."
-      ] },
-      { "type": "h2", "text": "How ConBase supports building a WBS" },
-      { "type": "p", "text": "ConBase Construction ERP includes a drag-and-drop WBS builder with up to 10 levels, supporting moving and copying nodes, WBS templates, code patterns, Excel import and export, generating a WBS from the estimate structure, and saving baselines for comparison. WBS nodes can be flagged as cost-bearing; project phases are represented as level-1 nodes. Estimate lines can be linked to WBS nodes and cost codes, budgets are built as a WBS × CBS matrix, and project progress rolls up from verified quantity reports." },
-      { "type": "p", "text": "Note that ConBase is not currently a full Gantt scheduling tool like dedicated planning software; task dependencies and the critical path are shown in the BIM 4D module. If you would like to try building a WBS for a sample project, you can request a demo or consultation with the ConBase team." }
+      {
+        "type": "p",
+        "text": "A construction project WBS (Work Breakdown Structure) is the backbone for planning, assigning work, measuring progress and controlling cost. Yet on many sites the WBS is just a list of items copied from the estimate, and each department splits the work its own way: engineering by drawings, the commercial team by bill of quantities, accounting by ledger accounts. The result is three sets of numbers that never reconcile, and nobody can say which item is late or over budget."
+      },
+      {
+        "type": "p",
+        "text": "This guide shows how to build a single WBS shared across the project: choosing decomposition rules, deciding depth, coding, and linking the WBS to the estimate, budget and progress."
+      },
+      {
+        "type": "h2",
+        "text": "What a WBS is – and is not"
+      },
+      {
+        "type": "p",
+        "text": "A WBS decomposes the full project scope into smaller parts in a tree, until each leaf is small enough to assign to one person or crew, measure in quantities and estimate in cost. The most important principle is the “100% rule”: the children of a node must add up to exactly the scope of the parent – nothing missing, nothing extra, nothing duplicated."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "A WBS is not a schedule: it describes what must be done, while the schedule describes when and in what order.",
+          "A WBS is not an organisation chart: several departments can work on one WBS node.",
+          "A WBS is not a cost code list (CBS): the WBS answers “cost for which work”, the CBS answers “what kind of cost” – materials, labour, equipment, subcontract, overhead."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "what-it-is",
+          "kind": "compare",
+          "title": "What a WBS is and is not",
+          "caption": "A WBS describes what must be done; the schedule, organisation chart and cost codes are separate structures that refer to it.",
+          "alt": "Comparison of what a construction project WBS is and is not: not a schedule, organisation chart or cost code list; a tree breaking down scope under the 100% rule.",
+          "left": {
+            "title": "A WBS is not",
+            "items": [
+              "A schedule: when and in what order",
+              "An organisation chart",
+              "Cost codes (CBS): what kind of cost"
+            ]
+          },
+          "right": {
+            "title": "A WBS is",
+            "items": [
+              "A tree of what must be done",
+              "100% rule: children add up to parent",
+              "Leaves you can assign, measure, estimate"
+            ]
+          }
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Choosing decomposition rules"
+      },
+      {
+        "type": "p",
+        "text": "There is no single correct WBS for every project, but there are common decomposition rules. Each level should use one rule consistently:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "By phase: preparation, substructure, superstructure, finishes, handover – a good level 1 because it maps to payment and acceptance milestones.",
+          "By location: block, floor, grid, zone – useful for high-rise buildings or developments with repeated units.",
+          "By system or discipline: structure, architecture, electrical, plumbing, fire protection, HVAC – useful when packages go to specialist subcontractors.",
+          "By package or contract: suitable when the project is split into packages signed separately with the client or subcontractors."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Hypothetical example for a 12-storey office building: level 1 by phase (Substructure, Superstructure, Finishes, MEP), level 2 by location (Basement, Floors 1–4, Floors 5–8, Floors 9–12, Roof), level 3 by work (Reinforcement, Formwork, Column and wall concrete, Beam and slab concrete). The node “Beam and slab concrete, Floors 5–8” is a work package specific enough to assign to a crew, measure in m³ and attach cost to."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "example-tree",
+          "kind": "tree",
+          "title": "Hypothetical WBS: superstructure, 12-storey office",
+          "caption": "Level 1 by phase, level 2 by location, level 3 by work; “Beam and slab concrete, Floors 5–8” is a work package a crew can take on.",
+          "alt": "Hypothetical construction project WBS tree: the Superstructure branch split by floors, with Floors 5–8 split into reinforcement, formwork, column and wall concrete, and beam and slab concrete.",
+          "root": "Superstructure (level 1)",
+          "children": [
+            {
+              "label": "Floors 1–4"
+            },
+            {
+              "label": "Floors 5–8",
+              "children": [
+                "Reinforcement",
+                "Formwork",
+                "Column and wall concrete",
+                "Beam and slab concrete"
+              ]
+            },
+            {
+              "label": "Floors 9–12"
+            },
+            {
+              "label": "Roof"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "How many levels are enough?"
+      },
+      {
+        "type": "p",
+        "text": "A WBS that is too shallow lacks the detail to reveal problems; one that is too deep is never updated on site. For most building and industrial projects, three to five levels is reasonable. A practical rule: a leaf-level work package should last from a few days to a few weeks and have a clear unit of measure."
+      },
+      {
+        "type": "h3",
+        "text": "Work packages and cost-bearing nodes"
+      },
+      {
+        "type": "p",
+        "text": "Not every node should receive costs directly. Usually only leaf nodes, or designated nodes, carry budget and actual cost; parent nodes simply roll up. Marking clearly which nodes are cost-bearing prevents costs from being booked to summary nodes, where they cannot be analysed."
+      },
+      {
+        "type": "h2",
+        "text": "Coding the WBS"
+      },
+      {
+        "type": "p",
+        "text": "WBS codes should reflect the position in the tree and be human-readable. For example, 02.03.04 is the fourth work item, in the third location, in the second phase. Companies should standardise the code pattern (digits per level, separator) and keep WBS templates for repeated project types such as factories, housing or schools, so a new project never starts from zero."
+      },
+      {
+        "type": "quote",
+        "text": "A good WBS is built once but used every day – by estimating, procurement, the site team and accounting."
+      },
+      {
+        "type": "h2",
+        "text": "Linking the WBS to estimate, budget and progress"
+      },
+      {
+        "type": "p",
+        "text": "The real value of a WBS is that every other piece of data refers to it."
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Estimate: each bill of quantities line is linked to a WBS node and a cost code. The initial WBS can be generated from the estimate’s item structure and then refined.",
+          "Budget: built as a WBS × CBS matrix, so “Beam and slab concrete, Floors 5–8” has its own budget for materials, labour and equipment.",
+          "Progress: each node has planned start and finish dates and a weight; actual progress rolls up from leaf nodes.",
+          "Procurement and stores: purchase requests, purchase orders and stock issues state the WBS node they serve.",
+          "Acceptance and subcontractors: accepted quantities are linked to WBS nodes, so subcontract cost can be compared with each item’s budget."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Baselines and WBS change control"
+      },
+      {
+        "type": "p",
+        "text": "The WBS will change during construction: new items, design changes, split packages. So take a baseline when the WBS and plan are approved, to compare the current plan with the original later. When changing it, record the reason and avoid deleting nodes that already carry costs – close them or transfer costs in a controlled way instead."
+      },
+      {
+        "type": "h2",
+        "text": "Common WBS mistakes"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Mixing decomposition rules in one level, such as “Floor 3” next to “Electrical system”.",
+          "Decomposing by cost type (materials, labour) instead of by work – that is the CBS’s job.",
+          "Too much detail, so the site stops updating after a few weeks.",
+          "No unit of measure for work packages, leaving progress as an estimated percentage.",
+          "Each department keeping its own WBS instead of sharing one."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports building a WBS"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP includes a drag-and-drop WBS builder with up to 10 levels, supporting moving and copying nodes, WBS templates, code patterns, Excel import and export, generating a WBS from the estimate structure, and saving baselines for comparison. WBS nodes can be flagged as cost-bearing; project phases are represented as level-1 nodes. Estimate lines can be linked to WBS nodes and cost codes, budgets are built as a WBS × CBS matrix, and project progress rolls up from verified quantity reports."
+      },
+      {
+        "type": "p",
+        "text": "Note that ConBase is not currently a full Gantt scheduling tool like dedicated planning software; task dependencies and the critical path are shown in the BIM 4D module. If you would like to try building a WBS for a sample project, you can request a demo or consultation with the ConBase team."
+      }
     ],
     "faq": [
-      { "q": "How many levels should a construction WBS have?", "a": "For most projects, three to five levels is reasonable. Leaf-level work packages should be specific enough to assign, measure and cost." },
-      { "q": "What is the difference between WBS and CBS?", "a": "The WBS divides the project by work and answers which item the cost belongs to. The CBS classifies cost by nature, such as materials, labour, equipment, subcontract and overhead." },
-      { "q": "What is the 100% rule in a WBS?", "a": "The combined scope of the child nodes must equal exactly the scope of the parent – nothing missing, nothing extra, nothing duplicated." },
-      { "q": "Should the WBS be built from the estimate?", "a": "The estimate is a good starting point because it already has items and quantities, but it should be adjusted to reflect how the site actually builds and assigns work." }
+      {
+        "q": "How many levels should a construction WBS have?",
+        "a": "For most projects, three to five levels is reasonable. Leaf-level work packages should be specific enough to assign, measure and cost."
+      },
+      {
+        "q": "What is the difference between WBS and CBS?",
+        "a": "The WBS divides the project by work and answers which item the cost belongs to. The CBS classifies cost by nature, such as materials, labour, equipment, subcontract and overhead."
+      },
+      {
+        "q": "What is the 100% rule in a WBS?",
+        "a": "The combined scope of the child nodes must equal exactly the scope of the parent – nothing missing, nothing extra, nothing duplicated."
+      },
+      {
+        "q": "Should the WBS be built from the estimate?",
+        "a": "The estimate is a good starting point because it already has items and quantities, but it should be adjusted to reflect how the site actually builds and assigns work."
+      }
     ]
   }
 }

@@ -2,8 +2,15 @@
   "key": "project-360-report",
   "published": "2026-12-18",
   "cover": "project360",
-  "modules": ["project", "reporting"],
-  "related": ["ceo-dashboard-kpis", "project-profitability", "progress-by-verified-quantity"],
+  "modules": [
+    "project",
+    "reporting"
+  ],
+  "related": [
+    "ceo-dashboard-kpis",
+    "project-profitability",
+    "progress-by-verified-quantity"
+  ],
   "vi": {
     "slug": "bao-cao-du-an-360",
     "title": "Báo cáo quản lý dự án xây dựng 360°: một màn hình cho giám đốc dự án",
@@ -12,58 +19,249 @@
     "author": "Đội ngũ ConBase",
     "readingMinutes": 5,
     "body": [
-      { "type": "p", "text": "Báo cáo quản lý dự án xây dựng ở nhiều doanh nghiệp vẫn là một tập hợp rời rạc: bảng tiến độ của phòng kỹ thuật, báo cáo chi phí của phòng kinh tế, bảng công nợ của kế toán, ảnh hiện trường trong nhóm tin nhắn. Mỗi tài liệu có ngày cập nhật khác nhau, định nghĩa khác nhau, và giám đốc dự án phải tự ghép chúng lại trong đầu trước mỗi cuộc họp giao ban. Khi dữ liệu rời rạc, vấn đề thường được phát hiện muộn – lúc chi phí đã vượt hoặc tiền đã cạn." },
-      { "type": "p", "text": "Báo cáo dự án 360° là cách tiếp cận ngược lại: một màn hình tổng hợp, lấy dữ liệu trực tiếp từ các nghiệp vụ, cho phép giám đốc dự án nhìn toàn cảnh trong vài phút và biết cần đào sâu vào đâu. Bài viết trình bày một báo cáo 360° nên có những gì, cách đọc và những nguyên tắc để con số đáng tin." },
-      { "type": "h2", "text": "Giám đốc dự án cần trả lời những câu hỏi nào?" },
-      { "type": "p", "text": "Trước khi chọn chỉ số, hãy bắt đầu từ câu hỏi. Một giám đốc dự án thường phải trả lời ban giám đốc và chủ đầu tư năm câu hỏi lớn:" },
-      { "type": "ol", "items": [
-        "Dự án đang nhanh hay chậm so với kế hoạch, và chậm ở hạng mục nào?",
-        "Chi phí đang ở đâu so với ngân sách, dự báo khi hoàn thành là bao nhiêu?",
-        "Lợi nhuận dự kiến còn giữ được không?",
-        "Dòng tiền có đủ để trả nhà cung cấp, thầu phụ trong những tuần tới không, chủ đầu tư đang nợ bao nhiêu?",
-        "Có vấn đề gì ở hiện trường – chất lượng, an toàn, sự cố – cần xử lý ngay?"
-      ] },
-      { "type": "h2", "text": "Sáu khối thông tin của báo cáo dự án 360°" },
-      { "type": "h3", "text": "1. Tiến độ" },
-      { "type": "p", "text": "Tiến độ tổng và tiến độ theo các hạng mục chính, so với kế hoạch. Con số tiến độ nên được tính từ khối lượng đã xác nhận theo WBS, không phải phần trăm ước lượng. Kèm theo là các hạng mục đang chậm nhiều nhất." },
-      { "type": "h3", "text": "2. Chi phí" },
-      { "type": "p", "text": "Ngân sách, chi phí cam kết (đơn hàng, hợp đồng thầu phụ đã ký), chi phí thực tế và dự báo khi hoàn thành (EAC). Chi phí cam kết đặc biệt quan trọng vì nó cho thấy phần tiền đã “bị giữ” dù chưa chi." },
-      { "type": "h3", "text": "3. Lợi nhuận" },
-      { "type": "p", "text": "Lợi nhuận nên được tách thành ba lớp: thực tế (doanh thu đã nghiệm thu trừ chi phí đã phát sinh), kế hoạch (theo dự toán nội bộ và ngân sách) và dự báo (theo EAC và giá trị hợp đồng kể cả phát sinh đã duyệt). Gộp ba lớp này vào một con số duy nhất là nguồn gốc của nhiều bất ngờ khi quyết toán." },
-      { "type": "h3", "text": "4. Dòng tiền" },
-      { "type": "p", "text": "Tiền đã thu, công nợ phải thu từ chủ đầu tư, công nợ phải trả nhà cung cấp và thầu phụ, và dòng tiền dự kiến các kỳ tới. Một dự án có lãi trên giấy vẫn có thể thiếu tiền nếu hồ sơ thanh toán bị chậm." },
-      { "type": "h3", "text": "5. Hợp đồng" },
-      { "type": "p", "text": "Giá trị hợp đồng với chủ đầu tư, phát sinh đã duyệt và đang chờ, giá trị đã nghiệm thu, tạm ứng còn phải thu hồi, các mốc hợp đồng sắp đến hạn." },
-      { "type": "h3", "text": "6. Hiện trường và rủi ro" },
-      { "type": "p", "text": "Số vấn đề hiện trường còn mở, phiếu không phù hợp (NCR), sự cố an toàn, và một đánh giá rủi ro tổng hợp cho biết yếu tố nào đang vượt ngưỡng." },
-      { "type": "quote", "text": "Một báo cáo 360° tốt không trả lời mọi câu hỏi – nó chỉ ra câu hỏi nào cần được hỏi tiếp." },
-      { "type": "h2", "text": "Nguyên tắc để báo cáo 360° đáng tin" },
-      { "type": "ul", "items": [
-        "Một nguồn dữ liệu: các con số lấy trực tiếp từ chứng từ nghiệp vụ – đơn hàng, nghiệm thu, phiếu xuất kho, phiếu thu chi – không nhập lại bằng tay.",
-        "Ghi rõ loại số liệu: thực tế, đã xác nhận, kế hoạch hay dự báo. Người đọc phải biết con số nào là đã xảy ra, con số nào là ước tính.",
-        "Ngưỡng cảnh báo công khai: khi một chỉ số được tô đỏ, người đọc phải biết vì sao – ngưỡng nào, so với cái gì.",
-        "Đi sâu được: từ con số tổng có thể mở ra chi tiết theo WBS, mã chi phí, nhà cung cấp, chứng từ gốc.",
-        "Tôn trọng phân quyền: không phải ai xem được tiến độ cũng nên xem được giá vốn và lợi nhuận."
-      ] },
-      { "type": "h2", "text": "Ví dụ đọc báo cáo 360°" },
-      { "type": "p", "text": "Ví dụ giả định: một công trình nhà xưởng có giá trị hợp đồng 120 tỷ đồng. Báo cáo 360° cho thấy tiến độ đã xác nhận 48% so với kế hoạch 55%; chi phí thực tế đạt 52% ngân sách; chi phí cam kết đã lên tới 80% ngân sách; công nợ phải thu quá hạn 9 tỷ đồng." },
-      { "type": "p", "text": "Đọc nhanh, giám đốc dự án thấy ba tín hiệu: dự án chậm khoảng 7 điểm phần trăm; chi phí đang đi trước tiến độ; và tiền bị kẹt ở chủ đầu tư. Hành động tiếp theo không phải là họp dài về mọi thứ, mà là ba việc cụ thể: kiểm tra hạng mục kết cấu thép đang chậm, rà soát xem chi phí vượt do mua vật tư sớm hay do lãng phí, và đẩy nhanh hồ sơ thanh toán đợt trước." },
-      { "type": "h2", "text": "Triển khai báo cáo 360° từ đâu?" },
-      { "type": "ol", "items": [
-        "Chuẩn hóa WBS và mã chi phí cho dự án, vì mọi khối thông tin đều tham chiếu đến chúng.",
-        "Đưa các chứng từ chính – ngân sách, hợp đồng, đơn hàng, nghiệm thu, thu chi – vào cùng một hệ thống.",
-        "Thống nhất định nghĩa: thế nào là chi phí thực tế, khi nào khối lượng được tính là đã xác nhận.",
-        "Bắt đầu với số ít chỉ số, dùng trong họp giao ban hằng tuần, rồi bổ sung dần theo nhu cầu thực tế."
-      ] },
-      { "type": "h2", "text": "ConBase hỗ trợ báo cáo dự án 360° như thế nào" },
-      { "type": "p", "text": "ConBase Construction ERP có tab Tổng hợp 360 cho từng dự án, liên kết tiến độ, chi phí và lợi nhuận, dòng tiền, hợp đồng và hiện trường, kèm đánh giá rủi ro dự án theo 15 yếu tố với ngưỡng cố định (dựa trên quy tắc, không phải mô hình AI). Tiến độ được cộng dồn từ báo cáo khối lượng đã xác nhận; lợi nhuận dự án tách thực tế – kế hoạch – dự báo; chi phí được theo dõi theo các giai đoạn ngân sách – cam kết – phát sinh – dự báo. Ở cấp ban điều hành, CEO 360 và các bảng theo vai trò ghi rõ loại của từng số liệu: thực tế, đã xác nhận, kế hoạch, dự báo hay suy luận." },
-      { "type": "p", "text": "Khi cần báo cáo theo mẫu riêng, Report Studio cho phép tự dựng báo cáo, dashboard và lập lịch gửi định kỳ, mỗi người nhận một tệp theo quyền của chính họ. Nếu bạn muốn xem Tổng hợp 360 trên dữ liệu mẫu, có thể đăng ký buổi demo hoặc tư vấn với đội ngũ ConBase." }
+      {
+        "type": "p",
+        "text": "Báo cáo quản lý dự án xây dựng ở nhiều doanh nghiệp vẫn là một tập hợp rời rạc: bảng tiến độ của phòng kỹ thuật, báo cáo chi phí của phòng kinh tế, bảng công nợ của kế toán, ảnh hiện trường trong nhóm tin nhắn. Mỗi tài liệu có ngày cập nhật khác nhau, định nghĩa khác nhau, và giám đốc dự án phải tự ghép chúng lại trong đầu trước mỗi cuộc họp giao ban. Khi dữ liệu rời rạc, vấn đề thường được phát hiện muộn – lúc chi phí đã vượt hoặc tiền đã cạn."
+      },
+      {
+        "type": "p",
+        "text": "Báo cáo dự án 360° là cách tiếp cận ngược lại: một màn hình tổng hợp, lấy dữ liệu trực tiếp từ các nghiệp vụ, cho phép giám đốc dự án nhìn toàn cảnh trong vài phút và biết cần đào sâu vào đâu. Bài viết trình bày một báo cáo 360° nên có những gì, cách đọc và những nguyên tắc để con số đáng tin."
+      },
+      {
+        "type": "h2",
+        "text": "Giám đốc dự án cần trả lời những câu hỏi nào?"
+      },
+      {
+        "type": "p",
+        "text": "Trước khi chọn chỉ số, hãy bắt đầu từ câu hỏi. Một giám đốc dự án thường phải trả lời ban giám đốc và chủ đầu tư năm câu hỏi lớn:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Dự án đang nhanh hay chậm so với kế hoạch, và chậm ở hạng mục nào?",
+          "Chi phí đang ở đâu so với ngân sách, dự báo khi hoàn thành là bao nhiêu?",
+          "Lợi nhuận dự kiến còn giữ được không?",
+          "Dòng tiền có đủ để trả nhà cung cấp, thầu phụ trong những tuần tới không, chủ đầu tư đang nợ bao nhiêu?",
+          "Có vấn đề gì ở hiện trường – chất lượng, an toàn, sự cố – cần xử lý ngay?"
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Sáu khối thông tin của báo cáo dự án 360°"
+      },
+      {
+        "type": "h3",
+        "text": "1. Tiến độ"
+      },
+      {
+        "type": "p",
+        "text": "Tiến độ tổng và tiến độ theo các hạng mục chính, so với kế hoạch. Con số tiến độ nên được tính từ khối lượng đã xác nhận theo WBS, không phải phần trăm ước lượng. Kèm theo là các hạng mục đang chậm nhiều nhất."
+      },
+      {
+        "type": "h3",
+        "text": "2. Chi phí"
+      },
+      {
+        "type": "p",
+        "text": "Ngân sách, chi phí cam kết (đơn hàng, hợp đồng thầu phụ đã ký), chi phí thực tế và dự báo khi hoàn thành (EAC). Chi phí cam kết đặc biệt quan trọng vì nó cho thấy phần tiền đã “bị giữ” dù chưa chi."
+      },
+      {
+        "type": "h3",
+        "text": "3. Lợi nhuận"
+      },
+      {
+        "type": "p",
+        "text": "Lợi nhuận nên được tách thành ba lớp: thực tế (doanh thu đã nghiệm thu trừ chi phí đã phát sinh), kế hoạch (theo dự toán nội bộ và ngân sách) và dự báo (theo EAC và giá trị hợp đồng kể cả phát sinh đã duyệt). Gộp ba lớp này vào một con số duy nhất là nguồn gốc của nhiều bất ngờ khi quyết toán."
+      },
+      {
+        "type": "h3",
+        "text": "4. Dòng tiền"
+      },
+      {
+        "type": "p",
+        "text": "Tiền đã thu, công nợ phải thu từ chủ đầu tư, công nợ phải trả nhà cung cấp và thầu phụ, và dòng tiền dự kiến các kỳ tới. Một dự án có lãi trên giấy vẫn có thể thiếu tiền nếu hồ sơ thanh toán bị chậm."
+      },
+      {
+        "type": "h3",
+        "text": "5. Hợp đồng"
+      },
+      {
+        "type": "p",
+        "text": "Giá trị hợp đồng với chủ đầu tư, phát sinh đã duyệt và đang chờ, giá trị đã nghiệm thu, tạm ứng còn phải thu hồi, các mốc hợp đồng sắp đến hạn."
+      },
+      {
+        "type": "h3",
+        "text": "6. Hiện trường và rủi ro"
+      },
+      {
+        "type": "p",
+        "text": "Số vấn đề hiện trường còn mở, phiếu không phù hợp (NCR), sự cố an toàn, và một đánh giá rủi ro tổng hợp cho biết yếu tố nào đang vượt ngưỡng."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "six-blocks",
+          "kind": "matrix",
+          "title": "Sáu khối thông tin của báo cáo dự án 360°",
+          "caption": "Mỗi khối trả lời một câu hỏi của giám đốc dự án; đặt cạnh nhau, chúng cho thấy cần đào sâu vào đâu.",
+          "alt": "Bảng sáu khối thông tin của báo cáo quản lý dự án xây dựng 360°: tiến độ, chi phí, lợi nhuận, dòng tiền, hợp đồng, hiện trường và rủi ro, kèm chỉ số chính và câu hỏi mỗi khối trả lời.",
+          "corner": "Khối",
+          "columns": [
+            "Chỉ số chính",
+            "Câu hỏi trả lời"
+          ],
+          "rows": [
+            {
+              "label": "Tiến độ",
+              "cells": [
+                "Đã xác nhận so với kế hoạch",
+                "Nhanh hay chậm, ở đâu?"
+              ]
+            },
+            {
+              "label": "Chi phí",
+              "cells": [
+                "Ngân sách, cam kết, thực tế",
+                "Dự báo khi hoàn thành?"
+              ]
+            },
+            {
+              "label": "Lợi nhuận",
+              "cells": [
+                "Thực tế, kế hoạch, dự báo",
+                "Còn giữ được lãi không?"
+              ]
+            },
+            {
+              "label": "Dòng tiền",
+              "cells": [
+                "Phải thu, phải trả, đã thu",
+                "Đủ tiền tuần tới không?"
+              ]
+            },
+            {
+              "label": "Hợp đồng",
+              "cells": [
+                "Phát sinh, nghiệm thu, tạm ứng",
+                "Mốc nào sắp đến hạn?"
+              ]
+            },
+            {
+              "label": "Hiện trường, rủi ro",
+              "cells": [
+                "Vấn đề mở, NCR, sự cố",
+                "Yếu tố nào vượt ngưỡng?"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "quote",
+        "text": "Một báo cáo 360° tốt không trả lời mọi câu hỏi – nó chỉ ra câu hỏi nào cần được hỏi tiếp."
+      },
+      {
+        "type": "h2",
+        "text": "Nguyên tắc để báo cáo 360° đáng tin"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Một nguồn dữ liệu: các con số lấy trực tiếp từ chứng từ nghiệp vụ – đơn hàng, nghiệm thu, phiếu xuất kho, phiếu thu chi – không nhập lại bằng tay.",
+          "Ghi rõ loại số liệu: thực tế, đã xác nhận, kế hoạch hay dự báo. Người đọc phải biết con số nào là đã xảy ra, con số nào là ước tính.",
+          "Ngưỡng cảnh báo công khai: khi một chỉ số được tô đỏ, người đọc phải biết vì sao – ngưỡng nào, so với cái gì.",
+          "Đi sâu được: từ con số tổng có thể mở ra chi tiết theo WBS, mã chi phí, nhà cung cấp, chứng từ gốc.",
+          "Tôn trọng phân quyền: không phải ai xem được tiến độ cũng nên xem được giá vốn và lợi nhuận."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Ví dụ đọc báo cáo 360°"
+      },
+      {
+        "type": "p",
+        "text": "Ví dụ giả định: một công trình nhà xưởng có giá trị hợp đồng 120 tỷ đồng. Báo cáo 360° cho thấy tiến độ đã xác nhận 48% so với kế hoạch 55%; chi phí thực tế đạt 52% ngân sách; chi phí cam kết đã lên tới 80% ngân sách; công nợ phải thu quá hạn 9 tỷ đồng."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "reading-example",
+          "kind": "bars",
+          "title": "Đọc nhanh các tín hiệu trên báo cáo 360°",
+          "caption": "Tiến độ xác nhận thấp hơn kế hoạch trong khi chi phí cam kết đã cao: chi phí đang đi trước tiến độ và cần được rà soát.",
+          "alt": "Biểu đồ cột ví dụ giả định đọc báo cáo dự án 360°: tiến độ kế hoạch 55%, tiến độ đã xác nhận 48%, chi phí thực tế 52% ngân sách, chi phí cam kết 80% ngân sách.",
+          "note": "Ví dụ giả định",
+          "unit": "%",
+          "items": [
+            {
+              "label": "Tiến độ kế hoạch",
+              "value": 55,
+              "tone": "muted"
+            },
+            {
+              "label": "Tiến độ đã xác nhận",
+              "value": 48,
+              "tone": "accent"
+            },
+            {
+              "label": "Chi phí thực tế / ngân sách",
+              "value": 52
+            },
+            {
+              "label": "Chi phí cam kết / ngân sách",
+              "value": 80,
+              "tone": "accent"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Đọc nhanh, giám đốc dự án thấy ba tín hiệu: dự án chậm khoảng 7 điểm phần trăm; chi phí đang đi trước tiến độ; và tiền bị kẹt ở chủ đầu tư. Hành động tiếp theo không phải là họp dài về mọi thứ, mà là ba việc cụ thể: kiểm tra hạng mục kết cấu thép đang chậm, rà soát xem chi phí vượt do mua vật tư sớm hay do lãng phí, và đẩy nhanh hồ sơ thanh toán đợt trước."
+      },
+      {
+        "type": "h2",
+        "text": "Triển khai báo cáo 360° từ đâu?"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Chuẩn hóa WBS và mã chi phí cho dự án, vì mọi khối thông tin đều tham chiếu đến chúng.",
+          "Đưa các chứng từ chính – ngân sách, hợp đồng, đơn hàng, nghiệm thu, thu chi – vào cùng một hệ thống.",
+          "Thống nhất định nghĩa: thế nào là chi phí thực tế, khi nào khối lượng được tính là đã xác nhận.",
+          "Bắt đầu với số ít chỉ số, dùng trong họp giao ban hằng tuần, rồi bổ sung dần theo nhu cầu thực tế."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ báo cáo dự án 360° như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP có tab Tổng hợp 360 cho từng dự án, liên kết tiến độ, chi phí và lợi nhuận, dòng tiền, hợp đồng và hiện trường, kèm đánh giá rủi ro dự án theo 15 yếu tố với ngưỡng cố định (dựa trên quy tắc, không phải mô hình AI). Tiến độ được cộng dồn từ báo cáo khối lượng đã xác nhận; lợi nhuận dự án tách thực tế – kế hoạch – dự báo; chi phí được theo dõi theo các giai đoạn ngân sách – cam kết – phát sinh – dự báo. Ở cấp ban điều hành, CEO 360 và các bảng theo vai trò ghi rõ loại của từng số liệu: thực tế, đã xác nhận, kế hoạch, dự báo hay suy luận."
+      },
+      {
+        "type": "p",
+        "text": "Khi cần báo cáo theo mẫu riêng, Report Studio cho phép tự dựng báo cáo, dashboard và lập lịch gửi định kỳ, mỗi người nhận một tệp theo quyền của chính họ. Nếu bạn muốn xem Tổng hợp 360 trên dữ liệu mẫu, có thể đăng ký buổi demo hoặc tư vấn với đội ngũ ConBase."
+      }
     ],
     "faq": [
-      { "q": "Báo cáo dự án 360° là gì?", "a": "Là một màn hình tổng hợp các khía cạnh chính của dự án – tiến độ, chi phí, lợi nhuận, dòng tiền, hợp đồng, hiện trường và rủi ro – lấy dữ liệu trực tiếp từ các nghiệp vụ để giám đốc dự án nắm toàn cảnh nhanh." },
-      { "q": "Báo cáo quản lý dự án xây dựng cần những chỉ số nào?", "a": "Tối thiểu gồm tiến độ so với kế hoạch, chi phí so với ngân sách và dự báo khi hoàn thành, lợi nhuận dự kiến, công nợ phải thu – phải trả và các vấn đề hiện trường còn mở." },
-      { "q": "Vì sao phải tách lợi nhuận thực tế, kế hoạch và dự báo?", "a": "Mỗi lớp trả lời một câu hỏi khác nhau. Gộp chung khiến người đọc không biết phần nào đã xảy ra, phần nào là ước tính, dễ dẫn đến bất ngờ khi quyết toán." },
-      { "q": "Báo cáo 360° nên được cập nhật bao lâu một lần?", "a": "Lý tưởng là cập nhật liên tục từ chứng từ nghiệp vụ, và được dùng tối thiểu trong mỗi cuộc họp giao ban hằng tuần." }
+      {
+        "q": "Báo cáo dự án 360° là gì?",
+        "a": "Là một màn hình tổng hợp các khía cạnh chính của dự án – tiến độ, chi phí, lợi nhuận, dòng tiền, hợp đồng, hiện trường và rủi ro – lấy dữ liệu trực tiếp từ các nghiệp vụ để giám đốc dự án nắm toàn cảnh nhanh."
+      },
+      {
+        "q": "Báo cáo quản lý dự án xây dựng cần những chỉ số nào?",
+        "a": "Tối thiểu gồm tiến độ so với kế hoạch, chi phí so với ngân sách và dự báo khi hoàn thành, lợi nhuận dự kiến, công nợ phải thu – phải trả và các vấn đề hiện trường còn mở."
+      },
+      {
+        "q": "Vì sao phải tách lợi nhuận thực tế, kế hoạch và dự báo?",
+        "a": "Mỗi lớp trả lời một câu hỏi khác nhau. Gộp chung khiến người đọc không biết phần nào đã xảy ra, phần nào là ước tính, dễ dẫn đến bất ngờ khi quyết toán."
+      },
+      {
+        "q": "Báo cáo 360° nên được cập nhật bao lâu một lần?",
+        "a": "Lý tưởng là cập nhật liên tục từ chứng từ nghiệp vụ, và được dùng tối thiểu trong mỗi cuộc họp giao ban hằng tuần."
+      }
     ]
   },
   "en": {
@@ -74,58 +272,249 @@
     "author": "ConBase team",
     "readingMinutes": 5,
     "body": [
-      { "type": "p", "text": "Construction project management reporting in many companies is still a scattered collection: a schedule from engineering, a cost report from the commercial team, a payables list from accounting, site photos in a chat group. Each document has a different update date and different definitions, and the project director has to stitch them together mentally before every progress meeting. With fragmented data, problems are usually spotted late – when cost has already overrun or cash has run dry." },
-      { "type": "p", "text": "A 360° project report takes the opposite approach: one summary screen, fed directly from business transactions, that lets the project director see the whole picture in minutes and know where to dig deeper. This article sets out what a 360° report should contain, how to read it and the principles that make its figures trustworthy." },
-      { "type": "h2", "text": "Which questions must a project director answer?" },
-      { "type": "p", "text": "Before choosing metrics, start from the questions. A project director typically has to answer five big questions for the board and the client:" },
-      { "type": "ol", "items": [
-        "Is the project ahead of or behind plan, and which items are late?",
-        "Where is cost against budget, and what is the forecast at completion?",
-        "Is the expected profit still intact?",
-        "Is there enough cash to pay suppliers and subcontractors in the coming weeks, and how much does the client owe?",
-        "Are there site issues – quality, safety, incidents – that need immediate action?"
-      ] },
-      { "type": "h2", "text": "Six blocks of a 360° project report" },
-      { "type": "h3", "text": "1. Progress" },
-      { "type": "p", "text": "Overall progress and progress by main item, against plan. Progress should be calculated from verified quantities along the WBS, not estimated percentages, together with the items that are furthest behind." },
-      { "type": "h3", "text": "2. Cost" },
-      { "type": "p", "text": "Budget, committed cost (signed purchase orders and subcontracts), actual cost and estimate at completion (EAC). Committed cost matters especially because it shows money already “locked in” even though not yet paid." },
-      { "type": "h3", "text": "3. Profit" },
-      { "type": "p", "text": "Profit should be split into three layers: actual (accepted revenue minus incurred cost), plan (from the internal estimate and budget) and forecast (from EAC and contract value including approved variations). Merging these into one number is the source of many surprises at final account." },
-      { "type": "h3", "text": "4. Cash flow" },
-      { "type": "p", "text": "Cash received, receivables from the client, payables to suppliers and subcontractors, and expected cash flow for coming periods. A project that is profitable on paper can still run short of cash if payment claims are delayed." },
-      { "type": "h3", "text": "5. Contracts" },
-      { "type": "p", "text": "Client contract value, approved and pending variations, accepted value to date, advances still to be recovered, and upcoming contract milestones." },
-      { "type": "h3", "text": "6. Site and risk" },
-      { "type": "p", "text": "Open field issues, non-conformance reports (NCRs), safety incidents, and an overall risk assessment showing which factors exceed their thresholds." },
-      { "type": "quote", "text": "A good 360° report does not answer every question – it shows which question to ask next." },
-      { "type": "h2", "text": "Principles for a trustworthy 360° report" },
-      { "type": "ul", "items": [
-        "One data source: figures come directly from transactions – purchase orders, acceptances, stock issues, receipts and payments – not re-keyed by hand.",
-        "Label the type of figure: actual, confirmed, plan or forecast. Readers must know what has happened and what is an estimate.",
-        "Published warning thresholds: when an indicator turns red, readers should know why – which threshold, compared with what.",
-        "Drill-down: from a total you can open details by WBS, cost code, supplier and source document.",
-        "Respect permissions: not everyone who may see progress should see cost prices and profit."
-      ] },
-      { "type": "h2", "text": "Reading a 360° report: an example" },
-      { "type": "p", "text": "Hypothetical example: a factory project with a contract value of 120 billion VND. The 360° report shows verified progress of 48% against a plan of 55%; actual cost at 52% of budget; committed cost already at 80% of budget; and overdue receivables of 9 billion VND." },
-      { "type": "p", "text": "At a glance the project director sees three signals: the project is about 7 percentage points behind; cost is running ahead of progress; and cash is stuck with the client. The next step is not a long meeting about everything but three concrete actions: inspect the steel structure item that is lagging, check whether the cost overrun is due to early material purchases or waste, and speed up the previous payment claim." },
-      { "type": "h2", "text": "Where to start with a 360° report" },
-      { "type": "ol", "items": [
-        "Standardise the WBS and cost codes for the project, since every block refers to them.",
-        "Bring the main documents – budget, contracts, purchase orders, acceptances, receipts and payments – into one system.",
-        "Agree definitions: what counts as actual cost, when a quantity counts as verified.",
-        "Start with a few indicators used in the weekly progress meeting, then add more as real needs emerge."
-      ] },
-      { "type": "h2", "text": "How ConBase supports the 360° project report" },
-      { "type": "p", "text": "ConBase Construction ERP has a Project 360 tab for each project that connects progress, cost and profit, cash flow, contracts and site data, together with a project risk assessment across 15 factors with fixed thresholds (rule-based, not an AI model). Progress rolls up from verified quantity reports; project profit is split into actual, plan and forecast; and cost is tracked through budget, committed, incurred and forecast stages. At executive level, CEO 360 and role-based boards label each figure as actual, confirmed, plan, forecast or inferred." },
-      { "type": "p", "text": "When a custom format is needed, Report Studio lets users build their own reports and dashboards and schedule delivery, with each recipient receiving a file under their own permissions. If you would like to see Project 360 on sample data, you can request a demo or consultation with the ConBase team." }
+      {
+        "type": "p",
+        "text": "Construction project management reporting in many companies is still a scattered collection: a schedule from engineering, a cost report from the commercial team, a payables list from accounting, site photos in a chat group. Each document has a different update date and different definitions, and the project director has to stitch them together mentally before every progress meeting. With fragmented data, problems are usually spotted late – when cost has already overrun or cash has run dry."
+      },
+      {
+        "type": "p",
+        "text": "A 360° project report takes the opposite approach: one summary screen, fed directly from business transactions, that lets the project director see the whole picture in minutes and know where to dig deeper. This article sets out what a 360° report should contain, how to read it and the principles that make its figures trustworthy."
+      },
+      {
+        "type": "h2",
+        "text": "Which questions must a project director answer?"
+      },
+      {
+        "type": "p",
+        "text": "Before choosing metrics, start from the questions. A project director typically has to answer five big questions for the board and the client:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Is the project ahead of or behind plan, and which items are late?",
+          "Where is cost against budget, and what is the forecast at completion?",
+          "Is the expected profit still intact?",
+          "Is there enough cash to pay suppliers and subcontractors in the coming weeks, and how much does the client owe?",
+          "Are there site issues – quality, safety, incidents – that need immediate action?"
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Six blocks of a 360° project report"
+      },
+      {
+        "type": "h3",
+        "text": "1. Progress"
+      },
+      {
+        "type": "p",
+        "text": "Overall progress and progress by main item, against plan. Progress should be calculated from verified quantities along the WBS, not estimated percentages, together with the items that are furthest behind."
+      },
+      {
+        "type": "h3",
+        "text": "2. Cost"
+      },
+      {
+        "type": "p",
+        "text": "Budget, committed cost (signed purchase orders and subcontracts), actual cost and estimate at completion (EAC). Committed cost matters especially because it shows money already “locked in” even though not yet paid."
+      },
+      {
+        "type": "h3",
+        "text": "3. Profit"
+      },
+      {
+        "type": "p",
+        "text": "Profit should be split into three layers: actual (accepted revenue minus incurred cost), plan (from the internal estimate and budget) and forecast (from EAC and contract value including approved variations). Merging these into one number is the source of many surprises at final account."
+      },
+      {
+        "type": "h3",
+        "text": "4. Cash flow"
+      },
+      {
+        "type": "p",
+        "text": "Cash received, receivables from the client, payables to suppliers and subcontractors, and expected cash flow for coming periods. A project that is profitable on paper can still run short of cash if payment claims are delayed."
+      },
+      {
+        "type": "h3",
+        "text": "5. Contracts"
+      },
+      {
+        "type": "p",
+        "text": "Client contract value, approved and pending variations, accepted value to date, advances still to be recovered, and upcoming contract milestones."
+      },
+      {
+        "type": "h3",
+        "text": "6. Site and risk"
+      },
+      {
+        "type": "p",
+        "text": "Open field issues, non-conformance reports (NCRs), safety incidents, and an overall risk assessment showing which factors exceed their thresholds."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "six-blocks",
+          "kind": "matrix",
+          "title": "Six information blocks of a project 360° report",
+          "caption": "Each block answers one of the project director’s questions; side by side, they show where to dig deeper.",
+          "alt": "Table of the six information blocks of a construction project 360° report: progress, cost, profit, cash flow, contract, and site and risk, with key measures and the question each block answers.",
+          "corner": "Block",
+          "columns": [
+            "Key measures",
+            "Question answered"
+          ],
+          "rows": [
+            {
+              "label": "Progress",
+              "cells": [
+                "Verified versus plan",
+                "Ahead or behind, where?"
+              ]
+            },
+            {
+              "label": "Cost",
+              "cells": [
+                "Budget, committed, actual",
+                "Forecast at completion?"
+              ]
+            },
+            {
+              "label": "Profit",
+              "cells": [
+                "Actual, planned, forecast",
+                "Is the margin holding?"
+              ]
+            },
+            {
+              "label": "Cash flow",
+              "cells": [
+                "Receivables, payables, received",
+                "Enough cash next weeks?"
+              ]
+            },
+            {
+              "label": "Contract",
+              "cells": [
+                "Variations, accepted, advances",
+                "Which milestones are due?"
+              ]
+            },
+            {
+              "label": "Site and risk",
+              "cells": [
+                "Open issues, NCRs, incidents",
+                "Which factors exceed limits?"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "quote",
+        "text": "A good 360° report does not answer every question – it shows which question to ask next."
+      },
+      {
+        "type": "h2",
+        "text": "Principles for a trustworthy 360° report"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "One data source: figures come directly from transactions – purchase orders, acceptances, stock issues, receipts and payments – not re-keyed by hand.",
+          "Label the type of figure: actual, confirmed, plan or forecast. Readers must know what has happened and what is an estimate.",
+          "Published warning thresholds: when an indicator turns red, readers should know why – which threshold, compared with what.",
+          "Drill-down: from a total you can open details by WBS, cost code, supplier and source document.",
+          "Respect permissions: not everyone who may see progress should see cost prices and profit."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Reading a 360° report: an example"
+      },
+      {
+        "type": "p",
+        "text": "Hypothetical example: a factory project with a contract value of 120 billion VND. The 360° report shows verified progress of 48% against a plan of 55%; actual cost at 52% of budget; committed cost already at 80% of budget; and overdue receivables of 9 billion VND."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "reading-example",
+          "kind": "bars",
+          "title": "Reading the signals on a 360° report",
+          "caption": "Verified progress is behind plan while committed cost is already high: cost is running ahead of progress and needs a closer look.",
+          "alt": "Bar chart of a hypothetical project 360° report reading: planned progress 55%, verified progress 48%, actual cost at 52% of budget, committed cost at 80% of budget.",
+          "note": "Hypothetical example",
+          "unit": "%",
+          "items": [
+            {
+              "label": "Planned progress",
+              "value": 55,
+              "tone": "muted"
+            },
+            {
+              "label": "Verified progress",
+              "value": 48,
+              "tone": "accent"
+            },
+            {
+              "label": "Actual cost / budget",
+              "value": 52
+            },
+            {
+              "label": "Committed cost / budget",
+              "value": 80,
+              "tone": "accent"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "At a glance the project director sees three signals: the project is about 7 percentage points behind; cost is running ahead of progress; and cash is stuck with the client. The next step is not a long meeting about everything but three concrete actions: inspect the steel structure item that is lagging, check whether the cost overrun is due to early material purchases or waste, and speed up the previous payment claim."
+      },
+      {
+        "type": "h2",
+        "text": "Where to start with a 360° report"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Standardise the WBS and cost codes for the project, since every block refers to them.",
+          "Bring the main documents – budget, contracts, purchase orders, acceptances, receipts and payments – into one system.",
+          "Agree definitions: what counts as actual cost, when a quantity counts as verified.",
+          "Start with a few indicators used in the weekly progress meeting, then add more as real needs emerge."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports the 360° project report"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP has a Project 360 tab for each project that connects progress, cost and profit, cash flow, contracts and site data, together with a project risk assessment across 15 factors with fixed thresholds (rule-based, not an AI model). Progress rolls up from verified quantity reports; project profit is split into actual, plan and forecast; and cost is tracked through budget, committed, incurred and forecast stages. At executive level, CEO 360 and role-based boards label each figure as actual, confirmed, plan, forecast or inferred."
+      },
+      {
+        "type": "p",
+        "text": "When a custom format is needed, Report Studio lets users build their own reports and dashboards and schedule delivery, with each recipient receiving a file under their own permissions. If you would like to see Project 360 on sample data, you can request a demo or consultation with the ConBase team."
+      }
     ],
     "faq": [
-      { "q": "What is a 360° project report?", "a": "It is a single screen summarising the main aspects of a project – progress, cost, profit, cash flow, contracts, site and risk – fed directly from transactions so the project director can grasp the whole picture quickly." },
-      { "q": "Which metrics should construction project reporting include?", "a": "At minimum: progress against plan, cost against budget and forecast at completion, expected profit, receivables and payables, and open site issues." },
-      { "q": "Why separate actual, plan and forecast profit?", "a": "Each layer answers a different question. Merging them hides what has happened versus what is estimated, which leads to surprises at final account." },
-      { "q": "How often should a 360° report be updated?", "a": "Ideally continuously from business transactions, and used at least in every weekly progress meeting." }
+      {
+        "q": "What is a 360° project report?",
+        "a": "It is a single screen summarising the main aspects of a project – progress, cost, profit, cash flow, contracts, site and risk – fed directly from transactions so the project director can grasp the whole picture quickly."
+      },
+      {
+        "q": "Which metrics should construction project reporting include?",
+        "a": "At minimum: progress against plan, cost against budget and forecast at completion, expected profit, receivables and payables, and open site issues."
+      },
+      {
+        "q": "Why separate actual, plan and forecast profit?",
+        "a": "Each layer answers a different question. Merging them hides what has happened versus what is estimated, which leads to surprises at final account."
+      },
+      {
+        "q": "How often should a 360° report be updated?",
+        "a": "Ideally continuously from business transactions, and used at least in every weekly progress meeting."
+      }
     ]
   }
 }

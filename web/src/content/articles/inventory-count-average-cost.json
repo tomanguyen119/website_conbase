@@ -87,6 +87,39 @@
         ]
       },
       {
+        "type": "figure",
+        "figure": {
+          "id": "count-process",
+          "kind": "flow",
+          "title": "Quy trình kiểm kê vật tư năm bước",
+          "caption": "Kiểm kê chỉ có giá trị kiểm soát khi chênh lệch được xử lý bằng chứng từ điều chỉnh có lý do và được duyệt, không sửa thẳng số tồn.",
+          "alt": "Sơ đồ quy trình kiểm kê vật tư năm bước: lập kế hoạch, chốt số liệu, đếm thực tế, đối chiếu sổ sách và xử lý chênh lệch bằng chứng từ điều chỉnh có phê duyệt.",
+          "highlight": 4,
+          "steps": [
+            {
+              "label": "Lập kế hoạch",
+              "detail": "Kho, nhóm vật tư, thời điểm chốt, tổ kiểm kê"
+            },
+            {
+              "label": "Chốt số liệu",
+              "detail": "Tạm dừng nhập – xuất hoặc tách chứng từ sau chốt"
+            },
+            {
+              "label": "Đếm thực tế",
+              "detail": "Đếm, cân, đo theo đơn vị chuẩn; ghi tình trạng"
+            },
+            {
+              "label": "Đối chiếu",
+              "detail": "So số đếm với tồn sổ sách, xác định thừa – thiếu"
+            },
+            {
+              "label": "Xử lý chênh lệch",
+              "detail": "Tìm nguyên nhân, chứng từ điều chỉnh, trình duyệt"
+            }
+          ]
+        }
+      },
+      {
         "type": "p",
         "text": "Một lỗi phổ biến là thủ kho tự kiểm kê kho của mình rồi tự điều chỉnh. Nguyên tắc tách bạch người đếm, người đối chiếu và người phê duyệt điều chỉnh giúp kết quả kiểm kê có giá trị kiểm soát thực sự."
       },
@@ -114,6 +147,43 @@
           "Xuất 12 tấn cho hạng mục móng: chi phí ghi nhận = 12 × 15,8 triệu = 189,6 triệu đồng. Tồn còn 18 tấn, giá trị 284,4 triệu.",
           "Nhập tiếp 10 tấn, đơn giá 16.500.000 đồng/tấn: tổng giá trị 449,4 triệu / 28 tấn = 16.050.000 đồng/tấn."
         ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "moving-average",
+          "kind": "bars",
+          "title": "Giá bình quân di động thay đổi sau mỗi lần nhập",
+          "caption": "Mỗi lần nhập với giá khác, giá bình quân được tính lại; lần xuất kế tiếp dùng giá bình quân hiện hành nên chi phí hạng mục được cập nhật ngay.",
+          "alt": "Biểu đồ cột ví dụ giả định về giá bình quân di động của thép: tồn đầu 15 triệu đồng/tấn, nhập 16,2 triệu, bình quân 15,8 triệu, nhập tiếp 16,5 triệu, bình quân mới 16,05 triệu đồng/tấn.",
+          "note": "Ví dụ giả định",
+          "unit": "triệu đ/tấn",
+          "items": [
+            {
+              "label": "Tồn đầu",
+              "value": 15,
+              "tone": "muted"
+            },
+            {
+              "label": "Nhập lần 1",
+              "value": 16.2
+            },
+            {
+              "label": "Bình quân sau lần 1",
+              "value": 15.8,
+              "tone": "accent"
+            },
+            {
+              "label": "Nhập lần 2",
+              "value": 16.5
+            },
+            {
+              "label": "Bình quân sau lần 2",
+              "value": 16.05,
+              "tone": "accent"
+            }
+          ]
+        }
       },
       {
         "type": "p",
@@ -252,6 +322,39 @@
         ]
       },
       {
+        "type": "figure",
+        "figure": {
+          "id": "count-process",
+          "kind": "flow",
+          "title": "A five-step material count process",
+          "caption": "A count only works as a control when differences are resolved through approved adjustment documents with reasons, never by editing balances directly.",
+          "alt": "Process diagram of a five-step inventory count: plan, cut off, count physically, compare with book balances and resolve differences through approved adjustment documents.",
+          "highlight": 4,
+          "steps": [
+            {
+              "label": "Plan",
+              "detail": "Warehouse, material groups, cut-off, count team"
+            },
+            {
+              "label": "Cut off",
+              "detail": "Pause movements or separate post-cut-off documents"
+            },
+            {
+              "label": "Count",
+              "detail": "Count, weigh or measure in standard units"
+            },
+            {
+              "label": "Compare",
+              "detail": "Match counts with book balances; find surpluses and shortages"
+            },
+            {
+              "label": "Resolve",
+              "detail": "Find causes, raise adjustments, route for approval"
+            }
+          ]
+        }
+      },
+      {
         "type": "p",
         "text": "A common mistake is letting the storekeeper count their own store and adjust it themselves. Separating the counter, the reconciler and the approver gives the count real control value."
       },
@@ -279,6 +382,43 @@
           "Issue of 12 tonnes to footings: cost recorded = 12 × 15.8 million = VND 189.6 million. Remaining 18 t, value VND 284.4 million.",
           "Receipt of 10 more tonnes at VND 16,500,000/t: total 449.4 million / 28 t = VND 16,050,000/t."
         ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "moving-average",
+          "kind": "bars",
+          "title": "Moving average cost is recalculated after each receipt",
+          "caption": "Each receipt at a new price updates the average, and the next issue uses the current average, so work package cost is updated immediately.",
+          "alt": "Bar chart of a hypothetical moving average cost for rebar: opening stock at 15 million VND per tonne, receipt at 16.2, average 15.8, second receipt at 16.5, new average 16.05 million VND per tonne.",
+          "note": "Hypothetical example",
+          "unit": "million VND/t",
+          "items": [
+            {
+              "label": "Opening stock",
+              "value": 15,
+              "tone": "muted"
+            },
+            {
+              "label": "Receipt 1",
+              "value": 16.2
+            },
+            {
+              "label": "Average after receipt 1",
+              "value": 15.8,
+              "tone": "accent"
+            },
+            {
+              "label": "Receipt 2",
+              "value": 16.5
+            },
+            {
+              "label": "Average after receipt 2",
+              "value": 16.05,
+              "tone": "accent"
+            }
+          ]
+        }
       },
       {
         "type": "p",

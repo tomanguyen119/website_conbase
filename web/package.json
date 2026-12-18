@@ -10,6 +10,7 @@
     "typecheck": "tsc -b",
     "articles:check": "node scripts/validate-articles.mjs",
     "articles:sql": "node scripts/export-articles-sql.mjs",
+    "articles:figures": "node scripts/render-article-figures.mjs",
     "test:e2e": "node e2e/run-all.mjs",
     "screenshots": "node scripts/capture-screenshots.cjs"
   },

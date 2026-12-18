@@ -79,6 +79,44 @@
         "text": "Nguyên tắc chung: chuyển đầy đủ nhóm 1 sau khi làm sạch, chuyển số dư và trạng thái hiện tại của nhóm 2, còn nhóm 3 lưu trữ dạng file có tổ chức. Cố gắng đưa toàn bộ lịch sử vào ERP thường làm dự án triển khai kéo dài mà giá trị mang lại không tương xứng."
       },
       {
+        "type": "figure",
+        "figure": {
+          "id": "file-groups",
+          "kind": "matrix",
+          "title": "Phân loại file Excel trước khi chuyển sang ERP",
+          "caption": "Chỉ dữ liệu gốc được chuyển đầy đủ; dự án đang chạy chuyển số dư và trạng thái; lịch sử được lưu trữ để tra cứu.",
+          "alt": "Bảng phân loại file Excel khi chuyển sang ERP xây dựng: dữ liệu gốc, dữ liệu dự án đang thực hiện và dữ liệu lịch sử, kèm ví dụ và cách xử lý từng nhóm.",
+          "corner": "Nhóm dữ liệu",
+          "columns": [
+            "Ví dụ",
+            "Cách xử lý"
+          ],
+          "rows": [
+            {
+              "label": "Dữ liệu gốc",
+              "cells": [
+                "Định mức, bảng giá, đối tác",
+                "Làm sạch, chuyển đầy đủ"
+              ]
+            },
+            {
+              "label": "Dự án đang chạy",
+              "cells": [
+                "Dự toán, hợp đồng, công nợ",
+                "Chuyển số dư, trạng thái"
+              ]
+            },
+            {
+              "label": "Dự án đã kết thúc",
+              "cells": [
+                "Hồ sơ lịch sử",
+                "Lưu trữ để tra cứu"
+              ]
+            }
+          ]
+        }
+      },
+      {
         "type": "h2",
         "text": "Bước 2 – Làm sạch dữ liệu gốc"
       },
@@ -121,6 +159,39 @@
           "Khi kết quả khớp, công bố ngày “khóa Excel”: từ đó, số liệu chính thức chỉ lấy từ hệ thống.",
           "Mở rộng dần sang các dự án mới; dự án sắp kết thúc có thể giữ nguyên cách làm cũ đến khi quyết toán."
         ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "phased-cutover",
+          "kind": "flow",
+          "title": "Chuyển đổi theo giai đoạn, chạy song song có kiểm soát",
+          "caption": "Ngày khóa Excel chỉ được công bố khi kết quả trên hệ thống khớp với file cũ ở các mốc then chốt.",
+          "alt": "Sơ đồ quy trình chuyển từ Excel sang ERP theo giai đoạn: nhập dữ liệu gốc, dự án thí điểm, chạy song song, ngày khóa Excel, mở rộng sang dự án mới.",
+          "steps": [
+            {
+              "label": "Nhập dữ liệu gốc",
+              "detail": "Xem trước, báo lỗi theo dòng"
+            },
+            {
+              "label": "Dự án thí điểm",
+              "detail": "Dự toán, ngân sách, chi phí trên hệ thống"
+            },
+            {
+              "label": "Chạy song song",
+              "detail": "Đối chiếu với file cũ ở vài mốc"
+            },
+            {
+              "label": "Ngày khóa Excel",
+              "detail": "Số liệu chính thức chỉ từ hệ thống"
+            },
+            {
+              "label": "Mở rộng dần",
+              "detail": "Áp dụng cho các dự án mới"
+            }
+          ],
+          "highlight": 3
+        }
       },
       {
         "type": "quote",
@@ -226,6 +297,44 @@
         "text": "As a rule, migrate group 1 fully after cleaning, migrate balances and current status for group 2, and archive group 3 as organised files. Trying to load the entire history into the ERP tends to stretch the rollout without proportional value."
       },
       {
+        "type": "figure",
+        "figure": {
+          "id": "file-groups",
+          "kind": "matrix",
+          "title": "Classifying Excel files before moving to ERP",
+          "caption": "Only master data moves in full; live projects move balances and status; history is archived for reference.",
+          "alt": "Table classifying Excel files when moving to construction ERP: master data, live project data and historical data, with examples and how each group is handled.",
+          "corner": "Data group",
+          "columns": [
+            "Examples",
+            "Handling"
+          ],
+          "rows": [
+            {
+              "label": "Master data",
+              "cells": [
+                "Norms, price lists, partners",
+                "Clean, migrate in full"
+              ]
+            },
+            {
+              "label": "Live projects",
+              "cells": [
+                "Estimates, contracts, payables",
+                "Migrate balances, status"
+              ]
+            },
+            {
+              "label": "Completed projects",
+              "cells": [
+                "Historical records",
+                "Archive for reference"
+              ]
+            }
+          ]
+        }
+      },
+      {
         "type": "h2",
         "text": "Step 2 – Clean the master data"
       },
@@ -268,6 +377,39 @@
           "Once results match, announce an “Excel lock” date: from then on, official figures come only from the system.",
           "Extend to new projects; projects close to completion can stay on the old method until final account."
         ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "phased-cutover",
+          "kind": "flow",
+          "title": "Phased cut-over with a controlled parallel run",
+          "caption": "The Excel lock date is announced only once system results match the old files at key milestones.",
+          "alt": "Process diagram of a phased Excel to ERP migration: import master data, pilot project, parallel run, Excel lock date, gradual roll-out to new projects.",
+          "steps": [
+            {
+              "label": "Import master data",
+              "detail": "Preview and row-level error list"
+            },
+            {
+              "label": "Pilot project",
+              "detail": "Estimate, budget, cost in the system"
+            },
+            {
+              "label": "Parallel run",
+              "detail": "Reconcile with old files at milestones"
+            },
+            {
+              "label": "Excel lock date",
+              "detail": "Official figures only from the system"
+            },
+            {
+              "label": "Gradual roll-out",
+              "detail": "Extend to new projects"
+            }
+          ],
+          "highlight": 3
+        }
       },
       {
         "type": "quote",

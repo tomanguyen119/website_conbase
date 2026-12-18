@@ -80,6 +80,43 @@
         "text": "Lợi ích của niêm phong không chỉ là chống gian lận. Nó bảo vệ chính nhân viên mua hàng khỏi áp lực và nghi ngờ; nó khiến nhà cung cấp tin rằng cuộc chơi công bằng nên chào giá tốt nhất ngay từ đầu, thay vì giữ dư địa để “ép giá vòng sau”. Doanh nghiệp nên quy định rõ: báo giá nộp sau hạn không được nhận, hoặc chỉ được nhận khi có phê duyệt ngoại lệ ghi lại lý do."
       },
       {
+        "type": "figure",
+        "figure": {
+          "id": "sealed-flow",
+          "kind": "flow",
+          "title": "Các bước của một đợt chào giá niêm phong",
+          "caption": "Giá chào được giữ kín cho đến khi đợt chào giá đóng và mở chung, nên không ai biết giá của nhà cung cấp này trước khi nhà cung cấp kia nộp.",
+          "alt": "Sơ đồ quy trình chào giá cạnh tranh RFQ niêm phong báo giá: phát hành yêu cầu báo giá, nhận báo giá niêm phong, đóng đợt chào giá, mở chung, so sánh chấm điểm và chọn nhà cung cấp.",
+          "highlight": 1,
+          "steps": [
+            {
+              "label": "Phát hành RFQ",
+              "detail": "Cùng danh mục, quy cách, hạn nộp"
+            },
+            {
+              "label": "Nhận báo giá niêm phong",
+              "detail": "Không ai xem được giá trước giờ mở"
+            },
+            {
+              "label": "Đóng đợt chào giá",
+              "detail": "Báo giá trễ hạn cần phê duyệt ngoại lệ"
+            },
+            {
+              "label": "Mở chung",
+              "detail": "Tất cả báo giá được mở cùng lúc"
+            },
+            {
+              "label": "So sánh, chấm điểm",
+              "detail": "Theo tiêu chí đã công bố trước"
+            },
+            {
+              "label": "Chọn và lập đơn hàng",
+              "detail": "Đúng đơn giá đã chào"
+            }
+          ]
+        }
+      },
+      {
         "type": "h2",
         "text": "Mở, so sánh và chấm điểm báo giá"
       },
@@ -90,6 +127,65 @@
       {
         "type": "p",
         "text": "Ví dụ giả định về chấm điểm: giá chiếm 60%, thời gian giao 20%, điều kiện thanh toán 10%, năng lực và kinh nghiệm cung ứng 10%. Nhà cung cấp X chào thấp hơn Y khoảng 2%, nhưng giao chậm hơn hai tuần so với tiến độ thi công cần. Với trọng số trên, Y có thể đạt tổng điểm cao hơn – và quan trọng hơn, quyết định được giải thích bằng tiêu chí đã công bố, không phải cảm tính."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "scoring",
+          "kind": "matrix",
+          "title": "Chấm điểm báo giá theo tiêu chí có trọng số",
+          "caption": "Nhà cung cấp rẻ hơn chưa chắc thắng: giao chậm so với tiến độ có thể làm tổng điểm thấp hơn, và quyết định được giải thích bằng tiêu chí công bố.",
+          "alt": "Bảng chấm điểm chào giá cạnh tranh giả định: giá 60%, thời gian giao 20%, điều kiện thanh toán 10%, năng lực cung ứng 10%; nhà cung cấp X rẻ hơn khoảng 2% nhưng giao chậm hai tuần so với Y.",
+          "note": "Ví dụ giả định",
+          "corner": "Tiêu chí",
+          "columns": [
+            "Trọng số",
+            "Nhà cung cấp X",
+            "Nhà cung cấp Y"
+          ],
+          "rows": [
+            {
+              "label": "Giá",
+              "cells": [
+                "60%",
+                "Thấp hơn khoảng 2%",
+                "Cao hơn một chút"
+              ]
+            },
+            {
+              "label": "Thời gian giao",
+              "cells": [
+                "20%",
+                "Chậm 2 tuần",
+                "Đúng tiến độ"
+              ]
+            },
+            {
+              "label": "Điều kiện thanh toán",
+              "cells": [
+                "10%",
+                "Tương đương",
+                "Tương đương"
+              ]
+            },
+            {
+              "label": "Năng lực cung ứng",
+              "cells": [
+                "10%",
+                "Tương đương",
+                "Tương đương"
+              ]
+            },
+            {
+              "label": "Kết quả",
+              "cells": [
+                "100%",
+                "Điểm thấp hơn",
+                "Có thể thắng"
+              ]
+            }
+          ]
+        }
       },
       {
         "type": "h3",
@@ -219,6 +315,43 @@
         "text": "Sealing does more than prevent fraud. It protects buyers from pressure and suspicion, and it convinces suppliers the process is fair, so they quote their best price first time instead of holding back margin for a “second round”. Make the rule explicit: late quotes are rejected, or accepted only with a recorded exception approval."
       },
       {
+        "type": "figure",
+        "figure": {
+          "id": "sealed-flow",
+          "kind": "flow",
+          "title": "The steps of a sealed RFQ round",
+          "caption": "Prices stay hidden until the round is closed and opened together, so nobody sees one supplier’s price before another has submitted.",
+          "alt": "Competitive RFQ process with sealed quotations: issue the request for quotation, receive sealed quotes, close the round, open all quotes together, compare and score, then select the supplier and raise the order.",
+          "highlight": 1,
+          "steps": [
+            {
+              "label": "Issue the RFQ",
+              "detail": "Same items, specification and deadline"
+            },
+            {
+              "label": "Receive sealed quotes",
+              "detail": "Nobody sees prices before opening"
+            },
+            {
+              "label": "Close the round",
+              "detail": "Late quotes need an approved exception"
+            },
+            {
+              "label": "Open together",
+              "detail": "All quotes are opened at the same time"
+            },
+            {
+              "label": "Compare and score",
+              "detail": "Against criteria published in advance"
+            },
+            {
+              "label": "Select and order",
+              "detail": "At exactly the quoted prices"
+            }
+          ]
+        }
+      },
+      {
         "type": "h2",
         "text": "Opening, comparing and scoring quotes"
       },
@@ -229,6 +362,65 @@
       {
         "type": "p",
         "text": "Hypothetical scoring example: price 60%, delivery time 20%, payment terms 10%, capability and track record 10%. Supplier X quotes about 2% below Y but delivers two weeks later than the schedule requires. With these weights Y may score higher – and, more importantly, the decision is explained by published criteria rather than instinct."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "scoring",
+          "kind": "matrix",
+          "title": "Scoring quotes against weighted criteria",
+          "caption": "The cheaper supplier does not always win: late delivery against the schedule can lower its total score, and the award is explained by published criteria.",
+          "alt": "Hypothetical competitive RFQ scoring table: price 60%, delivery time 20%, payment terms 10%, supply capability 10%; supplier X is about 2% cheaper but delivers two weeks later than supplier Y.",
+          "note": "Hypothetical example",
+          "corner": "Criterion",
+          "columns": [
+            "Weight",
+            "Supplier X",
+            "Supplier Y"
+          ],
+          "rows": [
+            {
+              "label": "Price",
+              "cells": [
+                "60%",
+                "About 2% lower",
+                "Slightly higher"
+              ]
+            },
+            {
+              "label": "Delivery time",
+              "cells": [
+                "20%",
+                "2 weeks late",
+                "On schedule"
+              ]
+            },
+            {
+              "label": "Payment terms",
+              "cells": [
+                "10%",
+                "Similar",
+                "Similar"
+              ]
+            },
+            {
+              "label": "Supply capability",
+              "cells": [
+                "10%",
+                "Similar",
+                "Similar"
+              ]
+            },
+            {
+              "label": "Outcome",
+              "cells": [
+                "100%",
+                "Lower score",
+                "May win"
+              ]
+            }
+          ]
+        }
       },
       {
         "type": "h3",

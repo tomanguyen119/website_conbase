@@ -24,6 +24,43 @@
         "text": "Dự toán là điểm khởi đầu của mọi con số trong dự án: giá dự thầu, ngân sách, kế hoạch mua hàng, gói thầu phụ. Một sai sót nhỏ trong dự toán có thể lan sang toàn bộ chuỗi quyết định phía sau. Chuẩn hóa công tác dự toán vì vậy là chuẩn hóa nền móng dữ liệu của doanh nghiệp."
       },
       {
+        "type": "figure",
+        "figure": {
+          "id": "chain",
+          "kind": "flow",
+          "title": "Chuỗi chuẩn hóa dự toán: từ định mức đến ngân sách",
+          "caption": "Mỗi mắt xích ghi rõ nguồn và phiên bản, nhờ đó đơn giá trong dự toán luôn truy được về định mức, bộ giá và người duyệt.",
+          "alt": "Sơ đồ quy trình chuẩn hóa thư viện dự toán: thư viện định mức, bộ giá, phân tích đơn giá, mẫu tổng hợp kinh phí, duyệt và khóa phiên bản, ngân sách theo WBS và mã chi phí.",
+          "steps": [
+            {
+              "label": "Thư viện định mức",
+              "detail": "Nguồn, văn bản, phiên bản, hiệu lực"
+            },
+            {
+              "label": "Bộ giá",
+              "detail": "Thứ tự ưu tiên nguồn giá"
+            },
+            {
+              "label": "Phân tích đơn giá",
+              "detail": "Hao phí × đơn giá tài nguyên"
+            },
+            {
+              "label": "Mẫu tổng hợp kinh phí",
+              "detail": "Có phiên bản, gắn văn bản áp dụng"
+            },
+            {
+              "label": "Duyệt và khóa",
+              "detail": "Người lập không tự duyệt"
+            },
+            {
+              "label": "Ngân sách WBS/CBS",
+              "detail": "Cơ sở so sánh chi phí thực tế"
+            }
+          ],
+          "highlight": 2
+        }
+      },
+      {
         "type": "h2",
         "text": "Thư viện định mức: nguồn là trên hết"
       },
@@ -46,6 +83,34 @@
       {
         "type": "p",
         "text": "Đơn giá công tác = tổng (hao phí × đơn giá tài nguyên) của vật liệu, nhân công, máy, có thể nhân hệ số điều chỉnh. Khi người lập sửa hao phí khác định mức, cần ghi lý do. Ô đơn giá được tính từ phân tích nên được khóa để tránh sửa tay làm mất tính nhất quán."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "unit-rate",
+          "kind": "compare",
+          "title": "Đơn giá nhập tay và đơn giá từ phân tích",
+          "caption": "Đơn giá tính từ phân tích hao phí và bộ giá trả lời được câu hỏi lấy từ đâu, khi nào, ai duyệt.",
+          "alt": "So sánh trong thư viện dự toán: đơn giá nhập tay không rõ nguồn với đơn giá được tính từ phân tích hao phí định mức và bộ giá, có ghi lý do khi sửa và được khóa.",
+          "left": {
+            "title": "Đơn giá nhập tay",
+            "items": [
+              "Gõ trực tiếp một con số",
+              "Không rõ hao phí lấy từ đâu",
+              "Sửa không để lại lý do",
+              "Dễ lệch với bảng phân tích"
+            ]
+          },
+          "right": {
+            "title": "Đơn giá từ phân tích",
+            "items": [
+              "Tính từ hao phí × giá tài nguyên",
+              "Ghi nguồn định mức và bộ giá",
+              "Sửa hao phí phải ghi lý do",
+              "Ô đơn giá được khóa"
+            ]
+          }
+        }
       },
       {
         "type": "h2",
@@ -96,6 +161,43 @@
         "text": "The estimate is the starting point of every number in a project: bid price, budget, purchasing plan and subcontract packages. A small error in the estimate can ripple through the whole chain of decisions that follow. Standardising estimating therefore means standardising the data foundation of the business."
       },
       {
+        "type": "figure",
+        "figure": {
+          "id": "chain",
+          "kind": "flow",
+          "title": "The estimating chain: from norms to budget",
+          "caption": "Every link records its source and version, so each unit rate can be traced back to its norm, price book and approver.",
+          "alt": "Process diagram of a standardised estimating library: norms library, price books, unit rate analysis, versioned cost summary template, approval and locking, budget by WBS and cost code.",
+          "steps": [
+            {
+              "label": "Norms library",
+              "detail": "Source, legal basis, version, validity"
+            },
+            {
+              "label": "Price books",
+              "detail": "Priority order of price sources"
+            },
+            {
+              "label": "Unit rate analysis",
+              "detail": "Consumption × resource price"
+            },
+            {
+              "label": "Cost summary template",
+              "detail": "Versioned, linked to the applicable rules"
+            },
+            {
+              "label": "Approve and lock",
+              "detail": "Authors never approve their own work"
+            },
+            {
+              "label": "WBS/CBS budget",
+              "detail": "Baseline for comparing actual cost"
+            }
+          ],
+          "highlight": 2
+        }
+      },
+      {
         "type": "h2",
         "text": "Norm libraries: the source comes first"
       },
@@ -118,6 +220,34 @@
       {
         "type": "p",
         "text": "Item unit rate = sum of (consumption × resource price) for materials, labour and equipment, optionally multiplied by adjustment factors. When the estimator changes a consumption that differs from the norm, the reason should be recorded. A unit-rate cell calculated from the analysis should be locked so manual edits cannot break consistency."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "unit-rate",
+          "kind": "compare",
+          "title": "Typed-in unit rates vs analysed unit rates",
+          "caption": "A rate calculated from consumption and price books can answer where it came from, when, and who approved it.",
+          "alt": "Comparison in an estimating library: typed-in unit rates with no source versus rates calculated from norm consumption and price books, with reasons for changes and locked cells.",
+          "left": {
+            "title": "Typed-in unit rate",
+            "items": [
+              "A number keyed in directly",
+              "Unknown consumption source",
+              "Changes leave no reason",
+              "Drifts from the analysis sheet"
+            ]
+          },
+          "right": {
+            "title": "Analysed unit rate",
+            "items": [
+              "Consumption × resource price",
+              "Norm and price book recorded",
+              "Changed consumption needs a reason",
+              "Unit rate cell is locked"
+            ]
+          }
+        }
       },
       {
         "type": "h2",

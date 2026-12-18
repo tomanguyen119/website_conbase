@@ -2,8 +2,16 @@
   "key": "ai-tender-contract-reading",
   "published": "2026-12-18",
   "cover": "aiAssistant",
-  "modules": ["ai", "bidding", "contracts"],
-  "related": ["bid-no-bid-decision", "change-order-management", "ai-in-construction-management"],
+  "modules": [
+    "ai",
+    "bidding",
+    "contracts"
+  ],
+  "related": [
+    "bid-no-bid-decision",
+    "change-order-management",
+    "ai-in-construction-management"
+  ],
   "vi": {
     "slug": "ai-doc-ho-so-thau-hop-dong",
     "title": "AI đọc hồ sơ thầu và hợp đồng xây dựng có trích dẫn nguồn",
@@ -47,6 +55,35 @@
         "text": "Bước thứ ba là kiểm tra tự động: nếu đoạn trích AI đưa ra không tồn tại trong văn bản gốc, đề xuất đó bị loại. Đây là hàng rào quan trọng chống lại việc AI “bịa” nội dung. Cuối cùng, chuyên viên dự thầu xem từng đề xuất, đối chiếu với trang gốc, rồi xác nhận hoặc bác bỏ."
       },
       {
+        "type": "figure",
+        "figure": {
+          "id": "review-process",
+          "kind": "flow",
+          "title": "Bốn bước AI đọc hồ sơ mời thầu an toàn",
+          "caption": "Bước kiểm tra tự động loại mọi đề xuất có trích dẫn không khớp văn bản gốc, trước khi chuyên viên xác nhận.",
+          "alt": "Quy trình bốn bước dùng AI đọc hồ sơ mời thầu: tách văn bản theo trang, AI đề xuất yêu cầu kèm trích dẫn, kiểm tra tự động trích dẫn, chuyên viên xác nhận.",
+          "highlight": 2,
+          "steps": [
+            {
+              "label": "Tách văn bản",
+              "detail": "PDF, Word, Excel theo từng trang"
+            },
+            {
+              "label": "AI đề xuất",
+              "detail": "Yêu cầu kèm tệp, trang, đoạn trích"
+            },
+            {
+              "label": "Kiểm tra tự động",
+              "detail": "Loại đề xuất có trích dẫn không khớp"
+            },
+            {
+              "label": "Người xác nhận",
+              "detail": "Đối chiếu trang gốc, duyệt hoặc bác bỏ"
+            }
+          ]
+        }
+      },
+      {
         "type": "p",
         "text": "Từ các yêu cầu đã xác nhận, nhóm dự thầu lập checklist hồ sơ và đánh giá mức đáp ứng: yêu cầu nào đã có tài liệu chứng minh, yêu cầu nào cần bổ sung, yêu cầu nào không đáp ứng được – thông tin đầu vào quan trọng cho quyết định Bid/No-Bid."
       },
@@ -84,6 +121,38 @@
       {
         "type": "p",
         "text": "Một nhà thầu nhận hồ sơ mời thầu khoảng 250 trang cho gói thầu xây dựng nhà xưởng. AI đề xuất 46 yêu cầu. Bước kiểm tra tự động loại 2 đề xuất vì đoạn trích không khớp văn bản gốc. Chuyên viên dự thầu rà soát 44 đề xuất còn lại: xác nhận 39, bác bỏ 5 vì trùng lặp hoặc diễn giải sai. Trong quá trình đối chiếu, chị phát hiện yêu cầu về một loại thiết bị nâng hạ cụ thể ở phụ lục mà nhóm trước đây thường bỏ qua."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "suggestion-funnel",
+          "kind": "bars",
+          "title": "Từ 46 đề xuất của AI đến 39 yêu cầu xác nhận",
+          "caption": "Trong ví dụ, kiểm tra tự động và chuyên viên cùng loại 7 đề xuất; chỉ 39 yêu cầu đã xác nhận đi vào checklist hồ sơ.",
+          "alt": "Biểu đồ cột ví dụ giả định khi AI đọc hồ sơ mời thầu: 46 đề xuất, 2 bị loại tự động, 5 bị chuyên viên bác bỏ, 39 yêu cầu được xác nhận.",
+          "note": "Ví dụ giả định",
+          "unit": "yêu cầu",
+          "items": [
+            {
+              "label": "AI đề xuất",
+              "value": 46,
+              "tone": "muted"
+            },
+            {
+              "label": "Loại tự động",
+              "value": 2
+            },
+            {
+              "label": "Chuyên viên bác bỏ",
+              "value": 5
+            },
+            {
+              "label": "Được xác nhận",
+              "value": 39,
+              "tone": "accent"
+            }
+          ]
+        }
       },
       {
         "type": "p",
@@ -178,6 +247,35 @@
         "text": "The third step is an automatic check: if the quote the AI provides does not exist in the source text, the proposal is dropped. This is an important barrier against AI inventing content. Finally, the bid specialist reviews each proposal against the source page and confirms or rejects it."
       },
       {
+        "type": "figure",
+        "figure": {
+          "id": "review-process",
+          "kind": "flow",
+          "title": "Four steps for safe AI tender reading",
+          "caption": "The automatic check drops any suggestion whose quote does not match the source text, before a specialist confirms.",
+          "alt": "Four-step process for AI tender document review: extract text by page, AI suggests requirements with citations, automatic citation check, specialist confirms.",
+          "highlight": 2,
+          "steps": [
+            {
+              "label": "Extract text",
+              "detail": "PDF, Word, Excel, page by page"
+            },
+            {
+              "label": "AI suggests",
+              "detail": "Requirements with file, page and quote"
+            },
+            {
+              "label": "Automatic check",
+              "detail": "Drop suggestions with unmatched quotes"
+            },
+            {
+              "label": "Human confirms",
+              "detail": "Check source page, accept or reject"
+            }
+          ]
+        }
+      },
+      {
         "type": "p",
         "text": "From the confirmed requirements, the bid team builds a submission checklist and assesses compliance: which requirements already have supporting documents, which need more work, and which cannot be met – key input for the bid/no-bid decision."
       },
@@ -215,6 +313,38 @@
       {
         "type": "p",
         "text": "A contractor receives a tender package of about 250 pages for a factory building. The AI proposes 46 requirements. The automatic check drops 2 because their quotes do not match the source. The bid specialist reviews the remaining 44: she confirms 39 and rejects 5 as duplicates or misinterpretations. While checking, she spots a requirement for a specific type of lifting equipment in an appendix that the team had often overlooked in the past."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "suggestion-funnel",
+          "kind": "bars",
+          "title": "From 46 AI suggestions to 39 confirmed requirements",
+          "caption": "In the example, the automatic check and the specialist removed 7 suggestions; only the 39 confirmed requirements went into the bid checklist.",
+          "alt": "Hypothetical bar chart of AI tender document review: 46 suggestions, 2 dropped automatically, 5 rejected by the specialist, 39 requirements confirmed.",
+          "note": "Hypothetical example",
+          "unit": "requirements",
+          "items": [
+            {
+              "label": "AI suggested",
+              "value": 46,
+              "tone": "muted"
+            },
+            {
+              "label": "Dropped automatically",
+              "value": 2
+            },
+            {
+              "label": "Rejected by specialist",
+              "value": 5
+            },
+            {
+              "label": "Confirmed",
+              "value": 39,
+              "tone": "accent"
+            }
+          ]
+        }
       },
       {
         "type": "p",

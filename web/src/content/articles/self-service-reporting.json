@@ -2,8 +2,14 @@
   "key": "self-service-reporting",
   "published": "2026-12-18",
   "cover": "studio",
-  "modules": ["reporting"],
-  "related": ["ceo-dashboard-kpis", "project-360-report", "excel-to-erp-migration"],
+  "modules": [
+    "reporting"
+  ],
+  "related": [
+    "ceo-dashboard-kpis",
+    "project-360-report",
+    "excel-to-erp-migration"
+  ],
   "vi": {
     "slug": "tu-xay-bao-cao-quan-tri",
     "title": "Báo cáo quản trị xây dựng tự phục vụ với lớp dữ liệu ngữ nghĩa",
@@ -35,6 +41,36 @@
         ]
       },
       {
+        "type": "figure",
+        "figure": {
+          "id": "excel-vs-semantic",
+          "kind": "compare",
+          "title": "Báo cáo Excel thủ công và lớp dữ liệu ngữ nghĩa",
+          "caption": "Vấn đề của báo cáo Excel nằm ở cấu trúc: dữ liệu, định nghĩa và trình bày bị trộn vào một file; lớp ngữ nghĩa tách chúng ra.",
+          "alt": "So sánh báo cáo quản trị xây dựng bằng Excel thủ công với báo cáo tự phục vụ dùng lớp dữ liệu ngữ nghĩa: dữ liệu cập nhật, chỉ số định nghĩa một lần, phân quyền theo dữ liệu, truy vết về chứng từ gốc.",
+          "left": {
+            "title": "File Excel thủ công",
+            "items": [
+              "Bản sao dữ liệu nhanh lỗi thời",
+              "Công thức rải rác trong ô",
+              "Mỗi phòng tính một kiểu",
+              "Gửi file là lộ toàn bộ giá vốn",
+              "Không truy vết về chứng từ gốc"
+            ]
+          },
+          "right": {
+            "title": "Lớp dữ liệu ngữ nghĩa",
+            "items": [
+              "Đọc từ nguồn dữ liệu đã kiểm soát",
+              "Chỉ số định nghĩa một lần, có phiên bản",
+              "Ai dùng cũng ra cùng một con số",
+              "Phân quyền ở tầng dữ liệu",
+              "Truy vết được nguồn gốc con số"
+            ]
+          }
+        }
+      },
+      {
         "type": "p",
         "text": "Những vấn đề này không do người làm báo cáo kém, mà do cấu trúc: dữ liệu, định nghĩa và trình bày bị trộn vào cùng một file."
       },
@@ -57,6 +93,34 @@
           "Chiều phân tích (dimension): các trục để cắt lát dữ liệu như dự án, chi nhánh, đối tác, vật tư, mã chi phí, WBS, thời gian.",
           "Chỉ số (measure): công thức được định nghĩa một lần, có phiên bản, ai dùng cũng ra cùng một kết quả."
         ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "semantic-stack",
+          "kind": "stack",
+          "title": "Các tầng của báo cáo tự phục vụ",
+          "caption": "Người dùng tự sắp xếp báo cáo ở tầng trên cùng, nhưng mọi con số đều đi qua cùng chỉ số, cùng chiều phân tích và cùng nguồn dữ liệu bên dưới.",
+          "alt": "Sơ đồ các tầng của báo cáo quản trị xây dựng tự phục vụ: báo cáo và dashboard của người dùng, chỉ số định nghĩa chung, chiều phân tích như dự án, WBS, nhà cung cấp, và nguồn dữ liệu nghiệp vụ chỉ đọc.",
+          "layers": [
+            {
+              "label": "Báo cáo & dashboard",
+              "detail": "Người dùng tự dựng bố cục, bộ lọc"
+            },
+            {
+              "label": "Chỉ số (measure)",
+              "detail": "Công thức định nghĩa một lần, có phiên bản"
+            },
+            {
+              "label": "Chiều phân tích",
+              "detail": "Dự án, WBS, mã chi phí, nhà cung cấp, tháng"
+            },
+            {
+              "label": "Nguồn dữ liệu",
+              "detail": "Tập dữ liệu nghiệp vụ đã kiểm soát, chỉ đọc"
+            }
+          ]
+        }
       },
       {
         "type": "p",
@@ -177,6 +241,36 @@
         ]
       },
       {
+        "type": "figure",
+        "figure": {
+          "id": "excel-vs-semantic",
+          "kind": "compare",
+          "title": "Manual Excel reports versus a semantic layer",
+          "caption": "The trouble with Excel reporting is structural: data, definitions and layout are mixed in one file; a semantic layer separates them.",
+          "alt": "Comparison of manual Excel construction management reporting with self-service reporting on a semantic layer: current data, KPIs defined once, permissions applied at data level and figures traceable to source documents.",
+          "left": {
+            "title": "Manual Excel files",
+            "items": [
+              "Snapshot copies that go stale",
+              "Formulas scattered across cells",
+              "Each department calculates differently",
+              "Sending a file exposes cost prices",
+              "No trace back to source documents"
+            ]
+          },
+          "right": {
+            "title": "Semantic layer",
+            "items": [
+              "Reads controlled data sources",
+              "KPIs defined once, versioned",
+              "Everyone gets the same number",
+              "Permissions applied at data level",
+              "Figures traceable to their source"
+            ]
+          }
+        }
+      },
+      {
         "type": "p",
         "text": "These problems are not due to poor report writers; they are structural – data, definitions and presentation are mixed in one file."
       },
@@ -199,6 +293,34 @@
           "Dimensions: the axes for slicing data, such as project, branch, partner, material, cost code, WBS and date.",
           "Measures: formulas defined once and versioned, so everyone who uses them gets the same result."
         ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "semantic-stack",
+          "kind": "stack",
+          "title": "The layers of self-service reporting",
+          "caption": "Users arrange reports freely at the top, but every figure passes through the same measures, dimensions and data sources below.",
+          "alt": "Layers of self-service construction management reporting: user reports and dashboards, shared measures, dimensions such as project, WBS and supplier, and controlled read-only business data sources.",
+          "layers": [
+            {
+              "label": "Reports & dashboards",
+              "detail": "Users build their own layout and filters"
+            },
+            {
+              "label": "Measures",
+              "detail": "Formulas defined once, with versions"
+            },
+            {
+              "label": "Dimensions",
+              "detail": "Project, WBS, cost code, supplier, month"
+            },
+            {
+              "label": "Data sources",
+              "detail": "Controlled, read-only business datasets"
+            }
+          ]
+        }
       },
       {
         "type": "p",

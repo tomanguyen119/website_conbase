@@ -2,8 +2,15 @@
   "key": "budget-revision-control",
   "published": "2026-12-18",
   "cover": "profitability",
-  "modules": ["cost", "estimation"],
-  "related": ["estimate-cost-summary", "change-order-management", "commitment-cost"],
+  "modules": [
+    "cost",
+    "estimation"
+  ],
+  "related": [
+    "estimate-cost-summary",
+    "change-order-management",
+    "commitment-cost"
+  ],
   "vi": {
     "slug": "quan-ly-ngan-sach-du-an-xay-dung",
     "title": "Ngân sách dự án xây dựng: lập từ dự toán, quản lý gốc và điều chỉnh",
@@ -12,48 +19,193 @@
     "author": "Đội ngũ ConBase",
     "readingMinutes": 6,
     "body": [
-      { "type": "p", "text": "Ngân sách dự án xây dựng là mức chi phí doanh nghiệp cho phép mình tiêu để hoàn thành công trình và vẫn đạt lợi nhuận mục tiêu. Nhiều nhà thầu có dự toán rất chi tiết khi đấu thầu, nhưng sau khi trúng thầu lại không chuyển dự toán đó thành một ngân sách được duyệt, có phiên bản, có người chịu trách nhiệm – nên khi chi phí đi lệch, không ai biết đang lệch so với con số nào." },
-      { "type": "p", "text": "Bài viết này hướng dẫn cách lập ngân sách từ dự toán nội bộ, vì sao phải giữ ngân sách gốc, khi nào được phép điều chỉnh và quy trình điều chỉnh có kiểm soát, cùng cách phân kỳ ngân sách theo thời gian để phục vụ dự báo dòng tiền." },
-      { "type": "h2", "text": "Dự toán và ngân sách khác nhau thế nào" },
-      { "type": "p", "text": "Dự toán hợp đồng là giá trị nhà thầu bán cho chủ đầu tư, bao gồm chi phí trực tiếp, chi phí gián tiếp, lợi nhuận và thuế theo cách tổng hợp kinh phí đã thống nhất. Ngân sách là giá vốn mục tiêu mà nhà thầu tự đặt ra để thực hiện hợp đồng đó. Khoảng cách giữa hai con số chính là lãi kế hoạch của công trình." },
-      { "type": "p", "text": "Vì vậy ngân sách thường được lập từ dự toán nội bộ (còn gọi là dự toán thi công hay dự toán giao khoán), không phải từ dự toán hợp đồng. Dự toán nội bộ dùng định mức, đơn giá và biện pháp thi công thực tế của doanh nghiệp: giá thép theo hợp đồng nguyên tắc với nhà cung cấp, đơn giá giao khoán đã thỏa thuận với tổ đội, máy của công ty hay máy thuê." },
-      { "type": "h2", "text": "Các bước lập ngân sách từ dự toán nội bộ" },
-      { "type": "ol", "items": [
-        "Chốt dự toán nội bộ: rà soát khối lượng theo bản vẽ thi công, cập nhật đơn giá thực tế, duyệt và khóa phiên bản dùng làm căn cứ.",
-        "Gắn mỗi dòng dự toán với hạng mục WBS và mã chi phí, để ngân sách được tổ chức theo ma trận hạng mục × loại chi phí.",
-        "Bổ sung các khoản ngoài dự toán: chi phí ban chỉ huy, lán trại, bảo hiểm, chi phí bảo hành dự kiến, chi phí tài chính nếu muốn theo dõi.",
-        "Xác định dự phòng: tách riêng một dòng dự phòng ở cấp dự án, không “giấu” dự phòng vào đơn giá từng hạng mục.",
-        "So sánh với giá trị hợp đồng để xác định lãi kế hoạch; nếu lãi thấp hơn mức chấp nhận, rà soát lại biện pháp và giá mua trước khi duyệt.",
-        "Phân kỳ theo tháng dựa trên tiến độ thi công dự kiến.",
-        "Phê duyệt và khóa thành ngân sách gốc."
-      ] },
-      { "type": "h3", "text": "Ví dụ giả định" },
-      { "type": "p", "text": "Một gói thầu nhà xưởng có giá trị hợp đồng trước thuế 48 tỷ đồng. Dự toán nội bộ chi phí trực tiếp là 39,5 tỷ; chi phí chung công trường và ban chỉ huy 2,6 tỷ; dự phòng 1,2 tỷ. Ngân sách gốc là 43,3 tỷ, lãi kế hoạch khoảng 4,7 tỷ (gần 10% giá trị hợp đồng). Mọi báo cáo chi phí về sau đều đo so với con số 43,3 tỷ này và cơ cấu chi tiết của nó." },
-      { "type": "h2", "text": "Ngân sách gốc: vì sao phải giữ nguyên" },
-      { "type": "p", "text": "Ngân sách gốc là đường cơ sở. Nếu mỗi khi chi phí vượt, người ta sửa thẳng vào ngân sách cho “khớp”, thì báo cáo luôn đẹp nhưng không ai biết dự án đã trượt bao xa so với cam kết ban đầu với ban giám đốc. Vì vậy ngân sách gốc phải được khóa sau khi duyệt, và mọi thay đổi được thực hiện trên phiên bản điều chỉnh, lưu lại lý do, người đề xuất, người duyệt và thời điểm." },
-      { "type": "p", "text": "Khi đó báo cáo có thể trình bày ba con số cạnh nhau: ngân sách gốc, ngân sách hiện hành (sau điều chỉnh) và dự báo chi phí hoàn thành. Chênh lệch giữa gốc và hiện hành cho biết phạm vi đã thay đổi bao nhiêu; chênh lệch giữa hiện hành và dự báo cho biết hiệu quả thi công đang tốt hay xấu." },
-      { "type": "quote", "text": "Ngân sách được sửa để khớp với chi phí thực tế thì không còn là công cụ kiểm soát, mà chỉ là một bản ghi chép." },
-      { "type": "h2", "text": "Khi nào được điều chỉnh ngân sách và quy trình kiểm soát" },
-      { "type": "p", "text": "Không phải mọi khoản vượt đều là lý do điều chỉnh ngân sách. Các lý do thường được chấp nhận gồm:" },
-      { "type": "ul", "items": [
-        "Phát sinh khối lượng hoặc thay đổi thiết kế đã được chủ đầu tư chấp thuận và ký phụ lục hợp đồng – doanh thu và ngân sách cùng tăng.",
-        "Thay đổi biện pháp thi công được phê duyệt, ví dụ chuyển từ cốp pha gỗ sang cốp pha nhôm.",
-        "Điều chỉnh giá theo điều khoản hợp đồng khi giá vật liệu biến động.",
-        "Chuyển dự phòng sang hạng mục cụ thể khi rủi ro đã dự liệu thực sự xảy ra.",
-        "Điều chuyển giữa các hạng mục mà tổng ngân sách không đổi."
-      ] },
-      { "type": "p", "text": "Ngược lại, năng suất thấp, hao hụt vật tư vượt định mức hay mua giá cao không phải là lý do để tăng ngân sách; đó là chênh lệch cần giải trình và phản ánh vào dự báo. Quy trình điều chỉnh nên gồm: đề xuất có lý do và chứng từ kèm theo, đánh giá tác động lên lãi kế hoạch, phê duyệt theo ngưỡng giá trị, rồi tạo phiên bản ngân sách mới thay vì sửa đè." },
-      { "type": "h2", "text": "Phân kỳ ngân sách và theo dõi định kỳ" },
-      { "type": "p", "text": "Ngân sách tổng chỉ cho biết dự án được phép tiêu bao nhiêu; ngân sách phân kỳ theo tháng cho biết đến thời điểm này lẽ ra đã tiêu bao nhiêu. Khi phân kỳ theo tiến độ, doanh nghiệp so sánh được chi phí kế hoạch lũy kế với chi phí thực tế và giá trị khối lượng đã hoàn thành, đồng thời có đầu vào cho kế hoạch dòng tiền. Họp rà soát ngân sách hằng tháng nên tập trung vào các hạng mục có chênh lệch lớn, cam kết sắp vượt và dự báo thay đổi so với tháng trước." },
-      { "type": "h2", "text": "ConBase hỗ trợ quản lý ngân sách dự án như thế nào" },
-      { "type": "p", "text": "ConBase Construction ERP cho phép lập ngân sách trực tiếp từ dự toán, quản lý phiên bản ngân sách gốc và điều chỉnh, tổ chức theo ma trận WBS × mã chi phí, phân kỳ theo tháng và nhập, xuất Excel. Ở phía dự toán, hệ thống hỗ trợ lập dự toán nội bộ từ hợp đồng và tính lãi kế hoạch (so sánh trên chi phí trực tiếp), so sánh các phiên bản dự toán theo hạng mục và thành phần chi phí, cùng quy trình duyệt dự toán trong đó người nộp không tự duyệt và nội dung đã duyệt được khóa. Phát sinh hợp đồng được quản lý và chuyển thành phụ lục." },
-      { "type": "p", "text": "Báo cáo kiểm soát chi phí đặt ngân sách, cam kết, thực tế và dự báo cạnh nhau, và doanh nghiệp có thể bật cảnh báo hoặc chặn khi cam kết vượt ngân sách. Hệ thống không tự điều chỉnh ngân sách; quyết định vẫn thuộc về người có thẩm quyền. Nếu muốn xem quy trình này trên dữ liệu mẫu, doanh nghiệp có thể đăng ký demo với đội ngũ ConBase." }
+      {
+        "type": "p",
+        "text": "Ngân sách dự án xây dựng là mức chi phí doanh nghiệp cho phép mình tiêu để hoàn thành công trình và vẫn đạt lợi nhuận mục tiêu. Nhiều nhà thầu có dự toán rất chi tiết khi đấu thầu, nhưng sau khi trúng thầu lại không chuyển dự toán đó thành một ngân sách được duyệt, có phiên bản, có người chịu trách nhiệm – nên khi chi phí đi lệch, không ai biết đang lệch so với con số nào."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này hướng dẫn cách lập ngân sách từ dự toán nội bộ, vì sao phải giữ ngân sách gốc, khi nào được phép điều chỉnh và quy trình điều chỉnh có kiểm soát, cùng cách phân kỳ ngân sách theo thời gian để phục vụ dự báo dòng tiền."
+      },
+      {
+        "type": "h2",
+        "text": "Dự toán và ngân sách khác nhau thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Dự toán hợp đồng là giá trị nhà thầu bán cho chủ đầu tư, bao gồm chi phí trực tiếp, chi phí gián tiếp, lợi nhuận và thuế theo cách tổng hợp kinh phí đã thống nhất. Ngân sách là giá vốn mục tiêu mà nhà thầu tự đặt ra để thực hiện hợp đồng đó. Khoảng cách giữa hai con số chính là lãi kế hoạch của công trình."
+      },
+      {
+        "type": "p",
+        "text": "Vì vậy ngân sách thường được lập từ dự toán nội bộ (còn gọi là dự toán thi công hay dự toán giao khoán), không phải từ dự toán hợp đồng. Dự toán nội bộ dùng định mức, đơn giá và biện pháp thi công thực tế của doanh nghiệp: giá thép theo hợp đồng nguyên tắc với nhà cung cấp, đơn giá giao khoán đã thỏa thuận với tổ đội, máy của công ty hay máy thuê."
+      },
+      {
+        "type": "h2",
+        "text": "Các bước lập ngân sách từ dự toán nội bộ"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Chốt dự toán nội bộ: rà soát khối lượng theo bản vẽ thi công, cập nhật đơn giá thực tế, duyệt và khóa phiên bản dùng làm căn cứ.",
+          "Gắn mỗi dòng dự toán với hạng mục WBS và mã chi phí, để ngân sách được tổ chức theo ma trận hạng mục × loại chi phí.",
+          "Bổ sung các khoản ngoài dự toán: chi phí ban chỉ huy, lán trại, bảo hiểm, chi phí bảo hành dự kiến, chi phí tài chính nếu muốn theo dõi.",
+          "Xác định dự phòng: tách riêng một dòng dự phòng ở cấp dự án, không “giấu” dự phòng vào đơn giá từng hạng mục.",
+          "So sánh với giá trị hợp đồng để xác định lãi kế hoạch; nếu lãi thấp hơn mức chấp nhận, rà soát lại biện pháp và giá mua trước khi duyệt.",
+          "Phân kỳ theo tháng dựa trên tiến độ thi công dự kiến.",
+          "Phê duyệt và khóa thành ngân sách gốc."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Ví dụ giả định"
+      },
+      {
+        "type": "p",
+        "text": "Một gói thầu nhà xưởng có giá trị hợp đồng trước thuế 48 tỷ đồng. Dự toán nội bộ chi phí trực tiếp là 39,5 tỷ; chi phí chung công trường và ban chỉ huy 2,6 tỷ; dự phòng 1,2 tỷ. Ngân sách gốc là 43,3 tỷ, lãi kế hoạch khoảng 4,7 tỷ (gần 10% giá trị hợp đồng). Mọi báo cáo chi phí về sau đều đo so với con số 43,3 tỷ này và cơ cấu chi tiết của nó."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "baseline-build-up",
+          "kind": "bars",
+          "title": "Từ giá trị hợp đồng đến ngân sách gốc",
+          "caption": "Ngân sách gốc 43,3 tỷ gồm chi phí trực tiếp, chi phí chung và dự phòng tách riêng; mọi báo cáo sau đều đo so với con số này.",
+          "alt": "Biểu đồ cột ví dụ giả định lập ngân sách dự án xây dựng: hợp đồng 48 tỷ, chi phí trực tiếp 39,5 tỷ, chi phí chung 2,6 tỷ, dự phòng 1,2 tỷ, ngân sách gốc 43,3 tỷ, lãi 4,7 tỷ.",
+          "note": "Ví dụ giả định",
+          "unit": "tỷ đ",
+          "items": [
+            {
+              "label": "Giá trị hợp đồng",
+              "value": 48,
+              "tone": "muted"
+            },
+            {
+              "label": "Chi phí trực tiếp",
+              "value": 39.5
+            },
+            {
+              "label": "Chi phí chung, ban chỉ huy",
+              "value": 2.6
+            },
+            {
+              "label": "Dự phòng",
+              "value": 1.2
+            },
+            {
+              "label": "Ngân sách gốc",
+              "value": 43.3,
+              "tone": "accent"
+            },
+            {
+              "label": "Lãi kế hoạch",
+              "value": 4.7
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Ngân sách gốc: vì sao phải giữ nguyên"
+      },
+      {
+        "type": "p",
+        "text": "Ngân sách gốc là đường cơ sở. Nếu mỗi khi chi phí vượt, người ta sửa thẳng vào ngân sách cho “khớp”, thì báo cáo luôn đẹp nhưng không ai biết dự án đã trượt bao xa so với cam kết ban đầu với ban giám đốc. Vì vậy ngân sách gốc phải được khóa sau khi duyệt, và mọi thay đổi được thực hiện trên phiên bản điều chỉnh, lưu lại lý do, người đề xuất, người duyệt và thời điểm."
+      },
+      {
+        "type": "p",
+        "text": "Khi đó báo cáo có thể trình bày ba con số cạnh nhau: ngân sách gốc, ngân sách hiện hành (sau điều chỉnh) và dự báo chi phí hoàn thành. Chênh lệch giữa gốc và hiện hành cho biết phạm vi đã thay đổi bao nhiêu; chênh lệch giữa hiện hành và dự báo cho biết hiệu quả thi công đang tốt hay xấu."
+      },
+      {
+        "type": "quote",
+        "text": "Ngân sách được sửa để khớp với chi phí thực tế thì không còn là công cụ kiểm soát, mà chỉ là một bản ghi chép."
+      },
+      {
+        "type": "h2",
+        "text": "Khi nào được điều chỉnh ngân sách và quy trình kiểm soát"
+      },
+      {
+        "type": "p",
+        "text": "Không phải mọi khoản vượt đều là lý do điều chỉnh ngân sách. Các lý do thường được chấp nhận gồm:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Phát sinh khối lượng hoặc thay đổi thiết kế đã được chủ đầu tư chấp thuận và ký phụ lục hợp đồng – doanh thu và ngân sách cùng tăng.",
+          "Thay đổi biện pháp thi công được phê duyệt, ví dụ chuyển từ cốp pha gỗ sang cốp pha nhôm.",
+          "Điều chỉnh giá theo điều khoản hợp đồng khi giá vật liệu biến động.",
+          "Chuyển dự phòng sang hạng mục cụ thể khi rủi ro đã dự liệu thực sự xảy ra.",
+          "Điều chuyển giữa các hạng mục mà tổng ngân sách không đổi."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Ngược lại, năng suất thấp, hao hụt vật tư vượt định mức hay mua giá cao không phải là lý do để tăng ngân sách; đó là chênh lệch cần giải trình và phản ánh vào dự báo. Quy trình điều chỉnh nên gồm: đề xuất có lý do và chứng từ kèm theo, đánh giá tác động lên lãi kế hoạch, phê duyệt theo ngưỡng giá trị, rồi tạo phiên bản ngân sách mới thay vì sửa đè."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "revision-reasons",
+          "kind": "compare",
+          "title": "Lý do nào được điều chỉnh ngân sách?",
+          "caption": "Chỉ thay đổi phạm vi, biện pháp hoặc giá đã được duyệt mới làm thay đổi ngân sách; kém hiệu quả thi công phải được giải trình.",
+          "alt": "So sánh lý do không được và được điều chỉnh ngân sách dự án: năng suất thấp, hao hụt, mua giá cao với phát sinh đã ký phụ lục, đổi biện pháp, điều chỉnh giá, dùng dự phòng.",
+          "left": {
+            "title": "Không phải lý do điều chỉnh",
+            "items": [
+              "Năng suất thi công thấp",
+              "Hao hụt vật tư vượt định mức",
+              "Mua giá cao hơn kế hoạch"
+            ]
+          },
+          "right": {
+            "title": "Lý do điều chỉnh hợp lệ",
+            "items": [
+              "Phát sinh đã ký phụ lục hợp đồng",
+              "Đổi biện pháp thi công được duyệt",
+              "Điều chỉnh giá theo điều khoản hợp đồng",
+              "Chuyển dự phòng khi rủi ro xảy ra"
+            ]
+          }
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Phân kỳ ngân sách và theo dõi định kỳ"
+      },
+      {
+        "type": "p",
+        "text": "Ngân sách tổng chỉ cho biết dự án được phép tiêu bao nhiêu; ngân sách phân kỳ theo tháng cho biết đến thời điểm này lẽ ra đã tiêu bao nhiêu. Khi phân kỳ theo tiến độ, doanh nghiệp so sánh được chi phí kế hoạch lũy kế với chi phí thực tế và giá trị khối lượng đã hoàn thành, đồng thời có đầu vào cho kế hoạch dòng tiền. Họp rà soát ngân sách hằng tháng nên tập trung vào các hạng mục có chênh lệch lớn, cam kết sắp vượt và dự báo thay đổi so với tháng trước."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ quản lý ngân sách dự án như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP cho phép lập ngân sách trực tiếp từ dự toán, quản lý phiên bản ngân sách gốc và điều chỉnh, tổ chức theo ma trận WBS × mã chi phí, phân kỳ theo tháng và nhập, xuất Excel. Ở phía dự toán, hệ thống hỗ trợ lập dự toán nội bộ từ hợp đồng và tính lãi kế hoạch (so sánh trên chi phí trực tiếp), so sánh các phiên bản dự toán theo hạng mục và thành phần chi phí, cùng quy trình duyệt dự toán trong đó người nộp không tự duyệt và nội dung đã duyệt được khóa. Phát sinh hợp đồng được quản lý và chuyển thành phụ lục."
+      },
+      {
+        "type": "p",
+        "text": "Báo cáo kiểm soát chi phí đặt ngân sách, cam kết, thực tế và dự báo cạnh nhau, và doanh nghiệp có thể bật cảnh báo hoặc chặn khi cam kết vượt ngân sách. Hệ thống không tự điều chỉnh ngân sách; quyết định vẫn thuộc về người có thẩm quyền. Nếu muốn xem quy trình này trên dữ liệu mẫu, doanh nghiệp có thể đăng ký demo với đội ngũ ConBase."
+      }
     ],
     "faq": [
-      { "q": "Ngân sách dự án xây dựng nên lập từ dự toán nào?", "a": "Nên lập từ dự toán nội bộ (dự toán thi công) dùng định mức, đơn giá và biện pháp thực tế của doanh nghiệp, không phải từ dự toán hợp đồng vốn đã bao gồm lợi nhuận và thuế." },
-      { "q": "Ngân sách gốc có được sửa không?", "a": "Không nên sửa trực tiếp. Ngân sách gốc được khóa làm đường cơ sở; mọi thay đổi được thực hiện trên phiên bản điều chỉnh có lý do và người duyệt." },
-      { "q": "Chi phí vượt do năng suất thấp có được tăng ngân sách không?", "a": "Thường là không. Đó là chênh lệch hiệu quả cần giải trình và đưa vào dự báo; ngân sách chỉ nên điều chỉnh khi phạm vi, thiết kế hoặc điều kiện hợp đồng thay đổi được phê duyệt." },
-      { "q": "Dự phòng nên đặt ở đâu trong ngân sách?", "a": "Nên tách thành một dòng riêng ở cấp dự án và chỉ chuyển sang hạng mục cụ thể khi rủi ro xảy ra, có phê duyệt, thay vì cộng ngầm vào đơn giá từng hạng mục." }
+      {
+        "q": "Ngân sách dự án xây dựng nên lập từ dự toán nào?",
+        "a": "Nên lập từ dự toán nội bộ (dự toán thi công) dùng định mức, đơn giá và biện pháp thực tế của doanh nghiệp, không phải từ dự toán hợp đồng vốn đã bao gồm lợi nhuận và thuế."
+      },
+      {
+        "q": "Ngân sách gốc có được sửa không?",
+        "a": "Không nên sửa trực tiếp. Ngân sách gốc được khóa làm đường cơ sở; mọi thay đổi được thực hiện trên phiên bản điều chỉnh có lý do và người duyệt."
+      },
+      {
+        "q": "Chi phí vượt do năng suất thấp có được tăng ngân sách không?",
+        "a": "Thường là không. Đó là chênh lệch hiệu quả cần giải trình và đưa vào dự báo; ngân sách chỉ nên điều chỉnh khi phạm vi, thiết kế hoặc điều kiện hợp đồng thay đổi được phê duyệt."
+      },
+      {
+        "q": "Dự phòng nên đặt ở đâu trong ngân sách?",
+        "a": "Nên tách thành một dòng riêng ở cấp dự án và chỉ chuyển sang hạng mục cụ thể khi rủi ro xảy ra, có phê duyệt, thay vì cộng ngầm vào đơn giá từng hạng mục."
+      }
     ]
   },
   "en": {
@@ -64,48 +216,193 @@
     "author": "ConBase team",
     "readingMinutes": 4,
     "body": [
-      { "type": "p", "text": "A construction project budget is the level of cost a contractor allows itself to spend to complete the works and still reach its target margin. Many contractors produce detailed estimates at tender, yet after winning they never turn that estimate into an approved, versioned budget with a named owner – so when costs drift, nobody knows which figure they are drifting from." },
-      { "type": "p", "text": "This article covers how to build the budget from the internal estimate, why the original budget must be preserved, when revisions are legitimate and how to control them, and how to phase the budget over time to support cash flow forecasting." },
-      { "type": "h2", "text": "How an estimate differs from a budget" },
-      { "type": "p", "text": "The contract estimate is the value the contractor sells to the client, including direct cost, indirect cost, profit and tax according to the agreed cost summary. The budget is the target cost the contractor sets itself to deliver that contract. The gap between the two is the project’s planned margin." },
-      { "type": "p", "text": "The budget is therefore usually built from the internal estimate (sometimes called the construction or package estimate), not the contract estimate. The internal estimate uses the company’s real norms, rates and methods: rebar prices under the supplier framework agreement, labour package rates agreed with crews, company plant versus hired plant." },
-      { "type": "h2", "text": "Steps to build a budget from the internal estimate" },
-      { "type": "ol", "items": [
-        "Finalise the internal estimate: check quantities against construction drawings, update real rates, then approve and lock the version used as the basis.",
-        "Link each estimate line to a WBS item and a cost code so the budget is organised as a package × cost type matrix.",
-        "Add items outside the estimate: site management, temporary facilities, insurance, expected defects cost, finance cost if you wish to track it.",
-        "Set contingency: keep a separate project-level contingency line rather than hiding it inside package rates.",
-        "Compare with the contract value to establish planned margin; if it is below the acceptable level, revisit methods and purchase prices before approval.",
-        "Phase it monthly according to the planned construction schedule.",
-        "Approve and lock it as the original budget."
-      ] },
-      { "type": "h3", "text": "Hypothetical example" },
-      { "type": "p", "text": "A factory package has a contract value of VND 48 billion before tax. The internal estimate of direct cost is 39.5 billion; site overheads and management 2.6 billion; contingency 1.2 billion. The original budget is 43.3 billion and the planned margin about 4.7 billion (just under 10% of contract value). Every later cost report is measured against this 43.3 billion and its detailed breakdown." },
-      { "type": "h2", "text": "The original budget: why it must stay untouched" },
-      { "type": "p", "text": "The original budget is the baseline. If every overrun is “fixed” by editing the budget to match, reports always look fine but nobody knows how far the project has slipped from what was promised to management. The original budget should therefore be locked once approved, and every change made in a revised version that records the reason, the proposer, the approver and the date." },
-      { "type": "p", "text": "Reports can then show three figures side by side: original budget, current (revised) budget and estimate at completion. The gap between original and current shows how much the scope has changed; the gap between current and forecast shows whether delivery performance is good or poor." },
-      { "type": "quote", "text": "A budget edited to match actual cost is no longer a control tool – it is just a record." },
-      { "type": "h2", "text": "When a budget may be revised, and how to control it" },
-      { "type": "p", "text": "Not every overrun justifies a budget revision. Commonly accepted reasons include:" },
-      { "type": "ul", "items": [
-        "Additional quantities or design changes approved by the client and documented in a contract appendix – revenue and budget rise together.",
-        "An approved change in construction method, such as switching from timber to aluminium formwork.",
-        "Price adjustment under contract terms when material prices move.",
-        "Releasing contingency to a specific package when an anticipated risk actually occurs.",
-        "Transfers between packages with no change to the total budget."
-      ] },
-      { "type": "p", "text": "By contrast, low productivity, material wastage above norms or buying at high prices are not reasons to increase the budget; they are variances to be explained and reflected in the forecast. A revision process should include a justified proposal with supporting documents, an assessment of impact on planned margin, approval by value threshold, and a new budget version rather than an overwrite." },
-      { "type": "h2", "text": "Phasing the budget and reviewing it regularly" },
-      { "type": "p", "text": "A total budget only says how much the project may spend; a monthly phased budget says how much should have been spent by now. Phasing by schedule lets the company compare cumulative planned cost with actual cost and the value of work done, and feeds the cash flow plan. Monthly budget reviews should focus on packages with large variances, commitments about to exceed budget, and forecasts that have moved since last month." },
-      { "type": "h2", "text": "How ConBase supports project budget management" },
-      { "type": "p", "text": "ConBase Construction ERP lets you create a budget directly from an estimate, manage original and revised budget versions on a WBS × cost code matrix, phase it monthly, and import or export it with Excel. On the estimating side, the system supports building an internal estimate from the contract and calculating planned margin (compared on direct cost), comparing estimate versions by section and cost element, and an estimate approval workflow in which the submitter cannot approve and approved content is locked. Contract variations are managed and turned into appendices." },
-      { "type": "p", "text": "The cost control report shows budget, committed, actual and forecast side by side, and companies can switch on a warning or a block when commitments exceed budget. The system never revises budgets by itself; the decision stays with authorised people. To see this process on sample data, you can request a demo from the ConBase team." }
+      {
+        "type": "p",
+        "text": "A construction project budget is the level of cost a contractor allows itself to spend to complete the works and still reach its target margin. Many contractors produce detailed estimates at tender, yet after winning they never turn that estimate into an approved, versioned budget with a named owner – so when costs drift, nobody knows which figure they are drifting from."
+      },
+      {
+        "type": "p",
+        "text": "This article covers how to build the budget from the internal estimate, why the original budget must be preserved, when revisions are legitimate and how to control them, and how to phase the budget over time to support cash flow forecasting."
+      },
+      {
+        "type": "h2",
+        "text": "How an estimate differs from a budget"
+      },
+      {
+        "type": "p",
+        "text": "The contract estimate is the value the contractor sells to the client, including direct cost, indirect cost, profit and tax according to the agreed cost summary. The budget is the target cost the contractor sets itself to deliver that contract. The gap between the two is the project’s planned margin."
+      },
+      {
+        "type": "p",
+        "text": "The budget is therefore usually built from the internal estimate (sometimes called the construction or package estimate), not the contract estimate. The internal estimate uses the company’s real norms, rates and methods: rebar prices under the supplier framework agreement, labour package rates agreed with crews, company plant versus hired plant."
+      },
+      {
+        "type": "h2",
+        "text": "Steps to build a budget from the internal estimate"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Finalise the internal estimate: check quantities against construction drawings, update real rates, then approve and lock the version used as the basis.",
+          "Link each estimate line to a WBS item and a cost code so the budget is organised as a package × cost type matrix.",
+          "Add items outside the estimate: site management, temporary facilities, insurance, expected defects cost, finance cost if you wish to track it.",
+          "Set contingency: keep a separate project-level contingency line rather than hiding it inside package rates.",
+          "Compare with the contract value to establish planned margin; if it is below the acceptable level, revisit methods and purchase prices before approval.",
+          "Phase it monthly according to the planned construction schedule.",
+          "Approve and lock it as the original budget."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Hypothetical example"
+      },
+      {
+        "type": "p",
+        "text": "A factory package has a contract value of VND 48 billion before tax. The internal estimate of direct cost is 39.5 billion; site overheads and management 2.6 billion; contingency 1.2 billion. The original budget is 43.3 billion and the planned margin about 4.7 billion (just under 10% of contract value). Every later cost report is measured against this 43.3 billion and its detailed breakdown."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "baseline-build-up",
+          "kind": "bars",
+          "title": "From contract value to baseline budget",
+          "caption": "The 43.3 billion baseline combines direct cost, site overheads and a separate contingency; every later report is measured against it.",
+          "alt": "Hypothetical bar chart of a construction project budget: contract 48 billion, direct cost 39.5, site overheads 2.6, contingency 1.2, baseline budget 43.3, planned margin 4.7 billion VND.",
+          "note": "Hypothetical example",
+          "unit": "billion VND",
+          "items": [
+            {
+              "label": "Contract value",
+              "value": 48,
+              "tone": "muted"
+            },
+            {
+              "label": "Direct cost",
+              "value": 39.5
+            },
+            {
+              "label": "Site overheads",
+              "value": 2.6
+            },
+            {
+              "label": "Contingency",
+              "value": 1.2
+            },
+            {
+              "label": "Baseline budget",
+              "value": 43.3,
+              "tone": "accent"
+            },
+            {
+              "label": "Planned margin",
+              "value": 4.7
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "The original budget: why it must stay untouched"
+      },
+      {
+        "type": "p",
+        "text": "The original budget is the baseline. If every overrun is “fixed” by editing the budget to match, reports always look fine but nobody knows how far the project has slipped from what was promised to management. The original budget should therefore be locked once approved, and every change made in a revised version that records the reason, the proposer, the approver and the date."
+      },
+      {
+        "type": "p",
+        "text": "Reports can then show three figures side by side: original budget, current (revised) budget and estimate at completion. The gap between original and current shows how much the scope has changed; the gap between current and forecast shows whether delivery performance is good or poor."
+      },
+      {
+        "type": "quote",
+        "text": "A budget edited to match actual cost is no longer a control tool – it is just a record."
+      },
+      {
+        "type": "h2",
+        "text": "When a budget may be revised, and how to control it"
+      },
+      {
+        "type": "p",
+        "text": "Not every overrun justifies a budget revision. Commonly accepted reasons include:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Additional quantities or design changes approved by the client and documented in a contract appendix – revenue and budget rise together.",
+          "An approved change in construction method, such as switching from timber to aluminium formwork.",
+          "Price adjustment under contract terms when material prices move.",
+          "Releasing contingency to a specific package when an anticipated risk actually occurs.",
+          "Transfers between packages with no change to the total budget."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "By contrast, low productivity, material wastage above norms or buying at high prices are not reasons to increase the budget; they are variances to be explained and reflected in the forecast. A revision process should include a justified proposal with supporting documents, an assessment of impact on planned margin, approval by value threshold, and a new budget version rather than an overwrite."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "revision-reasons",
+          "kind": "compare",
+          "title": "Which reasons justify a budget revision?",
+          "caption": "Only approved changes in scope, method or price change the budget; poor site performance must be explained instead.",
+          "alt": "Comparison of reasons that do not and do justify a project budget revision: low productivity, waste, overpaying versus signed variations, approved method change, price adjustment, contingency use.",
+          "left": {
+            "title": "Not a reason to revise",
+            "items": [
+              "Low site productivity",
+              "Material waste above norm",
+              "Buying above planned prices"
+            ]
+          },
+          "right": {
+            "title": "Valid revision reasons",
+            "items": [
+              "Variation signed as a contract appendix",
+              "Approved change of construction method",
+              "Price adjustment under the contract",
+              "Contingency drawn when a risk occurs"
+            ]
+          }
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Phasing the budget and reviewing it regularly"
+      },
+      {
+        "type": "p",
+        "text": "A total budget only says how much the project may spend; a monthly phased budget says how much should have been spent by now. Phasing by schedule lets the company compare cumulative planned cost with actual cost and the value of work done, and feeds the cash flow plan. Monthly budget reviews should focus on packages with large variances, commitments about to exceed budget, and forecasts that have moved since last month."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports project budget management"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP lets you create a budget directly from an estimate, manage original and revised budget versions on a WBS × cost code matrix, phase it monthly, and import or export it with Excel. On the estimating side, the system supports building an internal estimate from the contract and calculating planned margin (compared on direct cost), comparing estimate versions by section and cost element, and an estimate approval workflow in which the submitter cannot approve and approved content is locked. Contract variations are managed and turned into appendices."
+      },
+      {
+        "type": "p",
+        "text": "The cost control report shows budget, committed, actual and forecast side by side, and companies can switch on a warning or a block when commitments exceed budget. The system never revises budgets by itself; the decision stays with authorised people. To see this process on sample data, you can request a demo from the ConBase team."
+      }
     ],
     "faq": [
-      { "q": "Which estimate should a construction budget be built from?", "a": "From the internal (construction) estimate using the company’s real norms, rates and methods, not from the contract estimate, which already includes profit and tax." },
-      { "q": "Can the original budget be changed?", "a": "It should not be edited directly. The original budget is locked as the baseline, and every change goes into a revised version with a reason and an approver." },
-      { "q": "Can the budget be increased because productivity was low?", "a": "Generally no. That is a performance variance to be explained and reflected in the forecast; budgets should change only for approved changes in scope, design or contract conditions." },
-      { "q": "Where should contingency sit in the budget?", "a": "As a separate project-level line, released to specific packages only when a risk occurs and with approval, rather than hidden inside package rates." }
+      {
+        "q": "Which estimate should a construction budget be built from?",
+        "a": "From the internal (construction) estimate using the company’s real norms, rates and methods, not from the contract estimate, which already includes profit and tax."
+      },
+      {
+        "q": "Can the original budget be changed?",
+        "a": "It should not be edited directly. The original budget is locked as the baseline, and every change goes into a revised version with a reason and an approver."
+      },
+      {
+        "q": "Can the budget be increased because productivity was low?",
+        "a": "Generally no. That is a performance variance to be explained and reflected in the forecast; budgets should change only for approved changes in scope, design or contract conditions."
+      },
+      {
+        "q": "Where should contingency sit in the budget?",
+        "a": "As a separate project-level line, released to specific packages only when a risk occurs and with approval, rather than hidden inside package rates."
+      }
     ]
   }
 }

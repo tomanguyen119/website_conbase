@@ -24,6 +24,34 @@
         "text": "Với phần lớn tổng thầu và nhà thầu chính, một tỷ trọng đáng kể giá trị công trình được thực hiện bởi thầu phụ và tổ đội giao khoán. Vì vậy quản lý thầu phụ không phải việc phụ: nó quyết định trực tiếp lợi nhuận, tiến độ và chất lượng của dự án. Những vấn đề quen thuộc – chọn thầu phụ theo quen biết, phạm vi giao khoán mơ hồ, khối lượng đề nghị thanh toán vượt thực tế, phát sinh thỏa thuận miệng – đều bắt nguồn từ việc thiếu một quy trình xuyên suốt. Bài viết này đi qua từng bước: chia gói, lựa chọn, ký hợp đồng và theo dõi thầu phụ trong suốt quá trình thi công."
       },
       {
+        "type": "figure",
+        "figure": {
+          "id": "process",
+          "kind": "flow",
+          "title": "Bốn bước quản lý thầu phụ",
+          "caption": "Quản lý thầu phụ bắt đầu từ việc chia gói theo WBS và tiếp tục suốt quá trình thi công, không dừng ở lúc ký hợp đồng.",
+          "alt": "Sơ đồ quy trình quản lý thầu phụ bốn bước: chia gói thầu phụ từ WBS, lựa chọn minh bạch, ký hợp đồng, theo dõi trong thi công.",
+          "steps": [
+            {
+              "label": "Chia gói thầu phụ",
+              "detail": "Từ WBS và bảng khối lượng, rõ ranh giới phạm vi"
+            },
+            {
+              "label": "Lựa chọn minh bạch",
+              "detail": "Chào giá cùng phạm vi, niêm phong đến khi mở"
+            },
+            {
+              "label": "Ký hợp đồng",
+              "detail": "Giá, tạm ứng, giữ lại, phát sinh, nghiệm thu"
+            },
+            {
+              "label": "Theo dõi thi công",
+              "detail": "Tiến độ, chất lượng, cam kết, thanh toán"
+            }
+          ]
+        }
+      },
+      {
         "type": "h2",
         "text": "Bước 1: Chia gói thầu phụ từ cấu trúc công việc"
       },
@@ -134,6 +162,34 @@
         "text": "Nếu phát sinh được ghi nhận từ đầu – đề xuất, xác nhận khối lượng, phụ lục được duyệt – tổng thầu vừa kiểm soát được chi phí thầu phụ, vừa có căn cứ để đề nghị chủ đầu tư thanh toán phần tương ứng nếu đó là yêu cầu của chủ đầu tư."
       },
       {
+        "type": "figure",
+        "figure": {
+          "id": "variations",
+          "kind": "compare",
+          "title": "Phát sinh thầu phụ: thỏa thuận miệng và có phụ lục",
+          "caption": "Ghi nhận phát sinh từ đầu bằng đề xuất, xác nhận khối lượng và phụ lục giúp kiểm soát chi phí thầu phụ và có căn cứ đòi chủ đầu tư.",
+          "alt": "So sánh hai cách xử lý phát sinh trong quản lý thầu phụ: đồng ý miệng làm trước tính sau, so với đề xuất, xác nhận khối lượng và phụ lục được duyệt.",
+          "left": {
+            "title": "Đồng ý miệng",
+            "items": [
+              "Làm trước, tính sau",
+              "Không biên bản xác nhận khối lượng",
+              "Đợt cuối mới lộ chênh lệch",
+              "Khó đưa vào hồ sơ phát sinh với chủ đầu tư"
+            ]
+          },
+          "right": {
+            "title": "Phát sinh có phụ lục",
+            "items": [
+              "Đề xuất phát sinh trước khi làm",
+              "Xác nhận khối lượng có người ký",
+              "Phụ lục duyệt, cập nhật chi phí cam kết",
+              "Có căn cứ đề nghị chủ đầu tư thanh toán"
+            ]
+          }
+        }
+      },
+      {
         "type": "quote",
         "text": "Quản lý thầu phụ tốt là biến mọi thỏa thuận thành dữ liệu: phạm vi, giá, phát sinh và khối lượng đều phải có chỗ ghi và người xác nhận."
       },
@@ -180,6 +236,34 @@
       {
         "type": "p",
         "text": "For most general and main contractors, a significant share of project value is delivered by subcontractors and labour crews. Subcontractor management is therefore not a side task: it directly determines a project’s profit, schedule and quality. Familiar problems – choosing subcontractors through personal connections, vague scopes, payment claims above actual work, variations agreed verbally – all stem from the lack of an end-to-end process. This article walks through each step: defining packages, selecting, contracting and monitoring subcontractors throughout construction."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "process",
+          "kind": "flow",
+          "title": "Four steps of subcontractor management",
+          "caption": "Subcontractor management starts with packages split from the WBS and continues throughout construction, not ending at contract signature.",
+          "alt": "Process diagram of subcontractor management in four steps: split packages from the WBS, transparent selection, contract, monitoring during construction.",
+          "steps": [
+            {
+              "label": "Define packages",
+              "detail": "From the WBS and quantities, with clear scope limits"
+            },
+            {
+              "label": "Select transparently",
+              "detail": "Same-scope quotes, sealed until opening"
+            },
+            {
+              "label": "Sign the contract",
+              "detail": "Pricing, advance, retention, variations, acceptance"
+            },
+            {
+              "label": "Monitor on site",
+              "detail": "Progress, quality, commitment, payment"
+            }
+          ]
+        }
       },
       {
         "type": "h2",
@@ -290,6 +374,34 @@
       {
         "type": "p",
         "text": "If the variation had been recorded from the start – proposal, quantity confirmation, approved appendix – the main contractor would both control the subcontract cost and have a basis to claim the corresponding amount from the owner if the owner requested the change."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "variations",
+          "kind": "compare",
+          "title": "Subcontract variations: verbal deal versus appendix",
+          "caption": "Recording variations from the start with a proposal, confirmed quantities and an appendix keeps subcontract cost under control and supports claims to the owner.",
+          "alt": "Comparison of two ways to handle variations in subcontractor management: a verbal do-now-price-later deal versus a proposal, confirmed quantities and an approved appendix.",
+          "left": {
+            "title": "Verbal agreement",
+            "items": [
+              "Work now, price later",
+              "No record confirming quantities",
+              "Gap surfaces only at final payment",
+              "Hard to include in a claim to the owner"
+            ]
+          },
+          "right": {
+            "title": "Variation with appendix",
+            "items": [
+              "Variation proposed before work starts",
+              "Quantities confirmed and signed",
+              "Approved appendix updates commitment",
+              "Basis for claiming payment from the owner"
+            ]
+          }
+        }
       },
       {
         "type": "quote",

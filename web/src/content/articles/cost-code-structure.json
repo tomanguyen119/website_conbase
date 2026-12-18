@@ -2,8 +2,14 @@
   "key": "cost-code-structure",
   "published": "2026-12-18",
   "cover": "costCodes",
-  "modules": ["cost"],
-  "related": ["cost-control-wbs-cbs", "wbs-guide", "project-cost-ledger"],
+  "modules": [
+    "cost"
+  ],
+  "related": [
+    "cost-control-wbs-cbs",
+    "wbs-guide",
+    "project-cost-ledger"
+  ],
   "vi": {
     "slug": "thiet-ke-ma-chi-phi-cong-trinh",
     "title": "Mã chi phí công trình: cách thiết kế hệ thống CBS dễ dùng, bền vững",
@@ -12,59 +18,203 @@
     "author": "Đội ngũ ConBase",
     "readingMinutes": 7,
     "body": [
-      { "type": "p", "text": "Mã chi phí công trình là “ngôn ngữ chung” để dự toán, mua hàng, kế toán và ban chỉ huy công trường cùng phân loại một đồng chi phí. Khi hệ thống mã chi phí được thiết kế tùy tiện – mỗi dự án một kiểu, mỗi kế toán một cách đặt tên – báo cáo chi phí giữa các công trình không thể so sánh, và câu hỏi “vì sao hạng mục này vượt” luôn phải trả lời bằng cách lục lại từng chứng từ." },
-      { "type": "p", "text": "Bài viết này đi qua các nguyên tắc thiết kế cấu trúc phân chia chi phí (CBS – Cost Breakdown Structure), một ví dụ cấu trúc mã có thể tham khảo, cách liên kết mã chi phí với WBS và dự toán, cùng những lỗi thường gặp khi doanh nghiệp xây dựng tự xây bộ mã của mình." },
-      { "type": "h2", "text": "Mã chi phí công trình là gì và vì sao cần chuẩn hóa" },
-      { "type": "p", "text": "Nếu WBS trả lời câu hỏi “chi cho công việc nào” thì mã chi phí trả lời câu hỏi “chi loại gì”: vật liệu, nhân công, máy thi công, thầu phụ, chi phí chung công trường hay chi phí quản lý. Cùng một hạng mục móng có thể vượt ngân sách vì giá bê tông tăng, vì năng suất nhân công thấp hay vì phải thuê thêm máy bơm – chỉ khi chi phí được gắn mã đúng loại, doanh nghiệp mới tách được nguyên nhân." },
-      { "type": "p", "text": "Chuẩn hóa mã chi phí ở cấp công ty mang lại ba lợi ích rõ ràng. Thứ nhất, báo cáo của mọi dự án có cùng cấu trúc, nên ban giám đốc so sánh được tỷ trọng nhân công hay chi phí chung giữa các công trình. Thứ hai, dữ liệu lịch sử trở thành đầu vào cho dự toán và đấu thầu sau này. Thứ ba, kế toán và quản lý dự án không còn tranh cãi một hóa đơn thuộc nhóm nào." },
-      { "type": "h2", "text": "Nguyên tắc thiết kế hệ thống mã chi phí" },
-      { "type": "ul", "items": [
-        "Ít cấp nhưng đủ dùng: hai đến ba cấp thường là đủ cho phần lớn nhà thầu vừa và nhỏ. Cấp càng sâu, người nhập liệu càng dễ chọn sai.",
-        "Thống nhất toàn công ty: bộ mã dùng chung cho mọi dự án; dự án chỉ được bật hoặc tắt nhóm mã, không tự đặt mã mới tùy ý.",
-        "Khớp với cấu trúc dự toán: các nhóm vật liệu, nhân công, máy phải tương ứng với thành phần chi phí trong phân tích đơn giá để so sánh dự toán và thực tế.",
-        "Mã ổn định, tên có thể sửa: không đưa năm, tên dự án hay tên nhà cung cấp vào mã; khi cần đổi cách gọi thì sửa tên, giữ nguyên mã.",
-        "Có thuộc tính quản trị: mỗi mã nên được đánh dấu trực tiếp hay gián tiếp, cố định hay biến đổi, và quy tắc phân bổ nếu là chi phí chung.",
-        "Có quy định rõ ràng: kèm theo bộ mã là hướng dẫn “chứng từ loại này gắn mã nào” để người mới vẫn nhập đúng."
-      ] },
-      { "type": "h2", "text": "Ví dụ một cấu trúc mã chi phí tham khảo" },
-      { "type": "p", "text": "Dưới đây là ví dụ giả định cho một nhà thầu thi công dân dụng và công nghiệp. Đây không phải chuẩn bắt buộc; mỗi doanh nghiệp cần điều chỉnh theo loại công trình và cách tổ chức của mình." },
-      { "type": "ol", "items": [
-        "01 – Vật liệu chính: thép, bê tông thương phẩm, xi măng, cát đá, gạch.",
-        "02 – Vật liệu phụ và vật tư tiêu hao: que hàn, đinh, dây buộc, vật tư biện pháp luân chuyển.",
-        "03 – Nhân công trực tiếp và giao khoán theo khối lượng.",
-        "04 – Máy thi công: máy công ty, thuê máy theo ca, nhiên liệu.",
-        "05 – Thầu phụ chuyên ngành: cơ điện, chống thấm, nhôm kính.",
-        "06 – Chi phí chung công trường: lán trại, điện nước thi công, bảo vệ, an toàn lao động.",
-        "07 – Chi phí ban chỉ huy: lương, công tác phí, văn phòng phẩm tại công trường.",
-        "08 – Chi phí thí nghiệm, kiểm định, quan trắc.",
-        "09 – Chi phí bảo hành, sửa chữa sau bàn giao.",
-        "10 – Chi phí tài chính phân bổ cho dự án (nếu doanh nghiệp muốn theo dõi).",
-        "11 – Dự phòng và chi phí khác."
-      ] },
-      { "type": "p", "text": "Ở cấp hai, nhóm 01 có thể tách thành 01.01 Thép, 01.02 Bê tông, 01.03 Xi măng – cát – đá; nhóm 04 tách thành 04.01 Máy công ty, 04.02 Máy thuê, 04.03 Nhiên liệu. Chỉ nên đi xuống cấp ba khi có nhu cầu phân tích thực sự, ví dụ khi thép chiếm tỷ trọng lớn và cần tách thép tròn trơn, thép gân và thép hình." },
-      { "type": "h3", "text": "Mã chi phí quản trị không thay thế tài khoản kế toán" },
-      { "type": "p", "text": "Hệ thống tài khoản kế toán phục vụ báo cáo tài chính theo chế độ kế toán hiện hành, còn mã chi phí phục vụ quản trị dự án. Hai hệ thống nên có bảng ánh xạ rõ ràng – ví dụ nhóm vật liệu thường đi về tài khoản chi phí nguyên vật liệu trực tiếp – nhưng không nên ép mã chi phí đi theo tài khoản kế toán, vì nhu cầu phân tích của công trường chi tiết và linh hoạt hơn. Việc ánh xạ cụ thể nên được kế toán trưởng xem xét theo quy định đang áp dụng." },
-      { "type": "h2", "text": "Liên kết mã chi phí với WBS, dự toán và chứng từ" },
-      { "type": "p", "text": "Giá trị thật của bộ mã chỉ xuất hiện khi nó được dùng xuyên suốt. Mỗi dòng dự toán nội bộ gắn với một hạng mục WBS và một mã chi phí, từ đó ngân sách được lập trên ma trận WBS × mã chi phí. Khi công trường đặt hàng, ký hợp đồng thầu phụ hay xuất kho, chứng từ mang theo đúng cặp WBS và mã chi phí đó. Nhờ vậy, báo cáo có thể trả lời: hạng mục kết cấu tầng 5, phần nhân công, ngân sách bao nhiêu, đã cam kết bao nhiêu, đã phát sinh bao nhiêu." },
-      { "type": "p", "text": "Với chi phí chung như lán trại hay điện nước thi công, nên gắn vào mã chi phí chung ở cấp dự án, sau đó phân bổ cho các hạng mục theo quy tắc đã thống nhất (theo giá trị chi phí trực tiếp, theo thời gian hay theo khối lượng). Quy tắc phân bổ cần được ghi rõ ngay trong định nghĩa mã để kết quả nhất quán giữa các kỳ." },
-      { "type": "h2", "text": "Những lỗi thường gặp khi xây dựng bộ mã chi phí" },
-      { "type": "ul", "items": [
-        "Quá nhiều mã: vài trăm mã chi tiết khiến công trường chọn đại một mã “khác”, và nhóm “khác” phình to vô nghĩa.",
-        "Mã trùng nghĩa: “Vật tư phụ” và “Vật tư tiêu hao” tồn tại song song, mỗi người dùng một kiểu.",
-        "Mỗi dự án một bộ mã riêng, nên không thể tổng hợp toàn công ty hay so sánh giữa các công trình.",
-        "Đổi mã giữa chừng dự án mà không chuyển đổi dữ liệu cũ, làm đứt chuỗi so sánh ngân sách – thực tế.",
-        "Không có người “sở hữu” bộ mã, nên ai cũng có thể thêm mã mới khi cần."
-      ] },
-      { "type": "quote", "text": "Một bộ mã chi phí tốt là bộ mã mà người nhập liệu ở công trường chọn đúng trong vài giây, không cần hỏi lại kế toán." },
-      { "type": "h2", "text": "ConBase hỗ trợ quản lý mã chi phí như thế nào" },
-      { "type": "p", "text": "ConBase Construction ERP có danh mục mã chi phí CBS dùng chung, với các thuộc tính trực tiếp hay gián tiếp, cố định hay biến đổi và quy tắc phân bổ. Doanh nghiệp có thể nạp bộ mã mặc định gồm 11 nhóm khi cần làm điểm xuất phát, rồi điều chỉnh theo cách tổ chức của mình. Mã chi phí được gắn cho từng dòng dự toán cùng hạng mục WBS, ngân sách được lập trên ma trận WBS × mã chi phí, và chi phí có thể được phân bổ theo từng chứng từ hoặc từng dòng chứng từ, kể cả phân bổ chi phí chung cho các hạng mục." },
-      { "type": "p", "text": "Quy tắc kiểm tra bất thường của hệ thống gắn cờ những khoản chi phí chưa được phân bổ để người phụ trách xử lý, và mã chi phí là một chiều phân tích sẵn có trong báo cáo. Nếu doanh nghiệp đang cân nhắc thiết kế lại bộ mã chi phí, có thể đăng ký buổi tư vấn hoặc demo với đội ngũ ConBase để xem cách cấu trúc này vận hành trên dữ liệu mẫu." }
+      {
+        "type": "p",
+        "text": "Mã chi phí công trình là “ngôn ngữ chung” để dự toán, mua hàng, kế toán và ban chỉ huy công trường cùng phân loại một đồng chi phí. Khi hệ thống mã chi phí được thiết kế tùy tiện – mỗi dự án một kiểu, mỗi kế toán một cách đặt tên – báo cáo chi phí giữa các công trình không thể so sánh, và câu hỏi “vì sao hạng mục này vượt” luôn phải trả lời bằng cách lục lại từng chứng từ."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này đi qua các nguyên tắc thiết kế cấu trúc phân chia chi phí (CBS – Cost Breakdown Structure), một ví dụ cấu trúc mã có thể tham khảo, cách liên kết mã chi phí với WBS và dự toán, cùng những lỗi thường gặp khi doanh nghiệp xây dựng tự xây bộ mã của mình."
+      },
+      {
+        "type": "h2",
+        "text": "Mã chi phí công trình là gì và vì sao cần chuẩn hóa"
+      },
+      {
+        "type": "p",
+        "text": "Nếu WBS trả lời câu hỏi “chi cho công việc nào” thì mã chi phí trả lời câu hỏi “chi loại gì”: vật liệu, nhân công, máy thi công, thầu phụ, chi phí chung công trường hay chi phí quản lý. Cùng một hạng mục móng có thể vượt ngân sách vì giá bê tông tăng, vì năng suất nhân công thấp hay vì phải thuê thêm máy bơm – chỉ khi chi phí được gắn mã đúng loại, doanh nghiệp mới tách được nguyên nhân."
+      },
+      {
+        "type": "p",
+        "text": "Chuẩn hóa mã chi phí ở cấp công ty mang lại ba lợi ích rõ ràng. Thứ nhất, báo cáo của mọi dự án có cùng cấu trúc, nên ban giám đốc so sánh được tỷ trọng nhân công hay chi phí chung giữa các công trình. Thứ hai, dữ liệu lịch sử trở thành đầu vào cho dự toán và đấu thầu sau này. Thứ ba, kế toán và quản lý dự án không còn tranh cãi một hóa đơn thuộc nhóm nào."
+      },
+      {
+        "type": "h2",
+        "text": "Nguyên tắc thiết kế hệ thống mã chi phí"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Ít cấp nhưng đủ dùng: hai đến ba cấp thường là đủ cho phần lớn nhà thầu vừa và nhỏ. Cấp càng sâu, người nhập liệu càng dễ chọn sai.",
+          "Thống nhất toàn công ty: bộ mã dùng chung cho mọi dự án; dự án chỉ được bật hoặc tắt nhóm mã, không tự đặt mã mới tùy ý.",
+          "Khớp với cấu trúc dự toán: các nhóm vật liệu, nhân công, máy phải tương ứng với thành phần chi phí trong phân tích đơn giá để so sánh dự toán và thực tế.",
+          "Mã ổn định, tên có thể sửa: không đưa năm, tên dự án hay tên nhà cung cấp vào mã; khi cần đổi cách gọi thì sửa tên, giữ nguyên mã.",
+          "Có thuộc tính quản trị: mỗi mã nên được đánh dấu trực tiếp hay gián tiếp, cố định hay biến đổi, và quy tắc phân bổ nếu là chi phí chung.",
+          "Có quy định rõ ràng: kèm theo bộ mã là hướng dẫn “chứng từ loại này gắn mã nào” để người mới vẫn nhập đúng."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Ví dụ một cấu trúc mã chi phí tham khảo"
+      },
+      {
+        "type": "p",
+        "text": "Dưới đây là ví dụ giả định cho một nhà thầu thi công dân dụng và công nghiệp. Đây không phải chuẩn bắt buộc; mỗi doanh nghiệp cần điều chỉnh theo loại công trình và cách tổ chức của mình."
+      },
+      {
+        "type": "ol",
+        "items": [
+          "01 – Vật liệu chính: thép, bê tông thương phẩm, xi măng, cát đá, gạch.",
+          "02 – Vật liệu phụ và vật tư tiêu hao: que hàn, đinh, dây buộc, vật tư biện pháp luân chuyển.",
+          "03 – Nhân công trực tiếp và giao khoán theo khối lượng.",
+          "04 – Máy thi công: máy công ty, thuê máy theo ca, nhiên liệu.",
+          "05 – Thầu phụ chuyên ngành: cơ điện, chống thấm, nhôm kính.",
+          "06 – Chi phí chung công trường: lán trại, điện nước thi công, bảo vệ, an toàn lao động.",
+          "07 – Chi phí ban chỉ huy: lương, công tác phí, văn phòng phẩm tại công trường.",
+          "08 – Chi phí thí nghiệm, kiểm định, quan trắc.",
+          "09 – Chi phí bảo hành, sửa chữa sau bàn giao.",
+          "10 – Chi phí tài chính phân bổ cho dự án (nếu doanh nghiệp muốn theo dõi).",
+          "11 – Dự phòng và chi phí khác."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Ở cấp hai, nhóm 01 có thể tách thành 01.01 Thép, 01.02 Bê tông, 01.03 Xi măng – cát – đá; nhóm 04 tách thành 04.01 Máy công ty, 04.02 Máy thuê, 04.03 Nhiên liệu. Chỉ nên đi xuống cấp ba khi có nhu cầu phân tích thực sự, ví dụ khi thép chiếm tỷ trọng lớn và cần tách thép tròn trơn, thép gân và thép hình."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "sample-cbs",
+          "kind": "tree",
+          "title": "Ví dụ cấu trúc mã chi phí hai cấp",
+          "caption": "Hai cấp thường đủ dùng: chỉ tách cấp hai cho các nhóm có tỷ trọng lớn hoặc cần phân tích nguyên nhân chênh lệch.",
+          "alt": "Sơ đồ cây ví dụ mã chi phí công trình hai cấp: nhóm vật liệu chính tách thép, bê tông, xi măng – cát – đá; nhóm máy thi công tách máy công ty, máy thuê, nhiên liệu; cùng nhân công, thầu phụ, chi phí chung.",
+          "root": "Mã chi phí (CBS)",
+          "children": [
+            {
+              "label": "01 Vật liệu chính",
+              "children": [
+                "01.01 Thép",
+                "01.02 Bê tông",
+                "01.03 Xi măng – cát – đá"
+              ]
+            },
+            {
+              "label": "03 Nhân công"
+            },
+            {
+              "label": "04 Máy thi công",
+              "children": [
+                "04.01 Máy công ty",
+                "04.02 Máy thuê",
+                "04.03 Nhiên liệu"
+              ]
+            },
+            {
+              "label": "05 Thầu phụ chuyên ngành"
+            },
+            {
+              "label": "06 Chi phí chung công trường"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Mã chi phí quản trị không thay thế tài khoản kế toán"
+      },
+      {
+        "type": "p",
+        "text": "Hệ thống tài khoản kế toán phục vụ báo cáo tài chính theo chế độ kế toán hiện hành, còn mã chi phí phục vụ quản trị dự án. Hai hệ thống nên có bảng ánh xạ rõ ràng – ví dụ nhóm vật liệu thường đi về tài khoản chi phí nguyên vật liệu trực tiếp – nhưng không nên ép mã chi phí đi theo tài khoản kế toán, vì nhu cầu phân tích của công trường chi tiết và linh hoạt hơn. Việc ánh xạ cụ thể nên được kế toán trưởng xem xét theo quy định đang áp dụng."
+      },
+      {
+        "type": "h2",
+        "text": "Liên kết mã chi phí với WBS, dự toán và chứng từ"
+      },
+      {
+        "type": "p",
+        "text": "Giá trị thật của bộ mã chỉ xuất hiện khi nó được dùng xuyên suốt. Mỗi dòng dự toán nội bộ gắn với một hạng mục WBS và một mã chi phí, từ đó ngân sách được lập trên ma trận WBS × mã chi phí. Khi công trường đặt hàng, ký hợp đồng thầu phụ hay xuất kho, chứng từ mang theo đúng cặp WBS và mã chi phí đó. Nhờ vậy, báo cáo có thể trả lời: hạng mục kết cấu tầng 5, phần nhân công, ngân sách bao nhiêu, đã cam kết bao nhiêu, đã phát sinh bao nhiêu."
+      },
+      {
+        "type": "p",
+        "text": "Với chi phí chung như lán trại hay điện nước thi công, nên gắn vào mã chi phí chung ở cấp dự án, sau đó phân bổ cho các hạng mục theo quy tắc đã thống nhất (theo giá trị chi phí trực tiếp, theo thời gian hay theo khối lượng). Quy tắc phân bổ cần được ghi rõ ngay trong định nghĩa mã để kết quả nhất quán giữa các kỳ."
+      },
+      {
+        "type": "h2",
+        "text": "Những lỗi thường gặp khi xây dựng bộ mã chi phí"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Quá nhiều mã: vài trăm mã chi tiết khiến công trường chọn đại một mã “khác”, và nhóm “khác” phình to vô nghĩa.",
+          "Mã trùng nghĩa: “Vật tư phụ” và “Vật tư tiêu hao” tồn tại song song, mỗi người dùng một kiểu.",
+          "Mỗi dự án một bộ mã riêng, nên không thể tổng hợp toàn công ty hay so sánh giữa các công trình.",
+          "Đổi mã giữa chừng dự án mà không chuyển đổi dữ liệu cũ, làm đứt chuỗi so sánh ngân sách – thực tế.",
+          "Không có người “sở hữu” bộ mã, nên ai cũng có thể thêm mã mới khi cần."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "code-set-quality",
+          "kind": "compare",
+          "title": "Bộ mã chi phí khó dùng và bộ mã dễ dùng",
+          "caption": "Bộ mã tốt là bộ mã ít, rõ nghĩa, dùng chung toàn công ty và có người chịu trách nhiệm duy trì.",
+          "alt": "Sơ đồ so sánh hệ thống mã chi phí công trình khó dùng (quá nhiều mã, trùng nghĩa, mỗi dự án một bộ) với bộ mã dễ dùng (hai đến ba cấp, dùng chung, mã ổn định, có chủ sở hữu).",
+          "left": {
+            "title": "Bộ mã khó dùng",
+            "items": [
+              "Vài trăm mã, nhóm “khác” phình to",
+              "Mã trùng nghĩa, mỗi người một kiểu",
+              "Mỗi dự án một bộ mã riêng",
+              "Ai cũng tự thêm mã mới"
+            ]
+          },
+          "right": {
+            "title": "Bộ mã dễ dùng",
+            "items": [
+              "Hai đến ba cấp, đủ dùng",
+              "Mỗi mã một nghĩa, có hướng dẫn",
+              "Dùng chung cho mọi dự án",
+              "Mã ổn định, có người sở hữu"
+            ]
+          }
+        }
+      },
+      {
+        "type": "quote",
+        "text": "Một bộ mã chi phí tốt là bộ mã mà người nhập liệu ở công trường chọn đúng trong vài giây, không cần hỏi lại kế toán."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ quản lý mã chi phí như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP có danh mục mã chi phí CBS dùng chung, với các thuộc tính trực tiếp hay gián tiếp, cố định hay biến đổi và quy tắc phân bổ. Doanh nghiệp có thể nạp bộ mã mặc định gồm 11 nhóm khi cần làm điểm xuất phát, rồi điều chỉnh theo cách tổ chức của mình. Mã chi phí được gắn cho từng dòng dự toán cùng hạng mục WBS, ngân sách được lập trên ma trận WBS × mã chi phí, và chi phí có thể được phân bổ theo từng chứng từ hoặc từng dòng chứng từ, kể cả phân bổ chi phí chung cho các hạng mục."
+      },
+      {
+        "type": "p",
+        "text": "Quy tắc kiểm tra bất thường của hệ thống gắn cờ những khoản chi phí chưa được phân bổ để người phụ trách xử lý, và mã chi phí là một chiều phân tích sẵn có trong báo cáo. Nếu doanh nghiệp đang cân nhắc thiết kế lại bộ mã chi phí, có thể đăng ký buổi tư vấn hoặc demo với đội ngũ ConBase để xem cách cấu trúc này vận hành trên dữ liệu mẫu."
+      }
     ],
     "faq": [
-      { "q": "Mã chi phí công trình nên có bao nhiêu cấp?", "a": "Phần lớn nhà thầu vừa và nhỏ chỉ cần hai đến ba cấp. Nên bắt đầu đơn giản và chỉ chi tiết thêm ở nhóm chi phí có tỷ trọng lớn hoặc cần phân tích riêng." },
-      { "q": "WBS và CBS khác nhau thế nào?", "a": "WBS phân chia dự án theo công việc, hạng mục; CBS phân loại chi phí theo bản chất như vật liệu, nhân công, máy, thầu phụ. Kết hợp hai trục giúp biết hạng mục nào vượt và vượt vì loại chi phí nào." },
-      { "q": "Có nên dùng tài khoản kế toán làm mã chi phí không?", "a": "Không nên dùng thay thế. Tài khoản kế toán phục vụ báo cáo tài chính, còn mã chi phí phục vụ quản trị dự án; hai hệ thống nên có bảng ánh xạ do kế toán trưởng xem xét." },
-      { "q": "Chi phí chung công trường gắn mã thế nào?", "a": "Gắn vào mã chi phí chung ở cấp dự án, sau đó phân bổ cho các hạng mục theo quy tắc thống nhất như tỷ lệ chi phí trực tiếp, thời gian hoặc khối lượng." }
+      {
+        "q": "Mã chi phí công trình nên có bao nhiêu cấp?",
+        "a": "Phần lớn nhà thầu vừa và nhỏ chỉ cần hai đến ba cấp. Nên bắt đầu đơn giản và chỉ chi tiết thêm ở nhóm chi phí có tỷ trọng lớn hoặc cần phân tích riêng."
+      },
+      {
+        "q": "WBS và CBS khác nhau thế nào?",
+        "a": "WBS phân chia dự án theo công việc, hạng mục; CBS phân loại chi phí theo bản chất như vật liệu, nhân công, máy, thầu phụ. Kết hợp hai trục giúp biết hạng mục nào vượt và vượt vì loại chi phí nào."
+      },
+      {
+        "q": "Có nên dùng tài khoản kế toán làm mã chi phí không?",
+        "a": "Không nên dùng thay thế. Tài khoản kế toán phục vụ báo cáo tài chính, còn mã chi phí phục vụ quản trị dự án; hai hệ thống nên có bảng ánh xạ do kế toán trưởng xem xét."
+      },
+      {
+        "q": "Chi phí chung công trường gắn mã thế nào?",
+        "a": "Gắn vào mã chi phí chung ở cấp dự án, sau đó phân bổ cho các hạng mục theo quy tắc thống nhất như tỷ lệ chi phí trực tiếp, thời gian hoặc khối lượng."
+      }
     ]
   },
   "en": {
@@ -75,59 +225,203 @@
     "author": "ConBase team",
     "readingMinutes": 5,
     "body": [
-      { "type": "p", "text": "Construction cost codes are the shared language that estimating, procurement, accounting and the site team use to classify every unit of spend. When the cost code system is designed ad hoc – a different scheme on every project, a different naming habit for every accountant – cost reports cannot be compared across projects, and the question “why is this package over budget?” can only be answered by digging through individual documents." },
-      { "type": "p", "text": "This article walks through the principles of designing a cost breakdown structure (CBS), a sample coding structure you can adapt, how to link cost codes to the WBS and the estimate, and the mistakes contractors commonly make when building their own code set." },
-      { "type": "h2", "text": "What construction cost codes are and why to standardise them" },
-      { "type": "p", "text": "If the WBS answers “which work is this cost for”, the cost code answers “what kind of cost is it”: materials, labour, plant, subcontract, site overheads or management cost. The same foundation package can overrun because concrete prices rose, because labour productivity was low or because an extra pump had to be hired – only when costs are coded by type can the cause be isolated." },
-      { "type": "p", "text": "Standardising cost codes at company level brings three clear benefits. Every project reports in the same structure, so management can compare labour or overhead ratios across sites. Historical data becomes input for future estimates and tenders. And accounting and project management stop arguing about which bucket an invoice belongs to." },
-      { "type": "h2", "text": "Principles for designing a cost code system" },
-      { "type": "ul", "items": [
-        "Few levels, but enough: two to three levels suit most small and mid-sized contractors. The deeper the tree, the easier it is to pick the wrong code.",
-        "One set for the whole company: all projects share the code set; a project may switch groups on or off but not invent codes at will.",
-        "Aligned with the estimate: material, labour and plant groups should match the cost elements in unit price analysis so estimate and actual can be compared.",
-        "Stable codes, editable names: never embed years, project names or supplier names in a code; rename when needed, keep the code.",
-        "Management attributes: flag each code as direct or indirect, fixed or variable, and define an allocation rule for overheads.",
-        "Written rules: ship the code set with a “this document type uses this code” guide so new staff code correctly."
-      ] },
-      { "type": "h2", "text": "A sample cost code structure" },
-      { "type": "p", "text": "Below is a hypothetical example for a building and industrial contractor. It is not a mandatory standard; each company should adapt it to its project types and organisation." },
-      { "type": "ol", "items": [
-        "01 – Main materials: rebar, ready-mix concrete, cement, sand and aggregate, bricks.",
-        "02 – Secondary materials and consumables: welding rods, nails, tie wire, reusable temporary works materials.",
-        "03 – Direct labour and quantity-based labour packages.",
-        "04 – Plant: company-owned plant, hired plant by shift, fuel.",
-        "05 – Specialist subcontractors: MEP, waterproofing, glazing.",
-        "06 – Site overheads: temporary facilities, construction power and water, security, health and safety.",
-        "07 – Site management team: salaries, travel, site office supplies.",
-        "08 – Testing, inspection and monitoring.",
-        "09 – Defects and post-handover repairs.",
-        "10 – Finance costs allocated to the project (if the company wants to track them).",
-        "11 – Contingency and other costs."
-      ] },
-      { "type": "p", "text": "At level two, group 01 might split into 01.01 Rebar, 01.02 Concrete, 01.03 Cement, sand and aggregate; group 04 into 04.01 Own plant, 04.02 Hired plant, 04.03 Fuel. Go to level three only when there is a real analytical need – for instance when steel is a large share of cost and you need to separate plain bar, deformed bar and structural sections." },
-      { "type": "h3", "text": "Management cost codes do not replace the chart of accounts" },
-      { "type": "p", "text": "The chart of accounts serves financial reporting under the applicable accounting regime; cost codes serve project management. The two should be linked by a clear mapping – material groups typically map to direct material expense accounts – but cost codes should not be forced to follow the chart of accounts, because site analysis needs more detail and flexibility. The specific mapping should be reviewed by the chief accountant against current regulations." },
-      { "type": "h2", "text": "Linking cost codes to the WBS, the estimate and documents" },
-      { "type": "p", "text": "A code set only pays off when it is used end to end. Each internal estimate line carries a WBS item and a cost code, so the budget is built on a WBS × cost code matrix. When the site places an order, signs a subcontract or issues stock, the document carries the same WBS and cost code pair. Reports can then answer: level 5 structure, labour portion – what is the budget, how much is committed, how much is incurred." },
-      { "type": "p", "text": "Overheads such as temporary facilities or construction power should be coded to an overhead code at project level and then allocated to work packages using an agreed rule (by direct cost value, by time or by quantity). The allocation rule should be written into the code definition so that results stay consistent from period to period." },
-      { "type": "h2", "text": "Common mistakes when building a cost code set" },
-      { "type": "ul", "items": [
-        "Too many codes: hundreds of detailed codes push site staff to pick “other”, which then grows meaninglessly large.",
-        "Overlapping codes: “secondary materials” and “consumables” coexist and everyone uses them differently.",
-        "A separate code set per project, so nothing can be consolidated or compared company-wide.",
-        "Changing codes mid-project without converting history, breaking the budget-versus-actual comparison.",
-        "No owner for the code set, so anyone can add a new code whenever they like."
-      ] },
-      { "type": "quote", "text": "A good cost code set is one that site staff can apply correctly in seconds, without calling accounting." },
-      { "type": "h2", "text": "How ConBase supports cost code management" },
-      { "type": "p", "text": "ConBase Construction ERP provides a shared CBS cost code catalogue with direct or indirect, fixed or variable attributes and an allocation rule. Companies can load a default set of 11 groups as a starting point when needed and then adapt it to their own organisation. Cost codes are attached to each estimate line together with a WBS item, budgets are built on a WBS × cost code matrix, and costs can be allocated per document or per document line, including spreading overheads across work packages." },
-      { "type": "p", "text": "One of the system’s anomaly rules flags unallocated costs for a responsible person to resolve, and the cost code is a standard dimension in reporting. If you are considering redesigning your cost code set, you can request a consultation or demo with the ConBase team to see the structure working on sample data." }
+      {
+        "type": "p",
+        "text": "Construction cost codes are the shared language that estimating, procurement, accounting and the site team use to classify every unit of spend. When the cost code system is designed ad hoc – a different scheme on every project, a different naming habit for every accountant – cost reports cannot be compared across projects, and the question “why is this package over budget?” can only be answered by digging through individual documents."
+      },
+      {
+        "type": "p",
+        "text": "This article walks through the principles of designing a cost breakdown structure (CBS), a sample coding structure you can adapt, how to link cost codes to the WBS and the estimate, and the mistakes contractors commonly make when building their own code set."
+      },
+      {
+        "type": "h2",
+        "text": "What construction cost codes are and why to standardise them"
+      },
+      {
+        "type": "p",
+        "text": "If the WBS answers “which work is this cost for”, the cost code answers “what kind of cost is it”: materials, labour, plant, subcontract, site overheads or management cost. The same foundation package can overrun because concrete prices rose, because labour productivity was low or because an extra pump had to be hired – only when costs are coded by type can the cause be isolated."
+      },
+      {
+        "type": "p",
+        "text": "Standardising cost codes at company level brings three clear benefits. Every project reports in the same structure, so management can compare labour or overhead ratios across sites. Historical data becomes input for future estimates and tenders. And accounting and project management stop arguing about which bucket an invoice belongs to."
+      },
+      {
+        "type": "h2",
+        "text": "Principles for designing a cost code system"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Few levels, but enough: two to three levels suit most small and mid-sized contractors. The deeper the tree, the easier it is to pick the wrong code.",
+          "One set for the whole company: all projects share the code set; a project may switch groups on or off but not invent codes at will.",
+          "Aligned with the estimate: material, labour and plant groups should match the cost elements in unit price analysis so estimate and actual can be compared.",
+          "Stable codes, editable names: never embed years, project names or supplier names in a code; rename when needed, keep the code.",
+          "Management attributes: flag each code as direct or indirect, fixed or variable, and define an allocation rule for overheads.",
+          "Written rules: ship the code set with a “this document type uses this code” guide so new staff code correctly."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "A sample cost code structure"
+      },
+      {
+        "type": "p",
+        "text": "Below is a hypothetical example for a building and industrial contractor. It is not a mandatory standard; each company should adapt it to its project types and organisation."
+      },
+      {
+        "type": "ol",
+        "items": [
+          "01 – Main materials: rebar, ready-mix concrete, cement, sand and aggregate, bricks.",
+          "02 – Secondary materials and consumables: welding rods, nails, tie wire, reusable temporary works materials.",
+          "03 – Direct labour and quantity-based labour packages.",
+          "04 – Plant: company-owned plant, hired plant by shift, fuel.",
+          "05 – Specialist subcontractors: MEP, waterproofing, glazing.",
+          "06 – Site overheads: temporary facilities, construction power and water, security, health and safety.",
+          "07 – Site management team: salaries, travel, site office supplies.",
+          "08 – Testing, inspection and monitoring.",
+          "09 – Defects and post-handover repairs.",
+          "10 – Finance costs allocated to the project (if the company wants to track them).",
+          "11 – Contingency and other costs."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "At level two, group 01 might split into 01.01 Rebar, 01.02 Concrete, 01.03 Cement, sand and aggregate; group 04 into 04.01 Own plant, 04.02 Hired plant, 04.03 Fuel. Go to level three only when there is a real analytical need – for instance when steel is a large share of cost and you need to separate plain bar, deformed bar and structural sections."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "sample-cbs",
+          "kind": "tree",
+          "title": "Sample two-level cost code structure",
+          "caption": "Two levels are usually enough: split to level two only for large groups or where you need to explain variances.",
+          "alt": "Tree diagram of sample two-level construction cost codes: main materials split into rebar, concrete, cement–sand–aggregate; plant split into company plant, hired plant, fuel; plus labour, subcontractors and site overheads.",
+          "root": "Cost codes (CBS)",
+          "children": [
+            {
+              "label": "01 Main materials",
+              "children": [
+                "01.01 Rebar",
+                "01.02 Concrete",
+                "01.03 Cement, sand, aggregate"
+              ]
+            },
+            {
+              "label": "03 Labour"
+            },
+            {
+              "label": "04 Plant",
+              "children": [
+                "04.01 Company plant",
+                "04.02 Hired plant",
+                "04.03 Fuel"
+              ]
+            },
+            {
+              "label": "05 Specialist subcontractors"
+            },
+            {
+              "label": "06 Site overheads"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Management cost codes do not replace the chart of accounts"
+      },
+      {
+        "type": "p",
+        "text": "The chart of accounts serves financial reporting under the applicable accounting regime; cost codes serve project management. The two should be linked by a clear mapping – material groups typically map to direct material expense accounts – but cost codes should not be forced to follow the chart of accounts, because site analysis needs more detail and flexibility. The specific mapping should be reviewed by the chief accountant against current regulations."
+      },
+      {
+        "type": "h2",
+        "text": "Linking cost codes to the WBS, the estimate and documents"
+      },
+      {
+        "type": "p",
+        "text": "A code set only pays off when it is used end to end. Each internal estimate line carries a WBS item and a cost code, so the budget is built on a WBS × cost code matrix. When the site places an order, signs a subcontract or issues stock, the document carries the same WBS and cost code pair. Reports can then answer: level 5 structure, labour portion – what is the budget, how much is committed, how much is incurred."
+      },
+      {
+        "type": "p",
+        "text": "Overheads such as temporary facilities or construction power should be coded to an overhead code at project level and then allocated to work packages using an agreed rule (by direct cost value, by time or by quantity). The allocation rule should be written into the code definition so that results stay consistent from period to period."
+      },
+      {
+        "type": "h2",
+        "text": "Common mistakes when building a cost code set"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Too many codes: hundreds of detailed codes push site staff to pick “other”, which then grows meaninglessly large.",
+          "Overlapping codes: “secondary materials” and “consumables” coexist and everyone uses them differently.",
+          "A separate code set per project, so nothing can be consolidated or compared company-wide.",
+          "Changing codes mid-project without converting history, breaking the budget-versus-actual comparison.",
+          "No owner for the code set, so anyone can add a new code whenever they like."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "code-set-quality",
+          "kind": "compare",
+          "title": "A hard-to-use vs a practical cost code set",
+          "caption": "A good code set is small, unambiguous, shared across the company and owned by someone who maintains it.",
+          "alt": "Comparison diagram of a hard-to-use construction cost code set (too many codes, overlaps, one set per project) versus a practical one (two to three levels, shared, stable codes, an owner).",
+          "left": {
+            "title": "Hard-to-use code set",
+            "items": [
+              "Hundreds of codes, a bloated “other”",
+              "Overlapping codes used differently",
+              "A separate code set per project",
+              "Anyone adds new codes"
+            ]
+          },
+          "right": {
+            "title": "Practical code set",
+            "items": [
+              "Two to three levels, enough detail",
+              "One meaning per code, with a guide",
+              "Shared by every project",
+              "Stable codes with an owner"
+            ]
+          }
+        }
+      },
+      {
+        "type": "quote",
+        "text": "A good cost code set is one that site staff can apply correctly in seconds, without calling accounting."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports cost code management"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP provides a shared CBS cost code catalogue with direct or indirect, fixed or variable attributes and an allocation rule. Companies can load a default set of 11 groups as a starting point when needed and then adapt it to their own organisation. Cost codes are attached to each estimate line together with a WBS item, budgets are built on a WBS × cost code matrix, and costs can be allocated per document or per document line, including spreading overheads across work packages."
+      },
+      {
+        "type": "p",
+        "text": "One of the system’s anomaly rules flags unallocated costs for a responsible person to resolve, and the cost code is a standard dimension in reporting. If you are considering redesigning your cost code set, you can request a consultation or demo with the ConBase team to see the structure working on sample data."
+      }
     ],
     "faq": [
-      { "q": "How many levels should construction cost codes have?", "a": "Most small and mid-sized contractors need two to three levels. Start simple and add detail only where a cost group is large or needs separate analysis." },
-      { "q": "What is the difference between a WBS and a CBS?", "a": "The WBS breaks the project down by work and packages; the CBS classifies cost by nature, such as materials, labour, plant and subcontract. Combined, they show which package is over and which kind of cost is driving it." },
-      { "q": "Can the chart of accounts be used as cost codes?", "a": "It should not replace them. The chart of accounts serves financial reporting while cost codes serve project control; link the two with a mapping reviewed by the chief accountant." },
-      { "q": "How should site overheads be coded?", "a": "Code them to a project-level overhead code, then allocate to work packages with a consistent rule such as share of direct cost, time or quantity." }
+      {
+        "q": "How many levels should construction cost codes have?",
+        "a": "Most small and mid-sized contractors need two to three levels. Start simple and add detail only where a cost group is large or needs separate analysis."
+      },
+      {
+        "q": "What is the difference between a WBS and a CBS?",
+        "a": "The WBS breaks the project down by work and packages; the CBS classifies cost by nature, such as materials, labour, plant and subcontract. Combined, they show which package is over and which kind of cost is driving it."
+      },
+      {
+        "q": "Can the chart of accounts be used as cost codes?",
+        "a": "It should not replace them. The chart of accounts serves financial reporting while cost codes serve project control; link the two with a mapping reviewed by the chief accountant."
+      },
+      {
+        "q": "How should site overheads be coded?",
+        "a": "Code them to a project-level overhead code, then allocate to work packages with a consistent rule such as share of direct cost, time or quantity."
+      }
     ]
   }
 }

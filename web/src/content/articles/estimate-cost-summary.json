@@ -2,8 +2,14 @@
   "key": "estimate-cost-summary",
   "published": "2026-12-18",
   "cover": "estimateDossier",
-  "modules": ["estimation"],
-  "related": ["unit-price-analysis", "estimate-version-comparison", "budget-revision-control"],
+  "modules": [
+    "estimation"
+  ],
+  "related": [
+    "unit-price-analysis",
+    "estimate-version-comparison",
+    "budget-revision-control"
+  ],
   "vi": {
     "slug": "tong-hop-kinh-phi-du-toan",
     "title": "Tổng hợp dự toán: cấu trúc bảng kinh phí và bộ hồ sơ dự toán",
@@ -27,6 +33,34 @@
       {
         "type": "p",
         "text": "Dù mỗi loại công trình và nguồn vốn có yêu cầu riêng, bảng tổng hợp chi phí xây dựng thường được tổ chức theo các nhóm sau."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "structure",
+          "kind": "stack",
+          "title": "Cấu trúc thường gặp của bảng tổng hợp dự toán",
+          "caption": "Mỗi tầng được tính từ tầng bên dưới bằng công thức rõ ràng, nền tảng là chi phí trực tiếp cộng từ bảng dự toán chi tiết.",
+          "alt": "Sơ đồ các tầng của bảng tổng hợp dự toán xây dựng: chi phí trực tiếp, chi phí gián tiếp, thu nhập chịu thuế tính trước, thuế giá trị gia tăng và dự phòng.",
+          "layers": [
+            {
+              "label": "Thuế GTGT, dự phòng",
+              "detail": "Theo thuế suất áp dụng; dự phòng khi loại dự toán yêu cầu"
+            },
+            {
+              "label": "Thu nhập chịu thuế tính trước",
+              "detail": "Tỷ lệ trên chi phí trực tiếp + gián tiếp"
+            },
+            {
+              "label": "Chi phí gián tiếp",
+              "detail": "Chi phí chung, nhà tạm, việc không xác định KL"
+            },
+            {
+              "label": "Chi phí trực tiếp",
+              "detail": "Vật liệu, nhân công, máy từ bảng dự toán chi tiết"
+            }
+          ]
+        }
       },
       {
         "type": "h3",
@@ -63,6 +97,50 @@
       {
         "type": "p",
         "text": "Giả sử một hạng mục có chi phí vật liệu 8,0 tỷ, nhân công 2,0 tỷ, máy thi công 1,0 tỷ – chi phí trực tiếp 11,0 tỷ đồng. Nếu (giả định) tỷ lệ chi phí chung là 6% trên chi phí trực tiếp, nhà tạm 1%, công việc không xác định được khối lượng 2%, thì chi phí gián tiếp là 0,99 tỷ. Thu nhập chịu thuế tính trước giả định 5,5% trên tổng 11,99 tỷ, tương đương khoảng 0,66 tỷ. Giá trị trước thuế khoảng 12,65 tỷ; cộng thuế giá trị gia tăng theo thuế suất áp dụng sẽ ra giá trị sau thuế. Các tỷ lệ trên chỉ để minh họa cách tính, không phải tỷ lệ áp dụng cho dự án thực tế."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "worked-example",
+          "kind": "bars",
+          "title": "Ví dụ tổng hợp kinh phí cho một hạng mục",
+          "caption": "Chi phí trực tiếp 11,0 tỷ, cộng gián tiếp và thu nhập chịu thuế tính trước theo tỷ lệ giả định, ra giá trị trước thuế khoảng 12,65 tỷ.",
+          "alt": "Biểu đồ cột ví dụ giả định cách lập bảng tổng hợp dự toán: vật liệu 8,0 tỷ, nhân công 2,0 tỷ, máy 1,0 tỷ, gián tiếp 0,99 tỷ, thu nhập chịu thuế tính trước 0,66 tỷ, trước thuế 12,65 tỷ.",
+          "note": "Ví dụ giả định; tỷ lệ chỉ để minh họa cách tính",
+          "unit": "tỷ đồng",
+          "items": [
+            {
+              "label": "Vật liệu",
+              "value": 8.0,
+              "tone": "base"
+            },
+            {
+              "label": "Nhân công",
+              "value": 2.0,
+              "tone": "base"
+            },
+            {
+              "label": "Máy thi công",
+              "value": 1.0,
+              "tone": "base"
+            },
+            {
+              "label": "Chi phí gián tiếp",
+              "value": 0.99,
+              "tone": "muted"
+            },
+            {
+              "label": "TN chịu thuế tính trước",
+              "value": 0.66,
+              "tone": "muted"
+            },
+            {
+              "label": "Giá trị trước thuế",
+              "value": 12.65,
+              "tone": "accent"
+            }
+          ]
+        }
       },
       {
         "type": "h2",
@@ -188,6 +266,34 @@
         "text": "Although requirements vary by project type and funding source, the construction cost summary is usually organised into the following groups."
       },
       {
+        "type": "figure",
+        "figure": {
+          "id": "structure",
+          "kind": "stack",
+          "title": "Typical structure of an estimate cost summary",
+          "caption": "Each layer is calculated from the one below with an explicit formula, built on direct cost summed from the detailed estimate.",
+          "alt": "Layer diagram of a construction estimate cost summary: direct cost, indirect cost, pre-calculated taxable income, VAT and contingency.",
+          "layers": [
+            {
+              "label": "VAT, contingency",
+              "detail": "At the applicable rate; contingency where required"
+            },
+            {
+              "label": "Pre-calculated taxable income",
+              "detail": "A rate on direct plus indirect cost"
+            },
+            {
+              "label": "Indirect cost",
+              "detail": "Overheads, temporary works, unquantified items"
+            },
+            {
+              "label": "Direct cost",
+              "detail": "Materials, labour, plant from the detailed estimate"
+            }
+          ]
+        }
+      },
+      {
         "type": "h3",
         "text": "Direct cost"
       },
@@ -222,6 +328,50 @@
       {
         "type": "p",
         "text": "Suppose a section has materials of VND 8.0 billion, labour of 2.0 billion and equipment of 1.0 billion – a direct cost of 11.0 billion. If (hypothetically) general overheads are 6% of direct cost, temporary facilities 1% and unquantifiable work 2%, indirect cost is 0.99 billion. A hypothetical pre-tax profit of 5.5% on the 11.99 billion total adds about 0.66 billion. The pre-tax value is about 12.65 billion; adding VAT at the applicable rate gives the after-tax value. These rates only illustrate the method and are not rates for any real project."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "worked-example",
+          "kind": "bars",
+          "title": "Worked cost summary for one work section",
+          "caption": "Direct cost of 11.0 billion plus indirect cost and pre-calculated taxable income at assumed rates gives about 12.65 billion before tax.",
+          "alt": "Hypothetical bar chart of how an estimate cost summary is built: materials 8.0 billion, labour 2.0, plant 1.0, indirect 0.99, pre-calculated taxable income 0.66, total before tax 12.65 billion.",
+          "note": "Hypothetical example; rates only illustrate the method",
+          "unit": "billion VND",
+          "items": [
+            {
+              "label": "Materials",
+              "value": 8.0,
+              "tone": "base"
+            },
+            {
+              "label": "Labour",
+              "value": 2.0,
+              "tone": "base"
+            },
+            {
+              "label": "Plant",
+              "value": 1.0,
+              "tone": "base"
+            },
+            {
+              "label": "Indirect cost",
+              "value": 0.99,
+              "tone": "muted"
+            },
+            {
+              "label": "Pre-calc. taxable income",
+              "value": 0.66,
+              "tone": "muted"
+            },
+            {
+              "label": "Value before tax",
+              "value": 12.65,
+              "tone": "accent"
+            }
+          ]
+        }
       },
       {
         "type": "h2",

@@ -2,8 +2,16 @@
   "key": "erp-selection-checklist",
   "published": "2026-12-18",
   "cover": "dashboard",
-  "modules": ["project", "cost", "reporting"],
-  "related": ["construction-erp-guide", "erp-implementation-roadmap", "erp-vs-accounting-software"],
+  "modules": [
+    "project",
+    "cost",
+    "reporting"
+  ],
+  "related": [
+    "construction-erp-guide",
+    "erp-implementation-roadmap",
+    "erp-vs-accounting-software"
+  ],
   "vi": {
     "slug": "tieu-chi-chon-phan-mem-erp-xay-dung",
     "title": "Chọn phần mềm ERP xây dựng: checklist câu hỏi trước khi ký hợp đồng",
@@ -12,47 +20,196 @@
     "author": "Đội ngũ ConBase",
     "readingMinutes": 5,
     "body": [
-      { "type": "p", "text": "Chọn phần mềm ERP xây dựng là quyết định ảnh hưởng đến cách doanh nghiệp vận hành trong nhiều năm, nhưng thường được đưa ra sau vài buổi trình diễn đẹp mắt. Rủi ro lớn nhất không phải chọn phần mềm thiếu tính năng, mà là chọn phần mềm không phù hợp với cách doanh nghiệp xây dựng kiểm soát chi phí, hợp đồng và công trường." },
-      { "type": "p", "text": "Dưới đây là bộ câu hỏi được nhóm theo từng lĩnh vực. Mục tiêu không phải để nhà cung cấp trả lời “có” cho mọi câu, mà để buộc họ chứng minh trên màn hình, với dữ liệu gần với thực tế của bạn." },
-      { "type": "h2", "text": "Trước khi hỏi nhà cung cấp: tự hỏi doanh nghiệp mình" },
-      { "type": "p", "text": "Nhiều dự án ERP thất bại vì doanh nghiệp chưa rõ mình cần gì. Trước buổi demo đầu tiên, ban giám đốc nên thống nhất ba đến năm vấn đề ưu tiên, ví dụ: không biết lãi lỗ từng công trình trước khi quyết toán, mua hàng vượt dự toán mà không ai phát hiện, hồ sơ thanh toán với chủ đầu tư chậm, hoặc báo cáo cuối tháng mất cả tuần tổng hợp từ Excel. Mỗi vấn đề nên đi kèm một tiêu chí đo được sau triển khai." },
-      { "type": "p", "text": "Cũng cần xác định ai là người dùng chính: phòng dự toán, đội dự án, mua hàng, kho, công trường, tài chính hay ban giám đốc. Một hệ thống tốt cho kế toán chưa chắc tốt cho chỉ huy trưởng ngoài công trường." },
-      { "type": "h2", "text": "Nhóm câu hỏi về nghiệp vụ xây dựng" },
-      { "type": "ul", "items": [
-        "Dự toán: có lập được bảng khối lượng dạng cây, diễn giải khối lượng, phân tích đơn giá từ định mức và bảng giá không? Bộ định mức do ai nhập và ai chịu trách nhiệm kiểm tra?",
-        "Phiên bản: có quản lý được dự toán thiết kế, dự thầu, hợp đồng, thi công và so sánh giữa các phiên bản không?",
-        "Chi phí: hệ thống ghi nhận chi phí cam kết từ lúc ký đơn hàng, hợp đồng hay chỉ khi có hóa đơn? Có ngân sách gốc và điều chỉnh theo WBS và mã chi phí không?",
-        "Hợp đồng: có theo dõi phụ lục, phát sinh, tạm ứng, bảo lãnh, giữ lại bảo hành, nghiệm thu và hồ sơ thanh toán không?",
-        "Mua hàng và kho: có luồng phiếu yêu cầu – chào giá – đơn hàng – nhận hàng – đối chiếu hóa đơn và kho công trình gắn với dự án không?",
-        "Thi công: nhật ký công trường, tiến độ theo khối lượng được xác nhận, chất lượng, an toàn có nằm trong cùng hệ thống không?"
-      ] },
-      { "type": "h2", "text": "Nhóm câu hỏi về kiểm soát và bảo mật" },
-      { "type": "ol", "items": [
-        "Phân quyền có kiểm tra ở phía máy chủ cho từng chức năng và từng dự án, hay chỉ ẩn nút trên giao diện?",
-        "Người lập chứng từ có bị chặn tự phê duyệt chứng từ của chính mình không?",
-        "Quy trình duyệt có cấu hình được nhiều bước, ngưỡng giá trị và ủy quyền khi vắng mặt không?",
-        "Mọi thay đổi trên dữ liệu quan trọng có được ghi nhật ký: ai, lúc nào, giá trị trước và sau?",
-        "Có hỗ trợ xác thực nhiều lớp cho người dùng có quyền cao không?",
-        "Giá vốn, đơn giá giao khoán có được ẩn với người không có quyền không?"
-      ] },
-      { "type": "h2", "text": "Nhóm câu hỏi về dữ liệu, tích hợp và báo cáo" },
-      { "type": "p", "text": "Hỏi cụ thể dữ liệu nào nhập được từ Excel (định mức, bảng giá, WBS, ngân sách, danh mục vật tư) và dữ liệu nào phải nhập tay. Hỏi về kết nối với phần mềm kế toán, hệ thống nhân sự – tiền lương, ngân hàng: đã có kết nối chạy thực tế hay mới là “có thể làm”? Với báo cáo, hãy yêu cầu nhà cung cấp tạo một báo cáo mới ngay trong buổi demo, thay vì chỉ xem báo cáo dựng sẵn." },
-      { "type": "p", "text": "Đừng quên quyền sở hữu dữ liệu: khi ngừng sử dụng, doanh nghiệp có xuất được toàn bộ dữ liệu ở định dạng mở không? Dữ liệu được lưu ở đâu, sao lưu thế nào?" },
-      { "type": "h2", "text": "Nhóm câu hỏi về AI và các tuyên bố “thông minh”" },
-      { "type": "p", "text": "Khi nhà cung cấp giới thiệu tính năng AI, hãy hỏi: tính năng nào thực sự dùng mô hình ngôn ngữ, tính năng nào là quy tắc cố định? AI có trích dẫn nguồn (tài liệu, trang, đoạn văn) để người dùng kiểm tra không? AI có tôn trọng phân quyền của người hỏi không? AI có được phép tự phê duyệt, tự sửa ngân sách hay hợp đồng không? Ai trả chi phí sử dụng mô hình và dữ liệu có được gửi ra ngoài không?" },
-      { "type": "quote", "text": "Một buổi demo tốt không phải buổi demo có nhiều tính năng nhất, mà là buổi demo chạy được quy trình của chính doanh nghiệp bạn." },
-      { "type": "h2", "text": "Cách kiểm chứng: demo theo kịch bản, không theo slide" },
-      { "type": "p", "text": "Hãy chuẩn bị một kịch bản dựa trên công trình thật (đã ẩn thông tin nhạy cảm), ví dụ giả định: lập dự toán 200 dòng, tạo ngân sách, ký một hợp đồng thầu phụ vượt ngân sách hạng mục, xem hệ thống cảnh báo hay chặn, nghiệm thu một đợt, lập hồ sơ thanh toán và xem báo cáo lãi lỗ thay đổi ra sao. Yêu cầu nhà cung cấp thực hiện từng bước trước mặt đội ngũ của bạn. Hỏi rõ tính năng nào đã hoàn thiện, tính năng nào đang hoàn thiện một phần và tính năng nào thuộc lộ trình – rồi ghi vào hợp đồng." },
-      { "type": "p", "text": "Cuối cùng, chấm điểm theo trọng số đã thống nhất từ đầu, có sự tham gia của người dùng chính chứ không chỉ ban giám đốc và bộ phận công nghệ." },
-      { "type": "h2", "text": "ConBase hỗ trợ việc này như thế nào" },
-      { "type": "p", "text": "ConBase Construction ERP bao phủ chuỗi nghiệp vụ từ kinh doanh – đấu thầu, dự toán, dự án, thi công, mua hàng, kho, hợp đồng, chi phí đến tài chính và báo cáo. Phân quyền được kiểm tra phía máy chủ theo vai trò và phạm vi dự án, người lập dự toán không thể tự duyệt, quy trình duyệt cấu hình được nhiều bước và ủy quyền, có nhật ký thay đổi và xác thực nhiều lớp. Định mức, bảng giá, WBS và ngân sách nhập được từ Excel; riêng danh mục vật tư hiện chưa có chức năng nhập từ Excel, và hệ thống không cài sẵn dữ liệu định mức Nhà nước – doanh nghiệp tự nhập các bộ đã công bố." },
-      { "type": "p", "text": "Giao diện ERP hiện chỉ có tiếng Việt, chạy tốt trên trình duyệt điện thoại nhưng chưa có ứng dụng di động riêng. Các tính năng AI như trợ lý hay phân tích hồ sơ thầu, hợp đồng cần doanh nghiệp tự cung cấp khóa API của nhà cung cấp mô hình; một số chức năng “thông minh” như kiểm tra dự toán hay phát hiện bất thường là quy tắc cố định, không dùng mô hình ngôn ngữ. Bạn có thể đăng ký một buổi demo theo kịch bản của doanh nghiệp mình trên bộ dữ liệu mẫu." }
+      {
+        "type": "p",
+        "text": "Chọn phần mềm ERP xây dựng là quyết định ảnh hưởng đến cách doanh nghiệp vận hành trong nhiều năm, nhưng thường được đưa ra sau vài buổi trình diễn đẹp mắt. Rủi ro lớn nhất không phải chọn phần mềm thiếu tính năng, mà là chọn phần mềm không phù hợp với cách doanh nghiệp xây dựng kiểm soát chi phí, hợp đồng và công trường."
+      },
+      {
+        "type": "p",
+        "text": "Dưới đây là bộ câu hỏi được nhóm theo từng lĩnh vực. Mục tiêu không phải để nhà cung cấp trả lời “có” cho mọi câu, mà để buộc họ chứng minh trên màn hình, với dữ liệu gần với thực tế của bạn."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "question-groups",
+          "kind": "tree",
+          "title": "Bộ câu hỏi chọn phần mềm ERP xây dựng",
+          "caption": "Chia câu hỏi theo bốn nhóm giúp buổi demo đi qua cả nghiệp vụ, kiểm soát, dữ liệu và AI thay vì chỉ xem tính năng nổi bật.",
+          "alt": "Sơ đồ cây bộ câu hỏi chọn ERP xây dựng gồm bốn nhóm: nghiệp vụ xây dựng, kiểm soát và bảo mật, dữ liệu và tích hợp, AI và các tuyên bố thông minh.",
+          "root": "Checklist chọn ERP",
+          "children": [
+            {
+              "label": "Nghiệp vụ xây dựng",
+              "children": [
+                "Dự toán, phiên bản",
+                "Chi phí cam kết",
+                "Hợp đồng, nghiệm thu",
+                "Mua hàng, kho"
+              ]
+            },
+            {
+              "label": "Kiểm soát, bảo mật",
+              "children": [
+                "Phân quyền phía máy chủ",
+                "Chặn tự phê duyệt",
+                "Nhật ký thay đổi"
+              ]
+            },
+            {
+              "label": "Dữ liệu, tích hợp",
+              "children": [
+                "Nhập từ Excel",
+                "Kết nối kế toán",
+                "Xuất dữ liệu mở"
+              ]
+            },
+            {
+              "label": "AI",
+              "children": [
+                "Trích dẫn nguồn",
+                "Tôn trọng phân quyền",
+                "Không tự phê duyệt"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Trước khi hỏi nhà cung cấp: tự hỏi doanh nghiệp mình"
+      },
+      {
+        "type": "p",
+        "text": "Nhiều dự án ERP thất bại vì doanh nghiệp chưa rõ mình cần gì. Trước buổi demo đầu tiên, ban giám đốc nên thống nhất ba đến năm vấn đề ưu tiên, ví dụ: không biết lãi lỗ từng công trình trước khi quyết toán, mua hàng vượt dự toán mà không ai phát hiện, hồ sơ thanh toán với chủ đầu tư chậm, hoặc báo cáo cuối tháng mất cả tuần tổng hợp từ Excel. Mỗi vấn đề nên đi kèm một tiêu chí đo được sau triển khai."
+      },
+      {
+        "type": "p",
+        "text": "Cũng cần xác định ai là người dùng chính: phòng dự toán, đội dự án, mua hàng, kho, công trường, tài chính hay ban giám đốc. Một hệ thống tốt cho kế toán chưa chắc tốt cho chỉ huy trưởng ngoài công trường."
+      },
+      {
+        "type": "h2",
+        "text": "Nhóm câu hỏi về nghiệp vụ xây dựng"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Dự toán: có lập được bảng khối lượng dạng cây, diễn giải khối lượng, phân tích đơn giá từ định mức và bảng giá không? Bộ định mức do ai nhập và ai chịu trách nhiệm kiểm tra?",
+          "Phiên bản: có quản lý được dự toán thiết kế, dự thầu, hợp đồng, thi công và so sánh giữa các phiên bản không?",
+          "Chi phí: hệ thống ghi nhận chi phí cam kết từ lúc ký đơn hàng, hợp đồng hay chỉ khi có hóa đơn? Có ngân sách gốc và điều chỉnh theo WBS và mã chi phí không?",
+          "Hợp đồng: có theo dõi phụ lục, phát sinh, tạm ứng, bảo lãnh, giữ lại bảo hành, nghiệm thu và hồ sơ thanh toán không?",
+          "Mua hàng và kho: có luồng phiếu yêu cầu – chào giá – đơn hàng – nhận hàng – đối chiếu hóa đơn và kho công trình gắn với dự án không?",
+          "Thi công: nhật ký công trường, tiến độ theo khối lượng được xác nhận, chất lượng, an toàn có nằm trong cùng hệ thống không?"
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Nhóm câu hỏi về kiểm soát và bảo mật"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Phân quyền có kiểm tra ở phía máy chủ cho từng chức năng và từng dự án, hay chỉ ẩn nút trên giao diện?",
+          "Người lập chứng từ có bị chặn tự phê duyệt chứng từ của chính mình không?",
+          "Quy trình duyệt có cấu hình được nhiều bước, ngưỡng giá trị và ủy quyền khi vắng mặt không?",
+          "Mọi thay đổi trên dữ liệu quan trọng có được ghi nhật ký: ai, lúc nào, giá trị trước và sau?",
+          "Có hỗ trợ xác thực nhiều lớp cho người dùng có quyền cao không?",
+          "Giá vốn, đơn giá giao khoán có được ẩn với người không có quyền không?"
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Nhóm câu hỏi về dữ liệu, tích hợp và báo cáo"
+      },
+      {
+        "type": "p",
+        "text": "Hỏi cụ thể dữ liệu nào nhập được từ Excel (định mức, bảng giá, WBS, ngân sách, danh mục vật tư) và dữ liệu nào phải nhập tay. Hỏi về kết nối với phần mềm kế toán, hệ thống nhân sự – tiền lương, ngân hàng: đã có kết nối chạy thực tế hay mới là “có thể làm”? Với báo cáo, hãy yêu cầu nhà cung cấp tạo một báo cáo mới ngay trong buổi demo, thay vì chỉ xem báo cáo dựng sẵn."
+      },
+      {
+        "type": "p",
+        "text": "Đừng quên quyền sở hữu dữ liệu: khi ngừng sử dụng, doanh nghiệp có xuất được toàn bộ dữ liệu ở định dạng mở không? Dữ liệu được lưu ở đâu, sao lưu thế nào?"
+      },
+      {
+        "type": "h2",
+        "text": "Nhóm câu hỏi về AI và các tuyên bố “thông minh”"
+      },
+      {
+        "type": "p",
+        "text": "Khi nhà cung cấp giới thiệu tính năng AI, hãy hỏi: tính năng nào thực sự dùng mô hình ngôn ngữ, tính năng nào là quy tắc cố định? AI có trích dẫn nguồn (tài liệu, trang, đoạn văn) để người dùng kiểm tra không? AI có tôn trọng phân quyền của người hỏi không? AI có được phép tự phê duyệt, tự sửa ngân sách hay hợp đồng không? Ai trả chi phí sử dụng mô hình và dữ liệu có được gửi ra ngoài không?"
+      },
+      {
+        "type": "quote",
+        "text": "Một buổi demo tốt không phải buổi demo có nhiều tính năng nhất, mà là buổi demo chạy được quy trình của chính doanh nghiệp bạn."
+      },
+      {
+        "type": "h2",
+        "text": "Cách kiểm chứng: demo theo kịch bản, không theo slide"
+      },
+      {
+        "type": "p",
+        "text": "Hãy chuẩn bị một kịch bản dựa trên công trình thật (đã ẩn thông tin nhạy cảm), ví dụ giả định: lập dự toán 200 dòng, tạo ngân sách, ký một hợp đồng thầu phụ vượt ngân sách hạng mục, xem hệ thống cảnh báo hay chặn, nghiệm thu một đợt, lập hồ sơ thanh toán và xem báo cáo lãi lỗ thay đổi ra sao. Yêu cầu nhà cung cấp thực hiện từng bước trước mặt đội ngũ của bạn. Hỏi rõ tính năng nào đã hoàn thiện, tính năng nào đang hoàn thiện một phần và tính năng nào thuộc lộ trình – rồi ghi vào hợp đồng."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "scripted-demo",
+          "kind": "compare",
+          "title": "Demo theo slide và demo theo kịch bản",
+          "caption": "Kịch bản dựa trên quy trình của chính doanh nghiệp buộc nhà cung cấp chứng minh từng bước trên dữ liệu gần với thực tế.",
+          "alt": "So sánh khi đánh giá phần mềm ERP xây dựng: demo theo slide của nhà cung cấp với demo theo kịch bản do doanh nghiệp chuẩn bị, chạy từng bước từ dự toán đến báo cáo lãi lỗ.",
+          "left": {
+            "title": "Demo theo slide",
+            "items": [
+              "Nhà cung cấp chọn tính năng để trình diễn",
+              "Dữ liệu mẫu đẹp, ít dòng",
+              "Câu trả lời “có” cho mọi câu hỏi",
+              "Không rõ tính năng nào còn trong lộ trình"
+            ]
+          },
+          "right": {
+            "title": "Demo theo kịch bản",
+            "items": [
+              "Doanh nghiệp tự chuẩn bị quy trình",
+              "Dự toán khoảng 200 dòng, gần thực tế",
+              "Thử vượt ngân sách: cảnh báo hay chặn",
+              "Chấm điểm theo trọng số đã thống nhất"
+            ]
+          }
+        }
+      },
+      {
+        "type": "p",
+        "text": "Cuối cùng, chấm điểm theo trọng số đã thống nhất từ đầu, có sự tham gia của người dùng chính chứ không chỉ ban giám đốc và bộ phận công nghệ."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ việc này như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP bao phủ chuỗi nghiệp vụ từ kinh doanh – đấu thầu, dự toán, dự án, thi công, mua hàng, kho, hợp đồng, chi phí đến tài chính và báo cáo. Phân quyền được kiểm tra phía máy chủ theo vai trò và phạm vi dự án, người lập dự toán không thể tự duyệt, quy trình duyệt cấu hình được nhiều bước và ủy quyền, có nhật ký thay đổi và xác thực nhiều lớp. Định mức, bảng giá, WBS và ngân sách nhập được từ Excel; riêng danh mục vật tư hiện chưa có chức năng nhập từ Excel, và hệ thống không cài sẵn dữ liệu định mức Nhà nước – doanh nghiệp tự nhập các bộ đã công bố."
+      },
+      {
+        "type": "p",
+        "text": "Giao diện ERP hiện chỉ có tiếng Việt, chạy tốt trên trình duyệt điện thoại nhưng chưa có ứng dụng di động riêng. Các tính năng AI như trợ lý hay phân tích hồ sơ thầu, hợp đồng cần doanh nghiệp tự cung cấp khóa API của nhà cung cấp mô hình; một số chức năng “thông minh” như kiểm tra dự toán hay phát hiện bất thường là quy tắc cố định, không dùng mô hình ngôn ngữ. Bạn có thể đăng ký một buổi demo theo kịch bản của doanh nghiệp mình trên bộ dữ liệu mẫu."
+      }
     ],
     "faq": [
-      { "q": "Tiêu chí quan trọng nhất khi chọn phần mềm ERP xây dựng là gì?", "a": "Mức độ phù hợp với cách doanh nghiệp kiểm soát chi phí theo công trình: ghi nhận chi phí cam kết, ngân sách theo WBS và mã chi phí, liên kết hợp đồng – nghiệm thu – thanh toán. Tính năng phụ trợ nên xét sau." },
-      { "q": "Nên demo phần mềm ERP như thế nào để đánh giá khách quan?", "a": "Chuẩn bị kịch bản từ một công trình thật đã ẩn thông tin nhạy cảm và yêu cầu nhà cung cấp thực hiện từng bước trước mặt người dùng chính, thay vì xem bài trình bày dựng sẵn." },
-      { "q": "Làm sao biết tính năng nào của phần mềm đã thực sự hoàn thiện?", "a": "Yêu cầu nhà cung cấp phân loại rõ đã hoàn thiện, hoàn thiện một phần và lộ trình, chạy thử trên hệ thống thật và ghi phạm vi vào hợp đồng." },
-      { "q": "Có cần hỏi về AI khi chọn ERP xây dựng không?", "a": "Có. Hãy hỏi AI có trích dẫn nguồn, có tôn trọng phân quyền, có được tự thay đổi dữ liệu không, và chi phí sử dụng mô hình do ai chi trả." }
+      {
+        "q": "Tiêu chí quan trọng nhất khi chọn phần mềm ERP xây dựng là gì?",
+        "a": "Mức độ phù hợp với cách doanh nghiệp kiểm soát chi phí theo công trình: ghi nhận chi phí cam kết, ngân sách theo WBS và mã chi phí, liên kết hợp đồng – nghiệm thu – thanh toán. Tính năng phụ trợ nên xét sau."
+      },
+      {
+        "q": "Nên demo phần mềm ERP như thế nào để đánh giá khách quan?",
+        "a": "Chuẩn bị kịch bản từ một công trình thật đã ẩn thông tin nhạy cảm và yêu cầu nhà cung cấp thực hiện từng bước trước mặt người dùng chính, thay vì xem bài trình bày dựng sẵn."
+      },
+      {
+        "q": "Làm sao biết tính năng nào của phần mềm đã thực sự hoàn thiện?",
+        "a": "Yêu cầu nhà cung cấp phân loại rõ đã hoàn thiện, hoàn thiện một phần và lộ trình, chạy thử trên hệ thống thật và ghi phạm vi vào hợp đồng."
+      },
+      {
+        "q": "Có cần hỏi về AI khi chọn ERP xây dựng không?",
+        "a": "Có. Hãy hỏi AI có trích dẫn nguồn, có tôn trọng phân quyền, có được tự thay đổi dữ liệu không, và chi phí sử dụng mô hình do ai chi trả."
+      }
     ]
   },
   "en": {
@@ -63,47 +220,196 @@
     "author": "ConBase team",
     "readingMinutes": 4,
     "body": [
-      { "type": "p", "text": "Choosing construction ERP software shapes how a company operates for years, yet the decision is often made after a few polished demos. The biggest risk is not picking software that lacks features, but picking software that does not fit how a contractor controls cost, contracts and the site." },
-      { "type": "p", "text": "Below is a set of questions grouped by area. The aim is not to get a “yes” to every question, but to make the vendor prove it on screen, with data close to your own reality." },
-      { "type": "h2", "text": "Before asking vendors: ask yourselves" },
-      { "type": "p", "text": "Many ERP projects fail because the company is unclear about what it needs. Before the first demo, management should agree on three to five priority problems – for example: no project P&L until the final account, purchases exceeding the estimate unnoticed, slow payment claims to the client, or a month-end report that takes a week to compile from Excel. Each problem should have a measurable success criterion." },
-      { "type": "p", "text": "Also decide who the primary users are: estimators, project teams, buyers, storekeepers, site staff, finance or executives. A system that suits accountants does not necessarily suit a site manager." },
-      { "type": "h2", "text": "Questions about construction processes" },
-      { "type": "ul", "items": [
-        "Estimating: can it build a tree-structured BOQ, quantity takeoff, and unit price analysis from norms and price lists? Who loads the norm sets and who is responsible for checking them?",
-        "Versions: can it manage design, tender, contract and construction estimates and compare versions?",
-        "Cost: does it record committed cost when an order or contract is signed, or only when invoices arrive? Are there original and revised budgets by WBS and cost code?",
-        "Contracts: does it track appendices, variations, advances, guarantees, retention, acceptances and payment claims?",
-        "Procurement and stock: is there a request – quotation – order – receipt – invoice matching flow and project-linked site warehouses?",
-        "Site: are the site diary, progress by verified quantities, quality and safety in the same system?"
-      ] },
-      { "type": "h2", "text": "Questions about control and security" },
-      { "type": "ol", "items": [
-        "Are permissions enforced on the server for each function and each project, or are buttons merely hidden in the UI?",
-        "Is the person who creates a document prevented from approving it?",
-        "Can approval workflows be configured with multiple steps, value thresholds and delegation?",
-        "Is every change to important data logged: who, when, values before and after?",
-        "Is multi-factor authentication available for privileged users?",
-        "Are cost prices and subcontract rates hidden from users without permission?"
-      ] },
-      { "type": "h2", "text": "Questions about data, integration and reporting" },
-      { "type": "p", "text": "Ask specifically which data can be imported from Excel (norms, price lists, WBS, budgets, material catalogue) and which must be keyed in. Ask about connections to accounting, HR and payroll, and banks: is there a working connection in use, or only “we can build it”? For reporting, ask the vendor to create a new report live during the demo rather than showing prebuilt ones." },
-      { "type": "p", "text": "Do not forget data ownership: if you stop using the system, can you export all your data in an open format? Where is data stored and how is it backed up?" },
-      { "type": "h2", "text": "Questions about AI and “smart” claims" },
-      { "type": "p", "text": "When a vendor presents AI features, ask: which features actually use a language model and which are fixed rules? Does the AI cite sources (document, page, passage) so users can check? Does it respect the asker’s permissions? Is it allowed to approve, or change budgets or contracts, on its own? Who pays for model usage, and is data sent outside?" },
-      { "type": "quote", "text": "A good demo is not the one with the most features, but the one that runs your own company’s process." },
-      { "type": "h2", "text": "How to verify: scripted demos, not slides" },
-      { "type": "p", "text": "Prepare a script based on a real project (with sensitive details removed). Hypothetical example: build a 200-line estimate, create a budget, sign a subcontract that exceeds the work-item budget and see whether the system warns or blocks, certify one stage, prepare a payment claim and watch how the P&L changes. Ask the vendor to perform each step in front of your team. Ask which features are complete, which are partially available and which are on the roadmap – then put that in the contract." },
-      { "type": "p", "text": "Finally, score against weights agreed up front, with the primary users involved, not only executives and IT." },
-      { "type": "h2", "text": "How ConBase supports this" },
-      { "type": "p", "text": "ConBase Construction ERP covers the chain from business development and bidding, estimating, projects, site, procurement, warehouses, contracts and cost through to finance and reporting. Permissions are enforced on the server by role and project scope, estimate submitters cannot approve their own estimates, approval workflows support multiple steps and delegation, and there is an audit log and multi-factor authentication. Norms, price lists, WBS and budgets can be imported from Excel; the material catalogue does not yet have an Excel import, and no state norm data is preloaded – companies import the published sets themselves." },
-      { "type": "p", "text": "The ERP interface is currently Vietnamese only and works in mobile browsers, but there is no native mobile app. AI features such as the assistant and tender or contract analysis require the company to supply its own model provider API key; some “smart” functions, such as estimate checks and anomaly detection, are fixed rules rather than language models. You can request a demo that follows your own scenario on sample data." }
+      {
+        "type": "p",
+        "text": "Choosing construction ERP software shapes how a company operates for years, yet the decision is often made after a few polished demos. The biggest risk is not picking software that lacks features, but picking software that does not fit how a contractor controls cost, contracts and the site."
+      },
+      {
+        "type": "p",
+        "text": "Below is a set of questions grouped by area. The aim is not to get a “yes” to every question, but to make the vendor prove it on screen, with data close to your own reality."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "question-groups",
+          "kind": "tree",
+          "title": "Question groups for choosing construction ERP",
+          "caption": "Grouping questions into four areas makes the demo cover operations, controls, data and AI rather than just headline features.",
+          "alt": "Tree diagram of a construction ERP selection checklist in four groups: construction operations, control and security, data and integration, and AI claims.",
+          "root": "ERP selection checklist",
+          "children": [
+            {
+              "label": "Construction operations",
+              "children": [
+                "Estimates, versions",
+                "Committed cost",
+                "Contracts, certification",
+                "Purchasing, inventory"
+              ]
+            },
+            {
+              "label": "Control, security",
+              "children": [
+                "Server-side permissions",
+                "No self-approval",
+                "Change log"
+              ]
+            },
+            {
+              "label": "Data, integration",
+              "children": [
+                "Excel import",
+                "Accounting link",
+                "Open data export"
+              ]
+            },
+            {
+              "label": "AI",
+              "children": [
+                "Cites sources",
+                "Respects permissions",
+                "Never self-approves"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Before asking vendors: ask yourselves"
+      },
+      {
+        "type": "p",
+        "text": "Many ERP projects fail because the company is unclear about what it needs. Before the first demo, management should agree on three to five priority problems – for example: no project P&L until the final account, purchases exceeding the estimate unnoticed, slow payment claims to the client, or a month-end report that takes a week to compile from Excel. Each problem should have a measurable success criterion."
+      },
+      {
+        "type": "p",
+        "text": "Also decide who the primary users are: estimators, project teams, buyers, storekeepers, site staff, finance or executives. A system that suits accountants does not necessarily suit a site manager."
+      },
+      {
+        "type": "h2",
+        "text": "Questions about construction processes"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Estimating: can it build a tree-structured BOQ, quantity takeoff, and unit price analysis from norms and price lists? Who loads the norm sets and who is responsible for checking them?",
+          "Versions: can it manage design, tender, contract and construction estimates and compare versions?",
+          "Cost: does it record committed cost when an order or contract is signed, or only when invoices arrive? Are there original and revised budgets by WBS and cost code?",
+          "Contracts: does it track appendices, variations, advances, guarantees, retention, acceptances and payment claims?",
+          "Procurement and stock: is there a request – quotation – order – receipt – invoice matching flow and project-linked site warehouses?",
+          "Site: are the site diary, progress by verified quantities, quality and safety in the same system?"
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Questions about control and security"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Are permissions enforced on the server for each function and each project, or are buttons merely hidden in the UI?",
+          "Is the person who creates a document prevented from approving it?",
+          "Can approval workflows be configured with multiple steps, value thresholds and delegation?",
+          "Is every change to important data logged: who, when, values before and after?",
+          "Is multi-factor authentication available for privileged users?",
+          "Are cost prices and subcontract rates hidden from users without permission?"
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Questions about data, integration and reporting"
+      },
+      {
+        "type": "p",
+        "text": "Ask specifically which data can be imported from Excel (norms, price lists, WBS, budgets, material catalogue) and which must be keyed in. Ask about connections to accounting, HR and payroll, and banks: is there a working connection in use, or only “we can build it”? For reporting, ask the vendor to create a new report live during the demo rather than showing prebuilt ones."
+      },
+      {
+        "type": "p",
+        "text": "Do not forget data ownership: if you stop using the system, can you export all your data in an open format? Where is data stored and how is it backed up?"
+      },
+      {
+        "type": "h2",
+        "text": "Questions about AI and “smart” claims"
+      },
+      {
+        "type": "p",
+        "text": "When a vendor presents AI features, ask: which features actually use a language model and which are fixed rules? Does the AI cite sources (document, page, passage) so users can check? Does it respect the asker’s permissions? Is it allowed to approve, or change budgets or contracts, on its own? Who pays for model usage, and is data sent outside?"
+      },
+      {
+        "type": "quote",
+        "text": "A good demo is not the one with the most features, but the one that runs your own company’s process."
+      },
+      {
+        "type": "h2",
+        "text": "How to verify: scripted demos, not slides"
+      },
+      {
+        "type": "p",
+        "text": "Prepare a script based on a real project (with sensitive details removed). Hypothetical example: build a 200-line estimate, create a budget, sign a subcontract that exceeds the work-item budget and see whether the system warns or blocks, certify one stage, prepare a payment claim and watch how the P&L changes. Ask the vendor to perform each step in front of your team. Ask which features are complete, which are partially available and which are on the roadmap – then put that in the contract."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "scripted-demo",
+          "kind": "compare",
+          "title": "Slide-driven demo vs scripted demo",
+          "caption": "A script based on your own processes forces the vendor to prove each step on data close to reality.",
+          "alt": "Comparison for evaluating construction ERP software: a vendor slide-driven demo versus a scripted demo prepared by the company, run step by step from estimate to project P&L.",
+          "left": {
+            "title": "Slide-driven demo",
+            "items": [
+              "Vendor picks which features to show",
+              "Polished sample data, few lines",
+              "“Yes” to every question",
+              "Unclear which features are roadmap"
+            ]
+          },
+          "right": {
+            "title": "Scripted demo",
+            "items": [
+              "Company prepares its own process",
+              "Around 200 estimate lines, realistic",
+              "Exceed a budget: warn or block?",
+              "Score against agreed weightings"
+            ]
+          }
+        }
+      },
+      {
+        "type": "p",
+        "text": "Finally, score against weights agreed up front, with the primary users involved, not only executives and IT."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports this"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP covers the chain from business development and bidding, estimating, projects, site, procurement, warehouses, contracts and cost through to finance and reporting. Permissions are enforced on the server by role and project scope, estimate submitters cannot approve their own estimates, approval workflows support multiple steps and delegation, and there is an audit log and multi-factor authentication. Norms, price lists, WBS and budgets can be imported from Excel; the material catalogue does not yet have an Excel import, and no state norm data is preloaded – companies import the published sets themselves."
+      },
+      {
+        "type": "p",
+        "text": "The ERP interface is currently Vietnamese only and works in mobile browsers, but there is no native mobile app. AI features such as the assistant and tender or contract analysis require the company to supply its own model provider API key; some “smart” functions, such as estimate checks and anomaly detection, are fixed rules rather than language models. You can request a demo that follows your own scenario on sample data."
+      }
     ],
     "faq": [
-      { "q": "What is the most important criterion when choosing construction ERP software?", "a": "Fit with how you control cost by project: committed cost, budgets by WBS and cost code, and the link between contracts, acceptance and payment. Secondary features come later." },
-      { "q": "How should we run an ERP demo to evaluate it objectively?", "a": "Prepare a script from a real project with sensitive details removed and have the vendor perform each step in front of the primary users, instead of watching a prepared presentation." },
-      { "q": "How can we tell which features are really finished?", "a": "Ask the vendor to classify features as complete, partial or roadmap, test them on the live system and write the scope into the contract." },
-      { "q": "Should we ask about AI when selecting a construction ERP?", "a": "Yes. Ask whether the AI cites sources, respects permissions, can change data by itself, and who pays for model usage." }
+      {
+        "q": "What is the most important criterion when choosing construction ERP software?",
+        "a": "Fit with how you control cost by project: committed cost, budgets by WBS and cost code, and the link between contracts, acceptance and payment. Secondary features come later."
+      },
+      {
+        "q": "How should we run an ERP demo to evaluate it objectively?",
+        "a": "Prepare a script from a real project with sensitive details removed and have the vendor perform each step in front of the primary users, instead of watching a prepared presentation."
+      },
+      {
+        "q": "How can we tell which features are really finished?",
+        "a": "Ask the vendor to classify features as complete, partial or roadmap, test them on the live system and write the scope into the contract."
+      },
+      {
+        "q": "Should we ask about AI when selecting a construction ERP?",
+        "a": "Yes. Ask whether the AI cites sources, respects permissions, can change data by itself, and who pays for model usage."
+      }
     ]
   }
 }

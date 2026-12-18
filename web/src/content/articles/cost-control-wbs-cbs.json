@@ -54,6 +54,39 @@
         ]
       },
       {
+        "type": "figure",
+        "figure": {
+          "id": "control-stages",
+          "kind": "flow",
+          "title": "Năm giai đoạn kiểm soát chi phí công trình",
+          "caption": "Giai đoạn cam kết là điểm có thể hành động: kiểm tra ngân sách khi ký đơn hàng, hợp đồng thay vì chờ hóa đơn.",
+          "alt": "Sơ đồ năm giai đoạn kiểm soát chi phí theo WBS và CBS: ngân sách từ dự toán duyệt, cam kết khi ký đơn hàng và hợp đồng, chi phí thực tế, dự báo ETC/EAC và quyết toán.",
+          "steps": [
+            {
+              "label": "Ngân sách",
+              "detail": "Từ dự toán duyệt, bản gốc và điều chỉnh"
+            },
+            {
+              "label": "Cam kết",
+              "detail": "Đơn hàng, hợp đồng, phát sinh đã ký"
+            },
+            {
+              "label": "Thực tế",
+              "detail": "Xuất kho, nghiệm thu, hóa đơn chi phí"
+            },
+            {
+              "label": "Dự báo",
+              "detail": "ETC và EAC khi hoàn thành"
+            },
+            {
+              "label": "Quyết toán",
+              "detail": "Khóa chi phí hạng mục, dự án"
+            }
+          ],
+          "highlight": 1
+        }
+      },
+      {
         "type": "h2",
         "text": "Vì sao chi phí cam kết quan trọng"
       },
@@ -68,6 +101,56 @@
       {
         "type": "p",
         "text": "Sai sót phổ biến là tính trùng: vật tư ghi chi phí khi nhận hóa đơn và lại ghi khi xuất kho; thầu phụ ghi khi nghiệm thu và lại ghi khi nhận hóa đơn. Cần một ma trận quy định rõ chứng từ nào ghi chi phí thực tế, chứng từ nào chỉ để đối chiếu. Ví dụ: vật tư mua về kho ghi chi phí thực tế khi xuất cho công trình; hóa đơn theo đơn hàng chỉ dùng để đối chiếu."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "posting-matrix",
+          "kind": "matrix",
+          "title": "Chứng từ nào ghi chi phí, chứng từ nào chỉ đối chiếu",
+          "caption": "Mỗi khoản chi phí thực tế chỉ được ghi một lần; các chứng từ còn lại dùng để cam kết hoặc đối chiếu, tránh tính trùng.",
+          "alt": "Bảng ma trận kiểm soát chi phí: đơn hàng và hợp đồng ghi cam kết, phiếu xuất kho cho công trình và nghiệm thu khối lượng ghi chi phí thực tế, hóa đơn theo đơn hàng vật tư kho chỉ để đối chiếu.",
+          "corner": "Chứng từ",
+          "columns": [
+            "Cam kết",
+            "Chi phí thực tế",
+            "Chỉ đối chiếu"
+          ],
+          "rows": [
+            {
+              "label": "Đơn hàng, hợp đồng",
+              "cells": [
+                "✓",
+                "—",
+                "—"
+              ]
+            },
+            {
+              "label": "Xuất kho cho công trình",
+              "cells": [
+                "—",
+                "✓",
+                "—"
+              ]
+            },
+            {
+              "label": "Hóa đơn theo đơn hàng kho",
+              "cells": [
+                "—",
+                "—",
+                "✓"
+              ]
+            },
+            {
+              "label": "Nghiệm thu khối lượng",
+              "cells": [
+                "—",
+                "✓",
+                "—"
+              ]
+            }
+          ]
+        }
       },
       {
         "type": "h2",
@@ -145,6 +228,39 @@
         ]
       },
       {
+        "type": "figure",
+        "figure": {
+          "id": "control-stages",
+          "kind": "flow",
+          "title": "Five stages of construction cost control",
+          "caption": "Commitment is where you can still act: check the budget when signing orders and contracts instead of waiting for invoices.",
+          "alt": "Diagram of five construction cost control stages by WBS and CBS: budget from the approved estimate, commitment when orders and contracts are signed, actual cost, ETC/EAC forecast and settlement.",
+          "steps": [
+            {
+              "label": "Budget",
+              "detail": "From approved estimate, original and revised"
+            },
+            {
+              "label": "Commitment",
+              "detail": "Signed orders, contracts, variations"
+            },
+            {
+              "label": "Actual",
+              "detail": "Issues, accepted quantities, invoices"
+            },
+            {
+              "label": "Forecast",
+              "detail": "ETC and EAC at completion"
+            },
+            {
+              "label": "Settlement",
+              "detail": "Costs locked for package or project"
+            }
+          ],
+          "highlight": 1
+        }
+      },
+      {
         "type": "h2",
         "text": "Why committed cost matters"
       },
@@ -159,6 +275,56 @@
       {
         "type": "p",
         "text": "A common mistake is double counting: materials are costed when the invoice arrives and again when issued from the warehouse; a subcontractor is costed at acceptance and again on invoice. You need a matrix stating which document posts actual cost and which is for reconciliation only. For example, materials bought into stock become actual cost when issued to the project; the invoice against the order is only reconciled."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "posting-matrix",
+          "kind": "matrix",
+          "title": "Which documents post cost and which only reconcile",
+          "caption": "Each actual cost is posted only once; the other documents record commitment or serve for reconciliation, which prevents double counting.",
+          "alt": "Cost control matrix: orders and contracts record commitment, warehouse issues to the project and accepted quantities post actual cost, and invoices against stock orders are for reconciliation only.",
+          "corner": "Document",
+          "columns": [
+            "Commitment",
+            "Actual cost",
+            "Reconcile only"
+          ],
+          "rows": [
+            {
+              "label": "Orders, contracts",
+              "cells": [
+                "✓",
+                "—",
+                "—"
+              ]
+            },
+            {
+              "label": "Issue to project",
+              "cells": [
+                "—",
+                "✓",
+                "—"
+              ]
+            },
+            {
+              "label": "Invoice on stock order",
+              "cells": [
+                "—",
+                "—",
+                "✓"
+              ]
+            },
+            {
+              "label": "Accepted quantities",
+              "cells": [
+                "—",
+                "✓",
+                "—"
+              ]
+            }
+          ]
+        }
       },
       {
         "type": "h2",

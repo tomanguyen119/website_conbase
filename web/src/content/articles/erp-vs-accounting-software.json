@@ -2,8 +2,16 @@
   "key": "erp-vs-accounting-software",
   "published": "2026-12-18",
   "cover": "apps",
-  "modules": ["project", "cost", "finance"],
-  "related": ["construction-erp-guide", "project-profitability", "project-cost-ledger"],
+  "modules": [
+    "project",
+    "cost",
+    "finance"
+  ],
+  "related": [
+    "construction-erp-guide",
+    "project-profitability",
+    "project-cost-ledger"
+  ],
   "vi": {
     "slug": "erp-xay-dung-va-phan-mem-ke-toan",
     "title": "ERP xây dựng và phần mềm kế toán: khác nhau ở đâu, khi nào cần cả hai",
@@ -12,48 +20,218 @@
     "author": "Đội ngũ ConBase",
     "readingMinutes": 7,
     "body": [
-      { "type": "p", "text": "Nhiều doanh nghiệp xây dựng đã dùng phần mềm kế toán nhiều năm nhưng giám đốc vẫn không biết công trình nào đang lãi, công trình nào đang lỗ cho đến khi quyết toán. Câu hỏi “đã có phần mềm kế toán xây dựng rồi, có cần ERP xây dựng nữa không?” vì thế xuất hiện rất thường xuyên. Câu trả lời ngắn: hai loại phần mềm giải quyết hai bài toán khác nhau, và trong phần lớn trường hợp chúng bổ sung cho nhau chứ không thay thế nhau." },
-      { "type": "p", "text": "Bài viết này so sánh hai hệ thống theo mục đích, người dùng, dữ liệu và thời điểm ghi nhận, sau đó gợi ý cách phân vai để dữ liệu không bị nhập hai lần và số liệu quản trị khớp với sổ sách." },
-      { "type": "h2", "text": "Phần mềm kế toán trả lời câu hỏi “đã xảy ra gì”" },
-      { "type": "p", "text": "Phần mềm kế toán được thiết kế để ghi nhận nghiệp vụ kinh tế đã phát sinh theo chế độ kế toán: chứng từ, bút toán, sổ cái, báo cáo tài chính, số liệu phục vụ kê khai thuế. Đối tượng chính là kế toán viên và kế toán trưởng. Dữ liệu được tổ chức theo tài khoản kế toán, đối tượng công nợ và kỳ kế toán." },
-      { "type": "p", "text": "Với doanh nghiệp xây dựng, phần mềm kế toán thường theo dõi chi phí sản xuất kinh doanh dở dang theo công trình. Tuy nhiên chi phí chỉ vào sổ khi có chứng từ hợp lệ – hóa đơn về, phiếu xuất kho được ghi, bảng lương được duyệt. Khoảng trễ giữa lúc công việc diễn ra ngoài công trường và lúc con số xuất hiện trong sổ có thể là vài tuần, thậm chí vài tháng." },
-      { "type": "h2", "text": "ERP xây dựng trả lời câu hỏi “đang và sẽ xảy ra gì”" },
-      { "type": "p", "text": "ERP xây dựng quản lý vòng đời của công trình: từ cơ hội kinh doanh, dự toán, hợp đồng với chủ đầu tư, ngân sách, mua hàng, kho, thầu phụ, nghiệm thu, hồ sơ thanh toán đến quyết toán. Người dùng là đội dự án, phòng kỹ thuật – dự toán, mua hàng, chỉ huy trưởng, thủ kho, tài chính và ban giám đốc." },
-      { "type": "p", "text": "Điểm khác biệt cốt lõi là ERP ghi nhận chi phí từ trước khi có hóa đơn. Một đơn hàng thép vừa ký đã là chi phí cam kết; một khối lượng thầu phụ vừa nghiệm thu đã là chi phí thực tế phát sinh về mặt quản trị, dù hóa đơn chưa về. Nhờ đó, giám đốc dự án thấy được ngân sách còn lại, dự báo chi phí khi hoàn thành và mức lãi dự kiến trong khi công trình còn đang thi công." },
-      { "type": "h2", "text": "So sánh nhanh hai hệ thống" },
-      { "type": "ul", "items": [
-        "Mục đích: kế toán phục vụ sổ sách, báo cáo tài chính và nghĩa vụ thuế; ERP xây dựng phục vụ điều hành, kiểm soát chi phí và ra quyết định theo công trình.",
-        "Trục dữ liệu: kế toán tổ chức theo tài khoản và đối tượng; ERP tổ chức theo dự án, hạng mục WBS, mã chi phí CBS, hợp đồng và gói thầu.",
-        "Thời điểm ghi nhận: kế toán ghi khi có chứng từ hợp lệ; ERP ghi từ lúc lập ngân sách, ký cam kết, nghiệm thu khối lượng.",
-        "Người dùng: kế toán là bộ phận chuyên môn; ERP có người dùng ở hầu hết phòng ban và ngoài công trường.",
-        "Đầu ra: kế toán cho bảng cân đối, kết quả kinh doanh, tờ khai; ERP cho báo cáo lãi lỗ công trình, chênh lệch ngân sách, dòng tiền dự án, cảnh báo vượt chi."
-      ] },
-      { "type": "h2", "text": "Ví dụ giả định: cùng một công trình, hai bức tranh" },
-      { "type": "p", "text": "Giả sử một công trình nhà xưởng có giá trị hợp đồng 40 tỷ đồng, dự toán nội bộ 36 tỷ đồng. Đến cuối tháng thứ năm, sổ kế toán ghi nhận chi phí dở dang 14 tỷ đồng, doanh thu đã xuất hóa đơn 15 tỷ đồng – nhìn qua có vẻ ổn." },
-      { "type": "p", "text": "Trong ERP, bức tranh đầy đủ hơn: đã ký thêm hợp đồng thầu phụ và đơn hàng vật tư trị giá 17 tỷ đồng chưa có hóa đơn, khối lượng thầu phụ đã nghiệm thu nhưng chưa thanh toán 2 tỷ đồng, và phần việc còn lại được ước tính 6 tỷ đồng. Dự báo chi phí khi hoàn thành là 39 tỷ đồng – vượt dự toán nội bộ 3 tỷ đồng và lãi gộp dự kiến chỉ còn khoảng 2,5%. Nếu chỉ nhìn sổ kế toán, doanh nghiệp sẽ phát hiện điều này muộn hơn nhiều." },
-      { "type": "quote", "text": "Kế toán cho biết công trình đã tốn bao nhiêu; ERP xây dựng cho biết công trình sẽ tốn bao nhiêu và còn kịp điều chỉnh ở đâu." },
-      { "type": "h2", "text": "Khi nào cần cả hai, khi nào một hệ thống là đủ" },
-      { "type": "p", "text": "Doanh nghiệp nhỏ, ít công trình, chủ yếu thi công khoán gọn với vài đầu mối có thể bắt đầu bằng phần mềm kế toán và bảng tính quản trị. Khi số công trình chạy song song tăng lên, khi có nhiều thầu phụ và nhà cung cấp, hoặc khi ban giám đốc cần số liệu lãi lỗ hằng tháng thay vì cuối năm, bảng tính thường không theo kịp và rủi ro sai lệch lớn dần." },
-      { "type": "p", "text": "Một số ERP xây dựng có cả phân hệ sổ cái. Dù vậy, việc chọn phần mềm làm sổ kế toán chính thức là quyết định cần kế toán trưởng thẩm định: hệ thống tài khoản, mẫu biểu báo cáo, quy trình khóa sổ, hóa đơn điện tử và kê khai thuế phải phù hợp với quy định hiện hành. Doanh nghiệp nên tham khảo ý kiến chuyên môn và kiểm tra văn bản pháp luật đang có hiệu lực thay vì chỉ dựa vào giới thiệu của nhà cung cấp." },
-      { "type": "h2", "text": "Nguyên tắc phân vai để hai hệ thống không giẫm chân nhau" },
-      { "type": "ol", "items": [
-        "Thống nhất một danh mục dùng chung: mã dự án, mã đối tác, mã vật tư, mã chi phí. Đây là điều kiện để đối chiếu số liệu.",
-        "Xác định hệ thống nguồn cho từng loại chứng từ: hợp đồng, đơn hàng, nghiệm thu, hồ sơ thanh toán sinh ra ở ERP; bút toán điều chỉnh, kết chuyển, báo cáo thuế thuộc về sổ kế toán chính thức.",
-        "Quy định rõ chứng từ nào ghi chi phí thực tế ở trục quản trị để tránh ghi trùng, ví dụ vật tư ghi khi xuất cho công trình chứ không ghi lại khi hóa đơn về.",
-        "Đối chiếu định kỳ hằng tháng giữa chi phí quản trị theo công trình và chi phí dở dang trên sổ; chênh lệch phải giải thích được bằng chi phí đã nghiệm thu chưa có hóa đơn hoặc chi phí phân bổ.",
-        "Phân quyền tách bạch: người lập, người duyệt và người xác nhận thanh toán là những người khác nhau."
-      ] },
-      { "type": "h3", "text": "Những sai lầm thường gặp" },
-      { "type": "p", "text": "Sai lầm đầu tiên là kỳ vọng phần mềm kế toán tự trả lời câu hỏi lãi lỗ công trình theo thời gian thực – nó không được thiết kế cho việc đó. Sai lầm thứ hai là triển khai ERP nhưng để mỗi phòng ban tự đặt mã, dẫn đến hai bộ số không bao giờ khớp. Sai lầm thứ ba là bỏ qua chi phí cam kết, chỉ nhập hóa đơn vào ERP, khiến ERP trở thành một bản sao chậm của sổ kế toán." },
-      { "type": "h2", "text": "ConBase hỗ trợ việc này như thế nào" },
-      { "type": "p", "text": "ConBase Construction ERP tập trung vào trục quản trị theo công trình: sổ chi phí dự án ghi nhận các giai đoạn cam kết – phát sinh – đã chi, ngân sách có phiên bản gốc và điều chỉnh theo ma trận WBS × CBS, dự báo chi phí khi hoàn thành theo nhiều phương pháp, báo cáo lợi nhuận dự án tách bạch số thực tế, kế hoạch và dự báo. Các chứng từ như đơn hàng, hợp đồng, nghiệm thu, xuất kho tự ghi vào sổ chi phí dự án, kèm nhật ký thay đổi." },
-      { "type": "p", "text": "ConBase cũng có phân hệ tài chính với sổ nhật ký chung, sổ cái, bảng cân đối phát sinh và báo cáo tài chính được lập từ chứng từ nghiệp vụ; tuy nhiên hệ thống tài khoản mặc định và các mẫu báo cáo cần kế toán trưởng rà soát trước khi sử dụng, phần tờ khai thuế chỉ dừng ở chuẩn bị số liệu và hiện chưa có kết nối phát hành hóa đơn điện tử. ConBase không tự nhận là phần mềm kế toán đã được chứng nhận. Nếu doanh nghiệp muốn xem cách hai trục dữ liệu được tách bạch trên dữ liệu mẫu, có thể đăng ký buổi demo để trao đổi cụ thể." }
+      {
+        "type": "p",
+        "text": "Nhiều doanh nghiệp xây dựng đã dùng phần mềm kế toán nhiều năm nhưng giám đốc vẫn không biết công trình nào đang lãi, công trình nào đang lỗ cho đến khi quyết toán. Câu hỏi “đã có phần mềm kế toán xây dựng rồi, có cần ERP xây dựng nữa không?” vì thế xuất hiện rất thường xuyên. Câu trả lời ngắn: hai loại phần mềm giải quyết hai bài toán khác nhau, và trong phần lớn trường hợp chúng bổ sung cho nhau chứ không thay thế nhau."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này so sánh hai hệ thống theo mục đích, người dùng, dữ liệu và thời điểm ghi nhận, sau đó gợi ý cách phân vai để dữ liệu không bị nhập hai lần và số liệu quản trị khớp với sổ sách."
+      },
+      {
+        "type": "h2",
+        "text": "Phần mềm kế toán trả lời câu hỏi “đã xảy ra gì”"
+      },
+      {
+        "type": "p",
+        "text": "Phần mềm kế toán được thiết kế để ghi nhận nghiệp vụ kinh tế đã phát sinh theo chế độ kế toán: chứng từ, bút toán, sổ cái, báo cáo tài chính, số liệu phục vụ kê khai thuế. Đối tượng chính là kế toán viên và kế toán trưởng. Dữ liệu được tổ chức theo tài khoản kế toán, đối tượng công nợ và kỳ kế toán."
+      },
+      {
+        "type": "p",
+        "text": "Với doanh nghiệp xây dựng, phần mềm kế toán thường theo dõi chi phí sản xuất kinh doanh dở dang theo công trình. Tuy nhiên chi phí chỉ vào sổ khi có chứng từ hợp lệ – hóa đơn về, phiếu xuất kho được ghi, bảng lương được duyệt. Khoảng trễ giữa lúc công việc diễn ra ngoài công trường và lúc con số xuất hiện trong sổ có thể là vài tuần, thậm chí vài tháng."
+      },
+      {
+        "type": "h2",
+        "text": "ERP xây dựng trả lời câu hỏi “đang và sẽ xảy ra gì”"
+      },
+      {
+        "type": "p",
+        "text": "ERP xây dựng quản lý vòng đời của công trình: từ cơ hội kinh doanh, dự toán, hợp đồng với chủ đầu tư, ngân sách, mua hàng, kho, thầu phụ, nghiệm thu, hồ sơ thanh toán đến quyết toán. Người dùng là đội dự án, phòng kỹ thuật – dự toán, mua hàng, chỉ huy trưởng, thủ kho, tài chính và ban giám đốc."
+      },
+      {
+        "type": "p",
+        "text": "Điểm khác biệt cốt lõi là ERP ghi nhận chi phí từ trước khi có hóa đơn. Một đơn hàng thép vừa ký đã là chi phí cam kết; một khối lượng thầu phụ vừa nghiệm thu đã là chi phí thực tế phát sinh về mặt quản trị, dù hóa đơn chưa về. Nhờ đó, giám đốc dự án thấy được ngân sách còn lại, dự báo chi phí khi hoàn thành và mức lãi dự kiến trong khi công trình còn đang thi công."
+      },
+      {
+        "type": "h2",
+        "text": "So sánh nhanh hai hệ thống"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Mục đích: kế toán phục vụ sổ sách, báo cáo tài chính và nghĩa vụ thuế; ERP xây dựng phục vụ điều hành, kiểm soát chi phí và ra quyết định theo công trình.",
+          "Trục dữ liệu: kế toán tổ chức theo tài khoản và đối tượng; ERP tổ chức theo dự án, hạng mục WBS, mã chi phí CBS, hợp đồng và gói thầu.",
+          "Thời điểm ghi nhận: kế toán ghi khi có chứng từ hợp lệ; ERP ghi từ lúc lập ngân sách, ký cam kết, nghiệm thu khối lượng.",
+          "Người dùng: kế toán là bộ phận chuyên môn; ERP có người dùng ở hầu hết phòng ban và ngoài công trường.",
+          "Đầu ra: kế toán cho bảng cân đối, kết quả kinh doanh, tờ khai; ERP cho báo cáo lãi lỗ công trình, chênh lệch ngân sách, dòng tiền dự án, cảnh báo vượt chi."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "comparison",
+          "kind": "matrix",
+          "title": "Phần mềm kế toán và ERP xây dựng: khác nhau ở đâu",
+          "caption": "Hai hệ thống bổ sung cho nhau: kế toán ghi nhận cái đã xảy ra theo chứng từ, ERP theo dõi công trình từ ngân sách và cam kết.",
+          "alt": "Bảng so sánh phần mềm kế toán và ERP xây dựng theo mục đích, trục dữ liệu, thời điểm ghi nhận, người dùng và đầu ra.",
+          "corner": "Tiêu chí",
+          "columns": [
+            "Phần mềm kế toán",
+            "ERP xây dựng"
+          ],
+          "rows": [
+            {
+              "label": "Mục đích",
+              "cells": [
+                "Sổ sách, báo cáo, thuế",
+                "Điều hành, kiểm soát chi phí"
+              ]
+            },
+            {
+              "label": "Trục dữ liệu",
+              "cells": [
+                "Tài khoản, đối tượng",
+                "Dự án, WBS, mã chi phí"
+              ]
+            },
+            {
+              "label": "Thời điểm ghi nhận",
+              "cells": [
+                "Khi có chứng từ hợp lệ",
+                "Từ ngân sách, cam kết"
+              ]
+            },
+            {
+              "label": "Người dùng",
+              "cells": [
+                "Phòng kế toán",
+                "Hầu hết phòng ban, công trường"
+              ]
+            },
+            {
+              "label": "Đầu ra",
+              "cells": [
+                "Báo cáo tài chính, tờ khai",
+                "Lãi lỗ công trình, cảnh báo"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Ví dụ giả định: cùng một công trình, hai bức tranh"
+      },
+      {
+        "type": "p",
+        "text": "Giả sử một công trình nhà xưởng có giá trị hợp đồng 40 tỷ đồng, dự toán nội bộ 36 tỷ đồng. Đến cuối tháng thứ năm, sổ kế toán ghi nhận chi phí dở dang 14 tỷ đồng, doanh thu đã xuất hóa đơn 15 tỷ đồng – nhìn qua có vẻ ổn."
+      },
+      {
+        "type": "p",
+        "text": "Trong ERP, bức tranh đầy đủ hơn: đã ký thêm hợp đồng thầu phụ và đơn hàng vật tư trị giá 17 tỷ đồng chưa có hóa đơn, khối lượng thầu phụ đã nghiệm thu nhưng chưa thanh toán 2 tỷ đồng, và phần việc còn lại được ước tính 6 tỷ đồng. Dự báo chi phí khi hoàn thành là 39 tỷ đồng – vượt dự toán nội bộ 3 tỷ đồng và lãi gộp dự kiến chỉ còn khoảng 2,5%. Nếu chỉ nhìn sổ kế toán, doanh nghiệp sẽ phát hiện điều này muộn hơn nhiều."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "two-pictures",
+          "kind": "bars",
+          "title": "Cùng một công trình, hai bức tranh chi phí",
+          "caption": "Sổ kế toán mới thấy 14 tỷ chi phí dở dang, trong khi dự báo khi hoàn thành của ERP là 39 tỷ, vượt dự toán nội bộ 3 tỷ.",
+          "alt": "Biểu đồ cột ví dụ giả định so sánh phần mềm kế toán và ERP xây dựng: giá trị hợp đồng 40 tỷ, dự toán nội bộ 36 tỷ, chi phí dở dang trên sổ 14 tỷ, dự báo chi phí khi hoàn thành 39 tỷ.",
+          "note": "Ví dụ giả định",
+          "unit": "tỷ đồng",
+          "items": [
+            {
+              "label": "Giá trị hợp đồng",
+              "value": 40,
+              "tone": "base"
+            },
+            {
+              "label": "Dự toán nội bộ",
+              "value": 36,
+              "tone": "muted"
+            },
+            {
+              "label": "Chi phí dở dang (sổ)",
+              "value": 14,
+              "tone": "base"
+            },
+            {
+              "label": "Dự báo khi hoàn thành",
+              "value": 39,
+              "tone": "accent"
+            }
+          ]
+        }
+      },
+      {
+        "type": "quote",
+        "text": "Kế toán cho biết công trình đã tốn bao nhiêu; ERP xây dựng cho biết công trình sẽ tốn bao nhiêu và còn kịp điều chỉnh ở đâu."
+      },
+      {
+        "type": "h2",
+        "text": "Khi nào cần cả hai, khi nào một hệ thống là đủ"
+      },
+      {
+        "type": "p",
+        "text": "Doanh nghiệp nhỏ, ít công trình, chủ yếu thi công khoán gọn với vài đầu mối có thể bắt đầu bằng phần mềm kế toán và bảng tính quản trị. Khi số công trình chạy song song tăng lên, khi có nhiều thầu phụ và nhà cung cấp, hoặc khi ban giám đốc cần số liệu lãi lỗ hằng tháng thay vì cuối năm, bảng tính thường không theo kịp và rủi ro sai lệch lớn dần."
+      },
+      {
+        "type": "p",
+        "text": "Một số ERP xây dựng có cả phân hệ sổ cái. Dù vậy, việc chọn phần mềm làm sổ kế toán chính thức là quyết định cần kế toán trưởng thẩm định: hệ thống tài khoản, mẫu biểu báo cáo, quy trình khóa sổ, hóa đơn điện tử và kê khai thuế phải phù hợp với quy định hiện hành. Doanh nghiệp nên tham khảo ý kiến chuyên môn và kiểm tra văn bản pháp luật đang có hiệu lực thay vì chỉ dựa vào giới thiệu của nhà cung cấp."
+      },
+      {
+        "type": "h2",
+        "text": "Nguyên tắc phân vai để hai hệ thống không giẫm chân nhau"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Thống nhất một danh mục dùng chung: mã dự án, mã đối tác, mã vật tư, mã chi phí. Đây là điều kiện để đối chiếu số liệu.",
+          "Xác định hệ thống nguồn cho từng loại chứng từ: hợp đồng, đơn hàng, nghiệm thu, hồ sơ thanh toán sinh ra ở ERP; bút toán điều chỉnh, kết chuyển, báo cáo thuế thuộc về sổ kế toán chính thức.",
+          "Quy định rõ chứng từ nào ghi chi phí thực tế ở trục quản trị để tránh ghi trùng, ví dụ vật tư ghi khi xuất cho công trình chứ không ghi lại khi hóa đơn về.",
+          "Đối chiếu định kỳ hằng tháng giữa chi phí quản trị theo công trình và chi phí dở dang trên sổ; chênh lệch phải giải thích được bằng chi phí đã nghiệm thu chưa có hóa đơn hoặc chi phí phân bổ.",
+          "Phân quyền tách bạch: người lập, người duyệt và người xác nhận thanh toán là những người khác nhau."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Những sai lầm thường gặp"
+      },
+      {
+        "type": "p",
+        "text": "Sai lầm đầu tiên là kỳ vọng phần mềm kế toán tự trả lời câu hỏi lãi lỗ công trình theo thời gian thực – nó không được thiết kế cho việc đó. Sai lầm thứ hai là triển khai ERP nhưng để mỗi phòng ban tự đặt mã, dẫn đến hai bộ số không bao giờ khớp. Sai lầm thứ ba là bỏ qua chi phí cam kết, chỉ nhập hóa đơn vào ERP, khiến ERP trở thành một bản sao chậm của sổ kế toán."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ việc này như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP tập trung vào trục quản trị theo công trình: sổ chi phí dự án ghi nhận các giai đoạn cam kết – phát sinh – đã chi, ngân sách có phiên bản gốc và điều chỉnh theo ma trận WBS × CBS, dự báo chi phí khi hoàn thành theo nhiều phương pháp, báo cáo lợi nhuận dự án tách bạch số thực tế, kế hoạch và dự báo. Các chứng từ như đơn hàng, hợp đồng, nghiệm thu, xuất kho tự ghi vào sổ chi phí dự án, kèm nhật ký thay đổi."
+      },
+      {
+        "type": "p",
+        "text": "ConBase cũng có phân hệ tài chính với sổ nhật ký chung, sổ cái, bảng cân đối phát sinh và báo cáo tài chính được lập từ chứng từ nghiệp vụ; tuy nhiên hệ thống tài khoản mặc định và các mẫu báo cáo cần kế toán trưởng rà soát trước khi sử dụng, phần tờ khai thuế chỉ dừng ở chuẩn bị số liệu và hiện chưa có kết nối phát hành hóa đơn điện tử. ConBase không tự nhận là phần mềm kế toán đã được chứng nhận. Nếu doanh nghiệp muốn xem cách hai trục dữ liệu được tách bạch trên dữ liệu mẫu, có thể đăng ký buổi demo để trao đổi cụ thể."
+      }
     ],
     "faq": [
-      { "q": "ERP xây dựng có thay thế được phần mềm kế toán không?", "a": "Tùy doanh nghiệp. ERP xây dựng mạnh ở quản trị theo công trình; việc dùng nó làm sổ kế toán chính thức cần kế toán trưởng thẩm định về chế độ kế toán, hóa đơn điện tử và kê khai thuế theo quy định hiện hành." },
-      { "q": "Phần mềm kế toán xây dựng có theo dõi được lãi lỗ từng công trình không?", "a": "Có thể theo dõi chi phí dở dang theo công trình, nhưng chỉ khi chứng từ đã về. Nó thường không thể hiện chi phí cam kết hay dự báo chi phí khi hoàn thành nên lãi lỗ thấy được thường muộn." },
-      { "q": "Dùng song song ERP và phần mềm kế toán có bị nhập liệu hai lần không?", "a": "Không nhất thiết, nếu doanh nghiệp quy định rõ hệ thống nguồn cho từng loại chứng từ và dùng chung danh mục mã. Nên đối chiếu định kỳ hằng tháng giữa hai bên." },
-      { "q": "Doanh nghiệp xây dựng nhỏ có cần ERP không?", "a": "Khi chỉ có vài công trình và ít đầu mối, bảng tính kết hợp phần mềm kế toán có thể đủ. Khi số công trình song song, thầu phụ và nhà cung cấp tăng lên, ERP giúp giảm sai sót và rút ngắn thời gian có số liệu." }
+      {
+        "q": "ERP xây dựng có thay thế được phần mềm kế toán không?",
+        "a": "Tùy doanh nghiệp. ERP xây dựng mạnh ở quản trị theo công trình; việc dùng nó làm sổ kế toán chính thức cần kế toán trưởng thẩm định về chế độ kế toán, hóa đơn điện tử và kê khai thuế theo quy định hiện hành."
+      },
+      {
+        "q": "Phần mềm kế toán xây dựng có theo dõi được lãi lỗ từng công trình không?",
+        "a": "Có thể theo dõi chi phí dở dang theo công trình, nhưng chỉ khi chứng từ đã về. Nó thường không thể hiện chi phí cam kết hay dự báo chi phí khi hoàn thành nên lãi lỗ thấy được thường muộn."
+      },
+      {
+        "q": "Dùng song song ERP và phần mềm kế toán có bị nhập liệu hai lần không?",
+        "a": "Không nhất thiết, nếu doanh nghiệp quy định rõ hệ thống nguồn cho từng loại chứng từ và dùng chung danh mục mã. Nên đối chiếu định kỳ hằng tháng giữa hai bên."
+      },
+      {
+        "q": "Doanh nghiệp xây dựng nhỏ có cần ERP không?",
+        "a": "Khi chỉ có vài công trình và ít đầu mối, bảng tính kết hợp phần mềm kế toán có thể đủ. Khi số công trình song song, thầu phụ và nhà cung cấp tăng lên, ERP giúp giảm sai sót và rút ngắn thời gian có số liệu."
+      }
     ]
   },
   "en": {
@@ -64,48 +242,218 @@
     "author": "ConBase team",
     "readingMinutes": 5,
     "body": [
-      { "type": "p", "text": "Many construction companies have used accounting software for years, yet their directors still cannot tell which projects are making money until the final account. That is why the question “we already have construction accounting software – do we also need a construction ERP?” comes up so often. The short answer: the two systems solve different problems, and in most cases they complement rather than replace each other." },
-      { "type": "p", "text": "This article compares them by purpose, users, data and timing of recognition, then suggests how to divide responsibilities so data is not keyed in twice and management figures reconcile with the books." },
-      { "type": "h2", "text": "Accounting software answers “what has happened”" },
-      { "type": "p", "text": "Accounting software is designed to record business transactions that have already occurred, under the applicable accounting regime: vouchers, journal entries, general ledger, financial statements and figures for tax filing. Its main users are accountants and the chief accountant. Data is organised by account, counterparty and fiscal period." },
-      { "type": "p", "text": "For contractors, accounting software usually tracks work-in-progress cost by project. But costs only reach the books when a valid document exists – the invoice arrives, the stock issue is recorded, the payroll is approved. The lag between work happening on site and the number appearing in the ledger can be weeks or even months." },
-      { "type": "h2", "text": "Construction ERP answers “what is happening and what will happen”" },
-      { "type": "p", "text": "A construction ERP manages the project life cycle: opportunities, estimating, the client contract, budget, procurement, warehouses, subcontractors, quantity acceptance, payment claims and the final account. Its users are project teams, estimators, buyers, site managers, storekeepers, finance and senior management." },
-      { "type": "p", "text": "The core difference is that an ERP recognises cost before the invoice. A steel order that has just been signed is already a committed cost; subcontract work that has just been accepted is already an incurred cost for management purposes, even if the invoice has not arrived. The project director can therefore see remaining budget, estimate at completion and expected margin while the job is still running." },
-      { "type": "h2", "text": "Side-by-side comparison" },
-      { "type": "ul", "items": [
-        "Purpose: accounting serves the books, financial statements and tax obligations; construction ERP serves operations, cost control and project-level decisions.",
-        "Data axis: accounting is organised by account and counterparty; ERP by project, WBS item, CBS cost code, contract and work package.",
-        "Timing: accounting records when a valid document exists; ERP records from budgeting, commitment and quantity acceptance onward.",
-        "Users: accounting is a specialist function; ERP has users in almost every department and on site.",
-        "Outputs: accounting produces the balance sheet, income statement and tax returns; ERP produces project P&L, budget variance, project cash flow and overrun alerts."
-      ] },
-      { "type": "h2", "text": "Hypothetical example: one project, two pictures" },
-      { "type": "p", "text": "Suppose a factory project has a contract value of VND 40 billion and an internal estimate of VND 36 billion. At the end of month five, the books show VND 14 billion of work in progress and VND 15 billion of invoiced revenue – at first glance, fine." },
-      { "type": "p", "text": "The ERP shows a fuller picture: another VND 17 billion of subcontracts and material orders signed but not yet invoiced, VND 2 billion of accepted subcontract work not yet paid, and remaining work estimated at VND 6 billion. Estimate at completion is VND 39 billion – VND 3 billion over the internal estimate, with expected gross margin down to about 2.5%. Looking only at the books, the company would find out much later." },
-      { "type": "quote", "text": "Accounting tells you what a project has cost; a construction ERP tells you what it will cost and where you can still act." },
-      { "type": "h2", "text": "When you need both, and when one is enough" },
-      { "type": "p", "text": "A small contractor with few projects, mostly lump-sum work and a handful of counterparties, can start with accounting software plus management spreadsheets. As the number of concurrent projects grows, as subcontractors and suppliers multiply, or as management wants monthly project P&L instead of year-end figures, spreadsheets usually cannot keep up and the risk of error rises." },
-      { "type": "p", "text": "Some construction ERPs also include a general ledger. Even so, choosing the system of record for statutory accounting is a decision for the chief accountant: the chart of accounts, report formats, period closing, e-invoicing and tax filing must fit current regulations. Companies should seek professional advice and check the regulations in force rather than rely on a vendor’s pitch." },
-      { "type": "h2", "text": "Dividing roles so the two systems do not collide" },
-      { "type": "ol", "items": [
-        "Agree one shared master data set: project, partner, material and cost codes. This is the precondition for reconciliation.",
-        "Define the source system for each document type: contracts, purchase orders, acceptances and payment claims originate in the ERP; adjusting entries, closings and tax reports belong to the statutory books.",
-        "Specify which document records actual cost on the management axis to avoid double counting – for example, materials are costed when issued to site, not again when the invoice arrives.",
-        "Reconcile monthly between management project cost and work in progress in the books; differences should be explained by accepted-but-uninvoiced work or allocations.",
-        "Separate duties: the person who prepares, the person who approves and the person who confirms payment are different people."
-      ] },
-      { "type": "h3", "text": "Common mistakes" },
-      { "type": "p", "text": "The first mistake is expecting accounting software to answer project profitability in real time – it is not built for that. The second is rolling out an ERP but letting each department invent its own codes, so the two sets of numbers never match. The third is ignoring committed cost and only keying invoices into the ERP, which turns it into a slower copy of the books." },
-      { "type": "h2", "text": "How ConBase supports this" },
-      { "type": "p", "text": "ConBase Construction ERP focuses on the project management axis: a project cost ledger with committed, incurred and settled stages, budgets with original and revised versions on a WBS × CBS matrix, estimate at completion using several methods, and project profitability that keeps actual, plan and forecast separate. Documents such as purchase orders, contracts, acceptances and stock issues post to the project ledger automatically, with an audit trail." },
-      { "type": "p", "text": "ConBase also has a finance module with a general journal, general ledger, trial balance and financial statements generated from business documents; however, the default chart of accounts and report formats must be reviewed by the chief accountant before use, tax returns are limited to data preparation, and there is currently no e-invoice issuance integration. ConBase does not claim to be certified accounting software. If you want to see how the two data axes are kept apart on sample data, you can request a demo to discuss your situation." }
+      {
+        "type": "p",
+        "text": "Many construction companies have used accounting software for years, yet their directors still cannot tell which projects are making money until the final account. That is why the question “we already have construction accounting software – do we also need a construction ERP?” comes up so often. The short answer: the two systems solve different problems, and in most cases they complement rather than replace each other."
+      },
+      {
+        "type": "p",
+        "text": "This article compares them by purpose, users, data and timing of recognition, then suggests how to divide responsibilities so data is not keyed in twice and management figures reconcile with the books."
+      },
+      {
+        "type": "h2",
+        "text": "Accounting software answers “what has happened”"
+      },
+      {
+        "type": "p",
+        "text": "Accounting software is designed to record business transactions that have already occurred, under the applicable accounting regime: vouchers, journal entries, general ledger, financial statements and figures for tax filing. Its main users are accountants and the chief accountant. Data is organised by account, counterparty and fiscal period."
+      },
+      {
+        "type": "p",
+        "text": "For contractors, accounting software usually tracks work-in-progress cost by project. But costs only reach the books when a valid document exists – the invoice arrives, the stock issue is recorded, the payroll is approved. The lag between work happening on site and the number appearing in the ledger can be weeks or even months."
+      },
+      {
+        "type": "h2",
+        "text": "Construction ERP answers “what is happening and what will happen”"
+      },
+      {
+        "type": "p",
+        "text": "A construction ERP manages the project life cycle: opportunities, estimating, the client contract, budget, procurement, warehouses, subcontractors, quantity acceptance, payment claims and the final account. Its users are project teams, estimators, buyers, site managers, storekeepers, finance and senior management."
+      },
+      {
+        "type": "p",
+        "text": "The core difference is that an ERP recognises cost before the invoice. A steel order that has just been signed is already a committed cost; subcontract work that has just been accepted is already an incurred cost for management purposes, even if the invoice has not arrived. The project director can therefore see remaining budget, estimate at completion and expected margin while the job is still running."
+      },
+      {
+        "type": "h2",
+        "text": "Side-by-side comparison"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Purpose: accounting serves the books, financial statements and tax obligations; construction ERP serves operations, cost control and project-level decisions.",
+          "Data axis: accounting is organised by account and counterparty; ERP by project, WBS item, CBS cost code, contract and work package.",
+          "Timing: accounting records when a valid document exists; ERP records from budgeting, commitment and quantity acceptance onward.",
+          "Users: accounting is a specialist function; ERP has users in almost every department and on site.",
+          "Outputs: accounting produces the balance sheet, income statement and tax returns; ERP produces project P&L, budget variance, project cash flow and overrun alerts."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "comparison",
+          "kind": "matrix",
+          "title": "Accounting software vs construction ERP: the differences",
+          "caption": "The two systems complement each other: accounting records what happened from documents, ERP tracks the project from budget and commitments.",
+          "alt": "Comparison table of accounting software and construction ERP by purpose, data axis, timing of recognition, users and outputs.",
+          "corner": "Criterion",
+          "columns": [
+            "Accounting software",
+            "Construction ERP"
+          ],
+          "rows": [
+            {
+              "label": "Purpose",
+              "cells": [
+                "Books, statements, tax",
+                "Operations, cost control"
+              ]
+            },
+            {
+              "label": "Data axis",
+              "cells": [
+                "Account, counterparty",
+                "Project, WBS, cost code"
+              ]
+            },
+            {
+              "label": "Timing",
+              "cells": [
+                "When a valid document exists",
+                "From budget, commitment"
+              ]
+            },
+            {
+              "label": "Users",
+              "cells": [
+                "Accounting team",
+                "Most departments, site"
+              ]
+            },
+            {
+              "label": "Outputs",
+              "cells": [
+                "Financial statements, returns",
+                "Project P&L, alerts"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Hypothetical example: one project, two pictures"
+      },
+      {
+        "type": "p",
+        "text": "Suppose a factory project has a contract value of VND 40 billion and an internal estimate of VND 36 billion. At the end of month five, the books show VND 14 billion of work in progress and VND 15 billion of invoiced revenue – at first glance, fine."
+      },
+      {
+        "type": "p",
+        "text": "The ERP shows a fuller picture: another VND 17 billion of subcontracts and material orders signed but not yet invoiced, VND 2 billion of accepted subcontract work not yet paid, and remaining work estimated at VND 6 billion. Estimate at completion is VND 39 billion – VND 3 billion over the internal estimate, with expected gross margin down to about 2.5%. Looking only at the books, the company would find out much later."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "two-pictures",
+          "kind": "bars",
+          "title": "One project, two pictures of cost",
+          "caption": "The books show only 14 billion of work in progress, while the ERP forecast at completion is 39 billion, 3 billion over the internal estimate.",
+          "alt": "Hypothetical bar chart comparing accounting software and construction ERP: contract value 40 billion, internal estimate 36 billion, WIP cost in the books 14 billion, forecast cost at completion 39 billion.",
+          "note": "Hypothetical example",
+          "unit": "billion VND",
+          "items": [
+            {
+              "label": "Contract value",
+              "value": 40,
+              "tone": "base"
+            },
+            {
+              "label": "Internal estimate",
+              "value": 36,
+              "tone": "muted"
+            },
+            {
+              "label": "WIP cost (books)",
+              "value": 14,
+              "tone": "base"
+            },
+            {
+              "label": "Forecast at completion",
+              "value": 39,
+              "tone": "accent"
+            }
+          ]
+        }
+      },
+      {
+        "type": "quote",
+        "text": "Accounting tells you what a project has cost; a construction ERP tells you what it will cost and where you can still act."
+      },
+      {
+        "type": "h2",
+        "text": "When you need both, and when one is enough"
+      },
+      {
+        "type": "p",
+        "text": "A small contractor with few projects, mostly lump-sum work and a handful of counterparties, can start with accounting software plus management spreadsheets. As the number of concurrent projects grows, as subcontractors and suppliers multiply, or as management wants monthly project P&L instead of year-end figures, spreadsheets usually cannot keep up and the risk of error rises."
+      },
+      {
+        "type": "p",
+        "text": "Some construction ERPs also include a general ledger. Even so, choosing the system of record for statutory accounting is a decision for the chief accountant: the chart of accounts, report formats, period closing, e-invoicing and tax filing must fit current regulations. Companies should seek professional advice and check the regulations in force rather than rely on a vendor’s pitch."
+      },
+      {
+        "type": "h2",
+        "text": "Dividing roles so the two systems do not collide"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Agree one shared master data set: project, partner, material and cost codes. This is the precondition for reconciliation.",
+          "Define the source system for each document type: contracts, purchase orders, acceptances and payment claims originate in the ERP; adjusting entries, closings and tax reports belong to the statutory books.",
+          "Specify which document records actual cost on the management axis to avoid double counting – for example, materials are costed when issued to site, not again when the invoice arrives.",
+          "Reconcile monthly between management project cost and work in progress in the books; differences should be explained by accepted-but-uninvoiced work or allocations.",
+          "Separate duties: the person who prepares, the person who approves and the person who confirms payment are different people."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Common mistakes"
+      },
+      {
+        "type": "p",
+        "text": "The first mistake is expecting accounting software to answer project profitability in real time – it is not built for that. The second is rolling out an ERP but letting each department invent its own codes, so the two sets of numbers never match. The third is ignoring committed cost and only keying invoices into the ERP, which turns it into a slower copy of the books."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports this"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP focuses on the project management axis: a project cost ledger with committed, incurred and settled stages, budgets with original and revised versions on a WBS × CBS matrix, estimate at completion using several methods, and project profitability that keeps actual, plan and forecast separate. Documents such as purchase orders, contracts, acceptances and stock issues post to the project ledger automatically, with an audit trail."
+      },
+      {
+        "type": "p",
+        "text": "ConBase also has a finance module with a general journal, general ledger, trial balance and financial statements generated from business documents; however, the default chart of accounts and report formats must be reviewed by the chief accountant before use, tax returns are limited to data preparation, and there is currently no e-invoice issuance integration. ConBase does not claim to be certified accounting software. If you want to see how the two data axes are kept apart on sample data, you can request a demo to discuss your situation."
+      }
     ],
     "faq": [
-      { "q": "Can a construction ERP replace accounting software?", "a": "It depends. A construction ERP is strong on project-level management; using it as the statutory ledger needs the chief accountant’s assessment of accounting rules, e-invoicing and tax filing under current regulations." },
-      { "q": "Can construction accounting software track profit and loss per project?", "a": "It can track work in progress by project, but only once documents arrive. It usually does not show committed cost or estimate at completion, so profit or loss becomes visible late." },
-      { "q": "Does running an ERP alongside accounting software mean double data entry?", "a": "Not necessarily, if you define the source system for each document type and share master data codes. Reconcile the two monthly." },
-      { "q": "Does a small contractor need an ERP?", "a": "With only a few projects and counterparties, spreadsheets plus accounting software may be enough. As concurrent projects, subcontractors and suppliers grow, an ERP reduces errors and shortens the time to reliable figures." }
+      {
+        "q": "Can a construction ERP replace accounting software?",
+        "a": "It depends. A construction ERP is strong on project-level management; using it as the statutory ledger needs the chief accountant’s assessment of accounting rules, e-invoicing and tax filing under current regulations."
+      },
+      {
+        "q": "Can construction accounting software track profit and loss per project?",
+        "a": "It can track work in progress by project, but only once documents arrive. It usually does not show committed cost or estimate at completion, so profit or loss becomes visible late."
+      },
+      {
+        "q": "Does running an ERP alongside accounting software mean double data entry?",
+        "a": "Not necessarily, if you define the source system for each document type and share master data codes. Reconcile the two monthly."
+      },
+      {
+        "q": "Does a small contractor need an ERP?",
+        "a": "With only a few projects and counterparties, spreadsheets plus accounting software may be enough. As concurrent projects, subcontractors and suppliers grow, an ERP reduces errors and shortens the time to reliable figures."
+      }
     ]
   }
 }

@@ -41,6 +41,34 @@
         ]
       },
       {
+        "type": "figure",
+        "figure": {
+          "id": "spreadsheet-vs-erp",
+          "kind": "compare",
+          "title": "Bảng tính rời rạc và ERP lấy dự án làm trung tâm",
+          "caption": "Khác biệt cốt lõi không nằm ở giao diện mà ở việc mọi bộ phận dùng chung một nguồn dữ liệu gắn với từng công trình.",
+          "alt": "Sơ đồ so sánh quản lý bằng bảng tính rời rạc với ERP xây dựng lấy dự án làm trung tâm: dữ liệu nhập một lần, một phiên bản ngân sách, chi phí thấy từ lúc cam kết, có lịch sử thay đổi.",
+          "left": {
+            "title": "Bảng tính rời rạc",
+            "items": [
+              "Dữ liệu nhập lại ở nhiều bộ phận",
+              "Nhiều phiên bản dự toán, ngân sách",
+              "Chi phí chỉ biết khi có hóa đơn",
+              "Khó truy vết ai sửa gì, khi nào"
+            ]
+          },
+          "right": {
+            "title": "ERP lấy dự án làm trung tâm",
+            "items": [
+              "Chứng từ nhập một lần, dùng cho nhiều khâu",
+              "Một phiên bản ngân sách đã duyệt",
+              "Thấy chi phí từ lúc cam kết",
+              "Lưu vết người tạo, người duyệt"
+            ]
+          }
+        }
+      },
+      {
         "type": "h2",
         "text": "Các thành phần cốt lõi của một ERP xây dựng"
       },
@@ -83,6 +111,39 @@
       {
         "type": "p",
         "text": "Sổ chi phí dự án theo WBS và mã chi phí, công nợ, kế hoạch chi, dòng tiền và báo cáo quản trị. Đây là nơi các con số hội tụ để ra quyết định."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "erp-data-flow",
+          "kind": "flow",
+          "title": "Dữ liệu chảy qua các phân hệ của ERP xây dựng",
+          "caption": "Đầu ra của phân hệ trước là đầu vào của phân hệ sau, nên con số chi phí cuối cùng truy ngược được về gói thầu và dự toán.",
+          "alt": "Sơ đồ luồng dữ liệu trong ERP xây dựng: kinh doanh và đấu thầu, dự toán thành ngân sách, dự án và thi công, mua hàng – vật tư – hợp đồng, rồi chi phí, tài chính và báo cáo.",
+          "steps": [
+            {
+              "label": "Kinh doanh & đấu thầu",
+              "detail": "Cơ hội, gói thầu, giá dự thầu"
+            },
+            {
+              "label": "Dự toán",
+              "detail": "Dự toán duyệt trở thành ngân sách"
+            },
+            {
+              "label": "Dự án, thi công",
+              "detail": "WBS, tiến độ, khối lượng thực hiện"
+            },
+            {
+              "label": "Mua hàng, hợp đồng",
+              "detail": "Chi phí cam kết và thực tế"
+            },
+            {
+              "label": "Chi phí, tài chính",
+              "detail": "Sổ chi phí, dòng tiền, báo cáo"
+            }
+          ],
+          "highlight": 4
+        }
       },
       {
         "type": "h2",
@@ -144,6 +205,34 @@
         ]
       },
       {
+        "type": "figure",
+        "figure": {
+          "id": "spreadsheet-vs-erp",
+          "kind": "compare",
+          "title": "Scattered spreadsheets vs a project-centred ERP",
+          "caption": "The core difference is not the interface but every department working from one data source tied to each project.",
+          "alt": "Comparison diagram of scattered spreadsheets versus a project-centred construction ERP: data entered once, one budget version, cost visible from commitment, and a change history.",
+          "left": {
+            "title": "Scattered spreadsheets",
+            "items": [
+              "Same data re-entered by departments",
+              "Several estimate and budget versions",
+              "Cost known only when invoiced",
+              "Hard to trace who changed what"
+            ]
+          },
+          "right": {
+            "title": "Project-centred ERP",
+            "items": [
+              "Documents entered once, reused downstream",
+              "One approved budget version",
+              "Cost visible from commitment",
+              "Creator and approver recorded"
+            ]
+          }
+        }
+      },
+      {
         "type": "h2",
         "text": "The core building blocks of a construction ERP"
       },
@@ -186,6 +275,39 @@
       {
         "type": "p",
         "text": "The project cost ledger by WBS and cost code, payables, payment plans, cash flow and management reports. This is where the numbers converge for decisions."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "erp-data-flow",
+          "kind": "flow",
+          "title": "How data flows through a construction ERP",
+          "caption": "Each module's output is the next module's input, so the final cost figure can be traced back to the tender and the estimate.",
+          "alt": "Construction ERP data flow diagram: business development and bidding, estimate becoming budget, projects and site execution, procurement and contracts, then cost, finance and reporting.",
+          "steps": [
+            {
+              "label": "Business & bidding",
+              "detail": "Opportunities, tenders, bid prices"
+            },
+            {
+              "label": "Estimating",
+              "detail": "Approved estimate becomes the budget"
+            },
+            {
+              "label": "Projects, site",
+              "detail": "WBS, schedule, quantities done"
+            },
+            {
+              "label": "Procurement, contracts",
+              "detail": "Committed and actual cost"
+            },
+            {
+              "label": "Cost, finance",
+              "detail": "Cost ledger, cash flow, reports"
+            }
+          ],
+          "highlight": 4
+        }
       },
       {
         "type": "h2",

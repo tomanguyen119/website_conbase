@@ -71,6 +71,43 @@
         "text": "Điểm yếu thường gặp nhất nằm ở bước 1. Nếu phiếu phát sinh chỉ được lập sau khi việc đã làm xong vài tháng, bằng chứng đã mờ, người chứng kiến đã chuyển dự án và chủ đầu tư dễ dàng từ chối. Nhiều hợp đồng còn có thời hạn thông báo; bỏ lỡ thời hạn này có thể làm mất quyền yêu cầu."
       },
       {
+        "type": "figure",
+        "figure": {
+          "id": "variation-lifecycle",
+          "kind": "flow",
+          "title": "Vòng đời của một phát sinh xây dựng",
+          "caption": "Bước ghi nhận là chỗ yếu nhất: lập phiếu và giữ bằng chứng ngay khi có chỉ thị thì các bước sau mới có căn cứ.",
+          "alt": "Quy trình quản lý phát sinh xây dựng: ghi nhận kèm bằng chứng, đánh giá và định giá, phê duyệt nội bộ, trình chủ đầu tư, ký phụ lục, đẩy xuống thầu phụ và thanh toán.",
+          "highlight": 0,
+          "steps": [
+            {
+              "label": "Ghi nhận",
+              "detail": "Lập phiếu ngay, kèm bằng chứng"
+            },
+            {
+              "label": "Đánh giá, định giá",
+              "detail": "Phạm vi, khối lượng, đơn giá, tiến độ"
+            },
+            {
+              "label": "Phê duyệt nội bộ",
+              "detail": "Giám đốc dự án, dự toán, thương mại"
+            },
+            {
+              "label": "Trình chủ đầu tư",
+              "detail": "Đàm phán giá trị và thời gian"
+            },
+            {
+              "label": "Ký phụ lục",
+              "detail": "Cập nhật giá trị hợp đồng, ngân sách"
+            },
+            {
+              "label": "Thầu phụ, thanh toán",
+              "detail": "Điều chỉnh giao khoán, đưa vào nghiệm thu"
+            }
+          ]
+        }
+      },
+      {
         "type": "h3",
         "text": "Bộ bằng chứng tối thiểu cho mỗi phát sinh"
       },
@@ -98,6 +135,59 @@
       {
         "type": "p",
         "text": "Ví dụ giả định: hợp đồng có hạng mục bê tông sàn 420 m³ với đơn giá 2.100.000 đồng/m³. Bản vẽ điều chỉnh làm tăng chiều dày sàn, khối lượng mới là 465 m³. Phần tăng 45 m³ tương ứng 94,5 triệu đồng theo đơn giá hợp đồng. Đồng thời, chủ đầu tư yêu cầu thêm phụ gia chống thấm – hạng mục không có trong hợp đồng – nên cần phân tích đơn giá mới và trình duyệt riêng. Tách hai phần này giúp phần không gây tranh cãi được duyệt nhanh."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "split-pricing",
+          "kind": "matrix",
+          "title": "Tách phát sinh thành hai phần để duyệt nhanh",
+          "caption": "Phần tăng khối lượng theo đơn giá hợp đồng ít tranh cãi nên được duyệt trước; hạng mục mới cần phân tích đơn giá riêng.",
+          "alt": "Bảng ví dụ giả định định giá phát sinh: bê tông sàn tăng 45 m³ theo đơn giá hợp đồng khoảng 94,5 triệu đồng, phụ gia chống thấm là hạng mục mới cần đơn giá mới.",
+          "note": "Ví dụ giả định",
+          "corner": "Nội dung",
+          "columns": [
+            "Bê tông sàn tăng",
+            "Phụ gia chống thấm"
+          ],
+          "rows": [
+            {
+              "label": "Có trong hợp đồng",
+              "cells": [
+                "✓",
+                "—"
+              ]
+            },
+            {
+              "label": "Khối lượng",
+              "cells": [
+                "420 → 465 m³ (+45 m³)",
+                "Hạng mục mới"
+              ]
+            },
+            {
+              "label": "Căn cứ giá",
+              "cells": [
+                "Đơn giá HĐ 2,1 triệu/m³",
+                "Phân tích đơn giá mới"
+              ]
+            },
+            {
+              "label": "Giá trị",
+              "cells": [
+                "94,5 triệu đồng",
+                "Trình duyệt riêng"
+              ]
+            },
+            {
+              "label": "Khả năng duyệt",
+              "cells": [
+                "Nhanh, ít tranh cãi",
+                "Cần đàm phán"
+              ]
+            }
+          ]
+        }
       },
       {
         "type": "h3",
@@ -241,6 +331,43 @@
         "text": "The weakest step is usually the first. If the record is raised months after the work, the evidence has faded, witnesses have moved on and the client can easily reject it. Many contracts also set notice periods; missing them can forfeit the right to claim."
       },
       {
+        "type": "figure",
+        "figure": {
+          "id": "variation-lifecycle",
+          "kind": "flow",
+          "title": "The life cycle of a construction change order",
+          "caption": "Recording is the weakest step: raise the form and keep evidence as soon as the instruction arrives, so later steps have a basis.",
+          "alt": "Construction change order management process: record with evidence, assess and price, internal approval, submit to client, sign appendix, flow down to subcontractors and payment.",
+          "highlight": 0,
+          "steps": [
+            {
+              "label": "Record",
+              "detail": "Raise the form at once, with evidence"
+            },
+            {
+              "label": "Assess and price",
+              "detail": "Scope, quantity, rates, schedule"
+            },
+            {
+              "label": "Internal approval",
+              "detail": "Project director, estimating, commercial"
+            },
+            {
+              "label": "Submit to client",
+              "detail": "Negotiate value and time"
+            },
+            {
+              "label": "Sign appendix",
+              "detail": "Update contract value and budget"
+            },
+            {
+              "label": "Flow down and pay",
+              "detail": "Adjust subcontracts, include in valuations"
+            }
+          ]
+        }
+      },
+      {
         "type": "h3",
         "text": "A minimum evidence pack for each variation"
       },
@@ -268,6 +395,59 @@
       {
         "type": "p",
         "text": "Hypothetical example: the contract includes 420 m³ of slab concrete at VND 2,100,000/m³. A revised drawing thickens the slab and the new quantity is 465 m³. The extra 45 m³ is worth VND 94.5 million at the contract rate. The client also asks for a waterproofing admixture that is not in the contract, so it needs a new unit price analysis and a separate submission. Splitting the two lets the uncontroversial part be approved quickly."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "split-pricing",
+          "kind": "matrix",
+          "title": "Split a variation in two for faster approval",
+          "caption": "Extra quantity at the contract rate is rarely disputed and can be approved first; the new item needs its own rate build-up.",
+          "alt": "Hypothetical change order pricing table: slab concrete up 45 m³ at the contract rate, about 94.5 million VND, while waterproofing admixture is a new item needing a new rate.",
+          "note": "Hypothetical example",
+          "corner": "Item",
+          "columns": [
+            "Extra slab concrete",
+            "Waterproof admixture"
+          ],
+          "rows": [
+            {
+              "label": "In the contract",
+              "cells": [
+                "✓",
+                "—"
+              ]
+            },
+            {
+              "label": "Quantity",
+              "cells": [
+                "420 → 465 m³ (+45 m³)",
+                "New item"
+              ]
+            },
+            {
+              "label": "Pricing basis",
+              "cells": [
+                "Contract rate 2.1m/m³",
+                "New rate build-up"
+              ]
+            },
+            {
+              "label": "Value",
+              "cells": [
+                "94.5 million VND",
+                "Submitted separately"
+              ]
+            },
+            {
+              "label": "Approval outlook",
+              "cells": [
+                "Fast, little dispute",
+                "Needs negotiation"
+              ]
+            }
+          ]
+        }
       },
       {
         "type": "h3",

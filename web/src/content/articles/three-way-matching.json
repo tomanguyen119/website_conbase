@@ -48,6 +48,56 @@
         "text": "Hóa đơn chỉ được chấp nhận thanh toán khi số lượng trên hóa đơn không vượt số lượng đã nhận, và đơn giá không vượt đơn giá trên đơn hàng (trong một mức dung sai cho phép). Đối chiếu 2 chiều (chỉ đơn hàng và hóa đơn) bỏ qua bước nhận hàng nên không phát hiện được trường hợp lập hóa đơn cho hàng chưa giao."
       },
       {
+        "type": "figure",
+        "figure": {
+          "id": "documents",
+          "kind": "matrix",
+          "title": "Ba chứng từ trong đối chiếu 3 chiều",
+          "caption": "Ba chứng từ do ba bên độc lập lập ra; chỉ đối chiếu 3 chiều mới kiểm được hàng thực nhận trước khi trả tiền.",
+          "alt": "Bảng đối chiếu 3 chiều gồm đơn đặt hàng, phiếu nhận hàng và hóa đơn: ai lập, trả lời câu hỏi gì, và chứng từ nào được dùng trong đối chiếu 2 chiều so với 3 chiều.",
+          "corner": "Chứng từ",
+          "columns": [
+            "Đơn hàng (PO)",
+            "Phiếu nhận hàng",
+            "Hóa đơn"
+          ],
+          "rows": [
+            {
+              "label": "Người lập",
+              "cells": [
+                "Mua hàng",
+                "Kho, công trường",
+                "Nhà cung cấp"
+              ]
+            },
+            {
+              "label": "Câu hỏi trả lời",
+              "cells": [
+                "Đã đồng ý mua gì?",
+                "Thực nhận gì?",
+                "Đề nghị trả bao nhiêu?"
+              ]
+            },
+            {
+              "label": "Đối chiếu 2 chiều",
+              "cells": [
+                "✓",
+                "—",
+                "✓"
+              ]
+            },
+            {
+              "label": "Đối chiếu 3 chiều",
+              "cells": [
+                "✓",
+                "✓",
+                "✓"
+              ]
+            }
+          ]
+        }
+      },
+      {
         "type": "h2",
         "text": "Vì sao doanh nghiệp xây dựng cần đối chiếu 3 chiều"
       },
@@ -75,6 +125,43 @@
           "Hệ thống hoặc kế toán so sánh số lượng và đơn giá; dòng khớp được chấp nhận, dòng lệch được chuyển xử lý.",
           "Chỉ hóa đơn đã đối chiếu mới được đưa vào đề nghị thanh toán và kế hoạch chi."
         ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "process",
+          "kind": "flow",
+          "title": "Quy trình đối chiếu đơn hàng – nhận hàng – hóa đơn",
+          "caption": "Hóa đơn chỉ vào đề nghị thanh toán khi số lượng và đơn giá từng dòng khớp với đơn hàng và phiếu nhận.",
+          "alt": "Sơ đồ quy trình đối chiếu 3 chiều: duyệt đơn hàng, lập phiếu nhận, biên bản sai lệch, ghép hóa đơn theo dòng, so số lượng và đơn giá, đưa vào thanh toán.",
+          "highlight": 4,
+          "steps": [
+            {
+              "label": "Duyệt và gửi đơn hàng",
+              "detail": "Mã vật tư, số lượng, đơn giá, điều kiện giao"
+            },
+            {
+              "label": "Lập phiếu nhận",
+              "detail": "Số lượng thực nhận và tình trạng hàng"
+            },
+            {
+              "label": "Biên bản sai lệch",
+              "detail": "Thiếu, thừa, sai quy cách, có xác nhận NCC"
+            },
+            {
+              "label": "Ghép hóa đơn",
+              "detail": "Với đơn hàng và phiếu nhận, theo từng dòng"
+            },
+            {
+              "label": "So số lượng, đơn giá",
+              "detail": "Dòng khớp được chấp nhận, dòng lệch chuyển xử lý"
+            },
+            {
+              "label": "Đưa vào thanh toán",
+              "detail": "Chỉ hóa đơn đã đối chiếu"
+            }
+          ]
+        }
       },
       {
         "type": "h2",
@@ -187,6 +274,56 @@
         "text": "An invoice is approved for payment only when invoiced quantities do not exceed received quantities and the unit price does not exceed the PO price (within an agreed tolerance). Two-way matching (PO and invoice only) skips receiving, so it cannot catch invoices for goods never delivered."
       },
       {
+        "type": "figure",
+        "figure": {
+          "id": "documents",
+          "kind": "matrix",
+          "title": "The three documents in three-way matching",
+          "caption": "Three independent parties create the three documents; only three-way matching checks what was actually received before paying.",
+          "alt": "Three-way matching table of purchase order, goods receipt and invoice: who creates each, which question it answers, and which are used in two-way versus three-way matching.",
+          "corner": "Document",
+          "columns": [
+            "Purchase order",
+            "Goods receipt",
+            "Invoice"
+          ],
+          "rows": [
+            {
+              "label": "Created by",
+              "cells": [
+                "Procurement",
+                "Warehouse or site",
+                "Supplier"
+              ]
+            },
+            {
+              "label": "Question answered",
+              "cells": [
+                "What did we agree?",
+                "What did we receive?",
+                "What is being billed?"
+              ]
+            },
+            {
+              "label": "Two-way matching",
+              "cells": [
+                "✓",
+                "—",
+                "✓"
+              ]
+            },
+            {
+              "label": "Three-way matching",
+              "cells": [
+                "✓",
+                "✓",
+                "✓"
+              ]
+            }
+          ]
+        }
+      },
+      {
         "type": "h2",
         "text": "Why contractors need three-way matching"
       },
@@ -214,6 +351,43 @@
           "The system or accountant compares quantity and price; matched lines are accepted, mismatches are routed for resolution.",
           "Only matched invoices go into payment requests and the payment plan."
         ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "process",
+          "kind": "flow",
+          "title": "PO, goods receipt and invoice matching process",
+          "caption": "An invoice enters a payment request only when quantity and price on each line match the purchase order and receipts.",
+          "alt": "Three-way matching process diagram: approve the PO, record the receipt, discrepancy report, link the invoice line by line, compare quantity and price, release for payment.",
+          "highlight": 4,
+          "steps": [
+            {
+              "label": "Approve and send PO",
+              "detail": "Material codes, quantities, prices, terms"
+            },
+            {
+              "label": "Record goods receipt",
+              "detail": "Quantity received and condition"
+            },
+            {
+              "label": "Discrepancy report",
+              "detail": "Short, over, off-spec, acknowledged by supplier"
+            },
+            {
+              "label": "Link the invoice",
+              "detail": "To PO and receipts, line by line"
+            },
+            {
+              "label": "Compare qty and price",
+              "detail": "Matched lines accepted, mismatches routed"
+            },
+            {
+              "label": "Release for payment",
+              "detail": "Matched invoices only"
+            }
+          ]
+        }
       },
       {
         "type": "h2",

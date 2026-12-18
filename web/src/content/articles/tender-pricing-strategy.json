@@ -2,8 +2,15 @@
   "key": "tender-pricing-strategy",
   "published": "2026-12-18",
   "cover": "bidResults",
-  "modules": ["bidding", "estimation"],
-  "related": ["bid-no-bid-decision", "unit-price-analysis", "boq-quantity-takeoff"],
+  "modules": [
+    "bidding",
+    "estimation"
+  ],
+  "related": [
+    "bid-no-bid-decision",
+    "unit-price-analysis",
+    "boq-quantity-takeoff"
+  ],
   "vi": {
     "slug": "chien-luoc-gia-du-thau",
     "title": "Giá dự thầu: từ dự toán đến chiến lược giá và phân tích kết quả",
@@ -70,12 +77,96 @@
         "text": "Với mỗi kịch bản, cần thấy được giá vốn, giá dự thầu, biên lợi nhuận, điểm hòa vốn và độ nhạy – ví dụ nếu giá thép tăng 10% hoặc năng suất nhân công giảm 5% thì lợi nhuận còn lại bao nhiêu. Phân tích độ nhạy thường cho thấy một vài hạng mục chiếm phần lớn rủi ro, giúp tập trung đàm phán với nhà cung cấp hoặc thầu phụ trước khi nộp giá."
       },
       {
+        "type": "figure",
+        "figure": {
+          "id": "scenarios",
+          "kind": "matrix",
+          "title": "Bốn kịch bản giá dự thầu",
+          "caption": "Lập nhiều kịch bản giúp ban giám đốc thấy rõ đánh đổi giữa khả năng trúng thầu và lợi nhuận trước khi chốt giá.",
+          "alt": "Bảng so sánh bốn kịch bản trong chiến lược giá dự thầu: cạnh tranh, mục tiêu, an toàn và rủi ro, với mức giá, biên lợi nhuận và mục đích của từng kịch bản.",
+          "corner": "Kịch bản",
+          "columns": [
+            "Mức giá",
+            "Biên lợi nhuận",
+            "Mục đích"
+          ],
+          "rows": [
+            {
+              "label": "Cạnh tranh",
+              "cells": [
+                "Thấp",
+                "Mỏng",
+                "Tăng khả năng trúng"
+              ]
+            },
+            {
+              "label": "Mục tiêu",
+              "cells": [
+                "Theo lãi mục tiêu",
+                "Mục tiêu",
+                "Đạt lãi kế hoạch"
+              ]
+            },
+            {
+              "label": "An toàn",
+              "cells": [
+                "Có dự phòng",
+                "Được bảo vệ",
+                "Che rủi ro đã nhận diện"
+              ]
+            },
+            {
+              "label": "Rủi ro",
+              "cells": [
+                "Giả định bất lợi",
+                "Thấp nhất",
+                "Biết ngưỡng chịu đựng"
+              ]
+            }
+          ]
+        }
+      },
+      {
         "type": "h3",
         "text": "Ví dụ giả định"
       },
       {
         "type": "p",
         "text": "Một gói thầu xây dựng nhà văn phòng có giá vốn dự kiến 58 tỷ đồng. Kịch bản mục tiêu với biên lợi nhuận 8% cho giá dự thầu khoảng 63 tỷ. Kịch bản cạnh tranh ở mức 60,5 tỷ, biên lợi nhuận chỉ còn khoảng 4%. Phân tích độ nhạy cho thấy nếu giá thép tăng 10% thì chi phí tăng khoảng 1,6 tỷ – đủ để xóa gần hết lợi nhuận của kịch bản cạnh tranh. Ban giám đốc khi đó có thể quyết định chỉ chọn kịch bản cạnh tranh nếu chốt được báo giá thép trước, hoặc chọn mức giữa hai kịch bản."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "margin",
+          "kind": "bars",
+          "title": "Giá vốn và giá dự thầu theo kịch bản",
+          "caption": "Thép tăng 10% đẩy giá vốn thêm khoảng 1,6 tỷ, gần xóa hết lãi của kịch bản cạnh tranh 60,5 tỷ.",
+          "alt": "Biểu đồ cột giả định về chiến lược giá dự thầu: giá vốn 58 tỷ, giá vốn khi thép tăng 10% khoảng 59,6 tỷ, kịch bản cạnh tranh 60,5 tỷ, kịch bản mục tiêu 63 tỷ.",
+          "note": "Ví dụ giả định",
+          "unit": "tỷ đ",
+          "items": [
+            {
+              "label": "Giá vốn dự kiến",
+              "value": 58,
+              "tone": "muted"
+            },
+            {
+              "label": "Giá vốn nếu thép +10%",
+              "value": 59.6,
+              "tone": "base"
+            },
+            {
+              "label": "Kịch bản cạnh tranh",
+              "value": 60.5,
+              "tone": "accent"
+            },
+            {
+              "label": "Kịch bản mục tiêu",
+              "value": 63,
+              "tone": "base"
+            }
+          ]
+        }
       },
       {
         "type": "h2",
@@ -216,12 +307,96 @@
         "text": "For each scenario you need to see cost, tender price, margin, break-even and sensitivity – for example, how much margin remains if steel rises 10% or labour productivity drops 5%. Sensitivity analysis usually shows that a few items carry most of the risk, which tells you where to negotiate with suppliers or subcontractors before pricing."
       },
       {
+        "type": "figure",
+        "figure": {
+          "id": "scenarios",
+          "kind": "matrix",
+          "title": "Four tender price scenarios",
+          "caption": "Building several scenarios shows management the trade-off between chance of winning and margin before the price is fixed.",
+          "alt": "Table comparing four scenarios in a tender pricing strategy: competitive, target, safe and risk, with the price level, margin and purpose of each.",
+          "corner": "Scenario",
+          "columns": [
+            "Price level",
+            "Margin",
+            "Purpose"
+          ],
+          "rows": [
+            {
+              "label": "Competitive",
+              "cells": [
+                "Low",
+                "Thin",
+                "Raise chance of winning"
+              ]
+            },
+            {
+              "label": "Target",
+              "cells": [
+                "At target margin",
+                "Target",
+                "Deliver planned profit"
+              ]
+            },
+            {
+              "label": "Safe",
+              "cells": [
+                "With contingency",
+                "Protected",
+                "Cover identified risks"
+              ]
+            },
+            {
+              "label": "Risk",
+              "cells": [
+                "Adverse assumptions",
+                "Lowest",
+                "Know tolerance limit"
+              ]
+            }
+          ]
+        }
+      },
+      {
         "type": "h3",
         "text": "A hypothetical example"
       },
       {
         "type": "p",
         "text": "An office building package has an expected cost of VND 58 billion. The target scenario at an 8% margin gives a tender price of about 63 billion. The competitive scenario sits at 60.5 billion, leaving a margin of around 4%. Sensitivity shows that a 10% steel price rise adds about 1.6 billion of cost – enough to wipe out most of the competitive scenario’s margin. Management might then choose the competitive price only if a steel quotation can be locked in first, or settle on a price between the two scenarios."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "margin",
+          "kind": "bars",
+          "title": "Cost and tender price by scenario",
+          "caption": "A 10% steel rise adds about 1.6 billion of cost, wiping out most of the margin in the 60.5 billion competitive scenario.",
+          "alt": "Hypothetical bar chart for tender pricing strategy: cost 58 billion, cost with a 10% steel rise about 59.6 billion, competitive scenario 60.5 billion, target scenario 63 billion.",
+          "note": "Hypothetical example",
+          "unit": "billion VND",
+          "items": [
+            {
+              "label": "Expected cost",
+              "value": 58,
+              "tone": "muted"
+            },
+            {
+              "label": "Cost if steel +10%",
+              "value": 59.6,
+              "tone": "base"
+            },
+            {
+              "label": "Competitive scenario",
+              "value": 60.5,
+              "tone": "accent"
+            },
+            {
+              "label": "Target scenario",
+              "value": 63,
+              "tone": "base"
+            }
+          ]
+        }
       },
       {
         "type": "h2",

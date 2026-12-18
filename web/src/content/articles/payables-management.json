@@ -61,6 +61,34 @@
         "text": "Ví dụ giả định: đơn hàng 50 tấn thép đơn giá 15,5 triệu đồng/tấn, kho công trình chỉ nhập 48 tấn, nhưng hóa đơn ghi 50 tấn. Nếu thanh toán theo hóa đơn, doanh nghiệp trả thừa 31 triệu đồng và rất khó đòi lại sau vài tháng. Đối chiếu 3 chiều phát hiện chênh lệch ngay khi hóa đơn được nhập."
       },
       {
+        "type": "figure",
+        "figure": {
+          "id": "three-way-match",
+          "kind": "bars",
+          "title": "Đối chiếu 3 chiều phát hiện chênh lệch số lượng",
+          "caption": "Hóa đơn ghi nhiều hơn số thực nhập 2 tấn; nếu trả theo hóa đơn, doanh nghiệp trả thừa khoảng 31 triệu đồng.",
+          "alt": "Biểu đồ cột ví dụ giả định về đối chiếu 3 chiều trong quản lý công nợ phải trả: đơn hàng 50 tấn thép, phiếu nhập kho 48 tấn, hóa đơn 50 tấn.",
+          "note": "Ví dụ giả định",
+          "unit": "tấn thép",
+          "items": [
+            {
+              "label": "Đơn hàng",
+              "value": 50,
+              "tone": "muted"
+            },
+            {
+              "label": "Phiếu nhập kho",
+              "value": 48,
+              "tone": "accent"
+            },
+            {
+              "label": "Hóa đơn",
+              "value": 50
+            }
+          ]
+        }
+      },
+      {
         "type": "h2",
         "text": "Tạm ứng, giữ lại và thu hồi: đừng để “trôi” qua nhiều đợt"
       },
@@ -96,6 +124,34 @@
           "Khoản đến hạn nhưng có thể đàm phán giãn tiến độ trả.",
           "Khoản đang có tranh chấp hoặc thiếu chứng từ: tạm giữ cho đến khi làm rõ."
         ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "payment-priority",
+          "kind": "stack",
+          "title": "Thứ tự ưu tiên trong kế hoạch chi tuần",
+          "caption": "Lập lịch thanh toán theo mức ưu tiên và dòng tiền khả dụng, thay vì trả trước cho người gọi điện nhiều nhất.",
+          "alt": "Sơ đồ các mức ưu tiên thanh toán công nợ phải trả từ cao xuống thấp: khoản ảnh hưởng tiến độ, khoản có cam kết pháp lý hoặc phạt chậm trả, khoản có thể giãn, khoản tranh chấp hoặc thiếu chứng từ tạm giữ.",
+          "layers": [
+            {
+              "label": "Ảnh hưởng trực tiếp tiến độ",
+              "detail": "Vật tư hạng mục đang thi công, thầu phụ đường găng"
+            },
+            {
+              "label": "Cam kết pháp lý, phạt chậm trả",
+              "detail": "Theo điều khoản hợp đồng"
+            },
+            {
+              "label": "Đến hạn, có thể giãn",
+              "detail": "Đàm phán lại tiến độ trả"
+            },
+            {
+              "label": "Tranh chấp, thiếu chứng từ",
+              "detail": "Tạm giữ cho đến khi làm rõ"
+            }
+          ]
+        }
       },
       {
         "type": "p",
@@ -199,6 +255,34 @@
         "text": "Hypothetical example: a purchase order for 50 tonnes of rebar at VND 15.5 million per tonne; the site store receives only 48 tonnes, but the invoice says 50. Paying by the invoice means overpaying VND 31 million, which is hard to recover months later. Three-way matching flags the difference as soon as the invoice is entered."
       },
       {
+        "type": "figure",
+        "figure": {
+          "id": "three-way-match",
+          "kind": "bars",
+          "title": "A three-way match reveals a quantity difference",
+          "caption": "The invoice bills 2 tonnes more than was received; paying on the invoice would overpay by about 31 million VND.",
+          "alt": "Bar chart of a hypothetical three-way match in accounts payable management: purchase order for 50 tonnes of rebar, goods receipt of 48 tonnes, invoice for 50 tonnes.",
+          "note": "Hypothetical example",
+          "unit": "tonnes of rebar",
+          "items": [
+            {
+              "label": "Purchase order",
+              "value": 50,
+              "tone": "muted"
+            },
+            {
+              "label": "Goods receipt",
+              "value": 48,
+              "tone": "accent"
+            },
+            {
+              "label": "Invoice",
+              "value": 50
+            }
+          ]
+        }
+      },
+      {
         "type": "h2",
         "text": "Advances, retention and recovery: do not let them drift"
       },
@@ -234,6 +318,34 @@
           "Items that are due but where payment terms can be renegotiated.",
           "Items under dispute or missing documents: held until resolved."
         ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "payment-priority",
+          "kind": "stack",
+          "title": "Priorities in a weekly payment plan",
+          "caption": "Schedule payments by priority and available cash rather than paying whoever calls most often.",
+          "alt": "Diagram of accounts payable payment priorities from highest to lowest: items affecting progress, items with legal commitments or late-payment penalties, items that can be deferred, and disputed or undocumented items on hold.",
+          "layers": [
+            {
+              "label": "Directly affects progress",
+              "detail": "Materials for active work, critical-path subcontractors"
+            },
+            {
+              "label": "Legal commitment or penalty",
+              "detail": "Per contract terms"
+            },
+            {
+              "label": "Due but can be deferred",
+              "detail": "Renegotiate the payment timing"
+            },
+            {
+              "label": "Disputed or undocumented",
+              "detail": "On hold until clarified"
+            }
+          ]
+        }
       },
       {
         "type": "p",

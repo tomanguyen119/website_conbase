@@ -65,6 +65,43 @@
         "text": "Điều quan trọng là mỗi bước có người chịu trách nhiệm khác nhau. Người đề xuất khối lượng không nên đồng thời là người phê duyệt thanh toán, và người lập lệnh chi không nên tự xác nhận đã chi."
       },
       {
+        "type": "figure",
+        "figure": {
+          "id": "process",
+          "kind": "flow",
+          "title": "Quy trình thanh toán thầu phụ từng bước",
+          "caption": "Mỗi bước do một người khác nhau chịu trách nhiệm; kiểm tra khối lượng lũy kế so với hợp đồng là chốt chặn chống thanh toán vượt.",
+          "alt": "Sơ đồ quy trình thanh toán thầu phụ: đề nghị nghiệm thu, kiểm tra hiện trường, QS kiểm tra lũy kế, lập hồ sơ thanh toán, phê duyệt, lập lệnh chi.",
+          "highlight": 2,
+          "steps": [
+            {
+              "label": "Đề nghị nghiệm thu",
+              "detail": "Thầu phụ gửi khối lượng kỳ và hồ sơ chất lượng"
+            },
+            {
+              "label": "Kiểm tra hiện trường",
+              "detail": "Đối chiếu nhật ký và báo cáo tiến độ"
+            },
+            {
+              "label": "QS kiểm tra lũy kế",
+              "detail": "Đơn giá, lũy kế so với hợp đồng và phụ lục"
+            },
+            {
+              "label": "Lập hồ sơ thanh toán",
+              "detail": "Trừ tạm ứng, giữ lại, khấu trừ; cộng VAT"
+            },
+            {
+              "label": "Phê duyệt",
+              "detail": "Theo thẩm quyền, ghi nhận công nợ phải trả"
+            },
+            {
+              "label": "Lệnh chi và xác nhận",
+              "detail": "Theo kế hoạch chi, xác nhận bằng chứng từ ngân hàng"
+            }
+          ]
+        }
+      },
+      {
         "type": "h2",
         "text": "Ví dụ giả định: tính giá trị một đợt thanh toán"
       },
@@ -85,6 +122,40 @@
       {
         "type": "p",
         "text": "Cách tính thu hồi tạm ứng và giữ lại trong thực tế có thể khác (thu hồi khi đạt một tỷ lệ giá trị nhất định, giữ lại thay bằng bảo lãnh bảo hành…). Điều cần là công thức phải theo đúng hợp đồng và được áp dụng nhất quán qua các đợt, để đến khi quyết toán, số tạm ứng đã thu hồi hết và số giữ lại khớp với cam kết."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "round-2",
+          "kind": "bars",
+          "title": "Tính giá trị đợt thanh toán thầu phụ số 2",
+          "caption": "Từ 1.200 triệu đồng nghiệm thu, trừ thu hồi tạm ứng 10% và giữ lại 5%, giá trị đề nghị trước thuế còn 1.020 triệu đồng.",
+          "alt": "Biểu đồ cột giả định cho đợt thanh toán thầu phụ: nghiệm thu 1.200 triệu, thu hồi tạm ứng 120 triệu, giữ lại bảo hành 60 triệu, đề nghị thanh toán 1.020 triệu.",
+          "note": "Ví dụ giả định; chưa gồm thuế GTGT",
+          "unit": "triệu đ",
+          "items": [
+            {
+              "label": "Giá trị nghiệm thu đợt 2",
+              "value": 1200,
+              "tone": "muted"
+            },
+            {
+              "label": "Thu hồi tạm ứng 10%",
+              "value": 120,
+              "tone": "base"
+            },
+            {
+              "label": "Giữ lại bảo hành 5%",
+              "value": 60,
+              "tone": "base"
+            },
+            {
+              "label": "Đề nghị thanh toán",
+              "value": 1020,
+              "tone": "accent"
+            }
+          ]
+        }
       },
       {
         "type": "h2",
@@ -219,6 +290,43 @@
         "text": "What matters is that each step has a different owner. The person proposing quantities should not also approve the payment, and the person creating the payment order should not confirm it as paid."
       },
       {
+        "type": "figure",
+        "figure": {
+          "id": "process",
+          "kind": "flow",
+          "title": "Subcontractor payment process step by step",
+          "caption": "Each step has a different owner; checking cumulative quantities against the contract is the gate that prevents overpayment.",
+          "alt": "Process diagram of subcontractor progress payment: acceptance request, site check, QS cumulative check, payment claim, approval, payment order.",
+          "highlight": 2,
+          "steps": [
+            {
+              "label": "Acceptance request",
+              "detail": "Period quantities and quality records"
+            },
+            {
+              "label": "Site inspection",
+              "detail": "Checked against site diary and progress"
+            },
+            {
+              "label": "QS cumulative check",
+              "detail": "Rates and cumulative vs contract and appendices"
+            },
+            {
+              "label": "Prepare payment claim",
+              "detail": "Less advance, retention, deductions; plus VAT"
+            },
+            {
+              "label": "Approval",
+              "detail": "By authority level, payable recorded"
+            },
+            {
+              "label": "Pay and confirm",
+              "detail": "Via payment plan, confirmed with bank reference"
+            }
+          ]
+        }
+      },
+      {
         "type": "h2",
         "text": "Hypothetical example: calculating one payment round"
       },
@@ -239,6 +347,40 @@
       {
         "type": "p",
         "text": "In practice, advance recovery and retention may work differently (recovery starting at a certain progress level, retention replaced by a warranty bond, and so on). What matters is that the formula follows the contract and is applied consistently across rounds, so that by final account the advance has been fully recovered and retention matches the commitment."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "round-2",
+          "kind": "bars",
+          "title": "Calculating subcontractor payment round 2",
+          "caption": "From VND 1,200 million accepted, less 10% advance recovery and 5% retention, the amount payable before tax is VND 1,020 million.",
+          "alt": "Hypothetical bar chart of a subcontractor progress payment: 1,200 million accepted, 120 million advance recovery, 60 million retention, 1,020 million payable.",
+          "note": "Hypothetical example; excluding VAT",
+          "unit": "million VND",
+          "items": [
+            {
+              "label": "Accepted value, round 2",
+              "value": 1200,
+              "tone": "muted"
+            },
+            {
+              "label": "Advance recovery 10%",
+              "value": 120,
+              "tone": "base"
+            },
+            {
+              "label": "Retention 5%",
+              "value": 60,
+              "tone": "base"
+            },
+            {
+              "label": "Amount payable",
+              "value": 1020,
+              "tone": "accent"
+            }
+          ]
+        }
       },
       {
         "type": "h2",

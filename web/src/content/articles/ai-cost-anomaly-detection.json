@@ -2,8 +2,16 @@
   "key": "ai-cost-anomaly-detection",
   "published": "2026-12-18",
   "cover": "aiOs",
-  "modules": ["ai", "cost", "procurement"],
-  "related": ["three-way-matching", "cost-overrun-causes", "ai-in-construction-management"],
+  "modules": [
+    "ai",
+    "cost",
+    "procurement"
+  ],
+  "related": [
+    "three-way-matching",
+    "cost-overrun-causes",
+    "ai-in-construction-management"
+  ],
   "vi": {
     "slug": "ai-phat-hien-bat-thuong-chi-phi",
     "title": "Phát hiện bất thường chi phí công trình: giá mua, hóa đơn trùng",
@@ -53,6 +61,51 @@
         "text": "Bảy loại này bao phủ phần lớn những chỗ chi phí “rò rỉ” thường gặp: mua đắt, trả hai lần, dùng phí vật tư, ghi chi phí sai chỗ và thanh toán vượt cam kết."
       },
       {
+        "type": "figure",
+        "figure": {
+          "id": "anomaly-types",
+          "kind": "tree",
+          "title": "Bảy loại bất thường chi phí theo chỗ rò rỉ",
+          "caption": "Bảy quy tắc cảnh báo gom về năm chỗ chi phí hay rò rỉ: mua đắt, trả hai lần, dùng phí vật tư, ghi sai chỗ và trả vượt cam kết.",
+          "alt": "Sơ đồ cây phân loại bảy loại bất thường chi phí công trình thành năm nhóm: mua đắt, trả hai lần, dùng phí vật tư, ghi sai chỗ, trả vượt cam kết.",
+          "root": "Bất thường chi phí",
+          "children": [
+            {
+              "label": "Mua đắt",
+              "children": [
+                "Giá mua cao hơn lịch sử"
+              ]
+            },
+            {
+              "label": "Trả hai lần",
+              "children": [
+                "Hóa đơn có dấu hiệu trùng"
+              ]
+            },
+            {
+              "label": "Dùng phí vật tư",
+              "children": [
+                "Vật tư vượt định mức"
+              ]
+            },
+            {
+              "label": "Ghi sai chỗ",
+              "children": [
+                "Chi phí chưa phân bổ",
+                "Chi phí đi trước tiến độ"
+              ]
+            },
+            {
+              "label": "Trả vượt cam kết",
+              "children": [
+                "Vượt ngân sách",
+                "Công nợ vượt giá trị HĐ"
+              ]
+            }
+          ]
+        }
+      },
+      {
         "type": "h2",
         "text": "Quy tắc nghiệp vụ hay AI?"
       },
@@ -98,6 +151,61 @@
           "Rà soát định kỳ các cảnh báo bị chấp nhận nhiều lần để xem ngưỡng có phù hợp hay quy trình có vấn đề.",
           "Kết hợp với kiểm soát phòng ngừa: phê duyệt đơn hàng theo hạn mức, đối chiếu ba chiều đơn hàng – nhận hàng – hóa đơn trước khi thanh toán."
         ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "alert-routing",
+          "kind": "matrix",
+          "title": "Ai nhận và xử lý từng loại cảnh báo",
+          "caption": "Mỗi loại cảnh báo có một người nhận rõ ràng, nên không cảnh báo nào bị bỏ lơ vì “việc của phòng khác”.",
+          "alt": "Bảng phân công xử lý cảnh báo bất thường chi phí: giá mua đến mua hàng, hóa đơn trùng đến kế toán công nợ, vượt định mức đến chỉ huy trưởng, vượt ngân sách đến giám đốc dự án.",
+          "corner": "Loại cảnh báo",
+          "columns": [
+            "Mua hàng",
+            "Kế toán công nợ",
+            "Chỉ huy trưởng",
+            "Giám đốc dự án"
+          ],
+          "rows": [
+            {
+              "label": "Giá mua cao",
+              "cells": [
+                "✓",
+                "—",
+                "—",
+                "—"
+              ]
+            },
+            {
+              "label": "Hóa đơn trùng",
+              "cells": [
+                "—",
+                "✓",
+                "—",
+                "—"
+              ]
+            },
+            {
+              "label": "Vượt định mức",
+              "cells": [
+                "—",
+                "—",
+                "✓",
+                "—"
+              ]
+            },
+            {
+              "label": "Vượt ngân sách",
+              "cells": [
+                "—",
+                "—",
+                "—",
+                "✓"
+              ]
+            }
+          ]
+        }
       },
       {
         "type": "p",
@@ -184,6 +292,51 @@
         "text": "These seven cover most common cost “leaks”: overpaying, paying twice, wasting material, booking cost to the wrong place and paying beyond commitments."
       },
       {
+        "type": "figure",
+        "figure": {
+          "id": "anomaly-types",
+          "kind": "tree",
+          "title": "Seven cost anomaly types by where money leaks",
+          "caption": "The seven alert rules map to five common leaks: overpaying, paying twice, wasting materials, misposting costs and paying beyond commitments.",
+          "alt": "Tree diagram grouping seven construction cost anomaly types into five leaks: overpaying, paying twice, wasting materials, misposted costs, paying beyond commitments.",
+          "root": "Cost anomalies",
+          "children": [
+            {
+              "label": "Overpaying",
+              "children": [
+                "Price above history"
+              ]
+            },
+            {
+              "label": "Paying twice",
+              "children": [
+                "Possible duplicate invoice"
+              ]
+            },
+            {
+              "label": "Wasting materials",
+              "children": [
+                "Material over norm"
+              ]
+            },
+            {
+              "label": "Misposted costs",
+              "children": [
+                "Unallocated cost",
+                "Cost ahead of progress"
+              ]
+            },
+            {
+              "label": "Paying beyond commitments",
+              "children": [
+                "Over budget",
+                "Payables over contract value"
+              ]
+            }
+          ]
+        }
+      },
+      {
         "type": "h2",
         "text": "Business rules or AI?"
       },
@@ -229,6 +382,61 @@
           "Periodically review alerts that are repeatedly accepted to see whether thresholds fit or a process is broken.",
           "Combine with preventive controls: approval limits on purchase orders and three-way matching of order, receipt and invoice before payment."
         ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "alert-routing",
+          "kind": "matrix",
+          "title": "Who receives and handles each alert type",
+          "caption": "Each alert type has one clear owner, so no alert is ignored as “another department’s problem”.",
+          "alt": "Responsibility table for cost anomaly alerts: purchase price to procurement, duplicate invoices to payables, material over norm to site manager, over budget to project director.",
+          "corner": "Alert type",
+          "columns": [
+            "Procurement",
+            "Accounts payable",
+            "Site manager",
+            "Project director"
+          ],
+          "rows": [
+            {
+              "label": "High purchase price",
+              "cells": [
+                "✓",
+                "—",
+                "—",
+                "—"
+              ]
+            },
+            {
+              "label": "Duplicate invoice",
+              "cells": [
+                "—",
+                "✓",
+                "—",
+                "—"
+              ]
+            },
+            {
+              "label": "Material over norm",
+              "cells": [
+                "—",
+                "—",
+                "✓",
+                "—"
+              ]
+            },
+            {
+              "label": "Over budget",
+              "cells": [
+                "—",
+                "—",
+                "—",
+                "✓"
+              ]
+            }
+          ]
+        }
       },
       {
         "type": "p",

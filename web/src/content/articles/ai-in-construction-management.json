@@ -2,8 +2,15 @@
   "key": "ai-in-construction-management",
   "published": "2026-12-18",
   "cover": "aiOs",
-  "modules": ["ai", "reporting"],
-  "related": ["ai-tender-contract-reading", "ai-cost-anomaly-detection", "digital-transformation-roadmap"],
+  "modules": [
+    "ai",
+    "reporting"
+  ],
+  "related": [
+    "ai-tender-contract-reading",
+    "ai-cost-anomaly-detection",
+    "digital-transformation-roadmap"
+  ],
   "vi": {
     "slug": "ung-dung-ai-quan-ly-xay-dung",
     "title": "AI trong xây dựng: ứng dụng thực tế và giới hạn trong quản lý",
@@ -38,6 +45,51 @@
       {
         "type": "p",
         "text": "Một hệ thống tốt thường kết hợp cả hai: quy tắc để phát hiện, LLM để giải thích và hỗ trợ đọc tài liệu. Doanh nghiệp nên hỏi nhà cung cấp phần mềm rõ ràng tính năng nào thuộc nhóm nào."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "rules-vs-llm",
+          "kind": "matrix",
+          "title": "Quy tắc nghiệp vụ và mô hình ngôn ngữ lớn",
+          "caption": "Quy tắc phát hiện nhất quán, LLM giúp đọc và giải thích; một hệ thống tốt dùng mỗi loại đúng việc của nó.",
+          "alt": "Bảng so sánh quy tắc nghiệp vụ và mô hình ngôn ngữ lớn (LLM) trong ứng dụng AI quản lý xây dựng: cách hoạt động, kết quả, rủi ro và việc phù hợp.",
+          "corner": "Tiêu chí",
+          "columns": [
+            "Quy tắc nghiệp vụ",
+            "LLM"
+          ],
+          "rows": [
+            {
+              "label": "Cách hoạt động",
+              "cells": [
+                "Ngưỡng, logic định sẵn",
+                "Đọc, tóm tắt văn bản"
+              ]
+            },
+            {
+              "label": "Kết quả",
+              "cells": [
+                "Nhất quán, dễ giải thích",
+                "Linh hoạt, có thể sai"
+              ]
+            },
+            {
+              "label": "Kiểm soát cần có",
+              "cells": [
+                "Chỉnh ngưỡng định kỳ",
+                "Trích nguồn, người kiểm"
+              ]
+            },
+            {
+              "label": "Hợp với việc",
+              "cells": [
+                "Phát hiện bất thường",
+                "Đọc hồ sơ, soạn nháp"
+              ]
+            }
+          ]
+        }
       },
       {
         "type": "h2",
@@ -118,6 +170,39 @@
         "text": "Một nhà thầu quy mô vừa tham gia khoảng 3–4 gói thầu mỗi tháng. Thay vì đặt mục tiêu “ứng dụng AI toàn diện”, doanh nghiệp chọn một bài toán cụ thể: rút ngắn thời gian đọc hồ sơ mời thầu. Trong ba tháng đầu, AI đề xuất danh sách yêu cầu kèm trích dẫn; chuyên viên dự thầu xác nhận hoặc bác bỏ từng mục. Sau mỗi gói thầu, nhóm ghi lại số đề xuất đúng, sai, bị bỏ sót để đánh giá. Chỉ khi kết quả ổn định mới mở rộng sang đọc hợp đồng hoặc hỏi đáp trên dữ liệu chi phí."
       },
       {
+        "type": "figure",
+        "figure": {
+          "id": "pilot-steps",
+          "kind": "flow",
+          "title": "Bắt đầu AI từ một bài toán nhỏ, đo được",
+          "caption": "Thí điểm một việc cụ thể, để con người xác nhận từng đề xuất và đo kết quả trước khi mở rộng.",
+          "alt": "Quy trình năm bước triển khai AI trong xây dựng: chọn một bài toán, AI đề xuất kèm trích dẫn, chuyên viên xác nhận, đo đúng sai bỏ sót, rồi mới mở rộng.",
+          "highlight": 2,
+          "steps": [
+            {
+              "label": "Chọn một bài toán",
+              "detail": "Ví dụ: đọc hồ sơ mời thầu"
+            },
+            {
+              "label": "AI đề xuất",
+              "detail": "Danh sách yêu cầu kèm trích dẫn"
+            },
+            {
+              "label": "Con người xác nhận",
+              "detail": "Chuyên viên duyệt hoặc bác bỏ từng mục"
+            },
+            {
+              "label": "Đo kết quả",
+              "detail": "Đếm đề xuất đúng, sai, bị bỏ sót"
+            },
+            {
+              "label": "Mở rộng dần",
+              "detail": "Chỉ khi kết quả đã ổn định"
+            }
+          ]
+        }
+      },
+      {
         "type": "p",
         "text": "Cách tiếp cận này giúp đo được giá trị thực tế, xây dựng niềm tin của người dùng, và phát hiện sớm vấn đề về dữ liệu trước khi mở rộng."
       },
@@ -187,6 +272,51 @@
       {
         "type": "p",
         "text": "Good systems usually combine both: rules to detect, LLMs to explain and to help read documents. Companies should ask their software vendor clearly which feature belongs to which family."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "rules-vs-llm",
+          "kind": "matrix",
+          "title": "Business rules versus large language models",
+          "caption": "Rules detect consistently, LLMs help read and explain; a good system uses each for the job it does best.",
+          "alt": "Table comparing business rules and large language models (LLMs) for AI in construction management: how they work, output, required controls and best-fit tasks.",
+          "corner": "Aspect",
+          "columns": [
+            "Business rules",
+            "LLM"
+          ],
+          "rows": [
+            {
+              "label": "How it works",
+              "cells": [
+                "Preset thresholds, logic",
+                "Reads, summarises text"
+              ]
+            },
+            {
+              "label": "Output",
+              "cells": [
+                "Consistent, explainable",
+                "Flexible, can be wrong"
+              ]
+            },
+            {
+              "label": "Control needed",
+              "cells": [
+                "Review thresholds",
+                "Cite sources, human check"
+              ]
+            },
+            {
+              "label": "Best for",
+              "cells": [
+                "Anomaly detection",
+                "Reading documents, drafts"
+              ]
+            }
+          ]
+        }
       },
       {
         "type": "h2",
@@ -265,6 +395,39 @@
       {
         "type": "p",
         "text": "A mid-sized contractor bids on three or four packages a month. Rather than aiming for “AI everywhere”, it picks one concrete problem: cutting the time spent reading tender documents. For the first three months, AI proposes requirement lists with citations and the bid specialist confirms or rejects each item. After each tender, the team records correct, wrong and missed proposals. Only once results are stable does it expand to contract review or questions over cost data."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "pilot-steps",
+          "kind": "flow",
+          "title": "Start AI with one small, measurable problem",
+          "caption": "Pilot one specific task, let people confirm every suggestion and measure results before expanding.",
+          "alt": "Five-step process for adopting AI in construction: pick one problem, AI suggests with citations, specialist confirms, measure right, wrong and missed items, then expand.",
+          "highlight": 2,
+          "steps": [
+            {
+              "label": "Pick one problem",
+              "detail": "E.g. reading tender documents"
+            },
+            {
+              "label": "AI suggests",
+              "detail": "Requirement list with citations"
+            },
+            {
+              "label": "People confirm",
+              "detail": "Specialist accepts or rejects each item"
+            },
+            {
+              "label": "Measure results",
+              "detail": "Count correct, wrong and missed items"
+            },
+            {
+              "label": "Expand gradually",
+              "detail": "Only once results are stable"
+            }
+          ]
+        }
       },
       {
         "type": "p",

@@ -2,8 +2,15 @@
   "key": "project-cost-ledger",
   "published": "2026-12-18",
   "cover": "projectLedger",
-  "modules": ["cost", "finance"],
-  "related": ["three-way-matching", "cost-code-structure", "commitment-cost"],
+  "modules": [
+    "cost",
+    "finance"
+  ],
+  "related": [
+    "three-way-matching",
+    "cost-code-structure",
+    "commitment-cost"
+  ],
   "vi": {
     "slug": "so-chi-phi-du-an",
     "title": "Sổ chi phí công trình: ghi đúng nguồn chứng từ, chống ghi trùng",
@@ -12,58 +19,218 @@
     "author": "Đội ngũ ConBase",
     "readingMinutes": 6,
     "body": [
-      { "type": "p", "text": "Sổ chi phí công trình là nơi tập hợp toàn bộ chi phí của một dự án theo hạng mục, theo loại chi phí và theo thời điểm phát sinh. Vấn đề là dữ liệu chi phí đến từ rất nhiều nguồn – phiếu xuất kho, biên bản nghiệm thu thầu phụ, hóa đơn dịch vụ, bảng lương, chi phí máy – nên nếu không có quy tắc rõ ràng, cùng một khoản tiền rất dễ bị ghi hai lần hoặc bị bỏ sót." },
-      { "type": "p", "text": "Hậu quả là báo cáo lãi lỗ công trình lúc cao lúc thấp bất thường, ban giám đốc không tin số liệu và lại quay về bảng Excel riêng của từng chỉ huy trưởng. Bài viết này trình bày cách tổ chức sổ chi phí dự án: nguồn chứng từ, ma trận “chứng từ nào ghi chi phí thực tế”, các kỹ thuật chống ghi trùng và cách khóa sổ khi quyết toán." },
-      { "type": "h2", "text": "Sổ chi phí dự án khác gì sổ kế toán?" },
-      { "type": "p", "text": "Sổ kế toán được lập theo chế độ kế toán để phục vụ báo cáo tài chính và thuế; sổ chi phí dự án là công cụ quản trị, trả lời câu hỏi “công trình này đã tốn bao nhiêu, cho việc gì, và sẽ tốn bao nhiêu”. Hai sổ dùng chung nhiều chứng từ nhưng khác nhau ở mục đích và mức chi tiết." },
-      { "type": "ul", "items": [
-        "Sổ chi phí dự án gắn mỗi khoản chi với hạng mục WBS và mã chi phí, trong khi sổ kế toán gắn với tài khoản.",
-        "Sổ chi phí dự án theo dõi cả chi phí cam kết (đã ký chưa thực hiện), không chỉ chi phí đã ghi nhận.",
-        "Sổ chi phí dự án đặt cạnh ngân sách và dự báo để thấy chênh lệch, còn sổ kế toán không có khái niệm ngân sách hạng mục.",
-        "Thời điểm ghi nhận có thể khác: công trường cần biết chi phí khi vật tư được xuất dùng, kế toán có thể ghi nhận theo hóa đơn."
-      ] },
-      { "type": "p", "text": "Vì vậy hai sổ cần được đối chiếu định kỳ, nhưng không nên ép sổ này thay thế sổ kia. Chênh lệch giữa hai sổ phải giải thích được, ví dụ do vật tư còn tồn ở kho công trình hoặc khối lượng đã nghiệm thu nhưng chưa có hóa đơn." },
-      { "type": "h2", "text": "Các nguồn chứng từ đổ vào sổ chi phí công trình" },
-      { "type": "ol", "items": [
-        "Vật tư: phiếu xuất kho cho công trình, ghi theo giá bình quân hoặc giá thực tế nhập; hàng mua giao thẳng công trình không qua kho.",
-        "Thầu phụ và giao khoán: biên bản nghiệm thu khối lượng theo đơn giá hợp đồng.",
-        "Nhân công trực tiếp: bảng lương hoặc bảng tổng hợp chi phí nhân công theo dự án và theo kỳ.",
-        "Máy thi công: chi phí thuê máy theo ca, nhiên liệu, sửa chữa, khấu hao máy của công ty nếu doanh nghiệp phân bổ.",
-        "Dịch vụ: hóa đơn vận chuyển, thí nghiệm, quan trắc, điện nước thi công.",
-        "Chi phí chung: lán trại, bảo vệ, lương ban chỉ huy – thường ghi ở cấp dự án rồi phân bổ cho hạng mục."
-      ] },
-      { "type": "h2", "text": "Ma trận “chứng từ nào ghi chi phí thực tế”" },
-      { "type": "p", "text": "Nguyên tắc cốt lõi là “một nghiệp vụ – một lần ghi chi phí thực tế”. Doanh nghiệp cần một ma trận viết ra giấy, chỉ rõ với mỗi loại chi phí, chứng từ nào là chứng từ ghi nhận và chứng từ nào chỉ để đối chiếu. Một ví dụ giả định:" },
-      { "type": "ul", "items": [
-        "Vật tư mua về kho: ghi chi phí thực tế khi xuất kho cho công trình; hóa đơn nhà cung cấp chỉ dùng để đối chiếu với đơn hàng và phiếu nhập, ghi công nợ phải trả.",
-        "Vật tư giao thẳng công trình: ghi chi phí khi công trường xác nhận nhận hàng; hóa đơn để đối chiếu.",
-        "Thầu phụ: ghi chi phí khi biên bản nghiệm thu được duyệt; hồ sơ thanh toán và hóa đơn của thầu phụ chỉ để ghi công nợ và chi tiền.",
-        "Tạm ứng cho thầu phụ hoặc nhà cung cấp: không phải chi phí; chỉ là khoản trả trước, được thu hồi dần qua các đợt thanh toán.",
-        "Dịch vụ không qua đơn hàng: ghi chi phí theo hóa đơn đã được người phụ trách xác nhận."
-      ] },
-      { "type": "h3", "text": "Ví dụ giả định về ghi trùng" },
-      { "type": "p", "text": "Một lô thép 500 triệu đồng được nhập kho công trường. Kế toán ghi chi phí 500 triệu khi nhận hóa đơn; một tuần sau, thủ kho xuất 300 triệu cho cột tầng 3 và hệ thống cũng ghi chi phí 300 triệu. Sổ chi phí lúc này cho thấy 800 triệu cho lô thép mới dùng 300 triệu, hạng mục kết cấu “vượt” ngân sách giả, trong khi 200 triệu thép còn trong kho bị mất dấu. Ma trận rõ ràng sẽ loại bỏ lỗi này từ gốc." },
-      { "type": "h2", "text": "Kỹ thuật chống ghi trùng và bỏ sót" },
-      { "type": "ul", "items": [
-        "Đối chiếu ba chiều đơn hàng – phiếu nhận hàng – hóa đơn trước khi ghi công nợ và chi tiền.",
-        "Kiểm tra hóa đơn nghi trùng: cùng nhà cung cấp, cùng số tiền trong khoảng thời gian ngắn.",
-        "Mỗi chứng từ ghi chi phí phải có hạng mục WBS và mã chi phí; khoản chưa phân bổ phải nằm trong danh sách chờ xử lý, không được “treo” vô thời hạn.",
-        "Đối chiếu định kỳ giữa tổng xuất kho, tồn kho công trình và tổng nhập theo hóa đơn.",
-        "Phân quyền: người lập chứng từ không đồng thời là người duyệt, và mọi chỉnh sửa đều có nhật ký."
-      ] },
-      { "type": "quote", "text": "Sổ chi phí đáng tin không đến từ việc nhập nhiều hơn, mà từ việc mỗi khoản chi chỉ có đúng một cửa đi vào." },
-      { "type": "h2", "text": "Phân bổ chi phí chung và khóa sổ khi quyết toán" },
-      { "type": "p", "text": "Chi phí chung công trường như lán trại, điện nước thi công hay lương ban chỉ huy thường không gắn trực tiếp được với một hạng mục. Cách làm phổ biến là ghi vào mã chi phí chung ở cấp dự án rồi phân bổ định kỳ theo tỷ lệ chi phí trực tiếp hoặc theo thời gian thi công của từng hạng mục. Quy tắc phân bổ cần cố định trong suốt dự án; đổi quy tắc giữa chừng sẽ làm sai lệch so sánh giữa các kỳ." },
-      { "type": "p", "text": "Khi một hạng mục hoặc hợp đồng đã quyết toán, phạm vi chi phí đó nên được khóa để không ai ghi thêm chi phí mới vào. Nếu thật sự phải ghi bổ sung – ví dụ một hóa đơn dịch vụ đến muộn – việc mở lại cần được phê duyệt và lưu vết. Đây cũng là bước chuẩn bị quan trọng cho quyết toán công trình với chủ đầu tư và cho báo cáo lãi lỗ cuối cùng của dự án." },
-      { "type": "h2", "text": "ConBase hỗ trợ sổ chi phí dự án như thế nào" },
-      { "type": "p", "text": "ConBase Construction ERP có sổ chi phí dự án ghi nhận chi phí theo các giai đoạn cam kết, thực tế và đã quyết toán, gắn với hạng mục WBS và mã chi phí. Phiếu xuất kho cho dự án hoặc hạng mục ghi nhận chi phí thực tế vào sổ; đơn hàng và hóa đơn nhà cung cấp được đối chiếu với nhau; chi phí có thể phân bổ theo từng chứng từ hoặc từng dòng, kể cả phân bổ chi phí chung. Chi phí nhân công có thể nhập dạng tổng hợp theo dự án và theo kỳ từ hệ thống nhân sự tích hợp. Quy tắc kiểm tra bất thường gắn cờ hóa đơn nghi trùng trong vòng 7 ngày và các khoản chi phí chưa phân bổ, còn chức năng quyết toán chi phí theo WBS khóa phạm vi đã quyết toán, có thể mở lại khi cần." },
-      { "type": "p", "text": "Hệ thống chỉ gắn cờ để người phụ trách xem xét, không tự sửa chứng từ. Phần sổ cái kế toán trong ConBase tự động hạch toán từ chứng từ nghiệp vụ, nhưng hệ thống tài khoản và báo cáo cần được kế toán trưởng rà soát theo quy định hiện hành. Doanh nghiệp có thể đăng ký demo để xem sổ chi phí dự án trên dữ liệu mẫu." }
+      {
+        "type": "p",
+        "text": "Sổ chi phí công trình là nơi tập hợp toàn bộ chi phí của một dự án theo hạng mục, theo loại chi phí và theo thời điểm phát sinh. Vấn đề là dữ liệu chi phí đến từ rất nhiều nguồn – phiếu xuất kho, biên bản nghiệm thu thầu phụ, hóa đơn dịch vụ, bảng lương, chi phí máy – nên nếu không có quy tắc rõ ràng, cùng một khoản tiền rất dễ bị ghi hai lần hoặc bị bỏ sót."
+      },
+      {
+        "type": "p",
+        "text": "Hậu quả là báo cáo lãi lỗ công trình lúc cao lúc thấp bất thường, ban giám đốc không tin số liệu và lại quay về bảng Excel riêng của từng chỉ huy trưởng. Bài viết này trình bày cách tổ chức sổ chi phí dự án: nguồn chứng từ, ma trận “chứng từ nào ghi chi phí thực tế”, các kỹ thuật chống ghi trùng và cách khóa sổ khi quyết toán."
+      },
+      {
+        "type": "h2",
+        "text": "Sổ chi phí dự án khác gì sổ kế toán?"
+      },
+      {
+        "type": "p",
+        "text": "Sổ kế toán được lập theo chế độ kế toán để phục vụ báo cáo tài chính và thuế; sổ chi phí dự án là công cụ quản trị, trả lời câu hỏi “công trình này đã tốn bao nhiêu, cho việc gì, và sẽ tốn bao nhiêu”. Hai sổ dùng chung nhiều chứng từ nhưng khác nhau ở mục đích và mức chi tiết."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Sổ chi phí dự án gắn mỗi khoản chi với hạng mục WBS và mã chi phí, trong khi sổ kế toán gắn với tài khoản.",
+          "Sổ chi phí dự án theo dõi cả chi phí cam kết (đã ký chưa thực hiện), không chỉ chi phí đã ghi nhận.",
+          "Sổ chi phí dự án đặt cạnh ngân sách và dự báo để thấy chênh lệch, còn sổ kế toán không có khái niệm ngân sách hạng mục.",
+          "Thời điểm ghi nhận có thể khác: công trường cần biết chi phí khi vật tư được xuất dùng, kế toán có thể ghi nhận theo hóa đơn."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Vì vậy hai sổ cần được đối chiếu định kỳ, nhưng không nên ép sổ này thay thế sổ kia. Chênh lệch giữa hai sổ phải giải thích được, ví dụ do vật tư còn tồn ở kho công trình hoặc khối lượng đã nghiệm thu nhưng chưa có hóa đơn."
+      },
+      {
+        "type": "h2",
+        "text": "Các nguồn chứng từ đổ vào sổ chi phí công trình"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Vật tư: phiếu xuất kho cho công trình, ghi theo giá bình quân hoặc giá thực tế nhập; hàng mua giao thẳng công trình không qua kho.",
+          "Thầu phụ và giao khoán: biên bản nghiệm thu khối lượng theo đơn giá hợp đồng.",
+          "Nhân công trực tiếp: bảng lương hoặc bảng tổng hợp chi phí nhân công theo dự án và theo kỳ.",
+          "Máy thi công: chi phí thuê máy theo ca, nhiên liệu, sửa chữa, khấu hao máy của công ty nếu doanh nghiệp phân bổ.",
+          "Dịch vụ: hóa đơn vận chuyển, thí nghiệm, quan trắc, điện nước thi công.",
+          "Chi phí chung: lán trại, bảo vệ, lương ban chỉ huy – thường ghi ở cấp dự án rồi phân bổ cho hạng mục."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Ma trận “chứng từ nào ghi chi phí thực tế”"
+      },
+      {
+        "type": "p",
+        "text": "Nguyên tắc cốt lõi là “một nghiệp vụ – một lần ghi chi phí thực tế”. Doanh nghiệp cần một ma trận viết ra giấy, chỉ rõ với mỗi loại chi phí, chứng từ nào là chứng từ ghi nhận và chứng từ nào chỉ để đối chiếu. Một ví dụ giả định:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Vật tư mua về kho: ghi chi phí thực tế khi xuất kho cho công trình; hóa đơn nhà cung cấp chỉ dùng để đối chiếu với đơn hàng và phiếu nhập, ghi công nợ phải trả.",
+          "Vật tư giao thẳng công trình: ghi chi phí khi công trường xác nhận nhận hàng; hóa đơn để đối chiếu.",
+          "Thầu phụ: ghi chi phí khi biên bản nghiệm thu được duyệt; hồ sơ thanh toán và hóa đơn của thầu phụ chỉ để ghi công nợ và chi tiền.",
+          "Tạm ứng cho thầu phụ hoặc nhà cung cấp: không phải chi phí; chỉ là khoản trả trước, được thu hồi dần qua các đợt thanh toán.",
+          "Dịch vụ không qua đơn hàng: ghi chi phí theo hóa đơn đã được người phụ trách xác nhận."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "posting-matrix",
+          "kind": "matrix",
+          "title": "Chứng từ nào ghi chi phí thực tế",
+          "caption": "Mỗi loại chi phí chỉ có một chứng từ ghi nhận chi phí thực tế; các chứng từ còn lại chỉ dùng để đối chiếu, ghi công nợ và chi tiền.",
+          "alt": "Ma trận sổ chi phí công trình: vật tư qua kho ghi chi phí khi xuất kho, vật tư giao thẳng khi công trường xác nhận nhận hàng, thầu phụ khi biên bản nghiệm thu được duyệt; hóa đơn chỉ để đối chiếu.",
+          "note": "Ví dụ giả định",
+          "corner": "Loại chi phí",
+          "columns": [
+            "Ghi chi phí thực tế",
+            "Chỉ để đối chiếu"
+          ],
+          "rows": [
+            {
+              "label": "Vật tư qua kho",
+              "cells": [
+                "Phiếu xuất kho",
+                "Hóa đơn, phiếu nhập"
+              ]
+            },
+            {
+              "label": "Vật tư giao thẳng",
+              "cells": [
+                "Xác nhận nhận hàng",
+                "Hóa đơn nhà cung cấp"
+              ]
+            },
+            {
+              "label": "Thầu phụ",
+              "cells": [
+                "Biên bản nghiệm thu",
+                "Hồ sơ thanh toán, hóa đơn"
+              ]
+            },
+            {
+              "label": "Tạm ứng",
+              "cells": [
+                "Không phải chi phí",
+                "Thu hồi qua các đợt"
+              ]
+            },
+            {
+              "label": "Dịch vụ không qua PO",
+              "cells": [
+                "Hóa đơn đã xác nhận",
+                "—"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Ví dụ giả định về ghi trùng"
+      },
+      {
+        "type": "p",
+        "text": "Một lô thép 500 triệu đồng được nhập kho công trường. Kế toán ghi chi phí 500 triệu khi nhận hóa đơn; một tuần sau, thủ kho xuất 300 triệu cho cột tầng 3 và hệ thống cũng ghi chi phí 300 triệu. Sổ chi phí lúc này cho thấy 800 triệu cho lô thép mới dùng 300 triệu, hạng mục kết cấu “vượt” ngân sách giả, trong khi 200 triệu thép còn trong kho bị mất dấu. Ma trận rõ ràng sẽ loại bỏ lỗi này từ gốc."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "double-count",
+          "kind": "bars",
+          "title": "Lô thép bị ghi trùng trong sổ chi phí",
+          "caption": "Ghi chi phí cả khi nhận hóa đơn lẫn khi xuất kho khiến sổ hiện 800 triệu cho lô thép mới dùng 300 triệu, còn 200 triệu tồn kho bị mất dấu.",
+          "alt": "Biểu đồ cột ví dụ ghi trùng chi phí công trình: thép thực dùng 300 triệu đồng, sổ chi phí ghi trùng 800 triệu đồng, thép còn tồn kho công trường 200 triệu đồng.",
+          "note": "Ví dụ giả định",
+          "unit": "triệu đ",
+          "items": [
+            {
+              "label": "Thép thực dùng",
+              "value": 300,
+              "tone": "muted"
+            },
+            {
+              "label": "Sổ chi phí ghi trùng",
+              "value": 800,
+              "tone": "accent"
+            },
+            {
+              "label": "Thép còn trong kho",
+              "value": 200,
+              "tone": "base"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Kỹ thuật chống ghi trùng và bỏ sót"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Đối chiếu ba chiều đơn hàng – phiếu nhận hàng – hóa đơn trước khi ghi công nợ và chi tiền.",
+          "Kiểm tra hóa đơn nghi trùng: cùng nhà cung cấp, cùng số tiền trong khoảng thời gian ngắn.",
+          "Mỗi chứng từ ghi chi phí phải có hạng mục WBS và mã chi phí; khoản chưa phân bổ phải nằm trong danh sách chờ xử lý, không được “treo” vô thời hạn.",
+          "Đối chiếu định kỳ giữa tổng xuất kho, tồn kho công trình và tổng nhập theo hóa đơn.",
+          "Phân quyền: người lập chứng từ không đồng thời là người duyệt, và mọi chỉnh sửa đều có nhật ký."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "Sổ chi phí đáng tin không đến từ việc nhập nhiều hơn, mà từ việc mỗi khoản chi chỉ có đúng một cửa đi vào."
+      },
+      {
+        "type": "h2",
+        "text": "Phân bổ chi phí chung và khóa sổ khi quyết toán"
+      },
+      {
+        "type": "p",
+        "text": "Chi phí chung công trường như lán trại, điện nước thi công hay lương ban chỉ huy thường không gắn trực tiếp được với một hạng mục. Cách làm phổ biến là ghi vào mã chi phí chung ở cấp dự án rồi phân bổ định kỳ theo tỷ lệ chi phí trực tiếp hoặc theo thời gian thi công của từng hạng mục. Quy tắc phân bổ cần cố định trong suốt dự án; đổi quy tắc giữa chừng sẽ làm sai lệch so sánh giữa các kỳ."
+      },
+      {
+        "type": "p",
+        "text": "Khi một hạng mục hoặc hợp đồng đã quyết toán, phạm vi chi phí đó nên được khóa để không ai ghi thêm chi phí mới vào. Nếu thật sự phải ghi bổ sung – ví dụ một hóa đơn dịch vụ đến muộn – việc mở lại cần được phê duyệt và lưu vết. Đây cũng là bước chuẩn bị quan trọng cho quyết toán công trình với chủ đầu tư và cho báo cáo lãi lỗ cuối cùng của dự án."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ sổ chi phí dự án như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP có sổ chi phí dự án ghi nhận chi phí theo các giai đoạn cam kết, thực tế và đã quyết toán, gắn với hạng mục WBS và mã chi phí. Phiếu xuất kho cho dự án hoặc hạng mục ghi nhận chi phí thực tế vào sổ; đơn hàng và hóa đơn nhà cung cấp được đối chiếu với nhau; chi phí có thể phân bổ theo từng chứng từ hoặc từng dòng, kể cả phân bổ chi phí chung. Chi phí nhân công có thể nhập dạng tổng hợp theo dự án và theo kỳ từ hệ thống nhân sự tích hợp. Quy tắc kiểm tra bất thường gắn cờ hóa đơn nghi trùng trong vòng 7 ngày và các khoản chi phí chưa phân bổ, còn chức năng quyết toán chi phí theo WBS khóa phạm vi đã quyết toán, có thể mở lại khi cần."
+      },
+      {
+        "type": "p",
+        "text": "Hệ thống chỉ gắn cờ để người phụ trách xem xét, không tự sửa chứng từ. Phần sổ cái kế toán trong ConBase tự động hạch toán từ chứng từ nghiệp vụ, nhưng hệ thống tài khoản và báo cáo cần được kế toán trưởng rà soát theo quy định hiện hành. Doanh nghiệp có thể đăng ký demo để xem sổ chi phí dự án trên dữ liệu mẫu."
+      }
     ],
     "faq": [
-      { "q": "Sổ chi phí công trình có thay thế sổ kế toán không?", "a": "Không. Sổ chi phí công trình là công cụ quản trị theo hạng mục và mã chi phí, còn sổ kế toán phục vụ báo cáo tài chính và thuế; hai sổ cần được đối chiếu định kỳ." },
-      { "q": "Vật tư nên ghi chi phí khi nhận hóa đơn hay khi xuất kho?", "a": "Với vật tư nhập kho, cách phổ biến là ghi chi phí công trình khi xuất kho cho hạng mục, còn hóa đơn dùng để đối chiếu và ghi công nợ. Điều quan trọng là chỉ chọn một thời điểm duy nhất." },
-      { "q": "Tạm ứng cho thầu phụ có phải chi phí không?", "a": "Không. Tạm ứng là khoản trả trước, được thu hồi dần qua các đợt thanh toán; chi phí chỉ ghi nhận khi khối lượng được nghiệm thu." },
-      { "q": "Làm sao phát hiện hóa đơn bị nhập trùng?", "a": "Đối chiếu ba chiều đơn hàng – nhận hàng – hóa đơn và kiểm tra các hóa đơn cùng nhà cung cấp, cùng số tiền trong khoảng thời gian ngắn trước khi thanh toán." }
+      {
+        "q": "Sổ chi phí công trình có thay thế sổ kế toán không?",
+        "a": "Không. Sổ chi phí công trình là công cụ quản trị theo hạng mục và mã chi phí, còn sổ kế toán phục vụ báo cáo tài chính và thuế; hai sổ cần được đối chiếu định kỳ."
+      },
+      {
+        "q": "Vật tư nên ghi chi phí khi nhận hóa đơn hay khi xuất kho?",
+        "a": "Với vật tư nhập kho, cách phổ biến là ghi chi phí công trình khi xuất kho cho hạng mục, còn hóa đơn dùng để đối chiếu và ghi công nợ. Điều quan trọng là chỉ chọn một thời điểm duy nhất."
+      },
+      {
+        "q": "Tạm ứng cho thầu phụ có phải chi phí không?",
+        "a": "Không. Tạm ứng là khoản trả trước, được thu hồi dần qua các đợt thanh toán; chi phí chỉ ghi nhận khi khối lượng được nghiệm thu."
+      },
+      {
+        "q": "Làm sao phát hiện hóa đơn bị nhập trùng?",
+        "a": "Đối chiếu ba chiều đơn hàng – nhận hàng – hóa đơn và kiểm tra các hóa đơn cùng nhà cung cấp, cùng số tiền trong khoảng thời gian ngắn trước khi thanh toán."
+      }
     ]
   },
   "en": {
@@ -74,58 +241,218 @@
     "author": "ConBase team",
     "readingMinutes": 5,
     "body": [
-      { "type": "p", "text": "A project cost ledger brings together every cost of a construction project by work package, by cost type and by date incurred. The difficulty is that cost data comes from many sources – stock issues, subcontract certificates, service invoices, payroll, plant costs – so without clear rules the same amount is easily recorded twice or missed altogether." },
-      { "type": "p", "text": "The result is a project profit figure that jumps up and down for no reason, management stops trusting the numbers, and every site manager goes back to a private spreadsheet. This article sets out how to organise a project cost ledger: source documents, a matrix of which document posts actual cost, techniques to prevent double counting, and locking the ledger at settlement." },
-      { "type": "h2", "text": "How a project cost ledger differs from the accounting books" },
-      { "type": "p", "text": "The accounting books follow the accounting regime and serve financial statements and tax; the project cost ledger is a management tool that answers “how much has this project cost, for what, and how much will it cost”. They share many documents but differ in purpose and level of detail." },
-      { "type": "ul", "items": [
-        "The project ledger links each cost to a WBS item and a cost code; the accounting books link it to an account.",
-        "The project ledger also tracks committed cost (signed but not yet fulfilled), not only recognised cost.",
-        "The project ledger sits next to the budget and forecast to show variance; the accounting books have no concept of a package budget.",
-        "Timing can differ: the site needs to see cost when materials are issued, while accounting may recognise it from the invoice."
-      ] },
-      { "type": "p", "text": "The two should be reconciled regularly, but neither should be forced to replace the other. Differences must be explainable – for example stock still held in the site store, or quantities certified but not yet invoiced." },
-      { "type": "h2", "text": "Source documents that feed the ledger" },
-      { "type": "ol", "items": [
-        "Materials: stock issues to the project at average or actual purchase cost; direct-to-site deliveries that bypass the store.",
-        "Subcontracts and labour packages: quantity certificates at contract unit rates.",
-        "Direct labour: payroll or labour cost summaries by project and period.",
-        "Plant: hire by shift, fuel, repairs, and depreciation of company plant where the company allocates it.",
-        "Services: invoices for transport, testing, monitoring, construction power and water.",
-        "Overheads: temporary facilities, security, site management salaries – usually recorded at project level and then allocated."
-      ] },
-      { "type": "h2", "text": "A matrix of which document posts actual cost" },
-      { "type": "p", "text": "The core principle is “one transaction, one actual cost posting”. Companies need a written matrix stating, for each cost type, which document posts the cost and which is for matching only. A hypothetical example:" },
-      { "type": "ul", "items": [
-        "Materials into a store: post actual cost when issued to the project; the supplier invoice is matched against the order and receipt and posted as a payable.",
-        "Direct-to-site materials: post cost when the site confirms receipt; the invoice is for matching.",
-        "Subcontracts: post cost when the quantity certificate is approved; the subcontractor’s payment claim and invoice drive payables and payment only.",
-        "Advances to subcontractors or suppliers: not a cost; a prepayment recovered through later payments.",
-        "Services without an order: post cost from the invoice once confirmed by the responsible person."
-      ] },
-      { "type": "h3", "text": "A hypothetical double-counting example" },
-      { "type": "p", "text": "A VND 500 million batch of rebar is received into the site store. Accounting posts 500 million of cost on receiving the invoice; a week later the storekeeper issues 300 million to level 3 columns and the system posts another 300 million. The ledger now shows 800 million for steel of which only 300 million has been used, the structure package shows a false overrun, and 200 million of steel in the store has lost its trail. A clear matrix removes this error at the root." },
-      { "type": "h2", "text": "Techniques to prevent double counting and omissions" },
-      { "type": "ul", "items": [
-        "Three-way match of order, goods receipt and invoice before recording payables and paying.",
-        "Check for suspected duplicate invoices: same supplier, same amount within a short window.",
-        "Every cost document must carry a WBS item and cost code; unallocated items go to a review queue rather than sitting in limbo.",
-        "Periodically reconcile total issues, site stock and total invoiced receipts.",
-        "Segregation of duties: whoever creates a document does not approve it, and every edit is logged."
-      ] },
-      { "type": "quote", "text": "A trustworthy cost ledger comes not from entering more data, but from giving every cost exactly one way in." },
-      { "type": "h2", "text": "Allocating overheads and locking at settlement" },
-      { "type": "p", "text": "Site overheads such as temporary facilities, construction utilities and site management salaries rarely belong to a single package. A common approach is to post them to a project-level overhead code and allocate them periodically by share of direct cost or by each package’s construction duration. The allocation rule should stay fixed for the whole project; changing it midway distorts period-to-period comparison." },
-      { "type": "p", "text": "Once a work package or contract has been settled, its cost scope should be locked so that nobody can post new costs into it. If a late entry is genuinely needed – a service invoice arriving late, for instance – reopening should require approval and leave an audit trail. This is also key preparation for the final account with the client and for the project’s final profit report." },
-      { "type": "h2", "text": "How ConBase supports the project cost ledger" },
-      { "type": "p", "text": "ConBase Construction ERP has a project cost ledger that records costs in committed, incurred and settled stages, linked to WBS items and cost codes. Stock issues to a project or WBS item post incurred cost to the ledger; purchase orders and supplier invoices are matched against each other; costs can be allocated per document or per line, including overhead allocation. Labour cost can be imported as totals per project and period from the integrated HR system. Anomaly rules flag suspected duplicate invoices within 7 days and unallocated costs, and WBS cost settlement locks the settled scope, with the option to reopen when needed." },
-      { "type": "p", "text": "The system only flags items for review and does not edit documents itself. ConBase’s general ledger posts automatically from business documents, but the chart of accounts and statements should be reviewed by the chief accountant against current regulations. You can request a demo to see the project cost ledger on sample data." }
+      {
+        "type": "p",
+        "text": "A project cost ledger brings together every cost of a construction project by work package, by cost type and by date incurred. The difficulty is that cost data comes from many sources – stock issues, subcontract certificates, service invoices, payroll, plant costs – so without clear rules the same amount is easily recorded twice or missed altogether."
+      },
+      {
+        "type": "p",
+        "text": "The result is a project profit figure that jumps up and down for no reason, management stops trusting the numbers, and every site manager goes back to a private spreadsheet. This article sets out how to organise a project cost ledger: source documents, a matrix of which document posts actual cost, techniques to prevent double counting, and locking the ledger at settlement."
+      },
+      {
+        "type": "h2",
+        "text": "How a project cost ledger differs from the accounting books"
+      },
+      {
+        "type": "p",
+        "text": "The accounting books follow the accounting regime and serve financial statements and tax; the project cost ledger is a management tool that answers “how much has this project cost, for what, and how much will it cost”. They share many documents but differ in purpose and level of detail."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "The project ledger links each cost to a WBS item and a cost code; the accounting books link it to an account.",
+          "The project ledger also tracks committed cost (signed but not yet fulfilled), not only recognised cost.",
+          "The project ledger sits next to the budget and forecast to show variance; the accounting books have no concept of a package budget.",
+          "Timing can differ: the site needs to see cost when materials are issued, while accounting may recognise it from the invoice."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "The two should be reconciled regularly, but neither should be forced to replace the other. Differences must be explainable – for example stock still held in the site store, or quantities certified but not yet invoiced."
+      },
+      {
+        "type": "h2",
+        "text": "Source documents that feed the ledger"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Materials: stock issues to the project at average or actual purchase cost; direct-to-site deliveries that bypass the store.",
+          "Subcontracts and labour packages: quantity certificates at contract unit rates.",
+          "Direct labour: payroll or labour cost summaries by project and period.",
+          "Plant: hire by shift, fuel, repairs, and depreciation of company plant where the company allocates it.",
+          "Services: invoices for transport, testing, monitoring, construction power and water.",
+          "Overheads: temporary facilities, security, site management salaries – usually recorded at project level and then allocated."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "A matrix of which document posts actual cost"
+      },
+      {
+        "type": "p",
+        "text": "The core principle is “one transaction, one actual cost posting”. Companies need a written matrix stating, for each cost type, which document posts the cost and which is for matching only. A hypothetical example:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Materials into a store: post actual cost when issued to the project; the supplier invoice is matched against the order and receipt and posted as a payable.",
+          "Direct-to-site materials: post cost when the site confirms receipt; the invoice is for matching.",
+          "Subcontracts: post cost when the quantity certificate is approved; the subcontractor’s payment claim and invoice drive payables and payment only.",
+          "Advances to subcontractors or suppliers: not a cost; a prepayment recovered through later payments.",
+          "Services without an order: post cost from the invoice once confirmed by the responsible person."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "posting-matrix",
+          "kind": "matrix",
+          "title": "Which document posts actual cost",
+          "caption": "Each cost type has exactly one document that posts actual cost; the others are only for matching, payables and payment.",
+          "alt": "Project cost ledger matrix: stocked materials post cost on stock issue, direct-to-site materials on site receipt, subcontracts on approved quantity certificate; invoices are used only for matching.",
+          "note": "Hypothetical example",
+          "corner": "Cost type",
+          "columns": [
+            "Posts actual cost",
+            "For matching only"
+          ],
+          "rows": [
+            {
+              "label": "Stocked materials",
+              "cells": [
+                "Stock issue",
+                "Invoice, goods receipt"
+              ]
+            },
+            {
+              "label": "Direct-to-site materials",
+              "cells": [
+                "Site receipt confirmation",
+                "Supplier invoice"
+              ]
+            },
+            {
+              "label": "Subcontracts",
+              "cells": [
+                "Quantity certificate",
+                "Payment claim, invoice"
+              ]
+            },
+            {
+              "label": "Advances",
+              "cells": [
+                "Not a cost",
+                "Recovered in later payments"
+              ]
+            },
+            {
+              "label": "Services without PO",
+              "cells": [
+                "Confirmed invoice",
+                "—"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "A hypothetical double-counting example"
+      },
+      {
+        "type": "p",
+        "text": "A VND 500 million batch of rebar is received into the site store. Accounting posts 500 million of cost on receiving the invoice; a week later the storekeeper issues 300 million to level 3 columns and the system posts another 300 million. The ledger now shows 800 million for steel of which only 300 million has been used, the structure package shows a false overrun, and 200 million of steel in the store has lost its trail. A clear matrix removes this error at the root."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "double-count",
+          "kind": "bars",
+          "title": "A rebar batch double-counted in the ledger",
+          "caption": "Posting cost both on invoice and on stock issue shows VND 800 million for rebar of which only 300 million was used, while 200 million in stock is lost from view.",
+          "alt": "Bar chart of a double-counting example in a project cost ledger: rebar actually used VND 300 million, ledger with double posting VND 800 million, rebar still in the site store VND 200 million.",
+          "note": "Hypothetical example",
+          "unit": "million VND",
+          "items": [
+            {
+              "label": "Rebar actually used",
+              "value": 300,
+              "tone": "muted"
+            },
+            {
+              "label": "Ledger, double-posted",
+              "value": 800,
+              "tone": "accent"
+            },
+            {
+              "label": "Rebar still in store",
+              "value": 200,
+              "tone": "base"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Techniques to prevent double counting and omissions"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Three-way match of order, goods receipt and invoice before recording payables and paying.",
+          "Check for suspected duplicate invoices: same supplier, same amount within a short window.",
+          "Every cost document must carry a WBS item and cost code; unallocated items go to a review queue rather than sitting in limbo.",
+          "Periodically reconcile total issues, site stock and total invoiced receipts.",
+          "Segregation of duties: whoever creates a document does not approve it, and every edit is logged."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "A trustworthy cost ledger comes not from entering more data, but from giving every cost exactly one way in."
+      },
+      {
+        "type": "h2",
+        "text": "Allocating overheads and locking at settlement"
+      },
+      {
+        "type": "p",
+        "text": "Site overheads such as temporary facilities, construction utilities and site management salaries rarely belong to a single package. A common approach is to post them to a project-level overhead code and allocate them periodically by share of direct cost or by each package’s construction duration. The allocation rule should stay fixed for the whole project; changing it midway distorts period-to-period comparison."
+      },
+      {
+        "type": "p",
+        "text": "Once a work package or contract has been settled, its cost scope should be locked so that nobody can post new costs into it. If a late entry is genuinely needed – a service invoice arriving late, for instance – reopening should require approval and leave an audit trail. This is also key preparation for the final account with the client and for the project’s final profit report."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports the project cost ledger"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP has a project cost ledger that records costs in committed, incurred and settled stages, linked to WBS items and cost codes. Stock issues to a project or WBS item post incurred cost to the ledger; purchase orders and supplier invoices are matched against each other; costs can be allocated per document or per line, including overhead allocation. Labour cost can be imported as totals per project and period from the integrated HR system. Anomaly rules flag suspected duplicate invoices within 7 days and unallocated costs, and WBS cost settlement locks the settled scope, with the option to reopen when needed."
+      },
+      {
+        "type": "p",
+        "text": "The system only flags items for review and does not edit documents itself. ConBase’s general ledger posts automatically from business documents, but the chart of accounts and statements should be reviewed by the chief accountant against current regulations. You can request a demo to see the project cost ledger on sample data."
+      }
     ],
     "faq": [
-      { "q": "Does a project cost ledger replace the accounting books?", "a": "No. The project cost ledger is a management tool by work package and cost code, while the accounting books serve financial statements and tax; the two should be reconciled regularly." },
-      { "q": "Should materials be costed on invoice or on issue?", "a": "For stocked materials, a common approach is to cost the project when materials are issued to a work package and use the invoice for matching and payables. What matters is choosing a single point." },
-      { "q": "Is an advance to a subcontractor a cost?", "a": "No. An advance is a prepayment recovered through later payments; cost is recognised only when quantities are certified." },
-      { "q": "How can duplicate invoices be detected?", "a": "Three-way match order, receipt and invoice, and check invoices from the same supplier for the same amount within a short window before payment." }
+      {
+        "q": "Does a project cost ledger replace the accounting books?",
+        "a": "No. The project cost ledger is a management tool by work package and cost code, while the accounting books serve financial statements and tax; the two should be reconciled regularly."
+      },
+      {
+        "q": "Should materials be costed on invoice or on issue?",
+        "a": "For stocked materials, a common approach is to cost the project when materials are issued to a work package and use the invoice for matching and payables. What matters is choosing a single point."
+      },
+      {
+        "q": "Is an advance to a subcontractor a cost?",
+        "a": "No. An advance is a prepayment recovered through later payments; cost is recognised only when quantities are certified."
+      },
+      {
+        "q": "How can duplicate invoices be detected?",
+        "a": "Three-way match order, receipt and invoice, and check invoices from the same supplier for the same amount within a short window before payment."
+      }
     ]
   }
 }

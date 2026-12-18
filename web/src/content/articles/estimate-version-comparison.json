@@ -2,8 +2,14 @@
   "key": "estimate-version-comparison",
   "published": "2026-12-18",
   "cover": "estimateCompare",
-  "modules": ["estimation"],
-  "related": ["estimating-library", "estimate-cost-summary", "change-order-management"],
+  "modules": [
+    "estimation"
+  ],
+  "related": [
+    "estimating-library",
+    "estimate-cost-summary",
+    "change-order-management"
+  ],
   "vi": {
     "slug": "so-sanh-phien-ban-du-toan",
     "title": "Phiên bản dự toán: cách quản lý và so sánh để không lạc số liệu",
@@ -48,6 +54,30 @@
       {
         "type": "p",
         "text": "Nhiều đơn vị dùng lẫn ba khái niệm này, dẫn tới cấu trúc thư mục rối. Một cách tổ chức rõ ràng là tách theo ba tầng."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "three-levels",
+          "kind": "stack",
+          "title": "Loại dự toán, phương án và phiên bản",
+          "caption": "Tách ba tầng giúp biết mỗi con số dùng cho mục đích gì, thuộc lựa chọn nào và là lần sửa thứ mấy.",
+          "alt": "Sơ đồ ba tầng quản lý phiên bản dự toán: loại dự toán theo mục đích sử dụng, phương án là các lựa chọn song song, phiên bản là các lần sửa theo thời gian.",
+          "layers": [
+            {
+              "label": "Loại dự toán",
+              "detail": "Mục đích: thiết kế, dự thầu, hợp đồng, thi công nội bộ"
+            },
+            {
+              "label": "Phương án",
+              "detail": "Lựa chọn song song, ví dụ móng cọc khoan nhồi hay cọc ép"
+            },
+            {
+              "label": "Phiên bản",
+              "detail": "V1, V2, V3… mỗi bản có ngày, người lập, lý do, trạng thái"
+            }
+          ]
+        }
       },
       {
         "type": "h3",
@@ -123,6 +153,35 @@
       {
         "type": "p",
         "text": "Một công trình nhà xưởng có dự toán V1 khoảng 42,0 tỷ đồng. Sau khi chủ đầu tư bổ sung sàn lửng và cập nhật bảng giá vật liệu quý mới, V2 là 44,6 tỷ đồng, tăng 2,6 tỷ. Khi so sánh theo hạng mục, 1,7 tỷ đến từ các dòng mới của sàn lửng; 0,9 tỷ còn lại nằm rải rác ở phần kết cấu thép. Tách theo thành phần chi phí, gần như toàn bộ 0,9 tỷ này là vật liệu – tức do cập nhật đơn giá thép chứ không phải do khối lượng. Với phân tích đó, bộ phận kinh doanh biết phần nào là phát sinh phạm vi có thể đề nghị chủ đầu tư xem xét, phần nào là biến động giá cần xử lý theo điều khoản hợp đồng."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "v1-v2",
+          "kind": "bars",
+          "title": "V2 so với V1 tăng 2,6 tỷ: chênh lệch đến từ đâu",
+          "caption": "So sánh theo hạng mục và thành phần chi phí tách được phần phát sinh phạm vi khỏi phần biến động giá vật liệu.",
+          "alt": "Biểu đồ cột ví dụ giả định so sánh phiên bản dự toán: tổng chênh lệch V2 và V1 là 2,6 tỷ, gồm 1,7 tỷ từ sàn lửng bổ sung và 0,9 tỷ do cập nhật đơn giá thép.",
+          "note": "Ví dụ giả định",
+          "unit": "tỷ đồng",
+          "items": [
+            {
+              "label": "Tổng chênh lệch V2 – V1",
+              "value": 2.6,
+              "tone": "muted"
+            },
+            {
+              "label": "Sàn lửng (phạm vi mới)",
+              "value": 1.7,
+              "tone": "base"
+            },
+            {
+              "label": "Giá thép (vật liệu)",
+              "value": 0.9,
+              "tone": "accent"
+            }
+          ]
+        }
       },
       {
         "type": "h2",
@@ -227,6 +286,30 @@
         "text": "Many teams use these three ideas interchangeably, which leads to messy folder structures. A clear approach separates them into three levels."
       },
       {
+        "type": "figure",
+        "figure": {
+          "id": "three-levels",
+          "kind": "stack",
+          "title": "Estimate type, option and version",
+          "caption": "Separating three levels shows what each figure is for, which option it belongs to and which revision it is.",
+          "alt": "Three-level diagram for managing estimate versions: estimate type by purpose, options as parallel alternatives, and versions as revisions over time.",
+          "layers": [
+            {
+              "label": "Estimate type",
+              "detail": "Purpose: design, tender, contract, internal construction"
+            },
+            {
+              "label": "Option",
+              "detail": "Parallel choices, e.g. bored piles or driven piles"
+            },
+            {
+              "label": "Version",
+              "detail": "V1, V2, V3… each with date, author, reason, status"
+            }
+          ]
+        }
+      },
+      {
         "type": "h3",
         "text": "Estimate type – the purpose"
       },
@@ -300,6 +383,35 @@
       {
         "type": "p",
         "text": "A factory project has a V1 estimate of about VND 42.0 billion. After the investor adds a mezzanine floor and the material price list is updated for the new quarter, V2 comes to VND 44.6 billion – up 2.6 billion. By section, 1.7 billion comes from new mezzanine lines; the remaining 0.9 billion is spread across the steel structure. By cost element, almost all of that 0.9 billion is materials – a steel price update rather than a quantity change. With that analysis, the commercial team knows which part is a scope change to raise with the investor and which part is price movement to be handled under the contract terms."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "v1-v2",
+          "kind": "bars",
+          "title": "V2 is 2.6 billion above V1: where the difference is",
+          "caption": "Comparing by work item and by cost component separates added scope from material price movement.",
+          "alt": "Hypothetical bar chart of an estimate version comparison: a total V2 vs V1 difference of 2.6 billion, made of 1.7 billion from the added mezzanine and 0.9 billion from updated steel prices.",
+          "note": "Hypothetical example",
+          "unit": "billion VND",
+          "items": [
+            {
+              "label": "Total difference V2 – V1",
+              "value": 2.6,
+              "tone": "muted"
+            },
+            {
+              "label": "Mezzanine (new scope)",
+              "value": 1.7,
+              "tone": "base"
+            },
+            {
+              "label": "Steel price (materials)",
+              "value": 0.9,
+              "tone": "accent"
+            }
+          ]
+        }
       },
       {
         "type": "h2",

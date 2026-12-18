@@ -67,6 +67,43 @@
         ]
       },
       {
+        "type": "figure",
+        "figure": {
+          "id": "boq-structure",
+          "kind": "tree",
+          "title": "Cấu trúc cây của bảng tiên lượng (BOQ)",
+          "caption": "Tổ chức BOQ theo dự án – hạng mục – nhóm công tác – công tác giúp không sót việc và dễ gắn với WBS, mã chi phí.",
+          "alt": "Sơ đồ cây cấu trúc bảng tiên lượng khối lượng BOQ: dự án chia thành hạng mục công trình, mỗi hạng mục gồm các nhóm công tác như móng, phần thân, hoàn thiện.",
+          "root": "Dự án",
+          "children": [
+            {
+              "label": "Hạng mục: Nhà xưởng",
+              "children": [
+                "Phần móng",
+                "Phần thân",
+                "Hoàn thiện"
+              ]
+            },
+            {
+              "label": "Hạng mục: Nhà văn phòng",
+              "children": [
+                "Phần móng",
+                "Phần thân",
+                "Hoàn thiện"
+              ]
+            },
+            {
+              "label": "Hạng mục: Hạ tầng",
+              "children": [
+                "San nền",
+                "Đường nội bộ",
+                "Thoát nước"
+              ]
+            }
+          ]
+        }
+      },
+      {
         "type": "h2",
         "text": "Diễn giải khối lượng: con số phải kiểm tra được"
       },
@@ -77,6 +114,38 @@
       {
         "type": "p",
         "text": "Ví dụ giả định – tường xây gạch dày 220 mm tầng 2, trục A–D: chiều dài 24 m × chiều cao 3,3 m × dày 0,22 m = 17,424 m³. Trừ 4 cửa sổ 1,2 × 1,5 × 0,22 = 1,584 m³ và 2 cửa đi 0,9 × 2,2 × 0,22 = 0,871 m³. Khối lượng tường còn lại khoảng 14,97 m³. Khi được ghi thành các dòng diễn giải có vị trí và bản vẽ, người kiểm tra chỉ cần đối chiếu từng kích thước, và khi bản vẽ thay đổi, chỉ cần sửa đúng dòng bị ảnh hưởng."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "wall-takeoff",
+          "kind": "bars",
+          "title": "Diễn giải khối lượng tường xây tầng 2, trục A–D",
+          "caption": "Ghi tổng thể tích rồi trừ từng lỗ mở thành dòng riêng giúp người kiểm tra đối chiếu từng kích thước, thay vì một con số ròng.",
+          "alt": "Biểu đồ cột ví dụ giả định diễn giải khối lượng BOQ tường gạch 220 mm: thể tích tổng 17,42 m³, trừ cửa sổ 1,58 m³, trừ cửa đi 0,87 m³, còn lại 14,97 m³.",
+          "note": "Ví dụ giả định",
+          "unit": "m³",
+          "items": [
+            {
+              "label": "Tường 24 × 3,3 × 0,22 m",
+              "value": 17.42,
+              "tone": "muted"
+            },
+            {
+              "label": "Trừ 4 cửa sổ",
+              "value": 1.58
+            },
+            {
+              "label": "Trừ 2 cửa đi",
+              "value": 0.87
+            },
+            {
+              "label": "Khối lượng tường còn lại",
+              "value": 14.97,
+              "tone": "accent"
+            }
+          ]
+        }
       },
       {
         "type": "h3",
@@ -224,6 +293,43 @@
         ]
       },
       {
+        "type": "figure",
+        "figure": {
+          "id": "boq-structure",
+          "kind": "tree",
+          "title": "Tree structure of a bill of quantities (BOQ)",
+          "caption": "Organising the BOQ as project – facility – work group – work item avoids gaps and links easily to WBS and cost codes.",
+          "alt": "Tree diagram of a bill of quantities (BOQ) structure: the project splits into facilities, each with work groups such as foundations, superstructure and finishes.",
+          "root": "Project",
+          "children": [
+            {
+              "label": "Facility: Factory",
+              "children": [
+                "Foundations",
+                "Superstructure",
+                "Finishes"
+              ]
+            },
+            {
+              "label": "Facility: Office",
+              "children": [
+                "Foundations",
+                "Superstructure",
+                "Finishes"
+              ]
+            },
+            {
+              "label": "Facility: Site works",
+              "children": [
+                "Levelling",
+                "Internal roads",
+                "Drainage"
+              ]
+            }
+          ]
+        }
+      },
+      {
         "type": "h2",
         "text": "Quantity takeoff: numbers must be checkable"
       },
@@ -234,6 +340,38 @@
       {
         "type": "p",
         "text": "Hypothetical example – 220 mm brick wall, level 2, grid A–D: length 24 m × height 3.3 m × thickness 0.22 m = 17.424 m³. Deduct 4 windows 1.2 × 1.5 × 0.22 = 1.584 m³ and 2 doors 0.9 × 2.2 × 0.22 = 0.871 m³. The net wall quantity is about 14.97 m³. Written as takeoff lines with location and drawing, a checker only needs to verify each dimension, and when the drawing changes only the affected line needs updating."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "wall-takeoff",
+          "kind": "bars",
+          "title": "Quantity build-up for a level-2 wall, grids A–D",
+          "caption": "Recording the gross volume and each opening deduction as separate lines lets a checker verify every dimension, not just a net figure.",
+          "alt": "Hypothetical bar chart of a BOQ quantity build-up for a 220 mm brick wall: gross volume 17.42 m³, minus windows 1.58 m³, minus doors 0.87 m³, net 14.97 m³.",
+          "note": "Hypothetical example",
+          "unit": "m³",
+          "items": [
+            {
+              "label": "Wall 24 × 3.3 × 0.22 m",
+              "value": 17.42,
+              "tone": "muted"
+            },
+            {
+              "label": "Less 4 windows",
+              "value": 1.58
+            },
+            {
+              "label": "Less 2 doors",
+              "value": 0.87
+            },
+            {
+              "label": "Net wall volume",
+              "value": 14.97,
+              "tone": "accent"
+            }
+          ]
+        }
       },
       {
         "type": "h3",

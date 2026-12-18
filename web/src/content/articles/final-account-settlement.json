@@ -62,6 +62,34 @@
         "text": "Điểm chung của các nguyên nhân trên là chúng không phát sinh vào lúc quyết toán, mà được “gieo” từ nhiều tháng trước. Vì vậy, cách hiệu quả nhất là biến quyết toán thành kết quả tự nhiên của việc quản lý hồ sơ đúng cách trong suốt dự án."
       },
       {
+        "type": "figure",
+        "figure": {
+          "id": "prepare-early",
+          "kind": "compare",
+          "title": "Quyết toán dồn cuối dự án và chuẩn bị từ ngày ký",
+          "caption": "Thiếu sót được gieo từ nhiều tháng trước, nên quyết toán nhanh là kết quả của hồ sơ được làm đúng hằng ngày.",
+          "alt": "So sánh hai cách làm quyết toán công trình: dồn hồ sơ đến cuối dự án với chuẩn bị từ ngày ký hợp đồng, quản lý phát sinh, nghiệm thu và lũy kế từ một nguồn.",
+          "left": {
+            "title": "Dồn đến cuối dự án",
+            "items": [
+              "Phát sinh theo chỉ đạo miệng",
+              "Biên bản nghiệm thu thiếu, lệch",
+              "Lũy kế mỗi bên một số",
+              "Tìm lại hồ sơ khi bàn giao"
+            ]
+          },
+          "right": {
+            "title": "Chuẩn bị từ ngày ký",
+            "items": [
+              "Hợp đồng nhập thành dữ liệu",
+              "Phát sinh theo dõi đến khi ký phụ lục",
+              "Nghiệm thu và lũy kế từ một nguồn",
+              "Hồ sơ lưu tập trung, có phiên bản"
+            ]
+          }
+        }
+      },
+      {
         "type": "h2",
         "text": "Chuẩn bị từ ngày ký hợp đồng"
       },
@@ -114,6 +142,45 @@
           "Đã thanh toán lũy kế, tạm ứng đã thu hồi, tiền giữ lại: lấy từ sổ theo dõi hợp đồng.",
           "Giá trị còn phải thanh toán sau quyết toán và điều kiện giải tỏa tiền giữ lại, bảo lãnh."
         ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "reconciliation",
+          "kind": "bars",
+          "title": "Bảng đối chiếu giá trị quyết toán",
+          "caption": "Tách phần đã chắc chắn khỏi phát sinh đang đàm phán để hai bên chốt nhanh phần không tranh cãi.",
+          "alt": "Biểu đồ cột ví dụ giả định đối chiếu quyết toán công trình: hợp đồng ban đầu 50 tỷ, phụ lục đã ký 3,5 tỷ, đề nghị quyết toán 52,8 tỷ, phát sinh đang đàm phán 1,2 tỷ trình bày riêng.",
+          "note": "Ví dụ giả định",
+          "unit": "tỷ đồng",
+          "items": [
+            {
+              "label": "Hợp đồng ban đầu",
+              "value": 50,
+              "tone": "muted"
+            },
+            {
+              "label": "Phụ lục đã ký",
+              "value": 3.5,
+              "tone": "base"
+            },
+            {
+              "label": "Hợp đồng + phụ lục",
+              "value": 53.5,
+              "tone": "base"
+            },
+            {
+              "label": "Đề nghị quyết toán",
+              "value": 52.8,
+              "tone": "accent"
+            },
+            {
+              "label": "Phát sinh đang đàm phán",
+              "value": 1.2,
+              "tone": "muted"
+            }
+          ]
+        }
       },
       {
         "type": "p",
@@ -213,6 +280,34 @@
         "text": "These causes do not arise at final account; they are planted months earlier. The most effective approach is to make the final account a natural result of managing records properly throughout the project."
       },
       {
+        "type": "figure",
+        "figure": {
+          "id": "prepare-early",
+          "kind": "compare",
+          "title": "Last-minute final account vs preparing from signing",
+          "caption": "Gaps are planted months earlier, so a fast final account is the result of records kept properly every day.",
+          "alt": "Comparison of two approaches to construction final account settlement: leaving records to the end versus preparing from contract signing, managing variations, certification and cumulative totals from one source.",
+          "left": {
+            "title": "Left to the end",
+            "items": [
+              "Variations on verbal instructions",
+              "Missing or wrong certificates",
+              "Each party has its own totals",
+              "Searching records at handover"
+            ]
+          },
+          "right": {
+            "title": "Prepared from signing",
+            "items": [
+              "Contract entered as data",
+              "Variations tracked until appendix signed",
+              "Certification, totals from one source",
+              "Central, versioned records"
+            ]
+          }
+        }
+      },
+      {
         "type": "h2",
         "text": "Prepare from the day the contract is signed"
       },
@@ -265,6 +360,45 @@
           "Cumulative payments, advance recovered and retention: taken from the contract ledger.",
           "Amount still payable after the final account and the conditions for releasing retention and guarantees."
         ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "reconciliation",
+          "kind": "bars",
+          "title": "Final account reconciliation",
+          "caption": "Separating secured amounts from variations still under negotiation lets both parties close the undisputed part quickly.",
+          "alt": "Hypothetical bar chart of a construction final account reconciliation: original contract 50 billion, signed appendices 3.5 billion, final account claim 52.8 billion, 1.2 billion variation under negotiation shown separately.",
+          "note": "Hypothetical example",
+          "unit": "billion VND",
+          "items": [
+            {
+              "label": "Original contract",
+              "value": 50,
+              "tone": "muted"
+            },
+            {
+              "label": "Signed appendices",
+              "value": 3.5,
+              "tone": "base"
+            },
+            {
+              "label": "Contract + appendices",
+              "value": 53.5,
+              "tone": "base"
+            },
+            {
+              "label": "Final account claim",
+              "value": 52.8,
+              "tone": "accent"
+            },
+            {
+              "label": "Variation in negotiation",
+              "value": 1.2,
+              "tone": "muted"
+            }
+          ]
+        }
       },
       {
         "type": "p",

@@ -112,6 +112,7 @@ Cùng một nguồn này dùng cho website (prerender, sitemap, JSON-LD `Article
 | Việc | Lệnh (trong `web/`) |
 |---|---|
 | Kiểm tra bài viết (cấu trúc, slug/tiêu đề trùng, danh mục, ảnh, liên kết `related`, không chứa URL/email/số điện thoại) | `npm run articles:check` – cũng tự chạy đầu `npm run build` |
+| Vẽ ảnh minh họa (sơ đồ) thành WebP | `npm run articles:figures` (hoặc `-- <key>` cho một bài) → `web/public/images/articles/<key>-<id>-<vi|en>.webp` (1760 px) + `-880.webp`, kích thước ghi vào `web/src/content/article-figures.json`. Cần Playwright + ImageMagick |
 | Sinh script SQL | `npm run articles:sql` → `api/database/seed/articles.sql` |
 | Nạp vào CSDL | `sqlcmd -S <server> -d <database> -i api/database/seed/articles.sql` (sau khi API đã chạy migration `0002_articles.sql`) |
 
@@ -123,4 +124,13 @@ Cùng một nguồn này dùng cho website (prerender, sitemap, JSON-LD `Article
 - Danh mục phải nằm trong `pages.insights.categories` của `web/src/content/{vi,en}/pages.ts`.
 - Nội dung bài phải khớp `CONBASE_FEATURE_INVENTORY.md`: không quảng bá chức năng chưa có như đã hoàn thiện,
   không bịa khách hàng / số liệu, không khẳng định tuân thủ pháp lý kế toán.
+
+### Ảnh minh họa trong bài
+
+- Khối `{ "type": "figure", "figure": { "id", "kind", "title", "caption", "alt", "note"?, … } }` trong `body` (cùng `id`, cùng vị trí ở `vi` và `en`).
+- 6 kiểu sơ đồ: `flow` (quy trình), `tree` (cấu trúc phân cấp), `matrix` (bảng/ma trận), `compare` (so sánh hai cột), `bars` (số liệu – bắt buộc có `note` "Ví dụ giả định"), `stack` (các lớp).
+  Vẽ bởi `web/src/components/diagrams/Diagram.tsx` theo màu thương hiệu; giới hạn độ dài chữ trong `types.ts` (`figureLimits`) và được `articles:check` kiểm tra.
+- Đây là **sơ đồ khái niệm**, không mô phỏng màn hình phần mềm. Ảnh chụp sản phẩm thật vẫn chỉ lấy từ ConBase (`npm run screenshots`).
+- Quy trình khi sửa sơ đồ: sửa JSON → `npm run articles:figures` (báo lỗi nếu chữ tràn khung) → `npm run build` (build dừng nếu sơ đồ chưa có ảnh) → `npm run articles:sql`.
+- Trong SQL, khối `figure` trong `BodyJson` có thêm trường `image` (đường dẫn WebP).
 

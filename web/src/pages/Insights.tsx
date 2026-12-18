@@ -7,6 +7,8 @@ import { trailFor } from '../seo/head';
 import { shotSize, shotSrc, shotSrcSet } from '../content/shots';
 import type { ArticleBlock } from '../content/types';
 import { useArticleBody } from '../content/articles';
+import figureSizes from '../content/article-figures.json';
+import { figureImagePath } from '../components/diagrams/types';
 import { Container, Section, SectionHead } from '../components/ui';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { PageHero } from '../components/PageHero';
@@ -57,8 +59,22 @@ export function InsightsIndex({ page }: { page: PageDef }) {
   );
 }
 
-function Block({ b }: { b: ArticleBlock }) {
+function Figure({ b, articleKey, locale }: { b: ArticleBlock; articleKey: string; locale: string }) {
+  const f = b.figure!;
+  const src = figureImagePath(articleKey, f.id, locale);
+  const [w, h] = (figureSizes as Record<string, number[]>)[src] ?? [1760, 990];
+  return (
+    <figure className="my-10">
+      <img src={src} srcSet={`${figureImagePath(articleKey, f.id, locale, true)} 880w, ${src} 1760w`} sizes="(min-width: 860px) 800px, 100vw"
+        width={w} height={h} alt={f.alt} loading="lazy" decoding="async" className="h-auto w-full rounded-2xl ring-1 ring-slate-200" />
+      <figcaption className="mt-3 text-center text-[14px] leading-relaxed text-ink-muted">{f.caption}</figcaption>
+    </figure>
+  );
+}
+
+function Block({ b, articleKey, locale }: { b: ArticleBlock; articleKey: string; locale: string }) {
   switch (b.type) {
+    case 'figure': return b.figure ? <Figure b={b} articleKey={articleKey} locale={locale} /> : null;
     case 'h2': return <h2 className="mt-12 font-display text-2xl font-bold text-ink sm:text-[28px]">{b.text}</h2>;
     case 'h3': return <h3 className="mt-8 font-display text-xl font-bold text-ink">{b.text}</h3>;
     case 'ul': return <ul className="mt-5 list-disc space-y-2 pl-6 text-[17px] leading-relaxed text-ink marker:text-brand">{b.items?.map(i => <li key={i}>{i}</li>)}</ul>;
@@ -93,7 +109,7 @@ export function Article({ page }: { page: PageDef }) {
         <Container className="max-w-[860px] pb-16">
           <ShotFrame id={a.cover} priority caption sizes="(min-width: 860px) 800px, 100vw" />
           {body
-            ? <div className="mt-6">{body.body.map((b, i) => <Block key={i} b={b} />)}</div>
+            ? <div className="mt-6">{body.body.map((b, i) => <Block key={i} b={b} articleKey={a.key} locale={locale} />)}</div>
             : <div className="mt-10 space-y-4" aria-busy="true">{[0, 1, 2, 3].map(i => <div key={i} className="h-4 animate-pulse rounded bg-slate-200" />)}</div>}
           {body && body.faq.length > 0 && (
             <section aria-labelledby="h-faq" className="mt-14">

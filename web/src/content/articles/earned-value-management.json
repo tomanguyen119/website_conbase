@@ -81,6 +81,35 @@
         "text": "Nếu chỉ nhìn báo cáo truyền thống, dự án “mới chi 3,8 trên 4,0 tỷ kế hoạch” và có vẻ ổn. EVM cho thấy dự án vừa chậm vừa tốn: làm ít hơn kế hoạch 12,5% và mỗi đồng chi ra chỉ tạo ra khoảng 0,92 đồng giá trị theo ngân sách."
       },
       {
+        "type": "figure",
+        "figure": {
+          "id": "pv-ev-ac",
+          "kind": "bars",
+          "title": "PV, EV và AC cuối tháng 5",
+          "caption": "Chi phí thực tế thấp hơn kế hoạch nhưng giá trị thu được còn thấp hơn: dự án vừa chậm vừa tốn so với ngân sách.",
+          "alt": "Biểu đồ cột ví dụ giả định earned value trong xây dựng: giá trị kế hoạch PV 4,0 tỷ, giá trị thu được EV 3,5 tỷ và chi phí thực tế AC 3,8 tỷ đồng sau 5 tháng.",
+          "note": "Ví dụ giả định",
+          "unit": "tỷ đ",
+          "items": [
+            {
+              "label": "PV – kế hoạch",
+              "value": 4.0,
+              "tone": "muted"
+            },
+            {
+              "label": "EV – giá trị thu được",
+              "value": 3.5,
+              "tone": "accent"
+            },
+            {
+              "label": "AC – chi phí thực tế",
+              "value": 3.8,
+              "tone": "base"
+            }
+          ]
+        }
+      },
+      {
         "type": "h3",
         "text": "Chọn phương pháp tính EAC phù hợp"
       },
@@ -113,6 +142,37 @@
           "CPI < 1 và SPI ≥ 1: đang đẩy nhanh bằng cách tốn thêm tiền, như tăng ca, thuê máy bổ sung.",
           "CPI < 1 và SPI < 1: vừa chậm vừa tốn – cần xem lại biện pháp thi công, năng suất tổ đội và giá mua ngay."
         ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "cpi-spi-grid",
+          "kind": "matrix",
+          "title": "Đọc CPI và SPI cùng nhau",
+          "caption": "Đặt hai chỉ số cạnh nhau cho biết dự án đang chậm, đang tốn hay cả hai, và từ đó gợi ý nơi cần xem xét trước.",
+          "alt": "Ma trận bốn ô đọc CPI và SPI trong earned value: CPI và SPI đều từ 1 trở lên là tốt, CPI tốt nhưng SPI dưới 1 là chậm, SPI tốt nhưng CPI dưới 1 là tốn thêm tiền, cả hai dưới 1 là vừa chậm vừa tốn.",
+          "corner": "CPI \\ SPI",
+          "columns": [
+            "SPI ≥ 1",
+            "SPI < 1"
+          ],
+          "rows": [
+            {
+              "label": "CPI ≥ 1",
+              "cells": [
+                "Tốt – kiểm tra ghi thiếu",
+                "Hiệu quả nhưng chậm"
+              ]
+            },
+            {
+              "label": "CPI < 1",
+              "cells": [
+                "Đẩy nhanh bằng tiền",
+                "Vừa chậm vừa tốn"
+              ]
+            }
+          ]
+        }
       },
       {
         "type": "p",
@@ -255,6 +315,35 @@
         "text": "A traditional report would say the project has “spent only 3.8 of a planned 4.0 billion” and looks fine. EVM shows it is both late and expensive: 12.5% less work than planned, and each dong spent produces only about 0.92 dong of budgeted value."
       },
       {
+        "type": "figure",
+        "figure": {
+          "id": "pv-ev-ac",
+          "kind": "bars",
+          "title": "PV, EV and AC at the end of month 5",
+          "caption": "Actual cost is below plan, but earned value is lower still: the project is both late and over cost against budget.",
+          "alt": "Hypothetical earned value management bar chart for a construction project after five months: planned value PV 4.0, earned value EV 3.5 and actual cost AC 3.8 billion VND.",
+          "note": "Hypothetical example",
+          "unit": "billion VND",
+          "items": [
+            {
+              "label": "PV – planned value",
+              "value": 4.0,
+              "tone": "muted"
+            },
+            {
+              "label": "EV – earned value",
+              "value": 3.5,
+              "tone": "accent"
+            },
+            {
+              "label": "AC – actual cost",
+              "value": 3.8,
+              "tone": "base"
+            }
+          ]
+        }
+      },
+      {
         "type": "h3",
         "text": "Choosing an EAC method"
       },
@@ -287,6 +376,37 @@
           "CPI < 1 and SPI ≥ 1: buying speed with money, such as overtime or extra equipment hire.",
           "CPI < 1 and SPI < 1: late and over cost – review the construction method, crew productivity and purchase prices immediately."
         ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "cpi-spi-grid",
+          "kind": "matrix",
+          "title": "Reading CPI and SPI together",
+          "caption": "Putting the two indices side by side shows whether the project is late, over cost or both, and where to look first.",
+          "alt": "Four-cell earned value matrix reading CPI and SPI: both at or above 1 is healthy, good CPI with SPI below 1 is late, good SPI with CPI below 1 is buying speed, both below 1 is late and over cost.",
+          "corner": "CPI \\ SPI",
+          "columns": [
+            "SPI ≥ 1",
+            "SPI < 1"
+          ],
+          "rows": [
+            {
+              "label": "CPI ≥ 1",
+              "cells": [
+                "Healthy – check under-recording",
+                "Efficient but late"
+              ]
+            },
+            {
+              "label": "CPI < 1",
+              "cells": [
+                "Buying speed with money",
+                "Late and over cost"
+              ]
+            }
+          ]
+        }
       },
       {
         "type": "p",

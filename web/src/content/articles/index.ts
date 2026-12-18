@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import meta from 'virtual:article-meta';
 import type { Locale, SolutionKey } from '../../i18n/routes';
 import type { ShotId } from '../shots';
+import type { FigureSpec } from '../../components/diagrams/types';
 
 /**
  * Knowledge-centre articles. One JSON file per article (both languages) in this folder:
@@ -11,7 +12,7 @@ import type { ShotId } from '../shots';
  * Metadata (`articleRecords`) is always available; bodies + FAQ are loaded per article:
  * eagerly in the prerender (entry-server.tsx), lazily (one small chunk each) in the browser.
  */
-export interface ArticleBlock { type: 'p' | 'h2' | 'h3' | 'ul' | 'ol' | 'quote'; text?: string; items?: string[] }
+export interface ArticleBlock { type: 'p' | 'h2' | 'h3' | 'ul' | 'ol' | 'quote' | 'figure'; text?: string; items?: string[]; figure?: FigureSpec }
 export interface ArticleFaq { q: string; a: string }
 export interface ArticleLocaleMeta { slug: string; title: string; description: string; category: string; author: string; readingMinutes: number }
 export interface ArticleLocaleData extends ArticleLocaleMeta { body: ArticleBlock[]; faq?: ArticleFaq[] }

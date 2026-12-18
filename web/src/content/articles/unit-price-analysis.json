@@ -46,6 +46,40 @@
         "text": "Đơn giá = Σ (hao phí vật liệu × giá vật liệu) + Σ (hao phí nhân công × đơn giá nhân công) + Σ (hao phí máy × giá ca máy), có thể nhân thêm các hệ số điều chỉnh theo điều kiện thi công. Các chi phí gián tiếp như chi phí chung, thu nhập chịu thuế tính trước và thuế thường không nằm trong đơn giá chi tiết mà được tính ở bước tổng hợp kinh phí."
       },
       {
+        "type": "figure",
+        "figure": {
+          "id": "structure",
+          "kind": "tree",
+          "title": "Cấu trúc một đơn giá chi tiết",
+          "caption": "Mỗi thành phần chi phí trực tiếp là hao phí định mức nhân với giá tài nguyên tại khu vực và thời điểm lập dự toán.",
+          "alt": "Sơ đồ cây phân tích đơn giá chi tiết: vật liệu, nhân công và máy thi công, mỗi thành phần bằng hao phí định mức nhân với giá tài nguyên.",
+          "root": "Đơn giá chi tiết",
+          "children": [
+            {
+              "label": "Vật liệu",
+              "children": [
+                "Hao phí vật liệu",
+                "× Giá đến hiện trường"
+              ]
+            },
+            {
+              "label": "Nhân công",
+              "children": [
+                "Số công theo cấp bậc",
+                "× Đơn giá ngày công"
+              ]
+            },
+            {
+              "label": "Máy thi công",
+              "children": [
+                "Số ca máy",
+                "× Giá ca máy"
+              ]
+            }
+          ]
+        }
+      },
+      {
         "type": "h2",
         "text": "Nguồn định mức: Nhà nước, địa phương hay doanh nghiệp"
       },
@@ -105,6 +139,44 @@
           "Giá dự thầu: ưu tiên báo giá nhà cung cấp còn hiệu lực và giá mua gần nhất, đối chiếu với giá công bố để đánh giá rủi ro.",
           "Dự toán thi công nội bộ: ưu tiên giá kế hoạch của doanh nghiệp và giá mua thực tế, để làm căn cứ giao khoán và kiểm soát mua hàng."
         ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "price-priority",
+          "kind": "matrix",
+          "title": "Thứ tự ưu tiên nguồn giá theo mục đích dự toán",
+          "caption": "Quy định trước nguồn giá ưu tiên cho từng loại dự toán giúp đơn giá nhất quán và giải trình được.",
+          "alt": "Bảng thứ tự ưu tiên nguồn giá tài nguyên trong phân tích đơn giá: dự toán trình chủ đầu tư, giá dự thầu và dự toán thi công nội bộ, với nguồn ưu tiên và nguồn bổ sung.",
+          "corner": "Loại dự toán",
+          "columns": [
+            "Ưu tiên trước",
+            "Bổ sung, đối chiếu"
+          ],
+          "rows": [
+            {
+              "label": "Trình chủ đầu tư",
+              "cells": [
+                "Giá công bố còn hiệu lực",
+                "Báo giá khi thiếu"
+              ]
+            },
+            {
+              "label": "Giá dự thầu",
+              "cells": [
+                "Báo giá NCC, giá mua gần",
+                "Giá công bố để đánh giá"
+              ]
+            },
+            {
+              "label": "Thi công nội bộ",
+              "cells": [
+                "Giá kế hoạch, giá mua",
+                "Căn cứ giao khoán, mua hàng"
+              ]
+            }
+          ]
+        }
       },
       {
         "type": "h2",
@@ -200,6 +272,40 @@
         "text": "Unit rate = Σ (material consumption × material price) + Σ (labour consumption × labour rate) + Σ (equipment consumption × shift rate), optionally multiplied by adjustment coefficients for site conditions. Indirect costs such as general overheads, pre-calculated taxable income and taxes are usually not part of the detailed rate but are added at the cost summary stage."
       },
       {
+        "type": "figure",
+        "figure": {
+          "id": "structure",
+          "kind": "tree",
+          "title": "Structure of a detailed unit rate",
+          "caption": "Each direct cost component is the norm consumption multiplied by the resource price for the region and date of the estimate.",
+          "alt": "Tree diagram of unit price analysis: materials, labour and equipment, each component being norm consumption multiplied by the resource price.",
+          "root": "Detailed unit rate",
+          "children": [
+            {
+              "label": "Materials",
+              "children": [
+                "Material consumption",
+                "× Delivered price"
+              ]
+            },
+            {
+              "label": "Labour",
+              "children": [
+                "Labour days by grade",
+                "× Daily labour rate"
+              ]
+            },
+            {
+              "label": "Equipment",
+              "children": [
+                "Equipment shifts",
+                "× Shift rate"
+              ]
+            }
+          ]
+        }
+      },
+      {
         "type": "h2",
         "text": "Norm sources: government, local or company"
       },
@@ -259,6 +365,44 @@
           "Tender prices: valid supplier quotes and recent purchase prices first, compared against published prices to assess risk.",
           "Internal construction estimates: company planned prices and actual purchase prices first, as the basis for subcontract packages and purchase control."
         ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "price-priority",
+          "kind": "matrix",
+          "title": "Price source priority by estimate purpose",
+          "caption": "Setting the preferred price source for each estimate type in advance keeps unit rates consistent and explainable.",
+          "alt": "Table of resource price source priority in unit price analysis: client estimates, tender prices and internal construction estimates, with preferred and supplementary sources.",
+          "corner": "Estimate type",
+          "columns": [
+            "Use first",
+            "Supplement or compare"
+          ],
+          "rows": [
+            {
+              "label": "Submitted to client",
+              "cells": [
+                "Published prices in force",
+                "Quotes for gaps"
+              ]
+            },
+            {
+              "label": "Tender price",
+              "cells": [
+                "Supplier quotes, recent buys",
+                "Published prices for risk"
+              ]
+            },
+            {
+              "label": "Internal construction",
+              "cells": [
+                "Planned and actual buy prices",
+                "Basis for packages, buying"
+              ]
+            }
+          ]
+        }
       },
       {
         "type": "h2",

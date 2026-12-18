@@ -68,6 +68,58 @@
         "text": "Điều quan trọng là thống nhất một mẫu chung cho toàn doanh nghiệp. Khi mọi công trường ghi theo cùng cấu trúc, ban giám đốc có thể so sánh, tổng hợp và tìm kiếm thay vì phải đọc từng cuốn sổ."
       },
       {
+        "type": "figure",
+        "figure": {
+          "id": "diary-page",
+          "kind": "matrix",
+          "title": "Nội dung tối thiểu của một trang nhật ký công trường",
+          "caption": "Mỗi nhóm thông tin ghi hằng ngày đều có một mục đích quản trị cụ thể, từ giải trình tiến độ đến đối chiếu khối lượng.",
+          "alt": "Bảng nội dung nhật ký thi công hằng ngày: điều kiện thi công, nhân lực, công việc đã làm, vật tư thiết bị, vấn đề phát sinh và chỉ đạo, kèm mục đích sử dụng của từng nhóm.",
+          "corner": "Nhóm thông tin",
+          "columns": [
+            "Ghi gì",
+            "Dùng để"
+          ],
+          "rows": [
+            {
+              "label": "Điều kiện thi công",
+              "cells": [
+                "Thời tiết, mưa, mất điện",
+                "Giải trình tiến độ"
+              ]
+            },
+            {
+              "label": "Nhân lực",
+              "cells": [
+                "Theo nghề, tổ đội, thầu phụ",
+                "Đánh giá năng suất"
+              ]
+            },
+            {
+              "label": "Công việc đã làm",
+              "cells": [
+                "Hạng mục, vị trí, khối lượng",
+                "Đối chiếu khối lượng"
+              ]
+            },
+            {
+              "label": "Vật tư, thiết bị",
+              "cells": [
+                "Vật tư về, máy chạy, máy hỏng",
+                "Đối chiếu cung ứng, ca máy"
+              ]
+            },
+            {
+              "label": "Vấn đề, chỉ đạo",
+              "cells": [
+                "Sự cố, ý kiến giám sát",
+                "Bằng chứng khi tranh chấp"
+              ]
+            }
+          ]
+        }
+      },
+      {
         "type": "h2",
         "text": "Từ sổ giấy sang nhật ký điện tử: những thay đổi thực chất"
       },
@@ -98,6 +150,34 @@
       {
         "type": "p",
         "text": "Nhật ký nằm cùng hệ thống với WBS, báo cáo tiến độ, hồ sơ chất lượng và nghiệm thu, nên người quản lý có thể đặt các thông tin cạnh nhau: ngày đổ bê tông sàn tầng 5 có ghi chép nhật ký, có báo cáo tiến độ đã được kiểm tra, có biên bản kiểm tra chất lượng hay chưa."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "paper-vs-digital",
+          "kind": "compare",
+          "title": "Nhật ký giấy và nhật ký thi công điện tử",
+          "caption": "Giá trị của nhật ký điện tử đến từ dữ liệu có cấu trúc, quy trình xác nhận và liên kết với dữ liệu dự án, không phải từ việc đánh máy lại.",
+          "alt": "Sơ đồ so sánh nhật ký công trường viết tay với nhật ký thi công điện tử: văn bản tự do và ghi bù cuối tuần so với trường dữ liệu có cấu trúc, ghi trong ngày, có xác nhận và liên kết tiến độ.",
+          "left": {
+            "title": "Sổ giấy, tin nhắn",
+            "items": [
+              "Văn bản tự do, khó tra cứu",
+              "Mỗi công trường ghi một kiểu",
+              "Bổ sung dồn vào cuối tuần",
+              "Không rõ ai sửa, ai xác nhận"
+            ]
+          },
+          "right": {
+            "title": "Nhật ký điện tử",
+            "items": [
+              "Trường dữ liệu có cấu trúc",
+              "Một mẫu chung toàn doanh nghiệp",
+              "Ghi trong ngày, theo dõi ngày thiếu",
+              "Gửi – xác nhận – trả lại rõ ràng"
+            ]
+          }
+        }
       },
       {
         "type": "h2",
@@ -223,6 +303,58 @@
         "text": "The key is one common template across the company. When every site records the same structure, management can compare, consolidate and search instead of reading each book."
       },
       {
+        "type": "figure",
+        "figure": {
+          "id": "diary-page",
+          "kind": "matrix",
+          "title": "Minimum content of a daily site diary page",
+          "caption": "Each group of daily information serves a specific management purpose, from explaining delays to reconciling quantities.",
+          "alt": "Table of daily site diary content: working conditions, manpower, work performed, materials and equipment, issues and instructions, with the management purpose of each group.",
+          "corner": "Information",
+          "columns": [
+            "What to record",
+            "Used for"
+          ],
+          "rows": [
+            {
+              "label": "Working conditions",
+              "cells": [
+                "Weather, rain, power cuts",
+                "Explaining delays"
+              ]
+            },
+            {
+              "label": "Manpower",
+              "cells": [
+                "By trade, crew, subcontractor",
+                "Judging productivity"
+              ]
+            },
+            {
+              "label": "Work performed",
+              "cells": [
+                "Item, location, quantity",
+                "Reconciling quantities"
+              ]
+            },
+            {
+              "label": "Materials, equipment",
+              "cells": [
+                "Deliveries, machines, breakdowns",
+                "Checking supply, machine use"
+              ]
+            },
+            {
+              "label": "Issues, instructions",
+              "cells": [
+                "Incidents, supervisor comments",
+                "Evidence in disputes"
+              ]
+            }
+          ]
+        }
+      },
+      {
         "type": "h2",
         "text": "From paper to digital: the real changes"
       },
@@ -253,6 +385,34 @@
       {
         "type": "p",
         "text": "Because the diary sits in the same system as the WBS, progress reports, quality records and acceptances, a manager can put them side by side: on the day the level-5 slab was poured, is there a diary entry, a verified progress report and an inspection record?"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "paper-vs-digital",
+          "kind": "compare",
+          "title": "Paper diary vs digital site diary",
+          "caption": "A digital diary adds value through structured data, a confirmation workflow and links to project data, not by retyping the book.",
+          "alt": "Comparison of a handwritten site diary with a digital site diary: free text filled in at week-end versus structured fields, written on the day, confirmed and linked to progress.",
+          "left": {
+            "title": "Paper book, chat messages",
+            "items": [
+              "Free text, hard to search",
+              "Each site records differently",
+              "Filled in at the end of the week",
+              "Unclear who edited or confirmed"
+            ]
+          },
+          "right": {
+            "title": "Digital diary",
+            "items": [
+              "Structured data fields",
+              "One template company-wide",
+              "Written on the day, gaps tracked",
+              "Clear submit – confirm – return"
+            ]
+          }
+        }
       },
       {
         "type": "h2",

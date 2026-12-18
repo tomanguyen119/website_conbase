@@ -69,4 +69,7 @@ Không khai báo `aggregateRating`, `review` hay `offers` vì không có số li
   là giới hạn hoặc lộ trình; không có khách hàng, số liệu hay trích dẫn điều luật cụ thể; ví dụ số đều ghi “ví dụ giả định”.
 - Thân bài được tách thành chunk riêng cho trình duyệt (HTML prerender vẫn chứa toàn văn) để JS trang chủ không tăng theo số bài.
 - Cùng nội dung được nạp vào bảng SQL `web.Article` (106 dòng) và phục vụ qua `GET /api/articles`.
+- Ảnh minh họa: mỗi bài có 2 sơ đồ khái niệm (quy trình, cây phân cấp, ma trận, so sánh, biểu đồ số liệu giả định, các lớp) ở cả hai ngôn ngữ –
+  212 ảnh WebP (1760 px + 880 px, `srcset`, `width`/`height` cố định nên không gây CLS, `loading="lazy"`), có `alt` mô tả chứa từ khóa
+  và chú thích `<figcaption>`; được đưa vào `image` của JSON-LD `Article` để Google Images lập chỉ mục. Sơ đồ không mô phỏng giao diện phần mềm.
 
