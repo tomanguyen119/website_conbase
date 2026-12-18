@@ -35,13 +35,15 @@ function nameOf(page: PageDef, locale: Locale): string {
     case 'quote': return c.pricing.quote.eyebrow;
     case 'compare': return c.ui.compareNav;
     case 'resources': return c.ui.resourcesNav;
+    case 'security': return c.security.eyebrow;
+    case 'architecture': return c.architecture.eyebrow;
   }
 }
 
 export function trailFor(page: PageDef, locale: Locale): Crumb[] {
   const t: Crumb[] = [{ name: nameOf({ id: 'home', kind: 'home', paths: { vi: '/vi', en: '/en' } }, locale), path: pathOf('home', locale) }];
   if (page.kind === 'home') return t;
-  const parent = page.kind === 'solution' ? 'solutions' : page.kind === 'industry' ? 'industries' : page.kind === 'article' ? 'insights' : page.kind === 'quote' ? 'pricing' : undefined;
+  const parent = page.kind === 'solution' ? 'solutions' : page.kind === 'industry' ? 'industries' : page.kind === 'article' ? 'insights' : page.kind === 'quote' ? 'pricing' : page.kind === 'security' || page.kind === 'architecture' ? 'platform' : undefined;
   if (parent) t.push({ name: nameOf({ id: parent, kind: parent, paths: { vi: '', en: '' } } as PageDef, locale), path: pathOf(parent, locale) });
   t.push({ name: nameOf(page, locale), path: page.paths[locale] });
   return t;
@@ -68,6 +70,8 @@ function meta(page: PageDef, locale: Locale): { title: string; description: stri
     case 'quote': return { title: c.pricing.quote.metaTitle, description: c.pricing.quote.metaDescription, shot: 'dashboard' };
     case 'compare': return { title: c.compare.metaTitle, description: c.compare.metaDescription, shot: 'costControl' };
     case 'resources': return { title: c.resources.metaTitle, description: c.resources.metaDescription, shot: 'dashboard' };
+    case 'security': return { title: c.security.metaTitle, description: c.security.metaDescription, shot: 'executive360' };
+    case 'architecture': return { title: c.architecture.metaTitle, description: c.architecture.metaDescription, shot: 'apps' };
   }
 }
 
@@ -106,6 +110,10 @@ export function headFor(pathname: string): HeadData {
   if (page.kind === 'solution') jsonLd.push(software(description, canonical, c.solutions[page.param as SolutionKey].product));
   if (page.kind !== 'home') {
     jsonLd.push({ '@type': 'BreadcrumbList', itemListElement: trailFor(page, locale).map((b, i) => ({ '@type': 'ListItem', position: i + 1, name: b.name, item: abs(b.path) })) });
+  }
+  if (page.kind === 'security' || page.kind === 'architecture') {
+    const f = page.kind === 'security' ? c.security.faq : c.architecture.faq;
+    jsonLd.push({ '@type': 'FAQPage', mainEntity: f.map(x => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) });
   }
   if (page.kind === 'compare') {
     jsonLd.push({ '@type': 'FAQPage', mainEntity: c.compare.faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });

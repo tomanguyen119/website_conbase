@@ -1,6 +1,6 @@
 # ConBase website – Báo cáo kiểm thử
 
-Ngày chạy: 18/12/2026 (chạy lại toàn bộ sau đợt bổ sung gọi lại / gợi ý gói / tài liệu / so sánh / quản trị lead / tách bundle) · Môi trường: container Linux, Node 22, .NET 8.0.428, SQL Server 2022 (Docker), Chromium (Playwright 1.63).
+Ngày chạy: 18/12/2026 (chạy lại toàn bộ sau đợt bổ sung phân hệ Quản lý công việc, trang Bảo mật hệ thống và Kiến trúc công nghệ) · Môi trường: container Linux, Node 22, .NET 8.0.428, SQL Server 2022 (Docker), Chromium (Playwright 1.63).
 Mọi kết quả dưới đây là kết quả **đã chạy thật**; mục không chạy được ghi rõ **NOT TESTED** kèm lý do.
 Bằng chứng: `docs/test-evidence/e2e-results.json`, `docs/test-evidence/lighthouse-summary.json`, `docs/test-evidence/screens/`.
 
@@ -9,10 +9,10 @@ Bằng chứng: `docs/test-evidence/e2e-results.json`, `docs/test-evidence/light
 | Hạng mục | Công cụ | Kết quả |
 |---|---|---|
 | Kiểm tra kiểu TypeScript (strict) | `tsc -b` | PASS – 0 lỗi |
-| Build + prerender | `npm run build` | PASS – 273 trang HTML, sitemap 268 URL; kiểm tra 103 bài viết (kèm ảnh OG): 0 lỗi |
-| Lead API – tích hợp trên SQL Server thật | xUnit + WebApplicationFactory (`dotnet test`) | **PASS 46/46** |
-| End-to-end website + API + CSDL | `node e2e/run-all.mjs` (Playwright, Chromium) | **PASS 350/350** (tại máy và trên GitHub Actions) |
-| Trợ năng | axe-core 4.10 (WCAG 2.0/2.1 A + AA), 17 trang | PASS – 0 vi phạm serious/critical |
+| Build + prerender | `npm run build` | PASS – 279 trang HTML, sitemap 274 URL; kiểm tra 103 bài viết (kèm ảnh OG): 0 lỗi |
+| Lead API – tích hợp trên SQL Server thật | xUnit + WebApplicationFactory (`dotnet test`) | **PASS 47/47** |
+| End-to-end website + API + CSDL | `node e2e/run-all.mjs` (Playwright, Chromium) | **PASS 367/367** (tại máy; GitHub Actions: xem mục CI) |
+| Trợ năng | axe-core 4.10 (WCAG 2.0/2.1 A + AA), 23 trang | PASS – 0 vi phạm serious/critical |
 | Hiệu năng / SEO / Best practices | Lighthouse 12, mobile, throttling mô phỏng | Performance 88–95, Accessibility 100, Best Practices 100, SEO 100 |
 | Trình duyệt Chrome | Chromium (Playwright) | PASS (toàn bộ bộ E2E) |
 | Trình duyệt Edge | — | **NOT TESTED** – Edge không có trong môi trường; Edge dùng cùng engine Chromium nhưng chưa chạy thật |
@@ -22,6 +22,8 @@ Bằng chứng: `docs/test-evidence/e2e-results.json`, `docs/test-evidence/light
 | HTTPS / hosting / DNS production | — | **NOT TESTED** – chưa được cấp quyền triển khai production |
 
 ## 1. Lead API (xUnit)
+
+Đợt Quản lý công việc (12/2026) thêm 1 test: mã phân hệ `WORK` được chấp nhận và lưu, mã lạ → 400. Tổng 47/47.
 
 Đợt chuyển đổi (12/2026) thêm 11 test (`ShortFormAndExportTests`): lead `CALLBACK` chỉ cần tên + điện thoại, chỉ gửi email cho Sales; thiếu điện thoại → 400; lead `RESOURCE` hợp lệ / tài liệu lạ → 400; lọc theo loại và mức ưu tiên (điểm ≥ 50), mức ưu tiên sai → 400; xuất CSV: chưa đăng nhập → 401, tài khoản SALES → 403, ô bắt đầu bằng `=`/`+`/`-`/`@` bị vô hiệu hóa công thức. Tổng 46/46.
 
@@ -52,18 +54,18 @@ Chạy trên bản build production (`scripts/serve.mjs` – clean URL, header b
 
 | Bộ | Số kiểm tra | Nội dung | Kết quả |
 |---|---|---|---|
-| pages | 272 | 271 URL (sitemap + `/` + 2 trang cảm ơn): HTTP 200, đúng 1 `<h1>`, title, description, `lang`, canonical, hreflang vi/en/x-default, OG/Twitter, JSON-LD hợp lệ, không lỗi console, mọi ảnh có `alt`, **không lẫn ngôn ngữ** (không có nhãn giao diện tiếng Việt trên trang EN và ngược lại); URL không tồn tại → 404 + noindex | PASS |
+| pages | 278 | 277 URL (sitemap + `/` + 2 trang cảm ơn): HTTP 200, đúng 1 `<h1>`, title, description, `lang`, canonical, hreflang vi/en/x-default, OG/Twitter, JSON-LD hợp lệ, không lỗi console, mọi ảnh có `alt`, **không lẫn ngôn ngữ** (không có nhãn giao diện tiếng Việt trên trang EN và ngược lại); URL không tồn tại → 404 + noindex | PASS |
 | links | 1 | Mọi link nội bộ duy nhất → tất cả 200 (không link gãy) | PASS |
 | images | 2 | Tất cả ảnh sản phẩm khai báo trong `shots.ts` + bản 800px tồn tại, `image/webp`; 412 ảnh minh họa bài viết (+ bản 880px) tồn tại, `image/webp` | PASS |
 | i18n | 6 | Chuyển VI ⇄ EN giữ đúng trang tương đương (trang chủ, giải pháp, ngành, bài viết, form, giới thiệu) và đổi `lang` | PASS |
 | form | 7 | Gửi rỗng → 7 trường báo lỗi; email/điện thoại sai bị chặn; gửi form tư vấn VI → trang cảm ơn hiển thị mã lead; CTA trang giải pháp chọn sẵn phân hệ; đặt lịch demo EN; lead lưu đủ UTM/landing/consent (xem trong trang quản trị); đổi trạng thái + ghi lịch sử liên hệ trong trang quản trị | PASS |
 | security | 7 | Danh sách lead không đăng nhập → 401; `/admin` noindex; header CSP/XFO/nosniff/Referrer-Policy; không có chuỗi kết nối / mật khẩu trong 374 file build; API từ chối payload thiếu; từ chối POST dạng form; thao tác quản trị không phiên/CSRF → 403 | PASS |
-| responsive | 9 | 360, 390, 768, 1024, 1440, 1920 px × 11 trang: không tràn ngang; menu di động điều hướng được; thanh CTA cố định trên di động hiển thị | PASS |
-| a11y | 19 | axe WCAG 2.1 AA trên 17 trang VI/EN (thêm So sánh, Tài liệu): 0 vi phạm serious/critical; phím Tab đầu tiên vào "Bỏ qua, tới nội dung chính"; lightbox ảnh mở và đóng bằng Escape | PASS |
+| responsive | 9 | 360, 390, 768, 1024, 1440, 1920 px × 14 trang (thêm Quản lý công việc, Bảo mật hệ thống, Kiến trúc công nghệ): không tràn ngang; menu di động điều hướng được; thanh CTA cố định trên di động hiển thị | PASS |
+| a11y | 25 | axe WCAG 2.1 AA trên 23 trang VI/EN (thêm Quản lý công việc, Bảo mật hệ thống, Kiến trúc công nghệ): 0 vi phạm serious/critical; phím Tab đầu tiên vào "Bỏ qua, tới nội dung chính"; lightbox ảnh mở và đóng bằng Escape | PASS |
 | performance | 3 | Đo LCP/FCP/CLS trong trình duyệt với mạng ~1,6 Mbps + CPU chậm 4×: trang chủ LCP 360 ms, giải pháp 292 ms, bài viết `erp-xay-dung-la-gi` 2.136 ms (ảnh bìa lớn nhất trên mạng chậm; dưới ngưỡng 2,5 s); CLS = 0 | PASS |
-| seo | 2 | robots.txt chặn /admin, /api, trang cảm ơn và trỏ sitemap; sitemap 268 URL kèm hreflang | PASS |
+| seo | 2 | robots.txt chặn /admin, /api, trang cảm ơn và trỏ sitemap; sitemap 274 URL kèm hreflang | PASS |
 | pricing | 7 | Menu “Bảng giá” → `/vi/bang-gia` có 4 gói; không có giá cố định trên trang; bảng so sánh 10 tiêu chí + cấp phép vĩnh viễn + cấu trúc chi phí; CTA gói Enterprise mở form Nhận báo giá với “Gói quan tâm” = Enterprise; gửi báo giá → trang cảm ơn riêng; EN Professional → Professional; lead lưu `QUOTE`, gói, số pháp nhân, nguồn “Pricing Page” (xem trong trang quản trị) | PASS |
-| growth | 15 | Form “Gọi lại cho tôi”: gửi rỗng báo lỗi, gửi tên + điện thoại → hiện mã yêu cầu; công cụ gợi ý gói: chưa đủ 4 câu không gợi ý, 201–1.000 người → Enterprise, không hiện giá, CTA mở form báo giá chọn sẵn gói; Tài liệu: link PDF ẩn tới khi gửi form, gửi xong tải được PDF (200, `%PDF`), đủ 4 PDF; trang So sánh VI/EN: bảng 10 dòng, product tour 6 ảnh giao diện thật, FAQ JSON-LD; CTA cuối bài trỏ phân hệ + demo + báo giá; ảnh OG riêng 1200×630 của bài trả 200; quản trị: lọc loại “Gọi lại”, huy hiệu ưu tiên, bộ lọc quá 24h, xuất CSV (ADMIN) có BOM + tiêu đề + lead vừa tạo; không lỗi trang | PASS |
+| growth | 20 | Trang Quản lý công việc: 6 ảnh chụp ERP thật tải được, mục lộ trình có nhãn, nút tư vấn mang `module=WORK`; trang Quản lý dự án không còn ghi “chưa có Gantt”; trang Bảo mật: 8 lớp, FAQ JSON-LD, breadcrumb dưới Nền tảng; trang Kiến trúc: 6 lát cắt, mỗi lát cắt dẫn tới phần chi tiết; trang Nền tảng liên kết 2 trang mới. Form “Gọi lại cho tôi”: gửi rỗng báo lỗi, gửi tên + điện thoại → hiện mã yêu cầu; công cụ gợi ý gói: chưa đủ 4 câu không gợi ý, 201–1.000 người → Enterprise, không hiện giá, CTA mở form báo giá chọn sẵn gói; Tài liệu: link PDF ẩn tới khi gửi form, gửi xong tải được PDF (200, `%PDF`), đủ 4 PDF; trang So sánh VI/EN: bảng 10 dòng, product tour 6 ảnh giao diện thật, FAQ JSON-LD; CTA cuối bài trỏ phân hệ + demo + báo giá; ảnh OG riêng 1200×630 của bài trả 200; quản trị: lọc loại “Gọi lại”, huy hiệu ưu tiên, bộ lọc quá 24h, xuất CSV (ADMIN) có BOM + tiêu đề + lead vừa tạo; không lỗi trang | PASS |
 
 Kiểm tra bổ sung khi thêm 50 bài viết: điều hướng trong ứng dụng tới bài viết (thân bài tải theo chunk) và mở trực tiếp URL bài viết
 (hydrate sau khi tải thân bài) – nội dung + FAQ hiển thị, không lỗi/cảnh báo console. API `GET /api/articles` có 4 kiểm thử xUnit
@@ -71,6 +73,7 @@ Kiểm tra bổ sung khi thêm 50 bài viết: điều hướng trong ứng dụ
 Đợt 2 (thêm 50 bài, 12/2026): script SQL áp dụng 2 lần trên CSDL dev → 206 dòng, tất cả đã xuất bản; `GET /api/articles/vi/<slug>` trả bài mới kèm đường dẫn ảnh minh họa.
 
 Lỗi đã phát hiện và sửa trong quá trình kiểm thử (test chạy lại sau khi sửa):
+- Đợt Quản lý công việc: lần chạy đầu 366/367 – kiểm tra mới lấy nhầm nút “Đăng ký tư vấn” ở header thay vì nút trong trang (lỗi của bộ chọn trong test, không phải của trang). Sửa bộ chọn về nút trong `<main>`, chạy lại toàn bộ: 367/367.
 - Sau khi migration chạy, mức cô lập SERIALIZABLE của migrator “rò” sang kết nối trong pool → worker gửi email lỗi `READPAST` (SQL 650).
   Đã đặt lại READ COMMITTED sau migration và trong truy vấn outbox.
 - axe: tương phản màu chữ cam nhỏ (4,07–4,49:1) → đổi tông chữ `accent-700` thành #9A4F00 (màu thương hiệu #FF8A00 giữ nguyên cho nút/nền).

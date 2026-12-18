@@ -47,7 +47,7 @@ export const pricing = {
         { text: 'Quản lý vật tư cơ bản: danh mục, nhập – xuất kho' },
         { text: 'Báo cáo tổng hợp' },
         { text: 'Dashboard quản trị cơ bản' },
-        { text: 'Quản lý công việc dự án', note: 'roadmap' },
+        { text: 'Quản lý công việc dự án: giao việc, Kanban, checklist, Gantt' },
       ],
       cta: 'Đăng ký tư vấn',
     },

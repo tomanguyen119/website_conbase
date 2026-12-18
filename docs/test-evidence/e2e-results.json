@@ -1,6 +1,6 @@
 {
   "base": "http://localhost:4173",
-  "at": "2026-12-18T10:42:45.410Z",
+  "at": "2026-12-18T11:26:51.636Z",
   "browser": "Chromium (Playwright)",
   "results": [
     {
@@ -66,6 +66,18 @@
     {
       "suite": "pages",
       "name": "/en/solutions/project-management",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/vi/giai-phap/quan-ly-cong-viec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/solutions/task-management",
       "ok": true,
       "detail": ""
     },
@@ -270,6 +282,30 @@
     {
       "suite": "pages",
       "name": "/en/platform",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/vi/nen-tang/bao-mat-he-thong",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/platform/security",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/vi/nen-tang/kien-truc-cong-nghe",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/platform/technology-architecture",
       "ok": true,
       "detail": ""
     },
@@ -1631,13 +1667,13 @@
     },
     {
       "suite": "links",
-      "name": "534 unique internal links return 200",
+      "name": "548 unique internal links return 200",
       "ok": true,
       "detail": ""
     },
     {
       "suite": "images",
-      "name": "53 screenshots (+800w variants) served as WebP",
+      "name": "59 screenshots (+800w variants) served as WebP",
       "ok": true,
       "detail": ""
     },
@@ -1705,7 +1741,7 @@
       "suite": "form",
       "name": "consultation submitted → thank-you page with lead code",
       "ok": true,
-      "detail": "LD-2026-000122"
+      "detail": "LD-2026-000134"
     },
     {
       "suite": "form",
@@ -1717,7 +1753,7 @@
       "suite": "form",
       "name": "demo booking (EN) submitted",
       "ok": true,
-      "detail": "LD-2026-000123"
+      "detail": "LD-2026-000135"
     },
     {
       "suite": "pricing",
@@ -1747,7 +1783,7 @@
       "suite": "pricing",
       "name": "quote submitted → thank-you message for quote requests",
       "ok": true,
-      "detail": "LD-2026-000124"
+      "detail": "LD-2026-000136"
     },
     {
       "suite": "pricing",
@@ -1777,7 +1813,7 @@
       "suite": "pricing",
       "name": "quote lead stored with package, legal entities and source \"Pricing Page\"",
       "ok": true,
-      "detail": "LD-2026-000124 · Báo giá E2E Kiểm thử 1797590472182 Báo giá Trạng thái Mới Đã liên hệ Đủ điều kiện Đã hẹn demo Đã gửi đề xuất Đàm phán Thành công Thất bại Người phụ trách — Chưa giao — Administrator Loại yêu cầu Báo giá Điểm ưu tiên 80/100 (Ưu tiên cao) Gói quan tâm ENTERPRISE Số pháp nhân 2-3 Nguồn lead Pricing Page Doanh nghiệp Tổng công ty Demo E2E Chức vụ Giám đốc tài chính Điện thoại 0901 234"
+      "detail": "LD-2026-000136 · Báo giá E2E Kiểm thử 1797593100189 Báo giá Trạng thái Mới Đã liên hệ Đủ điều kiện Đã hẹn demo Đã gửi đề xuất Đàm phán Thành công Thất bại Người phụ trách — Chưa giao — Administrator Loại yêu cầu Báo giá Điểm ưu tiên 80/100 (Ưu tiên cao) Gói quan tâm ENTERPRISE Số pháp nhân 2-3 Nguồn lead Pricing Page Doanh nghiệp Tổng công ty Demo E2E Chức vụ Giám đốc tài chính Điện thoại 0901 234"
     },
     {
       "suite": "security",
@@ -1795,7 +1831,7 @@
       "suite": "growth",
       "name": "callback: name + phone submitted → request code shown inline",
       "ok": true,
-      "detail": "LD-2026-000125"
+      "detail": "LD-2026-000137"
     },
     {
       "suite": "growth",
@@ -1853,6 +1889,36 @@
     },
     {
       "suite": "growth",
+      "name": "work module page: 6 real screenshots load, roadmap items labelled, consult link carries WORK",
+      "ok": true,
+      "detail": "6 shots, 2 badges, /vi/dang-ky-tu-van?module=WORK"
+    },
+    {
+      "suite": "growth",
+      "name": "project page no longer says the internal Gantt is missing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "growth",
+      "name": "security page: 8 layers, FAQ JSON-LD, breadcrumb under platform",
+      "ok": true,
+      "detail": "8 layers; Trang chủ > Nền tảng ConBase > Bảo mật hệ thống"
+    },
+    {
+      "suite": "growth",
+      "name": "architecture page: 6 technology slices, each links to its detail",
+      "ok": true,
+      "detail": "6 slices, #slice-client"
+    },
+    {
+      "suite": "growth",
+      "name": "platform page links to security and architecture pages",
+      "ok": true,
+      "detail": "/vi/nen-tang/bao-mat-he-thong /vi/nen-tang/kien-truc-cong-nghe"
+    },
+    {
+      "suite": "growth",
       "name": "no page errors on the new features",
       "ok": true,
       "detail": ""
@@ -1877,7 +1943,7 @@
     },
     {
       "suite": "responsive",
-      "name": "360×780: no horizontal overflow on 11 pages",
+      "name": "360×780: no horizontal overflow on 14 pages",
       "ok": true,
       "detail": ""
     },
@@ -1889,7 +1955,7 @@
     },
     {
       "suite": "responsive",
-      "name": "390×844: no horizontal overflow on 11 pages",
+      "name": "390×844: no horizontal overflow on 14 pages",
       "ok": true,
       "detail": ""
     },
@@ -1901,7 +1967,7 @@
     },
     {
       "suite": "responsive",
-      "name": "768×1024: no horizontal overflow on 11 pages",
+      "name": "768×1024: no horizontal overflow on 14 pages",
       "ok": true,
       "detail": ""
     },
@@ -1913,19 +1979,19 @@
     },
     {
       "suite": "responsive",
-      "name": "1024×768: no horizontal overflow on 11 pages",
+      "name": "1024×768: no horizontal overflow on 14 pages",
       "ok": true,
       "detail": ""
     },
     {
       "suite": "responsive",
-      "name": "1440×900: no horizontal overflow on 11 pages",
+      "name": "1440×900: no horizontal overflow on 14 pages",
       "ok": true,
       "detail": ""
     },
     {
       "suite": "responsive",
-      "name": "1920×1080: no horizontal overflow on 11 pages",
+      "name": "1920×1080: no horizontal overflow on 14 pages",
       "ok": true,
       "detail": ""
     },
@@ -2033,6 +2099,42 @@
     },
     {
       "suite": "a11y",
+      "name": "/vi/giai-phap/quan-ly-cong-viec: no serious/critical WCAG violations",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "a11y",
+      "name": "/en/solutions/task-management: no serious/critical WCAG violations",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "a11y",
+      "name": "/vi/nen-tang/bao-mat-he-thong: no serious/critical WCAG violations",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "a11y",
+      "name": "/en/platform/security: no serious/critical WCAG violations",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "a11y",
+      "name": "/vi/nen-tang/kien-truc-cong-nghe: no serious/critical WCAG violations",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "a11y",
+      "name": "/en/platform/technology-architecture: no serious/critical WCAG violations",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "a11y",
       "name": "first Tab focuses the skip link",
       "ok": true,
       "detail": ""
@@ -2045,21 +2147,21 @@
     },
     {
       "suite": "performance",
-      "name": "/vi (Slow 4G-ish, 4× CPU): LCP 360 ms, FCP 360 ms, CLS 0",
+      "name": "/vi (Slow 4G-ish, 4× CPU): LCP 312 ms, FCP 312 ms, CLS 0",
       "ok": true,
-      "detail": "~395 KB"
+      "detail": "~408 KB"
     },
     {
       "suite": "performance",
-      "name": "/en/solutions/cost-management (Slow 4G-ish, 4× CPU): LCP 292 ms, FCP 292 ms, CLS 0",
+      "name": "/en/solutions/cost-management (Slow 4G-ish, 4× CPU): LCP 316 ms, FCP 316 ms, CLS 0",
       "ok": true,
-      "detail": "~294 KB"
+      "detail": "~306 KB"
     },
     {
       "suite": "performance",
-      "name": "/vi/kien-thuc/erp-xay-dung-la-gi (Slow 4G-ish, 4× CPU): LCP 2136 ms, FCP 356 ms, CLS 0",
+      "name": "/vi/kien-thuc/erp-xay-dung-la-gi (Slow 4G-ish, 4× CPU): LCP 2156 ms, FCP 268 ms, CLS 0",
       "ok": true,
-      "detail": "~418 KB"
+      "detail": "~431 KB"
     },
     {
       "suite": "security",
@@ -2075,13 +2177,13 @@
     },
     {
       "suite": "seo",
-      "name": "sitemap.xml lists 268 URLs with hreflang alternates",
+      "name": "sitemap.xml lists 274 URLs with hreflang alternates",
       "ok": true,
       "detail": ""
     },
     {
       "suite": "security",
-      "name": "no secrets / connection strings in 384 built files",
+      "name": "no secrets / connection strings in 390 built files",
       "ok": true,
       "detail": ""
     },

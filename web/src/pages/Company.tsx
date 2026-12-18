@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Check, Cpu, Eye, Target, UserRound } from 'lucide-react';
+import { ArrowRight, Check, Cpu, Eye, Layers, ShieldCheck, Target, UserRound } from 'lucide-react';
 import type { PageDef } from '../i18n/routes';
 import { useLocale } from '../i18n/context';
 import { trailFor } from '../seo/head';
@@ -10,7 +10,7 @@ import { ShotFrame, useLightbox } from '../components/Shot';
 import { CtaBand } from '../components/CtaBand';
 
 export function Platform({ page }: { page: PageDef }) {
-  const { c, locale } = useLocale();
+  const { c, locale, path } = useLocale();
   const p = c.pages.platform;
   const lb = useLightbox(['executive360']);
   return (
@@ -20,6 +20,16 @@ export function Platform({ page }: { page: PageDef }) {
       <Section labelledBy="h-pillars">
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {p.pillars.map(x => <li key={x.title} className="rounded-2xl border border-slate-200 p-6"><h2 className="font-display text-lg font-bold text-ink">{x.title}</h2><p className="mt-2 text-[15px] leading-relaxed text-ink-muted">{x.text}</p></li>)}
+        </ul>
+        <ul className="mt-8 grid gap-5 md:grid-cols-2" data-testid="platform-deep-links">
+          {([['security', c.security, ShieldCheck], ['architecture', c.architecture, Layers]] as const).map(([id, x, Icon]) => (
+            <li key={id}>
+              <Link to={path(id)} className="flex h-full items-start gap-4 rounded-2xl bg-navy p-6 text-white transition hover:-translate-y-0.5">
+                <Icon className="h-8 w-8 shrink-0 text-accent" aria-hidden="true" />
+                <span><span className="block font-display text-lg font-bold">{x.eyebrow}</span><span className="mt-1 block text-[15px] leading-relaxed text-white/80">{x.metaDescription}</span><span className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-accent">{c.ui.cta.details}<ArrowRight className="h-4 w-4" aria-hidden="true" /></span></span>
+              </Link>
+            </li>
+          ))}
         </ul>
       </Section>
       <Section tone="canvas" labelledBy="h-ext">

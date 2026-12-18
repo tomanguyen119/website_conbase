@@ -331,6 +331,31 @@ await run('growth', async () => {
   const ogRes = await page.request.get(BASE + og.replace(SITE, ''));
   const ogW = await page.locator('meta[property="og:image:width"]').getAttribute('content');
   record('growth', 'article: own 1200×630 OG image is served', /\/images\/og\/.+-vi\.jpg$/.test(og) && ogRes.status() === 200 && ogW === '1200', og);
+  // work management module page: real screenshots (all load), honest roadmap badges, form module code
+  await page.goto(BASE + '/vi/giai-phap/quan-ly-cong-viec', { waitUntil: 'networkidle' });
+  for (const img of await page.locator('img[src*="/images/product/work/"]').all()) await img.scrollIntoViewIfNeeded();
+  await page.waitForLoadState('networkidle');
+  const workImgs = await page.locator('img[src*="/images/product/work/"]').evaluateAll(imgs => imgs.filter(i => i.complete && i.naturalWidth > 0).length);
+  const roadmapBadges = await page.getByText('Lộ trình phát triển').count();
+  const consultHref = await page.locator('main a[href*="module="]').first().getAttribute('href');
+  record('growth', 'work module page: 6 real screenshots load, roadmap items labelled, consult link carries WORK', workImgs >= 6 && roadmapBadges >= 2 && consultHref.endsWith('module=WORK'), `${workImgs} shots, ${roadmapBadges} badges, ${consultHref}`);
+  await page.goto(BASE + '/vi/giai-phap/quan-ly-du-an', { waitUntil: 'networkidle' });
+  const projText = await page.locator('main').innerText();
+  record('growth', 'project page no longer says the internal Gantt is missing', !projText.includes('chưa có trình lập lịch Gantt') && projText.includes('Gantt công việc'));
+  // security + architecture pages
+  await page.goto(BASE + '/vi/nen-tang/bao-mat-he-thong', { waitUntil: 'networkidle' });
+  const layers = await page.locator('[data-testid=security-layers] > li').count();
+  const secLd = await page.locator('script[type="application/ld+json"]').innerText();
+  const crumbs = await page.locator('nav[aria-label="Trang chủ"] li').allInnerTexts();
+  record('growth', 'security page: 8 layers, FAQ JSON-LD, breadcrumb under platform', layers === 8 && secLd.includes('FAQPage') && crumbs.some(t => t.includes('Nền tảng')), `${layers} layers; ${crumbs.join(' > ')}`);
+  await page.goto(BASE + '/en/platform/technology-architecture', { waitUntil: 'networkidle' });
+  const slices = await page.locator('[data-testid=tech-slice]').count();
+  await page.locator('[data-testid=tech-slice]').first().click();
+  const hash = await page.evaluate(() => location.hash);
+  record('growth', 'architecture page: 6 technology slices, each links to its detail', slices === 6 && hash === '#slice-client', `${slices} slices, ${hash}`);
+  await page.goto(BASE + '/vi/nen-tang', { waitUntil: 'networkidle' });
+  const deep = await page.locator('[data-testid=platform-deep-links] a').evaluateAll(as => as.map(a => a.getAttribute('href')));
+  record('growth', 'platform page links to security and architecture pages', deep.includes('/vi/nen-tang/bao-mat-he-thong') && deep.includes('/vi/nen-tang/kien-truc-cong-nghe'), deep.join(' '));
   record('growth', 'no page errors on the new features', errors.length === 0, errors.join(' | '));
 
   // admin: filters, priority, overdue, CSV
@@ -354,7 +379,7 @@ await run('growth', async () => {
 
 // 4. Responsive: no horizontal overflow, mobile menu & CTA bar.
 await run('responsive', async () => {
-  const pagesToCheck = ['/vi', '/en/solutions/estimation', '/vi/nganh-nghe/tong-thau-xay-dung', '/vi/dang-ky-tu-van', '/en/insights/construction-cost-control-wbs-cbs', '/vi/gioi-thieu', '/vi/bang-gia', '/en/pricing', '/vi/bang-gia/nhan-bao-gia', '/vi/so-sanh/conbase-va-excel', '/en/resources'];
+  const pagesToCheck = ['/vi', '/en/solutions/estimation', '/vi/nganh-nghe/tong-thau-xay-dung', '/vi/dang-ky-tu-van', '/en/insights/construction-cost-control-wbs-cbs', '/vi/gioi-thieu', '/vi/bang-gia', '/en/pricing', '/vi/bang-gia/nhan-bao-gia', '/vi/so-sanh/conbase-va-excel', '/en/resources', '/vi/giai-phap/quan-ly-cong-viec', '/vi/nen-tang/bao-mat-he-thong', '/en/platform/technology-architecture'];
   for (const [w, h] of [[360, 780], [390, 844], [768, 1024], [1024, 768], [1440, 900], [1920, 1080]]) {
     const ctx = await browser.newContext({ viewport: { width: w, height: h } });
     const page = await ctx.newPage();
@@ -383,7 +408,7 @@ await run('responsive', async () => {
 await run('a11y', async () => {
   const a11yCtx = await browser.newContext();
   const page = await a11yCtx.newPage();
-  for (const p of ['/vi', '/en', '/vi/giai-phap/quan-ly-chi-phi', '/en/industries/mep-contractors', '/vi/dang-ky-tu-van', '/en/book-a-demo', '/vi/kien-thuc/chuan-hoa-du-toan-dinh-muc-don-gia', '/en/about', '/vi/chinh-sach-bao-mat', '/en/insights', '/vi/bang-gia', '/en/pricing', '/vi/bang-gia/nhan-bao-gia', '/vi/so-sanh/conbase-va-excel', '/en/compare/conbase-vs-spreadsheets', '/vi/tai-lieu', '/en/resources']) {
+  for (const p of ['/vi', '/en', '/vi/giai-phap/quan-ly-chi-phi', '/en/industries/mep-contractors', '/vi/dang-ky-tu-van', '/en/book-a-demo', '/vi/kien-thuc/chuan-hoa-du-toan-dinh-muc-don-gia', '/en/about', '/vi/chinh-sach-bao-mat', '/en/insights', '/vi/bang-gia', '/en/pricing', '/vi/bang-gia/nhan-bao-gia', '/vi/so-sanh/conbase-va-excel', '/en/compare/conbase-vs-spreadsheets', '/vi/tai-lieu', '/en/resources', '/vi/giai-phap/quan-ly-cong-viec', '/en/solutions/task-management', '/vi/nen-tang/bao-mat-he-thong', '/en/platform/security', '/vi/nen-tang/kien-truc-cong-nghe', '/en/platform/technology-architecture']) {
     await page.goto(BASE + p, { waitUntil: 'networkidle' });
     const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
     const serious = r.violations.filter(v => v.impact === 'serious' || v.impact === 'critical');

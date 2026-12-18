@@ -9,8 +9,8 @@ export const pages = {
     heroLead: 'Kết nối toàn bộ hoạt động từ đấu thầu, dự toán, thi công, mua hàng, quản trị chi phí đến tài chính và quyết toán. Giúp doanh nghiệp kiểm soát dự án, tối ưu nguồn lực và nâng cao hiệu quả kinh doanh.',
     heroNote: 'Ảnh chụp từ hệ thống ConBase thực tế, dữ liệu demo.',
     proof: [
-      { value: '11', label: 'phân hệ nghiệp vụ trên một CSDL' },
-      { value: '349', label: 'bảng dữ liệu, một mô hình thống nhất' },
+      { value: '12', label: 'phân hệ nghiệp vụ trên một CSDL' },
+      { value: '358', label: 'bảng dữ liệu, một mô hình thống nhất' },
       { value: '3 trục', label: 'WBS × CBS × Ngân sách – Thực tế – Dự báo' },
       { value: '1.500+', label: 'kiểm thử tự động mỗi lần phát hành' },
     ],
@@ -67,10 +67,10 @@ export const pages = {
   },
 
   solutionsIndex: {
-    metaTitle: 'Giải pháp ERP xây dựng – 11 phân hệ quản trị | ConBase',
-    metaDescription: 'Khám phá 11 phân hệ ConBase: đấu thầu, dự toán, quản lý dự án, thi công, mua hàng, vật tư – kho, hợp đồng, quản lý chi phí, tài chính, báo cáo và AI cho doanh nghiệp xây dựng.',
+    metaTitle: 'Giải pháp ERP xây dựng – 12 phân hệ quản trị | ConBase',
+    metaDescription: 'Khám phá 12 phân hệ ConBase: đấu thầu, dự toán, quản lý dự án, quản lý công việc, thi công, mua hàng, vật tư – kho, hợp đồng, quản lý chi phí, tài chính, báo cáo và AI cho doanh nghiệp xây dựng.',
     eyebrow: 'Giải pháp',
-    title: 'Một nền tảng – mười một phân hệ kết nối',
+    title: 'Một nền tảng – mười hai phân hệ kết nối',
     lead: 'Triển khai từng phân hệ theo nhu cầu, mở rộng dần mà không phải chuyển đổi dữ liệu: tất cả dùng chung một mô hình dữ liệu.',
   },
 
@@ -89,7 +89,7 @@ export const pages = {
     title: 'Nền tảng doanh nghiệp được thiết kế cho dữ liệu xây dựng',
     lead: 'ConBase được xây dựng trên ASP.NET Core và SQL Server với một mô hình dữ liệu thống nhất, kiểm thử tự động ở mọi tầng và các nguyên tắc bảo mật doanh nghiệp.',
     pillars: [
-      { title: 'Một mô hình dữ liệu', text: '349 bảng sinh từ một mô hình duy nhất, khóa ngoại và ràng buộc chống trùng ở cơ sở dữ liệu. Dự án là trung tâm.' },
+      { title: 'Một mô hình dữ liệu', text: '358 bảng sinh từ một mô hình duy nhất, khóa ngoại và ràng buộc chống trùng ở cơ sở dữ liệu. Dự án là trung tâm.' },
       { title: 'Phân quyền nhiều lớp', text: 'Vai trò, quyền chi tiết, phạm vi dữ liệu theo công ty / chi nhánh / dự án, kiểm tra ở máy chủ cho mọi API.' },
       { title: 'Đăng nhập an toàn', text: 'Xác thực đa yếu tố (TOTP, OTP e-mail), passkey, đăng nhập bằng mã QR, chính sách mật khẩu và phiên.' },
       { title: 'Kiểm toán đầy đủ', text: 'Nhật ký hệ thống ghi trước / sau cho thao tác quan trọng; giám sát bảo mật và quản lý sự cố.' },
@@ -106,7 +106,7 @@ export const pages = {
       { title: 'Giao diện di động', text: 'Thích ứng điện thoại, máy tính bảng; điều hướng riêng cho di động; báo vấn đề hiện trường khi mất mạng.' },
     ] as Benefit[],
     techTitle: 'Công nghệ',
-    tech: ['ASP.NET Core 8 Web API, Dapper, SQL tham số hóa', 'SQL Server 2019+', 'React 18 + TypeScript + Tailwind CSS', 'Triển khai Windows Server + IIS hoặc hạ tầng tương đương', 'Migration có kịch bản rollback cho từng phiên bản'],
+    tech: ['ASP.NET Core 8 Web API, Clean Architecture, Dapper, SQL tham số hóa', 'SQL Server 2019+: 358 bảng trong 27 schema', 'React 18 + TypeScript + Tailwind CSS, React Query, three.js / web-ifc cho BIM', 'Triển khai Windows Server + IIS hoặc hạ tầng tương đương', 'Migration đánh số V001–V085, 60 kịch bản rollback'],
     notes: ['Giao diện phần mềm hiện bằng tiếng Việt.', 'BIM nhận tệp IFC2x3 / IFC4, không nhận định dạng Revit gốc.', 'Báo cáo ESG là bản nháp nội bộ, không phải chứng nhận.'],
   },
 
@@ -182,7 +182,7 @@ export const pages = {
       legalEntities: [['1', '1 pháp nhân'], ['2-3', '2 – 3 pháp nhân'], ['4-10', '4 – 10 pháp nhân'], ['10+', 'Trên 10 pháp nhân']],
       contactTime: [['ANY', 'Bất kỳ lúc nào trong giờ hành chính'], ['MORNING', 'Buổi sáng (8:00 – 12:00)'], ['AFTERNOON', 'Buổi chiều (13:30 – 17:30)'], ['EVENING', 'Sau giờ hành chính']],
       modules: [
-        ['BIDDING', 'Đấu thầu'], ['ESTIMATION', 'Dự toán'], ['PROJECT', 'Quản lý dự án'], ['CONSTRUCTION', 'Thi công'], ['PROCUREMENT', 'Mua hàng'], ['MATERIALS', 'Vật tư và kho'],
+        ['BIDDING', 'Đấu thầu'], ['ESTIMATION', 'Dự toán'], ['PROJECT', 'Quản lý dự án'], ['WORK', 'Quản lý công việc'], ['CONSTRUCTION', 'Thi công'], ['PROCUREMENT', 'Mua hàng'], ['MATERIALS', 'Vật tư và kho'],
         ['CONTRACTS', 'Hợp đồng'], ['COST', 'Quản lý chi phí'], ['FINANCE', 'Tài chính'], ['REPORTING', 'Báo cáo'], ['AI', 'AI'],
       ],
     },

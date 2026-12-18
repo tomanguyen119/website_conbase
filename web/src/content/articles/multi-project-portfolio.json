@@ -200,7 +200,7 @@
       },
       {
         "type": "p",
-        "text": "Thiết bị được điều động, thu hồi và chuyển giữa các công trình với nhật ký sử dụng và chi phí; phân quyền theo dự án giúp mỗi giám đốc dự án thấy đúng phạm vi của mình trong khi ban giám đốc thấy toàn cảnh. Chức năng benchmark so sánh chỉ số giữa các dự án tương tự. ConBase hiện chưa có sổ đăng ký rủi ro chi tiết và chưa phải công cụ lập lịch nguồn lực dạng Gantt đầy đủ. Nếu muốn xem cách nhìn danh mục dự án trên dữ liệu mẫu, bạn có thể đăng ký buổi demo."
+        "text": "Thiết bị được điều động, thu hồi và chuyển giữa các công trình với nhật ký sử dụng và chi phí; phân quyền theo dự án giúp mỗi giám đốc dự án thấy đúng phạm vi của mình trong khi ban giám đốc thấy toàn cảnh. Chức năng benchmark so sánh chỉ số giữa các dự án tương tự. ConBase hiện chưa có sổ đăng ký rủi ro chi tiết; Gantt công việc được xem theo từng dự án, chưa có lịch tải công việc theo nhân sự hay điều phối nguồn lực giữa các dự án. Nếu muốn xem cách nhìn danh mục dự án trên dữ liệu mẫu, bạn có thể đăng ký buổi demo."
       }
     ],
     "faq": [
@@ -411,7 +411,7 @@
       },
       {
         "type": "p",
-        "text": "Equipment can be assigned, returned and transferred between sites with usage logs and costs; project-based permissions let each project director see their own scope while the board sees the full picture. The benchmark function compares metrics across similar projects. ConBase does not yet have a detailed risk register and is not a full Gantt-style resource scheduling tool. If you would like to see a portfolio view on sample data, you can request a demo."
+        "text": "Equipment can be assigned, returned and transferred between sites with usage logs and costs; project-based permissions let each project director see their own scope while the board sees the full picture. The benchmark function compares metrics across similar projects. ConBase does not yet have a detailed risk register; the task Gantt is viewed per project, and there is no workload view per person or cross-project resource levelling yet. If you would like to see a portfolio view on sample data, you can request a demo."
       }
     ],
     "faq": [
@@ -432,5 +432,6 @@
         "a": "First a shared cost code set, WBS templates by project type and one method for measuring progress and forecasting cost at completion, so projects can be compared."
       }
     ]
-  }
+  },
+  "updated": "2026-12-18"
 }

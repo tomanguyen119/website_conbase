@@ -192,7 +192,7 @@
       },
       {
         "type": "p",
-        "text": "ConBase hiện chưa có trình lập tiến độ Gantt đầy đủ trên màn hình nội bộ; phụ thuộc công việc và đường găng được thể hiện trong mô-đun BIM 4D. Nếu bạn muốn xem quy trình xác nhận tiến độ trên dữ liệu mẫu, có thể đăng ký buổi demo hoặc tư vấn với đội ngũ ConBase."
+        "text": "Gantt công việc trong phân hệ Quản lý công việc giúp điều hành đầu việc với phụ thuộc và đường găng, nhưng % hoàn thành công việc không ghi đè tiến độ khối lượng – tiến độ dự án vẫn chỉ tính từ báo cáo đã xác nhận. Nếu bạn muốn xem quy trình xác nhận tiến độ trên dữ liệu mẫu, có thể đăng ký buổi demo hoặc tư vấn với đội ngũ ConBase."
       }
     ],
     "faq": [
@@ -395,7 +395,7 @@
       },
       {
         "type": "p",
-        "text": "ConBase does not currently offer a full Gantt scheduler in its internal screens; task dependencies and the critical path are shown in the BIM 4D module. If you would like to see the progress verification workflow on sample data, you can request a demo or consultation with the ConBase team."
+        "text": "The task Gantt in the Task Management module helps manage work items with dependencies and the critical path, but task % complete never overwrites quantity progress – project progress is still computed only from verified reports. If you would like to see the progress verification workflow on sample data, you can request a demo or consultation with the ConBase team."
       }
     ],
     "faq": [
@@ -416,5 +416,6 @@
         "a": "Not necessarily. Internal quantities serve progress management, while accepted quantities are the basis for payment; track both and explain the differences."
       }
     ]
-  }
+  },
+  "updated": "2026-12-18"
 }

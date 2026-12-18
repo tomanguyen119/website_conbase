@@ -115,4 +115,10 @@ export const shotText: Record<ShotId, { alt: string; caption: string }> = {
   aiAssistant: { alt: 'Trợ lý AI của ConBase', caption: 'Trợ lý AI – trả lời bằng dữ liệu người hỏi được xem; cần cấu hình nhà cung cấp AI.' },
   mobileDashboard: { alt: 'ConBase trên điện thoại: bảng điều khiển', caption: 'Giao diện di động – bảng điều khiển.' },
   mobileField: { alt: 'ConBase trên điện thoại: hiện trường dự án', caption: 'Giao diện di động – hiện trường dự án.' },
+  workGantt: { alt: 'Biểu đồ Gantt công việc trong ConBase: thanh kế hoạch, thực tế, dự báo, phụ thuộc và so sánh phiên bản kế hoạch', caption: 'Gantt công việc – kế hoạch, thực tế, dự báo, liên kết phụ thuộc, đường hôm nay và so sánh với phiên bản kế hoạch đã lưu (dữ liệu mẫu demo).' },
+  workKanban: { alt: 'Bảng Kanban công việc theo trạng thái quy trình', caption: 'Kanban – công việc theo cột trạng thái, giới hạn WIP, có thao tác “Chuyển sang…” thay cho kéo thả (dữ liệu mẫu demo).' },
+  workList: { alt: 'Danh sách công việc có lọc và tìm theo mã', caption: 'Danh sách công việc – lọc theo dự án, trạng thái, người phụ trách, hạn; tìm theo mã CV (dữ liệu mẫu demo).' },
+  workTask: { alt: 'Hộp chi tiết công việc với danh sách kiểm tra', caption: 'Chi tiết công việc – tab Kiểm tra (checklist), việc con, thành viên, bình luận, tệp và lịch sử (dữ liệu mẫu demo).' },
+  workWorkflow: { alt: 'Cấu hình quy trình trạng thái công việc', caption: 'Quy trình – trạng thái, chuyển trạng thái được phép và giới hạn WIP do doanh nghiệp cấu hình.' },
+  mobileWork: { alt: 'ConBase trên điện thoại: bảng Kanban công việc', caption: 'Giao diện di động – Kanban công việc (dữ liệu mẫu demo).' },
 };

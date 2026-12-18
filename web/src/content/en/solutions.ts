@@ -1,7 +1,7 @@
 import type { SolutionKey } from '../../i18n/routes';
 import type { SolutionContent } from '../types';
 
-/** English content of the 11 modules. Same scope and statuses as the Vietnamese source (CONBASE_FEATURE_INVENTORY.md). */
+/** English content of the 12 modules. Same scope and statuses as the Vietnamese source (CONBASE_FEATURE_INVENTORY.md). */
 export const solutions: Record<SolutionKey, SolutionContent> = {
   bidding: {
     key: 'bidding', product: 'ConBase Business & Bidding', name: 'Business & Bidding',
@@ -151,12 +151,13 @@ export const solutions: Record<SolutionKey, SolutionContent> = {
         'Planned dates, baselines, non-cost-bearing items',
         'Progress reports with four-eyes verification; project progress rolls up from WBS leaves',
         'Contract-linked milestones, milestone confirmation with the client',
-        { text: 'Gantt chart: shown on the client portal and in the 4D model; no internal Gantt scheduling editor yet', status: 'partial' },
+        'Project tasks and a task Gantt chart with dependencies, critical path and plan versions (see the Task Management module)',
+        'Verified progress shown on the client portal and in the 4D model',
       ] },
       { title: 'Monitoring & reporting', items: [
         'Project 360: progress, cost & profit, cash flow, contracts, field',
         'Project risk assessment on 15 factors with published thresholds (rule-based)',
-        { text: 'Risk register and detailed project task management', status: 'roadmap' },
+        { text: 'Project risk register', status: 'roadmap' },
       ] },
     ],
     benefits: [
@@ -167,8 +168,82 @@ export const solutions: Record<SolutionKey, SolutionContent> = {
     ],
     flowTitle: 'Project lifecycle',
     flow: ['Create the project, assign client and team', 'Submit for activation', 'Build the WBS and baseline', 'Report and verify progress', 'Complete, settle and close'],
-    shots: ['wbsProgress', 'projects', 'projectOverview', 'project360'],
-    related: ['construction', 'cost', 'reporting'],
+    shots: ['wbsProgress', 'projects', 'projectOverview', 'project360', 'workGantt'],
+    related: ['work', 'construction', 'cost'],
+  },
+
+  work: {
+    key: 'work', product: 'ConBase Work', name: 'Task Management',
+    short: 'Project tasks, Kanban on your own workflow, sub-tasks, checklists, two-person approval, comments and a Gantt chart with dependencies, critical path and plan versions.',
+    metaTitle: 'Construction Project Task Management Software – Kanban, Gantt, Critical Path | ConBase',
+    metaDescription: 'ConBase Work: project tasks, Kanban on a company-defined status workflow, sub-tasks, checklists, two-person approval, @mentions, reminders and a Gantt chart with FS/SS/FF/SF dependencies, critical path and plan-version comparison.',
+    eyebrow: 'ConBase Work',
+    heroTitle: 'Assign, track and reschedule work directly on your project data.',
+    heroLead: 'Tasks live inside the project – same permissions, same data scope, same audit trail. Project teams work on a Kanban that follows your workflow; managers see a Gantt chart with dependencies, critical path, forecast and comparison with the approved plan.',
+    highlights: ['Kanban on a company-configured status workflow', 'Gantt: FS/SS/FF/SF dependencies, critical path, forecast', 'Assignees cannot approve their own work'],
+    groups: [
+      { title: 'Assign & track', items: [
+        'Project tasks with generated codes, assignee, priority, start and due dates, estimated hours and % complete',
+        'Sub-tasks up to 5 levels; a task cannot be completed while sub-tasks are still open',
+        'My work: counters for open, overdue, due today, this week and watching – click to filter',
+        'Task list: search by code or title, filter by status group, priority, overdue, tasks I am involved in',
+        'A Tasks tab inside the project record; optional link to a WBS item',
+      ] },
+      { title: 'Kanban & status workflow', items: [
+        'Each company configures its statuses (e.g. To do → In progress → Awaiting review → Done / Cancelled), allowed transitions and per-column WIP limits',
+        'Drag-and-drop Kanban plus a “Move to” selector for keyboard and phone users',
+        'Only the transitions the server allows for each person are offered',
+        'Statuses that have been used are retired, never deleted; every status must be reachable',
+      ] },
+      { title: 'Collaboration & control', items: [
+        'Task members: collaborators, watchers (read-only) and approvers',
+        'Tasks that require approval: the assignee cannot approve their own work; a different approver moves it to Done',
+        'Checklists, comments with @mentions, attachments checked against their real file type',
+        'Reminders at a set time and overdue notices – each notification is sent once, even when a request is retried after a network error',
+        'Two people editing at once: the later save is told about the conflict instead of overwriting the earlier one',
+        'Per-task change history and the system audit log',
+      ] },
+      { title: 'Task Gantt chart', items: [
+        'Planned bars (solid part = % complete), actual and forecast lines, a “Today” line; Day / Week / Month / Quarter / Year scales',
+        'FS, SS, FF and SF dependencies with positive or negative lag; circular dependencies are blocked; violated links are shown dashed red',
+        'Critical path (CPM) and float; text labels “Critical” / “Late” in addition to colour',
+        'Drag a bar to move it or its ends to change dates → preview the tasks that will shift with their dependencies → nothing is saved until you confirm',
+        'An “Edit dates” button as the keyboard alternative to dragging',
+        'Task milestones (diamonds) and the project’s contract milestones on the top row',
+        'Save plan versions and compare the current plan with an approved version',
+      ] },
+      { title: 'Reporting', items: [
+        'TASK data source in Report Studio: status, priority, assignee, due date, % complete, overdue flag – within the user’s data scope',
+        { text: 'Ready-made task dashboard templates', status: 'roadmap' },
+      ] },
+      { title: 'In development', status: 'roadmap', items: [
+        'Task calendar, workload per person (HrOnline data) and task timesheets',
+        'Working calendars and public holidays for the Gantt (it currently uses calendar days)',
+        'AI-drafted tasks (confirmed by a person)',
+        'Links from tasks to contracts, BOQ, purchasing and acceptance',
+      ] },
+    ],
+    benefits: [
+      { title: 'No more tasks lost in chat messages', text: 'Every task has an owner, a due date, a checklist and a history – and can be found again by its code.' },
+      { title: 'Controlled completion', text: 'Tasks that need approval go through a second person; assignees cannot mark their own work as done.' },
+      { title: 'See what drives the schedule', text: 'Critical path, forecast and plan comparison show which late task delays the whole project.' },
+      { title: 'The right people, the right scope', text: 'People outside the project scope cannot see its tasks – they cannot even tell that they exist.' },
+    ],
+    flowTitle: 'The life of a task',
+    flow: ['Create tasks, sub-tasks, milestones and dependencies', 'Save a plan version', 'Work on the Kanban, update % and checklists', 'The approver reviews and completes', 'Compare actuals with the approved plan'],
+    shots: ['workGantt', 'workKanban', 'workTask', 'workList', 'workWorkflow', 'mobileWork'],
+    notes: [
+      'The Gantt chart uses continuous calendar days; working calendars and public holidays are not supported yet. Up to 2,000 tasks per project are shown on the Gantt.',
+      'Microsoft Project or Primavera import / export is not supported.',
+      'Task % complete does not update the project’s quantity-based progress – project progress is still computed only from verified site reports.',
+      'The product interface is in Vietnamese. Screenshots come from the real ConBase system with demo sample data (fictitious projects and people).',
+    ],
+    related: ['project', 'construction', 'reporting'],
+    faq: [
+      { q: 'How is task management different from the WBS and project progress?', a: 'The WBS is the quantity and cost structure of the project, and project progress is computed only from verified site reports. Tasks are pieces of work assigned to specific people (optionally linked to a WBS item) for day-to-day management. Both share the project data, but task % complete never overwrites quantity progress.' },
+      { q: 'Does dragging a Gantt bar change data immediately?', a: 'No. The system first calculates which tasks will shift with their dependencies and shows them to you; nothing is saved until you confirm. If someone else has just changed the same task, you are told about the conflict instead of overwriting it.' },
+      { q: 'Can I import a plan from Microsoft Project?', a: 'Not yet. Tasks, dependencies and milestones are created directly in ConBase.' },
+    ],
   },
 
   construction: {

@@ -37,7 +37,7 @@ export const compare: CompareContent = {
     {
       topic: 'Progress',
       sheets: 'Self-reported quantities compiled by hand each week; hard to match against cost incurred.',
-      conbase: 'WBS progress entries verified by a second person before roll-up; plan vs actual. No full internal Gantt scheduler yet.',
+      conbase: 'WBS progress entries verified by a second person before roll-up; plan vs actual. Tasks have a Gantt chart with dependencies, critical path and plan-version comparison.',
     },
     {
       topic: 'Purchasing & stock',
@@ -131,7 +131,7 @@ export const compare: CompareContent = {
   limitsTitle: 'Being clear about ConBase’s scope',
   limits: [
     'The ConBase user interface is currently available in Vietnamese only.',
-    'There is no full internal Gantt scheduler yet; progress is tracked on the WBS with planned and actual dates and baselines.',
+    'The task Gantt uses calendar days (no working calendars or public holidays yet) and does not import or export Microsoft Project or Primavera files.',
     'No government norms or unit prices are preloaded: you import the officially published norm and price sets from Excel and verify them.',
     'Excel stays useful: copy and paste estimate data with Excel, import norms, budgets and WBS from Excel, and export reports to Excel.',
   ],

@@ -97,11 +97,12 @@ Khi có biểu tượng AI chính thức hoặc bản vector, đặt file vào t
 |---|---|
 | Nhãn giao diện, menu, nút | `web/src/content/{vi,en}/ui.ts` |
 | Trang chủ, giới thiệu, nền tảng, form, cảm ơn, kiến thức | `web/src/content/{vi,en}/pages.ts` |
-| 11 giải pháp (chức năng + trạng thái) | `web/src/content/{vi,en}/solutions.ts` – trạng thái phải khớp `CONBASE_FEATURE_INVENTORY.md` |
+| 12 giải pháp (chức năng + trạng thái) | `web/src/content/{vi,en}/solutions.ts` – trạng thái phải khớp `CONBASE_FEATURE_INVENTORY.md` |
 | 7 ngành | `web/src/content/{vi,en}/industries.ts` |
+| Bảo mật hệ thống, Kiến trúc công nghệ (lát cắt) | `web/src/content/{vi,en}/tech.ts` – số liệu (bảng, migration, quyền, kiểm thử) đếm lại từ mã nguồn ERP khi cập nhật; không nêu chứng nhận chưa có |
 | Bài viết (Trung tâm kiến thức) | `web/src/content/articles/<key>.json` – xem §6 |
 | Chính sách bảo mật | `web/src/content/{vi,en}/legal.ts`; khi đổi nội dung, tăng `consentVersion` trong `web/src/config/site.ts` |
-| Ảnh sản phẩm | chạy lại `npm run screenshots` (xem script) – chỉ chụp từ ConBase thật |
+| Ảnh sản phẩm | chạy lại `npm run screenshots` (xem script) – chỉ chụp từ ConBase thật. Ảnh Quản lý công việc (`images/product/work/`) cần dữ liệu demo: `ERP_PASS=… node scripts/demo-data/seed-work-demo.mjs`, rồi `backdate-work-demo.sql` **chỉ trên CSDL demo** |
 
 ## 6. Bài viết – Trung tâm kiến thức
 

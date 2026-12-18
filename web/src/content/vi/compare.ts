@@ -35,7 +35,7 @@ export const compare = {
     {
       topic: 'Tiến độ',
       sheets: 'Khối lượng tự khai, tổng hợp tay cuối tuần; khó đối chiếu với chi phí đã phát sinh.',
-      conbase: 'Báo cáo tiến độ theo WBS do người thứ hai xác nhận rồi mới cộng dồn; so kế hoạch với thực tế. Chưa có Gantt nội bộ đầy đủ.',
+      conbase: 'Báo cáo tiến độ theo WBS do người thứ hai xác nhận rồi mới cộng dồn; so kế hoạch với thực tế. Công việc có Gantt với phụ thuộc, đường găng và so sánh phiên bản kế hoạch.',
     },
     {
       topic: 'Mua hàng & kho',
@@ -129,7 +129,7 @@ export const compare = {
   limitsTitle: 'Nói rõ phạm vi của ConBase',
   limits: [
     'Giao diện ConBase hiện chỉ có tiếng Việt.',
-    'Chưa có công cụ lập tiến độ Gantt nội bộ đầy đủ; tiến độ được theo dõi theo WBS với ngày kế hoạch, thực tế và baseline.',
+    'Gantt công việc tính theo ngày lịch (chưa có lịch làm việc, ngày nghỉ lễ) và chưa nhập / xuất tệp Microsoft Project hoặc Primavera.',
     'Không cài sẵn định mức, đơn giá Nhà nước: doanh nghiệp nhập các bộ định mức, bảng giá đã công bố từ file Excel và tự kiểm tra.',
     'Excel vẫn có chỗ đứng: dán dữ liệu dự toán qua lại với Excel, nhập định mức, ngân sách, WBS từ Excel và xuất báo cáo ra Excel.',
   ],

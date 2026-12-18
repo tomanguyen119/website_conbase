@@ -7,7 +7,8 @@ import { legal } from './legal';
 import { pricing } from './pricing';
 import { compare } from './compare';
 import { resources } from './resources';
+import { security, architecture } from './tech';
 
 /** All VI texts: one lazily loaded chunk in the browser (see content/index.ts). */
-const bundle = { ui, shots: shotText, pages, solutions, industries, articles, legal, pricing, compare, resources };
+const bundle = { ui, shots: shotText, pages, solutions, industries, articles, legal, pricing, compare, resources, security, architecture };
 export default bundle;

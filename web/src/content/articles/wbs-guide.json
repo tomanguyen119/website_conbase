@@ -199,7 +199,7 @@
       },
       {
         "type": "p",
-        "text": "Lưu ý ConBase hiện chưa phải công cụ lập tiến độ dạng Gantt đầy đủ như các phần mềm lập kế hoạch chuyên dụng; phụ thuộc công việc và đường găng được thể hiện trong mô-đun BIM 4D. Nếu bạn muốn thử dựng WBS cho một công trình mẫu, có thể đăng ký buổi demo hoặc tư vấn với đội ngũ ConBase."
+        "text": "Lưu ý ConBase không thay thế phần mềm lập kế hoạch chuyên dụng: WBS quản lý khối lượng, chi phí và tiến độ đã xác nhận, còn đầu việc có biểu đồ Gantt với phụ thuộc, đường găng và phiên bản kế hoạch trong phân hệ Quản lý công việc (theo ngày lịch, chưa có lịch nghỉ lễ). Nếu bạn muốn thử dựng WBS cho một công trình mẫu, có thể đăng ký buổi demo hoặc tư vấn với đội ngũ ConBase."
       }
     ],
     "faq": [
@@ -409,7 +409,7 @@
       },
       {
         "type": "p",
-        "text": "Note that ConBase is not currently a full Gantt scheduling tool like dedicated planning software; task dependencies and the critical path are shown in the BIM 4D module. If you would like to try building a WBS for a sample project, you can request a demo or consultation with the ConBase team."
+        "text": "Note that ConBase does not replace dedicated planning software: the WBS manages quantities, cost and verified progress, while tasks get a Gantt chart with dependencies, critical path and plan versions in the Task Management module (calendar days, no holiday calendars yet). If you would like to try building a WBS for a sample project, you can request a demo or consultation with the ConBase team."
       }
     ],
     "faq": [
@@ -430,5 +430,6 @@
         "a": "The estimate is a good starting point because it already has items and quantities, but it should be adjusted to reflect how the site actually builds and assigns work."
       }
     ]
-  }
+  },
+  "updated": "2026-12-18"
 }

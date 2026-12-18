@@ -3,7 +3,7 @@ import { articleRecords } from '../content/articles';
 export type Locale = 'vi' | 'en';
 export const locales: Locale[] = ['vi', 'en'];
 
-export const solutionKeys = ['bidding', 'estimation', 'project', 'construction', 'procurement', 'materials', 'contracts', 'cost', 'finance', 'reporting', 'ai'] as const;
+export const solutionKeys = ['bidding', 'estimation', 'project', 'work', 'construction', 'procurement', 'materials', 'contracts', 'cost', 'finance', 'reporting', 'ai'] as const;
 export type SolutionKey = (typeof solutionKeys)[number];
 export const industryKeys = ['general-contractor', 'contractor', 'building', 'industrial', 'infrastructure', 'mep', 'consulting'] as const;
 export type IndustryKey = (typeof industryKeys)[number];
@@ -13,12 +13,12 @@ export const articleKeys: ArticleKey[] = articleRecords.map(a => a.key);
 export const featuredArticleKeys: ArticleKey[] = ['construction-erp-guide', 'cost-control-wbs-cbs', 'estimating-library'];
 
 export type PageKind = 'home' | 'solutions' | 'solution' | 'industries' | 'industry' | 'platform' | 'about' | 'consultation' | 'demo'
-  | 'thanks' | 'insights' | 'article' | 'privacy' | 'pricing' | 'quote' | 'compare' | 'resources';
+  | 'thanks' | 'insights' | 'article' | 'privacy' | 'pricing' | 'quote' | 'compare' | 'resources' | 'security' | 'architecture';
 
 export interface PageDef { id: string; kind: PageKind; param?: string; paths: Record<Locale, string>; noindex?: boolean }
 
 const solutionSlugs: Record<SolutionKey, [string, string]> = {
-  bidding: ['dau-thau', 'bidding'], estimation: ['du-toan', 'estimation'], project: ['quan-ly-du-an', 'project-management'],
+  bidding: ['dau-thau', 'bidding'], estimation: ['du-toan', 'estimation'], project: ['quan-ly-du-an', 'project-management'], work: ['quan-ly-cong-viec', 'task-management'],
   construction: ['thi-cong', 'construction'], procurement: ['mua-hang', 'procurement'], materials: ['vat-tu-kho', 'materials-warehouse'],
   contracts: ['quan-ly-hop-dong', 'contract-management'], cost: ['quan-ly-chi-phi', 'cost-management'], finance: ['tai-chinh', 'finance'],
   reporting: ['bao-cao', 'reporting'], ai: ['ai', 'ai'],
@@ -37,6 +37,8 @@ export const pages: PageDef[] = [
   { id: 'industries', kind: 'industries', paths: { vi: '/vi/nganh-nghe', en: '/en/industries' } },
   ...industryKeys.map(k => ({ id: `industry:${k}`, kind: 'industry' as const, param: k, paths: { vi: `/vi/nganh-nghe/${industrySlugs[k][0]}`, en: `/en/industries/${industrySlugs[k][1]}` } })),
   { id: 'platform', kind: 'platform', paths: { vi: '/vi/nen-tang', en: '/en/platform' } },
+  { id: 'security', kind: 'security', paths: { vi: '/vi/nen-tang/bao-mat-he-thong', en: '/en/platform/security' } },
+  { id: 'architecture', kind: 'architecture', paths: { vi: '/vi/nen-tang/kien-truc-cong-nghe', en: '/en/platform/technology-architecture' } },
   { id: 'pricing', kind: 'pricing', paths: { vi: '/vi/bang-gia', en: '/en/pricing' } },
   { id: 'quote', kind: 'quote', paths: { vi: '/vi/bang-gia/nhan-bao-gia', en: '/en/pricing/request-a-quote' } },
   { id: 'compare', kind: 'compare', paths: { vi: '/vi/so-sanh/conbase-va-excel', en: '/en/compare/conbase-vs-spreadsheets' } },

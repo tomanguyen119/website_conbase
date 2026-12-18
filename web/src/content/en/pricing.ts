@@ -44,7 +44,7 @@ export const pricing: PricingContent = {
         { text: 'Basic materials: catalogue, stock in and out' },
         { text: 'Summary reports' },
         { text: 'Basic management dashboard' },
-        { text: 'Project task management', note: 'roadmap' },
+        { text: 'Project task management: assignments, Kanban, checklists, Gantt' },
       ],
       cta: 'Request Consultation',
     },

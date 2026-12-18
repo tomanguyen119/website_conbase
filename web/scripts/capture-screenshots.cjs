@@ -6,6 +6,8 @@
  *
  * Requirements: Playwright (Chromium) and ImageMagick `convert` with WebP support.
  * Output: public/images/product/<module>/<name>.webp (1600 px wide) and <name>-800.webp (800 px wide).
+ * Work-management shots need scripts/demo-data/seed-work-demo.mjs (+ backdate-work-demo.sql) on project 35; task 10008 is the task it
+ * gives a checklist and comments (adjust the id to the one the seed prints).
  * Ids in the manifest (project 35, BOQ 155/156, …) are the DEMO database prepared by scripts/demo-data/seed-estimate-demo.mjs
  * on top of the ERP demo seed (database/demo/seed-demo-data.sql in the ERP repository). Adjust them for another demo database.
  */
@@ -76,13 +78,21 @@ const SHOTS = [
   ['reports', 'conbase-financial-statements', '/gl/statements'],
   ['ai', 'conbase-ai', '/ai/os'],
   ['ai', 'conbase-ai-assistant', '/ai'],
+  ['work', 'conbase-work-gantt', '/work-management?view=gantt&project=35', { action: 'gantt-baseline' }],
+  ['work', 'conbase-work-kanban', '/work-management?view=board&project=35'],
+  ['work', 'conbase-work-list', '/work-management?view=list', { action: 'list-search' }],
+  ['work', 'conbase-work-task', '/work-management?view=board&project=35&task=10008', { action: 'task-checklist' }],
+  ['work', 'conbase-work-workflow', '/work-management?view=settings'],
+  ['work', 'conbase-mobile-work', '/work-management?view=board&project=35', { mobile: true }],
   ['dashboard', 'conbase-mobile-dashboard', '/', { mobile: true }],
   ['construction', 'conbase-mobile-field', '/projects/35?tab=field', { mobile: true }],
 ];
 
 async function login(page) {
   await page.goto(`${WEB}/login`);
-  await page.getByLabel('Mã doanh nghiệp').fill(TENANT);
+  // Since ERP V083 each enterprise signs in on its own link (no enterprise-code field); older builds still ask for it.
+  const tenant = page.getByLabel('Mã doanh nghiệp');
+  if (await tenant.count()) await tenant.fill(TENANT);
   await page.getByLabel('Tên đăng nhập').fill(USER);
   await page.getByLabel(/^Mật khẩu\*?$/).fill(PASS);
   await page.getByRole('button', { name: 'Đăng nhập' }).click();
@@ -97,6 +107,19 @@ async function settle(page) {
 }
 
 async function runAction(page, action) {
+  if (action === 'gantt-baseline') {
+    // compare with the saved plan version (scripts/demo-data/seed-work-demo.mjs saves "Kế hoạch được duyệt")
+    await page.getByLabel('So sánh với phiên bản kế hoạch').selectOption({ index: 1 });
+    await page.waitForTimeout(1500);
+  }
+  if (action === 'list-search') {
+    await page.getByPlaceholder(/Tìm theo mã/).fill('CV-2026');
+    await page.waitForTimeout(1500);
+  }
+  if (action === 'task-checklist') {
+    await page.getByRole('dialog').getByRole('tab', { name: /Kiểm tra/ }).click();
+    await page.waitForTimeout(800);
+  }
   if (action === 'analysis') {
     const grid = page.getByRole('grid');
     await grid.waitFor();

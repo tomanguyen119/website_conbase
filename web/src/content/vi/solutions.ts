@@ -2,7 +2,7 @@ import type { SolutionKey } from '../../i18n/routes';
 import type { SolutionContent } from '../types';
 
 /**
- * Nội dung 11 phân hệ. Mọi chức năng và trạng thái được đối chiếu với CONBASE_FEATURE_INVENTORY.md
+ * Nội dung 12 phân hệ. Mọi chức năng và trạng thái được đối chiếu với CONBASE_FEATURE_INVENTORY.md
  * (rà soát mã nguồn ConBase). Không thêm chức năng chưa có; chức năng một phần / lộ trình phải gắn trạng thái.
  */
 export const solutions: Record<SolutionKey, SolutionContent> = {
@@ -154,12 +154,13 @@ export const solutions: Record<SolutionKey, SolutionContent> = {
         'Ngày kế hoạch, baseline, hạng mục không nhận chi phí',
         'Báo cáo tiến độ có xác nhận bốn mắt; tiến độ dự án tự tổng hợp từ các lá WBS',
         'Mốc quan trọng gắn hợp đồng, xác nhận mốc với chủ đầu tư',
-        { text: 'Biểu đồ Gantt: hiển thị trên cổng chủ đầu tư và mô hình 4D; chưa có trình lập lịch Gantt nội bộ', status: 'partial' },
+        'Giao việc theo dự án và biểu đồ Gantt công việc có phụ thuộc, đường găng, phiên bản kế hoạch (xem phân hệ Quản lý công việc)',
+        'Tiến độ đã xác nhận hiển thị trên cổng chủ đầu tư và mô hình 4D',
       ] },
       { title: 'Theo dõi & báo cáo', items: [
         'Tổng hợp 360 của dự án: tiến độ, chi phí & lợi nhuận, dòng tiền, hợp đồng, hiện trường',
         'Đánh giá rủi ro dự án theo 15 yếu tố có ngưỡng công khai (dựa trên quy tắc)',
-        { text: 'Sổ đăng ký rủi ro và giao việc dự án chi tiết', status: 'roadmap' },
+        { text: 'Sổ đăng ký rủi ro dự án', status: 'roadmap' },
       ] },
     ],
     benefits: [
@@ -170,8 +171,82 @@ export const solutions: Record<SolutionKey, SolutionContent> = {
     ],
     flowTitle: 'Vòng đời dự án',
     flow: ['Tạo dự án, gán chủ đầu tư và ban quản lý', 'Trình duyệt kích hoạt', 'Xây dựng WBS, baseline', 'Báo cáo & xác nhận tiến độ', 'Hoàn thành, quyết toán, đóng dự án'],
-    shots: ['wbsProgress', 'projects', 'projectOverview', 'project360'],
-    related: ['construction', 'cost', 'reporting'],
+    shots: ['wbsProgress', 'projects', 'projectOverview', 'project360', 'workGantt'],
+    related: ['work', 'construction', 'cost'],
+  },
+
+  work: {
+    key: 'work', product: 'ConBase Work', name: 'Quản lý công việc',
+    short: 'Giao việc theo dự án, Kanban theo quy trình riêng, việc con, checklist, duyệt hai người, bình luận và biểu đồ Gantt có phụ thuộc, đường găng, phiên bản kế hoạch.',
+    metaTitle: 'Phần mềm quản lý công việc dự án xây dựng – Kanban, Gantt, đường găng | ConBase',
+    metaDescription: 'ConBase Work: giao việc theo dự án, Kanban theo quy trình trạng thái của doanh nghiệp, việc con, checklist, duyệt hai người, bình luận @, nhắc hạn và Gantt có phụ thuộc FS/SS/FF/SF, đường găng, so sánh phiên bản kế hoạch.',
+    eyebrow: 'ConBase Work',
+    heroTitle: 'Giao việc, theo dõi và điều chỉnh tiến độ công việc ngay trên dữ liệu dự án.',
+    heroLead: 'Công việc nằm trong chính dự án – cùng phân quyền, cùng phạm vi dữ liệu, cùng nhật ký kiểm toán. Đội dự án làm việc trên Kanban theo quy trình của doanh nghiệp; ban quản lý xem Gantt với phụ thuộc, đường găng, dự báo và so sánh với kế hoạch đã duyệt.',
+    highlights: ['Kanban theo quy trình trạng thái do doanh nghiệp cấu hình', 'Gantt: phụ thuộc FS/SS/FF/SF, đường găng, dự báo', 'Người thực hiện không tự duyệt việc của mình'],
+    groups: [
+      { title: 'Giao việc & theo dõi', items: [
+        'Công việc gắn dự án, mã tự sinh CV-năm-số, người thực hiện, ưu tiên, ngày bắt đầu, hạn, giờ ước tính, % hoàn thành',
+        'Việc con tới 5 cấp, không cho hoàn thành khi còn việc con đang mở',
+        'Việc của tôi: thẻ đếm đang mở, quá hạn, đến hạn hôm nay, tuần này, đang theo dõi – bấm để lọc',
+        'Danh sách công việc: tìm theo mã / tên, lọc theo nhóm trạng thái, ưu tiên, quá hạn, việc tôi tham gia',
+        'Tab Công việc ngay trong chi tiết dự án; liên kết tùy chọn tới hạng mục WBS',
+      ] },
+      { title: 'Kanban & quy trình trạng thái', items: [
+        'Doanh nghiệp tự cấu hình trạng thái (ví dụ: Chờ làm → Đang làm → Chờ kiểm tra → Hoàn thành / Hủy), bước chuyển được phép và giới hạn WIP theo cột',
+        'Kanban kéo thả, kèm ô “Chuyển trạng thái” để thao tác bằng bàn phím hoặc trên điện thoại',
+        'Chỉ hiển thị bước chuyển mà máy chủ cho phép với từng người',
+        'Không xóa trạng thái đã dùng (chỉ ngừng dùng); mọi trạng thái phải tới được',
+      ] },
+      { title: 'Phối hợp & kiểm soát', items: [
+        'Thành viên công việc: người phối hợp, người theo dõi (chỉ xem), người duyệt',
+        'Việc “cần duyệt”: người thực hiện không tự duyệt; người duyệt khác mới đưa sang Hoàn thành',
+        'Checklist kiểm tra, bình luận có nhắc tên @, tệp đính kèm kiểm tra định dạng thật của tệp',
+        'Nhắc việc theo giờ hẹn và báo quá hạn – mỗi thông báo chỉ gửi một lần, kể cả khi gửi lại sau lỗi mạng',
+        'Hai người sửa cùng lúc: người lưu sau được báo xung đột, không ghi đè dữ liệu của người trước',
+        'Lịch sử thay đổi của từng công việc và nhật ký kiểm toán hệ thống',
+      ] },
+      { title: 'Biểu đồ Gantt công việc', items: [
+        'Thanh kế hoạch (phần đậm = % hoàn thành), vạch thực tế, vạch dự báo, đường “Hôm nay”; thang Ngày / Tuần / Tháng / Quý / Năm',
+        'Phụ thuộc FS, SS, FF, SF với độ trễ âm/dương; chặn phụ thuộc vòng lặp; mũi tên vi phạm hiển thị nét đứt đỏ',
+        'Đường găng (CPM) và thời gian dự trữ; nhãn chữ “Găng” / “Trễ” bên cạnh màu sắc',
+        'Kéo thanh để dời, kéo hai đầu để đổi ngày → xem trước danh sách việc tự dời theo phụ thuộc → xác nhận mới lưu',
+        'Nút “Sửa ngày” thay cho kéo thả bằng bàn phím',
+        'Mốc tiến độ (hình thoi) và mốc hợp đồng của dự án ở hàng đầu',
+        'Lưu phiên bản kế hoạch và so sánh kế hoạch hiện tại với phiên bản đã duyệt',
+      ] },
+      { title: 'Báo cáo', items: [
+        'Nguồn dữ liệu TASK trong Report Studio: trạng thái, ưu tiên, người thực hiện, hạn, % hoàn thành, cờ quá hạn – theo đúng phạm vi dữ liệu',
+        { text: 'Mẫu dashboard công việc dựng sẵn', status: 'roadmap' },
+      ] },
+      { title: 'Đang phát triển', status: 'roadmap', items: [
+        'Lịch công việc, tải công việc theo nhân sự (dữ liệu HrOnline) và chấm công theo công việc',
+        'Lịch làm việc / ngày nghỉ lễ cho Gantt (hiện tính theo ngày lịch)',
+        'AI đề xuất bản nháp công việc (người dùng xác nhận)',
+        'Liên kết công việc với hợp đồng, BOQ, mua hàng, nghiệm thu',
+      ] },
+    ],
+    benefits: [
+      { title: 'Không còn giao việc qua tin nhắn rời rạc', text: 'Mỗi việc có người chịu trách nhiệm, hạn, checklist và lịch sử – tìm lại được bằng mã.' },
+      { title: 'Kiểm soát chất lượng hoàn thành', text: 'Việc cần duyệt phải qua người thứ hai; người thực hiện không tự đánh dấu hoàn thành.' },
+      { title: 'Thấy ngay việc ảnh hưởng tiến độ', text: 'Đường găng, dự báo và so sánh kế hoạch cho biết việc nào trễ kéo theo cả dự án.' },
+      { title: 'Đúng người, đúng phạm vi', text: 'Người ngoài phạm vi dự án không thấy công việc – kể cả không biết công việc tồn tại.' },
+    ],
+    flowTitle: 'Vòng đời một công việc',
+    flow: ['Lập công việc, việc con, mốc và phụ thuộc', 'Lưu phiên bản kế hoạch', 'Thực hiện trên Kanban, cập nhật % và checklist', 'Người duyệt kiểm tra, hoàn thành', 'So sánh thực tế với kế hoạch đã duyệt'],
+    shots: ['workGantt', 'workKanban', 'workTask', 'workList', 'workWorkflow', 'mobileWork'],
+    notes: [
+      'Gantt tính theo ngày lịch liên tục; chưa có lịch làm việc và ngày nghỉ lễ. Mỗi dự án hiển thị tối đa 2.000 công việc trên Gantt.',
+      'Chưa hỗ trợ nhập / xuất tệp Microsoft Project hoặc Primavera.',
+      '% hoàn thành của công việc không tự cập nhật vào tiến độ khối lượng của dự án – tiến độ dự án vẫn chỉ tính từ báo cáo hiện trường đã xác nhận.',
+      'Ảnh chụp từ hệ thống ConBase thực tế, dữ liệu mẫu demo (dự án và nhân sự không có thật).',
+    ],
+    related: ['project', 'construction', 'reporting'],
+    faq: [
+      { q: 'Quản lý công việc khác gì với WBS và tiến độ dự án?', a: 'WBS là cấu trúc khối lượng và chi phí của dự án; tiến độ dự án chỉ tính từ báo cáo hiện trường đã xác nhận. Công việc là các đầu việc giao cho người cụ thể (có thể liên kết với một hạng mục WBS) để điều hành hằng ngày. Hai phần dùng chung dữ liệu dự án nhưng % hoàn thành công việc không ghi đè tiến độ khối lượng.' },
+      { q: 'Kéo thanh Gantt có làm thay đổi dữ liệu ngay không?', a: 'Không. Hệ thống tính trước các việc sẽ tự dời theo phụ thuộc và hiển thị để bạn xem; chỉ khi bấm xác nhận mới lưu. Nếu người khác vừa sửa cùng công việc, bạn sẽ được báo xung đột thay vì ghi đè.' },
+      { q: 'Có nhập được kế hoạch từ Microsoft Project không?', a: 'Hiện chưa. Công việc, phụ thuộc và mốc được lập trực tiếp trong ConBase.' },
+    ],
   },
 
   construction: {

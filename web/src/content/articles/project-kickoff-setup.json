@@ -259,7 +259,7 @@
       },
       {
         "type": "p",
-        "text": "ConBase không có sẵn định mức, đơn giá nhà nước; doanh nghiệp cần tự nhập từ nguồn chính thức. Hệ thống cũng chưa có trình lập lịch Gantt nội bộ đầy đủ; ngày kế hoạch được quản lý trên WBS. Nếu bạn muốn xây dựng mẫu khởi tạo dự án cho doanh nghiệp mình, có thể đăng ký buổi demo hoặc tư vấn."
+        "text": "ConBase không có sẵn định mức, đơn giá nhà nước; doanh nghiệp cần tự nhập từ nguồn chính thức. Ngày kế hoạch được quản lý trên WBS; đầu việc, mốc và phụ thuộc được lập trong phân hệ Quản lý công việc (Gantt theo ngày lịch, chưa nhập tệp Microsoft Project). Nếu bạn muốn xây dựng mẫu khởi tạo dự án cho doanh nghiệp mình, có thể đăng ký buổi demo hoặc tư vấn."
       }
     ],
     "faq": [
@@ -530,7 +530,7 @@
       },
       {
         "type": "p",
-        "text": "ConBase does not ship government norms or prices; companies import them from official sources. The system also does not yet have a full internal Gantt scheduler; planned dates are managed on the WBS. If you want to build a project setup template for your company, you can request a demo or consultation."
+        "text": "ConBase does not ship government norms or prices; companies import them from official sources. Planned dates are managed on the WBS; tasks, milestones and dependencies are created in the Task Management module (a calendar-day Gantt, with no Microsoft Project import yet). If you want to build a project setup template for your company, you can request a demo or consultation."
       }
     ],
     "faq": [
@@ -552,5 +552,6 @@
       }
     ],
     "readingMinutes": 5
-  }
+  },
+  "updated": "2026-12-18"
 }

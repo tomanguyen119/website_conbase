@@ -16,8 +16,9 @@ export const shotFiles = {
   costControl: 'cost-management/conbase-cost-control', projectLedger: 'cost-management/conbase-project-ledger', profitability: 'cost-management/conbase-profitability', costCodes: 'cost-management/conbase-cost-codes',
   paymentClaims: 'finance/conbase-finance', paymentPlan: 'finance/conbase-payment-plan', payables: 'finance/conbase-payables', cashflow: 'finance/conbase-cashflow', projectCashflow: 'finance/conbase-project-cashflow',
   studio: 'reports/conbase-reporting', dashboards: 'reports/conbase-dashboards', reports: 'reports/conbase-reports', benchmark: 'reports/conbase-benchmark', statements: 'reports/conbase-financial-statements',
+  workGantt: 'work/conbase-work-gantt', workKanban: 'work/conbase-work-kanban', workList: 'work/conbase-work-list', workTask: 'work/conbase-work-task', workWorkflow: 'work/conbase-work-workflow',
   aiOs: 'ai/conbase-ai', aiAssistant: 'ai/conbase-ai-assistant',
-  mobileDashboard: 'dashboard/conbase-mobile-dashboard', mobileField: 'construction/conbase-mobile-field',
+  mobileDashboard: 'dashboard/conbase-mobile-dashboard', mobileField: 'construction/conbase-mobile-field', mobileWork: 'work/conbase-mobile-work',
 } as const;
 export type ShotId = keyof typeof shotFiles;
 

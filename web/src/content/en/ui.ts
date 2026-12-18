@@ -114,4 +114,10 @@ export const shotText: Record<ShotId, { alt: string; caption: string }> = {
   aiAssistant: { alt: 'ConBase AI assistant', caption: 'AI assistant – answers with data the user is allowed to see; requires an AI provider to be configured.' },
   mobileDashboard: { alt: 'ConBase on a phone: dashboard', caption: 'Mobile interface – dashboard.' },
   mobileField: { alt: 'ConBase on a phone: project field view', caption: 'Mobile interface – project field view.' },
+  workGantt: { alt: 'ConBase task Gantt chart: planned, actual and forecast bars, dependencies and plan-version comparison', caption: 'Task Gantt – plan, actual, forecast, dependency links, today line and comparison with a saved plan version (demo sample data).' },
+  workKanban: { alt: 'Task Kanban board by workflow status', caption: 'Kanban – tasks in status columns with WIP limits and a “Move to…” action as a keyboard alternative to drag-and-drop (demo sample data).' },
+  workList: { alt: 'Task list with filters and search by code', caption: 'Task list – filter by project, status, assignee and due date; search by task code (demo sample data).' },
+  workTask: { alt: 'Task detail dialog with checklist', caption: 'Task detail – Checklist tab, sub-tasks, members, comments, files and history (demo sample data).' },
+  workWorkflow: { alt: 'Task workflow status configuration', caption: 'Workflow – statuses, allowed transitions and WIP limits configured per company.' },
+  mobileWork: { alt: 'ConBase on a phone: task Kanban board', caption: 'Mobile interface – task Kanban (demo sample data).' },
 };

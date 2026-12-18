@@ -196,7 +196,7 @@
       },
       {
         "type": "p",
-        "text": "Cần lưu ý: ConBase chưa có trình lập lịch Gantt nội bộ đầy đủ như các phần mềm lập kế hoạch chuyên dụng; biểu đồ Gantt hiện hiển thị trên cổng chủ đầu tư và dòng thời gian 4D trong mô-đun BIM, nơi cũng thể hiện phụ thuộc công việc và đường găng theo ngày lịch. Mô-đun kế hoạch thi công đang được hoàn thiện. Nếu bạn muốn xem cách baseline được dùng trên một dự án mẫu, có thể đăng ký buổi demo."
+        "text": "Cần lưu ý: ConBase không thay thế các phần mềm lập kế hoạch chuyên dụng. Phân hệ Quản lý công việc có biểu đồ Gantt cho công việc với phụ thuộc FS/SS/FF/SF, đường găng, dự báo và lưu – so sánh phiên bản kế hoạch (dùng chung danh sách baseline với WBS); Gantt tính theo ngày lịch, chưa có lịch làm việc, ngày nghỉ lễ và chưa nhập / xuất tệp Microsoft Project hoặc Primavera. Nếu bạn muốn xem cách baseline được dùng trên một dự án mẫu, có thể đăng ký buổi demo."
       }
     ],
     "faq": [
@@ -405,7 +405,7 @@
       },
       {
         "type": "p",
-        "text": "Note that ConBase does not yet have a full internal Gantt scheduler like dedicated planning software; a Gantt chart is currently shown on the client portal, and a 4D timeline in the BIM module also displays task dependencies and the critical path in calendar days. The construction planning module is still being completed. If you would like to see how baselines work on a sample project, you can request a demo."
+        "text": "Note that ConBase does not replace dedicated planning software. The Task Management module has a task Gantt chart with FS/SS/FF/SF dependencies, critical path, forecast, and saving and comparing plan versions (sharing the same baseline list as the WBS); the Gantt uses calendar days, with no working calendars or public holidays yet, and does not import or export Microsoft Project or Primavera files. If you would like to see how baselines work on a sample project, you can request a demo."
       }
     ],
     "faq": [
@@ -427,5 +427,6 @@
       }
     ],
     "readingMinutes": 4
-  }
+  },
+  "updated": "2026-12-18"
 }

@@ -9,8 +9,8 @@ export const pages: PagesContent = {
     heroLead: 'Connect bidding, estimating, project execution, procurement, cost management, finance and project settlement in one integrated Construction ERP platform.',
     heroNote: 'Screenshot from the live ConBase system, demo data.',
     proof: [
-      { value: '11', label: 'business modules on one database' },
-      { value: '349', label: 'data tables, one unified model' },
+      { value: '12', label: 'business modules on one database' },
+      { value: '358', label: 'data tables, one unified model' },
       { value: '3 axes', label: 'WBS × CBS × Budget – Actual – Forecast' },
       { value: '1,500+', label: 'automated tests on every release' },
     ],
@@ -67,10 +67,10 @@ export const pages: PagesContent = {
   },
 
   solutionsIndex: {
-    metaTitle: 'Construction ERP Solutions – 11 Integrated Modules | ConBase',
-    metaDescription: 'Explore the 11 ConBase modules: bidding, estimating, project management, construction, procurement, materials & warehouse, contracts, cost management, finance, reporting and AI.',
+    metaTitle: 'Construction ERP Solutions – 12 Integrated Modules | ConBase',
+    metaDescription: 'Explore the 12 ConBase modules: bidding, estimating, project management, task management, construction, procurement, materials & warehouse, contracts, cost management, finance, reporting and AI.',
     eyebrow: 'Solutions',
-    title: 'One platform – eleven connected modules',
+    title: 'One platform – twelve connected modules',
     lead: 'Roll out the modules you need and extend over time without data migration: they all share one data model.',
   },
 
@@ -89,7 +89,7 @@ export const pages: PagesContent = {
     title: 'An enterprise platform designed for construction data',
     lead: 'ConBase is built on ASP.NET Core and SQL Server with a single data model, automated tests at every layer and enterprise security principles.',
     pillars: [
-      { title: 'One data model', text: '349 tables generated from a single model, with foreign keys and anti-duplicate constraints in the database. The project is the hub.' },
+      { title: 'One data model', text: '358 tables generated from a single model, with foreign keys and anti-duplicate constraints in the database. The project is the hub.' },
       { title: 'Layered permissions', text: 'Roles, fine-grained permissions, data scope by company / branch / project, checked on the server for every API.' },
       { title: 'Secure sign-in', text: 'Multi-factor authentication (TOTP, e-mail OTP), passkeys, QR-code sign-in, password and session policies.' },
       { title: 'Full audit trail', text: 'Before / after audit records for key actions; security monitoring and incident management.' },
@@ -106,7 +106,7 @@ export const pages: PagesContent = {
       { title: 'Mobile interface', text: 'Adapts to phones and tablets with mobile navigation; field issues can be reported offline.' },
     ],
     techTitle: 'Technology',
-    tech: ['ASP.NET Core 8 Web API, Dapper, parameterised SQL', 'SQL Server 2019+', 'React 18 + TypeScript + Tailwind CSS', 'Deployment on Windows Server + IIS or equivalent infrastructure', 'Versioned migrations, each with a rollback script'],
+    tech: ['ASP.NET Core 8 Web API, Clean Architecture, Dapper, parameterised SQL', 'SQL Server 2019+: 358 tables in 27 schemas', 'React 18 + TypeScript + Tailwind CSS, React Query, three.js / web-ifc for BIM', 'Deployment on Windows Server + IIS or equivalent infrastructure', 'Numbered migrations V001–V085, 60 rollback scripts'],
     notes: ['The product interface is currently in Vietnamese.', 'BIM accepts IFC2x3 / IFC4 files, not native Revit files.', 'ESG reports are internal drafts, not certification.'],
   },
 
@@ -182,7 +182,7 @@ export const pages: PagesContent = {
       legalEntities: [['1', '1 legal entity'], ['2-3', '2 – 3 legal entities'], ['4-10', '4 – 10 legal entities'], ['10+', 'More than 10 legal entities']],
       contactTime: [['ANY', 'Any time during business hours'], ['MORNING', 'Morning (8:00 – 12:00)'], ['AFTERNOON', 'Afternoon (13:30 – 17:30)'], ['EVENING', 'After business hours']],
       modules: [
-        ['BIDDING', 'Bidding'], ['ESTIMATION', 'Estimating'], ['PROJECT', 'Project management'], ['CONSTRUCTION', 'Construction'], ['PROCUREMENT', 'Procurement'], ['MATERIALS', 'Materials & warehouse'],
+        ['BIDDING', 'Bidding'], ['ESTIMATION', 'Estimating'], ['PROJECT', 'Project management'], ['WORK', 'Task management'], ['CONSTRUCTION', 'Construction'], ['PROCUREMENT', 'Procurement'], ['MATERIALS', 'Materials & warehouse'],
         ['CONTRACTS', 'Contracts'], ['COST', 'Cost management'], ['FINANCE', 'Finance'], ['REPORTING', 'Reporting'], ['AI', 'AI'],
       ],
     },

@@ -190,7 +190,7 @@
       },
       {
         "type": "p",
-        "text": "Lưu ý: phê duyệt trên cổng hiện dùng xác thực lại bằng mật khẩu, chưa có OTP hay chữ ký số; hệ thống không có ứng dụng di động riêng mà chạy trên trình duyệt di động; và trình lập lịch Gantt nội bộ đầy đủ chưa có. Nếu bạn muốn xem cổng chủ đầu tư trên một dự án mẫu, có thể đăng ký buổi demo."
+        "text": "Lưu ý: phê duyệt trên cổng hiện dùng xác thực lại bằng mật khẩu, chưa có OTP hay chữ ký số; hệ thống không có ứng dụng di động riêng mà chạy trên trình duyệt di động. Biểu đồ Gantt công việc có phụ thuộc và đường găng nằm ở màn hình nội bộ (phân hệ Quản lý công việc), không công bố lên cổng chủ đầu tư. Nếu bạn muốn xem cổng chủ đầu tư trên một dự án mẫu, có thể đăng ký buổi demo."
       }
     ],
     "faq": [
@@ -392,7 +392,7 @@
       },
       {
         "type": "p",
-        "text": "Note that portal approvals currently use password re-authentication, without OTP or digital signatures; there is no native mobile app – the system runs in a mobile browser; and a full internal Gantt scheduler is not yet available. If you would like to see the client portal on a sample project, you can request a demo."
+        "text": "Note that portal approvals currently use password re-authentication, without OTP or digital signatures; there is no native mobile app – the system runs in a mobile browser. The task Gantt chart with dependencies and critical path is an internal screen (Task Management module) and is not published to the client portal. If you would like to see the client portal on a sample project, you can request a demo."
       }
     ],
     "faq": [
@@ -414,5 +414,6 @@
       }
     ],
     "readingMinutes": 4
-  }
+  },
+  "updated": "2026-12-18"
 }

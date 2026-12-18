@@ -18,6 +18,7 @@ import { Thanks } from './pages/Thanks';
 import { Pricing } from './pages/Pricing';
 import { Compare } from './pages/Compare';
 import { Resources } from './pages/Resources';
+import { Architecture, Security } from './pages/Technology';
 
 function PageView({ page }: { page?: PageDef }) {
   if (!page) return <NotFound />;
@@ -33,6 +34,8 @@ function PageView({ page }: { page?: PageDef }) {
     case 'pricing': return <Pricing page={page} />;
     case 'compare': return <Compare page={page} />;
     case 'resources': return <Resources page={page} />;
+    case 'security': return <Security page={page} />;
+    case 'architecture': return <Architecture page={page} />;
     case 'thanks': return <Thanks />;
     case 'insights': return <InsightsIndex page={page} />;
     case 'article': return <Article page={page} />;
