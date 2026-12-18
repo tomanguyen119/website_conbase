@@ -1,7 +1,7 @@
 import type { SolutionKey } from '../../i18n/routes';
 import type { SolutionContent } from '../types';
 
-/** English content of the 19 modules. Same scope and statuses as the Vietnamese source (CONBASE_FEATURE_INVENTORY.md). */
+/** English content of the 21 modules. Same scope and statuses as the Vietnamese source (CONBASE_FEATURE_INVENTORY.md). */
 export const solutions: Record<SolutionKey, SolutionContent> = {
   bidding: {
     key: 'bidding', product: 'ConBase Business & Bidding', name: 'Business & Bidding',
@@ -169,7 +169,7 @@ export const solutions: Record<SolutionKey, SolutionContent> = {
     flowTitle: 'Project lifecycle',
     flow: ['Create the project, assign client and team', 'Submit for activation', 'Build the WBS and baseline', 'Report and verify progress', 'Complete, settle and close'],
     shots: ['wbsProgress', 'projects', 'projectOverview', 'project360', 'workGantt'],
-    related: ['work', 'construction', 'bim'],
+    related: ['work', 'documents', 'bim'],
   },
 
   work: {
@@ -290,7 +290,7 @@ export const solutions: Record<SolutionKey, SolutionContent> = {
     flow: ['WBS and WBS budget', 'Quantity reports by WBS', 'Progress verification', 'Stock issues / acceptance post incurred cost', 'Compare actuals with budget and schedule'],
     shots: ['field', 'siteDiary', 'quality', 'subcontract', 'acceptance', 'equipment'],
     notes: ['Offline mode covers field issues and photos; the site diary and progress reports need a connection.', 'Manpower is recorded per crew in the site diary; timesheets and payroll run in HrOnline (integrated).'],
-    related: ['quality', 'assets', 'materials'],
+    related: ['quality', 'subcontracts', 'assets'],
   },
 
   assets: {
@@ -485,7 +485,7 @@ export const solutions: Record<SolutionKey, SolutionContent> = {
     flow: ['Draft & approve the contract', 'Appendices, variations, guarantees', 'Quantity acceptance', 'Payment application → balances', 'Final account → close-out'],
     shots: ['contractDetail', 'contracts', 'investorContracts'],
     notes: ['AI clause extraction requires an AI provider; scanned documents are not supported (no OCR).'],
-    related: ['approvals', 'cost', 'finance'],
+    related: ['subcontracts', 'approvals', 'cost'],
   },
 
   cost: {
@@ -890,6 +890,115 @@ export const solutions: Record<SolutionKey, SolutionContent> = {
       'Employee travel, head-office activity outside projects and the building’s use phase are not collected yet.',
     ],
     related: ['materials', 'assets', 'reporting'],
+  },
+
+  subcontracts: {
+    key: 'subcontracts', product: 'ConBase Subcontract', name: 'Subcontract Management',
+    short: 'Let subcontracts from the approved estimate: work packages, sealed subcontract RFQs, award with approval, contracts, measured-work acceptance, payment claims with advance recovery and retention.',
+    metaTitle: 'Subcontract management software for construction – packages, contracts, payments | ConBase',
+    metaDescription: 'ConBase manages subcontracting in one flow: work packages taken from the approved estimate, sealed subcontract RFQs through the supplier portal, scoring and award with approval, subcontracts, guarantees, measured-work acceptance and payment claims with advance recovery and retention.',
+    eyebrow: 'ConBase Subcontract',
+    heroTitle: 'Let subcontracts for the estimated quantities, and pay for the accepted quantities.',
+    heroLead: 'A work package takes its items from the approved estimate – a quantity can be let only once. Subcontractors quote sealed through the portal, an authorised person approves the award, the contract is drafted from the result, and each payment rests only on approved acceptance records.',
+    highlights: ['No estimate quantity let twice to two packages', 'Subcontract quotes sealed until opening', 'Advance recovery and retention calculated from the contract'],
+    groups: [
+      { title: 'Work packages', items: [
+        'Take work items from the project’s approved / locked estimate, or add new items with unit and rate',
+        'See the estimate quantity, what other packages already hold and what remains – no over-letting',
+        'Scope of work, budget, planned dates; status Draft → Bidding → Awarded → Contracted',
+        'Cancel with a reason; change history',
+      ] },
+      { title: 'Tendering & award', items: [
+        'Create the subcontract RFQ straight from the package and invite subcontractors whose profile is approved; suspended ones cannot be invited',
+        'Subcontractors read the request and quote on the supplier portal, seeing only their own RFQs',
+        'Sealed bids: before opening, even internal users see only who submitted and when – no prices; opening the seal is a separate permission',
+        'Line-by-line rate comparison; scoring on price, capability, experience, schedule, quality and track record',
+        'The award goes through an approval workflow; the submitter cannot approve it',
+      ] },
+      { title: 'Subcontracts', items: [
+        'Draft contract created from the award, contract lines tied to estimate items',
+        'VAT, advance rate, retention, warranty period; an approved contract posts the committed cost to the project',
+        'Performance, advance and warranty guarantees: expiry tracking, extension, release',
+        'Variations, appendices, contract reconciliation; final account and liquidation minutes – retention becomes a payable with a due date',
+      ] },
+      { title: 'Acceptance & payment', items: [
+        'Subcontractor measured-work acceptance by period and contract item, with approval',
+        'Payment claims built from approved acceptances; one acceptance can never sit in two claims',
+        'Advance recovery at the contract rate (never above the advance paid), retention, deductions and VAT calculated',
+        'Required supporting-document checklist; an approved claim creates the payable to the subcontractor',
+        'Subcontractor manpower recorded in the site diary; NCRs assigned to the responsible subcontractor',
+        { text: 'Recording subcontractor violations and warranty claims', status: 'roadmap' },
+        { text: 'Subcontractors preparing payment claims on the portal; periodic subcontractor evaluation', status: 'roadmap' },
+      ] },
+    ],
+    benefits: [
+      { title: 'No quantity let twice', text: 'Each estimate quantity sits in only one active subcontract package.' },
+      { title: 'Transparent award', text: 'Sealed prices, scored criteria, an approver and an audit trail.' },
+      { title: 'Pay for what was accepted', text: 'Payment only against approved acceptance records, never twice.' },
+      { title: 'Know what you owe', text: 'Advance outstanding, retention held and payables due, per contract.' },
+    ],
+    flowTitle: 'From estimate to subcontractor payment',
+    flow: ['Build the work package from the approved estimate', 'Sealed RFQ, subcontractors quote on the portal', 'Open, score, approve the award', 'Subcontract and guarantees', 'Measured-work acceptance → payment claim'],
+    shots: ['workPackages', 'subcontractPackage', 'subcontractSealedRfq', 'subcontractComparison', 'subcontractContract', 'subcontractClaim'],
+    notes: [
+      'Subcontractors quote on the supplier portal; portal accounts are issued once the company has approved the subcontractor’s profile.',
+      'Subcontractor names, prices and quantities in the screenshots are demo data.',
+    ],
+    related: ['procurement', 'contracts', 'construction'],
+  },
+
+  documents: {
+    key: 'documents', product: 'ConBase Documents', name: 'Documents & Drawings',
+    short: 'Project documents and drawings with versions, hashes, confidentiality and project-based access; linked to contracts, acceptance and payments; publish the right version and ask the client to approve drawings.',
+    metaTitle: 'Construction document & drawing management software – versions, approvals | ConBase',
+    metaDescription: 'ConBase manages project documents and drawings: PDF, DWG, IFC and Office files with versions and change notes, SHA-256 hashes, 4 confidentiality levels, project-based access, links to contracts, acceptance and payments; drawings published to the client by version and multi-round design approval.',
+    eyebrow: 'ConBase Documents',
+    heroTitle: 'Which drawing is current, who changed it, which version did the client approve – answered at once.',
+    heroLead: 'Every time a revision is uploaded, ConBase keeps the previous one and records who uploaded it, when, the change note and a hash. Documents live in the project, inherit its access, link to the contract or acceptance record they belong to – and only the versions you choose are published to the client.',
+    highlights: ['Versions v1, v2, v3… with change notes, any version downloadable', 'Project-based access and 4 confidentiality levels', 'Multi-round drawing approval with the client, with history'],
+    groups: [
+      { title: 'Project repository', items: [
+        'Upload PDF, DWG, IFC, Word, Excel, PowerPoint, images, ZIP, CSV; up to 50 MB per file',
+        'Checks the real file type (not just the extension), system-generated storage names, SHA-256 hash',
+        'Categories: design, technical, contract, legal, acceptance, payment, as-built, supplier, subcontractor, tender, photo',
+        'Automatic numbering, search by number, title, file name; filter by category',
+        'Link documents to the project, partner, contract, tender package, RFQ, purchase order, acceptance, payment claim, site diary, incident, field issue',
+      ] },
+      { title: 'Versions & confidentiality', items: [
+        'A new version keeps all earlier ones; each has uploader, time, size, change note and hash',
+        'Download the current version or any earlier one',
+        '4 levels: public, internal, confidential, restricted; restricted files are visible only to the uploader and document managers',
+        'Project documents inherit the user’s project data scope',
+        { text: 'Folder tree and folder-level permissions', status: 'roadmap' },
+      ] },
+      { title: 'Publishing & client approval', items: [
+        'Publish drawings and documents to the client on the portal, with the published version recorded',
+        'A newer version must be published explicitly – the client never sees an unreleased revision',
+        'Confidential files, tender documents, supplier / subcontractor files and files linked to cost contracts, RFQs or purchase orders cannot be published',
+        'Approval requests for design, materials / samples, acceptance and handover documents; the client approves, rejects or asks for more information',
+        'Resubmit in rounds, each tied to exact versions; client decisions require re-entering the password; withdraw a publication with a reason',
+      ] },
+      { title: 'Drawings & models', items: [
+        'IFC models viewed in 3D and linked to the WBS and progress in the BIM module',
+        'Suppliers / subcontractors send files through the portal and see only their own',
+        { text: 'In-browser PDF / DWG drawing viewer and markup', status: 'roadmap' },
+        { text: 'Drawing register by revision code, transmittals, RFIs, comparing two versions', status: 'roadmap' },
+      ] },
+    ],
+    benefits: [
+      { title: 'No building from old drawings', text: 'Always know the current version, what it replaced and why.' },
+      { title: 'Documents follow the work', text: 'Drawings, minutes and vouchers linked to the related contract, acceptance and payment.' },
+      { title: 'Right people, right version', text: 'Project-based access and confidentiality; only chosen versions reach the client.' },
+      { title: 'Approvals with a trail', text: 'Every submission round, comment and client decision is kept.' },
+    ],
+    flowTitle: 'The life of a drawing',
+    flow: ['Upload the drawing to the project', 'Revise → upload a new version with a note', 'Publish the version to the client', 'Request approval, receive comments', 'Resubmit the next round → approved'],
+    shots: ['projectDocuments', 'documentVersions', 'clientPublications', 'drawingApproval'],
+    notes: [
+      'Drawings are stored and versioned; there is no in-browser DWG / PDF viewer or markup yet – users download files to open them in their own software.',
+      'The drawings in the screenshots are schematic sample sheets made for the demo data (marked as samples, not for construction); version numbers v1, v2, v3 are assigned by the system and revision codes are written in the change notes.',
+    ],
+    related: ['bim', 'portals', 'project'],
   },
 
   reporting: {

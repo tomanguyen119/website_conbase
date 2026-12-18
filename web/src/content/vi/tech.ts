@@ -204,7 +204,7 @@ export const architecture: ArchitectureContent = {
   numbersTitle: 'Một nền tảng đã được kiểm chứng',
   numbersNote: 'Đếm trên mã nguồn và CSDL demo ngày 18/12/2026.',
   numbers: [
-    { value: '19', label: 'phân hệ trên một cơ sở dữ liệu' },
+    { value: '21', label: 'phân hệ trên một cơ sở dữ liệu' },
     { value: '163', label: 'quyền chi tiết để phân quyền đúng người' },
     { value: '600+', label: 'kiểm thử tự động cho máy chủ, chạy trên SQL Server thật' },
     { value: '85', label: 'lần nâng cấp cơ sở dữ liệu có kiểm soát' },

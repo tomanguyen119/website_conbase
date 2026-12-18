@@ -3,7 +3,7 @@ import { articleRecords } from '../content/articles';
 export type Locale = 'vi' | 'en';
 export const locales: Locale[] = ['vi', 'en'];
 
-export const solutionKeys = ['bidding', 'estimation', 'project', 'work', 'construction', 'quality', 'bim', 'assets', 'procurement', 'materials', 'contracts', 'approvals',
+export const solutionKeys = ['bidding', 'estimation', 'project', 'work', 'construction', 'quality', 'bim', 'documents', 'assets', 'procurement', 'subcontracts', 'materials', 'contracts', 'approvals',
   'cost', 'finance', 'accounting', 'portals', 'carbon', 'reporting', 'ai'] as const;
 export type SolutionKey = (typeof solutionKeys)[number];
 export const industryKeys = ['general-contractor', 'contractor', 'building', 'industrial', 'infrastructure', 'mep', 'consulting'] as const;
@@ -30,6 +30,8 @@ const solutionSlugs: Record<SolutionKey, [string, string]> = {
   quality: ['chat-luong-an-toan', 'quality-safety'], bim: ['mo-hinh-bim', 'bim'], approvals: ['quy-trinh-phe-duyet', 'approval-workflows'],
   accounting: ['ke-toan', 'accounting'], portals: ['cong-chu-dau-tu-nha-cung-cap', 'client-supplier-portals'],
   carbon: ['phat-trien-ben-vung-carbon', 'sustainability-carbon'],
+  subcontracts: ['quan-ly-thau-phu', 'subcontract-management'],
+  documents: ['quan-ly-ho-so-ban-ve', 'document-drawing-management'],
 };
 const agentSlugs: Record<AgentCode, [string, string]> = {
   UNIFIED_INTELLIGENCE_AGENT: ['agent-tong-hop-dieu-hanh', 'executive-summary-agent'], PROFIT_PROTECTION_AGENT: ['agent-bao-ve-loi-nhuan', 'profit-protection-agent'],

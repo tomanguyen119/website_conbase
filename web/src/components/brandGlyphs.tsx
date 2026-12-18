@@ -8,7 +8,7 @@ import type { ReactNode } from 'react';
 const N = '#0A1F5C';
 const O = '#F77A00';
 
-export type GlyphName = 'work' | 'assets' | 'ai' | 'accounting' | 'approvals' | 'quality' | 'portals'
+export type GlyphName = 'work' | 'assets' | 'ai' | 'accounting' | 'approvals' | 'quality' | 'portals' | 'subcontracts' | 'documents'
   | 'intel' | 'profit' | 'field' | 'bim' | 'benchmark' | 'carbon' | 'tender' | 'contract' | 'material' | 'budget' | 'purchase' | 'supplier' | 'cash';
 
 const glyphs: Record<GlyphName, [navy: ReactNode, orange: ReactNode]> = {
@@ -39,6 +39,14 @@ const glyphs: Record<GlyphName, [navy: ReactNode, orange: ReactNode]> = {
   portals: [
     <><rect x="4" y="7" width="40" height="34" rx="4" /><path d="M4 15h40" /><circle cx="9.5" cy="11" r="0.6" /></>,
     <path d="M13 24h18l-4-4M35 33H17l4 4" />,
+  ],
+  subcontracts: [
+    <><rect x="17" y="4" width="14" height="11" rx="2" /><rect x="4" y="33" width="14" height="11" rx="2" /><rect x="30" y="33" width="14" height="11" rx="2" /></>,
+    <path d="M24 15v9M11 33v-9h26v9" />,
+  ],
+  documents: [
+    <><rect x="11" y="4" width="29" height="36" rx="3" /><path d="M6 11v29a4 4 0 004 4h24" /></>,
+    <path d="M17 13h17v19H17zM25.5 13v9H34M17 24h5" />,
   ],
   intel: [
     <><circle cx="24" cy="24" r="6" /><path d="M14 14l5.5 5.5M34 14l-5.5 5.5M14 34l5.5-5.5M34 34l-5.5-5.5" /></>,

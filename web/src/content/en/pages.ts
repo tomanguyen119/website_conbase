@@ -9,7 +9,7 @@ export const pages: PagesContent = {
     heroLead: 'Connect bidding, estimating, project execution, procurement, cost management, finance and project settlement in one integrated Construction ERP platform.',
     heroNote: 'Screenshot from the live ConBase system, demo data.',
     proof: [
-      { value: '19', label: 'business modules on one database' },
+      { value: '21', label: 'business modules on one database' },
       { value: '358', label: 'data tables, one unified model' },
       { value: '3 axes', label: 'WBS × CBS × Budget – Actual – Forecast' },
       { value: '1,500+', label: 'automated tests on every release' },
@@ -67,8 +67,8 @@ export const pages: PagesContent = {
   },
 
   solutionsIndex: {
-    metaTitle: 'Construction ERP Solutions – 19 Integrated Modules | ConBase',
-    metaDescription: 'Explore the 19 ConBase modules: bidding, estimating, project management, task management, construction, quality & safety, BIM, assets, procurement, materials, contracts, approval workflows, cost, finance, accounting, client & supplier portals, carbon, reporting and AI.',
+    metaTitle: 'Construction ERP Solutions – 21 Integrated Modules | ConBase',
+    metaDescription: 'Explore the 21 ConBase modules: bidding, estimating, project management, task management, construction, quality & safety, BIM, documents & drawings, assets, procurement, subcontracts, materials, contracts, approval workflows, cost, finance, accounting, client & supplier portals, carbon, reporting and AI.',
     eyebrow: 'Solutions',
     title: 'One platform – thirteen connected modules',
     lead: 'Roll out the modules you need and extend over time without data migration: they all share one data model.',
@@ -182,7 +182,7 @@ export const pages: PagesContent = {
       legalEntities: [['1', '1 legal entity'], ['2-3', '2 – 3 legal entities'], ['4-10', '4 – 10 legal entities'], ['10+', 'More than 10 legal entities']],
       contactTime: [['ANY', 'Any time during business hours'], ['MORNING', 'Morning (8:00 – 12:00)'], ['AFTERNOON', 'Afternoon (13:30 – 17:30)'], ['EVENING', 'After business hours']],
       modules: [
-        ['BIDDING', 'Bidding'], ['ESTIMATION', 'Estimating'], ['PROJECT', 'Project management'], ['WORK', 'Task management'], ['CONSTRUCTION', 'Construction'], ['QUALITY', 'Quality & safety'], ['BIM', 'BIM model'], ['ASSETS', 'Assets & equipment'], ['PROCUREMENT', 'Procurement'], ['MATERIALS', 'Materials & warehouse'],
+        ['BIDDING', 'Bidding'], ['ESTIMATION', 'Estimating'], ['PROJECT', 'Project management'], ['WORK', 'Task management'], ['CONSTRUCTION', 'Construction'], ['QUALITY', 'Quality & safety'], ['BIM', 'BIM model'], ['DOCUMENTS', 'Documents & drawings'], ['ASSETS', 'Assets & equipment'], ['PROCUREMENT', 'Procurement'], ['SUBCONTRACTS', 'Subcontract management'], ['MATERIALS', 'Materials & warehouse'],
         ['CONTRACTS', 'Contracts'], ['APPROVALS', 'Approval workflows'], ['COST', 'Cost management'], ['FINANCE', 'Finance'], ['ACCOUNTING', 'Accounting'],
         ['PORTALS', 'Client & supplier portals'], ['CARBON', 'Sustainability & carbon'], ['REPORTING', 'Reporting'], ['AI', 'AI'],
       ],

@@ -7,7 +7,9 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dir = path.join(root, 'src/content/articles');
 const shotIds = new Set([...fs.readFileSync(path.join(root, 'src/content/shots.ts'), 'utf8').matchAll(/(\w+): '[\w-]+\/conbase-[\w-]+'/g)].map(m => m[1]));
-const modules = new Set(['bidding', 'estimation', 'project', 'construction', 'procurement', 'materials', 'contracts', 'cost', 'finance', 'reporting', 'ai']);
+// every solution page is a valid article module (read from the routes, so a new module needs no change here)
+const routesSrc = fs.readFileSync(path.join(root, 'src/i18n/routes.ts'), 'utf8');
+const modules = new Set([...routesSrc.match(/solutionKeys = \[([^\]]+)\]/)[1].matchAll(/'([\w-]+)'/g)].map(m => m[1]));
 const categoriesOf = loc => {
   const src = fs.readFileSync(path.join(root, `src/content/${loc}/pages.ts`), 'utf8');
   return new Set([...src.match(/categories: \[([^\]]+)\]/)[1].matchAll(/'([^']+)'/g)].map(m => m[1]));

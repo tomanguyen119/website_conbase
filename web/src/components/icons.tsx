@@ -3,10 +3,10 @@ import type { SolutionKey } from '../i18n/routes';
 
 /**
  * Module icons taken from the official ConBase brand board ("Biểu tượng phân hệ").
- * The board has 10 module icons; the website has 19 solutions:
+ * The board has 10 module icons; the website has 21 solutions:
  *  - bidding uses the board's "Thầu phụ & Nhà thầu" icon (estimation keeps "Dự toán & Đấu thầu"),
  *  - finance uses "Kiểm soát Ngân sách",
- *  - ai, work (task management), assets, quality, bim, approvals, accounting, portals and carbon have no board icon: they use website-drawn two-tone glyphs in the same
+ *  - ai, work (task management), assets, quality, bim, documents, subcontracts, approvals, accounting, portals and carbon have no board icon: they use website-drawn two-tone glyphs in the same
  *    navy + orange outline style (see brandGlyphs.tsx).
  */
 const brandIcons: Partial<Record<SolutionKey, string>> = {
@@ -15,7 +15,7 @@ const brandIcons: Partial<Record<SolutionKey, string>> = {
 };
 
 const glyphFor: Partial<Record<SolutionKey, GlyphName>> = {
-  work: 'work', assets: 'assets', ai: 'ai', quality: 'quality', bim: 'bim', approvals: 'approvals', accounting: 'accounting', portals: 'portals', carbon: 'carbon',
+  work: 'work', assets: 'assets', ai: 'ai', quality: 'quality', bim: 'bim', approvals: 'approvals', accounting: 'accounting', portals: 'portals', carbon: 'carbon', subcontracts: 'subcontracts', documents: 'documents',
 };
 
 export function SolutionIcon({ k, className = 'h-6 w-6' }: { k: SolutionKey; className?: string }) {

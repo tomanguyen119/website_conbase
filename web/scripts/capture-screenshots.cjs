@@ -8,6 +8,9 @@
  * Output: public/images/product/<module>/<name>.webp (1600 px wide) and <name>-800.webp (800 px wide).
  * BIM shots use model 10004 (public BIM4LCA office IFC, © 2024 Nordic Innovation, CC BY-SA 4.0) uploaded to project 57 and linked to its WBS;
  * carbon shots use the illustrative emission factors and activity data prepared for project 57 (factors DEMO_*, values for demo only);
+ * subcontract and document shots use project 57: approved BOQ EB-D00056 split into packages GT-001…004, subcontract RFQs answered from
+ * demo supplier portal accounts (one still sealed), contracts HDTP-57-01/03, payment claim 10003, schematic demo drawings (KT-101…, marked
+ * "bản vẽ mẫu") with versions, published to the client portal, and approval request PDCDT-2026-00001 (asked for more info, resubmitted);
  * the VAT return shot needs one draft return (Sổ sách kế toán → Tờ khai thuế → Lập bản nháp).
  * Work-management shots need scripts/demo-data/seed-work-demo.mjs (+ backdate-work-demo.sql) on project 35; task 10008 is the task it
  * gives a checklist and comments (adjust the id to the one the seed prints).
@@ -111,6 +114,16 @@ const SHOTS = [
   ['carbon', 'conbase-emission-factors', '/sustainability?tab=factors'],
   ['carbon', 'conbase-carbon-insights', '/sustainability?tab=insights'],
   ['carbon', 'conbase-carbon-targets', '/sustainability?tab=targets'],
+  ['subcontracts', 'conbase-work-packages', '/work-packages?projectId=57'],
+  ['subcontracts', 'conbase-subcontract-package', '/work-packages/10004'],
+  ['subcontracts', 'conbase-subcontract-sealed-rfq', '/rfqs/10003', { action: 'tab-quotes' }],
+  ['subcontracts', 'conbase-subcontract-comparison', '/rfqs/10002'],
+  ['subcontracts', 'conbase-subcontract-contract', '/contracts/10002'],
+  ['subcontracts', 'conbase-subcontract-claim', '/payment-claims/10003'],
+  ['documents', 'conbase-project-documents', '/projects/57?tab=documents'],
+  ['documents', 'conbase-document-versions', '/projects/57?tab=documents', { action: 'doc-versions' }],
+  ['documents', 'conbase-client-publications', '/projects/57?tab=client-portal', { action: 'cpt-publications' }],
+  ['documents', 'conbase-drawing-approval', '/projects/57?tab=client-portal', { action: 'cpt-approval' }],
   ['dashboard', 'conbase-mobile-dashboard', '/', { mobile: true }],
   ['construction', 'conbase-mobile-field', '/projects/35?tab=field', { mobile: true }],
 ];
@@ -177,6 +190,25 @@ async function runAction(page, action) {
     // monthly trend chart below the KPI cards
     await page.getByText('Xu hướng theo tháng').first().evaluate(el => el.scrollIntoView({ block: 'start' }));
     await page.waitForTimeout(800);
+  }
+  if (action === 'tab-quotes') {
+    // sealed RFQ: who submitted and when – amounts stay hidden until the seal is opened
+    await page.getByRole('tab', { name: /Báo giá/ }).click();
+    await page.waitForTimeout(1000);
+  }
+  if (action === 'doc-versions') {
+    await page.getByRole('table').getByText('KT-101 – Mặt bằng tầng 1').click();
+    await page.getByRole('dialog').waitFor();
+    await page.waitForTimeout(1000);
+  }
+  if (action === 'cpt-publications' || action === 'cpt-approval') {
+    await page.getByRole('tab', { name: action === 'cpt-approval' ? /Phê duyệt/ : /Nội dung công bố/ }).click();
+    await page.waitForTimeout(1200);
+    if (action === 'cpt-approval') {
+      await page.getByText('PDCDT-2026-00001').first().click();
+      await page.getByRole('dialog').waitFor();
+      await page.waitForTimeout(1000);
+    }
   }
   if (action === 'analysis') {
     const grid = page.getByRole('grid');

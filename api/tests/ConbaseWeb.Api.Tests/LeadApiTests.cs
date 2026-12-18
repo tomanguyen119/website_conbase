@@ -128,15 +128,15 @@ public sealed class LeadApiTests(ApiFactory f)
         await using var c = f.Sql();
         Assert.Equal("WORK,PROJECT,ASSETS", await c.ExecuteScalarAsync<string>("SELECT Modules FROM web.Lead WHERE Code = @code", new { code }));
 
-        // the modules added later (quality & safety, BIM, approvals, accounting, portals, carbon) – all 19 codes fit the column
-        body = ValidLead(); body["modules"] = new[] { "BIDDING", "ESTIMATION", "PROJECT", "WORK", "CONSTRUCTION", "QUALITY", "BIM", "ASSETS", "PROCUREMENT", "MATERIALS",
+        // the modules added later (quality & safety, BIM, documents, subcontracts, approvals, accounting, portals, carbon) – all 21 codes fit the column
+        body = ValidLead(); body["modules"] = new[] { "BIDDING", "ESTIMATION", "PROJECT", "WORK", "CONSTRUCTION", "QUALITY", "BIM", "DOCUMENTS", "ASSETS", "PROCUREMENT", "SUBCONTRACTS", "MATERIALS",
             "CONTRACTS", "APPROVALS", "COST", "FINANCE", "ACCOUNTING", "PORTALS", "CARBON", "REPORTING", "AI" };
         var all = await f.Https().PostAsJsonAsync("/api/leads", body);
         Assert.Equal(HttpStatusCode.OK, all.StatusCode);
         var allCode = (await Json(all)).GetProperty("data").GetProperty("code").GetString()!;
         var stored = await c.ExecuteScalarAsync<string>("SELECT Modules FROM web.Lead WHERE Code = @code", new { code = allCode });
-        Assert.Equal(19, stored!.Split(',').Length);
-        Assert.Contains("ACCOUNTING", stored); Assert.Contains("PORTALS", stored);
+        Assert.Equal(21, stored!.Split(',').Length);
+        Assert.Contains("ACCOUNTING", stored); Assert.Contains("PORTALS", stored); Assert.Contains("SUBCONTRACTS", stored); Assert.Contains("DOCUMENTS", stored);
 
         body = ValidLead(); body["modules"] = new[] { "TASKS" };
         var bad = await f.Https().PostAsJsonAsync("/api/leads", body);

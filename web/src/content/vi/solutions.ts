@@ -2,7 +2,7 @@ import type { SolutionKey } from '../../i18n/routes';
 import type { SolutionContent } from '../types';
 
 /**
- * Nội dung 19 phân hệ. Mọi chức năng và trạng thái được đối chiếu với CONBASE_FEATURE_INVENTORY.md
+ * Nội dung 21 phân hệ. Mọi chức năng và trạng thái được đối chiếu với CONBASE_FEATURE_INVENTORY.md
  * (rà soát mã nguồn ConBase). Không thêm chức năng chưa có; chức năng một phần / lộ trình phải gắn trạng thái.
  */
 export const solutions: Record<SolutionKey, SolutionContent> = {
@@ -172,7 +172,7 @@ export const solutions: Record<SolutionKey, SolutionContent> = {
     flowTitle: 'Vòng đời dự án',
     flow: ['Tạo dự án, gán chủ đầu tư và ban quản lý', 'Trình duyệt kích hoạt', 'Xây dựng WBS, baseline', 'Báo cáo & xác nhận tiến độ', 'Hoàn thành, quyết toán, đóng dự án'],
     shots: ['wbsProgress', 'projects', 'projectOverview', 'project360', 'workGantt'],
-    related: ['work', 'construction', 'bim'],
+    related: ['work', 'documents', 'bim'],
   },
 
   work: {
@@ -293,7 +293,7 @@ export const solutions: Record<SolutionKey, SolutionContent> = {
     flow: ['WBS và ngân sách theo WBS', 'Báo cáo khối lượng theo WBS', 'Xác nhận tiến độ', 'Xuất kho / nghiệm thu ghi chi phí thực hiện', 'So sánh thực hiện với ngân sách và tiến độ'],
     shots: ['field', 'siteDiary', 'quality', 'subcontract', 'acceptance', 'equipment'],
     notes: ['Chế độ làm việc khi mất mạng áp dụng cho vấn đề hiện trường và ảnh; nhật ký và báo cáo tiến độ cần kết nối mạng.', 'Nhân lực được ghi theo tổ đội trong nhật ký; chấm công và tiền lương thực hiện trên HrOnline (tích hợp).'],
-    related: ['quality', 'assets', 'materials'],
+    related: ['quality', 'subcontracts', 'assets'],
   },
 
   assets: {
@@ -488,7 +488,7 @@ export const solutions: Record<SolutionKey, SolutionContent> = {
     flow: ['Soạn & duyệt hợp đồng', 'Phụ lục, phát sinh, bảo lãnh', 'Nghiệm thu khối lượng', 'Hồ sơ thanh toán → công nợ', 'Quyết toán → thanh lý'],
     shots: ['contractDetail', 'contracts', 'investorContracts'],
     notes: ['Phần AI trích điều khoản cần cấu hình nhà cung cấp AI; không hỗ trợ OCR cho bản scan.'],
-    related: ['approvals', 'cost', 'finance'],
+    related: ['subcontracts', 'approvals', 'cost'],
   },
 
   cost: {
@@ -893,6 +893,115 @@ export const solutions: Record<SolutionKey, SolutionContent> = {
       'Đi lại của nhân viên, hoạt động trụ sở ngoài dự án và vòng đời sử dụng công trình chưa được thu thập.',
     ],
     related: ['materials', 'assets', 'reporting'],
+  },
+
+  subcontracts: {
+    key: 'subcontracts', product: 'ConBase Subcontract', name: 'Quản lý thầu phụ',
+    short: 'Giao thầu phụ từ dự toán đã duyệt: gói thầu phụ, RFQ niêm phong, chọn thầu có phê duyệt, hợp đồng, nghiệm thu khối lượng, thanh toán có thu hồi tạm ứng và giữ lại bảo hành.',
+    metaTitle: 'Phần mềm quản lý thầu phụ xây dựng – gói thầu, hợp đồng, thanh toán | ConBase',
+    metaDescription: 'ConBase quản lý thầu phụ theo một luồng: gói thầu phụ lấy từ dự toán đã duyệt, RFQ thầu phụ niêm phong qua cổng nhà cung cấp, chấm điểm và chọn thầu có phê duyệt, hợp đồng thầu phụ, bảo lãnh, nghiệm thu khối lượng, hồ sơ thanh toán có thu hồi tạm ứng và giữ lại bảo hành.',
+    eyebrow: 'ConBase Subcontract',
+    heroTitle: 'Giao thầu phụ đúng khối lượng dự toán, thanh toán đúng khối lượng nghiệm thu.',
+    heroLead: 'Gói thầu phụ lấy hạng mục từ dự toán đã duyệt – một khối lượng chỉ được giao một lần. Thầu phụ báo giá niêm phong qua cổng, người có thẩm quyền duyệt chọn thầu, hợp đồng tự tạo từ kết quả, và mỗi đợt thanh toán chỉ dựa trên biên bản nghiệm thu đã duyệt.',
+    highlights: ['Khối lượng dự toán không bị giao trùng cho hai gói', 'Báo giá thầu phụ niêm phong đến khi mở thầu', 'Thu hồi tạm ứng, giữ lại bảo hành tự tính theo hợp đồng'],
+    groups: [
+      { title: 'Gói thầu phụ', items: [
+        'Lấy hạng mục công việc từ dự toán đã duyệt / khóa của dự án, hoặc thêm hạng mục mới có đơn vị và đơn giá',
+        'Hệ thống hiển thị khối lượng dự toán, khối lượng đã giao cho gói khác và phần còn lại – không giao vượt',
+        'Phạm vi công việc, ngân sách, thời gian kế hoạch; trạng thái Nháp → Đang mời thầu → Đã chọn thầu → Đã ký hợp đồng',
+        'Hủy gói có lý do; nhật ký thay đổi',
+      ] },
+      { title: 'Mời thầu & chọn thầu', items: [
+        'RFQ thầu phụ tạo thẳng từ gói, mời thầu phụ đã được duyệt hồ sơ; thầu phụ bị đình chỉ không mời được',
+        'Thầu phụ xem yêu cầu và nộp báo giá trên cổng nhà cung cấp, chỉ thấy RFQ của mình',
+        'Niêm phong: trước khi mở, cả người nội bộ chỉ thấy ai đã nộp, lúc nào – không thấy giá; quyền mở niêm phong tách riêng',
+        'So sánh đơn giá theo dòng, chấm điểm giá, năng lực, kinh nghiệm, tiến độ, chất lượng, lịch sử',
+        'Chọn thầu đi qua quy trình phê duyệt; người trình không tự duyệt',
+      ] },
+      { title: 'Hợp đồng thầu phụ', items: [
+        'Hợp đồng nháp tạo từ kết quả chọn thầu, dòng hợp đồng gắn hạng mục dự toán',
+        'VAT, tỷ lệ tạm ứng, giữ lại bảo hành, thời gian bảo hành; hợp đồng duyệt xong ghi cam kết chi phí vào dự án',
+        'Bảo lãnh thực hiện, tạm ứng, bảo hành: theo dõi hạn, gia hạn, giải tỏa',
+        'Phát sinh, phụ lục, đối chiếu hợp đồng; quyết toán và biên bản thanh lý – tiền giữ lại bảo hành chuyển thành công nợ đến hạn',
+      ] },
+      { title: 'Nghiệm thu & thanh toán', items: [
+        'Biên bản nghiệm thu khối lượng thầu phụ theo kỳ, theo hạng mục hợp đồng, có phê duyệt',
+        'Hồ sơ thanh toán từ biên bản đã duyệt; một biên bản không thể nằm trong hai hồ sơ',
+        'Tự tính thu hồi tạm ứng theo tỷ lệ hợp đồng (không vượt tạm ứng đã chi), giữ lại bảo hành, khấu trừ, VAT',
+        'Danh mục chứng từ thanh toán bắt buộc; hồ sơ duyệt xong tạo công nợ phải trả thầu phụ',
+        'Nhân lực thầu phụ ghi trong nhật ký công trường; NCR giao thầu phụ chịu trách nhiệm khắc phục',
+        { text: 'Ghi nhận vi phạm và yêu cầu bảo hành đối với thầu phụ', status: 'roadmap' },
+        { text: 'Thầu phụ tự lập hồ sơ thanh toán trên cổng; đánh giá thầu phụ định kỳ', status: 'roadmap' },
+      ] },
+    ],
+    benefits: [
+      { title: 'Không giao trùng khối lượng', text: 'Mỗi khối lượng dự toán chỉ nằm trong một gói thầu phụ đang hoạt động.' },
+      { title: 'Chọn thầu minh bạch', text: 'Giá niêm phong, chấm điểm theo tiêu chí, chọn thầu có người duyệt và nhật ký.' },
+      { title: 'Thanh toán đúng khối lượng', text: 'Chỉ thanh toán theo biên bản nghiệm thu đã duyệt, không thanh toán trùng.' },
+      { title: 'Biết còn nợ thầu phụ bao nhiêu', text: 'Tạm ứng còn lại, tiền giữ lại bảo hành, công nợ đến hạn theo từng hợp đồng.' },
+    ],
+    flowTitle: 'Từ dự toán đến thanh toán thầu phụ',
+    flow: ['Lập gói thầu phụ từ dự toán đã duyệt', 'RFQ niêm phong, thầu phụ báo giá qua cổng', 'Mở niêm phong, chấm điểm, duyệt chọn thầu', 'Hợp đồng thầu phụ, bảo lãnh', 'Nghiệm thu khối lượng → hồ sơ thanh toán'],
+    shots: ['workPackages', 'subcontractPackage', 'subcontractSealedRfq', 'subcontractComparison', 'subcontractContract', 'subcontractClaim'],
+    notes: [
+      'Thầu phụ báo giá trên cổng nhà cung cấp; tài khoản cổng được cấp sau khi doanh nghiệp duyệt hồ sơ năng lực của thầu phụ.',
+      'Tên thầu phụ, giá và khối lượng trong ảnh là dữ liệu mẫu demo.',
+    ],
+    related: ['procurement', 'contracts', 'construction'],
+  },
+
+  documents: {
+    key: 'documents', product: 'ConBase Documents', name: 'Hồ sơ & Bản vẽ',
+    short: 'Kho hồ sơ, bản vẽ của dự án có phiên bản, mã băm, mức bảo mật và phân quyền theo dự án; gắn với hợp đồng, nghiệm thu, thanh toán; công bố đúng phiên bản và xin phê duyệt bản vẽ từ chủ đầu tư.',
+    metaTitle: 'Phần mềm quản lý hồ sơ, bản vẽ dự án xây dựng – phiên bản, phê duyệt | ConBase',
+    metaDescription: 'ConBase quản lý hồ sơ và bản vẽ dự án: lưu PDF, DWG, IFC, Office có phiên bản và ghi chú thay đổi, mã băm SHA-256, 4 mức bảo mật, phân quyền theo dự án, gắn với hợp đồng, nghiệm thu, thanh toán; công bố bản vẽ cho chủ đầu tư theo phiên bản và xin phê duyệt thiết kế nhiều vòng.',
+    eyebrow: 'ConBase Documents',
+    heroTitle: 'Bản vẽ nào là bản mới nhất, ai đã sửa, chủ đầu tư đã duyệt bản nào – trả lời được ngay.',
+    heroLead: 'Mỗi lần tải lên một bản sửa, ConBase giữ lại bản cũ, ghi người tải, thời điểm, ghi chú thay đổi và mã băm. Tài liệu nằm trong dự án, kế thừa quyền xem của dự án, gắn với hợp đồng hay biên bản nghiệm thu liên quan – và chỉ những phiên bản bạn chọn mới được công bố cho chủ đầu tư.',
+    highlights: ['Phiên bản v1, v2, v3… có ghi chú thay đổi, tải lại bản bất kỳ', 'Phân quyền theo dự án và 4 mức bảo mật', 'Phê duyệt bản vẽ với chủ đầu tư nhiều vòng, có lịch sử'],
+    groups: [
+      { title: 'Kho hồ sơ dự án', items: [
+        'Tải lên PDF, DWG, IFC, Word, Excel, PowerPoint, ảnh, ZIP, CSV; tối đa 50 MB mỗi tệp',
+        'Kiểm tra định dạng thật của tệp (không chỉ đuôi tệp), tên lưu trữ do hệ thống tạo, mã băm SHA-256',
+        'Phân loại: thiết kế, kỹ thuật, hợp đồng, pháp lý, nghiệm thu, thanh toán, hoàn công, nhà cung cấp, thầu phụ, đấu thầu, hình ảnh',
+        'Số hiệu tự động, tìm theo số hiệu, tiêu đề, tên tệp; lọc theo loại',
+        'Gắn tài liệu với dự án, đối tác, hợp đồng, gói thầu, RFQ, đơn hàng, nghiệm thu, hồ sơ thanh toán, nhật ký công trường, sự cố, vấn đề hiện trường',
+      ] },
+      { title: 'Phiên bản & bảo mật', items: [
+        'Phiên bản mới giữ nguyên các bản cũ; mỗi bản có người tải, thời điểm, dung lượng, ghi chú thay đổi, mã băm',
+        'Tải về bản hiện hành hoặc bất kỳ phiên bản cũ',
+        '4 mức bảo mật: công khai, nội bộ, mật, tối mật; tối mật chỉ người tải lên và người có quyền quản lý tài liệu xem được',
+        'Tài liệu gắn dự án kế thừa phạm vi dữ liệu dự án của người dùng',
+        { text: 'Cây thư mục và phân quyền chi tiết theo thư mục', status: 'roadmap' },
+      ] },
+      { title: 'Công bố & phê duyệt với chủ đầu tư', items: [
+        'Công bố bản vẽ, hồ sơ cho chủ đầu tư trên cổng; ghi rõ phiên bản đã công bố',
+        'Có phiên bản mới thì phải chủ động công bố tiếp – chủ đầu tư không tự thấy bản chưa phát hành',
+        'Không thể công bố tài liệu mật, hồ sơ đấu thầu, tài liệu nhà cung cấp / thầu phụ hay tài liệu gắn hợp đồng chi phí, RFQ, đơn hàng',
+        'Yêu cầu phê duyệt thiết kế, vật liệu / mẫu, hồ sơ nghiệm thu, bàn giao; chủ đầu tư duyệt, từ chối hoặc yêu cầu bổ sung',
+        'Trình lại nhiều vòng, mỗi vòng gắn đúng phiên bản; quyết định của chủ đầu tư cần xác thực lại mật khẩu; thu hồi công bố có lý do',
+      ] },
+      { title: 'Bản vẽ & mô hình', items: [
+        'Mô hình IFC xem 3D, gắn WBS và tiến độ trong phân hệ BIM',
+        'Nhà cung cấp / thầu phụ gửi tệp qua cổng, chỉ thấy tệp của chính mình',
+        { text: 'Xem trực tiếp bản vẽ PDF / DWG trên trình duyệt, ghi chú (markup) lên bản vẽ', status: 'roadmap' },
+        { text: 'Sổ đăng ký bản vẽ theo mã revision, phiếu chuyển giao (transmittal), RFI, so sánh hai phiên bản', status: 'roadmap' },
+      ] },
+    ],
+    benefits: [
+      { title: 'Không thi công theo bản cũ', text: 'Luôn biết bản hiện hành, bản nào đã thay thế và vì sao.' },
+      { title: 'Hồ sơ đi cùng nghiệp vụ', text: 'Bản vẽ, biên bản, chứng từ gắn với hợp đồng, nghiệm thu, thanh toán liên quan.' },
+      { title: 'Chia sẻ đúng người, đúng bản', text: 'Phân quyền theo dự án, mức bảo mật; chỉ công bố phiên bản đã chọn cho chủ đầu tư.' },
+      { title: 'Phê duyệt có dấu vết', text: 'Mỗi vòng trình duyệt, ý kiến và quyết định của chủ đầu tư được lưu lại.' },
+    ],
+    flowTitle: 'Vòng đời một bản vẽ',
+    flow: ['Tải lên bản vẽ vào dự án', 'Sửa đổi → tải phiên bản mới kèm ghi chú', 'Công bố phiên bản cho chủ đầu tư', 'Trình phê duyệt, nhận ý kiến', 'Trình lại vòng sau → được duyệt'],
+    shots: ['projectDocuments', 'documentVersions', 'clientPublications', 'drawingApproval'],
+    notes: [
+      'Bản vẽ được lưu trữ và quản lý phiên bản; hiện chưa có trình xem / ghi chú bản vẽ DWG, PDF trực tuyến – người dùng tải về để xem bằng phần mềm của mình.',
+      'Bản vẽ trong ảnh là bản vẽ sơ đồ mẫu tạo cho dữ liệu demo (ghi "bản vẽ mẫu – không dùng thi công"); số phiên bản v1, v2, v3 do hệ thống đánh, mã revision ghi trong ghi chú.',
+    ],
+    related: ['bim', 'portals', 'project'],
   },
 
   reporting: {

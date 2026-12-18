@@ -75,7 +75,7 @@ component dùng chung là `web/src/components/Logo.tsx`.
 Biểu tượng các phân hệ cũng cắt từ mục "Biểu tượng phân hệ (Module)" của bộ nhận diện (nét xanh navy, điểm nhấn cam),
 tách nền, lưu tại `web/public/images/branding/modules/<key>.webp` (48×48, kèm bản `.png`). Component: `web/src/components/icons.tsx`.
 
-Phân hệ Quản lý công việc (`work`), Tài sản & thiết bị (`assets`), Trí tuệ nhân tạo (`ai`), Chất lượng & An toàn (`quality`), Mô hình BIM (`bim`), Quy trình phê duyệt (`approvals`), Kế toán (`accounting`), Cổng chủ đầu tư & nhà cung cấp (`portals`), Phát triển bền vững & Carbon (`carbon`, dùng chung icon với Agent phát thải carbon) và 13 AI Agent **không có trên bộ nhận diện**: website vẽ icon SVG riêng cùng phong cách (nét navy `#0A1F5C` + điểm nhấn cam `#F77A00`, nét 3/48, đầu bo tròn) trong `web/src/components/brandGlyphs.tsx`. Đây là icon minh họa của website, không phải icon chính thức trên bộ nhận diện; logo ConBase không bị vẽ lại. Khi bộ nhận diện bổ sung icon chính thức cho các mục này, thay bằng file cắt từ bộ nhận diện.
+Phân hệ Quản lý công việc (`work`), Tài sản & thiết bị (`assets`), Trí tuệ nhân tạo (`ai`), Chất lượng & An toàn (`quality`), Mô hình BIM (`bim`), Quy trình phê duyệt (`approvals`), Kế toán (`accounting`), Cổng chủ đầu tư & nhà cung cấp (`portals`), Phát triển bền vững & Carbon (`carbon`, dùng chung icon với Agent phát thải carbon), Quản lý thầu phụ (`subcontracts`), Hồ sơ & Bản vẽ (`documents`) và 13 AI Agent **không có trên bộ nhận diện**: website vẽ icon SVG riêng cùng phong cách (nét navy `#0A1F5C` + điểm nhấn cam `#F77A00`, nét 3/48, đầu bo tròn) trong `web/src/components/brandGlyphs.tsx`. Đây là icon minh họa của website, không phải icon chính thức trên bộ nhận diện; logo ConBase không bị vẽ lại. Khi bộ nhận diện bổ sung icon chính thức cho các mục này, thay bằng file cắt từ bộ nhận diện.
 
 | Phân hệ website (`key`) | Biểu tượng trên bộ nhận diện |
 |---|---|
@@ -99,7 +99,7 @@ Khi có biểu tượng AI chính thức hoặc bản vector, đặt file vào t
 |---|---|
 | Nhãn giao diện, menu, nút | `web/src/content/{vi,en}/ui.ts` |
 | Trang chủ, giới thiệu, nền tảng, form, cảm ơn, kiến thức | `web/src/content/{vi,en}/pages.ts` |
-| 19 giải pháp (chức năng + trạng thái) | `web/src/content/{vi,en}/solutions.ts` – trạng thái phải khớp `CONBASE_FEATURE_INVENTORY.md` |
+| 21 giải pháp (chức năng + trạng thái) | `web/src/content/{vi,en}/solutions.ts` – trạng thái phải khớp `CONBASE_FEATURE_INVENTORY.md` |
 | 7 ngành | `web/src/content/{vi,en}/industries.ts` |
 | Bảo mật hệ thống, Kiến trúc công nghệ (sơ đồ 4 chặng) | `web/src/content/{vi,en}/tech.ts` – số liệu (migration, quyền, kiểm thử) đếm lại từ mã nguồn ERP khi cập nhật; không nêu chứng nhận chưa có |
 | AI Agent (13 agent, mức tự chủ, nhà cung cấp AI) | `web/src/content/{vi,en}/agents.ts` (thẻ agent) + `agentDetails.ts` (trang riêng từng agent: dữ liệu được đọc, kết quả, ví dụ, phân hệ liên quan); đường dẫn trong `i18n/routes.ts` (`agentSlugs`) – đối chiếu mẫu agent và `AiModels.cs` trong ERP; chỉ ghi nhà cung cấp mà AI Gateway hỗ trợ (Gemini qua API tương thích OpenAI, cần chạy thử) |
@@ -149,3 +149,11 @@ Cùng một nguồn này dùng cho website (prerender, sitemap, JSON-LD `Article
 ## Dữ liệu carbon dùng cho ảnh chụp
 
 ConBase không cung cấp sẵn hệ số phát thải. Ảnh trang Phát triển bền vững & Carbon dùng 8 hệ số mã `DEMO_*` (giá trị minh họa, nguồn ghi "Giá trị minh họa cho demo") và dữ liệu hoạt động mẫu của dự án 57 trong ERP demo (phiếu xuất kho vật liệu, nhiên liệu máy, điện, nước, vận chuyển, chất thải tháng 3–11/2026). Dữ liệu carbon tự sinh cũ của bộ demo (giá trị không hợp lý) đã được hủy / ngừng dùng trong CSDL demo. Không đưa các hệ số minh họa này vào báo cáo thật; doanh nghiệp tự nhập hệ số kèm nguồn công bố.
+
+## Dữ liệu thầu phụ và bản vẽ dùng cho ảnh chụp
+
+Ảnh trang Quản lý thầu phụ và Hồ sơ & Bản vẽ lấy từ dự án 57 trong ERP demo, dữ liệu tạo qua API thật của ERP (không chèn kết quả giả):
+dự toán EB-D00056 (hạng mục mẫu) → gói thầu phụ GT-001…004 → RFQ thầu phụ, báo giá nộp bằng tài khoản cổng nhà cung cấp demo (`ncc.demo*`),
+một RFQ còn niêm phong → chọn thầu và hợp đồng HDTP-57-01/03 duyệt bằng tài khoản `gd.duyet.demo` (tài khoản demo riêng để người trình không tự duyệt)
+→ nghiệm thu, hồ sơ thanh toán thầu phụ. Bản vẽ KT-101… là bản vẽ sơ đồ mẫu tạo riêng cho demo, có dòng "BẢN VẼ MẪU – DỮ LIỆU DEMO, KHÔNG DÙNG THI CÔNG";
+yêu cầu phê duyệt PDCDT-2026-00001 do tài khoản chủ đầu tư demo `cdt.demo58` yêu cầu bổ sung rồi được trình lại. Tên đối tác "… Demo NN" là tên mẫu.
