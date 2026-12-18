@@ -1,0 +1,488 @@
+{
+  "key": "framework-agreements",
+  "published": "2026-12-18",
+  "cover": "purchaseOrder",
+  "modules": [
+    "procurement",
+    "contracts"
+  ],
+  "related": [
+    "purchase-request-to-po",
+    "commitment-cost",
+    "price-book-management"
+  ],
+  "vi": {
+    "slug": "hop-dong-nguyen-tac-nha-cung-cap",
+    "title": "Hợp đồng nguyên tắc với nhà cung cấp: giá khung và đặt hàng theo đợt",
+    "description": "Hợp đồng nguyên tắc giúp nhà thầu giữ giá vật tư và đặt hàng theo đợt. Cách chốt giá khung, biên điều chỉnh, quy trình đơn hàng đợt và ghi nhận cam kết.",
+    "category": "Quản lý mua hàng",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 7,
+    "body": [
+      {
+        "type": "p",
+        "text": "Hợp đồng nguyên tắc là cách phổ biến để nhà thầu “giữ giá” với nhà cung cấp thép, bê tông thương phẩm, xi măng hay cát đá trong suốt thời gian thi công, rồi đặt hàng thành nhiều đợt theo tiến độ. Tuy vậy, nhiều doanh nghiệp xây dựng ký hợp đồng nguyên tắc cho có: giá khung không rõ cơ chế điều chỉnh, đơn hàng đợt không bám vào giá đã chốt, và đến khi quyết toán mới phát hiện mỗi đợt một giá."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này tập trung vào cách vận hành hợp đồng nguyên tắc với nhà cung cấp: nội dung cần chốt, cách thiết kế giá khung và biên điều chỉnh, quy trình đặt hàng theo đợt, cách ghi nhận chi phí cam kết và những điểm kiểm soát để giá khung thực sự được tuân thủ."
+      },
+      {
+        "type": "h2",
+        "text": "Hợp đồng nguyên tắc là gì và khi nào nên dùng"
+      },
+      {
+        "type": "p",
+        "text": "Trong mua hàng công trình, hợp đồng nguyên tắc là thỏa thuận khung giữa nhà thầu và nhà cung cấp về đơn giá, quy cách, điều kiện giao hàng, thanh toán và thời hạn áp dụng, nhưng chưa chốt khối lượng cụ thể của từng lần mua. Khối lượng được xác định qua các đơn đặt hàng đợt (call-off) phát hành khi công trường cần. Giá trị pháp lý và nghĩa vụ cụ thể của mỗi bên phụ thuộc vào cách soạn điều khoản, vì vậy doanh nghiệp nên rà soát với bộ phận pháp chế hoặc tư vấn theo quy định hiện hành."
+      },
+      {
+        "type": "p",
+        "text": "Hợp đồng nguyên tắc phát huy hiệu quả khi:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Vật tư được dùng lặp lại nhiều đợt trong thời gian dài: bê tông thương phẩm, thép, xi măng, gạch, cát đá, phụ kiện điện nước.",
+          "Tổng khối lượng có thể ước tính từ dự toán thi công nhưng thời điểm và số lượng từng đợt phụ thuộc tiến độ.",
+          "Thị trường có biến động giá, doanh nghiệp muốn khóa mức giá hoặc ít nhất là khóa cơ chế tính giá.",
+          "Doanh nghiệp muốn giảm số lần chào giá lặp lại cho cùng một loại vật tư, dành công sức cho các gói mua lớn hoặc đặc thù."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Ngược lại, với vật tư mua một lần, giá trị nhỏ hoặc thiết bị đặc chủng, chào giá cạnh tranh cho từng lần mua thường đơn giản và minh bạch hơn."
+      },
+      {
+        "type": "h2",
+        "text": "Những nội dung cần chốt trong hợp đồng nguyên tắc"
+      },
+      {
+        "type": "p",
+        "text": "Một hợp đồng nguyên tắc tốt phải đủ rõ để người đặt hàng ở công trường không cần đàm phán lại mỗi đợt. Các nội dung tối thiểu nên có:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Danh mục vật tư kèm mã, quy cách, tiêu chuẩn kỹ thuật và đơn vị tính thống nhất với danh mục vật tư của doanh nghiệp.",
+          "Đơn giá khung theo từng mã, đã gồm hay chưa gồm vận chuyển, bơm, thuế; điều kiện giao tại chân công trình hay tại kho.",
+          "Khối lượng dự kiến và thời hạn áp dụng, nói rõ khối lượng chỉ để tham khảo hay là cam kết tối thiểu.",
+          "Cơ chế điều chỉnh giá: chỉ số tham chiếu, biên dao động cho phép, chu kỳ xem xét và thủ tục lập phụ lục.",
+          "Cách đặt hàng đợt: ai được phát hành đơn hàng, thời gian báo trước, hình thức xác nhận của nhà cung cấp.",
+          "Điều kiện giao nhận, chứng từ đi kèm (phiếu giao hàng, chứng chỉ chất lượng), xử lý hàng thiếu, sai quy cách.",
+          "Điều kiện thanh toán, tạm ứng nếu có, và cách đối chiếu công nợ theo kỳ."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Khối lượng dự kiến: tham khảo hay cam kết?"
+      },
+      {
+        "type": "p",
+        "text": "Đây là điểm hay gây tranh chấp. Nếu hợp đồng ghi khối lượng dự kiến như một cam kết tối thiểu, nhà thầu có thể phải bồi thường khi thiết kế thay đổi và không mua đủ. Nếu chỉ ghi để tham khảo, nhà cung cấp sẽ khó giữ giá ở mức tốt. Cách cân bằng thường là ghi khối lượng tham khảo kèm cam kết giữ giá trong một khoảng khối lượng nhất định."
+      },
+      {
+        "type": "h2",
+        "text": "Giá khung và biên điều chỉnh giá"
+      },
+      {
+        "type": "p",
+        "text": "Ví dụ giả định: nhà thầu ký hợp đồng nguyên tắc bê tông thương phẩm mác 300 cho một công trình, giá khung 1.200 nghìn đồng/m³ giao tại chân công trình, biên điều chỉnh ±5% xem xét theo quý dựa trên giá xi măng. Ba đợt đầu áp đúng giá khung. Đến đợt 4, nhà cung cấp báo giá 1.320 nghìn đồng/m³ – tăng 10%, vượt biên trên 1.260."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "price-band",
+          "kind": "bars",
+          "title": "Giá đề nghị đợt 4 vượt biên điều chỉnh đã thỏa thuận",
+          "caption": "Biên điều chỉnh ±5% cho phép tối đa 1.260 nghìn đ/m³; mức 1.320 vượt biên nên phải đàm phán và lập phụ lục, không áp thẳng vào đơn hàng.",
+          "alt": "Biểu đồ cột ví dụ giả định về giá khung trong hợp đồng nguyên tắc bê tông: giá gốc 1.200 nghìn đồng/m³, biên trên +5% là 1.260, giá nhà cung cấp đề nghị đợt 4 là 1.320, vượt biên.",
+          "note": "Ví dụ giả định",
+          "unit": "nghìn đ/m³",
+          "items": [
+            {
+              "label": "Giá khung gốc",
+              "value": 1200,
+              "tone": "muted"
+            },
+            {
+              "label": "Biên trên (+5%)",
+              "value": 1260
+            },
+            {
+              "label": "Giá đề nghị đợt 4",
+              "value": 1320,
+              "tone": "accent"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Nếu người đặt hàng ở công trường chấp nhận giá mới ngay trên đơn hàng để kịp đổ bê tông, giá khung coi như mất tác dụng. Cách làm đúng là đơn hàng đợt 4 vẫn áp giá theo hợp đồng, phần đề nghị tăng giá được đưa về phòng mua hàng đàm phán, và nếu chấp nhận thì lập phụ lục giá có phê duyệt, ghi rõ ngày hiệu lực. Chỉ sau khi phụ lục có hiệu lực, các đơn hàng tiếp theo mới áp giá mới."
+      },
+      {
+        "type": "quote",
+        "text": "Giá khung chỉ có giá trị khi đơn hàng không thể tự ý vượt nó."
+      },
+      {
+        "type": "h2",
+        "text": "Đặt hàng theo đợt: quy trình và cam kết chi phí"
+      },
+      {
+        "type": "p",
+        "text": "Mỗi đợt đặt hàng nên đi qua một quy trình ngắn nhưng rõ ràng, thay vì một cuộc gọi điện từ chỉ huy trưởng cho nhân viên kinh doanh của nhà cung cấp."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "call-off-flow",
+          "kind": "flow",
+          "title": "Từ hợp đồng nguyên tắc đến từng đơn hàng đợt",
+          "caption": "Hợp đồng nguyên tắc chốt đơn giá và điều kiện; cam kết chi phí chỉ phát sinh khi từng đơn hàng đợt được duyệt và phát hành.",
+          "alt": "Sơ đồ quy trình hợp đồng nguyên tắc với nhà cung cấp: chốt giá khung, ký hợp đồng, phát hành đơn hàng theo đợt, giao nhận, đối chiếu thanh toán và điều chỉnh giá hoặc gia hạn.",
+          "steps": [
+            {
+              "label": "Chốt giá khung",
+              "detail": "Đơn giá, quy cách, biên điều chỉnh giá"
+            },
+            {
+              "label": "Ký hợp đồng nguyên tắc",
+              "detail": "Thời hạn, khối lượng dự kiến, điều kiện giao"
+            },
+            {
+              "label": "Phát hành đơn hàng đợt",
+              "detail": "Áp giá từ hợp đồng, ghi nhận cam kết"
+            },
+            {
+              "label": "Giao nhận tại công trường",
+              "detail": "Kiểm đếm, lập phiếu nhập theo thực nhận"
+            },
+            {
+              "label": "Đối chiếu và thanh toán",
+              "detail": "Đơn hàng – nhận hàng – hóa đơn"
+            },
+            {
+              "label": "Điều chỉnh giá hoặc gia hạn",
+              "detail": "Bằng phụ lục có phê duyệt"
+            }
+          ],
+          "highlight": 2
+        }
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Công trường lập phiếu yêu cầu vật tư gắn với hạng mục WBS, khối lượng và ngày cần hàng; phòng mua hàng kiểm tra tồn kho trước khi đặt.",
+          "Đơn hàng đợt được tạo từ hợp đồng nguyên tắc, kế thừa mã vật tư và đơn giá, người lập không được sửa giá.",
+          "Đơn hàng được duyệt theo ngưỡng giá trị; giá trị đơn hàng ghi vào cột cam kết của đúng hạng mục và mã chi phí.",
+          "Nhà cung cấp xác nhận đơn hàng, giao hàng; công trường nhận hàng và lập phiếu nhập theo số lượng thực nhận."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Lưu ý quan trọng về chi phí cam kết: giá trị ước tính của cả hợp đồng nguyên tắc không nên ghi là cam kết ngay khi ký, vì như vậy ngân sách bị “khóa” quá sớm và báo cáo chi phí dự kiến bị đội lên. Cam kết chỉ phát sinh khi từng đơn hàng đợt được phát hành. Hợp đồng nguyên tắc dùng để kiểm soát đơn giá, còn đơn hàng dùng để kiểm soát ngân sách."
+      },
+      {
+        "type": "h2",
+        "text": "Theo dõi thực hiện hợp đồng nguyên tắc"
+      },
+      {
+        "type": "p",
+        "text": "Sau vài tháng thi công, phòng mua hàng cần trả lời được ba câu hỏi: đã đặt bao nhiêu so với khối lượng dự kiến, giá thực tế các đợt có đúng giá khung không, và nhà cung cấp giao hàng có đúng hẹn không. Một số chỉ số đơn giản để theo dõi:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Lũy kế giá trị và khối lượng đơn hàng đợt so với khối lượng dự kiến của hợp đồng.",
+          "Số đơn hàng có đơn giá khác giá khung và lý do (phụ lục, ngoài danh mục, mua gấp).",
+          "Tỷ lệ đợt giao đúng ngày, số biên bản sai lệch giao nhận theo nhà cung cấp.",
+          "Thời hạn còn lại của hợp đồng và các vật tư sắp hết khối lượng dự kiến để chuẩn bị gia hạn hoặc chào giá mới."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Khi hợp đồng sắp hết hạn hoặc khối lượng đã đặt gần chạm mức dự kiến, đó là thời điểm tốt để đánh giá lại: tiếp tục với nhà cung cấp hiện tại bằng phụ lục, hay mở chào giá cạnh tranh mới để kiểm tra mặt bằng giá thị trường."
+      },
+      {
+        "type": "h3",
+        "text": "Những lỗi thường gặp"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Danh mục trong hợp đồng dùng tên gọi khác với danh mục vật tư nội bộ, khiến đơn hàng không áp được giá tự động.",
+          "Mỗi công trường tự ký hợp đồng nguyên tắc riêng với cùng một nhà cung cấp, giá khác nhau, mất lợi thế đàm phán.",
+          "Phụ lục điều chỉnh giá ký sau khi đơn hàng đã giao, hồi tố giá mà không ai kiểm soát.",
+          "Không lưu chứng từ giao nhận và chứng chỉ chất lượng theo từng đợt, khó đối chiếu khi quyết toán."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ hợp đồng nguyên tắc như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trong ConBase Construction ERP, hợp đồng mua với nhà cung cấp – gồm hợp đồng cung cấp, hợp đồng dịch vụ và hợp đồng nguyên tắc – được quản lý trong phân hệ hợp đồng, có phụ lục giá để ghi nhận điều chỉnh đơn giá. Đơn hàng có thể được tạo từ hợp đồng nguyên tắc và áp đơn giá theo hợp đồng, bên cạnh cách tạo từ phiếu yêu cầu hoặc từ kết quả chào giá. Phiếu yêu cầu có kiểm tra tồn kho, đơn hàng đi qua luồng phê duyệt cấu hình được theo ngưỡng giá trị, và nhà cung cấp có thể xem đơn hàng, khai báo giao hàng qua cổng nhà cung cấp."
+      },
+      {
+        "type": "p",
+        "text": "Giá trị đơn hàng được ghi nhận ở giai đoạn cam kết trong sổ chi phí dự án theo WBS và mã chi phí; doanh nghiệp có thể chọn chính sách khi cam kết vượt ngân sách là không kiểm tra, cảnh báo hoặc chặn. Việc nhận hàng, biên bản sai lệch giao nhận và đối chiếu đơn hàng – nhận hàng – hóa đơn cũng nằm trong cùng hệ thống. Doanh nghiệp có thể đăng ký demo để xem luồng này trên dữ liệu mẫu."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Hợp đồng nguyên tắc khác hợp đồng mua bán thông thường thế nào?",
+        "a": "Hợp đồng nguyên tắc chốt đơn giá, quy cách và điều kiện chung nhưng chưa chốt khối lượng từng lần mua. Khối lượng cụ thể được xác định qua các đơn đặt hàng đợt phát hành theo nhu cầu công trường."
+      },
+      {
+        "q": "Có nên ghi toàn bộ giá trị hợp đồng nguyên tắc vào chi phí cam kết?",
+        "a": "Thông thường là không. Cam kết nên ghi khi từng đơn hàng đợt được phát hành; hợp đồng nguyên tắc dùng để kiểm soát đơn giá chứ không để giữ chỗ ngân sách."
+      },
+      {
+        "q": "Nhà cung cấp đòi tăng giá giữa chừng thì xử lý ra sao?",
+        "a": "Đơn hàng vẫn áp giá theo hợp đồng cho đến khi có phụ lục điều chỉnh giá được phê duyệt với ngày hiệu lực rõ ràng. Mức tăng nên được đối chiếu với cơ chế và biên điều chỉnh đã thỏa thuận."
+      },
+      {
+        "q": "Hợp đồng nguyên tắc có giá trị pháp lý không?",
+        "a": "Điều đó phụ thuộc vào nội dung và cách soạn điều khoản. Doanh nghiệp nên rà soát với pháp chế hoặc tư vấn theo quy định hiện hành."
+      }
+    ]
+  },
+  "en": {
+    "slug": "supplier-framework-agreements",
+    "title": "Supplier framework agreements: framework prices and call-off orders",
+    "description": "Framework agreements let contractors hold material prices and order in call-offs. How to set framework prices, adjustment bands, call-off steps and commitments.",
+    "category": "Procurement",
+    "author": "ConBase team",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "A framework agreement is the usual way for a contractor to “lock in” prices with suppliers of rebar, ready-mix concrete, cement or aggregates for the life of a project, then order in call-offs as the schedule requires. Yet many construction companies sign framework agreements as a formality: the framework price has no clear adjustment mechanism, call-off orders ignore the agreed price, and only at final account does anyone notice that every delivery was billed at a different rate."
+      },
+      {
+        "type": "p",
+        "text": "This article focuses on how to run supplier framework agreements in practice: what to agree, how to design framework prices and adjustment bands, how call-off ordering should work, how committed cost should be recorded, and which controls make sure the framework price is actually respected."
+      },
+      {
+        "type": "h2",
+        "text": "What a framework agreement is and when to use one"
+      },
+      {
+        "type": "p",
+        "text": "In construction procurement, a framework agreement is an umbrella contract between contractor and supplier that fixes unit prices, specifications, delivery and payment terms and a validity period, without fixing the quantity of each purchase. Quantities are set through call-off purchase orders issued when the site needs material. The legal effect and the precise obligations of each party depend on how the terms are drafted, so companies should review them with their legal team or advisers against current regulations."
+      },
+      {
+        "type": "p",
+        "text": "Framework agreements work best when:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Materials are bought repeatedly over a long period: ready-mix concrete, rebar, cement, bricks, aggregates, MEP fittings.",
+          "Total quantity can be estimated from the internal construction budget, but the timing and size of each delivery depend on progress.",
+          "Prices are volatile and the company wants to lock in a price, or at least lock in the pricing mechanism.",
+          "The company wants fewer repeat quotation rounds for the same material, freeing buyers for large or specialised packages."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "For one-off purchases, low-value items or specialised equipment, a competitive quotation for each purchase is usually simpler and more transparent."
+      },
+      {
+        "type": "h2",
+        "text": "What a framework agreement needs to fix"
+      },
+      {
+        "type": "p",
+        "text": "A good framework agreement is clear enough that the person ordering from site never has to renegotiate a call-off. At minimum it should cover:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "A list of materials with codes, specifications, technical standards and units that match the company’s material catalogue.",
+          "A framework unit price per item, stating whether transport, pumping and VAT are included, and whether delivery is to site or ex-warehouse.",
+          "Estimated quantity and validity period, stating whether the quantity is indicative or a minimum commitment.",
+          "A price adjustment mechanism: reference index, permitted band, review cycle and the procedure for a price appendix.",
+          "How call-offs work: who may issue orders, notice period, and how the supplier confirms.",
+          "Delivery and receiving terms, accompanying documents (delivery notes, quality certificates), and how shortages or wrong specifications are handled.",
+          "Payment terms, any advance, and how balances are reconciled each period."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Estimated quantity: indicative or committed?"
+      },
+      {
+        "type": "p",
+        "text": "This is a common source of disputes. If the agreement treats the estimated quantity as a minimum commitment, the contractor may owe compensation when the design changes and less is bought. If it is purely indicative, the supplier has little reason to hold a good price. A common balance is an indicative quantity combined with a price-hold commitment within a defined quantity range."
+      },
+      {
+        "type": "h2",
+        "text": "Framework prices and adjustment bands"
+      },
+      {
+        "type": "p",
+        "text": "Hypothetical example: a contractor signs a framework agreement for grade 300 ready-mix concrete at a framework price of 1,200 thousand VND per m³ delivered to site, with a ±5% adjustment band reviewed quarterly against cement prices. The first three call-offs are billed at the framework price. For call-off 4 the supplier quotes 1,320 thousand VND per m³ – 10% higher and above the 1,260 upper band."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "price-band",
+          "kind": "bars",
+          "title": "Call-off 4 price request exceeds the agreed band",
+          "caption": "A ±5% band allows at most 1,260 thousand VND/m³; 1,320 is outside it, so it must be negotiated and documented in an appendix, not keyed into the PO.",
+          "alt": "Hypothetical bar chart of a framework agreement price for ready-mix concrete: base price 1,200 thousand VND/m³, upper band +5% at 1,260, supplier's requested price for call-off 4 at 1,320, outside the band.",
+          "note": "Hypothetical example",
+          "unit": "thousand VND/m³",
+          "items": [
+            {
+              "label": "Base framework price",
+              "value": 1200,
+              "tone": "muted"
+            },
+            {
+              "label": "Upper band (+5%)",
+              "value": 1260
+            },
+            {
+              "label": "Requested, call-off 4",
+              "value": 1320,
+              "tone": "accent"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "If the site accepts the new price directly on the order to keep a pour on schedule, the framework price has effectively stopped working. The correct path is for call-off 4 to stay at the contract price while the increase request goes back to procurement for negotiation; if it is accepted, an approved price appendix is issued with a clear effective date. Only after the appendix takes effect do subsequent orders use the new price."
+      },
+      {
+        "type": "quote",
+        "text": "A framework price is only worth something if an order cannot quietly exceed it."
+      },
+      {
+        "type": "h2",
+        "text": "Call-off ordering: process and committed cost"
+      },
+      {
+        "type": "p",
+        "text": "Each call-off should follow a short but explicit process, rather than a phone call from the site manager to the supplier’s sales rep."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "call-off-flow",
+          "kind": "flow",
+          "title": "From framework agreement to each call-off order",
+          "caption": "The framework agreement fixes prices and terms; committed cost only arises when each call-off order is approved and issued.",
+          "alt": "Process diagram of a supplier framework agreement: agree framework prices, sign the agreement, issue call-off purchase orders, receive on site, match and pay, then adjust prices or extend by appendix.",
+          "steps": [
+            {
+              "label": "Agree framework prices",
+              "detail": "Unit prices, specs, price adjustment band"
+            },
+            {
+              "label": "Sign framework agreement",
+              "detail": "Term, estimated volume, delivery terms"
+            },
+            {
+              "label": "Issue call-off order",
+              "detail": "Priced from the agreement, commitment recorded"
+            },
+            {
+              "label": "Receive on site",
+              "detail": "Count and post receipt as actually received"
+            },
+            {
+              "label": "Match and pay",
+              "detail": "PO – receipt – invoice"
+            },
+            {
+              "label": "Adjust price or extend",
+              "detail": "Through an approved appendix"
+            }
+          ],
+          "highlight": 2
+        }
+      },
+      {
+        "type": "ul",
+        "items": [
+          "The site raises a purchase request linked to a WBS item, with quantity and need date; procurement checks stock before ordering.",
+          "The call-off order is created from the framework agreement, inheriting material codes and unit prices; the person raising it cannot edit the price.",
+          "The order is approved according to value thresholds; its value is recorded as a commitment against the right WBS item and cost code.",
+          "The supplier confirms and delivers; the site receives and posts a goods receipt for the quantity actually received."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "An important point about committed cost: the estimated value of the whole framework agreement should not be recorded as a commitment when it is signed. Doing so locks the budget too early and inflates the forecast cost in reports. Commitments arise only when each call-off order is issued. The framework agreement controls unit prices; the purchase order controls the budget."
+      },
+      {
+        "type": "h2",
+        "text": "Monitoring framework agreement performance"
+      },
+      {
+        "type": "p",
+        "text": "After a few months on site, procurement should be able to answer three questions: how much has been ordered against the estimated quantity, whether call-off prices matched the framework price, and whether the supplier delivered on time. A few simple indicators help:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Cumulative call-off value and quantity against the agreement’s estimated quantity.",
+          "Number of orders priced differently from the framework price, and why (appendix, item not listed, urgent purchase).",
+          "On-time delivery rate and number of receipt discrepancy reports per supplier.",
+          "Remaining validity and items nearing their estimated quantity, so that an extension or a new tender can be prepared."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "When an agreement is close to expiry or ordered quantities approach the estimate, it is a good moment to reassess: continue with the current supplier through an appendix, or open a new competitive quotation to test the market price."
+      },
+      {
+        "type": "h3",
+        "text": "Common mistakes"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Item names in the agreement differ from the internal material catalogue, so orders cannot pick up the price automatically.",
+          "Each site signs its own framework agreement with the same supplier at different prices, losing negotiating leverage.",
+          "Price appendices are signed after the goods were delivered, applying prices retroactively without anyone checking.",
+          "Delivery documents and quality certificates are not kept per call-off, making final reconciliation difficult."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports framework agreements"
+      },
+      {
+        "type": "p",
+        "text": "In ConBase Construction ERP, purchase contracts with suppliers – supply contracts, service contracts and framework agreements – are managed in the contracts module, with price appendices to record unit price adjustments. Purchase orders can be created from a framework agreement and priced from it, in addition to being created from a purchase request or from a quotation award. Purchase requests include a stock check, orders go through a configurable approval workflow with value thresholds, and suppliers can view orders and declare deliveries through the supplier portal."
+      },
+      {
+        "type": "p",
+        "text": "Order values are recorded at the committed stage in the project cost ledger by WBS item and cost code; the company can choose what happens when a commitment exceeds budget: no check, a warning or a block. Goods receipts, receipt discrepancy reports and PO – receipt – invoice matching live in the same system. Companies can request a demo to see this flow on sample data."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How does a framework agreement differ from an ordinary purchase contract?",
+        "a": "A framework agreement fixes unit prices, specifications and general terms but not the quantity of each purchase. Quantities are set through call-off orders issued as the site needs material."
+      },
+      {
+        "q": "Should the whole framework agreement value be recorded as committed cost?",
+        "a": "Usually not. Commitments should be recorded when each call-off order is issued; the framework agreement controls unit prices rather than reserving budget."
+      },
+      {
+        "q": "What if the supplier asks for a price increase mid-project?",
+        "a": "Orders stay at the contract price until an approved price appendix with a clear effective date is in place. The increase should be checked against the agreed adjustment mechanism and band."
+      },
+      {
+        "q": "Is a framework agreement legally binding?",
+        "a": "That depends on its content and how the terms are drafted. Companies should review it with legal staff or advisers against current regulations."
+      }
+    ]
+  }
+}

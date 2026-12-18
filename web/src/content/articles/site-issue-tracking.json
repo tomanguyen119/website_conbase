@@ -1,0 +1,453 @@
+{
+  "key": "site-issue-tracking",
+  "published": "2026-12-18",
+  "cover": "field",
+  "modules": [
+    "construction"
+  ],
+  "related": [
+    "mobile-site-reporting",
+    "ncr-root-cause",
+    "digital-site-diary"
+  ],
+  "vi": {
+    "slug": "quan-ly-su-co-hien-truong",
+    "title": "Sự cố công trường: ghi nhận và xử lý đến cùng với ảnh trước – sau",
+    "description": "Quản lý sự cố công trường từ lúc phát hiện đến khi đóng: thông tin cần ghi, phân loại sang NCR, an toàn hay phát sinh, ảnh trước – sau làm bằng chứng khắc phục.",
+    "category": "Quản lý thi công",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "Sự cố công trường – một mảng tường bị nứt, ống thoát nước bị tắc, mặt bằng chưa bàn giao, cốt thép chờ bị cong – xảy ra hằng ngày trên mọi công trình. Vấn đề không nằm ở việc sự cố công trường xuất hiện, mà ở chỗ chúng được báo qua nhóm chat, được hứa “để em xử lý”, rồi trôi mất giữa hàng trăm tin nhắn khác cho đến khi tư vấn giám sát phát hiện lại trong buổi nghiệm thu."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này tập trung vào vòng đời của một sự cố hiện trường: thông tin tối thiểu cần ghi, cách phân loại để chuyển đúng luồng xử lý, vai trò của ảnh trước và sau khắc phục, và cách đọc danh sách sự cố để thấy vấn đề hệ thống. Bài không đi sâu vào phân tích nguyên nhân gốc hay hồ sơ an toàn lao động, vốn được trình bày ở các bài riêng."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao sự cố nhỏ lại gây thiệt hại lớn"
+      },
+      {
+        "type": "p",
+        "text": "Phần lớn sự cố hiện trường đều nhỏ nếu được xử lý sớm. Một vết thấm ở vách tầng hầm phát hiện khi chưa trát chỉ cần vài giờ xử lý; cùng vết thấm đó phát hiện sau khi đã hoàn thiện sơn có thể phải đục phá, làm lại và kéo theo tranh cãi với chủ đầu tư. Một mặt bằng chưa giải phóng báo muộn có thể khiến tổ đội và máy chờ việc nhiều ngày."
+      },
+      {
+        "type": "p",
+        "text": "Thiệt hại thường đến từ ba lỗ hổng: không ai chịu trách nhiệm rõ ràng, không có hạn xử lý, và không có bằng chứng đã khắc phục. Một quy trình quản lý sự cố tốt chỉ cần bịt đúng ba lỗ hổng này."
+      },
+      {
+        "type": "h2",
+        "text": "Một bản ghi sự cố hiện trường cần những thông tin gì"
+      },
+      {
+        "type": "p",
+        "text": "Bản ghi càng nhanh tạo càng tốt, nhưng phải đủ để người khác hiểu và xử lý mà không cần gọi điện hỏi lại. Tối thiểu nên có:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Vị trí cụ thể: hạng mục, tầng, trục, phòng – đủ để người khác tìm đến đúng chỗ.",
+          "Mô tả ngắn: hiện tượng gì, quy mô ước lượng, có ảnh hưởng đến công việc tiếp theo không.",
+          "Ảnh trước khi xử lý, chụp tại chỗ, có góc rộng để định vị và góc gần để thấy chi tiết.",
+          "Mức độ: thấp, trung bình, cao, dựa trên tiêu chí đã thống nhất như ảnh hưởng an toàn, tiến độ hay chi phí.",
+          "Người chịu trách nhiệm xử lý và hạn xử lý dự kiến.",
+          "Bên liên quan: tổ đội, thầu phụ hay nhà cung cấp gây ra hoặc cần tham gia khắc phục."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Nguyên tắc quan trọng là ghi nhận tại chỗ, ngay khi thấy. Ghi bù cuối ngày từ trí nhớ thường thiếu vị trí và ảnh, và đó chính là hai thông tin quyết định việc xử lý có nhanh hay không."
+      },
+      {
+        "type": "h2",
+        "text": "Phân loại sự cố để chuyển đúng luồng xử lý"
+      },
+      {
+        "type": "p",
+        "text": "Không phải mọi “sự cố” đều xử lý giống nhau. Có những vấn đề chỉ cần đội thi công khắc phục, nhưng có những trường hợp cần mở hồ sơ khác vì có hệ quả về chất lượng, an toàn hay hợp đồng. Phân loại ngay từ đầu giúp không bỏ sót nghĩa vụ:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "issue-routing",
+          "kind": "matrix",
+          "title": "Phân loại sự cố hiện trường để chuyển đúng luồng",
+          "caption": "Sự cố có hệ quả về chất lượng, an toàn hay phạm vi hợp đồng cần mở thêm hồ sơ tương ứng, không chỉ ghi nhận và khắc phục.",
+          "alt": "Bảng phân loại sự cố công trường: vấn đề hiện trường thông thường, lỗi chất lượng cần NCR, sự cố hoặc cận sự cố an toàn, và thay đổi phạm vi cần lập phát sinh, kèm ví dụ và người xử lý chính.",
+          "corner": "Loại sự cố",
+          "columns": [
+            "Ví dụ",
+            "Hồ sơ cần mở",
+            "Người xử lý chính"
+          ],
+          "rows": [
+            {
+              "label": "Vấn đề hiện trường",
+              "cells": [
+                "Ống tắc, thiếu chi tiết",
+                "Phiếu vấn đề có ảnh",
+                "Cán bộ kỹ thuật"
+              ]
+            },
+            {
+              "label": "Lỗi chất lượng",
+              "cells": [
+                "Bê tông rỗ, sai cao độ",
+                "Phiếu NCR",
+                "QA/QC"
+              ]
+            },
+            {
+              "label": "An toàn",
+              "cells": [
+                "Lan can hở, vật rơi",
+                "Hồ sơ an toàn, sự cố",
+                "Cán bộ an toàn"
+              ]
+            },
+            {
+              "label": "Thay đổi phạm vi",
+              "cells": [
+                "Thiết kế điều chỉnh",
+                "Đề nghị phát sinh",
+                "QS, hợp đồng"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Một sự cố có thể thuộc nhiều loại cùng lúc. Một mảng bê tông rỗ vừa là lỗi chất lượng cần NCR, vừa có thể làm chậm hạng mục tiếp theo. Khi đó, phiếu vấn đề hiện trường là nơi theo dõi việc khắc phục, còn NCR là nơi xử lý trách nhiệm và nguyên nhân; hai hồ sơ nên tham chiếu lẫn nhau."
+      },
+      {
+        "type": "h2",
+        "text": "Vòng đời của một sự cố: từ phát hiện đến đóng"
+      },
+      {
+        "type": "p",
+        "text": "Một sự cố chỉ thực sự “xong” khi có bằng chứng khắc phục và có người khác xác nhận. Vòng đời tối thiểu gồm năm bước:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Phát hiện và ghi nhận: người thấy sự cố tạo bản ghi ngay tại chỗ, kèm ảnh trước và vị trí.",
+          "Phân loại và giao xử lý: cán bộ kỹ thuật hoặc chỉ huy phó xác định loại, mức độ, người chịu trách nhiệm và hạn xử lý.",
+          "Khắc phục: tổ đội hoặc thầu phụ xử lý; nếu cần vật tư, máy hay phát sinh chi phí, ghi rõ để tính đúng cho bên gây ra.",
+          "Ảnh sau và xác nhận: người khắc phục chụp ảnh sau cùng vị trí, cùng góc; người giao việc kiểm tra tại chỗ.",
+          "Đóng: sự cố được đóng khi người xác nhận đồng ý; nếu chưa đạt, trả lại kèm ghi chú."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "issue-lifecycle",
+          "kind": "flow",
+          "title": "Vòng đời sự cố công trường từ phát hiện đến đóng",
+          "caption": "Bước ảnh sau và xác nhận là điểm biến lời hứa “đã xử lý” thành bằng chứng có thể kiểm tra lại.",
+          "alt": "Quy trình xử lý sự cố công trường: phát hiện và ghi nhận kèm ảnh trước, phân loại và giao xử lý, khắc phục, chụp ảnh sau và xác nhận tại chỗ, đóng sự cố.",
+          "highlight": 3,
+          "steps": [
+            {
+              "label": "Phát hiện, ghi nhận",
+              "detail": "Tại chỗ, ảnh trước, vị trí"
+            },
+            {
+              "label": "Phân loại, giao việc",
+              "detail": "Mức độ, người xử lý, hạn"
+            },
+            {
+              "label": "Khắc phục",
+              "detail": "Ghi rõ chi phí và bên gây ra"
+            },
+            {
+              "label": "Ảnh sau, xác nhận",
+              "detail": "Cùng vị trí, cùng góc chụp"
+            },
+            {
+              "label": "Đóng sự cố",
+              "detail": "Hoặc trả lại kèm ghi chú"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Ảnh trước – sau: bằng chứng, không phải trang trí"
+      },
+      {
+        "type": "p",
+        "text": "Ảnh trước và sau chỉ có giá trị khi so sánh được. Ví dụ giả định: một vết thấm ở vách tầng hầm trục B được ghi nhận với ảnh góc rộng thấy cả số trục và ảnh cận cảnh vết thấm. Năm ngày sau, tổ chống thấm chụp ảnh sau tại đúng vị trí đó, cùng góc. Khi tư vấn giám sát hỏi lại trong buổi nghiệm thu, cặp ảnh này trả lời câu hỏi trong vài giây thay vì một cuộc tranh luận."
+      },
+      {
+        "type": "quote",
+        "text": "Một sự cố chưa có ảnh sau thì vẫn đang mở, dù ai đó đã nói là xong."
+      },
+      {
+        "type": "h2",
+        "text": "Đọc danh sách sự cố để thấy vấn đề hệ thống"
+      },
+      {
+        "type": "p",
+        "text": "Khi sự cố được ghi nhận nhất quán, danh sách sự cố trở thành dữ liệu quản trị. Mỗi tuần, chỉ huy trưởng nên xem ba câu hỏi: những sự cố nào đã quá hạn xử lý, loại sự cố nào lặp lại nhiều nhất, và tổ đội hoặc thầu phụ nào liên quan đến nhiều sự cố nhất. Một loại lỗi lặp lại ở nhiều tầng thường là dấu hiệu của vấn đề quy trình – biện pháp thi công, bản vẽ thiếu chi tiết hay tay nghề – cần xử lý tận gốc chứ không chỉ khắc phục từng chỗ."
+      },
+      {
+        "type": "p",
+        "text": "Đưa số sự cố quá hạn vào nội dung họp giao ban tuần giúp việc theo dõi không phụ thuộc vào trí nhớ của bất kỳ ai."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ quản lý sự cố hiện trường như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP là ứng dụng web có giao diện tương thích điện thoại, chưa có ứng dụng cài đặt riêng. Tại công trường, người dùng tạo vấn đề hiện trường gắn với dự án, chụp ảnh trước và sau khắc phục trực tiếp từ camera. Khi sóng yếu, vấn đề hiện trường và ảnh được lưu vào hàng đợi ngoại tuyến và đồng bộ lại khi có mạng mà không tạo bản trùng; các dữ liệu khác như nhật ký công trường và khối lượng tiến độ vẫn cần kết nối mạng khi gửi."
+      },
+      {
+        "type": "p",
+        "text": "Các luồng liên quan cũng có sẵn trong cùng hệ thống: kiểm tra chất lượng và NCR, hồ sơ an toàn có thể đóng khi xử lý xong, sự cố có theo dõi trạng thái, và phát sinh hợp đồng đi từ đề nghị đến phụ lục. Quy chế phân loại, mức độ và thời hạn xử lý vẫn do doanh nghiệp quy định. Doanh nghiệp có thể đăng ký demo để xem luồng ghi nhận sự cố có ảnh trên dữ liệu mẫu."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Ghi nhận sự cố công trường cần những thông tin gì?",
+        "a": "Tối thiểu gồm vị trí cụ thể, mô tả ngắn, ảnh trước khi xử lý, mức độ, người chịu trách nhiệm và hạn xử lý. Nên ghi ngay tại chỗ thay vì ghi bù cuối ngày."
+      },
+      {
+        "q": "Khi nào sự cố hiện trường cần lập NCR?",
+        "a": "Khi sự cố là sai lệch so với yêu cầu chất lượng hoặc bản vẽ, như bê tông rỗ hay sai cao độ. Phiếu vấn đề theo dõi việc khắc phục, còn NCR xử lý trách nhiệm và nguyên nhân."
+      },
+      {
+        "q": "Vì sao cần ảnh sau khi khắc phục?",
+        "a": "Ảnh sau chụp cùng vị trí, cùng góc với ảnh trước là bằng chứng sự cố đã được xử lý, giúp người xác nhận kiểm tra và trả lời nhanh khi tư vấn giám sát hay chủ đầu tư hỏi lại."
+      },
+      {
+        "q": "Có ghi nhận sự cố được khi công trường mất sóng không?",
+        "a": "Tùy hệ thống. Trong ConBase, vấn đề hiện trường và ảnh được lưu vào hàng đợi ngoại tuyến và đồng bộ khi có mạng; các loại dữ liệu khác vẫn cần kết nối khi gửi."
+      }
+    ]
+  },
+  "en": {
+    "slug": "site-issue-tracking",
+    "title": "Construction Site Issue Tracking: Record and Close With Before/After Photos",
+    "description": "Track construction site issues from discovery to close: what to record, when to route to NCR, safety or variation, and before/after photos as proof of the fix.",
+    "category": "Site management",
+    "author": "ConBase team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "Site issues – a cracked wall panel, a blocked drain, an area not yet handed over, bent starter bars – happen every day on every project. The problem is not that construction site issues occur, but that they are reported in chat groups, met with “leave it with me”, and then lost among hundreds of other messages until the supervising consultant finds them again at an inspection."
+      },
+      {
+        "type": "p",
+        "text": "This article focuses on the life cycle of a site issue: the minimum information to record, how to classify issues so they go down the right path, the role of before and after photos, and how to read the issue list to spot systemic problems. It does not go deep into root cause analysis or safety records, which are covered in separate articles."
+      },
+      {
+        "type": "h2",
+        "text": "Why small issues cause big losses"
+      },
+      {
+        "type": "p",
+        "text": "Most site issues are small if dealt with early. A damp patch on a basement wall caught before plastering takes a few hours to fix; the same patch found after painting may need breaking out, rework and an argument with the client. An unreleased work area reported late can leave crews and plant idle for days."
+      },
+      {
+        "type": "p",
+        "text": "Losses usually come from three gaps: no clear owner, no deadline and no proof of the fix. A good issue process only needs to close those three gaps."
+      },
+      {
+        "type": "h2",
+        "text": "What a site issue record needs"
+      },
+      {
+        "type": "p",
+        "text": "The faster a record is created the better, but it must be enough for someone else to understand and act without phoning to ask. At minimum:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Exact location: package, floor, grid line, room – enough for someone else to find the spot.",
+          "Short description: what is happening, rough extent, whether it affects the next activity.",
+          "Photo before the fix, taken on the spot, with a wide shot for location and a close-up for detail.",
+          "Severity: low, medium or high, based on agreed criteria such as safety, schedule or cost impact.",
+          "Who is responsible for the fix and the expected due date.",
+          "Parties involved: the crew, subcontractor or supplier that caused it or must help fix it."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "The key principle is to record on the spot, when you see it. Records written up from memory at the end of the day usually lack location and photos – exactly the two pieces of information that decide how fast the issue gets fixed."
+      },
+      {
+        "type": "h2",
+        "text": "Classifying issues to route them correctly"
+      },
+      {
+        "type": "p",
+        "text": "Not every “issue” is handled the same way. Some only need the site team to fix them, but others require a different record because they have quality, safety or contractual consequences. Classifying at the start avoids missed obligations:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "issue-routing",
+          "kind": "matrix",
+          "title": "Classifying site issues to route them correctly",
+          "caption": "Issues with quality, safety or contract-scope consequences need an additional record, not just logging and fixing.",
+          "alt": "Construction site issue classification table: ordinary site issues, quality defects needing an NCR, safety incidents or near misses, and scope changes needing a variation, with examples and the main owner.",
+          "corner": "Issue type",
+          "columns": [
+            "Example",
+            "Record to open",
+            "Main owner"
+          ],
+          "rows": [
+            {
+              "label": "Site issue",
+              "cells": [
+                "Blocked pipe, missing detail",
+                "Issue record with photos",
+                "Site engineer"
+              ]
+            },
+            {
+              "label": "Quality defect",
+              "cells": [
+                "Honeycombing, wrong level",
+                "NCR",
+                "QA/QC"
+              ]
+            },
+            {
+              "label": "Safety",
+              "cells": [
+                "Open edge, falling object",
+                "Safety or incident record",
+                "Safety officer"
+              ]
+            },
+            {
+              "label": "Scope change",
+              "cells": [
+                "Revised design",
+                "Variation request",
+                "QS, contracts"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "An issue can belong to more than one type. A honeycombed concrete section is a quality defect needing an NCR and may also delay the next package. In that case the site issue record tracks the fix while the NCR handles responsibility and cause; the two records should reference each other."
+      },
+      {
+        "type": "h2",
+        "text": "The issue life cycle: from discovery to close"
+      },
+      {
+        "type": "p",
+        "text": "An issue is only really “done” when there is proof of the fix and someone else has confirmed it. The minimum life cycle has five steps:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Discover and record: whoever sees the issue creates a record on the spot, with a before photo and location.",
+          "Classify and assign: the site engineer or deputy site manager sets type, severity, owner and due date.",
+          "Fix: the crew or subcontractor carries out the fix; if materials, plant or extra cost are involved, record them so the cost lands with the party responsible.",
+          "After photo and confirmation: whoever fixed it takes an after photo at the same location and angle; the person who assigned it checks on site.",
+          "Close: the issue is closed when the confirmer agrees; if not, it is returned with a note."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "issue-lifecycle",
+          "kind": "flow",
+          "title": "Site issue life cycle from discovery to close",
+          "caption": "The after-photo and confirmation step turns a promise of “fixed” into evidence that can be checked again later.",
+          "alt": "Construction site issue tracking process: discover and record with a before photo, classify and assign, fix, take an after photo and confirm on site, close the issue.",
+          "highlight": 3,
+          "steps": [
+            {
+              "label": "Discover, record",
+              "detail": "On the spot, before photo, location"
+            },
+            {
+              "label": "Classify, assign",
+              "detail": "Severity, owner, due date"
+            },
+            {
+              "label": "Fix",
+              "detail": "Record cost and responsible party"
+            },
+            {
+              "label": "After photo, confirm",
+              "detail": "Same location, same angle"
+            },
+            {
+              "label": "Close the issue",
+              "detail": "Or return it with a note"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Before and after photos: evidence, not decoration"
+      },
+      {
+        "type": "p",
+        "text": "Before and after photos are only useful if they can be compared. Hypothetical example: a damp patch on the basement wall at grid B is recorded with a wide shot showing the grid marker and a close-up of the patch. Five days later the waterproofing crew takes the after photo at exactly that spot, from the same angle. When the supervising consultant asks about it at inspection, the pair of photos answers the question in seconds instead of starting an argument."
+      },
+      {
+        "type": "quote",
+        "text": "An issue without an after photo is still open, whoever says it is done."
+      },
+      {
+        "type": "h2",
+        "text": "Reading the issue list to find systemic problems"
+      },
+      {
+        "type": "p",
+        "text": "Once issues are recorded consistently, the issue list becomes management data. Each week the site manager should ask three questions: which issues are past due, which issue types recur most, and which crews or subcontractors are linked to the most issues. The same defect recurring on several floors usually points to a process problem – method statement, missing drawing detail or workmanship – that needs fixing at the source, not spot by spot."
+      },
+      {
+        "type": "p",
+        "text": "Putting the number of overdue issues on the weekly site meeting agenda means follow-up no longer depends on anyone’s memory."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports site issue tracking"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP is a web application with a phone-friendly interface; there is no separate installable app. On site, users create field issues linked to the project and take before and after photos directly from the camera. When the signal is weak, field issues and photos are saved to an offline queue and synchronised when the connection returns, without creating duplicates; other data such as the site diary and progress quantities still need a connection to submit."
+      },
+      {
+        "type": "p",
+        "text": "Related workflows are in the same system: quality inspections and NCRs, safety records that can be closed when resolved, incidents with status tracking, and contract variations from request to appendix. Classification rules, severity levels and response times remain the company’s own policy. You can request a demo to see photo-based issue recording on sample data."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What information should a site issue record contain?",
+        "a": "At minimum an exact location, a short description, a photo before the fix, severity, the responsible person and a due date. Record it on the spot rather than writing it up at the end of the day."
+      },
+      {
+        "q": "When does a site issue need an NCR?",
+        "a": "When it is a deviation from quality requirements or drawings, such as honeycombing or a wrong level. The issue record tracks the fix, while the NCR deals with responsibility and cause."
+      },
+      {
+        "q": "Why is an after photo needed?",
+        "a": "An after photo taken at the same location and angle as the before photo is evidence the issue was fixed, letting the confirmer check it and answer quickly when the consultant or client asks."
+      },
+      {
+        "q": "Can site issues be recorded without a mobile signal?",
+        "a": "It depends on the system. In ConBase, field issues and photos are saved to an offline queue and synchronised when online; other data types still need a connection to submit."
+      }
+    ]
+  }
+}

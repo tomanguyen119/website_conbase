@@ -1,0 +1,468 @@
+{
+  "key": "weekly-project-meeting",
+  "published": "2026-12-18",
+  "cover": "projectOverview",
+  "modules": [
+    "project",
+    "construction"
+  ],
+  "related": [
+    "project-360-report",
+    "progress-by-verified-quantity",
+    "digital-site-diary"
+  ],
+  "vi": {
+    "slug": "hop-giao-ban-du-an-hang-tuan",
+    "title": "Họp giao ban công trường hằng tuần dựa trên dữ liệu, không báo cáo miệng",
+    "description": "Cách tổ chức họp giao ban công trường hằng tuần dựa trên dữ liệu: chốt số trước họp, chương trình 60 phút, biên bản giao việc có người, có hạn và cách đo.",
+    "category": "Quản lý dự án",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "Họp giao ban công trường hằng tuần là nơi giám đốc dự án, chỉ huy trưởng, kỹ thuật, kinh tế và đại diện thầu phụ ngồi lại để nắm tình hình và ra quyết định. Thực tế ở nhiều dự án, buổi họp kéo dài hai ba tiếng, mỗi người lần lượt báo cáo miệng theo trí nhớ, số liệu của bộ phận này mâu thuẫn với bộ phận kia và kết luận cuối buổi chỉ là “các bên chú ý đẩy nhanh tiến độ”."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này hướng dẫn chuyển giao ban từ báo cáo miệng sang giao ban dựa trên dữ liệu: số liệu được chốt trước họp, chương trình có thời lượng rõ ràng, chỉ thảo luận các điểm lệch, và mỗi kết luận đều có người chịu trách nhiệm, hạn hoàn thành và cách kiểm tra."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao giao ban bằng báo cáo miệng kém hiệu quả"
+      },
+      {
+        "type": "p",
+        "text": "Báo cáo miệng có ba điểm yếu. Một là không kiểm chứng được: “phần thô tầng 7 đạt khoảng 80%” có thể là cảm nhận của người báo cáo chứ không phải khối lượng đã đo. Hai là mất thời gian: mỗi người trình bày toàn bộ phần việc của mình, kể cả những phần đang chạy bình thường. Ba là không để lại dấu vết: tuần sau không ai nhớ chính xác đã hứa gì, ai hứa, hạn đến ngày nào."
+      },
+      {
+        "type": "p",
+        "text": "Giao ban dựa trên dữ liệu đảo ngược cách làm: số liệu đến trước, con người đến sau. Mọi người đọc gói dữ liệu trước buổi họp, buổi họp chỉ dành cho những gì lệch khỏi kế hoạch và cần quyết định."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "oral-vs-data",
+          "kind": "compare",
+          "title": "Giao ban báo cáo miệng và giao ban dựa trên dữ liệu",
+          "caption": "Khi số liệu được chốt trước buổi họp, thời gian họp dành cho quyết định thay vì tranh luận xem con số nào đúng.",
+          "alt": "So sánh họp giao ban công trường kiểu báo cáo miệng với họp giao ban dựa trên dữ liệu đã chốt: nguồn số liệu, thời lượng, cách ghi kết luận và theo dõi việc.",
+          "left": {
+            "title": "Báo cáo miệng",
+            "items": [
+              "Mỗi người tự đọc số của mình",
+              "Tiến độ theo % ước lượng",
+              "Họp kéo dài, lạc đề",
+              "Kết luận không ghi người, hạn"
+            ]
+          },
+          "right": {
+            "title": "Dựa trên dữ liệu",
+            "items": [
+              "Số liệu chốt trước họp, một nguồn",
+              "Tiến độ theo khối lượng xác nhận",
+              "Chỉ bàn các điểm lệch",
+              "Mỗi việc có người, hạn, cách đo"
+            ]
+          }
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Nguyên tắc 1: chốt số liệu trước buổi họp"
+      },
+      {
+        "type": "p",
+        "text": "Đặt một mốc chốt số cố định, ví dụ 17 giờ thứ Năm cho buổi họp sáng thứ Sáu. Đến mốc này, các bộ phận phải cập nhật xong dữ liệu của tuần trên hệ thống hoặc trên mẫu chung, và người phụ trách tổng hợp phát hành một gói dữ liệu duy nhất cho buổi họp. Mọi con số dùng trong họp đều lấy từ gói này; số liệu phát sinh sau mốc chốt được ghi nhận nhưng đưa vào tuần sau."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Tiến độ: khối lượng đã thực hiện và đã được xác nhận theo hạng mục, so với kế hoạch tuần và lũy kế.",
+          "Nhân lực và thiết bị: số người theo tổ đội, thầu phụ; máy móc có mặt, máy hỏng, máy chờ việc.",
+          "An toàn: các ghi nhận vi phạm, sự cố, cận sự cố trong tuần và tình trạng xử lý.",
+          "Chất lượng: kết quả kiểm tra, phiếu không phù hợp (NCR) mới mở và đã đóng.",
+          "Vấn đề hiện trường: các vướng mắc có ảnh, vị trí, người xử lý và hạn.",
+          "Chi phí và mua hàng: ngân sách, chi phí cam kết, chi phí thực tế của các hạng mục đang thi công; vật tư sắp cần mà chưa có đơn hàng."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Nguyên tắc 2: chương trình họp có thời lượng và chỉ bàn điểm lệch"
+      },
+      {
+        "type": "p",
+        "text": "Một buổi giao ban tuần cho dự án quy mô vừa nên gói trong khoảng 60 phút. Chương trình cố định giúp mọi người biết phần của mình ở đâu và chuẩn bị đúng dữ liệu. Thứ tự gợi ý: bắt đầu bằng việc tồn từ tuần trước để tạo kỷ luật, sau đó là an toàn vì đây là ưu tiên không thương lượng, rồi tiến độ, chất lượng, chi phí, và kết thúc bằng phần chốt kết luận."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "agenda",
+          "kind": "matrix",
+          "title": "Chương trình giao ban 60 phút và dữ liệu đầu vào",
+          "caption": "Mỗi phần của buổi họp gắn với một nguồn dữ liệu và một người chuẩn bị, nên không ai phải trình bày từ trí nhớ.",
+          "alt": "Bảng chương trình họp giao ban dự án hằng tuần 60 phút: an toàn, tiến độ, chất lượng và sự cố, chi phí và mua hàng, việc tuần tới, kèm thời lượng, nguồn dữ liệu và người chuẩn bị.",
+          "corner": "Phần họp",
+          "columns": [
+            "Thời lượng",
+            "Dữ liệu đầu vào",
+            "Người chuẩn bị"
+          ],
+          "rows": [
+            {
+              "label": "Theo dõi việc tuần trước",
+              "cells": [
+                "5 phút",
+                "Danh sách việc",
+                "Thư ký dự án"
+              ]
+            },
+            {
+              "label": "An toàn",
+              "cells": [
+                "5 phút",
+                "Ghi nhận an toàn, sự cố",
+                "Cán bộ an toàn"
+              ]
+            },
+            {
+              "label": "Tiến độ",
+              "cells": [
+                "15 phút",
+                "Khối lượng đã xác nhận",
+                "Kỹ thuật hiện trường"
+              ]
+            },
+            {
+              "label": "Chất lượng, vướng mắc",
+              "cells": [
+                "15 phút",
+                "NCR, vấn đề có ảnh",
+                "QA/QC"
+              ]
+            },
+            {
+              "label": "Chi phí, mua hàng",
+              "cells": [
+                "10 phút",
+                "Ngân sách – cam kết",
+                "Kinh tế dự án"
+              ]
+            },
+            {
+              "label": "Kết luận, giao việc",
+              "cells": [
+                "10 phút",
+                "Biên bản họp",
+                "Giám đốc dự án"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Trong từng phần, người trình bày không đọc lại toàn bộ số liệu – mọi người đã có gói dữ liệu. Họ chỉ nêu các hạng mục lệch quá ngưỡng đã thống nhất, ví dụ chậm hơn kế hoạch tuần trên 10% khối lượng, chi phí cam kết vượt ngân sách hạng mục, NCR quá hạn xử lý. Với mỗi điểm lệch, câu hỏi là: nguyên nhân gì, cần quyết định gì, ai làm, đến khi nào."
+      },
+      {
+        "type": "h3",
+        "text": "Ví dụ giả định"
+      },
+      {
+        "type": "p",
+        "text": "Gói dữ liệu tuần cho thấy hạng mục “Bê tông dầm sàn tầng 9” đạt 140 m³ trên kế hoạch 220 m³. Thay vì nghe chỉ huy trưởng giải thích chung chung, giám đốc dự án nhìn nhật ký công trường thấy hai ngày mưa và một ngày thiếu bơm bê tông do nhà cung cấp điều xe sang công trình khác. Quyết định đưa ra trong năm phút: phòng mua hàng làm việc với nhà cung cấp để cam kết lịch bơm tuần tới, chỉ huy trưởng bố trí đổ bù vào thứ Bảy, tiêu chí kiểm tra là khối lượng xác nhận tuần sau đạt tối thiểu 300 m³."
+      },
+      {
+        "type": "h2",
+        "text": "Nguyên tắc 3: biên bản là danh sách việc, không phải văn xuôi"
+      },
+      {
+        "type": "p",
+        "text": "Biên bản giao ban hữu ích nhất là một danh sách việc có cấu trúc. Mỗi dòng gồm: nội dung việc, người chịu trách nhiệm (một người, không phải “các bên”), hạn hoàn thành, cách kiểm tra đã hoàn thành, và liên kết đến dữ liệu liên quan như vấn đề hiện trường, NCR hay đơn hàng. Biên bản được phát hành ngay trong ngày và là điểm khởi đầu của buổi họp tuần sau."
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Ghi việc theo động từ cụ thể: “Gửi bản vẽ điều chỉnh lỗ mở tầng 9 cho thầu phụ MEP”, không ghi “Chú ý phối hợp MEP”.",
+          "Mỗi việc chỉ một người chịu trách nhiệm, có thể có người phối hợp.",
+          "Hạn là ngày cụ thể, không phải “sớm” hay “tuần sau”.",
+          "Đầu buổi họp tuần sau, rà từng việc: xong, chưa xong và lý do, hoặc hủy có ghi nhận."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "Buổi giao ban tốt không đo bằng số giờ ngồi họp, mà bằng số quyết định được đưa ra và được thực hiện đúng hạn."
+      },
+      {
+        "type": "h2",
+        "text": "Những sai lầm thường gặp khi chuyển sang giao ban dựa trên dữ liệu"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Dữ liệu cập nhật muộn: nếu công trường chỉ nhập số liệu ngay trước buổi họp, gói dữ liệu sẽ thiếu và mọi người lại quay về báo cáo miệng. Nhật ký và khối lượng nên được cập nhật hằng ngày.",
+          "Trình chiếu quá nhiều bảng: gói dữ liệu nên ngắn gọn, nhấn vào điểm lệch; chi tiết để người cần tự xem.",
+          "Dùng số liệu chưa xác nhận: tiến độ nên dựa trên khối lượng đã được kỹ thuật hoặc giám sát xác nhận, không dựa trên phần trăm tự đánh giá.",
+          "Không theo dõi việc: nếu không rà danh sách việc đầu mỗi buổi, biên bản nhanh chóng mất giá trị."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ họp giao ban như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP cung cấp phần lớn dữ liệu đầu vào cho gói giao ban từ cùng một nguồn: nhật ký công trường ghi thời tiết, nội dung công việc, vướng mắc, chỉ thị và số nhân lực theo tổ đội, thầu phụ; báo cáo khối lượng theo hạng mục WBS được người thứ hai xác nhận trước khi tính vào tiến độ; vấn đề hiện trường có ảnh trước và sau xử lý (ghi nhận được cả khi mất mạng, đồng bộ lại khi có kết nối); ghi nhận an toàn, sự cố và phiếu NCR. Màn hình tổng hợp 360 của dự án đặt tiến độ, chi phí, hợp đồng và hiện trường cạnh nhau, còn phần kiểm soát chi phí cho thấy ngân sách, cam kết và thực tế theo hạng mục."
+      },
+      {
+        "type": "p",
+        "text": "Báo cáo có thể được lập lịch gửi định kỳ, mỗi người nhận chỉ thấy dữ liệu trong phạm vi quyền của mình. ConBase hiện chưa có mô-đun quản lý công việc dự án riêng (đang trong lộ trình), nên danh sách việc sau họp vẫn cần được theo dõi trong biên bản hoặc công cụ doanh nghiệp đang dùng. Doanh nghiệp có thể đăng ký buổi trình diễn để xem cách chuẩn bị gói dữ liệu giao ban từ dữ liệu dự án."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Họp giao ban công trường nên kéo dài bao lâu?",
+        "a": "Với dự án quy mô vừa, khoảng 60 phút là đủ nếu số liệu đã được chốt và phát hành trước. Dự án lớn có thể tách giao ban theo khu vực hoặc gói thầu rồi tổng hợp lên cấp dự án."
+      },
+      {
+        "q": "Ai nên tham dự họp giao ban tuần?",
+        "a": "Thường gồm giám đốc dự án, chỉ huy trưởng, kỹ thuật hiện trường, QA/QC, an toàn, kinh tế dự án và đại diện các thầu phụ chính. Chỉ mời người có dữ liệu cần trình bày hoặc có quyền quyết định."
+      },
+      {
+        "q": "Biên bản giao ban nên ghi những gì?",
+        "a": "Nên ghi dưới dạng danh sách việc: nội dung, một người chịu trách nhiệm, hạn cụ thể và cách kiểm tra hoàn thành. Biên bản được phát hành trong ngày và rà lại đầu buổi họp tuần sau."
+      },
+      {
+        "q": "Làm sao để công trường cập nhật số liệu kịp trước họp?",
+        "a": "Đặt mốc chốt số cố định và yêu cầu cập nhật nhật ký, khối lượng hằng ngày thay vì dồn cuối tuần. Dữ liệu chưa cập nhật trước mốc chốt sẽ chuyển sang tuần sau."
+      }
+    ]
+  },
+  "en": {
+    "slug": "data-driven-weekly-project-meeting",
+    "title": "Data-driven weekly project meetings for construction site teams",
+    "description": "How to run a data-driven weekly project meeting on site: lock figures before the meeting, a 60-minute agenda, and minutes with an owner, due date and measure.",
+    "category": "Project management",
+    "author": "ConBase team",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "The weekly project meeting is where the project director, site manager, engineers, the commercial team and key subcontractors meet to understand the situation and make decisions. On many projects, though, the meeting runs for two or three hours, each person reports verbally from memory, one department’s numbers contradict another’s, and the only conclusion is “everyone please speed up”."
+      },
+      {
+        "type": "p",
+        "text": "This article explains how to move from verbal reporting to a data-driven weekly meeting: figures are locked before the meeting, the agenda has fixed time slots, only deviations are discussed, and every conclusion has an owner, a due date and a way to check it."
+      },
+      {
+        "type": "h2",
+        "text": "Why verbal reporting meetings fall short"
+      },
+      {
+        "type": "p",
+        "text": "Verbal reporting has three weaknesses. It cannot be verified: “level 7 structure is about 80% done” may be an impression rather than a measured quantity. It wastes time: everyone walks through all of their work, including the parts running normally. And it leaves no trace: next week nobody remembers exactly what was promised, by whom or by when."
+      },
+      {
+        "type": "p",
+        "text": "A data-driven meeting reverses the order: data first, people second. Everyone reads the data pack before the meeting, and the meeting itself is reserved for what deviates from plan and needs a decision."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "oral-vs-data",
+          "kind": "compare",
+          "title": "Verbal reporting vs a data-driven weekly meeting",
+          "caption": "When figures are locked before the meeting, meeting time goes into decisions instead of arguing over which number is right.",
+          "alt": "Comparison of a weekly site meeting based on verbal reports with a data-driven weekly project meeting using locked figures: data source, duration, how conclusions and actions are recorded.",
+          "left": {
+            "title": "Verbal reporting",
+            "items": [
+              "Everyone reads out their own numbers",
+              "Progress as estimated %",
+              "Long meetings, off topic",
+              "Conclusions without owner or date"
+            ]
+          },
+          "right": {
+            "title": "Data-driven",
+            "items": [
+              "Figures locked beforehand, one source",
+              "Progress by verified quantities",
+              "Discuss only the deviations",
+              "Every action has owner, date, measure"
+            ]
+          }
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Principle 1: lock the figures before the meeting"
+      },
+      {
+        "type": "p",
+        "text": "Set a fixed cut-off, for example 5 p.m. on Thursday for a Friday morning meeting. By then every department must have updated the week’s data in the system or in a shared template, and the coordinator issues a single data pack. Every number used in the meeting comes from that pack; data arriving after the cut-off is recorded but goes into next week."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Progress: quantities done and verified by work item, against the weekly plan and cumulative.",
+          "Manpower and plant: headcount by crew and subcontractor; machines on site, broken down or idle.",
+          "Safety: violations, incidents and near misses recorded during the week, and their status.",
+          "Quality: inspection results, new and closed non-conformance reports (NCRs).",
+          "Site issues: problems with photos, location, owner and due date.",
+          "Cost and procurement: budget, committed and actual cost for active work items; materials needed soon without a purchase order."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Principle 2: a timed agenda that only discusses deviations"
+      },
+      {
+        "type": "p",
+        "text": "A weekly meeting for a mid-sized project should fit into about 60 minutes. A fixed agenda lets people know where their part sits and prepare the right data. A suggested order: start with last week’s open actions to build discipline, then safety as the non-negotiable priority, followed by progress, quality and cost, and close with decisions."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "agenda",
+          "kind": "matrix",
+          "title": "A 60-minute weekly meeting agenda and its inputs",
+          "caption": "Each part of the meeting is tied to a data source and a person who prepares it, so nobody has to present from memory.",
+          "alt": "Table of a 60-minute weekly project meeting agenda: safety, progress, quality and issues, cost and procurement, next actions, with duration, input data and who prepares each part.",
+          "corner": "Agenda item",
+          "columns": [
+            "Duration",
+            "Input data",
+            "Prepared by"
+          ],
+          "rows": [
+            {
+              "label": "Last week’s actions",
+              "cells": [
+                "5 min",
+                "Action list",
+                "Project secretary"
+              ]
+            },
+            {
+              "label": "Safety",
+              "cells": [
+                "5 min",
+                "Safety records, incidents",
+                "Safety officer"
+              ]
+            },
+            {
+              "label": "Progress",
+              "cells": [
+                "15 min",
+                "Verified quantities",
+                "Site engineers"
+              ]
+            },
+            {
+              "label": "Quality and issues",
+              "cells": [
+                "15 min",
+                "NCRs, issues with photos",
+                "QA/QC"
+              ]
+            },
+            {
+              "label": "Cost and procurement",
+              "cells": [
+                "10 min",
+                "Budget vs committed",
+                "Project QS"
+              ]
+            },
+            {
+              "label": "Decisions and actions",
+              "cells": [
+                "10 min",
+                "Meeting minutes",
+                "Project director"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "In each part the presenter does not read out every number – everyone already has the pack. They only raise items beyond agreed thresholds, for example more than 10% behind the weekly quantity plan, committed cost above the work-item budget, or NCRs past their due date. For each deviation the questions are: what is the cause, what decision is needed, who acts, by when."
+      },
+      {
+        "type": "h3",
+        "text": "Hypothetical example"
+      },
+      {
+        "type": "p",
+        "text": "The weekly pack shows “Level 9 beam and slab concrete” at 140 m³ against a plan of 220 m³. Instead of a general explanation from the site manager, the project director checks the site diary: two days of rain and one day without a concrete pump because the supplier sent its truck to another job. The decision takes five minutes: procurement agrees a pump schedule with the supplier for next week, the site manager plans a catch-up pour on Saturday, and the check is that next week’s verified quantity reaches at least 300 m³."
+      },
+      {
+        "type": "h2",
+        "text": "Principle 3: minutes are an action list, not prose"
+      },
+      {
+        "type": "p",
+        "text": "The most useful meeting minutes are a structured action list. Each line contains the action, one owner (one person, not “all parties”), a due date, how completion will be checked, and a link to related data such as a site issue, NCR or purchase order. Minutes are issued the same day and become the starting point of next week’s meeting."
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Write actions with a concrete verb: “Send revised level 9 opening drawings to the MEP subcontractor”, not “Pay attention to MEP coordination”.",
+          "Each action has exactly one owner, possibly with supporting people.",
+          "The due date is a specific date, not “soon” or “next week”.",
+          "At the start of the next meeting, review every action: done, not done with a reason, or cancelled with a note."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "A good weekly meeting is measured not by hours spent in the room but by decisions made and carried out on time."
+      },
+      {
+        "type": "h2",
+        "text": "Common mistakes when moving to data-driven meetings"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Late data: if the site only enters figures just before the meeting, the pack is incomplete and people fall back to verbal reports. Diaries and quantities should be updated daily.",
+          "Too many slides: the pack should be short and focused on deviations; details are there for those who need them.",
+          "Unverified figures: progress should rest on quantities verified by engineers or supervisors, not on self-assessed percentages.",
+          "No action follow-up: if the action list is not reviewed at the start of each meeting, the minutes quickly lose their value."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports weekly project meetings"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP supplies most of the inputs for the meeting pack from a single source: the site diary records weather, work done, issues, instructions and headcount by crew and subcontractor; quantity entries by WBS item are verified by a second person before they count towards progress; site issues carry before and after photos (and can be captured offline, then synced when the connection returns); safety records, incidents and NCRs are logged. The project 360 view puts progress, cost, contracts and site data side by side, while cost control shows budget, committed and actual cost by work item."
+      },
+      {
+        "type": "p",
+        "text": "Reports can be scheduled for regular delivery, with each recipient seeing only the data their permissions allow. ConBase does not yet have a separate project task module (it is on the roadmap), so post-meeting actions still need to be tracked in the minutes or the tool the company already uses. You can request a demo to see how a meeting data pack can be prepared from project data."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How long should a weekly site meeting last?",
+        "a": "For a mid-sized project about 60 minutes is enough if figures are locked and issued beforehand. Large projects can hold separate meetings by zone or package and then roll up to project level."
+      },
+      {
+        "q": "Who should attend the weekly project meeting?",
+        "a": "Usually the project director, site manager, site engineers, QA/QC, safety, the project QS and key subcontractors. Invite only people who present data or make decisions."
+      },
+      {
+        "q": "What should weekly meeting minutes contain?",
+        "a": "An action list: the action, one owner, a specific due date and how completion will be checked. Issue the minutes the same day and review them at the start of the next meeting."
+      },
+      {
+        "q": "How do we get the site to update data before the meeting?",
+        "a": "Set a fixed cut-off and require daily updates of diaries and quantities instead of a weekly catch-up. Anything not updated before the cut-off moves to the following week."
+      }
+    ]
+  }
+}

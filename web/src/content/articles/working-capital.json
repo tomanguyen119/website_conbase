@@ -1,0 +1,427 @@
+{
+  "key": "working-capital",
+  "published": "2026-12-18",
+  "cover": "cashflow",
+  "modules": [
+    "finance"
+  ],
+  "related": [
+    "project-cashflow-forecast",
+    "receivables-collection",
+    "advance-payment-recovery"
+  ],
+  "vi": {
+    "slug": "von-luu-dong-doanh-nghiep-xay-dung",
+    "title": "Vốn lưu động xây dựng: đo vòng quay tiền và giải phóng vốn bị kẹt",
+    "description": "Vốn lưu động xây dựng nằm ở dở dang, phải thu, tiền giữ lại và tồn kho. Cách đo vòng quay tiền theo số ngày, ước tính nhu cầu vốn và đòn bẩy giải phóng vốn.",
+    "category": "Tài chính & dòng tiền",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "Vốn lưu động là số tiền doanh nghiệp phải ứng ra để “nuôi” công việc từ lúc bỏ chi phí đến lúc thu được tiền. Trong ngành xây dựng, vốn lưu động thường lớn hơn nhiều so với các ngành khác vì khối lượng làm xong phải chờ nghiệm thu, hồ sơ thanh toán phải chờ duyệt, một phần tiền bị giữ lại đến hết bảo hành, và vật tư nằm ở nhiều kho công trường."
+      },
+      {
+        "type": "p",
+        "text": "Nhiều nhà thầu có lãi trên báo cáo nhưng vẫn căng thẳng tiền mặt, và càng nhận nhiều công trình càng thiếu vốn. Bài viết này giải thích vốn lưu động của nhà thầu nằm ở đâu, cách đo vòng quay tiền bằng số ngày, một ví dụ giả định để ước tính nhu cầu vốn, và những đòn bẩy thực tế để giải phóng vốn bị kẹt – ở cấp doanh nghiệp, khác với dự báo dòng tiền của từng dự án."
+      },
+      {
+        "type": "h2",
+        "text": "Vốn lưu động của nhà thầu nằm ở đâu"
+      },
+      {
+        "type": "p",
+        "text": "Có thể nhìn vốn lưu động như hiệu số giữa những khoản tiền doanh nghiệp đã bỏ ra nhưng chưa thu về và những khoản người khác đang “cho” doanh nghiệp dùng trước:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Dở dang chưa nghiệm thu: khối lượng đã thi công, chi phí đã phát sinh nhưng chưa được nghiệm thu hoặc chưa lập hồ sơ thanh toán.",
+          "Phải thu chủ đầu tư: hồ sơ đã nộp hoặc đã duyệt nhưng chưa nhận được tiền.",
+          "Tiền giữ lại: phần giá trị bị giữ đến khi hết nghĩa vụ bảo hành.",
+          "Tồn kho: vật tư ở kho tổng và kho công trường chưa đưa vào sử dụng, cùng tạm ứng đã trả cho nhà cung cấp, thầu phụ.",
+          "Trừ đi: công nợ phải trả nhà cung cấp, thầu phụ trong thời hạn thanh toán, và tạm ứng đã nhận từ chủ đầu tư chưa thu hồi."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "capital-tied-up",
+          "kind": "bars",
+          "title": "Vốn lưu động của nhà thầu đang nằm ở đâu",
+          "caption": "Dở dang chưa nghiệm thu và phải thu chiếm phần lớn; phải trả và tạm ứng nhận chỉ bù được một phần, còn 60 tỷ phải tài trợ bằng vốn.",
+          "alt": "Biểu đồ cột ví dụ giả định về vốn lưu động xây dựng: dở dang chưa nghiệm thu 40 tỷ, phải thu 60 tỷ, tiền giữ lại 15 tỷ, tồn kho 10 tỷ, phải trả và tạm ứng nhận 65 tỷ, vốn lưu động ròng cần tài trợ 60 tỷ.",
+          "note": "Ví dụ giả định – doanh thu 360 tỷ/năm",
+          "unit": "tỷ đ",
+          "items": [
+            {
+              "label": "Dở dang chưa nghiệm thu",
+              "value": 40
+            },
+            {
+              "label": "Phải thu chủ đầu tư",
+              "value": 60
+            },
+            {
+              "label": "Tiền giữ lại",
+              "value": 15
+            },
+            {
+              "label": "Tồn kho vật tư",
+              "value": 10
+            },
+            {
+              "label": "Phải trả + tạm ứng nhận",
+              "value": 65,
+              "tone": "muted"
+            },
+            {
+              "label": "Vốn lưu động ròng",
+              "value": 60,
+              "tone": "accent"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Điểm đặc thù của xây dựng là khoản dở dang chưa nghiệm thu. Kế toán tài chính có thể ghi nhận nó dưới nhiều dạng khác nhau, nhưng về quản trị, đó là tiền đã chi ra mà chưa có căn cứ để đòi. Mỗi tuần chậm nghiệm thu là một tuần vốn bị khóa thêm."
+      },
+      {
+        "type": "h2",
+        "text": "Vòng quay tiền: đo vốn lưu động bằng số ngày"
+      },
+      {
+        "type": "p",
+        "text": "Thay vì chỉ nhìn số tuyệt đối, hãy quy các khoản trên về số ngày doanh thu hoặc chi phí. Với nhà thầu, có thể dùng một chu kỳ tiền mặt mở rộng:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Số ngày dở dang: thời gian từ khi thi công đến khi khối lượng được nghiệm thu và lập hồ sơ.",
+          "Số ngày thu tiền: thời gian từ khi nộp hồ sơ đến khi tiền về tài khoản.",
+          "Số ngày tồn kho: thời gian vật tư nằm trong kho trước khi xuất dùng.",
+          "Số ngày trả tiền: thời gian từ khi nhận hàng hoặc nghiệm thu thầu phụ đến khi thanh toán."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Chu kỳ tiền mặt xấp xỉ bằng số ngày dở dang cộng số ngày thu tiền cộng số ngày tồn kho, trừ số ngày trả tiền. Con số này không cần chính xác tuyệt đối; điều quan trọng là theo dõi xu hướng hằng tháng và so sánh giữa các công trình."
+      },
+      {
+        "type": "h2",
+        "text": "Ví dụ giả định: doanh thu tăng, tiền lại thiếu"
+      },
+      {
+        "type": "p",
+        "text": "Ví dụ giả định: một nhà thầu có doanh thu 360 tỷ đồng mỗi năm, tức khoảng 1 tỷ mỗi ngày. Dở dang chưa nghiệm thu tương đương 40 ngày (40 tỷ), phải thu 60 ngày (60 tỷ), tiền giữ lại 15 tỷ, tồn kho 10 tỷ. Phía bù đắp, phải trả nhà cung cấp, thầu phụ 55 tỷ và tạm ứng nhận chưa thu hồi 10 tỷ. Vốn lưu động ròng cần tài trợ: 40 + 60 + 15 + 10 − 55 − 10 = 60 tỷ."
+      },
+      {
+        "type": "p",
+        "text": "Năm sau, doanh nghiệp trúng thêm công trình và doanh thu tăng 30%, nhưng các chỉ số số ngày giữ nguyên. Nhu cầu vốn lưu động cũng tăng khoảng 30%, tức thêm chừng 18 tỷ – trong khi lợi nhuận tăng thêm có thể chưa đủ bù. Đây là lý do “tăng trưởng làm thiếu tiền” rất phổ biến trong ngành. Ngược lại, nếu rút ngắn số ngày dở dang từ 40 xuống 25 ngày, doanh nghiệp giải phóng khoảng 15 tỷ mà không cần vay thêm."
+      },
+      {
+        "type": "h2",
+        "text": "Năm đòn bẩy giải phóng vốn lưu động"
+      },
+      {
+        "type": "p",
+        "text": "Các đòn bẩy hiệu quả nhất thường nằm ở khâu vận hành, không phải ở phòng tài chính:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Nghiệm thu và lập hồ sơ thanh toán đều đặn theo tháng, chuẩn bị hồ sơ chất lượng ngay từ lúc thi công để không bị trả lại.",
+          "Theo dõi phải thu theo tuổi nợ, từng hồ sơ, có người chịu trách nhiệm nhắc và làm việc với chủ đầu tư.",
+          "Quản lý tiền giữ lại như khoản phải thu có ngày đến hạn; cân nhắc thay bằng bảo lãnh bảo hành khi chi phí hợp lý.",
+          "Mua vật tư theo kế hoạch và tiến độ, đặt mức tồn kho hợp lý cho từng kho, điều chuyển vật tư dư giữa các công trình.",
+          "Đàm phán điều khoản thanh toán cân xứng với nhà cung cấp, thầu phụ ngay từ đầu, thay vì trả chậm ngoài hợp đồng để bù thiếu hụt."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "capital-habits",
+          "kind": "compare",
+          "title": "Thói quen làm phình vốn lưu động và cách giải phóng",
+          "caption": "Phần lớn đòn bẩy nằm ở khâu nghiệm thu, hồ sơ và thu tiền – không phải ở việc trả chậm cho nhà cung cấp, thầu phụ.",
+          "alt": "So sánh thói quen làm tăng vốn lưu động xây dựng như nghiệm thu dồn cuối quý, mua vật tư dư, quên tiền giữ lại với cách giải phóng vốn như nghiệm thu theo tháng, mua theo tiến độ, theo dõi tuổi nợ và hạn giữ lại.",
+          "left": {
+            "title": "Làm phình vốn",
+            "items": [
+              "Nghiệm thu, lập hồ sơ dồn cuối quý",
+              "Mua vật tư dư “cho chắc”",
+              "Không theo dõi tuổi nợ phải thu",
+              "Quên đòi tiền giữ lại khi đến hạn",
+              "Trả chậm thầu phụ để bù thiếu hụt"
+            ]
+          },
+          "right": {
+            "title": "Giải phóng vốn",
+            "items": [
+              "Nghiệm thu, lập hồ sơ theo tháng",
+              "Mua theo kế hoạch và tiến độ",
+              "Nhắc nợ theo tuổi nợ, từng hồ sơ",
+              "Sổ giữ lại có ngày đến hạn",
+              "Thỏa thuận điều khoản cân xứng từ đầu"
+            ]
+          }
+        }
+      },
+      {
+        "type": "p",
+        "text": "Đòn bẩy cuối cùng cần đặc biệt thận trọng. Trả chậm cho thầu phụ có thể “đẹp” chỉ số trong ngắn hạn, nhưng làm tăng giá chào ở các gói sau, làm chậm tiến độ và tổn hại uy tín. Một điều khoản thanh toán rõ ràng, được tôn trọng, có giá trị lâu dài hơn."
+      },
+      {
+        "type": "h2",
+        "text": "Đưa vốn lưu động vào quyết định nhận công trình"
+      },
+      {
+        "type": "p",
+        "text": "Nhu cầu vốn nên được xem xét ngay ở giai đoạn quyết định tham gia đấu thầu. Hai công trình cùng biên lợi nhuận có thể rất khác nhau về vốn: một công trình có tạm ứng tốt, thanh toán hằng tháng; công trình kia thanh toán theo giai đoạn dài, giữ lại cao, chủ đầu tư có lịch sử chậm trả. Ước tính sơ bộ dòng tiền của gói thầu và cộng vào bức tranh vốn chung của doanh nghiệp giúp ban giám đốc biết mình còn đủ sức nhận thêm bao nhiêu việc."
+      },
+      {
+        "type": "quote",
+        "text": "Lợi nhuận cho biết công trình có đáng làm không; vốn lưu động cho biết doanh nghiệp có đủ sức làm hay không."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ quản trị vốn lưu động như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trong ConBase Construction ERP, phân hệ dòng tiền có dự báo theo dự án và toàn công ty, mỗi con số được gắn nhãn thực tế, đã xác nhận, dự báo hoặc kịch bản; có góc nhìn vốn lưu động, khoảng thiếu hụt vốn, năm loại kịch bản và gợi ý thứ tự ưu tiên thanh toán. Số liệu đến từ các nghiệp vụ gốc: hồ sơ thanh toán có tiền giữ lại và thu hồi tạm ứng, công nợ phải thu, phải trả theo đối tác, sổ bảo lãnh có nhắc hạn, tồn kho theo từng kho, và kế hoạch chi tuần dựa trên số dư khả dụng. Hệ thống chỉ hỗ trợ phân tích và lập kế hoạch; nó không vay vốn hay chuyển tiền thay doanh nghiệp."
+      },
+      {
+        "type": "p",
+        "text": "Các chỉ số số ngày như trong bài là phương pháp quản trị gợi ý; doanh nghiệp có thể dựng báo cáo theo định nghĩa riêng trên công cụ báo cáo của hệ thống. Nếu muốn xem dữ liệu dòng tiền và công nợ được kết nối như thế nào, có thể đăng ký demo hoặc buổi tư vấn với đội ngũ ConBase."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Vì sao doanh nghiệp xây dựng có lãi vẫn thiếu vốn lưu động?",
+        "a": "Vì chi phí phải bỏ ra trước, trong khi tiền chỉ về sau khi nghiệm thu, duyệt hồ sơ và một phần bị giữ lại đến hết bảo hành. Khi doanh thu tăng mà số ngày thu tiền không đổi, nhu cầu vốn tăng theo."
+      },
+      {
+        "q": "Chu kỳ tiền mặt của nhà thầu được tính thế nào?",
+        "a": "Một cách gần đúng là cộng số ngày dở dang chưa nghiệm thu, số ngày thu tiền và số ngày tồn kho, rồi trừ số ngày trả tiền cho nhà cung cấp, thầu phụ."
+      },
+      {
+        "q": "Đòn bẩy nào giải phóng vốn lưu động nhanh nhất?",
+        "a": "Thường là rút ngắn thời gian từ thi công đến nghiệm thu và lập hồ sơ thanh toán, cùng với nhắc nợ phải thu có hệ thống theo tuổi nợ."
+      },
+      {
+        "q": "Có nên trả chậm thầu phụ để giảm nhu cầu vốn?",
+        "a": "Không nên làm ngoài thỏa thuận hợp đồng. Cách bền vững là đàm phán điều khoản thanh toán cân xứng từ đầu và tôn trọng chúng."
+      }
+    ]
+  },
+  "en": {
+    "slug": "working-capital-for-contractors",
+    "title": "Working Capital for Contractors: Measuring the Cash Cycle",
+    "description": "Contractor working capital sits in uncertified work, receivables, retention and stock. Measure the cash cycle in days, size funding needs, release tied-up cash.",
+    "category": "Finance & cash flow",
+    "author": "ConBase team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "Working capital is the money a company must put up to carry work from the moment it spends to the moment it gets paid. In construction, working capital is usually much larger than in other sectors, because completed work waits for certification, payment claims wait for approval, part of the money is retained until the end of the warranty, and materials sit in several site stores."
+      },
+      {
+        "type": "p",
+        "text": "Many contractors are profitable on paper yet short of cash, and the more projects they win, the tighter it gets. This article explains where a contractor’s working capital sits, how to measure the cash cycle in days, a hypothetical example to estimate funding needs, and practical levers to release tied-up cash – at company level, as distinct from the cash flow forecast for an individual project."
+      },
+      {
+        "type": "h2",
+        "text": "Where a contractor’s working capital sits"
+      },
+      {
+        "type": "p",
+        "text": "Working capital can be seen as the difference between money the company has spent but not yet collected and money others are effectively lending it in the meantime:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Uncertified work in progress: work done and costs incurred but not yet certified or included in a payment claim.",
+          "Client receivables: claims submitted or approved but not yet paid.",
+          "Retention: amounts held back until warranty obligations end.",
+          "Inventory: materials in central and site stores not yet used, plus advances paid to suppliers and subcontractors.",
+          "Less: payables to suppliers and subcontractors within their payment terms, and client advances not yet recovered."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "capital-tied-up",
+          "kind": "bars",
+          "title": "Where a contractor’s working capital sits",
+          "caption": "Uncertified work and receivables make up most of it; payables and client advances offset only part, leaving VND 60 billion to be funded.",
+          "alt": "Hypothetical bar chart of contractor working capital: uncertified work in progress VND 40 billion, receivables 60 billion, retention 15 billion, inventory 10 billion, payables and client advances 65 billion, net working capital to fund 60 billion.",
+          "note": "Hypothetical example – revenue VND 360 billion/year",
+          "unit": "billion VND",
+          "items": [
+            {
+              "label": "Uncertified work",
+              "value": 40
+            },
+            {
+              "label": "Client receivables",
+              "value": 60
+            },
+            {
+              "label": "Retention",
+              "value": 15
+            },
+            {
+              "label": "Materials inventory",
+              "value": 10
+            },
+            {
+              "label": "Payables + advances",
+              "value": 65,
+              "tone": "muted"
+            },
+            {
+              "label": "Net working capital",
+              "value": 60,
+              "tone": "accent"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "The construction-specific item is uncertified work. Financial accounting may present it in different ways, but from a management perspective it is money spent with no basis yet to claim it. Every week of delayed certification is another week of capital locked up."
+      },
+      {
+        "type": "h2",
+        "text": "The cash cycle: measuring working capital in days"
+      },
+      {
+        "type": "p",
+        "text": "Rather than looking only at absolute amounts, convert them into days of revenue or cost. For a contractor, an extended cash conversion cycle works well:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Days of uncertified work: time from execution until quantities are certified and claimed.",
+          "Days to collect: time from submitting a claim until the money arrives.",
+          "Days of inventory: time materials stay in store before being issued.",
+          "Days to pay: time from receiving goods or certifying subcontract work until payment."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "The cash cycle is roughly days of uncertified work plus days to collect plus days of inventory, minus days to pay. It does not need to be precise; what matters is tracking the monthly trend and comparing projects."
+      },
+      {
+        "type": "h2",
+        "text": "Hypothetical example: revenue grows, cash runs short"
+      },
+      {
+        "type": "p",
+        "text": "Hypothetical example: a contractor with revenue of VND 360 billion a year, about 1 billion a day. Uncertified work equals 40 days (40 billion), receivables 60 days (60 billion), retention 15 billion and inventory 10 billion. On the other side, payables to suppliers and subcontractors are 55 billion and unrecovered client advances 10 billion. Net working capital to fund: 40 + 60 + 15 + 10 − 55 − 10 = 60 billion."
+      },
+      {
+        "type": "p",
+        "text": "The following year the company wins more work and revenue grows by 30%, but the day measures stay the same. Working capital needs also rise by about 30%, roughly 18 billion more – while the extra profit may not cover it. This is why “growing into a cash shortage” is so common in the industry. Conversely, cutting uncertified work from 40 to 25 days releases about 15 billion without any new borrowing."
+      },
+      {
+        "type": "h2",
+        "text": "Five levers to release working capital"
+      },
+      {
+        "type": "p",
+        "text": "The most effective levers usually sit in operations, not in the finance department:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Certify work and prepare payment claims every month, with good-quality documents prepared during construction so claims are not returned.",
+          "Track receivables by age and by claim, with a named person to follow up with the client.",
+          "Manage retention as a receivable with a due date; consider replacing it with a warranty guarantee when the cost is reasonable.",
+          "Buy materials to plan and schedule, set sensible stock levels for each store, and transfer surplus materials between projects.",
+          "Negotiate balanced payment terms with suppliers and subcontractors upfront, rather than paying late outside the contract to plug gaps."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "capital-habits",
+          "kind": "compare",
+          "title": "Habits that inflate working capital – and the fixes",
+          "caption": "Most of the leverage lies in certification, claims and collection – not in paying suppliers and subcontractors late.",
+          "alt": "Comparison of habits that increase construction working capital, such as quarter-end certification, over-buying materials and forgotten retention, with ways to release it, such as monthly certification, buying to schedule and tracking receivable ageing.",
+          "left": {
+            "title": "Inflates capital",
+            "items": [
+              "Certification and claims bunched at quarter end",
+              "Extra materials bought “just in case”",
+              "Receivable ageing not tracked",
+              "Retention forgotten when due",
+              "Paying subcontractors late to plug gaps"
+            ]
+          },
+          "right": {
+            "title": "Releases capital",
+            "items": [
+              "Monthly certification and claims",
+              "Buying to plan and schedule",
+              "Follow-up by age, claim by claim",
+              "Retention register with due dates",
+              "Balanced payment terms agreed upfront"
+            ]
+          }
+        }
+      },
+      {
+        "type": "p",
+        "text": "The last lever needs particular care. Paying subcontractors late may flatter the figures in the short term, but it raises their prices on the next packages, slows progress and damages reputation. Clear payment terms that are honoured are worth more in the long run."
+      },
+      {
+        "type": "h2",
+        "text": "Bringing working capital into project selection"
+      },
+      {
+        "type": "p",
+        "text": "Funding needs should be considered as early as the bid/no-bid decision. Two projects with the same margin can be very different in capital terms: one has a good advance and monthly payments; the other pays in long stages, retains a high percentage and has a client with a history of late payment. A rough cash profile of the package, added to the company’s overall capital picture, tells management how much more work it can take on."
+      },
+      {
+        "type": "quote",
+        "text": "Profit tells you whether a project is worth doing; working capital tells you whether the company can afford to do it."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports working capital management"
+      },
+      {
+        "type": "p",
+        "text": "In ConBase Construction ERP, the cash flow module forecasts by project and for the whole company, with each figure labelled actual, confirmed, forecast or scenario; it includes a working capital view, funding gaps, five scenario types and suggested payment priorities. Figures come from source transactions: payment claims with retention and advance recovery, receivables and payables by partner, the guarantee register with expiry reminders, inventory per store, and a weekly payment plan based on the available balance. The system supports analysis and planning only; it never borrows or transfers money on the company’s behalf."
+      },
+      {
+        "type": "p",
+        "text": "The day-based measures in this article are a suggested management method; companies can build reports with their own definitions in the system’s reporting tools. To see how cash flow and receivables data connect, you can request a demo or a consultation with the ConBase team."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Why do profitable construction companies run short of working capital?",
+        "a": "Because costs are paid first, while cash only arrives after certification and claim approval, and part is retained until the warranty ends. When revenue grows but collection days do not improve, funding needs grow with it."
+      },
+      {
+        "q": "How is a contractor’s cash cycle calculated?",
+        "a": "Approximately: days of uncertified work plus days to collect plus days of inventory, minus days taken to pay suppliers and subcontractors."
+      },
+      {
+        "q": "Which lever releases working capital fastest?",
+        "a": "Usually shortening the time from execution to certification and claim submission, together with systematic follow-up of receivables by age."
+      },
+      {
+        "q": "Should a contractor pay subcontractors late to reduce funding needs?",
+        "a": "Not outside the agreed contract terms. The sustainable approach is to negotiate balanced payment terms upfront and honour them."
+      }
+    ]
+  }
+}

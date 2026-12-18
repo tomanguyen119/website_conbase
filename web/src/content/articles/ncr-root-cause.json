@@ -1,0 +1,513 @@
+{
+  "key": "ncr-root-cause",
+  "published": "2026-12-18",
+  "cover": "quality",
+  "modules": [
+    "construction"
+  ],
+  "related": [
+    "quality-inspection-acceptance",
+    "site-issue-tracking",
+    "subcontractor-management"
+  ],
+  "vi": {
+    "slug": "phieu-khong-phu-hop-ncr",
+    "title": "Phiếu NCR xây dựng: phân tích nguyên nhân gốc để lỗi không lặp lại",
+    "description": "Phiếu NCR xây dựng chỉ có giá trị khi tìm ra nguyên nhân gốc. Cách viết NCR, dùng 5 Why, phân loại nguyên nhân và theo dõi hành động khắc phục đến khi đóng.",
+    "category": "Quản lý thi công",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 7,
+    "body": [
+      {
+        "type": "p",
+        "text": "Phiếu NCR xây dựng (Non-Conformance Report – phiếu báo cáo sự không phù hợp) được lập hằng tuần trên nhiều công trường, nhưng rất nhiều phiếu chỉ dừng ở câu “đã sửa xong”. Tuần sau, cùng một lỗi – thiếu con kê, rỗ mặt bê tông, chống thấm hở mối nối – lại xuất hiện ở tầng khác, với tổ đội khác, và một phiếu NCR mới lại được lập."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này không nhắc lại toàn bộ quy trình kiểm tra và nghiệm thu chất lượng, mà tập trung vào phần thường bị bỏ qua: làm sao để mỗi NCR dẫn tới nguyên nhân gốc, có hành động khắc phục và phòng ngừa rõ ràng, và dữ liệu NCR được tổng hợp đủ tốt để ban chỉ huy nhìn ra lỗi hệ thống."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao NCR “sửa xong” vẫn lặp lại"
+      },
+      {
+        "type": "p",
+        "text": "Phần lớn NCR trên công trường được viết để đóng nhanh. Người lập mô tả hiện tượng, ghi “yêu cầu nhà thầu khắc phục”, rồi đóng phiếu khi chỗ lỗi đã được xử lý. Cách làm này giải quyết triệu chứng nhưng không trả lời câu hỏi quan trọng nhất: vì sao lỗi xảy ra và điều gì sẽ ngăn nó xảy ra lần nữa. Một số lý do phổ biến:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Nguyên nhân được ghi chung chung như “công nhân làm ẩu” hoặc “do chủ quan”, không chỉ ra được điều gì trong quy trình cần thay đổi.",
+          "Người lập NCR chịu áp lực tiến độ nên muốn đóng phiếu trong ngày, không có thời gian phân tích.",
+          "NCR nằm rải rác trong sổ giấy, email, nhóm chat; không ai tổng hợp được theo hạng mục, theo thầu phụ hay theo loại lỗi.",
+          "Không phân biệt giữa sửa chỗ lỗi (xử lý tức thời) và loại bỏ nguyên nhân (hành động khắc phục), nên phiếu được coi là xong khi mới làm tầng đầu tiên."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Hệ quả là chi phí chất lượng tăng âm thầm: giờ công sửa chữa, vật liệu bỏ đi, thời gian chờ kiểm tra lại và uy tín với chủ đầu tư, tư vấn giám sát."
+      },
+      {
+        "type": "h2",
+        "text": "Một phiếu NCR tốt gồm những gì"
+      },
+      {
+        "type": "p",
+        "text": "Trước khi phân tích nguyên nhân, phiếu NCR phải có đủ dữ liệu để người khác hiểu được sự việc mà không cần hỏi lại. Một mẫu NCR thực dụng cho nhà thầu nên có:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Mô tả sự không phù hợp: hiện tượng, yêu cầu bị vi phạm (bản vẽ, chỉ dẫn kỹ thuật, tiêu chuẩn áp dụng của dự án), mức độ.",
+          "Vị trí chính xác: hạng mục, trục, tầng, cấu kiện – tốt nhất gắn với mã hạng mục trong WBS.",
+          "Bằng chứng: ảnh hiện trường, số đo, kết quả thí nghiệm nếu có.",
+          "Bên liên quan: tổ đội hoặc thầu phụ thực hiện, người phát hiện, người chịu trách nhiệm xử lý.",
+          "Phân tích nguyên nhân gốc và nhóm nguyên nhân.",
+          "Hành động: xử lý tức thời, hành động khắc phục, hành động phòng ngừa – mỗi hành động có người phụ trách và hạn.",
+          "Kiểm tra lại và đóng: ai kiểm tra, ngày kiểm tra, kết quả, ảnh sau xử lý."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Điểm mấu chốt là tách riêng mục “nguyên nhân” và mục “hành động”. Khi hai phần này bị gộp vào một câu, phiếu NCR gần như chắc chắn chỉ dừng ở tầng sửa chữa."
+      },
+      {
+        "type": "h2",
+        "text": "Phân tích nguyên nhân gốc trên công trường: 5 Why và nhóm nguyên nhân"
+      },
+      {
+        "type": "p",
+        "text": "Phân tích nguyên nhân gốc không cần phần mềm phức tạp hay một cuộc họp dài. Với phần lớn NCR trên công trường, hai công cụ đơn giản là đủ: hỏi “tại sao” liên tiếp (5 Why) và xếp nguyên nhân vào một bộ nhóm thống nhất. Bộ nhóm dưới đây được nhiều đơn vị dùng, phỏng theo sơ đồ xương cá:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "cause-tree",
+          "kind": "tree",
+          "title": "Nhóm nguyên nhân gốc của một NCR",
+          "caption": "Phân loại nguyên nhân theo nhóm giúp tổng hợp NCR theo cùng một ngôn ngữ, thay vì mỗi người ghi một kiểu.",
+          "alt": "Sơ đồ cây phân loại nguyên nhân gốc của phiếu NCR xây dựng thành năm nhóm: con người, phương pháp, vật liệu, máy và dụng cụ, môi trường và kiểm soát, mỗi nhóm có ví dụ cụ thể.",
+          "root": "Nguyên nhân gốc NCR",
+          "children": [
+            {
+              "label": "Con người",
+              "children": [
+                "Chưa được hướng dẫn",
+                "Tổ đội mới, thiếu kinh nghiệm"
+              ]
+            },
+            {
+              "label": "Phương pháp",
+              "children": [
+                "Biện pháp không rõ",
+                "Thiếu điểm dừng kiểm tra"
+              ]
+            },
+            {
+              "label": "Vật liệu",
+              "children": [
+                "Sai chủng loại",
+                "Không kiểm tra đầu vào"
+              ]
+            },
+            {
+              "label": "Máy và dụng cụ",
+              "children": [
+                "Thiết bị đo chưa hiệu chuẩn",
+                "Cốp pha xuống cấp"
+              ]
+            },
+            {
+              "label": "Môi trường, kiểm soát",
+              "children": [
+                "Thời tiết",
+                "Bản vẽ chưa cập nhật"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Ví dụ giả định: 5 Why cho lỗi thiếu lớp bê tông bảo vệ"
+      },
+      {
+        "type": "p",
+        "text": "Ví dụ giả định: khi tháo cốp pha dầm tầng 5, tư vấn giám sát phát hiện cốt thép lộ ở đáy dầm tại hai vị trí. Đội QA/QC lập NCR và cùng kỹ sư phụ trách hỏi “tại sao”:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Tại sao cốt thép lộ? Vì lớp bê tông bảo vệ đáy dầm không đủ.",
+          "Tại sao lớp bảo vệ không đủ? Vì con kê bị vỡ, xô lệch khi đổ bê tông.",
+          "Tại sao con kê bị vỡ? Vì dùng con kê vữa tự đúc, cường độ thấp, khoảng cách đặt thưa.",
+          "Tại sao dùng loại con kê này? Vì biện pháp thi công không quy định chủng loại và khoảng cách con kê; tổ đội tự quyết.",
+          "Tại sao không phát hiện trước khi đổ? Vì biên bản kiểm tra cốt thép không có mục kiểm tra con kê."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Nếu dừng ở câu hỏi thứ nhất, hành động sẽ là “trát vá chỗ lộ thép”. Nếu đi đến câu hỏi thứ năm, nguyên nhân gốc thuộc nhóm phương pháp và kiểm soát: biện pháp thiếu quy định, danh mục kiểm tra thiếu một dòng. Hành động khắc phục vì thế là bổ sung quy định con kê vào biện pháp và thêm mục kiểm tra vào biên bản nghiệm thu cốt thép – điều có tác dụng cho mọi dầm, sàn còn lại."
+      },
+      {
+        "type": "quote",
+        "text": "Một NCR chỉ thật sự đóng khi lỗi đó khó có thể xảy ra lần nữa, không phải khi chỗ lỗi đã được sửa."
+      },
+      {
+        "type": "h2",
+        "text": "Từ nguyên nhân đến hành động: khắc phục và phòng ngừa"
+      },
+      {
+        "type": "p",
+        "text": "Sau khi có nguyên nhân gốc, hãy viết hành động theo ba tầng. Mỗi tầng có mục đích, phạm vi và người chủ trì khác nhau, nên cần được theo dõi riêng chứ không gộp trong một dòng “đã khắc phục”:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "action-levels",
+          "kind": "matrix",
+          "title": "Ba tầng hành động sau một NCR",
+          "caption": "Sửa chỗ lỗi chỉ là tầng đầu; chỉ khi có hành động khắc phục và phòng ngừa thì lỗi mới không lặp lại ở hạng mục sau.",
+          "alt": "Bảng so sánh ba tầng hành động khi xử lý phiếu NCR xây dựng: xử lý tức thời, hành động khắc phục nguyên nhân gốc và hành động phòng ngừa, theo mục đích, phạm vi và người chịu trách nhiệm.",
+          "corner": "Tầng hành động",
+          "columns": [
+            "Mục đích",
+            "Phạm vi",
+            "Người chủ trì"
+          ],
+          "rows": [
+            {
+              "label": "Xử lý tức thời",
+              "cells": [
+                "Sửa chỗ lỗi",
+                "Một vị trí",
+                "Tổ đội, thầu phụ"
+              ]
+            },
+            {
+              "label": "Khắc phục",
+              "cells": [
+                "Loại bỏ nguyên nhân",
+                "Hạng mục, tổ đội",
+                "Kỹ sư phụ trách"
+              ]
+            },
+            {
+              "label": "Phòng ngừa",
+              "cells": [
+                "Chặn lỗi tương tự",
+                "Toàn dự án, công ty",
+                "QA/QC, ban chỉ huy"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Hành động khắc phục và phòng ngừa phải cụ thể, kiểm chứng được: “bổ sung mục kiểm tra con kê vào biên bản cốt thép từ tầng 6”, “hướng dẫn lại tổ đội chống thấm trước khi thi công khu vệ sinh khối B”. Những câu như “tăng cường giám sát” hay “nhắc nhở công nhân” không đo được nên gần như không có tác dụng. Người kiểm tra lại cũng nên là người độc lập với người khắc phục, theo đúng nguyên tắc người làm không tự xác nhận."
+      },
+      {
+        "type": "h2",
+        "text": "Tổng hợp NCR để thấy lỗi hệ thống"
+      },
+      {
+        "type": "p",
+        "text": "Một NCR riêng lẻ cho biết một chỗ lỗi; một tập NCR có cấu trúc cho biết quy trình nào đang yếu. Khi mỗi phiếu đều có hạng mục, bên thực hiện và nhóm nguyên nhân, ban chỉ huy có thể đặt những câu hỏi rất thực tế trong họp tuần:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Nhóm nguyên nhân nào chiếm nhiều NCR nhất trong tháng – phương pháp, vật liệu hay con người?",
+          "Thầu phụ nào có nhiều NCR lặp lại cùng một loại lỗi, và đã có buổi làm việc về chất lượng với họ chưa?",
+          "Bao nhiêu NCR đang quá hạn xử lý, và hạn trễ nằm ở khâu khắc phục hay khâu kiểm tra lại?",
+          "Hành động phòng ngừa đã ban hành có thực sự làm giảm NCR cùng loại ở các hạng mục sau không?"
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Cần lưu ý rằng số lượng NCR cao chưa chắc là dấu hiệu xấu: một công trường có văn hóa ghi nhận tốt thường lập nhiều NCR hơn một công trường che giấu lỗi. Chỉ số đáng quan tâm hơn là tỷ lệ lỗi lặp lại và thời gian đóng phiếu. Kết quả tổng hợp này cũng là đầu vào tốt khi đánh giá thầu phụ cuối gói thầu và khi lựa chọn thầu phụ cho dự án sau."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ quản lý NCR như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trong ConBase Construction ERP, mỗi dự án có tab “Chất lượng” để ghi nhận các lần kiểm tra QA/QC và phiếu NCR, cùng phần ghi nhận an toàn và sự cố. Vấn đề hiện trường có thể kèm ảnh trước và sau xử lý chụp trực tiếp từ điện thoại qua giao diện web di động; riêng vấn đề hiện trường và ảnh có thể ghi nhận khi mất mạng và tự đồng bộ khi có kết nối. Nhật ký công trường, báo cáo tiến độ có xác nhận và tài liệu dự án có phiên bản nằm cùng hệ thống, nên bằng chứng chất lượng được đặt cạnh dữ liệu tiến độ và hạng mục."
+      },
+      {
+        "type": "p",
+        "text": "Phương pháp 5 Why và bộ nhóm nguyên nhân là quy ước quản trị mà doanh nghiệp cần tự thống nhất; phần mềm chỉ giúp dữ liệu được ghi tập trung và nhất quán để tổng hợp, chứ không tự tìm ra nguyên nhân gốc. Nếu muốn xem cách tab chất lượng hoạt động trên dữ liệu mẫu, doanh nghiệp có thể đăng ký demo với đội ngũ ConBase."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Phiếu NCR trong xây dựng là gì?",
+        "a": "NCR (Non-Conformance Report) là phiếu ghi nhận chính thức một sự không phù hợp so với bản vẽ, chỉ dẫn kỹ thuật hoặc yêu cầu của dự án, kèm nguyên nhân, hành động xử lý và kết quả kiểm tra lại."
+      },
+      {
+        "q": "Khác nhau giữa xử lý tức thời và hành động khắc phục?",
+        "a": "Xử lý tức thời là sửa chỗ lỗi đang có. Hành động khắc phục là loại bỏ nguyên nhân gốc để lỗi không lặp lại, ví dụ sửa biện pháp thi công hoặc bổ sung mục kiểm tra."
+      },
+      {
+        "q": "Có cần phân tích nguyên nhân gốc cho mọi NCR không?",
+        "a": "Với lỗi nhỏ, đơn lẻ có thể chỉ cần 2–3 câu hỏi “tại sao”. Với lỗi nghiêm trọng hoặc lặp lại, nên phân tích đầy đủ và có hành động phòng ngừa cho toàn dự án."
+      },
+      {
+        "q": "Ai nên đóng phiếu NCR?",
+        "a": "Nên là người kiểm tra độc lập với bên khắc phục, thường là QA/QC của nhà thầu hoặc theo thỏa thuận với tư vấn giám sát, sau khi đã kiểm tra lại tại hiện trường."
+      }
+    ]
+  },
+  "en": {
+    "slug": "ncr-and-root-cause-analysis",
+    "title": "Construction NCRs: root-cause analysis so defects stop repeating",
+    "description": "A construction NCR is only useful if it reaches the root cause. How to write NCRs, use 5 Whys, group causes and track corrective actions through to close-out.",
+    "category": "Site management",
+    "author": "ConBase team",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Non-conformance reports (NCRs) are raised every week on many construction sites, yet a large share of them end with the words “fixed”. A week later the same defect – missing spacers, honeycombed concrete, an open waterproofing joint – turns up on another floor, with another crew, and yet another NCR is raised."
+      },
+      {
+        "type": "p",
+        "text": "This article does not repeat the whole inspection and acceptance process. It focuses on the part that is usually skipped: how to make each NCR lead to a root cause, to clear corrective and preventive actions, and to data that is structured well enough for the site team to see systemic problems."
+      },
+      {
+        "type": "h2",
+        "text": "Why “fixed” NCRs keep coming back"
+      },
+      {
+        "type": "p",
+        "text": "Most site NCRs are written to be closed quickly. The author describes the symptom, writes “contractor to rectify”, and closes the report once the defect has been repaired. That treats the symptom but never answers the important question: why did it happen, and what will stop it happening again? Common reasons:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "The cause is recorded vaguely – “careless workmanship”, “lack of attention” – without pointing to anything in the process that should change.",
+          "The person raising the NCR is under schedule pressure and wants it closed the same day, leaving no time for analysis.",
+          "NCRs live in paper books, emails and chat groups, so nobody can summarise them by work item, subcontractor or defect type.",
+          "There is no distinction between fixing the defect (correction) and removing its cause (corrective action), so the report is treated as done after the first level."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "The result is a quiet rise in the cost of quality: rework hours, wasted material, waiting for re-inspection, and lost credibility with the client and the supervising consultant."
+      },
+      {
+        "type": "h2",
+        "text": "What a good NCR contains"
+      },
+      {
+        "type": "p",
+        "text": "Before any analysis, the NCR must hold enough data for someone else to understand what happened without asking. A practical NCR template for a contractor includes:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Description of the non-conformance: what was observed, which requirement was breached (drawing, specification, the project’s applicable standard), severity.",
+          "Exact location: work item, grid, level, element – ideally tied to the WBS item code.",
+          "Evidence: site photos, measurements, test results where available.",
+          "Parties: the crew or subcontractor who did the work, who found the issue, who is responsible for resolving it.",
+          "Root-cause analysis and cause group.",
+          "Actions: correction, corrective action, preventive action – each with an owner and a due date.",
+          "Re-inspection and close-out: who checked, when, the result and an after photo."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "The key is to keep “cause” and “action” as separate sections. When they are merged into one sentence, the NCR almost always stops at the repair."
+      },
+      {
+        "type": "h2",
+        "text": "Root-cause analysis on site: 5 Whys and cause groups"
+      },
+      {
+        "type": "p",
+        "text": "Root-cause analysis does not need complex software or a long meeting. For most site NCRs two simple tools are enough: asking “why” repeatedly (5 Whys) and placing the cause in a shared set of groups. The set below, adapted from the fishbone diagram, is widely used:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "cause-tree",
+          "kind": "tree",
+          "title": "Root-cause groups for an NCR",
+          "caption": "Grouping causes gives every NCR the same vocabulary, so they can be summarised instead of each person writing causes their own way.",
+          "alt": "Tree diagram classifying the root causes of a construction NCR into five groups – people, method, material, machines and tools, environment and control – each with concrete examples.",
+          "root": "NCR root cause",
+          "children": [
+            {
+              "label": "People",
+              "children": [
+                "Not briefed",
+                "New, inexperienced crew"
+              ]
+            },
+            {
+              "label": "Method",
+              "children": [
+                "Unclear method statement",
+                "No hold point"
+              ]
+            },
+            {
+              "label": "Material",
+              "children": [
+                "Wrong grade or type",
+                "No incoming inspection"
+              ]
+            },
+            {
+              "label": "Machines and tools",
+              "children": [
+                "Gauge not calibrated",
+                "Worn formwork"
+              ]
+            },
+            {
+              "label": "Environment, control",
+              "children": [
+                "Weather",
+                "Outdated drawing"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Hypothetical example: 5 Whys for insufficient concrete cover"
+      },
+      {
+        "type": "p",
+        "text": "Hypothetical example: when beam formwork on level 5 is stripped, the supervising consultant finds exposed reinforcement at the beam soffit in two places. QA/QC raises an NCR and asks “why” together with the responsible engineer:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Why is the rebar exposed? Because the bottom cover was insufficient.",
+          "Why was the cover insufficient? Because spacers broke and shifted during the pour.",
+          "Why did the spacers break? Because site-made mortar spacers of low strength were used, at wide spacing.",
+          "Why were those spacers used? Because the method statement did not specify spacer type or spacing; the crew decided.",
+          "Why was it not caught before the pour? Because the rebar inspection checklist had no line for spacers."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Stopping at the first why leads to “patch the exposed rebar”. Reaching the fifth shows the root cause sits in method and control: the method statement lacked a rule and the checklist lacked a line. The corrective action is therefore to add spacer requirements to the method statement and a spacer check to the rebar inspection form – which protects every remaining beam and slab."
+      },
+      {
+        "type": "quote",
+        "text": "An NCR is truly closed when the defect is unlikely to happen again, not when the defect has been repaired."
+      },
+      {
+        "type": "h2",
+        "text": "From cause to action: corrective and preventive"
+      },
+      {
+        "type": "p",
+        "text": "Once the root cause is known, write the actions at three levels. Each level has a different purpose, scope and owner, so each should be tracked on its own rather than merged into a single “rectified” line:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "action-levels",
+          "kind": "matrix",
+          "title": "Three levels of action after an NCR",
+          "caption": "Fixing the defect is only the first level; the error stops repeating only when corrective and preventive actions follow.",
+          "alt": "Table comparing three levels of action when handling a construction NCR – immediate correction, corrective action on the root cause and preventive action – by purpose, scope and owner.",
+          "corner": "Action level",
+          "columns": [
+            "Purpose",
+            "Scope",
+            "Owner"
+          ],
+          "rows": [
+            {
+              "label": "Correction",
+              "cells": [
+                "Fix the defect",
+                "One location",
+                "Crew, subcontractor"
+              ]
+            },
+            {
+              "label": "Corrective action",
+              "cells": [
+                "Remove the cause",
+                "Work item, crew",
+                "Responsible engineer"
+              ]
+            },
+            {
+              "label": "Preventive action",
+              "cells": [
+                "Stop similar defects",
+                "Project, company",
+                "QA/QC, site team"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Corrective and preventive actions must be specific and verifiable: “add a spacer check to the rebar inspection form from level 6”, “re-brief the waterproofing crew before starting the block B bathrooms”. Phrases such as “strengthen supervision” or “remind workers” cannot be measured and rarely change anything. The person who re-inspects should also be independent of the person who rectified – the doer does not sign off their own work."
+      },
+      {
+        "type": "h2",
+        "text": "Summarising NCRs to see systemic problems"
+      },
+      {
+        "type": "p",
+        "text": "A single NCR tells you about one defect; a structured set of NCRs tells you which process is weak. When every report carries a work item, a responsible party and a cause group, the site team can ask very practical questions in the weekly meeting:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Which cause group accounts for most NCRs this month – method, material or people?",
+          "Which subcontractor has repeated NCRs of the same type, and has a quality meeting been held with them?",
+          "How many NCRs are overdue, and is the delay in rectification or in re-inspection?",
+          "Have the preventive actions issued actually reduced NCRs of the same type on later work items?"
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Note that a high NCR count is not necessarily bad news: a site with a healthy reporting culture often raises more NCRs than one that hides defects. More telling indicators are the repeat rate and the time to close. The summary is also a useful input when assessing subcontractors at the end of a package and when selecting them for the next project."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports NCR management"
+      },
+      {
+        "type": "p",
+        "text": "In ConBase Construction ERP, each project has a “Quality” tab for recording QA/QC inspections and NCRs, alongside safety and incident records. Field issues can carry before and after photos taken directly from a phone through the mobile web interface; field issues and photos specifically can be captured offline and synchronised when the connection returns. Site diaries, verified progress reports and versioned project documents live in the same system, so quality evidence sits next to progress and work-item data."
+      },
+      {
+        "type": "p",
+        "text": "The 5 Whys method and the set of cause groups are management conventions that the company needs to agree on itself; the software helps keep the data central and consistent for summarising, but it does not find the root cause for you. To see how the quality tab works on sample data, you can request a demo from the ConBase team."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is an NCR in construction?",
+        "a": "An NCR (non-conformance report) formally records a deviation from drawings, specifications or project requirements, together with its cause, the actions taken and the re-inspection result."
+      },
+      {
+        "q": "What is the difference between correction and corrective action?",
+        "a": "Correction fixes the existing defect. Corrective action removes the root cause so the defect does not recur, for example by changing the method statement or adding an inspection check."
+      },
+      {
+        "q": "Does every NCR need a root-cause analysis?",
+        "a": "For a minor, one-off defect, two or three “whys” may be enough. Serious or repeated defects deserve a full analysis and a preventive action across the project."
+      },
+      {
+        "q": "Who should close an NCR?",
+        "a": "Someone independent of the party that rectified it – usually the contractor’s QA/QC or as agreed with the supervising consultant – after re-inspecting on site."
+      }
+    ]
+  }
+}

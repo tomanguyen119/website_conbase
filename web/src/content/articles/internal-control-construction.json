@@ -1,0 +1,463 @@
+{
+  "key": "internal-control-construction",
+  "published": "2026-12-18",
+  "cover": "contractDetail",
+  "modules": [
+    "finance",
+    "contracts",
+    "procurement"
+  ],
+  "related": [
+    "four-eyes-approval",
+    "three-way-matching",
+    "ai-cost-anomaly-detection"
+  ],
+  "vi": {
+    "slug": "kiem-soat-noi-bo-doanh-nghiep-xay-dung",
+    "title": "Kiểm soát nội bộ xây dựng: điểm rủi ro thất thoát và cách kiểm soát",
+    "description": "Kiểm soát nội bộ xây dựng: bản đồ điểm rủi ro thất thoát từ mua hàng, nhận hàng, nghiệm thu thầu phụ đến thanh toán và ba lớp kiểm soát tương ứng cho nhà thầu.",
+    "category": "Quản trị doanh nghiệp xây dựng",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "Kiểm soát nội bộ xây dựng thường chỉ được nhắc đến khi đã phát hiện thất thoát: khối lượng nghiệm thu cho thầu phụ cao hơn thực tế, vật tư về công trường thiếu so với hóa đơn, một nhà cung cấp được trả tiền hai lần. Thực ra phần lớn những rủi ro này có thể lường trước, vì chúng tập trung ở một số điểm quen thuộc trong chuỗi từ mua hàng đến thanh toán."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết lập bản đồ các điểm rủi ro thất thoát trong doanh nghiệp xây dựng, đề xuất kiểm soát tương ứng cho từng điểm và cách xếp ba lớp kiểm soát – ngăn ngừa, phát hiện, rà soát – mà không làm chậm công trường. Nội dung mang tính quản trị; với yêu cầu pháp lý hay kiểm toán độc lập, doanh nghiệp nên tham khảo chuyên gia và quy định hiện hành."
+      },
+      {
+        "type": "h2",
+        "text": "Kiểm soát nội bộ trong bối cảnh nhà thầu"
+      },
+      {
+        "type": "p",
+        "text": "Kiểm soát nội bộ là tập hợp các quy tắc, phân quyền và hoạt động kiểm tra nhằm bảo đảm tài sản không bị thất thoát, số liệu đáng tin cậy và các quyết định đi đúng thẩm quyền. Với nhà thầu, khó khăn nằm ở chỗ tài sản và tiền phân tán ở nhiều công trường, nhiều người có quyền đề xuất chi, và chứng từ gốc phát sinh ngoài văn phòng. Kiểm soát lỏng thì thất thoát nhỏ lặp lại thành lớn; kiểm soát quá chặt thì công trường đứng chờ chữ ký. Mục tiêu là đặt đúng kiểm soát vào đúng điểm rủi ro, không phải thêm chữ ký vào mọi tờ giấy."
+      },
+      {
+        "type": "h2",
+        "text": "Bản đồ điểm rủi ro thất thoát"
+      },
+      {
+        "type": "p",
+        "text": "Đi theo dòng vật tư và dòng tiền, có thể nhận diện các điểm rủi ro thường gặp sau:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Mua hàng: chọn nhà cung cấp quen dù giá cao, chia nhỏ đơn hàng để né ngưỡng phê duyệt, báo giá bị lộ cho đối thủ trước khi mở.",
+          "Nhận hàng: ký nhận đủ khi hàng về thiếu, sai chủng loại hoặc không đạt chất lượng.",
+          "Kho và xuất dùng: xuất vật tư vượt định mức, xuất cho công trình này nhưng dùng ở công trình khác, hao hụt không được kiểm kê.",
+          "Thầu phụ: nghiệm thu khối lượng cao hơn thực tế, nghiệm thu trùng giữa các đợt, chấp nhận phát sinh không có chỉ thị.",
+          "Thanh toán: trả trùng hóa đơn, trả vượt giá trị hợp đồng, trả vào tài khoản ngân hàng vừa bị thay đổi bất thường.",
+          "Tạm ứng: tạm ứng cho cá nhân hoặc nhà cung cấp kéo dài không hoàn ứng, không được thu hồi qua các đợt thanh toán."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "risk-control-map",
+          "kind": "matrix",
+          "title": "Điểm rủi ro thất thoát và kiểm soát tương ứng",
+          "caption": "Mỗi điểm rủi ro cần ít nhất một kiểm soát chính và một bằng chứng lưu lại được để kiểm tra sau.",
+          "alt": "Bảng kiểm soát nội bộ xây dựng: sáu điểm rủi ro thất thoát gồm chọn nhà cung cấp, nhận hàng, xuất vật tư, nghiệm thu thầu phụ, thanh toán, tạm ứng, kèm kiểm soát chính và bằng chứng.",
+          "corner": "Điểm rủi ro",
+          "columns": [
+            "Kiểm soát chính",
+            "Bằng chứng"
+          ],
+          "rows": [
+            {
+              "label": "Chọn nhà cung cấp",
+              "cells": [
+                "Chào giá niêm phong",
+                "Biên bản mở báo giá"
+              ]
+            },
+            {
+              "label": "Nhận hàng",
+              "cells": [
+                "Đối chiếu với đơn hàng",
+                "Phiếu nhập, biên bản sai lệch"
+              ]
+            },
+            {
+              "label": "Xuất vật tư",
+              "cells": [
+                "So với định mức dự toán",
+                "Phiếu xuất theo WBS"
+              ]
+            },
+            {
+              "label": "Nghiệm thu thầu phụ",
+              "cells": [
+                "Khối lượng xác nhận 4 mắt",
+                "Biên bản nghiệm thu"
+              ]
+            },
+            {
+              "label": "Thanh toán",
+              "cells": [
+                "Đối chiếu 3 chiều",
+                "Lệnh chi, chứng từ ngân hàng"
+              ]
+            },
+            {
+              "label": "Tạm ứng",
+              "cells": [
+                "Thu hồi theo từng đợt",
+                "Sổ theo dõi tạm ứng"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Khi lập bản đồ cho doanh nghiệp mình, nên ưu tiên theo giá trị: vật tư chính, thầu phụ và thuê máy thường chiếm phần lớn chi phí công trình, nên kiểm soát ở các dòng này đáng đầu tư nhất."
+      },
+      {
+        "type": "h2",
+        "text": "Ba lớp kiểm soát: ngăn ngừa, phát hiện, rà soát"
+      },
+      {
+        "type": "p",
+        "text": "Không có một kiểm soát đơn lẻ nào đủ mạnh. Cách hiệu quả là xếp chồng ba lớp, mỗi lớp bắt những gì lớp dưới bỏ lọt, và tất cả đứng trên một nền dữ liệu gốc sạch – một danh mục đối tác không trùng, một danh mục vật tư chuẩn, một bộ mã chi phí thống nhất."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "control-layers",
+          "kind": "stack",
+          "title": "Ba lớp kiểm soát xếp trên nền dữ liệu gốc",
+          "caption": "Lớp ngăn ngừa chặn sai sót trước khi xảy ra, lớp phát hiện bắt những gì lọt qua, lãnh đạo rà soát ngoại lệ; tất cả dựa trên dữ liệu gốc sạch.",
+          "alt": "Sơ đồ các lớp kiểm soát nội bộ xây dựng từ trên xuống: rà soát của lãnh đạo, kiểm soát phát hiện, kiểm soát ngăn ngừa và nền tảng dữ liệu gốc sạch về đối tác, vật tư, mã chi phí.",
+          "layers": [
+            {
+              "label": "Rà soát của lãnh đạo",
+              "detail": "Xem ngoại lệ và xu hướng hằng tháng"
+            },
+            {
+              "label": "Kiểm soát phát hiện",
+              "detail": "Đối chiếu, kiểm kê, cảnh báo bất thường"
+            },
+            {
+              "label": "Kiểm soát ngăn ngừa",
+              "detail": "Phân quyền, phê duyệt, chặn vượt ngân sách"
+            },
+            {
+              "label": "Dữ liệu gốc sạch",
+              "detail": "Đối tác, vật tư, mã chi phí chuẩn"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Kiểm soát ngăn ngừa"
+      },
+      {
+        "type": "p",
+        "text": "Lớp này ngăn sai sót trước khi xảy ra: phân tách nhiệm vụ (người đề xuất không tự duyệt, người lập lệnh chi không tự xác nhận đã chi), ngưỡng phê duyệt theo giá trị, chào giá niêm phong, cảnh báo hoặc chặn cam kết vượt ngân sách, khóa sổ kỳ đã chốt. Đây là lớp rẻ nhất về lâu dài nhưng phải thiết kế cẩn thận để không gây tắc nghẽn."
+      },
+      {
+        "type": "h3",
+        "text": "Kiểm soát phát hiện"
+      },
+      {
+        "type": "p",
+        "text": "Lớp này tìm ra sai sót đã xảy ra: đối chiếu ba chiều đơn hàng – nhận hàng – hóa đơn, đối chiếu sổ phụ ngân hàng với chứng từ, kiểm kê kho định kỳ, so sánh vật tư xuất dùng với định mức, rà soát hóa đơn trùng và giá mua cao bất thường so với lịch sử."
+      },
+      {
+        "type": "h3",
+        "text": "Rà soát của lãnh đạo"
+      },
+      {
+        "type": "p",
+        "text": "Ban giám đốc không cần xem từng chứng từ, nhưng cần xem danh sách ngoại lệ: các khoản duyệt vượt ngưỡng, phát sinh chưa có phụ lục, tạm ứng quá hạn, cảnh báo bất thường chưa xử lý. Một loại ngoại lệ được hỏi đến đều đặn mỗi tháng sẽ giảm dần theo thời gian."
+      },
+      {
+        "type": "h2",
+        "text": "Ví dụ giả định: nghiệm thu thầu phụ vượt khối lượng"
+      },
+      {
+        "type": "p",
+        "text": "Một thầu phụ trát tường lập hồ sơ nghiệm thu đợt 3 với khối lượng lũy kế 12.400 m². Khối lượng trong hợp đồng là 11.800 m², còn báo cáo tiến độ đã được kỹ sư giám sát xác nhận đến cuối tháng chỉ là 10.900 m². Nếu chỉ một người kiểm tra và người đó cũng làm việc hằng ngày với thầu phụ, chênh lệch 1.500 m² rất dễ bị bỏ qua. Với hai lớp kiểm soát – khối lượng nghiệm thu phải đối chiếu với tiến độ đã được người thứ hai xác nhận, và giá trị thanh toán lũy kế không được vượt giá trị hợp đồng khi chưa có phụ lục – hồ sơ sẽ bị dừng lại trước bước chi tiền."
+      },
+      {
+        "type": "quote",
+        "text": "Kiểm soát nội bộ tốt không phải là nghi ngờ mọi người, mà là thiết kế để không ai có thể sai một mình."
+      },
+      {
+        "type": "h2",
+        "text": "Bắt đầu từ đâu"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Liệt kê các dòng chi lớn nhất theo giá trị, thường là vật tư chính, thầu phụ và thuê máy.",
+          "Với mỗi dòng, vẽ quy trình thực tế và đánh dấu những chỗ một người vừa đề xuất, vừa duyệt, vừa ghi nhận.",
+          "Bổ sung kiểm soát tại các điểm đó, ưu tiên kiểm soát tự động trên hệ thống hơn chữ ký trên giấy.",
+          "Thiết lập báo cáo ngoại lệ hằng tháng cho ban giám đốc.",
+          "Rà soát lại bản đồ rủi ro mỗi năm hoặc khi cơ cấu tổ chức, nhân sự chủ chốt thay đổi."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ kiểm soát nội bộ như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP gắn nhiều kiểm soát ngăn ngừa vào quy trình: quy trình phê duyệt cấu hình nhiều bước theo ngưỡng giá trị, có ủy quyền; chào giá RFQ niêm phong, giá được ẩn với mọi người đến khi mở; biên bản sai lệch giao nhận; báo cáo tiến độ do người thứ hai xác nhận; lệnh chi chỉ được đánh dấu đã chi khi một người dùng khác xác nhận kèm số tham chiếu ngân hàng; chính sách cảnh báo hoặc chặn cam kết vượt ngân sách (mặc định tắt, doanh nghiệp tự bật). Phân quyền theo vai trò và phạm vi dự án được kiểm tra phía máy chủ, kèm nhật ký thao tác và khóa kỳ kế toán."
+      },
+      {
+        "type": "p",
+        "text": "Ở lớp phát hiện, ConBase có đối chiếu đơn hàng – hóa đơn, đối chiếu sao kê ngân hàng, kiểm kê kho và bảy quy tắc bất thường chi phí với ngưỡng cố định, chẳng hạn giá mua cao hơn 15% so với trung vị lịch sử, hóa đơn có dấu hiệu trùng trong 7 ngày, vật tư xuất vượt định mức, phải trả vượt giá trị hợp đồng. Cảnh báo chỉ nêu vấn đề để con người quyết định; hệ thống không tự sửa ngân sách hay chứng từ. ConBase là công cụ hỗ trợ quản trị, không thay thế ý kiến kiểm toán hay tư vấn pháp lý. Bạn có thể đăng ký demo để xem các điểm kiểm soát này trên dữ liệu mẫu."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Kiểm soát nội bộ trong doanh nghiệp xây dựng gồm những gì?",
+        "a": "Gồm phân quyền và phân tách nhiệm vụ, quy trình phê duyệt, các hoạt động đối chiếu, kiểm kê và rà soát ngoại lệ của lãnh đạo. Mục tiêu là bảo vệ tài sản, giữ số liệu đáng tin cậy và bảo đảm quyết định đúng thẩm quyền."
+      },
+      {
+        "q": "Thất thoát trong xây dựng thường xảy ra ở đâu?",
+        "a": "Thường ở mua hàng, nhận hàng, xuất vật tư, nghiệm thu thầu phụ, thanh toán và tạm ứng. Đây là những điểm vật tư hoặc tiền đổi chủ hoặc được ghi nhận."
+      },
+      {
+        "q": "Kiểm soát ngăn ngừa khác kiểm soát phát hiện thế nào?",
+        "a": "Kiểm soát ngăn ngừa chặn sai sót trước khi xảy ra, như phê duyệt hay chặn vượt ngân sách. Kiểm soát phát hiện tìm ra sai sót đã xảy ra, như đối chiếu ba chiều hay kiểm kê kho."
+      },
+      {
+        "q": "Phần mềm ERP có thay thế kiểm toán nội bộ không?",
+        "a": "Không. ERP giúp thực thi kiểm soát và lưu bằng chứng, nhưng việc thiết kế, đánh giá kiểm soát và ý kiến kiểm toán vẫn cần con người có chuyên môn."
+      }
+    ]
+  },
+  "en": {
+    "slug": "internal-control-for-contractors",
+    "title": "Internal control for contractors: leakage risks and matching controls",
+    "description": "Internal control for contractors: map leakage risks from purchasing, receiving and subcontract acceptance to payment, and build three layers of control.",
+    "category": "Construction business management",
+    "author": "ConBase team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "Internal control for contractors usually comes up only after a leak has been found: subcontract quantities certified above what was built, materials delivered short of the invoice, a supplier paid twice. In fact most of these risks are predictable, because they cluster at a few familiar points in the chain from purchasing to payment."
+      },
+      {
+        "type": "p",
+        "text": "This article maps the main leakage risk points in a construction company, proposes a matching control for each and shows how to stack three layers of control – preventive, detective and review – without slowing the site down. The content is about management practice; for legal requirements or independent audit, consult professionals and current regulations."
+      },
+      {
+        "type": "h2",
+        "text": "Internal control in a contractor's context"
+      },
+      {
+        "type": "p",
+        "text": "Internal control is the set of rules, permissions and checks that keep assets from leaking, keep figures reliable and keep decisions within authority. For contractors the difficulty is that assets and cash are spread across many sites, many people can propose spending, and source documents are created away from the office. Loose control lets small leaks repeat until they become large; overly tight control leaves the site waiting for signatures. The aim is to put the right control at the right risk point, not to add a signature to every sheet of paper."
+      },
+      {
+        "type": "h2",
+        "text": "A map of leakage risk points"
+      },
+      {
+        "type": "p",
+        "text": "Following the flow of materials and money, the typical risk points are:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Purchasing: picking a familiar supplier despite a higher price, splitting orders to stay under approval limits, quotations leaked to competitors before opening.",
+          "Receiving: signing for a full delivery when goods are short, wrong or below specification.",
+          "Store and issue: issuing more than the norm, issuing to one project but using on another, losses never counted.",
+          "Subcontractors: certifying more quantity than built, certifying the same work in two claims, accepting variations without an instruction.",
+          "Payment: paying an invoice twice, paying above contract value, paying into a bank account that was changed unexpectedly.",
+          "Advances: advances to staff or suppliers left unsettled, or not recovered through subsequent payment claims."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "risk-control-map",
+          "kind": "matrix",
+          "title": "Leakage risk points and matching controls",
+          "caption": "Each risk point needs at least one key control and a piece of evidence that can be checked later.",
+          "alt": "Internal control table for contractors: six leakage risk points – supplier selection, receiving, material issue, subcontract acceptance, payment and advances – with the key control and evidence for each.",
+          "corner": "Risk point",
+          "columns": [
+            "Key control",
+            "Evidence"
+          ],
+          "rows": [
+            {
+              "label": "Supplier selection",
+              "cells": [
+                "Sealed quotations",
+                "Quotation opening record"
+              ]
+            },
+            {
+              "label": "Receiving",
+              "cells": [
+                "Match against the PO",
+                "Receipt, discrepancy report"
+              ]
+            },
+            {
+              "label": "Material issue",
+              "cells": [
+                "Compare with estimate norm",
+                "Issue note by WBS"
+              ]
+            },
+            {
+              "label": "Subcontract acceptance",
+              "cells": [
+                "Four-eyes verified quantity",
+                "Acceptance record"
+              ]
+            },
+            {
+              "label": "Payment",
+              "cells": [
+                "Three-way matching",
+                "Payment order, bank proof"
+              ]
+            },
+            {
+              "label": "Advances",
+              "cells": [
+                "Recover in each claim",
+                "Advance register"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "When building the map for your own company, prioritise by value: main materials, subcontracts and equipment hire usually make up most of project cost, so controls on these lines are worth the most investment."
+      },
+      {
+        "type": "h2",
+        "text": "Three layers: prevent, detect, review"
+      },
+      {
+        "type": "p",
+        "text": "No single control is strong enough. The effective approach is to stack three layers, each catching what the layer below misses, all standing on clean master data – a partner list without duplicates, a standard material catalogue and a consistent cost code set."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "control-layers",
+          "kind": "stack",
+          "title": "Three control layers on a clean data foundation",
+          "caption": "Preventive controls stop errors before they happen, detective controls catch what slips through and management reviews exceptions – all built on clean master data.",
+          "alt": "Diagram of internal control layers for contractors from top to bottom: management review, detective controls, preventive controls and a foundation of clean master data for partners, materials and cost codes.",
+          "layers": [
+            {
+              "label": "Management review",
+              "detail": "Monthly look at exceptions and trends"
+            },
+            {
+              "label": "Detective controls",
+              "detail": "Reconciliation, stock counts, anomaly alerts"
+            },
+            {
+              "label": "Preventive controls",
+              "detail": "Permissions, approvals, budget blocks"
+            },
+            {
+              "label": "Clean master data",
+              "detail": "Standard partners, materials, cost codes"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Preventive controls"
+      },
+      {
+        "type": "p",
+        "text": "These stop errors before they happen: segregation of duties (whoever proposes does not approve, whoever prepares a payment order does not confirm it was paid), approval thresholds by value, sealed quotations, warnings or blocks on commitments that exceed budget, and locking closed periods. This layer is the cheapest in the long run but must be designed carefully to avoid bottlenecks."
+      },
+      {
+        "type": "h3",
+        "text": "Detective controls"
+      },
+      {
+        "type": "p",
+        "text": "These find errors that have already happened: three-way matching of purchase order, receipt and invoice, reconciling bank statements with vouchers, periodic stock counts, comparing materials issued with norms, and reviewing duplicate invoices and purchase prices that are unusually high against history."
+      },
+      {
+        "type": "h3",
+        "text": "Management review"
+      },
+      {
+        "type": "p",
+        "text": "The board does not need to see every document, but it does need to see the exceptions: approvals above threshold, variations without an appendix, overdue advances, unresolved anomaly alerts. An exception that is asked about every month tends to shrink over time."
+      },
+      {
+        "type": "h2",
+        "text": "Hypothetical example: over-certified subcontract quantities"
+      },
+      {
+        "type": "p",
+        "text": "A plastering subcontractor submits its third claim with a cumulative quantity of 12,400 m². The contract quantity is 11,800 m², and progress verified by the site engineer up to month end is only 10,900 m². If only one person checks the claim and that person works with the subcontractor every day, a 1,500 m² gap is easily missed. With two layers – certified quantities must be checked against progress verified by a second person, and cumulative payment may not exceed contract value without an appendix – the claim is stopped before it reaches payment."
+      },
+      {
+        "type": "quote",
+        "text": "Good internal control is not about distrusting people; it is about making sure nobody can get it wrong alone."
+      },
+      {
+        "type": "h2",
+        "text": "Where to start"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "List the largest spending lines by value, usually main materials, subcontracts and equipment hire.",
+          "For each line, map the real process and mark the places where one person proposes, approves and records.",
+          "Add controls at those points, preferring automated controls in the system over paper signatures.",
+          "Set up a monthly exception report for the board.",
+          "Review the risk map every year or whenever the organisation or key staff change."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports internal control"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP builds many preventive controls into its processes: configurable multi-step approval workflows with value thresholds and delegation; sealed RFQs where prices stay hidden from everyone until opening; receipt discrepancy reports; progress entries verified by a second person; payment orders marked as paid only when a different user confirms with a bank reference; and a policy to warn about or block commitments over budget (off by default, switched on by the company). Role and project-scope permissions are checked on the server, with an audit log and fiscal period locking."
+      },
+      {
+        "type": "p",
+        "text": "On the detective side, ConBase offers PO–invoice matching, bank statement reconciliation, stock counts and seven cost anomaly rules with fixed thresholds, such as purchase prices more than 15% above the historical median, possible duplicate invoices within 7 days, materials issued over norm and payables exceeding contract value. Alerts only flag issues for people to decide; the system never edits budgets or documents itself. ConBase is a management tool and does not replace audit opinions or legal advice. You can request a demo to see these controls on sample data."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What does internal control include in a construction company?",
+        "a": "Permissions and segregation of duties, approval workflows, reconciliations, stock counts and management review of exceptions. The goal is to protect assets, keep figures reliable and keep decisions within authority."
+      },
+      {
+        "q": "Where do leaks usually happen in construction?",
+        "a": "In purchasing, receiving, material issue, subcontract acceptance, payment and advances – the points where materials or money change hands or are recorded."
+      },
+      {
+        "q": "How do preventive and detective controls differ?",
+        "a": "Preventive controls stop errors before they happen, such as approvals or budget blocks. Detective controls find errors that have happened, such as three-way matching or stock counts."
+      },
+      {
+        "q": "Does an ERP replace internal audit?",
+        "a": "No. An ERP helps enforce controls and keep evidence, but designing and assessing controls and giving an audit opinion still require qualified people."
+      }
+    ]
+  }
+}

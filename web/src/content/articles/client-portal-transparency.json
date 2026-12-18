@@ -1,0 +1,418 @@
+{
+  "key": "client-portal-transparency",
+  "published": "2026-12-18",
+  "cover": "projectOverview",
+  "modules": [
+    "project",
+    "contracts"
+  ],
+  "related": [
+    "project-document-control",
+    "progress-by-verified-quantity",
+    "payment-claims-receivables"
+  ],
+  "vi": {
+    "slug": "cong-thong-tin-chu-dau-tu",
+    "title": "Cổng thông tin chủ đầu tư: minh bạch tiến độ và hồ sơ có kiểm soát",
+    "description": "Cổng thông tin chủ đầu tư giúp nhà thầu chia sẻ tiến độ đã xác nhận, tài liệu đã công bố, nhận góp ý và phê duyệt có dấu vết mà không lộ giá vốn, dữ liệu nội bộ.",
+    "category": "Quản lý dự án",
+    "author": "Đội ngũ ConBase",
+    "body": [
+      {
+        "type": "p",
+        "text": "Cổng thông tin chủ đầu tư là nơi nhà thầu chia sẻ tiến độ, tài liệu và các nội dung cần chủ đầu tư xem xét qua một kênh chính thức, thay cho chuỗi email, tin nhắn và file rời. Với nhiều dự án, mỗi tuần ban quản lý dự án phía chủ đầu tư hỏi cùng một câu “tiến độ đến đâu rồi?”, và câu trả lời đến từ ba người khác nhau với ba con số khác nhau – một từ chỉ huy trưởng, một từ phòng kỹ thuật, một từ file báo cáo tháng trước."
+      },
+      {
+        "type": "p",
+        "text": "Sự thiếu nhất quán đó làm mất niềm tin, kéo dài thời gian nghiệm thu và thanh toán. Bài viết này bàn về việc chia sẻ thông tin minh bạch với chủ đầu tư một cách có kiểm soát: nên chia sẻ gì, không chia sẻ gì, nguyên tắc “công bố có chủ đích”, và cách triển khai cổng thông tin từng bước."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao chia sẻ qua email và tin nhắn gây rủi ro"
+      },
+      {
+        "type": "p",
+        "text": "Email và nhóm chat tiện lợi, nhưng khi chúng trở thành kênh báo cáo chính thức, nhà thầu gặp những vấn đề quen thuộc:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Không có một nguồn sự thật: tiến độ trong tin nhắn của chỉ huy trưởng khác tiến độ trong báo cáo tháng, và chủ đầu tư nhớ con số có lợi cho họ.",
+          "Phiên bản tài liệu lẫn lộn: chủ đầu tư góp ý trên bản vẽ cũ, công trường thi công theo bản mới.",
+          "Góp ý và chấp thuận không có dấu vết: một câu “ok anh” trong nhóm chat khó dùng làm căn cứ khi có tranh chấp phát sinh.",
+          "Rủi ro lộ thông tin: chỉ một lần gửi nhầm file Excel còn sheet giá vốn là đủ làm hỏng cuộc đàm phán phát sinh."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "chat-vs-portal",
+          "kind": "compare",
+          "title": "Báo cáo chủ đầu tư qua tin nhắn và qua cổng thông tin",
+          "caption": "Cổng thông tin không thay thế giao tiếp, nhưng đưa mọi con số và tài liệu chính thức về một nguồn có phiên bản và có dấu vết.",
+          "alt": "So sánh chia sẻ thông tin với chủ đầu tư qua email, tin nhắn và qua cổng thông tin chủ đầu tư: một nguồn dữ liệu, tài liệu có phiên bản, góp ý và phê duyệt có dấu vết.",
+          "left": {
+            "title": "Email, tin nhắn, file rời",
+            "items": [
+              "Mỗi người gửi một con số tiến độ",
+              "Bản vẽ, biên bản không rõ phiên bản",
+              "Góp ý chìm trong nhóm chat",
+              "Dễ gửi nhầm file có giá vốn"
+            ]
+          },
+          "right": {
+            "title": "Cổng thông tin chủ đầu tư",
+            "items": [
+              "Tiến độ lấy từ khối lượng đã xác nhận",
+              "Chỉ tài liệu được công bố, có phiên bản",
+              "Góp ý, phê duyệt gắn với tài liệu",
+              "Dữ liệu nội bộ không bao giờ hiển thị"
+            ]
+          }
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Nên chia sẻ gì và không chia sẻ gì"
+      },
+      {
+        "type": "p",
+        "text": "Minh bạch không có nghĩa là mở toàn bộ dữ liệu. Nhà thầu cần phân định rõ hai nhóm thông tin ngay từ đầu dự án, tốt nhất là thống nhất với chủ đầu tư trong buổi họp khởi động."
+      },
+      {
+        "type": "h3",
+        "text": "Thông tin nên chia sẻ"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Tiến độ đã được xác nhận nội bộ, đo theo khối lượng, kèm so sánh với kế hoạch.",
+          "Các mốc hợp đồng và trạng thái hoàn thành, nhất là mốc gắn với thanh toán.",
+          "Tài liệu đã duyệt để công bố: bản vẽ thi công, biện pháp, biên bản, hồ sơ chất lượng.",
+          "Ảnh hiện trường được chọn lọc theo hạng mục và thời điểm.",
+          "Các nội dung cần chủ đầu tư góp ý hoặc chấp thuận, có hạn trả lời."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Thông tin không chia sẻ"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Giá vốn, ngân sách thi công nội bộ, lợi nhuận dự kiến.",
+          "Giá mua của nhà cung cấp, giá giao khoán cho thầu phụ.",
+          "Ghi chú nội bộ, đánh giá nhân sự, tranh luận chưa thống nhất giữa các bộ phận.",
+          "Dữ liệu chưa được xác nhận, như báo cáo khối lượng đang chờ duyệt."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Nguyên tắc “công bố có chủ đích”"
+      },
+      {
+        "type": "p",
+        "text": "Điểm mấu chốt của một cổng thông tin tốt là không có gì tự động chảy ra ngoài. Mọi nội dung chủ đầu tư thấy phải đi qua hai bước: được xác nhận trong nội bộ và được một người có thẩm quyền chủ động công bố. Như vậy cổng thông tin và hệ thống nội bộ dùng chung một nguồn dữ liệu – không phải nhập lại – nhưng lớp nội bộ được tách khỏi lớp công bố."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "publish-layers",
+          "kind": "stack",
+          "title": "Các lớp dữ liệu từ nội bộ đến cổng chủ đầu tư",
+          "caption": "Chủ đầu tư chỉ thấy lớp trên cùng; mọi thứ đi lên đều qua bước xác nhận và công bố có chủ đích, còn lớp nội bộ không bao giờ đi lên.",
+          "alt": "Sơ đồ các lớp của cổng thông tin chủ đầu tư: cổng hiển thị để xem, góp ý, phê duyệt; bước công bố có chủ đích; dữ liệu đã xác nhận; và dữ liệu nội bộ như giá vốn, ngân sách không công bố.",
+          "layers": [
+            {
+              "label": "Cổng chủ đầu tư",
+              "detail": "Xem, góp ý, phê duyệt có xác thực lại"
+            },
+            {
+              "label": "Bước công bố",
+              "detail": "Người có quyền chọn nội dung đưa lên cổng"
+            },
+            {
+              "label": "Dữ liệu đã xác nhận",
+              "detail": "Khối lượng 4 mắt, tài liệu đã duyệt, mốc"
+            },
+            {
+              "label": "Dữ liệu nội bộ",
+              "detail": "Giá vốn, ngân sách, lợi nhuận – không công bố"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Ví dụ giả định: kỹ sư giám sát báo cáo khối lượng bê tông sàn tầng 6; chỉ huy trưởng xác nhận; tiến độ dự án được cộng dồn và hiển thị trên cổng. Báo cáo bị trả lại thì không ảnh hưởng gì đến con số chủ đầu tư thấy. Tương tự, biên bản nghiệm thu nội bộ chỉ xuất hiện trên cổng sau khi phòng kỹ thuật bấm công bố phiên bản đã ký."
+      },
+      {
+        "type": "quote",
+        "text": "Minh bạch với chủ đầu tư bắt đầu bằng việc chỉ công bố những con số mà chính nhà thầu đã xác nhận."
+      },
+      {
+        "type": "h2",
+        "text": "Góp ý và phê duyệt qua cổng"
+      },
+      {
+        "type": "p",
+        "text": "Khi chủ đầu tư góp ý trực tiếp trên tài liệu hoặc xác nhận một mốc trên cổng, mỗi hành động có người thực hiện, thời điểm và nội dung cụ thể. Đây là dấu vết hữu ích khi đối chiếu về sau. Để giảm rủi ro thao tác nhầm, các hành động phê duyệt nên yêu cầu người dùng xác thực lại."
+      },
+      {
+        "type": "p",
+        "text": "Cần lưu ý rằng một xác nhận trên cổng không tự động thay thế biên bản có chữ ký hay các thủ tục mà hợp đồng và quy định hiện hành yêu cầu. Hai bên nên thống nhất bằng văn bản những loại nội dung nào được trao đổi qua cổng và giá trị của chúng, đồng thời tham khảo tư vấn pháp lý khi cần."
+      },
+      {
+        "type": "h2",
+        "text": "Triển khai cổng thông tin từng bước"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Bắt đầu với một dự án có chủ đầu tư sẵn sàng dùng kênh số và một đầu mối rõ ràng ở mỗi bên.",
+          "Thống nhất danh sách nội dung chia sẻ, tần suất cập nhật và người công bố phía nhà thầu.",
+          "Chỉ công bố tiến độ khi quy trình xác nhận khối lượng nội bộ đã chạy ổn định.",
+          "Đưa tài liệu lên theo phiên bản; gỡ hoặc thay thế khi có bản mới thay vì gửi thêm qua email.",
+          "Sau một hai tháng, rà soát xem câu hỏi nào của chủ đầu tư vẫn đi qua tin nhắn và bổ sung lên cổng."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Một lỗi hay gặp là mở cổng nhưng vẫn gửi song song mọi thứ qua email “cho chắc”. Khi đó chủ đầu tư lại có hai nguồn, và cổng nhanh chóng bị bỏ quên. Nên thống nhất ngày chuyển hẳn sang cổng cho những loại nội dung đã chọn."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ cổng thông tin chủ đầu tư như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP có cổng chủ đầu tư dùng chung dữ liệu với hệ thống nội bộ: chủ đầu tư xem tiến độ đã được xác nhận, tài liệu được công bố từ kho tài liệu dự án có phiên bản, góp ý và phê duyệt với bước xác thực lại bằng mật khẩu; giá vốn, ngân sách và lợi nhuận không hiển thị trên cổng. Các mốc gắn với hợp đồng có thể được chủ đầu tư xác nhận trên cổng, và cổng có biểu đồ Gantt để xem tiến độ. Một trợ lý trên cổng trả lời sáu nhóm câu hỏi chỉ từ dữ liệu đã công bố; trợ lý này hoạt động theo quy tắc, không dùng mô hình ngôn ngữ lớn."
+      },
+      {
+        "type": "p",
+        "text": "Lưu ý: phê duyệt trên cổng hiện dùng xác thực lại bằng mật khẩu, chưa có OTP hay chữ ký số; hệ thống không có ứng dụng di động riêng mà chạy trên trình duyệt di động; và trình lập lịch Gantt nội bộ đầy đủ chưa có. Nếu bạn muốn xem cổng chủ đầu tư trên một dự án mẫu, có thể đăng ký buổi demo."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Cổng thông tin chủ đầu tư là gì?",
+        "a": "Là kênh trực tuyến nơi nhà thầu chia sẻ tiến độ đã xác nhận, tài liệu đã công bố và các nội dung cần chủ đầu tư góp ý hoặc phê duyệt, thay cho email và tin nhắn rời rạc."
+      },
+      {
+        "q": "Chủ đầu tư có thấy giá vốn của nhà thầu trên cổng không?",
+        "a": "Không nên. Cổng chỉ nên hiển thị lớp dữ liệu được công bố có chủ đích; giá vốn, ngân sách nội bộ và lợi nhuận phải được giữ ở lớp nội bộ."
+      },
+      {
+        "q": "Xác nhận trên cổng có thay được biên bản có chữ ký không?",
+        "a": "Không tự động thay được. Hai bên cần thống nhất bằng văn bản giá trị của các xác nhận trên cổng và tuân thủ thủ tục mà hợp đồng, quy định hiện hành yêu cầu."
+      },
+      {
+        "q": "Nên bắt đầu dùng cổng chủ đầu tư từ đâu?",
+        "a": "Bắt đầu với một dự án, thống nhất danh sách nội dung và người công bố, và chỉ đưa tiến độ lên khi quy trình xác nhận khối lượng nội bộ đã ổn định."
+      }
+    ],
+    "readingMinutes": 5
+  },
+  "en": {
+    "slug": "client-portal-for-construction",
+    "title": "Construction client portal: transparent progress and controlled documents",
+    "description": "A construction client portal shares verified progress and published documents, with traceable comments and approvals – without exposing internal cost data.",
+    "category": "Project management",
+    "author": "ConBase team",
+    "body": [
+      {
+        "type": "p",
+        "text": "A construction client portal is where the contractor shares progress, documents and items for the client’s review through one official channel, instead of chains of emails, chat messages and loose files. On many projects the client’s project management team asks the same question every week – “where is progress at?” – and the answer comes from three people with three different numbers: one from the site manager, one from the engineering department, one from last month’s report file."
+      },
+      {
+        "type": "p",
+        "text": "That inconsistency erodes trust and drags out acceptance and payment. This article covers how to share information transparently with the client while staying in control: what to share and what not to, the principle of deliberate publishing, and how to roll out a portal step by step."
+      },
+      {
+        "type": "h2",
+        "text": "Why email and chat reporting is risky"
+      },
+      {
+        "type": "p",
+        "text": "Email and group chats are convenient, but when they become the official reporting channel, contractors run into familiar problems:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "No single source of truth: progress in the site manager’s message differs from the monthly report, and the client remembers whichever number suits them.",
+          "Mixed-up document versions: the client comments on an old drawing while the site builds to the new one.",
+          "Comments and approvals leave no trail: an “ok” in a group chat is hard to rely on when a dispute arises.",
+          "Leak risk: sending one Excel file that still contains a cost sheet is enough to damage a variation negotiation."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "chat-vs-portal",
+          "kind": "compare",
+          "title": "Client reporting by chat versus through a portal",
+          "caption": "A portal does not replace conversation, but it puts every official figure and document in one versioned, traceable source.",
+          "alt": "Comparison of sharing information with the client by email and chat versus a client portal for construction: one data source, versioned documents, traceable comments and approvals.",
+          "left": {
+            "title": "Email, chat, loose files",
+            "items": [
+              "Everyone sends a different progress number",
+              "Drawings and minutes of unclear version",
+              "Comments lost in group chats",
+              "Easy to send a file with cost prices"
+            ]
+          },
+          "right": {
+            "title": "Client portal",
+            "items": [
+              "Progress from verified quantities",
+              "Only published, versioned documents",
+              "Comments and approvals tied to documents",
+              "Internal data never displayed"
+            ]
+          }
+        }
+      },
+      {
+        "type": "h2",
+        "text": "What to share and what not to"
+      },
+      {
+        "type": "p",
+        "text": "Transparency does not mean opening all data. The contractor should separate two groups of information from the start of the project, ideally agreed with the client at the kickoff meeting."
+      },
+      {
+        "type": "h3",
+        "text": "Information to share"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Progress verified internally, measured by quantities and compared with the plan.",
+          "Contract milestones and their completion status, especially those tied to payment.",
+          "Documents approved for publication: construction drawings, method statements, minutes, quality records.",
+          "Site photos selected by work item and date.",
+          "Items needing the client’s comments or approval, with a response date."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Information not to share"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Cost prices, the internal construction budget and expected margin.",
+          "Supplier purchase prices and subcontract rates.",
+          "Internal notes, staff assessments and unresolved debates between departments.",
+          "Unverified data, such as quantity reports still awaiting approval."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "The principle of deliberate publishing"
+      },
+      {
+        "type": "p",
+        "text": "The key to a good portal is that nothing flows out automatically. Everything the client sees must pass two steps: verification inside the company and deliberate publication by an authorised person. The portal and the internal system then share one data source – no re-entry – while the internal layer stays separate from the published layer."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "publish-layers",
+          "kind": "stack",
+          "title": "Data layers from internal records to the client portal",
+          "caption": "The client sees only the top layer; everything moving up passes verification and deliberate publishing, and the internal layer never moves up.",
+          "alt": "Layer diagram of a construction client portal: the portal for viewing, commenting and approving; a deliberate publishing step; verified data; and internal data such as cost prices and budgets that is never published.",
+          "layers": [
+            {
+              "label": "Client portal",
+              "detail": "View, comment, approve with re-authentication"
+            },
+            {
+              "label": "Publishing step",
+              "detail": "An authorised user chooses what goes up"
+            },
+            {
+              "label": "Verified data",
+              "detail": "Four-eyes quantities, approved documents, milestones"
+            },
+            {
+              "label": "Internal data",
+              "detail": "Cost prices, budgets, margin – never published"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "A hypothetical example: the supervising engineer reports the concrete quantity for the 6th-floor slab; the site manager verifies it; project progress rolls up and appears on the portal. A report that is returned has no effect on what the client sees. Likewise, an internal acceptance record only appears on the portal after the engineering department publishes the signed version."
+      },
+      {
+        "type": "quote",
+        "text": "Transparency with the client starts with publishing only the numbers the contractor has verified itself."
+      },
+      {
+        "type": "h2",
+        "text": "Comments and approvals through the portal"
+      },
+      {
+        "type": "p",
+        "text": "When the client comments directly on a document or confirms a milestone in the portal, each action has a person, a timestamp and specific content. That trail is useful when reconciling later. To reduce the risk of mistaken clicks, approval actions should require the user to re-authenticate."
+      },
+      {
+        "type": "p",
+        "text": "Note that a confirmation in the portal does not automatically replace signed minutes or the procedures required by the contract and current regulations. Both parties should agree in writing which kinds of content are exchanged through the portal and what weight they carry, and seek legal advice where needed."
+      },
+      {
+        "type": "h2",
+        "text": "Rolling out a portal step by step"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Start with one project whose client is ready to use a digital channel, with a clear contact person on each side.",
+          "Agree the list of shared content, the update frequency and who publishes on the contractor’s side.",
+          "Only publish progress once the internal quantity verification process runs reliably.",
+          "Upload documents by version; withdraw or replace them when a new version arrives instead of sending more email.",
+          "After a month or two, review which client questions still arrive by chat and add them to the portal."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "A common mistake is opening the portal but still sending everything by email “just in case”. The client then has two sources again, and the portal is quickly forgotten. Agree a date to move fully to the portal for the chosen content types."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports a client portal"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP has a client portal that shares data with the internal system: the client sees verified progress and documents published from the project’s versioned document store, and can comment and approve with password re-authentication; cost prices, budgets and margin are not shown on the portal. Contract-linked milestones can be confirmed by the client in the portal, and the portal includes a Gantt chart for viewing progress. A portal assistant answers six groups of questions using published data only; it is rule-based and does not use a large language model."
+      },
+      {
+        "type": "p",
+        "text": "Note that portal approvals currently use password re-authentication, without OTP or digital signatures; there is no native mobile app – the system runs in a mobile browser; and a full internal Gantt scheduler is not yet available. If you would like to see the client portal on a sample project, you can request a demo."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is a construction client portal?",
+        "a": "An online channel where the contractor shares verified progress, published documents and items needing the client’s comments or approval, instead of scattered emails and chat messages."
+      },
+      {
+        "q": "Can the client see the contractor’s cost prices in the portal?",
+        "a": "They should not. The portal should only show the deliberately published layer; cost prices, internal budgets and margin must stay internal."
+      },
+      {
+        "q": "Can a portal confirmation replace signed minutes?",
+        "a": "Not automatically. Both parties should agree in writing what portal confirmations mean and follow the procedures required by the contract and current regulations."
+      },
+      {
+        "q": "Where should we start with a client portal?",
+        "a": "Start with one project, agree the content list and who publishes, and only publish progress once internal quantity verification is stable."
+      }
+    ],
+    "readingMinutes": 4
+  }
+}

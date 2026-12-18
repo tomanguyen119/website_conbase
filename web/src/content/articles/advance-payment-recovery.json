@@ -1,0 +1,444 @@
+{
+  "key": "advance-payment-recovery",
+  "published": "2026-12-18",
+  "cover": "paymentClaims",
+  "modules": [
+    "finance",
+    "contracts"
+  ],
+  "related": [
+    "payment-claims-receivables",
+    "retention-and-guarantees",
+    "payables-management"
+  ],
+  "vi": {
+    "slug": "tam-ung-va-thu-hoi-tam-ung",
+    "title": "Tạm ứng hợp đồng xây dựng: theo dõi và thu hồi qua từng đợt",
+    "description": "Tạm ứng hợp đồng xây dựng: nhận từ chủ đầu tư, trả nhà cung cấp, thầu phụ và tạm ứng nội bộ; cách thu hồi qua từng đợt thanh toán để không trôi đến quyết toán.",
+    "category": "Tài chính & dòng tiền",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "Tạm ứng hợp đồng xây dựng giúp nhà thầu có vốn để huy động máy móc, đặt vật tư và triển khai công trường trước khi có khối lượng nghiệm thu đầu tiên. Nhưng tạm ứng không phải là doanh thu: đó là khoản tiền phải được thu hồi dần qua các đợt thanh toán, và nếu theo dõi lỏng lẻo, số dư tạm ứng sẽ “trôi” đến tận lúc quyết toán mới lộ ra chênh lệch."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này nhìn tạm ứng từ cả ba phía: tạm ứng nhận từ chủ đầu tư, tạm ứng trả cho nhà cung cấp và thầu phụ, và tạm ứng nội bộ cho cán bộ công trường. Trọng tâm là cách tính, lịch thu hồi và những điểm kiểm soát để số dư luôn đúng ở mọi thời điểm."
+      },
+      {
+        "type": "h2",
+        "text": "Ba dòng tạm ứng trong một doanh nghiệp xây dựng"
+      },
+      {
+        "type": "p",
+        "text": "Cùng gọi là “tạm ứng”, nhưng ba dòng tiền này có bản chất, chứng từ và người chịu trách nhiệm khác nhau. Gộp chung trong một bảng tính là nguyên nhân phổ biến khiến số liệu lệch."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "advance-flows",
+          "kind": "tree",
+          "title": "Ba dòng tạm ứng trong doanh nghiệp xây dựng",
+          "caption": "Mỗi dòng tạm ứng có chứng từ gốc, cách thu hồi và người chịu trách nhiệm riêng; gộp chung một sổ dễ làm “trôi” số dư.",
+          "alt": "Sơ đồ cây các loại tạm ứng hợp đồng xây dựng: tạm ứng nhận từ chủ đầu tư, tạm ứng trả cho nhà cung cấp và thầu phụ, tạm ứng nội bộ cho cán bộ công trường, kèm chứng từ và cách thu hồi.",
+          "root": "Tạm ứng",
+          "children": [
+            {
+              "label": "Nhận từ chủ đầu tư",
+              "children": [
+                "Theo hợp đồng thi công",
+                "Thường kèm bảo lãnh tạm ứng",
+                "Thu hồi qua hồ sơ thanh toán"
+              ]
+            },
+            {
+              "label": "Trả cho NCC, thầu phụ",
+              "children": [
+                "Theo hợp đồng mua, giao khoán",
+                "Thu hồi khi nghiệm thu, nhận hàng",
+                "Theo dõi trên công nợ phải trả"
+              ]
+            },
+            {
+              "label": "Nội bộ cán bộ công trường",
+              "children": [
+                "Đề nghị tạm ứng chi phí",
+                "Hoàn ứng bằng chứng từ",
+                "Hạn hoàn ứng cụ thể"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Tạm ứng nhận từ chủ đầu tư là nghĩa vụ của nhà thầu: tiền đã nhận nhưng chưa có khối lượng tương ứng, phải hoàn lại bằng cách khấu trừ vào các đợt thanh toán.",
+          "Tạm ứng trả cho nhà cung cấp, thầu phụ là quyền của nhà thầu: tiền đã chi trước, cần được trừ dần khi nhận hàng hoặc nghiệm thu khối lượng của họ.",
+          "Tạm ứng nội bộ là tiền giao cho cán bộ để chi tiêu tại công trường, phải hoàn ứng bằng chứng từ hợp lệ trong thời hạn quy định."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Tạm ứng từ chủ đầu tư: điều kiện và bảo lãnh"
+      },
+      {
+        "type": "p",
+        "text": "Mức tạm ứng, thời điểm tạm ứng và cách thu hồi do hợp đồng quy định. Với dự án sử dụng vốn nhà nước, pháp luật về hợp đồng xây dựng có quy định khung về mức tạm ứng và việc thu hồi; các quy định này có thể thay đổi theo thời gian, nên doanh nghiệp cần đối chiếu văn bản hiện hành hoặc tham khảo ý kiến chuyên môn khi đàm phán. Thông thường, chủ đầu tư yêu cầu nhà thầu nộp bảo lãnh tạm ứng có giá trị tương ứng trước khi chuyển tiền."
+      },
+      {
+        "type": "p",
+        "text": "Một điểm hay bị bỏ qua: khi tạm ứng đã được thu hồi dần, giá trị bảo lãnh tạm ứng cần thiết cũng giảm theo nếu hợp đồng cho phép. Theo dõi chặt số dư tạm ứng giúp nhà thầu đề nghị giảm hoặc giải tỏa bảo lãnh đúng lúc, tiết kiệm phí và hạn mức tín dụng."
+      },
+      {
+        "type": "h2",
+        "text": "Thu hồi tạm ứng qua các đợt thanh toán"
+      },
+      {
+        "type": "p",
+        "text": "Ví dụ giả định: hợp đồng thi công 20 tỷ đồng, chủ đầu tư tạm ứng 15%, tức 3 tỷ. Hợp đồng quy định thu hồi bằng cách khấu trừ 20% giá trị khối lượng nghiệm thu mỗi đợt cho đến khi hết. Đợt 1 nghiệm thu 4 tỷ, khấu trừ 800 triệu; đợt 2 nghiệm thu 5 tỷ, khấu trừ 1 tỷ; đợt 3 nghiệm thu 6 tỷ, khấu trừ 1,2 tỷ. Sau đợt 3, tổng đã thu hồi là 3 tỷ và từ đợt 4 không còn khấu trừ tạm ứng nữa."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "recovery-schedule",
+          "kind": "bars",
+          "title": "Thu hồi 3 tỷ tạm ứng qua ba đợt thanh toán",
+          "caption": "Khấu trừ 20% giá trị mỗi đợt nghiệm thu, khoản tạm ứng 3 tỷ được thu hồi hết ở đợt 3 – sớm hơn nhiều so với khi công trình hoàn thành.",
+          "alt": "Biểu đồ cột ví dụ giả định về thu hồi tạm ứng hợp đồng xây dựng: tạm ứng nhận 3.000 triệu đồng, thu hồi 800 triệu ở đợt 1, 1.000 triệu ở đợt 2 và 1.200 triệu ở đợt 3.",
+          "note": "Ví dụ giả định – tỷ lệ thu hồi theo hợp đồng",
+          "unit": "triệu đ",
+          "items": [
+            {
+              "label": "Tạm ứng nhận (15%)",
+              "value": 3000,
+              "tone": "muted"
+            },
+            {
+              "label": "Thu hồi đợt 1",
+              "value": 800
+            },
+            {
+              "label": "Thu hồi đợt 2",
+              "value": 1000
+            },
+            {
+              "label": "Thu hồi đợt 3 (hết)",
+              "value": 1200,
+              "tone": "accent"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Ví dụ này cũng cho thấy tác động lên dòng tiền: ở giai đoạn đầu, tạm ứng làm dòng tiền công trình dương; nhưng ở các đợt 1–3, tiền thực nhận thấp hơn giá trị nghiệm thu đáng kể vì bị khấu trừ. Nếu kế hoạch dòng tiền tính theo giá trị nghiệm thu thay vì số thực nhận, công trường sẽ thiếu tiền đúng vào lúc thi công cao điểm."
+      },
+      {
+        "type": "h3",
+        "text": "Các cách thu hồi thường gặp"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Khấu trừ theo tỷ lệ cố định trên giá trị mỗi đợt thanh toán cho đến khi thu hồi đủ.",
+          "Bắt đầu thu hồi khi giá trị nghiệm thu lũy kế đạt một tỷ lệ nhất định và hoàn tất trước khi đạt một ngưỡng khác.",
+          "Thu hồi tương ứng với khối lượng của từng hạng mục được tạm ứng riêng, ví dụ tạm ứng cho thiết bị nhập khẩu."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Dù dùng cách nào, đợt thanh toán cuối không được để số dư tạm ứng âm (thu hồi quá số đã nhận) hoặc còn dư mà không có lý do. Ở mỗi hồ sơ thanh toán, nên trình bày rõ ba con số lũy kế: tạm ứng đã nhận, đã thu hồi đến kỳ trước, thu hồi kỳ này – để chủ đầu tư, tư vấn và kế toán cùng kiểm tra được."
+      },
+      {
+        "type": "h2",
+        "text": "Tạm ứng cho nhà cung cấp, thầu phụ: mặt còn lại của đồng tiền"
+      },
+      {
+        "type": "p",
+        "text": "Nhà thầu chính vừa nhận tạm ứng vừa trả tạm ứng. Khi trả cho nhà cung cấp hoặc thầu phụ, rủi ro đảo chiều: tiền đã ra mà hàng chưa về, việc chưa làm. Một vài nguyên tắc giúp hạn chế rủi ro:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Mức tạm ứng cho bên dưới nên tương xứng với nhu cầu huy động thực tế, không vượt giá trị phần việc còn lại của hợp đồng.",
+          "Với khoản tạm ứng lớn, yêu cầu bảo lãnh tạm ứng hoặc biện pháp bảo đảm phù hợp.",
+          "Quy định rõ tỷ lệ thu hồi trong hợp đồng và áp dụng ngay từ đợt nghiệm thu hoặc nhận hàng đầu tiên.",
+          "Theo dõi số dư tạm ứng trên công nợ phải trả của từng đối tác, không để lẫn với khoản đã thanh toán."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Tạm ứng nội bộ cho cán bộ công trường"
+      },
+      {
+        "type": "p",
+        "text": "Chỉ huy trưởng, cán bộ vật tư thường cần tiền mặt cho các khoản nhỏ và gấp. Quy định nội bộ nên có hạn mức theo vị trí, thời hạn hoàn ứng, và nguyên tắc chưa hoàn ứng khoản cũ thì không tạm ứng khoản mới. Chứng từ hoàn ứng cần được gắn với công trình và mã chi phí, nếu không chi phí thực tế của công trình sẽ thiếu trong khi số dư tạm ứng của cá nhân vẫn treo."
+      },
+      {
+        "type": "h2",
+        "text": "Những lỗi khiến tạm ứng “trôi” đến quyết toán"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Theo dõi lịch thu hồi bằng một bảng Excel riêng, không gắn với hồ sơ thanh toán, nên công thức sai lan qua nhiều kỳ.",
+          "Hạch toán tạm ứng nhận từ chủ đầu tư như doanh thu, làm lợi nhuận công trình đẹp giả ở giai đoạn đầu.",
+          "Quên trừ tạm ứng khi thanh toán cho thầu phụ, dẫn đến trả thừa và khó đòi lại.",
+          "Bảo lãnh tạm ứng hết hạn trong khi số dư tạm ứng vẫn còn."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "Tạm ứng là tiền đi trước khối lượng – nên mỗi đợt nghiệm thu là một lần phải hỏi: phần tạm ứng nào được trừ vào đây?"
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ theo dõi tạm ứng như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trong ConBase Construction ERP, hợp đồng với chủ đầu tư có phần tạm ứng riêng, và hồ sơ thanh toán tính sẵn thu hồi tạm ứng, tiền giữ lại và thuế GTGT cho từng đợt; màn hình đối chiếu hợp đồng cho thấy tiến độ thanh toán lũy kế. Ở chiều mua hàng, đề nghị thanh toán nhà cung cấp có các loại tạm ứng, thanh toán, quyết toán và thu hồi; công nợ phải trả được theo dõi theo đối tác. Tạm ứng nội bộ được lập qua đề nghị tạm ứng chi phí. Sổ bảo lãnh tập trung nhắc trước 30 và 7 ngày khi bảo lãnh, kể cả bảo lãnh tạm ứng, sắp hết hạn, và số liệu tạm ứng đi vào dự báo dòng tiền dự án."
+      },
+      {
+        "type": "p",
+        "text": "Tỷ lệ và điều kiện thu hồi vẫn do người phụ trách nhập theo hợp đồng đã ký; hệ thống không thay thế việc tư vấn pháp lý khi đàm phán. Doanh nghiệp có thể đăng ký demo để xem luồng tạm ứng – thu hồi trên dữ liệu mẫu."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Tạm ứng hợp đồng có phải là doanh thu của nhà thầu không?",
+        "a": "Không. Tạm ứng là khoản nhận trước, phải hoàn lại bằng cách khấu trừ vào các đợt thanh toán; doanh thu chỉ ghi nhận theo khối lượng hoàn thành theo chuẩn mực và quy định kế toán áp dụng."
+      },
+      {
+        "q": "Thu hồi tạm ứng bắt đầu từ khi nào?",
+        "a": "Tùy điều khoản hợp đồng: có thể từ đợt thanh toán đầu tiên theo tỷ lệ cố định, hoặc khi giá trị nghiệm thu lũy kế đạt một mức nhất định. Cần đọc kỹ hợp đồng và quy định hiện hành áp dụng cho dự án."
+      },
+      {
+        "q": "Bảo lãnh tạm ứng có giảm dần theo số đã thu hồi không?",
+        "a": "Nhiều hợp đồng cho phép giá trị bảo lãnh tạm ứng giảm tương ứng với phần đã thu hồi. Nhà thầu nên theo dõi sát số dư để đề nghị điều chỉnh hoặc giải tỏa đúng lúc."
+      },
+      {
+        "q": "Có nên tạm ứng cho thầu phụ không?",
+        "a": "Có thể, nếu mức tạm ứng tương xứng với nhu cầu huy động, có bảo đảm phù hợp và tỷ lệ thu hồi được quy định rõ, áp dụng từ đợt nghiệm thu đầu tiên."
+      }
+    ]
+  },
+  "en": {
+    "slug": "advance-payment-and-recovery",
+    "title": "Construction Contract Advances: Tracking and Recovery per Claim",
+    "description": "Construction advance payments from the client, to suppliers and subcontractors, and to site staff – and how to recover them claim by claim before final account.",
+    "category": "Finance & cash flow",
+    "author": "ConBase team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "Advance payments under a construction contract give the contractor money to mobilise equipment, order materials and set up the site before the first quantities are certified. But an advance is not revenue: it must be recovered gradually through payment claims, and if it is tracked loosely, the advance balance drifts until the final account reveals the difference."
+      },
+      {
+        "type": "p",
+        "text": "This article looks at advances from three sides: advances received from the client, advances paid to suppliers and subcontractors, and internal advances to site staff. The focus is on calculation, recovery schedules and the controls that keep balances right at any moment."
+      },
+      {
+        "type": "h2",
+        "text": "Three advance flows in a construction company"
+      },
+      {
+        "type": "p",
+        "text": "They are all called “advances”, but these three cash flows differ in nature, documents and ownership. Mixing them in one spreadsheet is a common reason figures go wrong."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "advance-flows",
+          "kind": "tree",
+          "title": "Three advance flows in a construction company",
+          "caption": "Each advance flow has its own source document, recovery method and owner; mixing them in one ledger lets balances drift.",
+          "alt": "Tree diagram of construction contract advance payments: advances received from the client, advances paid to suppliers and subcontractors, and internal advances to site staff, with documents and recovery methods.",
+          "root": "Advances",
+          "children": [
+            {
+              "label": "Received from the client",
+              "children": [
+                "Under the main contract",
+                "Usually backed by a guarantee",
+                "Recovered through payment claims"
+              ]
+            },
+            {
+              "label": "Paid to suppliers, subs",
+              "children": [
+                "Under supply or subcontracts",
+                "Recovered on delivery, acceptance",
+                "Tracked in payables"
+              ]
+            },
+            {
+              "label": "Internal, to site staff",
+              "children": [
+                "Expense advance request",
+                "Settled with receipts",
+                "Fixed settlement deadline"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "ul",
+        "items": [
+          "An advance received from the client is the contractor’s obligation: money received before the matching work, repaid by deduction from later payment claims.",
+          "An advance paid to a supplier or subcontractor is the contractor’s right: money paid early that must be deducted as goods are received or their work is certified.",
+          "An internal advance is cash given to staff to spend on site, settled with valid receipts within a set deadline."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Advances from the client: conditions and guarantees"
+      },
+      {
+        "type": "p",
+        "text": "The advance rate, timing and recovery method are set by the contract. For projects using state funds, construction contract regulations set frameworks for advance levels and recovery; these rules change over time, so check the regulations currently in force or seek professional advice when negotiating. Typically the client requires an advance payment guarantee of the corresponding value before releasing the money."
+      },
+      {
+        "type": "p",
+        "text": "One point often missed: as the advance is gradually recovered, the required value of the advance guarantee may also fall if the contract allows. Tracking the advance balance closely lets the contractor request a reduction or release of the guarantee at the right time, saving fees and credit lines."
+      },
+      {
+        "type": "h2",
+        "text": "Recovering the advance through payment claims"
+      },
+      {
+        "type": "p",
+        "text": "Hypothetical example: a VND 20 billion construction contract with a 15% advance, i.e. 3 billion. The contract requires recovery by deducting 20% of each certified claim until fully repaid. Claim 1 certifies 4 billion and deducts 800 million; claim 2 certifies 5 billion and deducts 1 billion; claim 3 certifies 6 billion and deducts 1.2 billion. After claim 3 the full 3 billion has been recovered, and from claim 4 onwards no advance is deducted."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "recovery-schedule",
+          "kind": "bars",
+          "title": "Recovering a VND 3 billion advance over three claims",
+          "caption": "Deducting 20% of each certified claim, the VND 3 billion advance is fully recovered by claim 3 – long before the project is complete.",
+          "alt": "Hypothetical bar chart of construction advance payment recovery: advance received VND 3,000 million, recovered 800 million in claim 1, 1,000 million in claim 2 and 1,200 million in claim 3.",
+          "note": "Hypothetical example – recovery rate per contract",
+          "unit": "million VND",
+          "items": [
+            {
+              "label": "Advance received (15%)",
+              "value": 3000,
+              "tone": "muted"
+            },
+            {
+              "label": "Recovered, claim 1",
+              "value": 800
+            },
+            {
+              "label": "Recovered, claim 2",
+              "value": 1000
+            },
+            {
+              "label": "Recovered, claim 3 (done)",
+              "value": 1200,
+              "tone": "accent"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "The example also shows the cash flow effect: early on, the advance makes project cash flow positive; but in claims 1–3, the cash actually received is well below the certified value because of the deductions. If the cash plan is built on certified value instead of net receipts, the site will run short of money exactly when work peaks."
+      },
+      {
+        "type": "h3",
+        "text": "Common recovery methods"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "A fixed percentage deducted from each payment claim until the advance is fully recovered.",
+          "Recovery starting when cumulative certified value reaches a set percentage and finishing before another threshold.",
+          "Recovery tied to the quantities of a specific item that received its own advance, such as imported equipment."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Whatever the method, the final claim must not leave a negative advance balance (recovering more than was received) or an unexplained remainder. Each payment claim should show three cumulative figures – advance received, recovered up to the previous claim, recovered in this claim – so the client, the consultant and accounting can all check them."
+      },
+      {
+        "type": "h2",
+        "text": "Advances to suppliers and subcontractors: the other side of the coin"
+      },
+      {
+        "type": "p",
+        "text": "A main contractor both receives and pays advances. When paying a supplier or subcontractor, the risk reverses: money has left but goods have not arrived and work has not been done. A few principles limit that risk:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "The advance to a supplier or subcontractor should match real mobilisation needs and never exceed the value of the remaining work.",
+          "For large advances, require an advance guarantee or another suitable security.",
+          "Set the recovery rate clearly in the contract and apply it from the first acceptance or delivery.",
+          "Track the advance balance in each partner’s payables, separate from amounts already paid."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Internal advances to site staff"
+      },
+      {
+        "type": "p",
+        "text": "Site managers and materials officers often need cash for small, urgent expenses. Internal rules should set limits by role, a settlement deadline, and the principle that no new advance is issued until the previous one is settled. Settlement receipts must be linked to the project and cost code; otherwise project actual costs are understated while the individual’s advance balance remains open."
+      },
+      {
+        "type": "h2",
+        "text": "Mistakes that let advances drift to the final account"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Tracking the recovery schedule in a separate Excel file not linked to payment claims, so a formula error spreads across many periods.",
+          "Booking the client’s advance as revenue, making project profit look artificially good early on.",
+          "Forgetting to deduct the advance when paying a subcontractor, leading to overpayment that is hard to recover.",
+          "Letting the advance guarantee expire while an advance balance is still outstanding."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "An advance is money ahead of work – so every certified claim should prompt the question: which part of the advance is deducted here?"
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports advance tracking"
+      },
+      {
+        "type": "p",
+        "text": "In ConBase Construction ERP, client contracts have their own advance section, and payment claims calculate advance recovery, retention and VAT for each claim; the contract reconciliation screen shows cumulative payment progress. On the purchasing side, supplier payment requests cover advances, payments, settlements and recoveries, and payables are tracked per partner. Internal advances are raised through expense advance requests. The central guarantee register reminds users 30 and 7 days before a guarantee, including an advance guarantee, expires, and advance figures feed the project cash flow forecast."
+      },
+      {
+        "type": "p",
+        "text": "Recovery rates and conditions are still entered by the responsible person according to the signed contract; the system does not replace legal advice in negotiations. You can request a demo to see the advance and recovery flow on sample data."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Is a contract advance the contractor’s revenue?",
+        "a": "No. An advance is money received early that must be repaid by deduction from payment claims; revenue is recognised on work completed under the applicable accounting standards and rules."
+      },
+      {
+        "q": "When does advance recovery start?",
+        "a": "It depends on the contract: from the first payment claim at a fixed rate, or once cumulative certified value reaches a set level. Read the contract and the regulations applicable to the project carefully."
+      },
+      {
+        "q": "Does the advance guarantee reduce as the advance is recovered?",
+        "a": "Many contracts allow the guarantee value to fall in line with the amount recovered. Contractors should track the balance closely so they can request an adjustment or release at the right time."
+      },
+      {
+        "q": "Should a main contractor pay advances to subcontractors?",
+        "a": "It can, if the advance matches real mobilisation needs, is properly secured and has a clear recovery rate applied from the first certified claim."
+      }
+    ]
+  }
+}

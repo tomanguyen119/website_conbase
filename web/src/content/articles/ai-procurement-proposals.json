@@ -1,0 +1,470 @@
+{
+  "key": "ai-procurement-proposals",
+  "published": "2026-12-18",
+  "cover": "aiOs",
+  "modules": [
+    "ai",
+    "procurement"
+  ],
+  "related": [
+    "purchase-request-to-po",
+    "minimum-stock-replenishment",
+    "weekly-payment-plan"
+  ],
+  "vi": {
+    "slug": "ai-de-xuat-mua-hang",
+    "title": "AI mua hàng: AI đề xuất phiếu yêu cầu mua, con người duyệt cuối",
+    "description": "AI mua hàng trong doanh nghiệp xây dựng nên đề xuất phiếu yêu cầu mua và kế hoạch chi nháp, còn con người xác nhận. Cách vận hành, ví dụ và điều cần kiểm tra.",
+    "category": "AI trong ngành xây dựng",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "AI mua hàng là ứng dụng AI được nhiều doanh nghiệp xây dựng quan tâm vì mua sắm vật tư chiếm tỷ trọng lớn trong chi phí công trình và có rất nhiều việc lặp lại: theo dõi tồn kho, lập phiếu yêu cầu, gom nhu cầu, cân đối với dòng tiền. Nhưng mua hàng cũng là nơi tiền ra khỏi doanh nghiệp, nên câu hỏi then chốt không phải “AI có làm được không” mà là “AI được phép làm đến đâu”."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này tập trung vào một mô hình thận trọng và thực tế: AI chỉ đề xuất phiếu yêu cầu mua hoặc kế hoạch chi dưới dạng bản nháp, con người xem lại và duyệt cuối, sau đó mọi thứ đi tiếp qua quy trình phê duyệt sẵn có."
+      },
+      {
+        "type": "h2",
+        "text": "AI trong mua hàng: đề xuất, không quyết định"
+      },
+      {
+        "type": "p",
+        "text": "Một quyết định mua hàng ở công trình chứa nhiều yếu tố mà dữ liệu không phản ánh hết: chủ đầu tư sắp đổi thiết kế, xe bồn không vào được công trường vào giờ cao điểm, nhà cung cấp quen vừa báo chậm hàng. Người chỉ huy trưởng và cán bộ vật tư biết những điều này; AI thì không. Vì vậy vai trò hợp lý của AI là làm phần việc tính toán và soạn thảo, còn quyết định thuộc về con người."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "AI làm tốt: phát hiện vật tư xuống dưới mức tồn tối thiểu, tính số lượng cần mua từ dữ liệu có sẵn, soạn phiếu nháp với đầy đủ dự án, kho, vật tư, lý do.",
+          "Con người quyết định: có mua hay không, mua bao nhiêu, khi nào giao, ưu tiên công trình nào khi tiền hạn chế.",
+          "Quy trình kiểm soát: phiếu đã xác nhận vẫn phải qua phê duyệt theo ngưỡng giá trị, chào giá, đặt hàng như phiếu lập tay.",
+          "AI không làm: không tự gửi đơn hàng cho nhà cung cấp, không tự chọn nhà cung cấp, không tự chuyển tiền."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Hai loại đề xuất phù hợp nhất với AI"
+      },
+      {
+        "type": "h3",
+        "text": "Phiếu yêu cầu mua nháp"
+      },
+      {
+        "type": "p",
+        "text": "Đây là điểm khởi đầu tự nhiên. Khi tồn kho một vật tư tại kho công trình xuống dưới mức tối thiểu, hoặc khi người dùng hỏi trợ lý “cần đặt thêm gì cho tuần sau?”, AI có thể soạn sẵn phiếu yêu cầu mua với vật tư, số lượng, kho nhận và ghi chú lý do. Cán bộ vật tư tiết kiệm được thời gian lập phiếu, nhưng vẫn là người xác nhận."
+      },
+      {
+        "type": "h3",
+        "text": "Kế hoạch chi tuần nháp"
+      },
+      {
+        "type": "p",
+        "text": "Phía tài chính, việc lập kế hoạch chi tuần đòi hỏi tổng hợp công nợ đến hạn, đề nghị thanh toán của nhà cung cấp và thầu phụ, rồi cân đối với số dư khả dụng. AI có thể soạn một kế hoạch nháp làm điểm xuất phát; kế toán trưởng và giám đốc tài chính quyết định khoản nào chi, khoản nào hoãn. Kế hoạch nháp không phải lệnh chi và không làm thay đổi bất kỳ khoản thanh toán nào cho đến khi được xác nhận và phê duyệt."
+      },
+      {
+        "type": "h2",
+        "text": "Ví dụ giả định: đề xuất mua thép khi tồn dưới mức"
+      },
+      {
+        "type": "p",
+        "text": "Ví dụ giả định: kho công trình của một dự án nhà xưởng đặt mức tồn tối thiểu thép D16 là 20 tấn. Sau đợt xuất kho cho móng, tồn còn 12 tấn. Theo kế hoạch thi công và khối lượng trong dự toán, hai tuần tới cần khoảng 30 tấn. Hệ thống phát hiện tồn dưới mức và AI tạo phiếu yêu cầu mua nháp 38 tấn (30 + 20 − 12)."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "proposal-math",
+          "kind": "bars",
+          "title": "Đề xuất mua thép D16 khi tồn xuống dưới mức tối thiểu",
+          "caption": "Số lượng đề xuất = nhu cầu hai tuần tới + tồn tối thiểu − tồn hiện tại; người duyệt kiểm tra từng thành phần trước khi xác nhận.",
+          "alt": "Biểu đồ cột ví dụ AI mua hàng đề xuất phiếu yêu cầu mua thép: tồn tối thiểu 20 tấn, tồn hiện tại 12 tấn, nhu cầu hai tuần tới 30 tấn, số lượng đề xuất nháp 38 tấn.",
+          "note": "Ví dụ giả định",
+          "unit": "tấn",
+          "items": [
+            {
+              "label": "Tồn tối thiểu",
+              "value": 20,
+              "tone": "muted"
+            },
+            {
+              "label": "Tồn hiện tại",
+              "value": 12,
+              "tone": "accent"
+            },
+            {
+              "label": "Nhu cầu 2 tuần tới",
+              "value": 30,
+              "tone": "base"
+            },
+            {
+              "label": "Đề xuất mua (nháp)",
+              "value": 38,
+              "tone": "base"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Cán bộ vật tư xem phiếu nháp và biết thêm một điều mà dữ liệu chưa có: 8 tấn thép từ kho tổng đang được điều chuyển đến công trình. Anh sửa số lượng còn 30 tấn, ghi chú lý do và xác nhận. Phiếu sau đó đi qua quy trình phê duyệt và chào giá như bình thường. Đó chính là mô hình đúng: AI giúp không bỏ sót, con người bổ sung bối cảnh."
+      },
+      {
+        "type": "h2",
+        "text": "Quy trình đề xuất – xác nhận"
+      },
+      {
+        "type": "p",
+        "text": "Để AI mua hàng an toàn, đề xuất của AI cần được thiết kế như một bước bổ sung ở đầu quy trình, không phải một lối tắt bỏ qua quy trình."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "propose-confirm",
+          "kind": "flow",
+          "title": "Từ đề xuất của AI đến đơn hàng: con người duyệt cuối",
+          "caption": "AI chỉ tạo bản nháp; sau khi người phụ trách xác nhận, phiếu yêu cầu đi qua đúng quy trình phê duyệt và mua hàng như phiếu lập tay.",
+          "alt": "Quy trình AI mua hàng theo mô hình đề xuất – xác nhận: phát hiện tồn dưới mức, AI tạo phiếu yêu cầu mua nháp, người phụ trách xem và xác nhận, phê duyệt theo ngưỡng, chào giá và đặt hàng.",
+          "steps": [
+            {
+              "label": "Tồn dưới mức tối thiểu",
+              "detail": "Tín hiệu từ dữ liệu kho"
+            },
+            {
+              "label": "AI tạo phiếu nháp",
+              "detail": "Kèm lý do và số liệu dùng để tính"
+            },
+            {
+              "label": "Người phụ trách xác nhận",
+              "detail": "Sửa, xác nhận hoặc từ chối"
+            },
+            {
+              "label": "Phê duyệt theo ngưỡng",
+              "detail": "Quy trình như phiếu lập tay"
+            },
+            {
+              "label": "Chào giá, đặt hàng",
+              "detail": "Bộ phận mua hàng thực hiện"
+            }
+          ],
+          "highlight": 2
+        }
+      },
+      {
+        "type": "p",
+        "text": "Điểm mấu chốt nằm ở bước xác nhận: người xác nhận phải là người có thẩm quyền với loại chứng từ đó, có thể sửa nội dung trước khi xác nhận, và mọi lần xác nhận hay từ chối đều được ghi nhật ký. Tỷ lệ đề xuất bị từ chối hoặc phải sửa nhiều là chỉ số tốt để đánh giá chất lượng dữ liệu đầu vào."
+      },
+      {
+        "type": "quote",
+        "text": "AI giúp không bỏ sót nhu cầu; con người chịu trách nhiệm về quyết định chi tiền."
+      },
+      {
+        "type": "h2",
+        "text": "Người duyệt cần kiểm tra gì"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Số liệu đầu vào: tồn kho hiện tại có đúng không, có phiếu nhập hoặc điều chuyển nào chưa ghi nhận không.",
+          "Nhu cầu: khối lượng cần dùng có khớp với kế hoạch thi công thực tế, hay tiến độ đã thay đổi.",
+          "Ngân sách: số lượng đề xuất có vượt khối lượng dự toán đã duyệt cho hạng mục không.",
+          "Trùng lặp: đã có phiếu yêu cầu hoặc đơn hàng nào cho cùng vật tư đang xử lý chưa.",
+          "Thời điểm: thời gian giao hàng của nhà cung cấp có kịp nhu cầu không, có cần tách thành nhiều đợt."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Điều kiện dữ liệu để đề xuất của AI có ích"
+      },
+      {
+        "type": "p",
+        "text": "AI chỉ đề xuất tốt khi dữ liệu nền tốt. Trước khi bật tính năng đề xuất, doanh nghiệp nên đảm bảo:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Danh mục vật tư được mã hóa thống nhất, không có cùng một loại thép mang ba mã khác nhau.",
+          "Mức tồn tối thiểu được thiết lập cho từng kho và từng vật tư quan trọng, có người chịu trách nhiệm cập nhật.",
+          "Nhập, xuất, điều chuyển kho được ghi nhận kịp thời, nếu không tồn kho trên hệ thống sẽ lệch thực tế.",
+          "Dự toán và kế hoạch thi công có trên hệ thống để làm căn cứ tính nhu cầu."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Bắt đầu thí điểm như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Không nên bật đề xuất AI cho toàn bộ danh mục và mọi công trình ngay từ đầu. Một lộ trình thí điểm thận trọng:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Chọn một hoặc hai công trình có kho được quản lý tốt và cán bộ vật tư sẵn sàng phản hồi.",
+          "Giới hạn ở nhóm vật tư chính, tiêu hao đều như thép, xi măng, cát, đá.",
+          "Theo dõi trong vài tháng: số đề xuất, tỷ lệ xác nhận nguyên trạng, tỷ lệ phải sửa, tỷ lệ bị từ chối và lý do.",
+          "Chỉ mở rộng khi lý do sửa và từ chối chủ yếu đến từ bối cảnh hiện trường, không phải từ dữ liệu sai."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ AI đề xuất mua hàng như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trong ConBase Construction ERP, trợ lý AI có thể tạo đúng hai loại đề xuất: phiếu yêu cầu mua nháp và kế hoạch chi tuần nháp; mỗi đề xuất phải được người dùng xác nhận hoặc từ chối, và trợ lý chạy với quyền của người hỏi. Ngoài ra có một agent thí điểm cho mua hàng: khi tồn kho xuống dưới mức tối thiểu đã thiết lập cho kho, agent đề xuất phiếu yêu cầu mua nháp để người phụ trách xác nhận. Phiếu đã xác nhận đi qua quy trình phê duyệt nhiều bước theo ngưỡng giá trị như mọi phiếu khác. Các chức năng AI này cần doanh nghiệp tự cấu hình khóa API của nhà cung cấp mô hình."
+      },
+      {
+        "type": "p",
+        "text": "AI không tự duyệt, không tự gửi đơn hàng, không chọn nhà cung cấp và hệ thống không bao giờ tự chuyển tiền. Phiếu yêu cầu mua lập tay vẫn có chức năng kiểm tra tồn kho giữa các kho, kể cả khi doanh nghiệp không dùng AI. Doanh nghiệp có thể đăng ký demo để xem luồng đề xuất – xác nhận trên dữ liệu mẫu."
+      }
+    ],
+    "faq": [
+      {
+        "q": "AI có tự đặt hàng với nhà cung cấp không?",
+        "a": "Không nên, và trong mô hình đề xuất – xác nhận thì không. AI chỉ tạo phiếu yêu cầu mua nháp; việc phê duyệt, chào giá và đặt hàng vẫn do con người thực hiện theo quy trình."
+      },
+      {
+        "q": "Người xác nhận có được sửa đề xuất của AI không?",
+        "a": "Có, và nên sửa khi họ biết bối cảnh mà dữ liệu chưa phản ánh, như hàng đang điều chuyển hay tiến độ thay đổi. Nên ghi lý do khi sửa để cải thiện dữ liệu đầu vào."
+      },
+      {
+        "q": "Cần chuẩn bị dữ liệu gì trước khi dùng AI mua hàng?",
+        "a": "Danh mục vật tư mã hóa thống nhất, mức tồn tối thiểu cho từng kho, dữ liệu nhập xuất kho kịp thời và dự toán, kế hoạch thi công trên hệ thống."
+      },
+      {
+        "q": "Kế hoạch chi nháp do AI soạn có phải lệnh chi không?",
+        "a": "Không. Đó chỉ là bản nháp để kế toán và lãnh đạo tài chính xem xét; không khoản nào được chi cho đến khi kế hoạch được xác nhận và phê duyệt."
+      }
+    ]
+  },
+  "en": {
+    "slug": "ai-procurement-proposals",
+    "title": "AI in procurement: draft purchase requests, humans approve",
+    "description": "AI procurement in construction should propose draft purchase requests and payment plans while people confirm them. How it works, an example and what to check.",
+    "category": "AI in construction",
+    "author": "ConBase team",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "AI in procurement draws strong interest from construction companies because materials are a large share of project cost and involve plenty of repetitive work: watching stock, raising purchase requests, consolidating demand, balancing against cash flow. But procurement is also where money leaves the company, so the key question is not “can AI do it?” but “how far is AI allowed to go?”."
+      },
+      {
+        "type": "p",
+        "text": "This article focuses on a cautious, practical model: the AI only proposes purchase requests or payment plans as drafts, people review and make the final call, and everything then continues through the existing approval workflow."
+      },
+      {
+        "type": "h2",
+        "text": "AI in procurement: propose, don’t decide"
+      },
+      {
+        "type": "p",
+        "text": "A site purchasing decision contains many factors the data does not capture: the client is about to change the design, concrete trucks cannot reach the site at peak hours, a regular supplier has just warned of a delay. The site manager and materials officer know these things; the AI does not. The sensible role for AI is therefore the calculating and drafting, while the decision stays with people."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "What AI does well: spot materials below minimum stock, calculate quantities from available data, draft a request with project, warehouse, material and reason filled in.",
+          "What people decide: whether to buy, how much, when to deliver, which project gets priority when cash is tight.",
+          "Control process: a confirmed request still goes through value-based approval, quotation and ordering like a manual one.",
+          "What AI does not do: send orders to suppliers, choose suppliers, or transfer money."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Two proposal types that suit AI best"
+      },
+      {
+        "type": "h3",
+        "text": "Draft purchase request"
+      },
+      {
+        "type": "p",
+        "text": "This is the natural starting point. When stock of a material at a site warehouse drops below its minimum, or when a user asks the assistant “what do we need to order for next week?”, the AI can draft a purchase request with the material, quantity, receiving warehouse and a note of the reason. The materials officer saves drafting time but still confirms it."
+      },
+      {
+        "type": "h3",
+        "text": "Draft weekly payment plan"
+      },
+      {
+        "type": "p",
+        "text": "On the finance side, a weekly payment plan means pulling together payables due, payment requests from suppliers and subcontractors, then balancing them against the available balance. The AI can draft a plan as a starting point; the chief accountant and finance director decide what to pay and what to defer. A draft plan is not a payment order and changes no payment until it is confirmed and approved."
+      },
+      {
+        "type": "h2",
+        "text": "Hypothetical example: proposing a rebar purchase below minimum"
+      },
+      {
+        "type": "p",
+        "text": "Hypothetical example: a factory project’s site warehouse has a minimum stock of 20 tonnes of D16 rebar. After issuing steel for the foundations, 12 tonnes remain. According to the construction plan and estimate quantities, about 30 tonnes are needed over the next two weeks. The system detects stock below minimum and the AI creates a draft purchase request for 38 tonnes (30 + 20 − 12)."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "proposal-math",
+          "kind": "bars",
+          "title": "Proposing a D16 rebar purchase when stock falls below minimum",
+          "caption": "Proposed quantity = next two weeks’ demand + minimum stock − current stock; the reviewer checks each component before confirming.",
+          "alt": "Bar chart example of AI procurement proposing a rebar purchase request: minimum stock 20 tonnes, current stock 12 tonnes, two-week demand 30 tonnes, draft proposed quantity 38 tonnes.",
+          "note": "Hypothetical example",
+          "unit": "tonnes",
+          "items": [
+            {
+              "label": "Minimum stock",
+              "value": 20,
+              "tone": "muted"
+            },
+            {
+              "label": "Current stock",
+              "value": 12,
+              "tone": "accent"
+            },
+            {
+              "label": "Demand, next 2 weeks",
+              "value": 30,
+              "tone": "base"
+            },
+            {
+              "label": "Proposed (draft)",
+              "value": 38,
+              "tone": "base"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "The materials officer reviews the draft and knows something the data does not yet show: 8 tonnes are being transferred from the central warehouse. He reduces the quantity to 30 tonnes, notes the reason and confirms. The request then goes through approval and quotation as usual. That is the right model: the AI makes sure nothing is missed, and people add the context."
+      },
+      {
+        "type": "h2",
+        "text": "The propose–confirm process"
+      },
+      {
+        "type": "p",
+        "text": "For AI procurement to be safe, AI proposals should be designed as an extra step at the start of the process, not a shortcut around it."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "propose-confirm",
+          "kind": "flow",
+          "title": "From AI proposal to purchase order: a person decides",
+          "caption": "The AI only creates a draft; once the responsible person confirms, the request goes through the same approval and purchasing process as a manual one.",
+          "alt": "AI procurement process using a propose–confirm model: stock falls below minimum, AI creates a draft purchase request, the responsible person reviews and confirms, threshold-based approval, quotation and ordering.",
+          "steps": [
+            {
+              "label": "Stock below minimum",
+              "detail": "Signal from warehouse data"
+            },
+            {
+              "label": "AI creates a draft",
+              "detail": "With reasons and the figures used"
+            },
+            {
+              "label": "Responsible person confirms",
+              "detail": "Edit, confirm or reject"
+            },
+            {
+              "label": "Threshold approval",
+              "detail": "Same workflow as a manual request"
+            },
+            {
+              "label": "Quote and order",
+              "detail": "Carried out by procurement"
+            }
+          ],
+          "highlight": 2
+        }
+      },
+      {
+        "type": "p",
+        "text": "The key is the confirmation step: the person confirming must have authority over that document type, can edit the content before confirming, and every confirmation or rejection is logged. The share of proposals rejected or heavily edited is a good indicator of input data quality."
+      },
+      {
+        "type": "quote",
+        "text": "AI makes sure no need is missed; people remain accountable for spending decisions."
+      },
+      {
+        "type": "h2",
+        "text": "What the reviewer should check"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Input figures: is current stock correct, are any receipts or transfers not yet recorded?",
+          "Demand: does the quantity match the actual construction plan, or has the schedule changed?",
+          "Budget: does the proposed quantity exceed the approved estimate quantity for the work package?",
+          "Duplicates: is there already a request or order in progress for the same material?",
+          "Timing: can the supplier deliver in time, and should delivery be split into batches?"
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Data conditions for useful AI proposals"
+      },
+      {
+        "type": "p",
+        "text": "AI only proposes well when the underlying data is good. Before turning on proposals, a company should make sure that:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "The material catalogue is coded consistently, with no single rebar type carrying three different codes.",
+          "Minimum stock levels are set for each warehouse and key material, with someone responsible for updating them.",
+          "Receipts, issues and transfers are recorded promptly; otherwise system stock drifts from reality.",
+          "The estimate and construction plan are in the system as a basis for calculating demand."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How to start a pilot"
+      },
+      {
+        "type": "p",
+        "text": "Do not switch on AI proposals for the whole catalogue and every project at once. A cautious pilot path:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Pick one or two projects with well-run warehouses and materials officers willing to give feedback.",
+          "Limit it to main, steadily consumed materials such as rebar, cement, sand and aggregate.",
+          "Track for a few months: number of proposals, share confirmed unchanged, share edited, share rejected and the reasons.",
+          "Expand only when edits and rejections come mainly from site context rather than wrong data."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports AI purchase proposals"
+      },
+      {
+        "type": "p",
+        "text": "In ConBase Construction ERP, the AI assistant can create exactly two types of proposal: a draft purchase request and a draft weekly payment plan; each must be confirmed or rejected by a user, and the assistant runs with the asker’s permissions. There is also a procurement pilot agent: when stock falls below the minimum level set for a warehouse, the agent proposes a draft purchase request for the responsible person to confirm. Confirmed requests go through the same multi-step, value-based approval workflow as any other. These AI features require the company to configure its own API key from a model provider."
+      },
+      {
+        "type": "p",
+        "text": "The AI does not approve, does not send orders, does not choose suppliers, and the system never transfers money. Manually created purchase requests still include a stock check across warehouses, even if the company does not use AI. Companies can request a demo to see the propose–confirm flow on sample data."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Does the AI place orders with suppliers by itself?",
+        "a": "It should not, and in a propose–confirm model it does not. The AI only creates draft purchase requests; approval, quotation and ordering are still done by people through the workflow."
+      },
+      {
+        "q": "Can the confirmer edit an AI proposal?",
+        "a": "Yes, and they should when they know context the data does not reflect, such as stock in transit or a schedule change. Recording the reason helps improve the input data."
+      },
+      {
+        "q": "What data do you need before using AI in procurement?",
+        "a": "A consistently coded material catalogue, minimum stock levels per warehouse, timely stock movement records, and the estimate and construction plan in the system."
+      },
+      {
+        "q": "Is an AI-drafted payment plan a payment order?",
+        "a": "No. It is only a draft for accounting and finance leaders to review; nothing is paid until the plan is confirmed and approved."
+      }
+    ]
+  }
+}

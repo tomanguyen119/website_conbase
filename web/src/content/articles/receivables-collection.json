@@ -1,0 +1,462 @@
+{
+  "key": "receivables-collection",
+  "published": "2026-12-18",
+  "cover": "paymentClaims",
+  "modules": [
+    "finance",
+    "contracts"
+  ],
+  "related": [
+    "payment-claims-receivables",
+    "retention-and-guarantees",
+    "project-cashflow-forecast"
+  ],
+  "vi": {
+    "slug": "thu-hoi-cong-no-chu-dau-tu",
+    "title": "Thu hồi công nợ chủ đầu tư: tuổi nợ, hồ sơ và nhịp nhắc việc",
+    "description": "Thu hồi công nợ chủ đầu tư hiệu quả nhờ phân tích tuổi nợ, hồ sơ thanh toán đầy đủ và thang nhắc việc rõ người, rõ ngày. Hướng dẫn thực tế cho nhà thầu.",
+    "category": "Tài chính & dòng tiền",
+    "author": "Đội ngũ ConBase",
+    "body": [
+      {
+        "type": "p",
+        "text": "Thu hồi công nợ chủ đầu tư là việc mà nhà thầu nào cũng làm, nhưng ít doanh nghiệp làm có hệ thống. Khoản phải thu thường chỉ được “nhớ ra” khi quỹ sắp cạn, lúc đó kế toán gọi điện dồn dập, chỉ huy trưởng nhờ quan hệ, còn giám đốc thì không biết khoản nào đang kẹt ở đâu và vì sao."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này không bàn lại cách lập bộ hồ sơ thanh toán từng đợt, mà tập trung vào khâu sau đó: theo dõi tuổi nợ, phân loại nguyên nhân chậm thu, thiết kế nhịp nhắc việc và thang leo thang, cùng những thói quen giúp tiền về đúng hạn hơn mà không làm căng quan hệ với chủ đầu tư."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao công nợ chủ đầu tư hay bị kéo dài?"
+      },
+      {
+        "type": "p",
+        "text": "Trong thực tế thi công, một khoản phải thu bị chậm hiếm khi chỉ vì chủ đầu tư “không muốn trả”. Nguyên nhân thường nằm ở chuỗi thủ tục giữa hai bên, và phần lớn có thể nhận diện sớm:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Hồ sơ chưa đủ: thiếu biên bản nghiệm thu có đủ chữ ký, thiếu bản vẽ hoàn công, thiếu nhật ký hoặc kết quả thí nghiệm kèm theo.",
+          "Khối lượng chưa thống nhất: tư vấn giám sát cắt giảm khối lượng, hồ sơ bị trả lại để sửa và bắt đầu lại vòng ký.",
+          "Thủ tục nội bộ của chủ đầu tư: chờ kế hoạch vốn, chờ cấp có thẩm quyền phê duyệt, chờ giải ngân từ ngân hàng hoặc từ nguồn vốn đầu tư.",
+          "Hóa đơn và thuế: hóa đơn sai thông tin, xuất sai thời điểm hoặc chênh lệch với giá trị được xác nhận.",
+          "Tranh chấp phát sinh: phần việc ngoài hợp đồng chưa có phụ lục, nên chủ đầu tư giữ lại cả đợt thanh toán."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Điểm chung là nhà thầu thường biết rất muộn khoản nào đang mắc ở bước nào. Vì vậy việc đầu tiên không phải là gọi điện nhiều hơn, mà là nhìn rõ danh mục công nợ theo tuổi nợ và theo nguyên nhân."
+      },
+      {
+        "type": "h2",
+        "text": "Phân tích tuổi nợ: nhìn đúng khoản cần ưu tiên"
+      },
+      {
+        "type": "p",
+        "text": "Tuổi nợ được tính từ ngày đến hạn thanh toán theo điều khoản hợp đồng, không phải từ ngày nộp hồ sơ. Nếu hợp đồng quy định chủ đầu tư thanh toán trong một số ngày làm việc kể từ khi nhận đủ hồ sơ hợp lệ, thì ngày nhận đủ hồ sơ phải được ghi lại – đây là căn cứ để tính hạn và cũng là bằng chứng khi cần đối chất. Ví dụ giả định: một nhà thầu có tổng phải thu 18 tỷ đồng từ bốn chủ đầu tư, chia theo tuổi nợ như sau."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "aging-buckets",
+          "kind": "bars",
+          "title": "Công nợ phải thu chia theo tuổi nợ",
+          "caption": "Tổng nợ 18 tỷ nhưng gần một nửa đã quá hạn trên 60 ngày – nhóm cần ưu tiên thu hồi trước.",
+          "alt": "Biểu đồ cột ví dụ giả định về thu hồi công nợ chủ đầu tư theo tuổi nợ: chưa đến hạn 5,5 tỷ, quá hạn 1–30 ngày 3,2 tỷ, 31–60 ngày 1,8 tỷ, 61–90 ngày 4,3 tỷ, trên 90 ngày 3,2 tỷ.",
+          "note": "Ví dụ giả định",
+          "unit": "tỷ đ",
+          "items": [
+            {
+              "label": "Chưa đến hạn",
+              "value": 5.5,
+              "tone": "muted"
+            },
+            {
+              "label": "Quá hạn 1–30 ngày",
+              "value": 3.2
+            },
+            {
+              "label": "Quá hạn 31–60 ngày",
+              "value": 1.8
+            },
+            {
+              "label": "Quá hạn 61–90 ngày",
+              "value": 4.3,
+              "tone": "accent"
+            },
+            {
+              "label": "Quá hạn trên 90 ngày",
+              "value": 3.2,
+              "tone": "accent"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Con số tổng 18 tỷ nghe có vẻ bình thường so với quy mô doanh thu, nhưng 7,5 tỷ đã quá hạn trên 60 ngày. Những khoản này cần một kế hoạch riêng, có người chịu trách nhiệm cụ thể, thay vì nằm chung trong danh sách “đang theo dõi”. Ngược lại, 5,5 tỷ chưa đến hạn không cần thúc ép, chỉ cần nhắc đúng lúc."
+      },
+      {
+        "type": "h3",
+        "text": "Gắn nguyên nhân cho từng khoản quá hạn"
+      },
+      {
+        "type": "p",
+        "text": "Bảng tuổi nợ chỉ thực sự hữu ích khi mỗi khoản quá hạn có thêm một cột nguyên nhân với danh mục cố định, ví dụ: chờ ký nghiệm thu, chờ bổ sung hồ sơ, chờ kế hoạch vốn, tranh chấp khối lượng, sai hóa đơn. Sau vài tháng, doanh nghiệp sẽ thấy nguyên nhân nào lặp lại nhiều nhất – và đó thường là nguyên nhân nằm trong tay chính nhà thầu, như hồ sơ thiếu hoặc nộp chậm."
+      },
+      {
+        "type": "h2",
+        "text": "Hồ sơ đầy đủ là một nửa của thu hồi công nợ"
+      },
+      {
+        "type": "p",
+        "text": "Không có cuộc gọi nhắc nợ nào hiệu quả bằng một bộ hồ sơ không có lý do để trả lại. Nhiều nhà thầu thu hồi công nợ chậm chỉ vì bộ hồ sơ được chuẩn bị gấp vào cuối tháng, khi chứng từ hiện trường còn nằm rải rác. Một số thói quen nên chuẩn hóa:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Lập checklist hồ sơ cho từng hợp đồng ngay khi ký, dựa trên điều khoản thanh toán và yêu cầu của chủ đầu tư, thay vì dùng một mẫu chung cho mọi dự án.",
+          "Thu thập biên bản nghiệm thu và chứng từ kèm theo ngay khi công việc hoàn thành, không đợi đến kỳ lập hồ sơ.",
+          "Kiểm tra chéo giá trị đề nghị với giá trị hợp đồng, phần tạm ứng cần thu hồi và tiền giữ lại trước khi nộp.",
+          "Ghi lại ngày nộp, người nhận và trạng thái từng lần trả lại kèm lý do.",
+          "Chỉ xuất hóa đơn khi giá trị đã được xác nhận, để tránh phải điều chỉnh hoặc thay thế hóa đơn."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Khi hồ sơ bị trả lại, hãy coi đó là dữ liệu chứ không chỉ là sự cố. Nếu một tư vấn giám sát liên tục trả lại vì thiếu một loại biên bản, checklist của dự án đó cần được bổ sung ngay."
+      },
+      {
+        "type": "h2",
+        "text": "Thiết kế nhịp nhắc việc và thang leo thang"
+      },
+      {
+        "type": "p",
+        "text": "Thu hồi công nợ cần nhịp đều đặn, không phải những đợt dồn dập. Mỗi khoản phải thu nên đi qua một thang leo thang định sẵn, mỗi bậc có người phụ trách, mốc ngày và hình thức liên lạc rõ ràng. Nhờ vậy, việc nhắc nợ không phụ thuộc vào trí nhớ của một cá nhân và chủ đầu tư cũng nhận được thông tin nhất quán."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "escalation",
+          "kind": "flow",
+          "title": "Thang leo thang khi thu hồi công nợ",
+          "caption": "Mỗi bậc có người phụ trách và mốc ngày rõ ràng; văn bản chính thức là bậc then chốt để giữ quyền lợi hợp đồng.",
+          "alt": "Quy trình thu hồi công nợ chủ đầu tư theo bậc: nhắc trước hạn, gọi điện xác nhận, văn bản đề nghị thanh toán, họp cấp lãnh đạo và khiếu nại theo hợp đồng.",
+          "highlight": 2,
+          "steps": [
+            {
+              "label": "Nhắc trước hạn",
+              "detail": "Kế toán công nợ, 5–7 ngày trước hạn"
+            },
+            {
+              "label": "Gọi điện xác nhận",
+              "detail": "Kiểm tra hồ sơ đang ở bước nào"
+            },
+            {
+              "label": "Văn bản đề nghị",
+              "detail": "Công văn chính thức, lưu bằng chứng"
+            },
+            {
+              "label": "Họp cấp lãnh đạo",
+              "detail": "Giám đốc dự án gặp đại diện CĐT"
+            },
+            {
+              "label": "Khiếu nại hợp đồng",
+              "detail": "Theo điều khoản, có tư vấn pháp lý"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Bậc văn bản chính thức thường bị bỏ qua vì ngại làm mất lòng chủ đầu tư. Tuy nhiên, công văn đề nghị thanh toán lịch sự, có trích dẫn đợt thanh toán và ngày nhận hồ sơ, vừa là cách nhắc chuyên nghiệp vừa là bằng chứng nếu sau này cần thương lượng lãi chậm trả hoặc khiếu nại theo hợp đồng. Các vấn đề pháp lý cụ thể nên được tham khảo ý kiến chuyên gia và đối chiếu quy định hiện hành."
+      },
+      {
+        "type": "quote",
+        "text": "Khoản nợ không có người phụ trách và ngày hẹn tiếp theo là khoản nợ không ai đang thu."
+      },
+      {
+        "type": "h2",
+        "text": "Phân vai giữa công trường, kế toán và ban giám đốc"
+      },
+      {
+        "type": "p",
+        "text": "Thu hồi công nợ không phải việc riêng của phòng kế toán. Kế toán công nợ giữ danh sách, tính tuổi nợ và nhắc theo lịch. Chỉ huy trưởng và bộ phận kỹ thuật chịu trách nhiệm biên bản nghiệm thu, khối lượng và hoàn công. Giám đốc dự án xử lý vướng mắc với đại diện chủ đầu tư. Ban giám đốc nhìn danh mục quá hạn hằng tuần và quyết định những khoản cần leo thang, như tạm dừng một phần việc theo điều khoản hợp đồng hoặc chuyển sang khiếu nại."
+      },
+      {
+        "type": "p",
+        "text": "Một buổi rà soát công nợ 20 phút trong họp giao ban tuần, chỉ bàn các khoản quá hạn trên 30 ngày và các khoản sắp đến hạn có rủi ro, thường hiệu quả hơn một báo cáo dài gửi qua email mà không ai đọc."
+      },
+      {
+        "type": "h2",
+        "text": "Những sai lầm thường gặp"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Tính tuổi nợ từ ngày xuất hóa đơn hoặc ngày nộp hồ sơ, khiến không ai biết hạn thực sự theo hợp đồng.",
+          "Quên tiền giữ lại và các khoản đến hạn sau bảo hành, để rồi bảo lãnh hết hạn mà tiền vẫn chưa về.",
+          "Phân bổ tiền nhận được không đúng khoản, làm sai tuổi nợ của các đợt còn lại.",
+          "Để phần việc phát sinh chưa có phụ lục kéo dài, khiến cả đợt thanh toán bị giữ lại.",
+          "Không ghi lại lịch sử liên lạc, nên mỗi người phụ trách mới lại bắt đầu từ đầu."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ thu hồi công nợ chủ đầu tư như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trong ConBase Construction ERP, hợp đồng với chủ đầu tư được quản lý cùng điều khoản thanh toán, tạm ứng và bảo lãnh. Hồ sơ thanh toán có checklist chứng từ, tính tiền giữ lại, thuế GTGT và thu hồi tạm ứng, ghi nhận bước xác nhận hoặc bị chủ đầu tư trả lại. Công nợ phải thu được theo dõi theo hợp đồng, hóa đơn bán ra được ghi nhận (hóa đơn phát hành ở hệ thống hóa đơn điện tử bên ngoài), và phiếu thu có thể phân bổ cho nhiều khoản nợ. Bảo lãnh có nhắc hạn trước 30 và 7 ngày, còn dự báo dòng tiền tách rõ số thực tế, đã xác nhận và dự báo để thấy ảnh hưởng của khoản chậm thu."
+      },
+      {
+        "type": "p",
+        "text": "Hệ thống không tự gửi công văn hay liên hệ chủ đầu tư; khiếu nại hợp đồng được soạn và phê duyệt nội bộ, sau đó người phụ trách tự gửi và ghi nhận. Nếu muốn xem quy trình này trên dữ liệu mẫu, doanh nghiệp có thể đăng ký demo với đội ngũ ConBase."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Tuổi nợ phải thu nên tính từ ngày nào?",
+        "a": "Nên tính từ ngày đến hạn thanh toán theo điều khoản hợp đồng, thường là sau một số ngày kể từ khi chủ đầu tư nhận đủ hồ sơ hợp lệ. Vì vậy cần ghi lại ngày nhận đủ hồ sơ."
+      },
+      {
+        "q": "Khi nào nên gửi văn bản đề nghị thanh toán chính thức?",
+        "a": "Khi khoản nợ đã quá hạn và các lần nhắc qua điện thoại không có kết quả, thường sau 15–30 ngày tùy quan hệ. Văn bản lịch sự, có căn cứ là bằng chứng quan trọng nếu cần thương lượng hoặc khiếu nại sau này."
+      },
+      {
+        "q": "Làm sao giảm số lần hồ sơ thanh toán bị trả lại?",
+        "a": "Lập checklist hồ sơ riêng cho từng hợp đồng, thu thập biên bản nghiệm thu ngay khi hoàn thành công việc và kiểm tra chéo giá trị trước khi nộp. Ghi lại lý do mỗi lần bị trả lại để bổ sung checklist."
+      },
+      {
+        "q": "Tiền giữ lại có cần theo dõi như công nợ thông thường không?",
+        "a": "Có. Tiền giữ lại đến hạn sau nghiệm thu hoàn thành hoặc hết thời gian bảo hành, và thường gắn với bảo lãnh có thời hạn, nên cần có ngày đến hạn và người phụ trách riêng."
+      }
+    ],
+    "readingMinutes": 7
+  },
+  "en": {
+    "slug": "collecting-client-receivables",
+    "title": "Collecting Client Receivables: Ageing, Paperwork and Follow-up",
+    "description": "Collect client receivables faster with ageing analysis, complete payment paperwork and a follow-up ladder with clear owners and dates. A guide for contractors.",
+    "category": "Finance & cash flow",
+    "author": "ConBase team",
+    "body": [
+      {
+        "type": "p",
+        "text": "Collecting receivables from clients is something every contractor does, but few do it systematically. Receivables are often only “remembered” when cash runs low; then accountants make a flurry of calls, site managers lean on personal relationships, and the director has no idea which amount is stuck where, or why."
+      },
+      {
+        "type": "p",
+        "text": "This article does not revisit how to prepare each payment claim. It focuses on what comes after: tracking the age of receivables, classifying the causes of late payment, designing a follow-up rhythm and escalation ladder, and the habits that bring cash in on time without straining the relationship with the client."
+      },
+      {
+        "type": "h2",
+        "text": "Why client receivables drag on"
+      },
+      {
+        "type": "p",
+        "text": "On Vietnamese projects, a late receivable rarely happens just because the client “does not want to pay”. The cause usually lies in the procedural chain between the two parties, and most of it can be spotted early:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Incomplete paperwork: acceptance minutes without all signatures, missing as-built drawings, missing site diary extracts or test results.",
+          "Quantities not agreed: the supervising consultant cuts quantities, the claim is returned for correction and the signing cycle starts again.",
+          "The client’s internal process: waiting for a capital plan, for approval from the competent authority, or for disbursement from a bank or funding source.",
+          "Invoices and tax: invoices with wrong details, issued at the wrong time or differing from the certified value.",
+          "Disputed extra work: work outside the contract without an appendix, so the client holds back the whole instalment."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "What these have in common is that contractors learn very late which amount is stuck at which step. So the first task is not to call more often, but to see the receivables portfolio clearly by age and by cause."
+      },
+      {
+        "type": "h2",
+        "text": "Ageing analysis: see which amounts come first"
+      },
+      {
+        "type": "p",
+        "text": "Age is counted from the payment due date under the contract, not from the submission date. If the contract says the client pays within a number of working days after receiving a complete, valid claim, the date of receipt must be recorded – it is the basis for the due date and the evidence if a discussion is needed. Hypothetical example: a contractor has VND 18 billion of receivables from four clients, split by age as follows."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "aging-buckets",
+          "kind": "bars",
+          "title": "Client receivables by age",
+          "caption": "Total receivables are VND 18 billion, but almost half is more than 60 days overdue – the group to chase first.",
+          "alt": "Hypothetical bar chart of client receivables collection by age: not yet due 5.5 billion, 1–30 days overdue 3.2, 31–60 days 1.8, 61–90 days 4.3, over 90 days 3.2 billion VND.",
+          "note": "Hypothetical example",
+          "unit": "billion VND",
+          "items": [
+            {
+              "label": "Not yet due",
+              "value": 5.5,
+              "tone": "muted"
+            },
+            {
+              "label": "1–30 days overdue",
+              "value": 3.2
+            },
+            {
+              "label": "31–60 days overdue",
+              "value": 1.8
+            },
+            {
+              "label": "61–90 days overdue",
+              "value": 4.3,
+              "tone": "accent"
+            },
+            {
+              "label": "Over 90 days overdue",
+              "value": 3.2,
+              "tone": "accent"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "The VND 18 billion total may look normal for the size of the business, but 7.5 billion is more than 60 days overdue. These amounts need a dedicated plan with a named owner rather than sitting in a generic “being followed” list. The 5.5 billion not yet due needs no pressure, just a timely reminder."
+      },
+      {
+        "type": "h3",
+        "text": "Attach a cause to every overdue amount"
+      },
+      {
+        "type": "p",
+        "text": "An ageing table only becomes useful when each overdue item carries a cause from a fixed list, for example: awaiting acceptance signatures, awaiting additional documents, awaiting capital plan, quantity dispute, invoice error. After a few months the company sees which cause repeats most – and it is often one within the contractor’s own control, such as missing or late paperwork."
+      },
+      {
+        "type": "h2",
+        "text": "Complete paperwork is half of collection"
+      },
+      {
+        "type": "p",
+        "text": "No reminder call works as well as a claim package that gives the client no reason to return it. Many contractors collect slowly simply because the package is assembled in a rush at month end, while site documents are still scattered. A few habits worth standardising:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Create a document checklist for each contract at signing, based on its payment terms and the client’s requirements, instead of one template for every project.",
+          "Collect acceptance minutes and supporting documents as soon as work is completed, not at claim time.",
+          "Cross-check the claimed value against the contract value, the advance to be recovered and the retention before submitting.",
+          "Record the submission date, the recipient and the status of every return, with its reason.",
+          "Issue the invoice only once the value is certified, to avoid adjusting or replacing invoices."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "When a claim is returned, treat it as data rather than just an incident. If a supervising consultant keeps returning claims for lack of one kind of record, that project’s checklist needs updating straight away."
+      },
+      {
+        "type": "h2",
+        "text": "Design a follow-up rhythm and escalation ladder"
+      },
+      {
+        "type": "p",
+        "text": "Collecting receivables needs a steady rhythm, not bursts of activity. Each receivable should move along a predefined escalation ladder in which every step has an owner, a date and a form of contact. Follow-up then no longer depends on one person’s memory, and the client receives consistent information."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "escalation",
+          "kind": "flow",
+          "title": "Escalation ladder for collecting receivables",
+          "caption": "Each step has an owner and a date; the formal letter is the key step for protecting contractual rights.",
+          "alt": "Process for collecting client receivables in steps: reminder before due date, confirmation call, formal payment request letter, senior management meeting and contractual claim.",
+          "highlight": 2,
+          "steps": [
+            {
+              "label": "Reminder before due",
+              "detail": "AR accountant, 5–7 days before due"
+            },
+            {
+              "label": "Confirmation call",
+              "detail": "Check which step the claim is at"
+            },
+            {
+              "label": "Formal request letter",
+              "detail": "Official letter, keep evidence"
+            },
+            {
+              "label": "Senior meeting",
+              "detail": "Project director meets the client"
+            },
+            {
+              "label": "Contractual claim",
+              "detail": "Per contract terms, with legal advice"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "The formal letter is often skipped for fear of upsetting the client. Yet a polite payment request letter that cites the instalment and the date the claim was received is both a professional reminder and evidence if late-payment interest or a contractual claim has to be negotiated later. Specific legal questions should be checked with professional advisers against current regulations."
+      },
+      {
+        "type": "quote",
+        "text": "A receivable with no owner and no next follow-up date is a receivable nobody is collecting."
+      },
+      {
+        "type": "h2",
+        "text": "Split the roles between site, accounting and management"
+      },
+      {
+        "type": "p",
+        "text": "Collection is not the accounting team’s job alone. The receivables accountant keeps the list, calculates ageing and follows up on schedule. The site manager and technical team own acceptance minutes, quantities and as-built records. The project director resolves issues with the client’s representative. Senior management reviews the overdue list weekly and decides which amounts to escalate, such as suspending part of the work under the contract terms or moving to a formal claim."
+      },
+      {
+        "type": "p",
+        "text": "A 20-minute receivables review in the weekly meeting, covering only items more than 30 days overdue and upcoming items at risk, usually works better than a long emailed report that nobody reads."
+      },
+      {
+        "type": "h2",
+        "text": "Common mistakes"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Counting age from the invoice or submission date, so nobody knows the real contractual due date.",
+          "Forgetting retention and amounts due after the defects period, so a guarantee expires while the money is still outstanding.",
+          "Allocating received cash to the wrong items, which distorts the age of the remaining instalments.",
+          "Letting extra work without an appendix drag on, so the whole instalment is held back.",
+          "Keeping no contact history, so every new owner starts from scratch."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports collecting client receivables"
+      },
+      {
+        "type": "p",
+        "text": "In ConBase Construction ERP, client contracts are managed together with their payment terms, advances and guarantees. Payment claims have a document checklist, calculate retention, VAT and advance recovery, and record certification or rejection by the client. Receivables are tracked by contract, sales invoices are recorded (invoices are issued in an external e-invoicing system), and receipt vouchers can be allocated across several receivables. Guarantees have reminders 30 and 7 days before expiry, and the cash flow forecast separates actual, confirmed and forecast figures so the impact of late collection is visible."
+      },
+      {
+        "type": "p",
+        "text": "The system does not send letters or contact clients itself; contractual claims are drafted and approved internally, then the person in charge sends them and records it. Companies that want to see this process on sample data can request a demo from the ConBase team."
+      }
+    ],
+    "faq": [
+      {
+        "q": "From which date should receivable ageing be counted?",
+        "a": "From the payment due date under the contract, which is usually a number of days after the client receives a complete, valid claim. That is why the date of receipt must be recorded."
+      },
+      {
+        "q": "When should a formal payment request letter be sent?",
+        "a": "Once the amount is overdue and phone reminders have not worked, typically after 15–30 days depending on the relationship. A polite, well-founded letter is important evidence for later negotiation or claims."
+      },
+      {
+        "q": "How can we reduce the number of returned payment claims?",
+        "a": "Create a document checklist per contract, collect acceptance minutes as soon as work is completed and cross-check values before submitting. Record the reason for every return and update the checklist."
+      },
+      {
+        "q": "Should retention be tracked like an ordinary receivable?",
+        "a": "Yes. Retention falls due after completion acceptance or the end of the defects period and is often tied to a time-limited guarantee, so it needs its own due date and owner."
+      }
+    ],
+    "readingMinutes": 5
+  }
+}

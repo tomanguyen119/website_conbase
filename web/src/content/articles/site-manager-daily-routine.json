@@ -1,0 +1,438 @@
+{
+  "key": "site-manager-daily-routine",
+  "published": "2026-12-18",
+  "cover": "mobileField",
+  "modules": [
+    "construction",
+    "project"
+  ],
+  "related": [
+    "mobile-site-reporting",
+    "digital-site-diary",
+    "progress-by-verified-quantity"
+  ],
+  "vi": {
+    "slug": "mot-ngay-cua-chi-huy-truong",
+    "title": "Chỉ huy trưởng công trình: một ngày làm việc với dữ liệu số",
+    "description": "Một ngày của chỉ huy trưởng công trình khi dùng dữ liệu số: giao ban, đi hiện trường, vật tư, khối lượng và nhật ký – ghi ngay tại chỗ thay vì nhớ lại cuối ngày.",
+    "category": "Quản lý thi công",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Chỉ huy trưởng công trình là người bận nhất trên công trường: điều phối tổ đội và thầu phụ, xử lý vật tư thiếu, tiếp tư vấn giám sát, trả lời điện thoại của giám đốc dự án và cuối ngày vẫn phải viết nhật ký, tổng hợp khối lượng. Khi dữ liệu nằm trong sổ tay, nhóm chat và vài file Excel, phần lớn buổi tối của chỉ huy trưởng là ngồi nhớ lại xem hôm nay đã xảy ra những gì."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết mô tả một ngày làm việc của chỉ huy trưởng khi công trường dùng dữ liệu số – không phải để thêm việc nhập liệu, mà để mỗi việc được ghi đúng lúc, một lần, và được người cần dùng nhìn thấy ngay. Các mốc giờ chỉ mang tính minh họa; mỗi công trường có nhịp riêng. Nếu bạn quan tâm đến quy trình và dữ liệu của báo cáo hiện trường, hãy xem thêm bài về báo cáo hiện trường trên điện thoại."
+      },
+      {
+        "type": "h2",
+        "text": "Nguyên tắc: ghi tại chỗ, ghi một lần, người khác xác nhận"
+      },
+      {
+        "type": "p",
+        "text": "Trước khi đi vào từng giờ, có ba nguyên tắc làm cho một ngày “số hóa” thực sự nhẹ hơn chứ không nặng hơn:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Ghi tại chỗ: vấn đề, ảnh, số người được ghi ngay khi thấy, trên điện thoại, mất một đến hai phút.",
+          "Ghi một lần: dữ liệu đã ghi trong nhật ký hay vấn đề hiện trường không phải chép lại vào báo cáo tuần, báo cáo cho chủ đầu tư.",
+          "Người khác xác nhận: số liệu ảnh hưởng đến tiến độ và tiền – khối lượng, nghiệm thu, đề nghị mua – luôn có người thứ hai kiểm tra, để chỉ huy trưởng không phải “tự khai, tự duyệt”."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "daily-rhythm",
+          "kind": "flow",
+          "title": "Nhịp làm việc một ngày của chỉ huy trưởng",
+          "caption": "Dữ liệu được ghi ngay khi việc xảy ra, nên cuối ngày chỉ còn rà soát và gửi nhật ký thay vì ngồi nhớ lại.",
+          "alt": "Sơ đồ nhịp làm việc một ngày của chỉ huy trưởng công trình với dữ liệu số: giao ban đầu ngày, đi hiện trường ghi vấn đề có ảnh, xử lý vật tư và đề nghị mua, xác nhận khối lượng, gửi nhật ký cuối ngày.",
+          "highlight": 4,
+          "steps": [
+            {
+              "label": "Giao ban đầu ngày",
+              "detail": "Xem việc tồn, kế hoạch, nhân lực"
+            },
+            {
+              "label": "Đi hiện trường",
+              "detail": "Vấn đề, an toàn, NCR kèm ảnh"
+            },
+            {
+              "label": "Vật tư, mua hàng",
+              "detail": "Kiểm tồn kho, đề nghị mua"
+            },
+            {
+              "label": "Khối lượng",
+              "detail": "Gửi khối lượng để người khác xác nhận"
+            },
+            {
+              "label": "Nhật ký cuối ngày",
+              "detail": "Rà soát và gửi xác nhận"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Đầu ngày: giao ban với danh sách việc tồn"
+      },
+      {
+        "type": "p",
+        "text": "6 giờ 45, trước khi tổ đội vào ca, chỉ huy trưởng mở trên điện thoại danh sách vấn đề hiện trường còn mở, NCR chưa đóng, bản ghi an toàn quá hạn, và kế hoạch hạng mục trong tuần. Buổi giao ban mười lăm phút với các tổ trưởng và đại diện thầu phụ không còn bắt đầu bằng câu “hôm qua thế nào?”, mà bằng danh sách cụ thể: ba vấn đề cần xử lý hôm nay, ai phụ trách, xong trước mấy giờ."
+      },
+      {
+        "type": "p",
+        "text": "Nhân lực dự kiến của từng tổ đội và thầu phụ cũng được đối chiếu ngay tại buổi giao ban. Nếu thầu phụ hoàn thiện báo chỉ có 8 người thay vì 14 như kế hoạch, chỉ huy trưởng biết từ 7 giờ sáng, không phải đến cuối tuần."
+      },
+      {
+        "type": "h2",
+        "text": "Giữa buổi sáng: đi hiện trường với điện thoại"
+      },
+      {
+        "type": "p",
+        "text": "Vòng kiểm tra hiện trường là lúc nhiều dữ liệu nhất được tạo ra. Thay vì ghi vào sổ rồi chụp ảnh gửi nhóm chat, chỉ huy trưởng ghi nhận trực tiếp:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Vấn đề hiện trường kèm ảnh trước, gắn với hạng mục và người được giao xử lý – ví dụ ống thoát nước chờ sai cao độ ở tầng 7.",
+          "Bản ghi an toàn khi thấy lan can tạm bị tháo hoặc công nhân không móc dây an toàn.",
+          "Phiếu NCR khi phát hiện sai lỗi chất lượng cần xử lý chính thức.",
+          "Ghi chú chỉ đạo của tư vấn giám sát để đưa vào nhật ký cuối ngày."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Ở tầng hầm hoặc khu vực sóng yếu, việc ghi vấn đề và chụp ảnh không nên phụ thuộc vào mạng. Khi người được giao xử lý xong, họ chụp ảnh sau, và chỉ huy trưởng chỉ cần xem cặp ảnh trước – sau để đóng vấn đề, không phải leo lại tầng 7 chỉ để kiểm tra một việc nhỏ."
+      },
+      {
+        "type": "h2",
+        "text": "Buổi trưa: vật tư và đề nghị mua"
+      },
+      {
+        "type": "p",
+        "text": "Ví dụ giả định: tổ trưởng cốp pha báo sắp hết bu lông và ty ren cho đợt đổ sàn tầng 8 vào thứ Sáu. Thay vì gọi điện cho phòng mua hàng, chỉ huy trưởng kiểm tra tồn kho công trường và kho tổng, rồi lập đề nghị mua với số lượng, ngày cần và hạng mục sử dụng. Đề nghị đi theo luồng phê duyệt đã cấu hình; chỉ huy trưởng không phải đợi ai gọi lại mới biết trạng thái."
+      },
+      {
+        "type": "p",
+        "text": "Vật tư xuất kho cho từng hạng mục cũng được ghi ngay khi xuất, để chi phí được ghi nhận đúng hạng mục và ban chỉ huy thấy sớm khi lượng xuất dùng vượt định mức trong dự toán."
+      },
+      {
+        "type": "h2",
+        "text": "Buổi chiều: khối lượng và xác nhận"
+      },
+      {
+        "type": "p",
+        "text": "Cuối buổi chiều, kỹ sư hạng mục và chỉ huy trưởng cập nhật khối lượng đã thực hiện. Khối lượng được gửi để một người khác kiểm tra và xác nhận trước khi tính vào tiến độ – nguyên tắc bốn mắt áp dụng cho chính chỉ huy trưởng. Nhờ vậy tiến độ dự án được tính từ khối lượng đã xác nhận, không phải từ phần trăm ước chừng, và giám đốc dự án không phải gọi điện hỏi “tầng 6 xong chưa?”."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "who-confirms",
+          "kind": "matrix",
+          "title": "Chỉ huy trưởng ghi gì, ai xác nhận",
+          "caption": "Chỉ huy trưởng là người ghi nhận chính, nhưng các số liệu ảnh hưởng đến tiền và tiến độ luôn có người thứ hai xác nhận.",
+          "alt": "Bảng phân vai của chỉ huy trưởng công trình với dữ liệu số: nhật ký công trường, khối lượng thực hiện, vấn đề hiện trường, đề nghị mua vật tư – ai ghi nhận, ai xác nhận và có ghi được khi mất mạng không.",
+          "corner": "Dữ liệu",
+          "columns": [
+            "Chỉ huy trưởng",
+            "Người xác nhận",
+            "Ghi khi mất mạng"
+          ],
+          "rows": [
+            {
+              "label": "Nhật ký công trường",
+              "cells": [
+                "Lập và gửi",
+                "Cấp trên được giao",
+                "—"
+              ]
+            },
+            {
+              "label": "Khối lượng thực hiện",
+              "cells": [
+                "Gửi",
+                "Người khác kiểm tra",
+                "—"
+              ]
+            },
+            {
+              "label": "Vấn đề hiện trường, ảnh",
+              "cells": [
+                "Ghi nhận, đóng",
+                "Người xử lý gửi ảnh sau",
+                "✓"
+              ]
+            },
+            {
+              "label": "Đề nghị mua vật tư",
+              "cells": [
+                "Lập",
+                "Theo luồng phê duyệt",
+                "—"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Cuối ngày: nhật ký mười phút thay vì một giờ"
+      },
+      {
+        "type": "p",
+        "text": "Vì phần lớn dữ liệu đã được ghi trong ngày, nhật ký công trường cuối ngày chủ yếu là rà soát: thời tiết, nhiệt độ, nhân lực theo tổ đội và thầu phụ, tóm tắt công việc, vấn đề phát sinh, chỉ đạo nhận được. Chỉ huy trưởng gửi nhật ký để người được giao xác nhận hoặc trả lại nếu cần bổ sung. Nhật ký đã xác nhận trở thành căn cứ đáng tin khi nghiệm thu, giải trình chậm tiến độ hay đàm phán phát sinh."
+      },
+      {
+        "type": "quote",
+        "text": "Dữ liệu số không làm chỉ huy trưởng nhập nhiều hơn; nó làm cho mỗi việc chỉ phải kể một lần."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ chỉ huy trưởng như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP dùng được trên điện thoại qua giao diện web tương thích di động (không có ứng dụng di động riêng), và hỗ trợ đăng nhập bằng mã QR duyệt từ điện thoại. Chỉ huy trưởng có thể ghi vấn đề hiện trường kèm ảnh trước – sau, kể cả khi mất mạng (riêng vấn đề hiện trường và ảnh được lưu chờ đồng bộ, không tạo bản trùng); nhật ký công trường và báo cáo tiến độ cần có kết nối mạng. Nhật ký có quy trình gửi, xác nhận, trả lại; khối lượng thực hiện được gửi và xác nhận bởi người khác theo nguyên tắc bốn mắt. Dự án còn có các phần chất lượng (kiểm tra, NCR), an toàn và sự cố, kho công trường; đề nghị mua có kiểm tra tồn kho và đi theo luồng phê duyệt có thể cấu hình. Ngoài ra có bảng tổng hợp theo vai trò, trong đó có vai trò chỉ huy trưởng."
+      },
+      {
+        "type": "p",
+        "text": "Giao diện ERP hiện chỉ có tiếng Việt. Doanh nghiệp có thể đăng ký demo để thử một ngày làm việc như trên với dữ liệu mẫu trên chính điện thoại của mình."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Chỉ huy trưởng công trình cần ghi những dữ liệu gì mỗi ngày?",
+        "a": "Tối thiểu gồm nhật ký công trường (thời tiết, nhân lực, công việc, vấn đề, chỉ đạo), vấn đề hiện trường có ảnh, khối lượng thực hiện và các ghi nhận an toàn, chất lượng khi phát sinh."
+      },
+      {
+        "q": "Dữ liệu số có làm chỉ huy trưởng mất thêm thời gian nhập liệu?",
+        "a": "Nếu ghi tại chỗ và ghi một lần, tổng thời gian thường ít hơn vì không phải chép lại vào nhiều báo cáo; nhật ký cuối ngày chủ yếu còn là rà soát."
+      },
+      {
+        "q": "Vì sao khối lượng do chỉ huy trưởng gửi vẫn cần người khác xác nhận?",
+        "a": "Khối lượng ảnh hưởng trực tiếp đến tiến độ và thanh toán, nên áp dụng nguyên tắc bốn mắt để số liệu khách quan và bảo vệ chính người ghi nhận."
+      },
+      {
+        "q": "Công trường sóng yếu có dùng dữ liệu số được không?",
+        "a": "Được, nếu công cụ hỗ trợ ghi khi mất mạng cho các thao tác hiện trường như vấn đề và ảnh; các phần cần kết nối có thể hoàn tất khi về khu vực có sóng."
+      }
+    ]
+  },
+  "en": {
+    "slug": "site-manager-digital-day",
+    "title": "The construction site manager’s day with digital data",
+    "description": "A construction site manager’s day with digital data: briefing, site walk, materials, quantities and the diary – captured on the spot instead of recalled at night.",
+    "category": "Site management",
+    "author": "ConBase team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "The construction site manager is the busiest person on site: coordinating crews and subcontractors, chasing missing materials, meeting the supervising consultant, answering the project director’s calls – and still writing the diary and adding up quantities at the end of the day. When the data lives in notebooks, chat groups and a few Excel files, much of the site manager’s evening goes on trying to remember what happened today."
+      },
+      {
+        "type": "p",
+        "text": "This article walks through a site manager’s day on a site that runs on digital data – not to add data entry, but so that each thing is recorded at the right time, once, and seen straight away by whoever needs it. The times are illustrative; every site has its own rhythm. For the process and data behind field reporting, see the article on mobile site reporting."
+      },
+      {
+        "type": "h2",
+        "text": "Principles: record on the spot, record once, someone else confirms"
+      },
+      {
+        "type": "p",
+        "text": "Before going hour by hour, three principles make a “digital” day genuinely lighter rather than heavier:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Record on the spot: issues, photos and headcount are logged when seen, on a phone, in one or two minutes.",
+          "Record once: what is logged in the diary or as a field issue does not get copied again into the weekly report or the client report.",
+          "Someone else confirms: figures that affect progress and money – quantities, acceptance, purchase requests – always have a second person checking, so the site manager never “declares and approves” alone."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "daily-rhythm",
+          "kind": "flow",
+          "title": "A site manager’s daily rhythm",
+          "caption": "Data is captured as things happen, so the end of the day is a review and submission of the diary rather than an exercise in memory.",
+          "alt": "Diagram of a construction site manager’s working day with digital data: morning briefing, site walk logging issues with photos, materials and purchase requests, submitting quantities for verification, end-of-day diary submission.",
+          "highlight": 4,
+          "steps": [
+            {
+              "label": "Morning briefing",
+              "detail": "Open items, plan, manpower"
+            },
+            {
+              "label": "Site walk",
+              "detail": "Issues, safety, NCRs with photos"
+            },
+            {
+              "label": "Materials, purchasing",
+              "detail": "Check stock, raise requests"
+            },
+            {
+              "label": "Quantities",
+              "detail": "Submit for someone else to verify"
+            },
+            {
+              "label": "End-of-day diary",
+              "detail": "Review and submit for confirmation"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Start of the day: a briefing driven by open items"
+      },
+      {
+        "type": "p",
+        "text": "At 6:45, before the crews start, the site manager opens on the phone the list of open field issues, unclosed NCRs, overdue safety records and this week’s work-item plan. The fifteen-minute briefing with foremen and subcontractor representatives no longer starts with “how was yesterday?” but with a concrete list: three issues to resolve today, who owns them, and by when."
+      },
+      {
+        "type": "p",
+        "text": "Planned headcount for each crew and subcontractor is checked at the briefing too. If the finishing subcontractor reports only 8 people instead of the planned 14, the site manager knows at 7 a.m., not at the end of the week."
+      },
+      {
+        "type": "h2",
+        "text": "Mid-morning: the site walk with a phone"
+      },
+      {
+        "type": "p",
+        "text": "The site walk is when most data gets created. Instead of writing in a notebook and then posting photos in a chat group, the site manager records directly:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Field issues with a before photo, linked to the work item and the person assigned to fix them – for example a drainage sleeve at the wrong level on level 7.",
+          "Safety records when a temporary guardrail has been removed or a worker is not clipped on.",
+          "NCRs when a quality defect needs formal handling.",
+          "Notes on the supervising consultant’s instructions, to be included in the end-of-day diary."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "In basements or areas with weak signal, logging issues and taking photos should not depend on the network. When the assignee has fixed the issue, they take an after photo, and the site manager reviews the before–after pair to close it – no need to climb back to level 7 just to check a small job."
+      },
+      {
+        "type": "h2",
+        "text": "Midday: materials and purchase requests"
+      },
+      {
+        "type": "p",
+        "text": "Hypothetical example: the formwork foreman reports that tie bolts and rods are running low for Friday’s level 8 slab pour. Instead of phoning the purchasing team, the site manager checks stock in the site warehouse and the central warehouse, then raises a purchase request with the quantity, required date and work item. The request follows the configured approval workflow; the site manager does not have to wait for a call back to know its status."
+      },
+      {
+        "type": "p",
+        "text": "Materials issued to each work item are also recorded at the time of issue, so cost lands on the right work item and the site team sees early when consumption exceeds the quantities in the estimate."
+      },
+      {
+        "type": "h2",
+        "text": "Afternoon: quantities and verification"
+      },
+      {
+        "type": "p",
+        "text": "Late in the afternoon, the work-item engineers and the site manager update completed quantities. Quantities are submitted for someone else to check and verify before they count towards progress – the four-eyes principle applies to the site manager too. Project progress is therefore based on verified quantities rather than estimated percentages, and the project director does not need to call to ask “is level 6 done?”."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "who-confirms",
+          "kind": "matrix",
+          "title": "What the site manager records, who confirms",
+          "caption": "The site manager is the main recorder, but figures that affect money and progress always have a second person confirming them.",
+          "alt": "Role table for a construction site manager using digital data: site diary, completed quantities, field issues and purchase requests – who records, who confirms, and whether it can be captured offline.",
+          "corner": "Data",
+          "columns": [
+            "Site manager",
+            "Confirmed by",
+            "Offline capture"
+          ],
+          "rows": [
+            {
+              "label": "Site diary",
+              "cells": [
+                "Writes, submits",
+                "Assigned reviewer",
+                "—"
+              ]
+            },
+            {
+              "label": "Completed quantities",
+              "cells": [
+                "Submits",
+                "Someone else verifies",
+                "—"
+              ]
+            },
+            {
+              "label": "Field issues, photos",
+              "cells": [
+                "Records, closes",
+                "Fixer adds after photo",
+                "✓"
+              ]
+            },
+            {
+              "label": "Purchase request",
+              "cells": [
+                "Raises",
+                "Approval workflow",
+                "—"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "End of the day: a ten-minute diary instead of an hour"
+      },
+      {
+        "type": "p",
+        "text": "Because most data was recorded during the day, the end-of-day site diary is mostly a review: weather, temperature, headcount by crew and subcontractor, a summary of work, issues and instructions received. The site manager submits the diary for the assigned reviewer to confirm, or to return it if something needs adding. A confirmed diary becomes reliable evidence for acceptance, delay explanations or variation negotiations."
+      },
+      {
+        "type": "quote",
+        "text": "Digital data does not make the site manager type more; it means each event only has to be told once."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports the site manager"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP works on a phone through a mobile-responsive web interface (there is no separate native app), and supports QR login approved from a phone. The site manager can log field issues with before–after photos even without a connection (field issues and photos specifically are queued for sync, without creating duplicates); the site diary and progress reports need a network connection. The diary has a submit, confirm and return workflow; completed quantities are submitted and verified by another person under the four-eyes principle. Projects also have quality (inspections, NCRs), safety and incident records and a site warehouse; purchase requests include a stock check and follow a configurable approval workflow. There are also role-based summary boards, including one for the site manager role."
+      },
+      {
+        "type": "p",
+        "text": "The ERP interface is currently in Vietnamese only. You can request a demo to try a day like this with sample data on your own phone."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What data should a site manager record every day?",
+        "a": "At minimum the site diary (weather, manpower, work, issues, instructions), field issues with photos, completed quantities, and safety and quality records as they arise."
+      },
+      {
+        "q": "Does digital data mean more data entry for the site manager?",
+        "a": "If data is recorded on the spot and only once, total time is usually lower because nothing is copied into several reports; the end-of-day diary becomes mostly a review."
+      },
+      {
+        "q": "Why do quantities submitted by the site manager still need someone else to verify them?",
+        "a": "Quantities directly affect progress and payment, so the four-eyes principle keeps the figures objective and also protects the person who recorded them."
+      },
+      {
+        "q": "Can a site with poor signal use digital data?",
+        "a": "Yes, if the tool supports offline capture for field tasks such as issues and photos; the steps that need a connection can be completed once back in coverage."
+      }
+    ]
+  }
+}

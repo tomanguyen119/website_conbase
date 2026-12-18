@@ -1,0 +1,513 @@
+{
+  "key": "scheduled-reports",
+  "published": "2026-12-18",
+  "cover": "reports",
+  "modules": [
+    "reporting"
+  ],
+  "related": [
+    "self-service-reporting",
+    "role-based-dashboards",
+    "ceo-dashboard-kpis"
+  ],
+  "vi": {
+    "slug": "bao-cao-tu-dong-dinh-ky",
+    "title": "Báo cáo tự động định kỳ: gửi đúng người, đúng quyền, đúng lúc",
+    "description": "Báo cáo tự động định kỳ giúp doanh nghiệp xây dựng bỏ việc tổng hợp thủ công. Cách thiết kế lịch gửi, người nhận, định dạng và tôn trọng phân quyền dữ liệu.",
+    "category": "Chuyển đổi số",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 7,
+    "body": [
+      {
+        "type": "p",
+        "text": "Báo cáo tự động là một trong những bước chuyển đổi số mang lại hiệu quả nhanh nhất cho doanh nghiệp xây dựng: thay vì mỗi sáng thứ Hai, kế toán và cán bộ dự án ngồi gom số từ nhiều file Excel để gửi ban giám đốc, hệ thống tự chạy báo cáo theo lịch và gửi đến đúng người. Nhưng tự động hóa việc gửi báo cáo cũng tự động hóa luôn rủi ro: một file giá vốn gửi nhầm danh sách, một bảng công nợ bị chuyển tiếp ra ngoài, hay một báo cáo chạy đều đặn nhưng không ai đọc."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này tập trung vào báo cáo tự động gửi định kỳ: cách chọn báo cáo nào nên tự động, thiết kế lịch theo nhịp ra quyết định, và nguyên tắc quan trọng nhất – mỗi người nhận chỉ thấy dữ liệu trong phạm vi quyền của mình."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao báo cáo tổng hợp thủ công là điểm nghẽn"
+      },
+      {
+        "type": "p",
+        "text": "Ở nhiều doanh nghiệp xây dựng, báo cáo tuần là sản phẩm của một chuỗi thao tác tay: chỉ huy trưởng gửi khối lượng qua tin nhắn, phòng vật tư xuất file tồn kho, kế toán đối chiếu công nợ, rồi một người “ghép” tất cả vào một file chung. Mỗi khâu đều có độ trễ và khả năng sai sót."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Tốn thời gian của người giỏi nhất: người lập báo cáo thường là kế toán trưởng hoặc trợ lý giám đốc – những người lẽ ra nên phân tích số liệu thay vì sao chép chúng.",
+          "Số liệu không cùng thời điểm: tiến độ chốt chiều thứ Sáu, chi phí chốt cuối tháng trước, công nợ chốt sáng thứ Hai – ghép lại thành một bức tranh lệch pha.",
+          "Phụ thuộc cá nhân: khi người lập nghỉ phép, báo cáo trễ hoặc không có.",
+          "Khó kiểm soát người xem: file đã gửi qua email hay ứng dụng nhắn tin thì không thể thu hồi, và có thể đến tay người không nên thấy giá vốn hay lãi gộp từng công trình."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Báo cáo tự động khác gì gửi file Excel theo lịch"
+      },
+      {
+        "type": "p",
+        "text": "Nhiều nơi hiểu “báo cáo tự động” là đặt lịch gửi một file đính kèm. Cách làm đó chỉ giải quyết được phần gửi, còn hai vấn đề cốt lõi – nguồn số liệu và quyền xem – vẫn nguyên. Một hệ thống báo cáo tự động đúng nghĩa cần ba điều kiện: số liệu được lấy trực tiếp từ dữ liệu nghiệp vụ đã ghi nhận (phiếu nhập kho, nghiệm thu khối lượng, chứng từ chi), định nghĩa chỉ tiêu thống nhất cho mọi báo cáo, và việc phân phối tuân theo phân quyền của từng người nhận."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "manual-vs-scheduled",
+          "kind": "compare",
+          "title": "Gửi file thủ công và báo cáo tự động định kỳ",
+          "caption": "Báo cáo tự động không chỉ tiết kiệm thời gian tổng hợp: số liệu lấy từ một nguồn, mỗi người nhận chỉ thấy phần mình được phép xem.",
+          "alt": "So sánh hai cách gửi báo cáo: file Excel tổng hợp tay gửi qua email so với báo cáo tự động định kỳ lấy từ dữ liệu gốc, gửi liên kết và tôn trọng phân quyền người nhận.",
+          "left": {
+            "title": "Gửi file thủ công",
+            "items": [
+              "Tổng hợp tay từ nhiều file",
+              "Một file cho cả danh sách người nhận",
+              "Đính kèm, chuyển tiếp ngoài kiểm soát",
+              "Trễ khi người lập vắng mặt"
+            ]
+          },
+          "right": {
+            "title": "Báo cáo tự động định kỳ",
+            "items": [
+              "Lấy từ dữ liệu gốc đã ghi nhận",
+              "Mỗi người nhận theo quyền của mình",
+              "Email chỉ mang liên kết, đăng nhập để xem",
+              "Chạy đúng lịch, có nhật ký gửi"
+            ]
+          }
+        }
+      },
+      {
+        "type": "p",
+        "text": "Khi ba điều kiện này được đáp ứng, báo cáo tự động không chỉ nhanh hơn mà còn đáng tin hơn: giám đốc nhận báo cáo thứ Hai và báo cáo tháng đều tính “chi phí thực tế” theo cùng một công thức, nên các con số có thể so sánh với nhau."
+      },
+      {
+        "type": "h2",
+        "text": "Thiết kế lịch báo cáo: ai nhận gì, khi nào"
+      },
+      {
+        "type": "p",
+        "text": "Sai lầm phổ biến là tự động hóa mọi báo cáo đang có và gửi cho tất cả mọi người. Kết quả là hộp thư đầy thông báo và người nhận bắt đầu bỏ qua chúng. Thay vào đó, hãy bắt đầu từ nhịp ra quyết định của từng vai trò."
+      },
+      {
+        "type": "h3",
+        "text": "Gắn tần suất với quyết định"
+      },
+      {
+        "type": "p",
+        "text": "Báo cáo nên được gửi ngay trước thời điểm người nhận cần ra quyết định. Ví dụ giả định: họp giao ban công ty diễn ra sáng thứ Hai, nên báo cáo tiến độ và chi phí so ngân sách cần đến hộp thư trước giờ họp; kế hoạch chi tuần được duyệt chiều thứ Sáu, nên báo cáo dòng tiền chạy sáng thứ Sáu; báo cáo tuổi nợ phải thu chạy hằng tháng sau khi kế toán chốt sổ."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "schedule-matrix",
+          "kind": "matrix",
+          "title": "Ví dụ lịch báo cáo tự động theo người nhận",
+          "caption": "Lịch báo cáo nên bám nhịp ra quyết định của từng vai trò; cùng một báo cáo, mỗi người nhận chỉ thấy dự án trong phạm vi của mình.",
+          "alt": "Bảng ví dụ lịch báo cáo tự động: báo cáo tiến độ, chi phí, dòng tiền và công nợ được gửi hằng ngày, hằng tuần hoặc hằng tháng cho giám đốc, giám đốc dự án và kế toán trưởng.",
+          "corner": "Báo cáo",
+          "columns": [
+            "Tần suất",
+            "Giám đốc",
+            "GĐ dự án",
+            "Kế toán trưởng"
+          ],
+          "rows": [
+            {
+              "label": "Tiến độ theo khối lượng",
+              "cells": [
+                "Thứ Hai hằng tuần",
+                "✓",
+                "✓",
+                "—"
+              ]
+            },
+            {
+              "label": "Chi phí so ngân sách",
+              "cells": [
+                "Thứ Hai hằng tuần",
+                "✓",
+                "✓",
+                "✓"
+              ]
+            },
+            {
+              "label": "Kế hoạch dòng tiền",
+              "cells": [
+                "Thứ Sáu hằng tuần",
+                "✓",
+                "—",
+                "✓"
+              ]
+            },
+            {
+              "label": "Tuổi nợ phải thu",
+              "cells": [
+                "Ngày 5 hằng tháng",
+                "✓",
+                "✓",
+                "✓"
+              ]
+            },
+            {
+              "label": "Tồn kho dưới mức",
+              "cells": [
+                "7 giờ sáng mỗi ngày",
+                "—",
+                "✓",
+                "—"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Chọn định dạng theo cách sử dụng"
+      },
+      {
+        "type": "p",
+        "text": "Người cần đọc nhanh trên điện thoại nên nhận báo cáo dạng PDF hoặc liên kết đến bảng tổng hợp. Người cần phân tích tiếp – kế toán, phòng kinh tế – nên nhận Excel hoặc CSV. Với các báo cáo có mẫu cố định gửi đối tác nội bộ, xuất theo mẫu Excel của doanh nghiệp giúp giữ đúng bố cục quen thuộc."
+      },
+      {
+        "type": "h3",
+        "text": "Báo cáo theo ngoại lệ"
+      },
+      {
+        "type": "p",
+        "text": "Không phải báo cáo nào cũng cần gửi theo lịch cố định. Một số báo cáo chỉ có giá trị khi có điều bất thường: vật tư xuống dưới tồn tối thiểu, công nợ quá hạn, chi phí vượt ngân sách. Kết hợp báo cáo định kỳ cho bức tranh tổng thể với cảnh báo theo ngoại lệ giúp người nhận tập trung vào việc cần xử lý."
+      },
+      {
+        "type": "h2",
+        "text": "Tôn trọng quyền người nhận: nguyên tắc không được bỏ qua"
+      },
+      {
+        "type": "p",
+        "text": "Trong doanh nghiệp xây dựng, dữ liệu nhạy cảm nằm khắp nơi: giá vốn, lãi gộp từng công trình, đơn giá thầu phụ, lương khoán tổ đội. Một báo cáo tự động gửi cho “tất cả giám đốc dự án” có thể vô tình để giám đốc dự án A thấy chi phí của dự án B. Vì vậy, nguyên tắc nên là: báo cáo được chạy riêng cho từng người nhận, dưới quyền của chính người đó."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Phạm vi dự án: mỗi người chỉ thấy dữ liệu các dự án mình là thành viên hoặc được giao quản lý.",
+          "Độ nhạy của trường dữ liệu: những cột như giá vốn, lãi gộp chỉ hiện với người có quyền xem.",
+          "Liên kết thay vì đính kèm: email chỉ mang liên kết, người nhận phải đăng nhập để xem, nên khi một người nghỉ việc hoặc bị thu hồi quyền, báo cáo cũ không còn mở được.",
+          "Nhật ký: ghi lại báo cáo nào đã chạy, gửi cho ai, lúc nào – để đối chiếu khi cần."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "Tự động hóa việc gửi báo cáo chỉ an toàn khi quyền xem đi theo người nhận, không đi theo file."
+      },
+      {
+        "type": "h2",
+        "text": "Các bước triển khai báo cáo tự động"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Kiểm kê báo cáo hiện có: liệt kê báo cáo đang được lập thủ công, ai lập, ai đọc, dùng cho quyết định gì; loại bỏ báo cáo không còn ai dùng.",
+          "Chuẩn hóa định nghĩa chỉ tiêu: thống nhất “chi phí thực tế”, “khối lượng đã nghiệm thu”, “công nợ quá hạn” được tính thế nào trước khi tự động hóa.",
+          "Kiểm tra phân quyền: rà soát vai trò và phạm vi dữ liệu của từng người nhận trên hệ thống, vì lịch gửi sẽ dựa trên chính các quyền này.",
+          "Bắt đầu với 3–5 báo cáo quan trọng nhất, chạy song song với báo cáo thủ công trong vài kỳ để đối chiếu số liệu.",
+          "Thu thập phản hồi: báo cáo nào được mở, báo cáo nào bị bỏ qua; điều chỉnh tần suất và người nhận.",
+          "Giao người phụ trách: mỗi lịch báo cáo có một chủ sở hữu chịu trách nhiệm khi định nghĩa hoặc người nhận thay đổi."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Sai lầm thường gặp"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Tự động hóa dữ liệu bẩn: nếu khối lượng và chi phí nhập trễ hoặc sai, báo cáo tự động chỉ gửi số sai nhanh hơn.",
+          "Gửi quá nhiều: mười báo cáo mỗi tuần cho một giám đốc thì không báo cáo nào được đọc kỹ.",
+          "Không có ngày chốt số: báo cáo chạy lúc 7 giờ sáng nhưng dữ liệu hiện trường thường được nhập lúc 9 giờ – cần thống nhất hạn nhập liệu.",
+          "Quên cập nhật người nhận khi nhân sự thay đổi, khiến người đã chuyển dự án vẫn nhận báo cáo cũ."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ báo cáo tự động như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trong ConBase Construction ERP, Report Studio cho phép xây báo cáo trên lớp dữ liệu ngữ nghĩa với định nghĩa chỉ tiêu thống nhất, rồi lập lịch và phân phối định kỳ. Khi lịch chạy, mỗi người nhận nhận được báo cáo theo đúng quyền của mình; email chỉ mang liên kết, người nhận đăng nhập để xem. Báo cáo có thể xuất Excel, PDF, CSV hoặc theo mẫu Excel của doanh nghiệp. Việc gửi email phụ thuộc vào cấu hình máy chủ thư (SMTP) của doanh nghiệp."
+      },
+      {
+        "type": "p",
+        "text": "Phân quyền theo vai trò và phạm vi dữ liệu dự án được kiểm tra phía máy chủ, và nhật ký kiểm toán ghi lại các thay đổi. Hệ thống không thay thế việc chuẩn hóa dữ liệu đầu vào – chất lượng báo cáo vẫn phụ thuộc vào việc nhập liệu đúng hạn. Giao diện ERP hiện bằng tiếng Việt. Nếu muốn xem lịch báo cáo vận hành trên dữ liệu mẫu, doanh nghiệp có thể đăng ký demo với đội ngũ ConBase."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Báo cáo tự động có thay thế được người lập báo cáo không?",
+        "a": "Nó thay thế phần sao chép và tổng hợp số liệu, không thay thế phần phân tích. Người lập báo cáo có thêm thời gian để bình luận nguyên nhân và đề xuất hành động."
+      },
+      {
+        "q": "Có nên gửi báo cáo tự động dạng file đính kèm không?",
+        "a": "Với dữ liệu nhạy cảm như giá vốn hay lãi gộp, nên gửi liên kết yêu cầu đăng nhập thay vì file đính kèm. Như vậy quyền xem vẫn được kiểm soát sau khi gửi."
+      },
+      {
+        "q": "Nên bắt đầu tự động hóa báo cáo nào trước?",
+        "a": "Nên bắt đầu với 3–5 báo cáo được dùng trong các cuộc họp định kỳ, như tiến độ, chi phí so ngân sách và dòng tiền. Chạy song song với báo cáo thủ công vài kỳ để đối chiếu."
+      },
+      {
+        "q": "Làm sao để người nhận không bị quá tải báo cáo?",
+        "a": "Gắn mỗi báo cáo với một quyết định cụ thể, chỉ gửi cho người cần ra quyết định đó, và dùng cảnh báo theo ngoại lệ cho các tình huống bất thường thay vì gửi báo cáo dài hằng ngày."
+      }
+    ]
+  },
+  "en": {
+    "slug": "scheduled-report-delivery",
+    "title": "Automated scheduled reports: right recipient, permissions and timing",
+    "description": "Automated scheduled reports free contractors from manual compiling. How to design schedules, recipients and formats while respecting data permissions.",
+    "category": "Digital transformation",
+    "author": "ConBase team",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Automated reports are one of the quickest digital wins for a construction company: instead of accountants and project staff spending every Monday morning pulling figures from a dozen Excel files for the board, the system runs reports on a schedule and delivers them to the right people. But automating report delivery also automates its risks: a cost file sent to the wrong list, a receivables sheet forwarded outside the company, or a report that arrives like clockwork and nobody reads."
+      },
+      {
+        "type": "p",
+        "text": "This article focuses on scheduled automated reports: how to choose which reports to automate, how to design schedules around decision rhythms, and the most important rule of all – each recipient sees only the data within their own permissions."
+      },
+      {
+        "type": "h2",
+        "text": "Why manually compiled reports are a bottleneck"
+      },
+      {
+        "type": "p",
+        "text": "In many construction companies the weekly report is the output of a chain of manual steps: the site manager sends quantities by chat message, the materials team exports a stock file, accounting reconciles payables, and one person “stitches” everything into a single workbook. Every step adds delay and room for error."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "It consumes your best people: the preparer is often the chief accountant or the CEO’s assistant – people who should be analysing figures rather than copying them.",
+          "Figures are taken at different times: progress cut off on Friday afternoon, costs at the end of last month, payables on Monday morning – combined into an out-of-phase picture.",
+          "It depends on individuals: when the preparer is on leave, the report is late or missing.",
+          "Viewers are hard to control: a file sent by email or messaging app cannot be recalled and may reach people who should not see cost or gross margin by project."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How automated reports differ from emailing Excel on a schedule"
+      },
+      {
+        "type": "p",
+        "text": "Many teams read “automated reporting” as scheduling an email with an attachment. That only solves delivery; the two core problems – the source of the figures and who may see them – remain. Real automated reporting needs three conditions: figures pulled directly from recorded business transactions (goods receipts, verified quantities, payment documents), one definition of each measure across all reports, and distribution that follows each recipient’s permissions."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "manual-vs-scheduled",
+          "kind": "compare",
+          "title": "Manual file emails vs scheduled automated reports",
+          "caption": "Automated reports do more than save compiling time: figures come from one source and each recipient sees only what they are allowed to see.",
+          "alt": "Comparison of two ways to send reports: hand-compiled Excel files emailed to a list versus automated scheduled reports drawn from source data, sent as links and respecting each recipient’s permissions.",
+          "left": {
+            "title": "Manual file emails",
+            "items": [
+              "Compiled by hand from many files",
+              "One file for the whole mailing list",
+              "Attachments forwarded without control",
+              "Late when the preparer is away"
+            ]
+          },
+          "right": {
+            "title": "Scheduled automated reports",
+            "items": [
+              "Drawn from recorded source data",
+              "Each recipient under own permissions",
+              "Email carries a link; sign in to view",
+              "Runs on schedule, with a send log"
+            ]
+          }
+        }
+      },
+      {
+        "type": "p",
+        "text": "When these three conditions are met, automated reports are not only faster but more trustworthy: the CEO’s Monday report and the month-end report both calculate “actual cost” with the same formula, so the numbers can be compared."
+      },
+      {
+        "type": "h2",
+        "text": "Designing the schedule: who gets what, and when"
+      },
+      {
+        "type": "p",
+        "text": "A common mistake is to automate every existing report and send it to everyone. Inboxes fill with notifications and recipients start ignoring them. Start instead from each role’s decision rhythm."
+      },
+      {
+        "type": "h3",
+        "text": "Tie frequency to decisions"
+      },
+      {
+        "type": "p",
+        "text": "A report should arrive just before its reader needs to decide. Hypothetical example: the company progress meeting is on Monday morning, so progress and cost-versus-budget reports should land before the meeting; the weekly payment plan is approved on Friday afternoon, so the cash flow report runs on Friday morning; receivables ageing runs monthly after accounting closes the books."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "schedule-matrix",
+          "kind": "matrix",
+          "title": "Example automated report schedule by recipient",
+          "caption": "A report schedule should follow each role’s decision rhythm; for the same report, each recipient only sees the projects within their scope.",
+          "alt": "Example table of an automated report schedule: progress, cost, cash flow and receivables reports sent daily, weekly or monthly to the CEO, project directors and the chief accountant.",
+          "corner": "Report",
+          "columns": [
+            "Frequency",
+            "CEO",
+            "Project director",
+            "Chief accountant"
+          ],
+          "rows": [
+            {
+              "label": "Progress by quantity",
+              "cells": [
+                "Every Monday",
+                "✓",
+                "✓",
+                "—"
+              ]
+            },
+            {
+              "label": "Cost vs budget",
+              "cells": [
+                "Every Monday",
+                "✓",
+                "✓",
+                "✓"
+              ]
+            },
+            {
+              "label": "Cash flow plan",
+              "cells": [
+                "Every Friday",
+                "✓",
+                "—",
+                "✓"
+              ]
+            },
+            {
+              "label": "Receivables ageing",
+              "cells": [
+                "5th of each month",
+                "✓",
+                "✓",
+                "✓"
+              ]
+            },
+            {
+              "label": "Stock below minimum",
+              "cells": [
+                "7 a.m. daily",
+                "—",
+                "✓",
+                "—"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Choose the format by how it is used"
+      },
+      {
+        "type": "p",
+        "text": "People who skim on a phone should receive a PDF or a link to a summary board. People who analyse further – accounting, the commercial team – should receive Excel or CSV. For fixed-layout reports shared internally, exporting into the company’s own Excel template keeps the familiar layout."
+      },
+      {
+        "type": "h3",
+        "text": "Exception-based reporting"
+      },
+      {
+        "type": "p",
+        "text": "Not every report needs a fixed schedule. Some only matter when something is wrong: materials below minimum stock, overdue receivables, cost over budget. Combining periodic reports for the overall picture with exception alerts helps readers focus on what needs action."
+      },
+      {
+        "type": "h2",
+        "text": "Respecting recipient permissions: the rule you cannot skip"
+      },
+      {
+        "type": "p",
+        "text": "In a construction company sensitive data is everywhere: cost, gross margin per project, subcontractor rates, crew piece-rates. An automated report sent to “all project directors” can easily let the director of project A see the costs of project B. The rule should therefore be: the report runs separately for each recipient, under that person’s own permissions."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Project scope: each person only sees the projects they are a member of or responsible for.",
+          "Field sensitivity: columns such as cost and gross margin are shown only to people allowed to see them.",
+          "Links instead of attachments: the email carries a link and the recipient must sign in, so when someone leaves or loses access, old reports no longer open.",
+          "Logging: record which report ran, for whom and when – so it can be checked later."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "Automating report delivery is only safe when access travels with the recipient, not with the file."
+      },
+      {
+        "type": "h2",
+        "text": "Steps to roll out automated reporting"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Inventory current reports: list the reports prepared by hand, who prepares and reads them, and which decision they serve; drop those nobody uses.",
+          "Standardise measure definitions: agree how “actual cost”, “verified quantity” and “overdue receivable” are calculated before automating.",
+          "Check permissions: review each recipient’s role and data scope in the system, because the schedule will rely on exactly these permissions.",
+          "Start with the 3–5 most important reports and run them in parallel with the manual versions for a few periods to reconcile.",
+          "Gather feedback: which reports are opened and which are ignored; adjust frequency and recipients.",
+          "Assign an owner: each schedule has someone responsible when definitions or recipients change."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Common mistakes"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Automating dirty data: if quantities and costs are entered late or wrong, automation just sends wrong numbers faster.",
+          "Sending too much: ten reports a week to one director means none is read carefully.",
+          "No cut-off time: the report runs at 7 a.m. but site data is usually entered at 9 a.m. – agree on an entry deadline.",
+          "Forgetting to update recipients when staff move, so people who changed projects keep receiving old reports."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports automated reports"
+      },
+      {
+        "type": "p",
+        "text": "In ConBase Construction ERP, Report Studio lets you build reports on a semantic data layer with consistent measure definitions, then schedule and distribute them. When a schedule runs, each recipient gets the report under their own permissions; the email carries only a link, and the recipient signs in to view it. Reports can be exported to Excel, PDF, CSV or the company’s own Excel template. Email delivery depends on the company’s mail server (SMTP) configuration."
+      },
+      {
+        "type": "p",
+        "text": "Role-based permissions and project data scope are checked on the server, and an audit log records changes. The system does not replace clean input data – report quality still depends on timely entry. The ERP interface is currently in Vietnamese. If you would like to see report schedules running on sample data, you can request a demo from the ConBase team."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Can automated reports replace the person who prepares them?",
+        "a": "They replace the copying and compiling, not the analysis. The preparer gains time to explain causes and propose actions."
+      },
+      {
+        "q": "Should automated reports be sent as attachments?",
+        "a": "For sensitive data such as cost or gross margin, send a link that requires sign-in rather than an attachment. That way access is still controlled after sending."
+      },
+      {
+        "q": "Which reports should be automated first?",
+        "a": "Start with the 3–5 reports used in recurring meetings, such as progress, cost versus budget and cash flow. Run them alongside the manual versions for a few periods to reconcile."
+      },
+      {
+        "q": "How do you avoid overloading recipients?",
+        "a": "Tie each report to a specific decision, send it only to the people who make that decision, and use exception alerts for unusual situations instead of long daily reports."
+      }
+    ]
+  }
+}

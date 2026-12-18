@@ -1,0 +1,465 @@
+{
+  "key": "commercial-vs-construction-boq",
+  "published": "2026-12-18",
+  "cover": "estimateBoq",
+  "modules": [
+    "estimation",
+    "project",
+    "cost"
+  ],
+  "related": [
+    "wbs-guide",
+    "internal-construction-estimate",
+    "project-profitability"
+  ],
+  "vi": {
+    "slug": "anh-xa-boq-thuong-mai-thi-cong",
+    "title": "BOQ thi công: ánh xạ BOQ hợp đồng sang WBS thi công để biết lãi lỗ",
+    "description": "BOQ thi công khác BOQ hợp đồng thế nào, các kiểu ánh xạ một – nhiều, gộp, dòng biện pháp, và cách nối doanh thu với chi phí theo hạng mục để thấy lãi lỗ sớm.",
+    "category": "Dự toán xây dựng",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "BOQ thi công là bảng khối lượng được tổ chức theo cách công trường thực sự thi công – theo khu vực, giai đoạn, gói việc giao cho tổ đội và thầu phụ. Trong khi đó, BOQ hợp đồng (BOQ thương mại) được tổ chức theo cấu trúc chủ đầu tư yêu cầu để nghiệm thu, thanh toán. Hai bảng này hiếm khi trùng nhau, và nếu không có sự liên kết rõ ràng giữa chúng, doanh nghiệp sẽ không trả lời được câu hỏi đơn giản: hạng mục này đang lãi hay lỗ?"
+      },
+      {
+        "type": "p",
+        "text": "Bài viết giải thích vì sao cần hai BOQ, các kiểu ánh xạ thường gặp, cách xử lý những dòng không có đối ứng, và cách dùng ánh xạ để so sánh doanh thu với chi phí, nghiệm thu với tiến độ nội bộ."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao một BOQ không đủ cho cả thương mại và thi công"
+      },
+      {
+        "type": "p",
+        "text": "BOQ hợp đồng phục vụ quan hệ với chủ đầu tư: mỗi dòng có đơn giá hợp đồng, được nghiệm thu và thanh toán theo đợt. Cấu trúc của nó thường theo loại công việc của toàn công trình – “Bê tông cột M350”, “Cốt thép D>18” – và đơn giá có thể đã gộp nhiều thành phần, ví dụ đơn giá bê tông bao gồm cả ván khuôn."
+      },
+      {
+        "type": "p",
+        "text": "Công trường lại cần quản lý theo cách làm việc: phần móng, tầng 1–5, tầng 6–10; ván khuôn giao cho một tổ, bê tông cho một nhà cung cấp, cốt thép cho thầu phụ khác. Chi phí phát sinh theo gói việc và theo WBS, không theo dòng hợp đồng. Nếu ép công trường dùng BOQ hợp đồng, chi phí sẽ bị phân bổ gượng ép; nếu chỉ dùng BOQ thi công, doanh thu không gắn được vào đâu."
+      },
+      {
+        "type": "p",
+        "text": "Giải pháp là giữ cả hai và lập bảng ánh xạ: mỗi dòng BOQ hợp đồng được liên kết với một hoặc nhiều dòng BOQ thi công hoặc nút WBS, kèm tỷ lệ phân chia khi cần."
+      },
+      {
+        "type": "h2",
+        "text": "Các kiểu ánh xạ thường gặp"
+      },
+      {
+        "type": "p",
+        "text": "Phần lớn các trường hợp rơi vào năm kiểu dưới đây. Nhận diện đúng kiểu giúp quyết định cách chia doanh thu và cách đo tiến độ cho từng dòng."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "mapping-types",
+          "kind": "matrix",
+          "title": "Năm kiểu ánh xạ BOQ hợp đồng sang BOQ thi công",
+          "caption": "Mỗi kiểu ánh xạ cần một quy tắc chia doanh thu riêng; dòng biện pháp không có doanh thu nhưng vẫn phải gánh chi phí.",
+          "alt": "Bảng các kiểu ánh xạ BOQ thi công với BOQ hợp đồng: một – một, một – nhiều, nhiều – một, dòng thi công không có đối ứng hợp đồng và dòng tạm tính, kèm ví dụ và cách chia doanh thu.",
+          "corner": "Kiểu ánh xạ",
+          "columns": [
+            "Ví dụ",
+            "Chia doanh thu"
+          ],
+          "rows": [
+            {
+              "label": "Một – một",
+              "cells": [
+                "Sơn tường ngoài nhà",
+                "Giữ nguyên"
+              ]
+            },
+            {
+              "label": "Một – nhiều",
+              "cells": [
+                "Bê tông cột → theo tầng",
+                "Theo khối lượng từng tầng"
+              ]
+            },
+            {
+              "label": "Nhiều – một",
+              "cells": [
+                "Nhiều loại thép → 1 gói",
+                "Cộng dồn các dòng"
+              ]
+            },
+            {
+              "label": "Không có dòng HĐ",
+              "cells": [
+                "Giàn giáo, điện thi công",
+                "Không có, gánh chi phí"
+              ]
+            },
+            {
+              "label": "Dòng tạm tính",
+              "cells": [
+                "Thiết bị chưa chốt",
+                "Theo giá trị được duyệt"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Một – nhiều: tách dòng hợp đồng"
+      },
+      {
+        "type": "p",
+        "text": "Đây là kiểu phổ biến nhất. Ví dụ giả định: dòng hợp đồng “Bê tông cột M350 – 600 m³” được thi công qua ba nút WBS tầng 1–5, tầng 6–10 và tầng mái. Doanh thu của dòng được chia theo khối lượng thiết kế của từng tầng. Khi chủ đầu tư nghiệm thu bê tông cột tầng 1–5, doanh thu tương ứng ghi vào đúng nút WBS đó và so được với chi phí đã phát sinh ở cùng nút."
+      },
+      {
+        "type": "h3",
+        "text": "Đơn giá gộp: tách thành phần"
+      },
+      {
+        "type": "p",
+        "text": "Khi đơn giá hợp đồng gộp nhiều thành phần – bê tông gồm ván khuôn, hoặc lắp đặt gồm cả vật tư – còn công trường tách thành nhiều gói thầu phụ, cần quyết định tỷ lệ phân chia doanh thu cho từng gói. Tỷ lệ hợp lý nhất thường lấy từ dự toán thi công nội bộ: nếu chi phí ván khuôn chiếm khoảng một phần năm chi phí trực tiếp của dòng, có thể phân bổ doanh thu theo cùng tỷ lệ. Điều quan trọng là tỷ lệ được ghi rõ, thống nhất và không thay đổi tùy tiện."
+      },
+      {
+        "type": "h3",
+        "text": "Dòng không có đối ứng hợp đồng"
+      },
+      {
+        "type": "p",
+        "text": "Giàn giáo bao che, đường tạm, điện nước thi công, lán trại thường không có dòng riêng trong BOQ hợp đồng vì đã nằm trong đơn giá hoặc chi phí chung. Trên BOQ thi công, chúng vẫn là gói việc có chi phí thật. Không nên ép chúng vào một dòng hợp đồng bất kỳ; hãy đánh dấu là dòng không có doanh thu, theo dõi chi phí riêng và phân bổ khi phân tích lãi lỗ cấp hạng mục."
+      },
+      {
+        "type": "h2",
+        "text": "Dùng ánh xạ để thấy lãi lỗ theo hạng mục"
+      },
+      {
+        "type": "p",
+        "text": "Khi ánh xạ đã có, mỗi hạng mục hoặc nút WBS có hai cột số liệu song song: doanh thu theo giá hợp đồng và chi phí thi công dự kiến hoặc thực tế. Ví dụ giả định: phần thân có giá hợp đồng 18 tỷ đồng và chi phí thi công dự kiến 16,2 tỷ; phần hoàn thiện có giá hợp đồng 9,5 tỷ nhưng chi phí dự kiến 9,9 tỷ vì đơn giá dự thầu thấp cho vật liệu hoàn thiện."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "margin-by-section",
+          "kind": "bars",
+          "title": "Giá hợp đồng và chi phí thi công theo hạng mục",
+          "caption": "Tổng công trình vẫn lãi, nhưng ánh xạ cho thấy phần hoàn thiện lỗ 400 triệu – cần xử lý ngay khi mua vật liệu hoàn thiện.",
+          "alt": "Biểu đồ cột ví dụ giả định ánh xạ BOQ thi công: phần thân giá hợp đồng 18 tỷ, chi phí 16,2 tỷ; phần hoàn thiện giá hợp đồng 9,5 tỷ nhưng chi phí dự kiến 9,9 tỷ.",
+          "note": "Ví dụ giả định",
+          "unit": "tỷ đ",
+          "items": [
+            {
+              "label": "Phần thân – giá HĐ",
+              "value": 18,
+              "tone": "muted"
+            },
+            {
+              "label": "Phần thân – chi phí",
+              "value": 16.2
+            },
+            {
+              "label": "Hoàn thiện – giá HĐ",
+              "value": 9.5,
+              "tone": "muted"
+            },
+            {
+              "label": "Hoàn thiện – chi phí",
+              "value": 9.9,
+              "tone": "accent"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Nhìn tổng công trình, lãi gộp vẫn dương nên mọi thứ có vẻ ổn. Nhưng ánh xạ cho thấy phần hoàn thiện đang lỗ khoảng 400 triệu đồng ngay từ kế hoạch. Biết sớm, ban chỉ huy có thể tìm vật liệu tương đương được chấp thuận, đàm phán lại với nhà cung cấp, hoặc chuẩn bị hồ sơ đề xuất thay đổi với chủ đầu tư nếu có căn cứ."
+      },
+      {
+        "type": "quote",
+        "text": "Không có ánh xạ, doanh thu nằm ở hợp đồng còn chi phí nằm ở công trường – và lãi lỗ chỉ lộ ra khi quyết toán."
+      },
+      {
+        "type": "h2",
+        "text": "Ánh xạ còn giúp gì khác"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Đối chiếu nghiệm thu với tiến độ nội bộ: khối lượng đã hoàn thành theo WBS nhưng chưa được nghiệm thu với chủ đầu tư cho thấy doanh thu đang bị “treo”.",
+          "Đánh giá tác động phát sinh: khi một dòng hợp đồng thay đổi khối lượng, biết ngay những gói thi công nào bị ảnh hưởng.",
+          "Lập hồ sơ thanh toán: từ khối lượng thi công đã xác nhận suy ra khối lượng có thể trình nghiệm thu theo cấu trúc hợp đồng.",
+          "Quyết toán: chuẩn bị số liệu đối chiếu theo đúng cấu trúc chủ đầu tư yêu cầu mà không phải tổng hợp lại từ đầu."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Các bước thiết lập ánh xạ"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Chốt BOQ hợp đồng sau khi ký, giữ nguyên cấu trúc và đơn giá của chủ đầu tư.",
+          "Lập dự toán thi công nội bộ theo WBS thi công, có biện pháp và gói thầu phụ dự kiến.",
+          "Liên kết từng dòng hợp đồng với dòng thi công hoặc nút WBS, ghi tỷ lệ chia khi là một – nhiều hoặc đơn giá gộp.",
+          "Đánh dấu các dòng thi công không có doanh thu.",
+          "Kiểm tra tổng: doanh thu phân bổ phải bằng giá trị hợp đồng, không thừa không thiếu.",
+          "Cập nhật ánh xạ khi có phụ lục, phát sinh – có người duyệt và lưu lịch sử."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ liên kết BOQ hợp đồng và thi công như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP có chức năng liên kết BOQ thương mại với BOQ thi công trong từng dự án. Các dòng dự toán có thể gắn với nút WBS và mã chi phí, WBS có thể tạo từ BOQ, và hệ thống có thể lập dự toán nội bộ từ hợp đồng với lãi kế hoạch – lưu ý phần so sánh này hiện chỉ tính trên chi phí trực tiếp. Ngân sách có thể lập từ dự toán, và nghiệm thu với chủ đầu tư thực hiện theo đơn giá hợp đồng."
+      },
+      {
+        "type": "p",
+        "text": "Với dữ liệu đó, báo cáo lợi nhuận dự án tách riêng số thực tế, kế hoạch và dự báo. Việc quyết định tỷ lệ chia doanh thu cho đơn giá gộp vẫn là quyết định nghiệp vụ của doanh nghiệp. Nếu muốn xem cách ánh xạ trên một dự án mẫu, bạn có thể đăng ký buổi demo với đội ngũ ConBase."
+      }
+    ],
+    "faq": [
+      {
+        "q": "BOQ thi công khác BOQ hợp đồng thế nào?",
+        "a": "BOQ hợp đồng theo cấu trúc và đơn giá chủ đầu tư dùng để nghiệm thu, thanh toán. BOQ thi công theo cách công trường thi công – khu vực, giai đoạn, gói việc – dùng để quản lý chi phí và tiến độ."
+      },
+      {
+        "q": "Có nhất thiết phải có hai BOQ không?",
+        "a": "Với công trình nhỏ, cấu trúc đơn giản, có thể dùng chung một BOQ. Khi công trình chia nhiều gói thầu phụ hoặc đơn giá hợp đồng gộp nhiều thành phần, nên tách hai BOQ và ánh xạ."
+      },
+      {
+        "q": "Dòng biện pháp thi công không có trong hợp đồng thì xử lý sao?",
+        "a": "Đánh dấu là dòng không có doanh thu, theo dõi chi phí riêng và phân bổ khi phân tích lãi lỗ theo hạng mục, thay vì ép vào một dòng hợp đồng bất kỳ."
+      },
+      {
+        "q": "Chia doanh thu cho đơn giá gộp theo tỷ lệ nào?",
+        "a": "Thường dùng tỷ lệ chi phí trực tiếp của các thành phần trong dự toán thi công nội bộ. Tỷ lệ cần được ghi rõ, thống nhất và chỉ thay đổi khi có lý do được duyệt."
+      }
+    ]
+  },
+  "en": {
+    "slug": "commercial-to-construction-boq-mapping",
+    "title": "Construction BOQ: mapping the contract BOQ to the site WBS for margin",
+    "description": "How a construction BOQ differs from the contract BOQ, the common mapping types, temporary works lines, and linking revenue to cost by section to spot losses.",
+    "category": "Construction estimating",
+    "author": "ConBase team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "A construction BOQ is a bill of quantities organised the way the site actually builds – by zone, stage and the work packages given to crews and subcontractors. The contract (commercial) BOQ, by contrast, follows the structure the client requires for measurement and payment. The two rarely match, and without a clear link between them the contractor cannot answer a simple question: is this section making or losing money?"
+      },
+      {
+        "type": "p",
+        "text": "This article explains why two BOQs are needed, the common mapping types, how to handle lines with no counterpart, and how to use the mapping to compare revenue with cost and certified work with internal progress."
+      },
+      {
+        "type": "h2",
+        "text": "Why one BOQ cannot serve both commercial and site needs"
+      },
+      {
+        "type": "p",
+        "text": "The contract BOQ serves the relationship with the client: each line has a contract rate and is measured and paid in instalments. It is usually organised by type of work across the whole building – “Column concrete C35”, “Rebar D>18” – and a rate may bundle several components, for example concrete including formwork."
+      },
+      {
+        "type": "p",
+        "text": "The site, however, manages by how the work is done: foundations, floors 1–5, floors 6–10; formwork to one crew, concrete from one supplier, rebar to another subcontractor. Costs arise by work package and WBS node, not by contract line. Force the site to use the contract BOQ and costs are allocated artificially; use only the construction BOQ and revenue has nowhere to attach."
+      },
+      {
+        "type": "p",
+        "text": "The solution is to keep both and maintain a mapping: each contract BOQ line is linked to one or more construction BOQ lines or WBS nodes, with split ratios where needed."
+      },
+      {
+        "type": "h2",
+        "text": "Common mapping types"
+      },
+      {
+        "type": "p",
+        "text": "Most cases fall into the five types below. Identifying the type correctly tells you how to split revenue and how to measure progress for each line."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "mapping-types",
+          "kind": "matrix",
+          "title": "Five ways to map the contract BOQ to the site BOQ",
+          "caption": "Each mapping type needs its own revenue split rule; temporary works lines carry cost but no revenue.",
+          "alt": "Table of construction BOQ mapping types against the contract BOQ: one-to-one, one-to-many, many-to-one, site lines with no contract line, and provisional sums, with examples and how revenue is split.",
+          "corner": "Mapping type",
+          "columns": [
+            "Example",
+            "Revenue split"
+          ],
+          "rows": [
+            {
+              "label": "One-to-one",
+              "cells": [
+                "External wall painting",
+                "Unchanged"
+              ]
+            },
+            {
+              "label": "One-to-many",
+              "cells": [
+                "Column concrete → by floor",
+                "By quantity per floor"
+              ]
+            },
+            {
+              "label": "Many-to-one",
+              "cells": [
+                "Several rebar lines → 1 pack",
+                "Sum of the lines"
+              ]
+            },
+            {
+              "label": "No contract line",
+              "cells": [
+                "Scaffolding, site power",
+                "None, carries cost"
+              ]
+            },
+            {
+              "label": "Provisional sum",
+              "cells": [
+                "Equipment not yet fixed",
+                "By approved value"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "One-to-many: splitting a contract line"
+      },
+      {
+        "type": "p",
+        "text": "This is the most common type. Hypothetical example: the contract line “Column concrete C35 – 600 m³” is built through three WBS nodes: floors 1–5, floors 6–10 and the roof. The line’s revenue is split by the design quantity of each floor. When the client certifies column concrete for floors 1–5, the matching revenue lands on that WBS node and can be compared with the cost incurred on the same node."
+      },
+      {
+        "type": "h3",
+        "text": "Bundled rates: splitting components"
+      },
+      {
+        "type": "p",
+        "text": "When a contract rate bundles several components – concrete including formwork, or installation including materials – and the site splits them into several subcontract packages, you need to decide the revenue share of each package. The most defensible ratio usually comes from the internal construction estimate: if formwork is about one fifth of the line’s direct cost, revenue can be allocated in the same proportion. What matters is that the ratio is documented, agreed and not changed at will."
+      },
+      {
+        "type": "h3",
+        "text": "Lines with no contract counterpart"
+      },
+      {
+        "type": "p",
+        "text": "Scaffolding and enclosure, temporary roads, site power and water, and site facilities often have no separate contract line because they are included in rates or overheads. In the construction BOQ they are still work packages with real costs. Do not force them onto an arbitrary contract line; mark them as non-revenue lines, track their cost separately and allocate them when analysing margin by section."
+      },
+      {
+        "type": "h2",
+        "text": "Using the mapping to see margin by section"
+      },
+      {
+        "type": "p",
+        "text": "Once the mapping exists, each section or WBS node has two parallel figures: revenue at contract rates and expected or actual construction cost. Hypothetical example: the superstructure has a contract value of 18 billion VND and an expected construction cost of 16.2 billion; finishes have a contract value of 9.5 billion but an expected cost of 9.9 billion because finishing materials were priced low at tender."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "margin-by-section",
+          "kind": "bars",
+          "title": "Contract value vs construction cost by section",
+          "caption": "The project still makes a margin overall, but the mapping shows finishes losing 400 million – to be tackled before finishing materials are bought.",
+          "alt": "Hypothetical bar chart from a construction BOQ mapping: superstructure contract value 18 billion and cost 16.2 billion; finishes contract value 9.5 billion but expected cost 9.9 billion.",
+          "note": "Hypothetical example",
+          "unit": "billion VND",
+          "items": [
+            {
+              "label": "Structure – contract",
+              "value": 18,
+              "tone": "muted"
+            },
+            {
+              "label": "Structure – cost",
+              "value": 16.2
+            },
+            {
+              "label": "Finishes – contract",
+              "value": 9.5,
+              "tone": "muted"
+            },
+            {
+              "label": "Finishes – cost",
+              "value": 9.9,
+              "tone": "accent"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "At project level the gross margin is still positive, so everything looks fine. But the mapping shows finishes losing about 400 million VND from the plan. Knowing early, the site team can look for approved equivalent materials, renegotiate with suppliers, or prepare a change proposal to the client where there are grounds."
+      },
+      {
+        "type": "quote",
+        "text": "Without a mapping, revenue lives in the contract and cost lives on site – and the margin only shows up at final account."
+      },
+      {
+        "type": "h2",
+        "text": "What else the mapping helps with"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Reconciling certification with internal progress: work complete on the WBS but not yet certified by the client shows revenue that is “stuck”.",
+          "Assessing variations: when a contract line changes quantity, you immediately know which site packages are affected.",
+          "Preparing payment claims: from verified site quantities you can derive what can be submitted in the contract structure.",
+          "Final account: reconciliation data is ready in the structure the client requires, without rebuilding it from scratch."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Steps to set up the mapping"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Freeze the contract BOQ after signing, keeping the client’s structure and rates.",
+          "Prepare the internal construction estimate by site WBS, including methods and planned subcontract packages.",
+          "Link each contract line to construction lines or WBS nodes, recording split ratios for one-to-many and bundled rates.",
+          "Mark construction lines that carry no revenue.",
+          "Check totals: allocated revenue must equal the contract value, no more and no less.",
+          "Update the mapping for appendices and variations – with approval and history."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports contract-to-construction BOQ mapping"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP links the commercial BOQ with the construction BOQ within each project. Estimate lines can be linked to WBS nodes and cost codes, the WBS can be generated from a BOQ, and the system can build an internal estimate from the contract with a planned margin – note that this comparison currently covers direct cost only. Budgets can be created from the estimate, and client acceptance is measured at contract rates."
+      },
+      {
+        "type": "p",
+        "text": "With that data, the project profitability report keeps actual, plan and forecast figures separate. Choosing the revenue split for bundled rates remains a business decision for the company. To see the mapping on a sample project, you can request a demo from the ConBase team."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How does a construction BOQ differ from the contract BOQ?",
+        "a": "The contract BOQ follows the client’s structure and rates for measurement and payment. The construction BOQ follows how the site builds – zones, stages, work packages – for cost and progress control."
+      },
+      {
+        "q": "Do we always need two BOQs?",
+        "a": "For small, simple projects one BOQ may be enough. When the work is split into many subcontract packages or contract rates bundle several components, separate the two and map them."
+      },
+      {
+        "q": "How should temporary works with no contract line be handled?",
+        "a": "Mark them as non-revenue lines, track their cost separately and allocate it when analysing margin by section, instead of forcing them onto an arbitrary contract line."
+      },
+      {
+        "q": "What ratio should be used to split a bundled rate?",
+        "a": "Usually the direct cost shares of the components in the internal construction estimate. The ratio should be documented, agreed and only changed with an approved reason."
+      }
+    ]
+  }
+}

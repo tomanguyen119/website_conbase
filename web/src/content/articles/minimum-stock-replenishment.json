@@ -1,0 +1,422 @@
+{
+  "key": "minimum-stock-replenishment",
+  "published": "2026-12-18",
+  "cover": "warehouses",
+  "modules": [
+    "materials",
+    "procurement"
+  ],
+  "related": [
+    "site-warehouse-management",
+    "procurement-planning",
+    "ai-procurement-proposals"
+  ],
+  "vi": {
+    "slug": "ton-kho-toi-thieu-vat-tu",
+    "title": "Tồn kho tối thiểu vật tư công trình: điểm đặt hàng lại và tồn an toàn",
+    "description": "Cách tính tồn kho tối thiểu và điểm đặt hàng lại cho vật tư công trình, chọn vật tư cần đặt ngưỡng, điều chỉnh theo giai đoạn để kho không thiếu, không thừa.",
+    "category": "Quản lý mua hàng",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "Tồn kho tối thiểu là mức tồn mà kho công trình không nên xuống thấp hơn nếu không muốn thi công bị gián đoạn vì thiếu vật tư. Ở nhiều công trường, mức này chỉ nằm trong đầu chỉ huy trưởng: khi tổ đội báo “sắp hết xi măng”, cả ban chỉ huy mới gọi điện đặt hàng gấp, chấp nhận giá cao và vẫn có thể phải dừng máy trộn nửa ngày chờ xe."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này đi sâu vào cách tính tồn kho tối thiểu và điểm đặt hàng lại cho vật tư công trình, cách chọn vật tư nào cần đặt ngưỡng, cách điều chỉnh ngưỡng theo giai đoạn thi công và những sai lầm thường gặp khiến kho vừa thiếu vừa thừa."
+      },
+      {
+        "type": "h2",
+        "text": "Tồn kho tối thiểu, tồn an toàn và điểm đặt hàng lại"
+      },
+      {
+        "type": "p",
+        "text": "Ba khái niệm này thường bị dùng lẫn lộn, nên cần thống nhất trước khi đặt ngưỡng trong hệ thống:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Tồn an toàn: lượng dự phòng để đỡ rủi ro giao hàng trễ hoặc tiêu hao tăng đột biến. Trong điều kiện bình thường, kho không nên dùng đến phần này.",
+          "Điểm đặt hàng lại: mức tồn mà khi chạm tới thì phải phát hành yêu cầu mua, bằng lượng tiêu hao trong thời gian chờ hàng cộng với tồn an toàn.",
+          "Tồn tối đa: mức trần do sức chứa của kho, hạn sử dụng của vật tư hoặc giới hạn vốn quyết định."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Trong thực tế, nhiều doanh nghiệp dùng chữ “tồn kho tối thiểu” để chỉ chính điểm đặt hàng lại – tức là ngưỡng kích hoạt mua hàng. Điều đó không sai, miễn là cả công trường, phòng mua hàng và kế toán hiểu giống nhau con số đó dùng để làm gì."
+      },
+      {
+        "type": "h2",
+        "text": "Cách tính điểm đặt hàng lại cho vật tư công trình"
+      },
+      {
+        "type": "p",
+        "text": "Công thức cơ bản: điểm đặt hàng lại = tiêu hao bình quân mỗi ngày × thời gian chờ hàng (ngày) + tồn an toàn. Ví dụ giả định: kho công trình dùng xi măng bao 50 kg, tiêu hao bình quân 120 bao/ngày trong giai đoạn xây tô. Nhà cung cấp giao sau 3 ngày kể từ khi nhận đơn. Công trường muốn giữ tồn an toàn tương đương 2 ngày tiêu hao, tức 240 bao. Điểm đặt hàng lại là 120 × 3 + 240 = 600 bao."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "reorder-point",
+          "kind": "bars",
+          "title": "Điểm đặt hàng lại xi măng tại kho công trình",
+          "caption": "Tiêu hao 120 bao/ngày, chờ hàng 3 ngày, tồn an toàn 2 ngày: điểm đặt hàng lại 600 bao. Tồn hiện tại 520 bao nên phải đặt ngay hôm nay.",
+          "alt": "Biểu đồ cột ví dụ giả định về tồn kho tối thiểu xi măng: tồn an toàn 240 bao, tiêu hao trong thời gian chờ hàng 360 bao, điểm đặt hàng lại 600 bao, tồn hiện tại 520 bao thấp hơn điểm đặt hàng lại.",
+          "note": "Ví dụ giả định",
+          "unit": "bao 50 kg",
+          "items": [
+            {
+              "label": "Tồn an toàn (2 ngày)",
+              "value": 240,
+              "tone": "muted"
+            },
+            {
+              "label": "Tiêu hao 3 ngày chờ",
+              "value": 360
+            },
+            {
+              "label": "Điểm đặt hàng lại",
+              "value": 600,
+              "tone": "accent"
+            },
+            {
+              "label": "Tồn hiện tại",
+              "value": 520
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Nếu cuối ngày tồn kho còn 520 bao, yêu cầu mua phải được phát hành ngay. Lượng đặt mỗi lần thì phụ thuộc vào tải trọng xe, điều kiện giá của nhà cung cấp và sức chứa kho: nếu kho chỉ chứa an toàn khoảng 1.500 bao vì sợ ẩm, mỗi lần đặt không nên vượt quá 1.500 trừ đi lượng còn lại khi hàng về."
+      },
+      {
+        "type": "h3",
+        "text": "Các thông số lấy từ đâu"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Tiêu hao bình quân: từ dữ liệu xuất kho cho công trình theo tuần gần nhất, hoặc từ khối lượng kế hoạch và định mức trong dự toán thi công khi giai đoạn mới bắt đầu.",
+          "Thời gian chờ hàng: tính từ lúc lập phiếu yêu cầu đến lúc hàng về kho, gồm cả thời gian duyệt và chào giá, không chỉ thời gian giao của nhà cung cấp.",
+          "Tồn an toàn: dựa trên độ tin cậy của nhà cung cấp, quãng đường vận chuyển, mùa mưa, quy định hạn chế giờ xe tải vào nội đô."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "Thời gian chờ hàng thật sự bắt đầu từ lúc lập phiếu yêu cầu, không phải từ lúc nhà cung cấp nhận đơn."
+      },
+      {
+        "type": "h2",
+        "text": "Vật tư nào cần đặt tồn kho tối thiểu"
+      },
+      {
+        "type": "p",
+        "text": "Không phải vật tư nào cũng cần ngưỡng tồn. Đặt ngưỡng cho mọi mã chỉ tạo ra hàng trăm cảnh báo không ai đọc. Nên ưu tiên:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Vật tư tiêu hao đều, dùng hằng ngày: xi măng, cát, gạch, que hàn, dây buộc, đinh, vật tư phụ.",
+          "Vật tư mà thiếu hụt làm dừng cả dây chuyền: phụ gia, ống và phụ kiện cho công tác đang thi công dở.",
+          "Vật tư an toàn và bảo hộ lao động: mũ, găng, dây an toàn, lưới che chắn."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Ngược lại, vật tư đặt theo lô lớn gắn với từng đợt thi công như thép kết cấu, bê tông thương phẩm, thiết bị nên được quản lý theo kế hoạch mua hàng bám tiến độ, không theo ngưỡng tồn. Bê tông thương phẩm thậm chí không có tồn kho."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "reactive-vs-planned",
+          "kind": "compare",
+          "title": "Đặt hàng khi gần hết và đặt theo điểm đặt hàng lại",
+          "caption": "Điểm đặt hàng lại biến quyết định mua từ phản xạ của chỉ huy trưởng thành một ngưỡng được tính trước, kiểm tra được.",
+          "alt": "So sánh hai cách quản lý tồn kho tối thiểu vật tư công trình: đặt hàng khi thấy gần hết dẫn đến mua gấp, giá cao, dừng thi công; đặt theo điểm đặt hàng lại có ngưỡng tính trước, đủ thời gian chào giá và giao hàng.",
+          "left": {
+            "title": "Đặt khi thấy gần hết",
+            "items": [
+              "Phát hiện thiếu khi tổ đội báo hết",
+              "Mua gấp, ít lựa chọn, giá cao",
+              "Dễ dừng thi công chờ vật tư",
+              "Mỗi chỉ huy trưởng một kinh nghiệm"
+            ]
+          },
+          "right": {
+            "title": "Đặt theo điểm đặt hàng lại",
+            "items": [
+              "Ngưỡng tính từ tiêu hao và thời gian chờ",
+              "Đủ thời gian kiểm tra tồn, chào giá",
+              "Tồn an toàn đỡ rủi ro giao trễ",
+              "Ngưỡng xem xét lại theo giai đoạn"
+            ]
+          }
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Điều chỉnh ngưỡng theo giai đoạn thi công"
+      },
+      {
+        "type": "p",
+        "text": "Tiêu hao vật tư trên công trường thay đổi mạnh theo giai đoạn: phần móng dùng nhiều thép, bê tông; phần hoàn thiện dùng nhiều gạch ốp, keo, sơn. Một ngưỡng đặt từ đầu dự án và để nguyên đến cuối sẽ vừa gây thiếu ở giai đoạn cao điểm, vừa gây tồn đọng ở giai đoạn sau. Nguyên tắc nên áp dụng:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Rà soát ngưỡng khi chuyển giai đoạn chính, hoặc định kỳ hằng tháng cùng với kế hoạch tháng của công trường.",
+          "Hạ ngưỡng về 0 cho những vật tư mà phần việc liên quan sắp kết thúc, để không mua thêm hàng sẽ tồn lại.",
+          "Trước khi đóng công trình, chuyển vật tư dư về kho tổng hoặc sang công trình khác thay vì để tồn tại chỗ."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Kho tổng và kho công trình: đặt ngưỡng ở đâu"
+      },
+      {
+        "type": "p",
+        "text": "Với doanh nghiệp có kho tổng, ngưỡng có thể đặt ở hai tầng. Kho công trình giữ ngưỡng thấp, đủ cho vài ngày thi công, và khi chạm ngưỡng thì ưu tiên yêu cầu chuyển kho từ kho tổng. Kho tổng giữ ngưỡng cho các vật tư dùng chung nhiều công trình và là nơi phát sinh đơn mua với nhà cung cấp. Cách này giảm tổng lượng tồn của toàn công ty, nhưng chỉ hiệu quả khi thời gian chuyển từ kho tổng đến công trình ngắn hơn đáng kể so với mua mới."
+      },
+      {
+        "type": "p",
+        "text": "Dù đặt ở đâu, ngưỡng chỉ có tác dụng khi số tồn trên hệ thống đúng với thực tế. Phiếu xuất kho chậm vài ngày, kiểm kê không định kỳ sẽ khiến điểm đặt hàng lại bị vượt qua mà không ai biết."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ tồn kho tối thiểu như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trong ConBase Construction ERP, doanh nghiệp có thể khai báo mức tồn tối thiểu theo từng kho, cả kho tổng và kho công trình. Khi lập phiếu yêu cầu vật tư, hệ thống kiểm tra tồn kho so với các kho để người mua cân nhắc chuyển kho trước khi mua mới. Số tồn được cập nhật từ các chứng từ nhập, xuất, chuyển, điều chỉnh, có thẻ kho, báo cáo nhập – xuất – tồn và chức năng kiểm kê để giữ số liệu đúng. Việc tính điểm đặt hàng lại theo công thức trên vẫn do doanh nghiệp thực hiện và khai báo làm mức tồn tối thiểu."
+      },
+      {
+        "type": "p",
+        "text": "ConBase có một agent AI thí điểm cho mua hàng: khi tồn dưới mức tối thiểu, agent đề xuất phiếu yêu cầu mua ở dạng nháp. Chức năng này cần doanh nghiệp tự cấu hình khóa API của nhà cung cấp AI, và mọi đề xuất phải được người có thẩm quyền xác nhận trước khi trở thành phiếu yêu cầu thật. Doanh nghiệp có thể đăng ký demo để xem trên dữ liệu mẫu."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Tồn kho tối thiểu được tính như thế nào?",
+        "a": "Cách phổ biến là tính điểm đặt hàng lại: tiêu hao bình quân mỗi ngày nhân với thời gian chờ hàng, cộng thêm tồn an toàn. Khi tồn chạm mức này thì phát hành yêu cầu mua."
+      },
+      {
+        "q": "Thời gian chờ hàng nên tính từ lúc nào?",
+        "a": "Từ lúc lập phiếu yêu cầu vật tư đến khi hàng về kho, gồm cả thời gian phê duyệt và chào giá, không chỉ thời gian giao của nhà cung cấp."
+      },
+      {
+        "q": "Vật tư nào không nên quản lý bằng tồn kho tối thiểu?",
+        "a": "Vật tư mua theo lô lớn gắn với từng đợt thi công như thép kết cấu, bê tông thương phẩm hay thiết bị nên quản lý theo kế hoạch mua hàng bám tiến độ."
+      },
+      {
+        "q": "Bao lâu nên xem lại ngưỡng tồn kho một lần?",
+        "a": "Nên rà soát khi chuyển giai đoạn thi công chính hoặc hằng tháng cùng kế hoạch tháng, và hạ ngưỡng về 0 cho vật tư mà phần việc liên quan sắp kết thúc."
+      }
+    ]
+  },
+  "en": {
+    "slug": "minimum-stock-and-replenishment",
+    "title": "Minimum stock for site materials: reorder points and safety stock",
+    "description": "How to calculate minimum stock and reorder points for construction site materials, choose which items need them and adjust them by phase to avoid shortages.",
+    "category": "Procurement",
+    "author": "ConBase team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "Minimum stock is the level below which a site store should not fall if works are not to be interrupted by a material shortage. On many sites this level exists only in the site manager’s head: when a crew reports “cement is nearly out”, the whole site team phones for an urgent order, accepts a higher price and may still idle the mixer for half a day waiting for the truck."
+      },
+      {
+        "type": "p",
+        "text": "This article goes deeper into calculating minimum stock and reorder points for site materials, choosing which materials need a threshold, adjusting thresholds by construction phase, and the common mistakes that leave a store short of some items and overstocked on others."
+      },
+      {
+        "type": "h2",
+        "text": "Minimum stock, safety stock and reorder point"
+      },
+      {
+        "type": "p",
+        "text": "These three terms are often mixed up, so agree on them before setting thresholds in any system:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Safety stock: a buffer against late deliveries or sudden spikes in usage. Under normal conditions the store should not dip into it.",
+          "Reorder point: the stock level at which a purchase request must be raised, equal to usage during the lead time plus safety stock.",
+          "Maximum stock: a ceiling set by storage space, shelf life or cash constraints."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "In practice many companies use “minimum stock” to mean the reorder point itself – the threshold that triggers buying. That is fine, as long as site, procurement and accounting all understand what the number is for."
+      },
+      {
+        "type": "h2",
+        "text": "How to calculate a reorder point for site materials"
+      },
+      {
+        "type": "p",
+        "text": "The basic formula: reorder point = average daily usage × lead time (days) + safety stock. Hypothetical example: a site store uses 50 kg bags of cement at an average of 120 bags per day during the masonry and plastering phase. The supplier delivers 3 days after receiving an order. The site wants safety stock equal to 2 days of usage, i.e. 240 bags. The reorder point is 120 × 3 + 240 = 600 bags."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "reorder-point",
+          "kind": "bars",
+          "title": "Reorder point for cement at a site store",
+          "caption": "Usage 120 bags/day, 3-day lead time, 2 days of safety stock: reorder point 600 bags. Current stock is 520 bags, so the order must go out today.",
+          "alt": "Hypothetical bar chart of minimum stock for cement: safety stock 240 bags, usage during lead time 360 bags, reorder point 600 bags, current stock 520 bags, below the reorder point.",
+          "note": "Hypothetical example",
+          "unit": "50 kg bags",
+          "items": [
+            {
+              "label": "Safety stock (2 days)",
+              "value": 240,
+              "tone": "muted"
+            },
+            {
+              "label": "Usage over 3-day lead",
+              "value": 360
+            },
+            {
+              "label": "Reorder point",
+              "value": 600,
+              "tone": "accent"
+            },
+            {
+              "label": "Current stock",
+              "value": 520
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "If stock at the end of the day is 520 bags, a purchase request must be raised immediately. The order quantity depends on truck capacity, supplier pricing and storage space: if the store can safely hold about 1,500 bags because of moisture, an order should not exceed 1,500 minus what will remain when the delivery arrives."
+      },
+      {
+        "type": "h3",
+        "text": "Where the parameters come from"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Average usage: from recent weekly issues to the project, or from planned quantities and norms in the internal construction estimate when a phase is just starting.",
+          "Lead time: from raising the purchase request to goods in the store, including approval and quotation time, not just the supplier’s delivery time.",
+          "Safety stock: based on supplier reliability, haul distance, rainy season and city restrictions on truck hours."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "The real lead time starts when the purchase request is raised, not when the supplier receives the order."
+      },
+      {
+        "type": "h2",
+        "text": "Which materials need a minimum stock level"
+      },
+      {
+        "type": "p",
+        "text": "Not every material needs a threshold. Setting one for every code just creates hundreds of alerts nobody reads. Prioritise:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Materials used steadily every day: cement, sand, bricks, welding rods, tie wire, nails, consumables.",
+          "Materials whose shortage stops a whole activity: admixtures, pipes and fittings for work in progress.",
+          "Safety and PPE items: helmets, gloves, harnesses, safety netting."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "By contrast, materials ordered in large batches tied to specific work stages – structural rebar, ready-mix concrete, equipment – should be managed through a schedule-driven procurement plan, not stock thresholds. Ready-mix concrete has no stock at all."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "reactive-vs-planned",
+          "kind": "compare",
+          "title": "Ordering when nearly out vs ordering at a reorder point",
+          "caption": "A reorder point turns the buying decision from a site manager’s reflex into a threshold that is calculated in advance and can be checked.",
+          "alt": "Comparison of two ways to manage minimum stock of site materials: ordering when nearly out leads to rush buying, high prices and stoppages; ordering at a reorder point uses a pre-calculated threshold with time to quote and deliver.",
+          "left": {
+            "title": "Order when nearly out",
+            "items": [
+              "Shortage found when a crew runs out",
+              "Rush buying, few options, higher prices",
+              "Works stop while waiting for material",
+              "Each site manager uses their own instinct"
+            ]
+          },
+          "right": {
+            "title": "Order at a reorder point",
+            "items": [
+              "Threshold from usage and lead time",
+              "Time to check stock and get quotes",
+              "Safety stock covers late deliveries",
+              "Thresholds reviewed by project phase"
+            ]
+          }
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Adjusting thresholds by construction phase"
+      },
+      {
+        "type": "p",
+        "text": "Material usage on site changes sharply by phase: foundations use a lot of rebar and concrete; finishes use tiles, adhesive and paint. A threshold set at the start of a project and never touched causes shortages at peak times and leftovers later. Useful rules:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Review thresholds at each major phase change, or monthly alongside the site’s monthly plan.",
+          "Set the threshold to zero for materials whose related work is ending, so no more stock is bought only to be left over.",
+          "Before closing a site, transfer surplus to the central store or another project rather than leaving it in place."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Central store and site stores: where to set thresholds"
+      },
+      {
+        "type": "p",
+        "text": "For companies with a central store, thresholds can work on two levels. Site stores keep low thresholds, enough for a few days of work, and when they hit the threshold the first choice is a transfer from the central store. The central store holds thresholds for materials shared by several projects and is where purchase orders to suppliers originate. This lowers total stock across the company, but only works if transfer from the central store is much faster than buying new."
+      },
+      {
+        "type": "p",
+        "text": "Wherever thresholds sit, they only work if the stock in the system matches reality. Issue notes posted days late and irregular stock counts mean the reorder point is crossed without anyone noticing."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports minimum stock"
+      },
+      {
+        "type": "p",
+        "text": "In ConBase Construction ERP, companies can set minimum stock levels per warehouse, for both central and site stores. When a purchase request is raised, the system checks stock across warehouses so the buyer can consider a transfer before buying new. Stock is updated from receipt, issue, transfer and adjustment documents, with a stock card, a receipts–issues–balance report and stock counts to keep figures accurate. Calculating the reorder point with the formula above is still done by the company and entered as the minimum level."
+      },
+      {
+        "type": "p",
+        "text": "ConBase includes a pilot AI agent for procurement: when stock falls below the minimum level, it proposes a purchase request as a draft. This requires the company to configure its own AI provider API key, and every proposal must be confirmed by an authorised person before it becomes a real purchase request. Companies can request a demo to see this on sample data."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How is minimum stock calculated?",
+        "a": "A common approach is the reorder point: average daily usage multiplied by lead time, plus safety stock. When stock reaches that level a purchase request is raised."
+      },
+      {
+        "q": "When does lead time start?",
+        "a": "From raising the purchase request to goods arriving in the store, including approval and quotation time, not only the supplier’s delivery time."
+      },
+      {
+        "q": "Which materials should not be managed by minimum stock?",
+        "a": "Materials bought in large batches for specific work stages, such as structural rebar, ready-mix concrete or equipment, are better managed through a schedule-driven procurement plan."
+      },
+      {
+        "q": "How often should stock thresholds be reviewed?",
+        "a": "At each major phase change or monthly with the site plan, setting thresholds to zero for materials whose related work is ending."
+      }
+    ]
+  }
+}

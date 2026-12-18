@@ -1,0 +1,466 @@
+{
+  "key": "audit-trail-data-governance",
+  "published": "2026-12-18",
+  "cover": "dashboard",
+  "modules": [
+    "project",
+    "finance"
+  ],
+  "related": [
+    "project-based-access",
+    "four-eyes-approval",
+    "internal-control-construction"
+  ],
+  "vi": {
+    "slug": "nhat-ky-thay-doi-du-lieu-erp",
+    "title": "Nhật ký kiểm toán dữ liệu: ai sửa gì, khi nào trong ERP xây dựng",
+    "description": "Nhật ký kiểm toán dữ liệu giúp doanh nghiệp xây dựng biết ai sửa gì, khi nào. Cách phân định trách nhiệm dữ liệu, sửa có dấu vết, khóa dữ liệu và rà soát.",
+    "category": "Quản trị doanh nghiệp xây dựng",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "Nhật ký kiểm toán dữ liệu (audit log) là thứ ít ai để ý cho đến ngày cần đến: một đơn giá trong dự toán đã duyệt bỗng khác, khối lượng nghiệm thu đợt trước bị sửa, số tài khoản của nhà cung cấp thay đổi ngay trước kỳ thanh toán. Khi đó câu hỏi đầu tiên luôn là “ai sửa, sửa lúc nào, sửa từ bao nhiêu thành bao nhiêu” – và với dữ liệu nằm trên Excel hay tin nhắn, thường không ai trả lời được."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết bàn về quản trị dữ liệu trong doanh nghiệp xây dựng: phân định trách nhiệm dữ liệu, nguyên tắc sửa có dấu vết thay vì sửa đè, các điểm khóa dữ liệu và cách dùng nhật ký thay đổi như một công cụ quản trị thường xuyên, chứ không chỉ để truy cứu sau sự cố."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao dữ liệu xây dựng cần dấu vết thay đổi"
+      },
+      {
+        "type": "p",
+        "text": "Dữ liệu trong doanh nghiệp xây dựng có vòng đời dài và nhiều bên cùng tác động. Một hợp đồng thầu phụ có thể được sửa qua nhiều phụ lục trong hai năm; một dự toán có nhiều phiên bản; một hạng mục được nghiệm thu qua nhiều đợt. Khi tranh chấp với chủ đầu tư hay thầu phụ, hoặc khi quyết toán, doanh nghiệp phải chứng minh được con số nào có hiệu lực tại thời điểm nào và ai đã phê duyệt."
+      },
+      {
+        "type": "p",
+        "text": "Dấu vết thay đổi còn là một kiểm soát phòng ngừa. Khi mọi người biết thao tác của mình được ghi lại, việc sửa số tùy tiện, sửa “cho khớp” cuối tháng giảm hẳn. Nó cũng giúp người mới tiếp nhận dự án hiểu vì sao một con số lại như vậy, thay vì phải đi hỏi người đã nghỉ việc."
+      },
+      {
+        "type": "h2",
+        "text": "Phân định trách nhiệm dữ liệu"
+      },
+      {
+        "type": "p",
+        "text": "Quản trị dữ liệu bắt đầu bằng câu hỏi: mỗi loại dữ liệu do ai sở hữu? Người sở hữu dữ liệu không nhất thiết là người nhập liệu, mà là người chịu trách nhiệm về tính đúng đắn của nó và quyết định ai được phép sửa, sửa theo cách nào."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "data-owners",
+          "kind": "matrix",
+          "title": "Ai sở hữu dữ liệu nào và sửa thế nào sau khi khóa",
+          "caption": "Mỗi loại dữ liệu quan trọng cần một vai trò sở hữu, một người duyệt thay đổi và quy tắc rõ ràng cho dữ liệu đã khóa.",
+          "alt": "Bảng phân định trách nhiệm dữ liệu và nhật ký kiểm toán dữ liệu: dự toán đã duyệt, ngân sách dự án, khối lượng nghiệm thu, tài khoản ngân hàng đối tác, chi phí kỳ đã khóa, với người sở hữu, người duyệt và cách sửa.",
+          "note": "Ví dụ phân công giả định",
+          "corner": "Loại dữ liệu",
+          "columns": [
+            "Người sở hữu",
+            "Người duyệt sửa",
+            "Sau khi khóa"
+          ],
+          "rows": [
+            {
+              "label": "Dự toán đã duyệt",
+              "cells": [
+                "Phòng dự toán",
+                "Giám đốc kỹ thuật",
+                "Tạo phiên bản mới"
+              ]
+            },
+            {
+              "label": "Ngân sách dự án",
+              "cells": [
+                "Giám đốc dự án",
+                "Ban giám đốc",
+                "Điều chỉnh có lý do"
+              ]
+            },
+            {
+              "label": "Khối lượng nghiệm thu",
+              "cells": [
+                "Chỉ huy trưởng",
+                "Giám đốc dự án",
+                "Điều chỉnh ở đợt sau"
+              ]
+            },
+            {
+              "label": "Tài khoản NH đối tác",
+              "cells": [
+                "Kế toán thanh toán",
+                "Kế toán trưởng",
+                "Xác minh trước khi chi"
+              ]
+            },
+            {
+              "label": "Chi phí kỳ đã khóa",
+              "cells": [
+                "Kế toán trưởng",
+                "Giám đốc tài chính",
+                "Mở lại có kiểm soát"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Bảng trên chỉ là gợi ý; điều quan trọng là mỗi dòng đều có tên một vai trò cụ thể. Kèm theo đó là vài nguyên tắc chung nên áp dụng cho toàn doanh nghiệp:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Mỗi dữ liệu quan trọng có một nguồn duy nhất; các nơi khác tham chiếu đến nguồn đó chứ không chép lại.",
+          "Dữ liệu gốc như đối tác, vật tư, mã chi phí chỉ một nhóm nhỏ được tạo mới, để tránh trùng lặp.",
+          "Thay đổi dữ liệu nhạy cảm như tài khoản ngân hàng hay đơn giá đã duyệt phải có người thứ hai xác nhận.",
+          "Quyền được cấp theo vai trò và theo dự án, được thu hồi ngay khi nhân sự nghỉ việc hoặc chuyển công tác."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Sửa có dấu vết thay vì sửa đè"
+      },
+      {
+        "type": "p",
+        "text": "Nguyên tắc nền tảng là: dữ liệu đã được dùng để ra quyết định thì không sửa đè. Mọi thay đổi phải để lại dấu vết – ai sửa, lúc nào, giá trị cũ và mới, lý do – và nếu có thể, giữ nguyên bản cũ bên cạnh bản mới."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "overwrite-vs-trail",
+          "kind": "compare",
+          "title": "Sửa đè trực tiếp và điều chỉnh có dấu vết",
+          "caption": "Dữ liệu đã dùng để ra quyết định không nên bị ghi đè; điều chỉnh có dấu vết giữ được lịch sử, lý do và khả năng tái lập số liệu.",
+          "alt": "So sánh sửa đè dữ liệu trực tiếp với điều chỉnh có dấu vết trong nhật ký kiểm toán dữ liệu: phiên bản mới, ghi người sửa, thời điểm, lý do, bút toán điều chỉnh thay vì xóa.",
+          "left": {
+            "title": "Sửa đè trực tiếp",
+            "items": [
+              "Ghi đè số cũ, mất lịch sử",
+              "Không rõ ai sửa, vì sao",
+              "Báo cáo cũ không tái lập được",
+              "Tranh chấp thiếu bằng chứng"
+            ]
+          },
+          "right": {
+            "title": "Điều chỉnh có dấu vết",
+            "items": [
+              "Phiên bản mới, giữ bản cũ",
+              "Ghi người sửa, thời điểm, lý do",
+              "Chứng từ điều chỉnh thay vì xóa",
+              "Tái lập được số tại mọi thời điểm"
+            ]
+          }
+        }
+      },
+      {
+        "type": "p",
+        "text": "Trong thực tế, điều này có nghĩa là: muốn thay đổi dự toán đã duyệt thì tạo phiên bản mới và so sánh với bản cũ; chứng từ đã ghi sổ bị sai thì hủy hoặc lập chứng từ điều chỉnh, không xóa; ngân sách gốc giữ nguyên, mọi thay đổi đi qua ngân sách điều chỉnh có lý do; đơn giá sửa tay phải ghi lý do; khối lượng nghiệm thu đợt đã chốt được điều chỉnh ở đợt sau thay vì sửa ngược."
+      },
+      {
+        "type": "h2",
+        "text": "Các điểm khóa dữ liệu"
+      },
+      {
+        "type": "p",
+        "text": "Khóa dữ liệu biến nguyên tắc trên thành kiểm soát cụ thể. Một doanh nghiệp xây dựng thường cần ít nhất bốn điểm khóa:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Khóa dự toán khi được duyệt: nội dung đã duyệt được “đóng dấu”, mọi thay đổi sau đó là phiên bản mới.",
+          "Khóa kỳ kế toán sau khi chốt số tháng: chứng từ mới không được ghi lùi vào kỳ đã khóa.",
+          "Khóa chi phí hạng mục khi hạng mục đã quyết toán, để chi phí mới không lọt vào phạm vi đã chốt.",
+          "Khóa đợt nghiệm thu và hồ sơ thanh toán sau khi đã được xác nhận."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Mở lại khóa đôi khi là cần thiết – ví dụ phát hiện một hóa đơn bị bỏ sót – nhưng phải do người có thẩm quyền thực hiện, có lý do rõ ràng và được ghi nhận lại. Số lần mở khóa trong tháng cũng là một chỉ số đáng theo dõi về kỷ luật chốt số."
+      },
+      {
+        "type": "h2",
+        "text": "Dùng nhật ký thay đổi như công cụ quản trị"
+      },
+      {
+        "type": "p",
+        "text": "Nhật ký thay đổi chỉ có giá trị khi có người đọc. Thay vì chỉ mở ra khi có sự cố, nên đưa nó vào lịch rà soát định kỳ:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Hằng tuần, kế toán trưởng xem các thay đổi tài khoản ngân hàng của đối tác trước kỳ chi.",
+          "Hằng tháng, rà soát các lần mở khóa kỳ, mở lại quyết toán hạng mục và lý do kèm theo.",
+          "Khi nhân sự nghỉ việc hoặc chuyển dự án, kiểm tra các thao tác gần nhất và thu hồi quyền.",
+          "Trước khi quyết toán với chủ đầu tư, đối chiếu lịch sử phụ lục, phát sinh và các đợt nghiệm thu."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Ví dụ giả định: ba ngày trước kỳ thanh toán, số tài khoản của một nhà cung cấp thép bị thay đổi theo một email “thông báo đổi tài khoản”. Rà soát định kỳ phát hiện thay đổi này, kế toán gọi lại số điện thoại đã đăng ký từ trước để xác minh và biết đó là yêu cầu giả mạo. Khoản 1,2 tỷ đồng được chuyển đúng vào tài khoản cũ. Nếu không có dấu vết thay đổi và lịch rà soát, việc này rất khó phát hiện kịp thời."
+      },
+      {
+        "type": "quote",
+        "text": "Dữ liệu không có dấu vết thì không thể làm bằng chứng, và dữ liệu không có chủ thì không ai giữ cho nó đúng."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ quản trị dữ liệu như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP có nhật ký thao tác ở cấp nền tảng, xem được trên màn hình quản trị, cùng phân quyền theo vai trò và phạm vi dữ liệu được kiểm tra phía máy chủ ở mọi API. Dự toán đi qua quy trình nháp – kiểm tra – duyệt – khóa; nội dung đã duyệt được lưu dấu vân tay SHA-256, người trình không tự duyệt được; lịch sử phiên bản, so sánh phiên bản và lịch sử xuất file có sẵn. Sửa đơn giá trong phân tích đơn giá yêu cầu nhập lý do, và ngân sách tách bản gốc với bản điều chỉnh."
+      },
+      {
+        "type": "p",
+        "text": "Ở phía tài chính và chi phí, ConBase có khóa kỳ kế toán, quyết toán chi phí theo hạng mục WBS để khóa phạm vi đã chốt và cho phép mở lại có kiểm soát; lệnh chi chỉ được đánh dấu đã chi khi người khác xác nhận. Report Studio quản lý phiên bản công thức, mức nhạy cảm của trường dữ liệu và nguồn gốc số liệu. Việc phân định ai sở hữu dữ liệu nào vẫn là quyết định quản trị của doanh nghiệp; phần mềm giúp thực thi và ghi lại. Bạn có thể đăng ký demo để xem nhật ký và các điểm khóa trên dữ liệu mẫu."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Nhật ký kiểm toán dữ liệu (audit log) là gì?",
+        "a": "Là bản ghi các thao tác trên hệ thống: ai đã tạo, sửa, duyệt hay xóa dữ liệu nào và vào lúc nào. Nó giúp truy vết khi có sai lệch và răn đe việc sửa số tùy tiện."
+      },
+      {
+        "q": "Vì sao không nên sửa đè dữ liệu đã duyệt?",
+        "a": "Sửa đè làm mất lịch sử, khiến báo cáo cũ không tái lập được và thiếu bằng chứng khi tranh chấp. Nên tạo phiên bản mới hoặc chứng từ điều chỉnh có ghi lý do."
+      },
+      {
+        "q": "Người sở hữu dữ liệu khác người nhập liệu thế nào?",
+        "a": "Người nhập liệu đưa dữ liệu vào hệ thống, còn người sở hữu chịu trách nhiệm về tính đúng đắn và quyết định ai được sửa, sửa theo quy trình nào."
+      },
+      {
+        "q": "Bao lâu nên rà soát nhật ký thay đổi một lần?",
+        "a": "Thay đổi nhạy cảm như tài khoản ngân hàng nên xem hằng tuần trước kỳ chi; mở khóa kỳ và mở lại quyết toán nên rà soát hằng tháng."
+      }
+    ]
+  },
+  "en": {
+    "slug": "audit-trail-and-data-governance",
+    "title": "Audit trail and data governance: who changed what, and when",
+    "description": "An audit trail shows who changed what and when in a construction ERP. How to assign data ownership, make traceable changes, lock data and review the change log.",
+    "category": "Construction business management",
+    "author": "ConBase team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "An audit trail is something few people notice until the day they need it: a unit rate in an approved estimate is suddenly different, certified quantities from an earlier claim have been edited, a supplier's bank account changes just before a payment run. The first question is always “who changed it, when, and from what to what?” – and when data lives in Excel files or chat messages, nobody can answer."
+      },
+      {
+        "type": "p",
+        "text": "This article covers data governance in construction companies: assigning data ownership, the principle of traceable changes instead of overwriting, data lock points, and how to use the change log as a routine management tool rather than only for investigation after an incident."
+      },
+      {
+        "type": "h2",
+        "text": "Why construction data needs a change trail"
+      },
+      {
+        "type": "p",
+        "text": "Construction data has a long life and many parties touch it. A subcontract may be amended through several appendices over two years; an estimate has many versions; a work item is certified across several claims. In a dispute with a client or subcontractor, or at final account, the company must be able to prove which figure was valid at which point in time and who approved it."
+      },
+      {
+        "type": "p",
+        "text": "A change trail is also a preventive control. When people know their actions are recorded, casual edits and month-end changes “to make it match” drop sharply. It also helps someone taking over a project understand why a figure is what it is, instead of asking a colleague who has already left."
+      },
+      {
+        "type": "h2",
+        "text": "Assigning data ownership"
+      },
+      {
+        "type": "p",
+        "text": "Data governance starts with one question: who owns each type of data? The data owner is not necessarily the person who enters it, but the person responsible for its accuracy who decides who may change it and how."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "data-owners",
+          "kind": "matrix",
+          "title": "Who owns which data and how it changes after locking",
+          "caption": "Each important data type needs an owning role, an approver for changes and a clear rule for data that has been locked.",
+          "alt": "Data ownership and audit trail table: approved estimate, project budget, certified quantities, partner bank accounts and costs in a closed period, with owner, change approver and how changes are made after locking.",
+          "note": "Hypothetical assignment",
+          "corner": "Data type",
+          "columns": [
+            "Owner",
+            "Change approver",
+            "After locking"
+          ],
+          "rows": [
+            {
+              "label": "Approved estimate",
+              "cells": [
+                "Estimating team",
+                "Technical director",
+                "Create a new version"
+              ]
+            },
+            {
+              "label": "Project budget",
+              "cells": [
+                "Project director",
+                "Board",
+                "Revision with reason"
+              ]
+            },
+            {
+              "label": "Certified quantities",
+              "cells": [
+                "Site manager",
+                "Project director",
+                "Adjust in next claim"
+              ]
+            },
+            {
+              "label": "Partner bank account",
+              "cells": [
+                "Payments accountant",
+                "Chief accountant",
+                "Verify before paying"
+              ]
+            },
+            {
+              "label": "Cost in closed period",
+              "cells": [
+                "Chief accountant",
+                "Finance director",
+                "Controlled reopening"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "The table is only a suggestion; what matters is that each row names a specific role. A few general principles should apply across the company:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Each important data item has a single source; other places reference it rather than copying it.",
+          "Master data such as partners, materials and cost codes can only be created by a small group, to avoid duplicates.",
+          "Changes to sensitive data such as bank accounts or approved unit rates need confirmation by a second person.",
+          "Access is granted by role and by project, and withdrawn as soon as someone leaves or changes assignment."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Traceable changes instead of overwriting"
+      },
+      {
+        "type": "p",
+        "text": "The core principle is simple: data that has been used to make decisions is not overwritten. Every change must leave a trace – who, when, old and new values, and why – and where possible the old version is kept alongside the new one."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "overwrite-vs-trail",
+          "kind": "compare",
+          "title": "Overwriting data vs changes with an audit trail",
+          "caption": "Data used for decisions should not be overwritten; traceable changes keep the history, the reason and the ability to reproduce figures.",
+          "alt": "Comparison of overwriting data directly versus making changes with an audit trail: new versions, recording who changed what, when and why, and adjusting entries instead of deleting.",
+          "left": {
+            "title": "Direct overwrite",
+            "items": [
+              "Old figure replaced, history lost",
+              "Unclear who changed it and why",
+              "Past reports cannot be reproduced",
+              "No evidence in a dispute"
+            ]
+          },
+          "right": {
+            "title": "Traceable change",
+            "items": [
+              "New version, old one kept",
+              "Who, when and why recorded",
+              "Adjusting entry instead of deletion",
+              "Figures reproducible at any date"
+            ]
+          }
+        }
+      },
+      {
+        "type": "p",
+        "text": "In practice this means: to change an approved estimate, create a new version and compare it with the old one; a posted document that is wrong is cancelled or corrected with an adjusting document, not deleted; the original budget stays unchanged and every change goes through a revised budget with a reason; manually edited unit rates carry a reason; certified quantities in a closed claim are adjusted in the next claim instead of being edited retrospectively."
+      },
+      {
+        "type": "h2",
+        "text": "Data lock points"
+      },
+      {
+        "type": "p",
+        "text": "Locks turn the principle into concrete control. A construction company usually needs at least four lock points:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Lock the estimate on approval: the approved content is “sealed” and any later change becomes a new version.",
+          "Lock the accounting period after the monthly close: new documents cannot be back-dated into a locked period.",
+          "Lock cost for a work item once it has been settled, so new costs cannot slip into a closed scope.",
+          "Lock acceptance rounds and payment claims once they have been confirmed."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Reopening is sometimes necessary – for example when a missed invoice turns up – but it must be done by someone with authority, for a clear reason, and be recorded. The number of reopenings per month is itself a useful indicator of closing discipline."
+      },
+      {
+        "type": "h2",
+        "text": "Using the change log as a management tool"
+      },
+      {
+        "type": "p",
+        "text": "A change log only has value if someone reads it. Instead of opening it only after an incident, put it on a regular review schedule:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Weekly, the chief accountant reviews changes to partner bank accounts before the payment run.",
+          "Monthly, review period reopenings, reopened work-item settlements and the reasons given.",
+          "When someone leaves or moves project, check their recent actions and withdraw access.",
+          "Before the final account with the client, reconcile the history of appendices, variations and acceptance rounds."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Hypothetical example: three days before a payment run, a steel supplier's bank account is changed following an email “notice of new account”. The routine review spots the change; the accountant calls back the phone number registered earlier and learns the request was fraudulent. The VND 1.2 billion payment goes to the original account. Without a change trail and a review schedule, this would be very hard to catch in time."
+      },
+      {
+        "type": "quote",
+        "text": "Data without a trail cannot serve as evidence, and data without an owner is kept accurate by no one."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports data governance"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP has a platform-level audit log viewable on an admin screen, and role and data-scope permissions checked on the server for every API. Estimates go through a draft – review – approved – locked workflow; approved content is stored with a SHA-256 fingerprint, and the submitter cannot approve their own estimate; version history, version comparison and export history are available. Editing a unit rate in unit price analysis requires a reason, and budgets keep the original separate from revisions."
+      },
+      {
+        "type": "p",
+        "text": "On the finance and cost side, ConBase has fiscal period locking and WBS work-item cost settlement that locks the settled scope and allows controlled reopening; payment orders are marked as paid only when a different user confirms. Report Studio versions its formulas and tracks field sensitivity and data lineage. Deciding who owns which data remains a management decision for the company; the software helps enforce and record it. You can request a demo to see the audit log and lock points on sample data."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is a data audit trail?",
+        "a": "A record of actions in the system: who created, changed, approved or deleted which data and when. It supports tracing discrepancies and discourages casual edits."
+      },
+      {
+        "q": "Why shouldn't approved data be overwritten?",
+        "a": "Overwriting loses history, makes past reports impossible to reproduce and leaves no evidence in a dispute. Create a new version or an adjusting document with a reason instead."
+      },
+      {
+        "q": "How is a data owner different from the person entering data?",
+        "a": "The person entering data puts it into the system; the owner is accountable for its accuracy and decides who may change it and through which process."
+      },
+      {
+        "q": "How often should the change log be reviewed?",
+        "a": "Review sensitive changes such as bank accounts weekly before payment runs, and period reopenings and reopened settlements monthly."
+      }
+    ]
+  }
+}

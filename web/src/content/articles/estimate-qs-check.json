@@ -1,0 +1,449 @@
+{
+  "key": "estimate-qs-check",
+  "published": "2026-12-18",
+  "cover": "estimate",
+  "modules": [
+    "estimation"
+  ],
+  "related": [
+    "boq-quantity-takeoff",
+    "unit-price-analysis",
+    "estimate-approval-workflow"
+  ],
+  "vi": {
+    "slug": "loi-thuong-gap-trong-du-toan",
+    "title": "Kiểm tra dự toán: lỗi thường gặp và cách kiểm tra chéo trước khi duyệt",
+    "description": "Kiểm tra dự toán theo từng lớp: số học, đầy đủ phạm vi, định mức, giá, tổng hợp kinh phí và độ hợp lý. Lỗi thường gặp và checklist trước khi duyệt.",
+    "category": "Dự toán xây dựng",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "Kiểm tra dự toán là việc người thứ hai rà soát bộ dự toán trước khi nó được duyệt, nộp thầu hoặc dùng làm ngân sách. Một lỗi nhỏ trong dự toán – gõ nhầm khối lượng, chọn sai mã định mức, dùng bảng giá hết hiệu lực – có thể làm giá dự thầu lệch hàng trăm triệu đồng, hoặc tệ hơn, trở thành ngân sách sai mà cả công trình phải bám theo trong nhiều tháng."
+      },
+      {
+        "type": "p",
+        "text": "Vấn đề là người kiểm tra thường không có đủ thời gian để dò lại từng dòng. Bài viết này đề xuất cách kiểm tra chéo theo lớp: mỗi lớp nhắm vào một nhóm lỗi, đi từ những phép thử rẻ và nhanh đến những đánh giá cần kinh nghiệm, để người kiểm tra dồn công sức vào chỗ rủi ro nhất."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao dò lại từng dòng không hiệu quả"
+      },
+      {
+        "type": "p",
+        "text": "Một dự toán công trình dân dụng cỡ vừa có thể có vài nghìn dòng công việc. Nếu người kiểm tra lặp lại đúng cách làm của người lập – mở bản vẽ, tính lại khối lượng, tra lại định mức – thì thời gian kiểm tra gần bằng thời gian lập, và họ dễ mắc cùng những thói quen sai như người lập. Kiểm tra hiệu quả không phải là làm lại, mà là đặt những câu hỏi khác: tổng có khớp không, có thiếu phạm vi nào không, con số này có hợp lý so với công trình tương tự không."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "manual-vs-layered",
+          "kind": "compare",
+          "title": "Dò từng dòng và kiểm tra chéo theo lớp",
+          "caption": "Kiểm tra theo lớp dùng quy tắc để quét lỗi máy móc, dành thời gian của người kiểm tra cho phạm vi và độ hợp lý.",
+          "alt": "So sánh hai cách kiểm tra dự toán: dò lại từng dòng tốn thời gian và lặp lại sai sót của người lập, so với kiểm tra chéo theo lớp từ quy tắc tự động đến đánh giá độ hợp lý.",
+          "left": {
+            "title": "Dò lại từng dòng",
+            "items": [
+              "Tốn gần bằng thời gian lập",
+              "Lặp lại thói quen của người lập",
+              "Dễ bỏ sót phạm vi thiếu",
+              "Không có dấu vết đã kiểm tra gì"
+            ]
+          },
+          "right": {
+            "title": "Kiểm tra chéo theo lớp",
+            "items": [
+              "Quy tắc quét lỗi máy móc trước",
+              "Đối chiếu phạm vi với bản vẽ, hồ sơ",
+              "Tập trung vào dòng giá trị lớn",
+              "Ghi lại kết quả và lý do sửa"
+            ]
+          }
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Sáu lớp kiểm tra dự toán"
+      },
+      {
+        "type": "p",
+        "text": "Có thể chia công việc kiểm tra thành sáu lớp, từ nền tảng đến tổng thể. Lớp dưới sai thì lớp trên vô nghĩa, nên thứ tự kiểm tra nên đi từ dưới lên."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "check-layers",
+          "kind": "flow",
+          "title": "Sáu lớp kiểm tra chéo một bộ dự toán",
+          "caption": "Đi từ nền tảng lên: lỗi số học rẻ nhất để bắt, thiếu phạm vi nguy hiểm nhất, độ hợp lý tổng thể cần kinh nghiệm nhất.",
+          "alt": "Sơ đồ sáu lớp kiểm tra dự toán theo thứ tự: số học và dữ liệu thiếu, đầy đủ phạm vi, định mức, giá tài nguyên, tổng hợp kinh phí và độ hợp lý tổng thể.",
+          "highlight": 1,
+          "steps": [
+            {
+              "label": "1. Số học và dữ liệu",
+              "detail": "Thiếu khối lượng, giá, đơn vị; dòng trùng"
+            },
+            {
+              "label": "2. Đầy đủ phạm vi",
+              "detail": "Đủ hạng mục theo bản vẽ, chỉ dẫn kỹ thuật"
+            },
+            {
+              "label": "3. Định mức",
+              "detail": "Đúng công việc, đúng điều kiện thi công"
+            },
+            {
+              "label": "4. Giá tài nguyên",
+              "detail": "Nguồn giá, khu vực, thời điểm hiệu lực"
+            },
+            {
+              "label": "5. Tổng hợp kinh phí",
+              "detail": "Chi phí chung, thuế, dự phòng đúng mẫu"
+            },
+            {
+              "label": "6. Độ hợp lý tổng thể",
+              "detail": "Suất chi phí so với công trình tương tự"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Lớp 1: Số học và dữ liệu thiếu"
+      },
+      {
+        "type": "p",
+        "text": "Đây là lớp rẻ nhất và nên được tự động hóa: dòng có đơn giá nhưng không có khối lượng, dòng có khối lượng nhưng giá bằng 0, đơn vị tính không khớp với định mức, dòng trùng lặp do sao chép, diễn giải khối lượng có công thức sai. Trong Excel, những lỗi này thường nằm ẩn sau một ô bị ghi đè giá trị thay cho công thức."
+      },
+      {
+        "type": "h3",
+        "text": "Lớp 2: Đầy đủ phạm vi"
+      },
+      {
+        "type": "p",
+        "text": "Lỗi nguy hiểm nhất của dự toán không phải là con số sai mà là phạm vi thiếu: quên chống thấm sàn vệ sinh, quên công tác đào đất hố ga, quên biện pháp thi công tạm như giàn giáo bao che, hệ thống điện nước phục vụ thi công. Cách kiểm tra là đối chiếu danh mục hạng mục với bản vẽ, chỉ dẫn kỹ thuật và một danh mục mẫu của loại công trình tương tự, thay vì đọc lại dự toán."
+      },
+      {
+        "type": "h3",
+        "text": "Lớp 3: Định mức"
+      },
+      {
+        "type": "p",
+        "text": "Kiểm tra mã định mức có đúng công việc và đúng điều kiện không: chiều cao thi công, loại vật liệu, thi công thủ công hay bằng máy, mác bê tông. Một lỗi phổ biến là chọn định mức có tên gần giống nhưng khác điều kiện – ví dụ bê tông đổ bằng máy bơm nhưng áp định mức đổ thủ công. Cần kiểm tra thêm các hệ số điều chỉnh được áp và lý do áp."
+      },
+      {
+        "type": "h3",
+        "text": "Lớp 4: Giá tài nguyên"
+      },
+      {
+        "type": "p",
+        "text": "Giá vật liệu, nhân công, máy có đúng nguồn, đúng khu vực, đúng thời điểm không. Bảng giá công bố của địa phương có thể đã được thay thế bằng kỳ mới; báo giá nhà cung cấp có thể đã hết hạn. Với các vật tư chiếm tỷ trọng lớn như thép, bê tông, nên so sánh nhanh với giá mua gần nhất của doanh nghiệp."
+      },
+      {
+        "type": "h3",
+        "text": "Lớp 5: Tổng hợp kinh phí"
+      },
+      {
+        "type": "p",
+        "text": "Bảng tổng hợp có dùng đúng mẫu không, các tỷ lệ chi phí gián tiếp, thu nhập chịu thuế tính trước, thuế giá trị gia tăng, dự phòng có được tính trên đúng cơ sở không. Lỗi điển hình là tính một khoản trên tổng đã bao gồm chính nó, hoặc áp tỷ lệ của loại công trình khác. Các tỷ lệ này cần đối chiếu với quy định hiện hành và hướng dẫn chuyên môn tại thời điểm lập."
+      },
+      {
+        "type": "h3",
+        "text": "Lớp 6: Độ hợp lý tổng thể"
+      },
+      {
+        "type": "p",
+        "text": "Cuối cùng, nhìn bộ dự toán như một con số: suất chi phí trên mét vuông sàn, tỷ trọng phần thân so với phần hoàn thiện, lượng thép trên mét khối bê tông. Ví dụ giả định: nếu các nhà xưởng tương tự của doanh nghiệp có hàm lượng thép khoảng 100–130 kg/m³ bê tông mà dự toán mới cho ra 210 kg/m³, đó là tín hiệu cần mở lại khối lượng thép, dù từng dòng trông đều hợp lệ."
+      },
+      {
+        "type": "h2",
+        "text": "Những lỗi thường gặp nhất trong dự toán"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Khối lượng sao chép từ công trình cũ mà không cập nhật theo bản vẽ mới.",
+          "Nhầm đơn vị: m² và m³, kg và tấn, 100 m² và m² trong định mức.",
+          "Áp hệ số điều chỉnh hai lần, hoặc áp cho cả những dòng không thuộc phạm vi.",
+          "Dùng bảng giá hết hiệu lực hoặc của khu vực khác.",
+          "Thiếu chi phí biện pháp, chi phí tạm, chi phí di chuyển máy.",
+          "Sửa tay đơn giá trong bảng tổng hợp mà không ghi lý do, làm mất dấu vết."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "Người kiểm tra giỏi không tìm lỗi bằng cách làm lại dự toán, mà bằng cách hỏi những câu người lập chưa tự hỏi."
+      },
+      {
+        "type": "h2",
+        "text": "Tổ chức kiểm tra chéo trong doanh nghiệp"
+      },
+      {
+        "type": "p",
+        "text": "Kiểm tra chỉ có giá trị khi được tổ chức thành quy trình, không phụ thuộc vào thiện chí của từng người. Một số nguyên tắc nên áp dụng:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Người kiểm tra khác người lập, và người lập không tự duyệt dự toán của mình.",
+          "Chạy các kiểm tra tự động trước, xử lý hết lỗi máy móc rồi mới chuyển cho người kiểm tra.",
+          "Ưu tiên kiểm tra sâu các dòng chiếm tỷ trọng lớn – thường khoảng hai mươi phần trăm số dòng chiếm phần lớn giá trị.",
+          "Ghi lại kết quả kiểm tra: dòng nào bị chỉnh, lý do gì, ai chấp nhận.",
+          "Sau khi duyệt, khóa phiên bản; mọi thay đổi tiếp theo tạo phiên bản mới để so sánh được."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Những nguyên tắc này đặc biệt quan trọng với dự toán thi công nội bộ, vì đó là cơ sở của ngân sách. Một lỗi trong dự toán dự thầu có thể làm mất gói thầu; một lỗi trong dự toán nội bộ sẽ làm sai lệch mọi báo cáo chi phí sau đó."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ kiểm tra dự toán như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP có chức năng kiểm tra QS cho bảng khối lượng, dựa trên quy tắc xác định và tra cứu thư viện định mức, giá – không dùng mô hình ngôn ngữ và chỉ đọc, không tự sửa dự toán. Khi nhập BOQ từ file, hệ thống kiểm tra đơn vị, dòng thiếu khối lượng hoặc giá, dòng trùng và so sánh với giá lịch sử; đơn vị tính không bao giờ được tự đoán. Thư viện có văn bản pháp lý với hiệu lực tính theo ngày, bộ giá có nguồn, khu vực, thời điểm, và việc sửa phân tích đơn giá yêu cầu nhập lý do."
+      },
+      {
+        "type": "p",
+        "text": "Dự toán đi qua quy trình Nháp – Xem xét – Đã duyệt – Khóa, người trình không thể tự duyệt, nội dung đã duyệt được lưu dấu vân tay SHA-256; các phiên bản có thể so sánh theo hạng mục và yếu tố chi phí. Kiểm tra độ hợp lý tổng thể vẫn là việc của người có kinh nghiệm. Bạn có thể đăng ký buổi demo để xem cách các bước này chạy trên một bộ dự toán mẫu."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Kiểm tra dự toán gồm những bước nào?",
+        "a": "Có thể chia thành sáu lớp: số học và dữ liệu thiếu, đầy đủ phạm vi, định mức, giá tài nguyên, tổng hợp kinh phí và độ hợp lý tổng thể. Nên kiểm tra từ lớp nền tảng lên."
+      },
+      {
+        "q": "Ai nên kiểm tra dự toán?",
+        "a": "Một người khác người lập, có kinh nghiệm với loại công trình đó. Người lập không nên tự duyệt dự toán của mình."
+      },
+      {
+        "q": "Lỗi nào trong dự toán nguy hiểm nhất?",
+        "a": "Thiếu phạm vi, vì nó không lộ ra khi soát số học. Cách phát hiện là đối chiếu danh mục hạng mục với bản vẽ, chỉ dẫn kỹ thuật và danh mục mẫu của công trình tương tự."
+      },
+      {
+        "q": "Phần mềm có thể tự kiểm tra dự toán hoàn toàn không?",
+        "a": "Phần mềm quét tốt các lỗi máy móc như thiếu giá, sai đơn vị, dòng trùng. Đánh giá phạm vi và độ hợp lý vẫn cần người có kinh nghiệm quyết định."
+      }
+    ]
+  },
+  "en": {
+    "slug": "common-estimating-errors-qs-check",
+    "title": "Estimate checking: common errors and how to cross-check before approval",
+    "description": "A layered estimate check: arithmetic, scope completeness, norms, prices, cost summary and overall reasonableness, plus common errors and a checklist.",
+    "category": "Construction estimating",
+    "author": "ConBase team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "Estimate checking is the review of an estimate by a second person before it is approved, submitted as a bid or used as a budget. A small mistake – a mistyped quantity, the wrong norm code, an expired price list – can shift a bid price by hundreds of millions of dong, or worse, become a wrong budget that the whole project follows for months."
+      },
+      {
+        "type": "p",
+        "text": "The problem is that reviewers rarely have time to go through every line again. This article proposes a layered cross-check: each layer targets one group of errors, moving from cheap, fast tests to judgements that need experience, so the reviewer spends effort where the risk is highest."
+      },
+      {
+        "type": "h2",
+        "text": "Why re-checking every line does not work"
+      },
+      {
+        "type": "p",
+        "text": "A mid-sized building estimate can have several thousand work items. If the reviewer repeats the estimator’s method – opening drawings, recalculating quantities, looking up norms again – checking takes almost as long as estimating, and the reviewer tends to share the estimator’s habits. Effective checking is not redoing the work but asking different questions: do the totals reconcile, is any scope missing, is this figure reasonable compared with similar projects?"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "manual-vs-layered",
+          "kind": "compare",
+          "title": "Line-by-line rework vs layered cross-check",
+          "caption": "A layered check uses rules to sweep mechanical errors and keeps the reviewer’s time for scope and reasonableness.",
+          "alt": "Comparison of two ways of estimate checking: re-checking every line takes time and repeats the estimator’s mistakes, while a layered cross-check moves from automated rules to reasonableness review.",
+          "left": {
+            "title": "Re-check every line",
+            "items": [
+              "Takes nearly as long as estimating",
+              "Repeats the estimator’s habits",
+              "Missing scope easily overlooked",
+              "No record of what was checked"
+            ]
+          },
+          "right": {
+            "title": "Layered cross-check",
+            "items": [
+              "Rules sweep mechanical errors first",
+              "Scope checked against drawings, specs",
+              "Focus on high-value lines",
+              "Results and reasons for changes logged"
+            ]
+          }
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Six layers of estimate checking"
+      },
+      {
+        "type": "p",
+        "text": "Checking can be split into six layers, from the foundation to the overall picture. If a lower layer is wrong, the layers above are meaningless, so work from the bottom up."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "check-layers",
+          "kind": "flow",
+          "title": "Six layers for cross-checking an estimate",
+          "caption": "Work from the foundation up: arithmetic errors are cheapest to catch, missing scope is the most dangerous, reasonableness needs the most experience.",
+          "alt": "Diagram of six estimate checking layers in order: arithmetic and missing data, scope completeness, norms, resource prices, cost summary and overall reasonableness.",
+          "highlight": 1,
+          "steps": [
+            {
+              "label": "1. Arithmetic and data",
+              "detail": "Missing quantities, prices, units; duplicates"
+            },
+            {
+              "label": "2. Scope completeness",
+              "detail": "All items per drawings and specifications"
+            },
+            {
+              "label": "3. Norms",
+              "detail": "Right code for the work and site conditions"
+            },
+            {
+              "label": "4. Resource prices",
+              "detail": "Price source, region, validity period"
+            },
+            {
+              "label": "5. Cost summary",
+              "detail": "Overheads, tax, contingency on the right template"
+            },
+            {
+              "label": "6. Overall reasonableness",
+              "detail": "Cost per m² vs similar projects"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Layer 1: Arithmetic and missing data"
+      },
+      {
+        "type": "p",
+        "text": "This is the cheapest layer and should be automated: lines with a rate but no quantity, lines with a quantity but a zero price, units that do not match the norm, duplicate lines from copying, takeoff formulas that are wrong. In Excel these errors often hide behind a cell where a typed value has overwritten a formula."
+      },
+      {
+        "type": "h3",
+        "text": "Layer 2: Scope completeness"
+      },
+      {
+        "type": "p",
+        "text": "The most dangerous estimate error is not a wrong number but missing scope: waterproofing in wet areas, excavation for manholes, temporary works such as scaffolding and enclosure, temporary power and water for construction. Check it by comparing the list of items with the drawings, specifications and a template list for similar projects, rather than by re-reading the estimate."
+      },
+      {
+        "type": "h3",
+        "text": "Layer 3: Norms"
+      },
+      {
+        "type": "p",
+        "text": "Check that each norm code matches the work and the conditions: working height, material type, manual or mechanised work, concrete grade. A common mistake is a norm with a similar name but different conditions – for example pumped concrete priced with a manual placing norm. Also check which adjustment factors were applied and why."
+      },
+      {
+        "type": "h3",
+        "text": "Layer 4: Resource prices"
+      },
+      {
+        "type": "p",
+        "text": "Are material, labour and plant prices from the right source, region and period? A provincial published price list may have been superseded by a newer period; a supplier quotation may have expired. For high-value materials such as rebar and concrete, a quick comparison with the company’s most recent purchase prices is worthwhile."
+      },
+      {
+        "type": "h3",
+        "text": "Layer 5: Cost summary"
+      },
+      {
+        "type": "p",
+        "text": "Does the summary use the right template, and are indirect costs, pre-calculated taxable income, VAT and contingency calculated on the right base? Typical mistakes are calculating an item on a total that already includes it, or applying rates for a different type of work. These rates should be checked against current regulations and professional guidance at the time of estimating."
+      },
+      {
+        "type": "h3",
+        "text": "Layer 6: Overall reasonableness"
+      },
+      {
+        "type": "p",
+        "text": "Finally, look at the estimate as a single number: cost per square metre of floor area, the share of structure versus finishes, rebar per cubic metre of concrete. Hypothetical example: if the company’s similar factory buildings have around 100–130 kg of rebar per m³ of concrete and the new estimate gives 210 kg/m³, the rebar quantities need reopening, even if every line looks valid."
+      },
+      {
+        "type": "h2",
+        "text": "The most common estimating errors"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Quantities copied from an old project and not updated to the new drawings.",
+          "Unit mix-ups: m² vs m³, kg vs tonnes, 100 m² vs m² in the norm.",
+          "Adjustment factors applied twice, or to lines outside their scope.",
+          "Expired price lists or prices from another region.",
+          "Missing temporary works, method-related costs or plant mobilisation.",
+          "Rates edited by hand in the summary without a reason, losing the audit trail."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "A good reviewer does not find errors by redoing the estimate, but by asking the questions the estimator never asked."
+      },
+      {
+        "type": "h2",
+        "text": "Organising cross-checks in the company"
+      },
+      {
+        "type": "p",
+        "text": "Checking only has value when it is a process rather than depending on individual goodwill. Some principles worth applying:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "The reviewer is not the estimator, and estimators never approve their own estimates.",
+          "Run automated checks first and clear mechanical errors before handing over to the reviewer.",
+          "Check high-value lines in depth – typically a small share of lines carries most of the value.",
+          "Record the results: which lines changed, why, and who accepted them.",
+          "Lock the version after approval; any further change creates a new version that can be compared."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "These principles matter most for the internal construction estimate, because it becomes the budget. An error in a tender estimate may lose a bid; an error in the internal estimate distorts every cost report that follows."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports estimate checking"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP has a QS check for bills of quantities based on deterministic rules and lookups in the norm and price libraries – it does not use a language model and is read-only, never editing the estimate. When a BOQ is imported from a file, the system checks units, lines missing a quantity or price, duplicates and compares against historical prices; units are never guessed. The library holds legal documents with validity computed from dates, price sets carry source, region and period, and edits to unit price analysis require a reason."
+      },
+      {
+        "type": "p",
+        "text": "Estimates go through a Draft – Review – Approved – Locked workflow, the submitter cannot approve, and approved content is fingerprinted with SHA-256; versions can be compared by section and cost element. Judging overall reasonableness remains a job for experienced people. You can request a demo to see these steps on a sample estimate."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What steps does estimate checking involve?",
+        "a": "It can be split into six layers: arithmetic and missing data, scope completeness, norms, resource prices, cost summary and overall reasonableness. Work from the foundation layer up."
+      },
+      {
+        "q": "Who should check an estimate?",
+        "a": "Someone other than the estimator, with experience of that type of project. Estimators should not approve their own estimates."
+      },
+      {
+        "q": "Which estimating error is the most dangerous?",
+        "a": "Missing scope, because arithmetic checks do not reveal it. Find it by comparing the item list with drawings, specifications and a template list for similar projects."
+      },
+      {
+        "q": "Can software check an estimate completely on its own?",
+        "a": "Software is good at sweeping mechanical errors such as missing prices, wrong units and duplicates. Scope and reasonableness still need an experienced person’s judgement."
+      }
+    ]
+  }
+}

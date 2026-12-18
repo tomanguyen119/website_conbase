@@ -1,0 +1,454 @@
+{
+  "key": "overhead-allocation",
+  "published": "2026-12-18",
+  "cover": "projectLedger",
+  "modules": [
+    "cost",
+    "finance"
+  ],
+  "related": [
+    "project-cost-ledger",
+    "cost-code-structure",
+    "project-profitability"
+  ],
+  "vi": {
+    "slug": "phan-bo-chi-phi-chung-cong-trinh",
+    "title": "Phân bổ chi phí chung công trình: chọn tiêu thức, tránh méo lãi lỗ",
+    "description": "Phân bổ chi phí chung công trình theo tiêu thức nào cho đúng? Ba lớp chi phí chung, tỷ lệ kế hoạch và thực tế, ví dụ minh họa và các lỗi thường gặp cần tránh.",
+    "category": "Quản lý chi phí",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 7,
+    "body": [
+      {
+        "type": "p",
+        "text": "Phân bổ chi phí chung là bước nhiều doanh nghiệp xây dựng làm vội vào cuối năm, khi kế toán cần tính lãi lỗ từng công trình. Nếu phân bổ chi phí chung không có tiêu thức rõ ràng, một công trình đang lỗ có thể trông như có lãi, còn công trình thực sự hiệu quả lại phải gánh phần chi phí văn phòng quá lớn và bị đánh giá sai."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này tập trung vào câu hỏi “chia thế nào cho hợp lý”: tách các lớp chi phí chung, chọn tiêu thức phân bổ, quyết định phân bổ theo tỷ lệ kế hoạch hay số thực tế, đưa chi phí chung công trường xuống hạng mục, và những điểm phòng kế toán với ban chỉ huy cần thống nhất. Phần ghi nhận chứng từ vào sổ chi phí đã được trình bày trong bài về sổ chi phí công trình; ở đây ta đi sâu vào logic phân bổ."
+      },
+      {
+        "type": "h2",
+        "text": "Ba lớp chi phí chung trong doanh nghiệp xây dựng"
+      },
+      {
+        "type": "p",
+        "text": "Không phải khoản “chung” nào cũng giống nhau. Trước khi bàn tiêu thức, nên tách chi phí chung thành ba lớp, vì mỗi lớp có người chịu trách nhiệm và cách phân bổ khác nhau:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Chi phí chung công trường: lán trại, điện nước thi công, bảo vệ, lương ban chỉ huy, bảo hiểm công trình, chi phí an toàn chung. Khoản này đã thuộc về một dự án cụ thể, chỉ chưa gắn được với một hạng mục.",
+          "Chi phí dùng chung giữa nhiều dự án: kho tổng, đội máy dùng chung, đội QA/QC hay đội trắc đạc được điều động qua lại giữa các công trường.",
+          "Chi phí quản lý doanh nghiệp: văn phòng, lương khối gián tiếp, phần mềm, chi phí làm hồ sơ dự thầu chung, lãi vay không riêng cho dự án nào."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "overhead-layers",
+          "kind": "tree",
+          "title": "Ba lớp chi phí chung cần tách trước khi phân bổ",
+          "caption": "Mỗi lớp chi phí chung có người chịu trách nhiệm và tiêu thức phân bổ riêng; trộn chung một tỷ lệ là nguồn gốc của lãi lỗ khó giải thích.",
+          "alt": "Sơ đồ cây phân bổ chi phí chung công trình: chi phí chung công trường, chi phí dùng chung giữa nhiều dự án và chi phí quản lý doanh nghiệp, kèm ví dụ từng nhóm.",
+          "root": "Chi phí chung",
+          "children": [
+            {
+              "label": "Chung công trường",
+              "children": [
+                "Lán trại, điện nước",
+                "Lương ban chỉ huy",
+                "Bảo vệ, an toàn chung"
+              ]
+            },
+            {
+              "label": "Dùng chung nhiều dự án",
+              "children": [
+                "Kho tổng",
+                "Đội máy dùng chung",
+                "Đội QA/QC, trắc đạc"
+              ]
+            },
+            {
+              "label": "Quản lý doanh nghiệp",
+              "children": [
+                "Văn phòng, khối gián tiếp",
+                "Hồ sơ dự thầu chung",
+                "Lãi vay chung"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Lớp thứ nhất nên phân bổ xuống hạng mục trong nội bộ dự án. Lớp thứ hai nên tính cho từng dự án theo mức sử dụng thực tế. Lớp thứ ba chỉ nên phân bổ cho mục đích quản trị, và nhiều doanh nghiệp chọn không phân bổ mà so sánh tổng lãi gộp các công trình với tổng chi phí quản lý. Trộn ba lớp vào một tỷ lệ duy nhất là nguồn gốc phổ biến của những con số lãi lỗ không ai giải thích được."
+      },
+      {
+        "type": "h2",
+        "text": "Chọn tiêu thức phân bổ: không có tỷ lệ đúng cho mọi khoản"
+      },
+      {
+        "type": "p",
+        "text": "Tiêu thức phân bổ là đại lượng dùng để chia một khoản chi phí chung cho các đối tượng nhận. Tiêu thức tốt có quan hệ nhân quả hợp lý với việc phát sinh chi phí, đo được từ dữ liệu sẵn có và ổn định qua các kỳ. Một số tiêu thức hay dùng:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Theo chi phí trực tiếp: đơn giản, dữ liệu có sẵn trong sổ chi phí; phù hợp với chi phí chung công trường khi các hạng mục có cơ cấu chi phí tương tự nhau.",
+          "Theo doanh thu hoặc giá trị nghiệm thu: phản ánh “khả năng gánh” của từng công trình; hay dùng cho chi phí quản lý doanh nghiệp.",
+          "Theo thời gian thi công hoặc số tháng hoạt động: hợp lý với lán trại, bảo vệ, lương ban chỉ huy – những khoản phát sinh theo thời gian chứ không theo khối lượng.",
+          "Theo mức sử dụng thực tế: số ca máy, số lượt điều động đội QA/QC, khối lượng xuất qua kho tổng; chính xác nhất nhưng đòi hỏi ghi nhận đầy đủ."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Ví dụ giả định: cùng một khoản, hai kết quả"
+      },
+      {
+        "type": "p",
+        "text": "Doanh nghiệp có chi phí quản lý trong quý là 1,8 tỷ đồng và ba dự án A, B, C. Chi phí trực tiếp trong quý lần lượt là 8 tỷ, 4 tỷ và 3 tỷ; giá trị nghiệm thu là 9 tỷ, 6 tỷ và 3 tỷ. Phân bổ theo chi phí trực tiếp, dự án B nhận 480 triệu và dự án C nhận 360 triệu. Phân bổ theo giá trị nghiệm thu, dự án B nhận 600 triệu còn dự án C chỉ 300 triệu. Khoản chênh 120 triệu ở dự án B có thể đủ biến một quý lãi mỏng thành lỗ trên báo cáo."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "allocation-bases",
+          "kind": "bars",
+          "title": "Cùng 1,8 tỷ chi phí quản lý, hai tiêu thức cho hai kết quả",
+          "caption": "Đổi tiêu thức từ chi phí trực tiếp sang giá trị nghiệm thu làm dự án B gánh thêm 120 triệu, dự án C giảm 60 triệu.",
+          "alt": "Biểu đồ cột ví dụ giả định về phân bổ chi phí chung: dự án B nhận 480 triệu theo chi phí trực tiếp và 600 triệu theo giá trị nghiệm thu; dự án C nhận 360 triệu và 300 triệu.",
+          "note": "Ví dụ giả định",
+          "unit": "triệu đ",
+          "items": [
+            {
+              "label": "B – theo chi phí trực tiếp",
+              "value": 480,
+              "tone": "muted"
+            },
+            {
+              "label": "B – theo giá trị nghiệm thu",
+              "value": 600,
+              "tone": "accent"
+            },
+            {
+              "label": "C – theo chi phí trực tiếp",
+              "value": 360,
+              "tone": "muted"
+            },
+            {
+              "label": "C – theo giá trị nghiệm thu",
+              "value": 300
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Không tiêu thức nào đúng tuyệt đối. Điều quan trọng là ban giám đốc biết tiêu thức đang dùng, hiểu tác động của nó và không đổi tiêu thức giữa chừng chỉ vì muốn một công trình trông đẹp hơn trong kỳ báo cáo."
+      },
+      {
+        "type": "h2",
+        "text": "Phân bổ theo tỷ lệ kế hoạch hay theo số thực tế?"
+      },
+      {
+        "type": "p",
+        "text": "Chi phí chung thực tế thường chỉ đầy đủ sau khi khóa sổ tháng, trong khi ban chỉ huy cần biết giá thành hạng mục ngay trong tháng. Có hai cách tiếp cận:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Phân bổ theo số thực tế cuối kỳ: chờ tổng hợp đủ chi phí chung của tháng rồi chia theo tiêu thức. Chính xác nhưng chậm, và số liệu giữa tháng luôn thiếu phần chi phí chung.",
+          "Phân bổ theo tỷ lệ kế hoạch: đầu năm hoặc đầu dự án, ước tính tổng chi phí chung và tổng tiêu thức để ra một tỷ lệ, ví dụ 6% trên chi phí trực tiếp; mỗi khi ghi chi phí trực tiếp, phần chi phí chung tương ứng được tính ngay. Cuối kỳ so với số thực tế để xử lý chênh lệch."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Với cách thứ hai, phần chênh lệch giữa chi phí chung đã phân bổ và chi phí chung thực tế cần được theo dõi riêng. Nếu chênh lệch lớn và lặp lại nhiều kỳ, đó là tín hiệu tỷ lệ kế hoạch đã lỗi thời – chẳng hạn doanh nghiệp vừa thuê thêm văn phòng, hoặc một dự án lớn bị chậm khiến tổng tiêu thức giảm. Việc điều chỉnh tỷ lệ nên làm theo kỳ, có phê duyệt và có ghi chú lý do."
+      },
+      {
+        "type": "h2",
+        "text": "Đưa chi phí chung công trường xuống hạng mục"
+      },
+      {
+        "type": "p",
+        "text": "Trong nội bộ một dự án, chi phí chung công trường cần đi xuống hạng mục WBS để giá thành từng hạng mục so được với dự toán và với giá trị hợp đồng. Cách làm thực tế là ghi các khoản này vào một mã chi phí chung ở cấp dự án, đánh dấu là chi phí gián tiếp, rồi phân bổ định kỳ cho những hạng mục đang thi công trong kỳ."
+      },
+      {
+        "type": "p",
+        "text": "Hai lưu ý thường bị bỏ qua. Thứ nhất, chỉ phân bổ cho hạng mục thực sự có hoạt động trong kỳ; hạng mục đã hoàn thành hoặc chưa khởi công không nên gánh chi phí bảo vệ của tháng này. Thứ hai, dự toán thi công nội bộ cũng nên tính chi phí chung theo cùng logic; nếu không, so sánh ngân sách với thực tế ở cấp hạng mục sẽ luôn lệch vì một bên có chi phí chung còn bên kia thì không."
+      },
+      {
+        "type": "quote",
+        "text": "Một tiêu thức phân bổ tốt là tiêu thức mà giám đốc dự án có thể giải thích lại trong một câu."
+      },
+      {
+        "type": "h2",
+        "text": "Những sai lầm thường gặp khi phân bổ chi phí chung"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Dồn chi phí chung vào công trình có doanh thu lớn nhất trong kỳ để “cân” lãi lỗ, khiến báo cáo theo công trình mất ý nghĩa.",
+          "Đổi tiêu thức giữa năm mà không tính lại số liệu các kỳ trước, làm so sánh xu hướng bị sai.",
+          "Để một phần chi phí nằm mãi ở mã chung, không phân bổ, nên tổng giá thành các công trình luôn thấp hơn thực tế.",
+          "Phân bổ cả chi phí quản lý doanh nghiệp vào giá thành dùng để đánh giá giám đốc dự án, trong khi họ không kiểm soát được khoản này.",
+          "Không lưu lại tỷ lệ và cơ sở tính, nên khi kiểm tra hay quyết toán không ai giải thích được con số."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Một quy chế phân bổ ngắn – liệt kê từng nhóm chi phí chung, tiêu thức, tần suất và người phê duyệt – thường giải quyết phần lớn tranh luận giữa phòng kế toán và ban chỉ huy. Riêng về kế toán tài chính và thuế, cách phân bổ còn chịu ràng buộc của quy định hiện hành, vì vậy nên tham khảo kế toán trưởng hoặc chuyên gia trước khi áp dụng."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ phân bổ chi phí chung như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trong ConBase Construction ERP, mỗi mã chi phí (CBS) có thể được đánh dấu là trực tiếp hay gián tiếp, cố định hay biến đổi, và gắn quy tắc phân bổ. Chi phí được phân bổ vào hạng mục WBS và mã chi phí theo từng chứng từ hoặc từng dòng chứng từ, kèm chức năng dàn trải chi phí chung cho dự án. Sổ chi phí dự án ghi nhận theo các giai đoạn cam kết, thực tế và đã quyết toán, nên phần chi phí chung sau phân bổ nằm cùng chỗ với chi phí trực tiếp trên ma trận WBS × mã chi phí và đi vào báo cáo lợi nhuận dự án. Bộ quy tắc kiểm tra bất thường có quy tắc gắn cờ chi phí chưa phân bổ để người phụ trách xử lý."
+      },
+      {
+        "type": "p",
+        "text": "Hệ thống không tự chọn tiêu thức hay tự điều chỉnh tỷ lệ thay doanh nghiệp; quy chế phân bổ vẫn do ban giám đốc và kế toán trưởng quyết định. Nếu muốn xem cách chi phí chung được phân bổ trên dữ liệu mẫu, doanh nghiệp có thể đăng ký demo hoặc buổi tư vấn với đội ngũ ConBase."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Chi phí chung công trình gồm những khoản nào?",
+        "a": "Thường gồm chi phí chung công trường như lán trại, điện nước thi công, bảo vệ, lương ban chỉ huy, cùng phần chi phí dùng chung giữa các dự án như kho tổng hay đội máy. Chi phí quản lý doanh nghiệp là một lớp riêng và nên được tách bạch khi phân bổ."
+      },
+      {
+        "q": "Nên phân bổ chi phí quản lý doanh nghiệp theo tiêu thức nào?",
+        "a": "Phổ biến là theo doanh thu hoặc giá trị nghiệm thu, vì phản ánh khả năng gánh chi phí của từng công trình. Dù chọn tiêu thức nào, cần giữ ổn định qua các kỳ và ghi rõ trong quy chế nội bộ."
+      },
+      {
+        "q": "Bao lâu nên phân bổ chi phí chung một lần?",
+        "a": "Hằng tháng là tần suất hợp lý với đa số nhà thầu, đi cùng chu kỳ báo cáo chi phí. Nếu cần số liệu giữa tháng, có thể dùng tỷ lệ kế hoạch rồi xử lý chênh lệch vào cuối kỳ."
+      },
+      {
+        "q": "Có nên tính chi phí quản lý doanh nghiệp khi đánh giá giám đốc dự án?",
+        "a": "Thường không nên, vì giám đốc dự án không kiểm soát khoản này. Đánh giá theo lãi gộp sau chi phí chung công trường công bằng và dễ hành động hơn."
+      }
+    ]
+  },
+  "en": {
+    "slug": "construction-overhead-allocation",
+    "title": "Construction Overhead Allocation: Choosing Bases Without Distorting Profit",
+    "description": "How should construction overheads be allocated to projects? Three overhead layers, allocation bases, planned vs actual rates, an example and common mistakes.",
+    "category": "Cost management",
+    "author": "ConBase team",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Overhead allocation is a step many construction companies rush at year end, when accounting needs a profit figure for each project. Without a clear allocation base, construction overhead allocation can make a loss-making job look profitable, while a genuinely efficient project carries too much head-office cost and is judged unfairly."
+      },
+      {
+        "type": "p",
+        "text": "This article focuses on the question “how do we split it sensibly”: separating the layers of overhead, choosing allocation bases, deciding between planned and actual rates, pushing site overheads down to work packages, and the points accounting and the site team need to agree on. Recording source documents in the cost ledger is covered in the article on the project cost ledger; here we go deeper into the allocation logic."
+      },
+      {
+        "type": "h2",
+        "text": "Three layers of overhead in a construction company"
+      },
+      {
+        "type": "p",
+        "text": "Not every “shared” cost is the same. Before discussing bases, split overheads into three layers, because each has a different owner and a different allocation approach:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Site overheads: temporary facilities, construction power and water, security, site management salaries, contractor’s all-risk insurance, general safety costs. These already belong to one project; they just cannot be tied to a single work package.",
+          "Costs shared across projects: the central warehouse, a shared equipment fleet, QA/QC or survey teams moved between sites.",
+          "Corporate overheads: head office, indirect staff, software, general tendering costs, interest not tied to any one project."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "overhead-layers",
+          "kind": "tree",
+          "title": "Three layers of overhead to separate before allocating",
+          "caption": "Each overhead layer has its own owner and allocation base; blending them into one rate is where unexplainable project profits come from.",
+          "alt": "Construction overhead allocation tree: site overheads, costs shared across projects and corporate overheads, with examples for each group.",
+          "root": "Overheads",
+          "children": [
+            {
+              "label": "Site overheads",
+              "children": [
+                "Site facilities, utilities",
+                "Site management salaries",
+                "Security, general safety"
+              ]
+            },
+            {
+              "label": "Shared across projects",
+              "children": [
+                "Central warehouse",
+                "Shared equipment fleet",
+                "QA/QC and survey teams"
+              ]
+            },
+            {
+              "label": "Corporate overheads",
+              "children": [
+                "Head office, indirect staff",
+                "General tendering",
+                "General interest"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "The first layer should be allocated down to work packages within the project. The second should be charged to each project by actual usage. The third should be allocated only for management purposes, and many companies choose not to allocate it at all, comparing total project gross margin with total corporate overhead instead. Blending the three layers into a single rate is a common source of project profit figures that nobody can explain."
+      },
+      {
+        "type": "h2",
+        "text": "Choosing an allocation base: no single rate fits everything"
+      },
+      {
+        "type": "p",
+        "text": "An allocation base is the measure used to split a shared cost among the receiving projects or packages. A good base has a reasonable cause-and-effect link with how the cost arises, can be measured from existing data and stays stable across periods. Commonly used bases:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Direct cost: simple, already in the cost ledger; suits site overheads when packages have a similar cost mix.",
+          "Revenue or certified value: reflects each project’s “capacity to carry” cost; often used for corporate overheads.",
+          "Construction time or months active: sensible for site facilities, security and site management salaries – costs driven by time rather than quantity.",
+          "Actual usage: equipment shifts, QA/QC team deployments, quantities passing through the central warehouse; the most accurate but requires complete records."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Hypothetical example: same cost, two results"
+      },
+      {
+        "type": "p",
+        "text": "A company has quarterly corporate overheads of VND 1.8 billion and three projects A, B and C. Direct costs in the quarter are 8, 4 and 3 billion; certified values are 9, 6 and 3 billion. Allocated by direct cost, project B receives 480 million and project C 360 million. Allocated by certified value, project B receives 600 million while C gets only 300 million. The 120 million difference on project B can be enough to turn a thin-margin quarter into a reported loss."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "allocation-bases",
+          "kind": "bars",
+          "title": "Same 1.8 billion of overhead, two bases, two results",
+          "caption": "Switching from direct cost to certified value as the base adds 120 million to project B and removes 60 million from project C.",
+          "alt": "Hypothetical overhead allocation bar chart: project B receives 480 million by direct cost and 600 million by certified value; project C receives 360 million and 300 million.",
+          "note": "Hypothetical example",
+          "unit": "million VND",
+          "items": [
+            {
+              "label": "B – by direct cost",
+              "value": 480,
+              "tone": "muted"
+            },
+            {
+              "label": "B – by certified value",
+              "value": 600,
+              "tone": "accent"
+            },
+            {
+              "label": "C – by direct cost",
+              "value": 360,
+              "tone": "muted"
+            },
+            {
+              "label": "C – by certified value",
+              "value": 300
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "No base is absolutely right. What matters is that management knows which base is in use, understands its effect, and does not switch bases midway just to make one project look better in a reporting period."
+      },
+      {
+        "type": "h2",
+        "text": "Allocate at a planned rate or at actual cost?"
+      },
+      {
+        "type": "p",
+        "text": "Actual overhead is usually complete only after the month is closed, while the site team needs package costs during the month. There are two approaches:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Allocate actuals at period end: wait until the month’s overheads are complete, then split by the base. Accurate but slow, and mid-month figures always lack the overhead share.",
+          "Allocate at a planned rate: at the start of the year or project, estimate total overhead and the total base to get a rate, for example 6% of direct cost; whenever direct cost is recorded, the matching overhead is charged immediately. At period end, compare with actuals and deal with the difference."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "With the second approach, the difference between overhead absorbed and overhead actually incurred must be tracked separately. If it is large and recurs for several periods, the planned rate has gone stale – perhaps the company has rented more office space, or a large project has slipped and shrunk the total base. Adjust the rate period by period, with approval and a recorded reason."
+      },
+      {
+        "type": "h2",
+        "text": "Pushing site overheads down to work packages"
+      },
+      {
+        "type": "p",
+        "text": "Within a project, site overheads need to reach WBS work packages so that each package’s cost can be compared with the estimate and the contract value. In practice, record these costs to a project-level overhead cost code flagged as indirect, then allocate them periodically to the packages active in that period."
+      },
+      {
+        "type": "p",
+        "text": "Two points are often missed. First, only allocate to packages actually active in the period; a completed or not-yet-started package should not carry this month’s security cost. Second, the internal construction estimate should include overheads using the same logic; otherwise budget-versus-actual at package level will always be off, because one side includes overhead and the other does not."
+      },
+      {
+        "type": "quote",
+        "text": "A good allocation base is one the project director can explain back in a single sentence."
+      },
+      {
+        "type": "h2",
+        "text": "Common mistakes in overhead allocation"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Loading overheads onto the project with the highest revenue in the period to “balance” profits, which makes project reports meaningless.",
+          "Changing the base mid-year without restating earlier periods, so trend comparisons are wrong.",
+          "Leaving part of the cost permanently in the shared code, so total project costs are always understated.",
+          "Including corporate overhead in the cost used to assess project directors, who cannot control it.",
+          "Not keeping the rate and its basis, so no one can explain the figure at review or final account."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "A short allocation policy – listing each overhead group, its base, frequency and approver – usually settles most arguments between accounting and the site team. For financial accounting and tax purposes, allocation is also subject to current regulations, so consult your chief accountant or a professional adviser before applying it."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports overhead allocation"
+      },
+      {
+        "type": "p",
+        "text": "In ConBase Construction ERP, each cost code (CBS) can be flagged as direct or indirect, fixed or variable, and given an allocation rule. Costs are allocated to WBS items and cost codes per document or per document line, and there is a function to spread overhead across a project. The project cost ledger records costs in committed, incurred and settled stages, so allocated overhead sits alongside direct cost on the WBS × cost code matrix and flows into the project profitability report. Among the cost anomaly rules is one that flags unallocated cost for a responsible person to resolve."
+      },
+      {
+        "type": "p",
+        "text": "The system does not choose a base or adjust rates on the company’s behalf; the allocation policy remains a decision for management and the chief accountant. If you would like to see overhead allocation on sample data, you can request a demo or a consultation with the ConBase team."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What do construction project overheads include?",
+        "a": "Typically site overheads such as temporary facilities, construction utilities, security and site management salaries, plus costs shared across projects such as the central warehouse or equipment fleet. Corporate overhead is a separate layer and should be kept apart when allocating."
+      },
+      {
+        "q": "What base should be used to allocate corporate overheads?",
+        "a": "Revenue or certified value is common, because it reflects each project’s capacity to carry cost. Whatever base you choose, keep it stable across periods and write it into an internal policy."
+      },
+      {
+        "q": "How often should overheads be allocated?",
+        "a": "Monthly suits most contractors and matches the cost reporting cycle. If mid-month figures are needed, use a planned rate and settle the difference at period end."
+      },
+      {
+        "q": "Should corporate overhead count when assessing project directors?",
+        "a": "Usually not, because project directors cannot control it. Assessing gross margin after site overheads is fairer and more actionable."
+      }
+    ]
+  }
+}

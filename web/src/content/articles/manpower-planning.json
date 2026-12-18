@@ -1,0 +1,406 @@
+{
+  "key": "manpower-planning",
+  "published": "2026-12-18",
+  "cover": "siteDiary",
+  "modules": [
+    "construction",
+    "project"
+  ],
+  "related": [
+    "digital-site-diary",
+    "subcontractor-management",
+    "progress-by-verified-quantity"
+  ],
+  "vi": {
+    "slug": "ke-hoach-nhan-luc-cong-truong",
+    "title": "Nhân lực công trường: lập kế hoạch theo tổ đội và thầu phụ",
+    "description": "Lập kế hoạch nhân lực công trường từ khối lượng, năng suất và tiến độ; theo dõi theo tổ đội, thầu phụ và so với thực tế hằng ngày để xử lý thiếu người sớm.",
+    "category": "Quản lý thi công",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Nhân lực công trường là biến số khó kiểm soát nhất trong thi công. Vật tư có thể đặt trước, máy có thể thuê thêm, nhưng khi tổ xây trát chỉ còn một nửa sau Tết hay thầu phụ cốp pha rút người sang công trình khác, tiến độ trượt ngay lập tức. Nhiều ban chỉ huy chỉ biết công trường đang thiếu người khi khối lượng tuần đã không đạt."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết hướng dẫn cách lập kế hoạch nhân lực theo tổ đội và thầu phụ: tính nhu cầu từ khối lượng và năng suất, ràng buộc cam kết với thầu phụ, ghi nhận nhân lực thực tế mỗi ngày và so sánh để hành động sớm. Bài không bàn về chấm công hay tính lương – đó là phạm vi của hệ thống nhân sự, tiền lương."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao kế hoạch nhân lực thường chỉ là con số ước chừng"
+      },
+      {
+        "type": "p",
+        "text": "Trên nhiều công trường, “kế hoạch nhân lực” là một dòng trong báo cáo tháng: “dự kiến 80 – 100 công nhân”. Con số đó không gắn với hạng mục, không chia theo tổ đội và không có cách nào kiểm tra đúng sai. Những hệ quả quen thuộc:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Thầu phụ tự quyết số người đưa vào; tổng thầu chỉ phản ứng khi tiến độ đã chậm.",
+          "Các tổ đội chồng lấn: cốp pha, cốt thép, điện nước cùng dồn vào một tầng, gây chờ việc và mất an toàn.",
+          "Không có căn cứ để yêu cầu thầu phụ tăng người, vì hợp đồng không ghi cam kết nhân lực tối thiểu.",
+          "Chi phí nhân công khoán, công nhật tăng mà không giải thích được là do thiếu năng suất hay do khối lượng tăng."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "planning-approach",
+          "kind": "compare",
+          "title": "Hai cách lập kế hoạch nhân lực",
+          "caption": "Kế hoạch tính từ khối lượng và năng suất cho phép so sánh với thực tế hằng ngày; con số ước chừng thì không.",
+          "alt": "So sánh hai cách lập kế hoạch nhân lực công trường: ước chừng theo kinh nghiệm và tính từ khối lượng, năng suất, tiến độ hạng mục kết hợp dữ liệu nhân lực thực tế trong nhật ký.",
+          "left": {
+            "title": "Ước chừng theo kinh nghiệm",
+            "items": [
+              "“Tháng này cần khoảng 80 người”",
+              "Không gắn với hạng mục, tổ đội",
+              "Thầu phụ tự quyết số người",
+              "Chỉ biết thiếu khi đã chậm"
+            ]
+          },
+          "right": {
+            "title": "Tính từ khối lượng, năng suất",
+            "items": [
+              "Công = khối lượng ÷ năng suất",
+              "Theo tổ đội, thầu phụ, theo tuần",
+              "Cam kết nhân lực trong hợp đồng",
+              "So với nhân lực thực tế mỗi ngày"
+            ]
+          }
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Tính nhu cầu nhân lực từ khối lượng và năng suất"
+      },
+      {
+        "type": "p",
+        "text": "Cách làm đơn giản và đáng tin nhất là đi từ khối lượng công việc. Với mỗi hạng mục trong WBS, ban chỉ huy cần ba con số: khối lượng còn lại, năng suất của tổ đội (theo định mức nội bộ hoặc kinh nghiệm thực tế của chính doanh nghiệp) và khoảng thời gian thi công theo tiến độ."
+      },
+      {
+        "type": "h3",
+        "text": "Ví dụ giả định: tổ xây trát tầng 6–10"
+      },
+      {
+        "type": "p",
+        "text": "Ví dụ giả định: khối lượng xây tường tầng 6 đến tầng 10 là 2.400 m². Năng suất thực tế của tổ xây ở các công trình trước khoảng 8 m² một công. Nhu cầu là 2.400 ÷ 8 = 300 công. Tiến độ dành 20 ngày làm việc cho phần xây, vậy tổ xây cần trung bình 15 thợ mỗi ngày, cộng thêm phụ hồ theo tỷ lệ tổ đội quen dùng. Nếu thêm phần trát cùng giai đoạn, tổng nhu cầu của tổ xây trát có thể lên khoảng 25 người mỗi ngày."
+      },
+      {
+        "type": "p",
+        "text": "Làm tương tự cho từng tổ đội – cốp pha, cốt thép, bê tông, điện nước, hoàn thiện – rồi cộng theo tuần sẽ được biểu đồ nhân lực (histogram). Biểu đồ này cho thấy đỉnh nhân lực rơi vào tuần nào, tổ đội nào chồng lấn, và liệu lán trại, nhà vệ sinh, lối đi, thiết bị nâng có đáp ứng được đỉnh đó không."
+      },
+      {
+        "type": "h2",
+        "text": "Phân bổ theo tổ đội và thầu phụ"
+      },
+      {
+        "type": "p",
+        "text": "Khi đã có nhu cầu theo tuần, bước tiếp theo là quyết định ai cung cấp. Với tổ đội của doanh nghiệp, đây là bài toán điều động giữa các công trình. Với thầu phụ, kế hoạch nhân lực nên trở thành cam kết:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Ghi nhân lực tối thiểu theo giai đoạn vào hợp đồng hoặc phụ lục thầu phụ, kèm cơ chế xử lý khi không đáp ứng.",
+          "Yêu cầu thầu phụ gửi kế hoạch nhân lực tuần trước buổi giao ban, theo đúng hạng mục được giao.",
+          "Kiểm tra chéo kế hoạch nhân lực với mặt bằng thi công: đủ diện tích làm việc, đủ vật tư, đủ máy hay chưa.",
+          "Thống nhất cách ghi nhận số người thực tế hằng ngày – ai đếm, đếm lúc nào, ghi vào đâu."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Một chi tiết hay bị bỏ qua là kỹ năng. Mười người “thợ” không bằng mười thợ chính có kinh nghiệm; nên tách thợ chính và lao động phổ thông khi lập kế hoạch cho các tổ đội cần tay nghề cao như cốp pha nhôm, chống thấm hay hoàn thiện."
+      },
+      {
+        "type": "h2",
+        "text": "Theo dõi nhân lực thực tế mỗi ngày"
+      },
+      {
+        "type": "p",
+        "text": "Kế hoạch chỉ có giá trị khi được so với thực tế. Nguồn thực tế tốt nhất là nhật ký công trường: mỗi ngày ghi số người theo tổ đội, theo thầu phụ, cùng thời tiết và công việc thực hiện. Khi dữ liệu này có cấu trúc, ban chỉ huy có thể tính bình quân tuần và so với kế hoạch:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "plan-vs-actual",
+          "kind": "bars",
+          "title": "Nhân lực tổ xây trát: kế hoạch và thực tế",
+          "caption": "Tổ xây trát chỉ đạt 14 người so với kế hoạch 25 – tín hiệu cần xử lý trước khi khối lượng xây bị dồn sang tháng sau.",
+          "alt": "Biểu đồ cột ví dụ giả định về kế hoạch nhân lực công trường: tổ xây trát cần 25 người mỗi ngày theo kế hoạch nhưng thực tế bình quân chỉ 14 người, tổ cốp pha 30 so với 24.",
+          "note": "Ví dụ giả định – bình quân người/ngày trong tuần",
+          "unit": "người/ngày",
+          "items": [
+            {
+              "label": "Cốp pha – kế hoạch",
+              "value": 30,
+              "tone": "muted"
+            },
+            {
+              "label": "Cốp pha – thực tế",
+              "value": 24
+            },
+            {
+              "label": "Xây trát – kế hoạch",
+              "value": 25,
+              "tone": "muted"
+            },
+            {
+              "label": "Xây trát – thực tế",
+              "value": 14,
+              "tone": "accent"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Trong ví dụ giả định trên, tổ cốp pha thiếu một chút nhưng khối lượng vẫn bám tiến độ; tổ xây trát chỉ đạt khoảng 56% nhân lực kế hoạch và khối lượng xây tuần đã hụt. Đây là lúc ban chỉ huy làm việc với thầu phụ, căn cứ vào cam kết trong hợp đồng, hoặc điều chỉnh trình tự để tránh dồn việc. Đọc nhân lực cùng với khối lượng đã xác nhận còn giúp phân biệt hai tình huống khác nhau: thiếu người, hoặc đủ người nhưng năng suất thấp."
+      },
+      {
+        "type": "quote",
+        "text": "Kế hoạch nhân lực tốt không phải là con số chính xác, mà là con số có thể so sánh với thực tế mỗi tuần."
+      },
+      {
+        "type": "h2",
+        "text": "Những sai lầm thường gặp"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Lập kế hoạch một lần đầu dự án rồi không cập nhật khi tiến độ thay đổi.",
+          "Dùng năng suất định mức dự toán thay vì năng suất thực tế của tổ đội, khiến kế hoạch quá lạc quan.",
+          "Chỉ đếm tổng số người trên công trường, không tách theo tổ đội và thầu phụ.",
+          "Nhầm lẫn giữa kế hoạch nhân lực (quản lý thi công) và chấm công, tính lương (quản lý nhân sự), rồi bắt chỉ huy trưởng làm cả hai trên cùng một bảng Excel."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ kế hoạch nhân lực như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trong ConBase Construction ERP, nhật ký công trường ghi nhân lực theo từng ngày với số người theo tổ nghề và theo thầu phụ, cùng thời tiết, công việc, vấn đề và chỉ đạo; nhật ký có quy trình gửi, xác nhận hoặc trả lại. WBS có ngày kế hoạch, ngày thực tế và baseline, còn tiến độ được tổng hợp từ khối lượng đã xác nhận, nên dữ liệu nhân lực có thể được đọc cạnh tiến độ từng hạng mục. Chức năng kế hoạch thi công hiện mới triển khai một phần (dựa trên ngày kế hoạch của WBS và baseline); ConBase chưa có module lập biểu đồ nhân lực tự động, vì vậy nhu cầu nhân lực theo tuần vẫn do ban chỉ huy tính theo phương pháp ở trên."
+      },
+      {
+        "type": "p",
+        "text": "ConBase không có chức năng chấm công hay tính lương; tiền lương nằm ở hệ thống nhân sự HrOnline, và ConBase có bộ kết nối tích hợp với HrOnline (có thể cần điều chỉnh khi kết nối thực tế). Doanh nghiệp có thể đăng ký demo để xem nhật ký công trường và dữ liệu nhân lực trên dữ liệu mẫu."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Làm sao tính số công nhân cần cho một hạng mục?",
+        "a": "Lấy khối lượng chia cho năng suất một công để ra tổng số công, rồi chia cho số ngày thi công theo tiến độ để ra số người bình quân mỗi ngày."
+      },
+      {
+        "q": "Nên dùng năng suất định mức hay năng suất thực tế?",
+        "a": "Để lập kế hoạch nhân lực nên ưu tiên năng suất thực tế của tổ đội ở các công trình trước; định mức dự toán dùng để lập giá và có thể khác năng suất thực tế."
+      },
+      {
+        "q": "Có nên ghi cam kết nhân lực trong hợp đồng thầu phụ?",
+        "a": "Nên. Cam kết nhân lực tối thiểu theo giai đoạn là căn cứ để tổng thầu yêu cầu thầu phụ bổ sung người khi tiến độ chậm."
+      },
+      {
+        "q": "Kế hoạch nhân lực có thay thế chấm công không?",
+        "a": "Không. Kế hoạch nhân lực là công cụ quản lý thi công; chấm công và tính lương thuộc hệ thống nhân sự, tiền lương."
+      }
+    ]
+  },
+  "en": {
+    "slug": "site-manpower-planning",
+    "title": "Site manpower planning by crew and subcontractor",
+    "description": "Plan construction site manpower from quantities, productivity and schedule; track it by crew and subcontractor and against daily actuals to catch shortfalls early.",
+    "category": "Site management",
+    "author": "ConBase team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "Site manpower is the hardest variable to control in construction. Materials can be ordered ahead and equipment can be hired, but when the masonry crew comes back at half strength after the Lunar New Year, or the formwork subcontractor moves people to another job, the schedule slips at once. Many site teams only discover they are short of people when the week’s quantities have already been missed."
+      },
+      {
+        "type": "p",
+        "text": "This article explains how to plan manpower by crew and subcontractor: derive demand from quantities and productivity, tie subcontractors to commitments, record actual headcount every day and compare in time to act. It does not cover timesheets or payroll – those belong to HR and payroll systems."
+      },
+      {
+        "type": "h2",
+        "text": "Why manpower plans are often just rough guesses"
+      },
+      {
+        "type": "p",
+        "text": "On many sites the “manpower plan” is one line in the monthly report: “expected 80–100 workers”. It is not tied to work items, not split by crew, and there is no way to check it. The familiar consequences:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Subcontractors decide how many people to send; the main contractor reacts only once the schedule is late.",
+          "Crews collide: formwork, rebar and MEP all pile onto the same floor, causing waiting time and safety risks.",
+          "There is no basis for asking a subcontractor to add people, because the contract sets no minimum headcount.",
+          "Piece-rate and day-labour costs rise with no way to tell whether productivity fell or quantities grew."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "planning-approach",
+          "kind": "compare",
+          "title": "Two ways to plan site manpower",
+          "caption": "A plan derived from quantities and productivity can be compared with daily actuals; a rough guess cannot.",
+          "alt": "Comparison of two approaches to site manpower planning: a rough guess from experience versus a plan derived from quantities, productivity and work-item schedules, checked against actual headcount in the site diary.",
+          "left": {
+            "title": "Rough guess from experience",
+            "items": [
+              "“About 80 people this month”",
+              "Not tied to work items or crews",
+              "Subcontractors decide headcount",
+              "Shortfalls seen only once late"
+            ]
+          },
+          "right": {
+            "title": "From quantities and productivity",
+            "items": [
+              "Man-days = quantity ÷ productivity",
+              "By crew, subcontractor and week",
+              "Headcount committed in contracts",
+              "Compared with daily actuals"
+            ]
+          }
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Deriving manpower demand from quantities and productivity"
+      },
+      {
+        "type": "p",
+        "text": "The simplest and most reliable approach starts from the work quantities. For each WBS work item the site team needs three numbers: the remaining quantity, the crew’s productivity (from internal norms or the company’s own past performance) and the duration allowed by the schedule."
+      },
+      {
+        "type": "h3",
+        "text": "Hypothetical example: masonry crew, levels 6–10"
+      },
+      {
+        "type": "p",
+        "text": "Hypothetical example: blockwork on levels 6 to 10 totals 2,400 m². The masonry crew’s actual productivity on previous jobs is about 8 m² per man-day. Demand is 2,400 ÷ 8 = 300 man-days. The schedule allows 20 working days, so the crew needs an average of 15 masons a day, plus labourers in the crew’s usual ratio. Add plastering in the same period and the masonry-and-plaster crew may need around 25 people a day."
+      },
+      {
+        "type": "p",
+        "text": "Repeat this for each crew – formwork, rebar, concrete, MEP, finishes – and add up by week to get a manpower histogram. It shows which week hits the peak, which crews overlap, and whether site facilities, welfare, access routes and lifting equipment can cope with that peak."
+      },
+      {
+        "type": "h2",
+        "text": "Allocating by crew and subcontractor"
+      },
+      {
+        "type": "p",
+        "text": "Once weekly demand is known, the next question is who supplies it. For the company’s own crews, it is a matter of deployment across projects. For subcontractors, the manpower plan should become a commitment:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Write minimum headcount by phase into the subcontract or its appendix, with a remedy if it is not met.",
+          "Ask subcontractors to submit a weekly manpower plan before the site meeting, against the work items they hold.",
+          "Cross-check the manpower plan with workfronts: enough space, materials and equipment for that many people.",
+          "Agree how actual headcount is recorded every day – who counts, when, and where it is entered."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Skills are an often-overlooked detail. Ten “workers” are not the same as ten experienced tradespeople; separate skilled trades from general labour when planning crews that need high skills, such as aluminium formwork, waterproofing or finishes."
+      },
+      {
+        "type": "h2",
+        "text": "Tracking actual manpower every day"
+      },
+      {
+        "type": "p",
+        "text": "A plan has value only when compared with reality. The best source of actuals is the site diary: each day it records headcount by trade and subcontractor, along with weather and the work done. When that data is structured, the site team can average it by week and compare with the plan:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "plan-vs-actual",
+          "kind": "bars",
+          "title": "Masonry crew headcount: planned vs actual",
+          "caption": "The masonry crew averaged only 14 people against a plan of 25 – a signal to act before the blockwork quantity slips into next month.",
+          "alt": "Hypothetical bar chart for site manpower planning: the masonry and plastering crew needs 25 people a day per plan but averaged only 14, while the formwork crew averaged 24 against 30.",
+          "note": "Hypothetical example – average people per day over the week",
+          "unit": "people/day",
+          "items": [
+            {
+              "label": "Formwork – planned",
+              "value": 30,
+              "tone": "muted"
+            },
+            {
+              "label": "Formwork – actual",
+              "value": 24
+            },
+            {
+              "label": "Masonry – planned",
+              "value": 25,
+              "tone": "muted"
+            },
+            {
+              "label": "Masonry – actual",
+              "value": 14,
+              "tone": "accent"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "In this hypothetical example the formwork crew is slightly short but its quantities are on track; the masonry crew reached only about 56% of the planned headcount and the week’s blockwork fell short. That is the moment to meet the subcontractor, referring to the commitment in the contract, or to resequence work to avoid a pile-up. Reading manpower together with verified quantities also separates two different situations: not enough people, or enough people with low productivity."
+      },
+      {
+        "type": "quote",
+        "text": "A good manpower plan is not an exact number, but a number you can compare with reality every week."
+      },
+      {
+        "type": "h2",
+        "text": "Common mistakes"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Planning once at project start and never updating when the schedule changes.",
+          "Using estimating norms instead of the crew’s real productivity, which makes the plan too optimistic.",
+          "Counting only the total number of people on site, not by crew and subcontractor.",
+          "Confusing manpower planning (site management) with timesheets and payroll (HR), then asking the site manager to do both in one Excel sheet."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports manpower planning"
+      },
+      {
+        "type": "p",
+        "text": "In ConBase Construction ERP the site diary records daily manpower as headcount by trade and by subcontractor, alongside weather, work done, issues and instructions; diaries go through a submit, confirm or return workflow. The WBS holds planned dates, actual dates and baselines, and progress is rolled up from verified quantities, so manpower data can be read next to the progress of each work item. The construction planning function is currently partially available (based on WBS planned dates and baselines); ConBase does not yet have a module that builds manpower histograms automatically, so weekly manpower demand is still calculated by the site team using the method above."
+      },
+      {
+        "type": "p",
+        "text": "ConBase has no timesheet or payroll function; payroll stays in the HrOnline HR system, and ConBase provides an integration connector for HrOnline (a live connection may need adaptation). You can request a demo to see the site diary and manpower data on sample data."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How do I calculate how many workers a work item needs?",
+        "a": "Divide the quantity by productivity per man-day to get total man-days, then divide by the scheduled working days to get the average number of people per day."
+      },
+      {
+        "q": "Should I use estimating norms or actual productivity?",
+        "a": "For manpower planning, prefer the crew’s actual productivity on previous jobs; estimating norms are meant for pricing and may differ from real output."
+      },
+      {
+        "q": "Should manpower commitments be written into subcontracts?",
+        "a": "Yes. A minimum headcount by phase gives the main contractor a basis to require more people when the schedule slips."
+      },
+      {
+        "q": "Does a manpower plan replace timesheets?",
+        "a": "No. The manpower plan is a site management tool; timesheets and payroll belong to the HR and payroll system."
+      }
+    ]
+  }
+}

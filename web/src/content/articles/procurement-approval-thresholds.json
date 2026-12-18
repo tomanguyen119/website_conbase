@@ -1,0 +1,505 @@
+{
+  "key": "procurement-approval-thresholds",
+  "published": "2026-12-18",
+  "cover": "purchaseRequests",
+  "modules": [
+    "procurement"
+  ],
+  "related": [
+    "four-eyes-approval",
+    "purchase-request-to-po",
+    "commitment-cost"
+  ],
+  "vi": {
+    "slug": "nguong-phe-duyet-mua-hang",
+    "title": "Phân cấp phê duyệt mua hàng: thiết kế ngưỡng giá trị và ủy quyền",
+    "description": "Phân cấp phê duyệt mua hàng theo giá trị, tình trạng ngân sách và loại chứng từ; chống chia nhỏ đơn, ủy quyền khi vắng mặt để công trường không phải chờ.",
+    "category": "Quản lý mua hàng",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 7,
+    "body": [
+      {
+        "type": "p",
+        "text": "Phân cấp phê duyệt mua hàng là cách doanh nghiệp xây dựng quyết định ai được ký cho khoản mua nào, ở mức giá trị nào. Thiết kế quá chặt thì tổng giám đốc ký cả đơn mua đinh vít và công trường đứng chờ vật tư; thiết kế quá lỏng thì một đơn hàng vài tỷ có thể đi qua với một chữ ký duy nhất."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này tập trung riêng vào mua hàng: phê duyệt ở điểm nào trong chuỗi từ phiếu yêu cầu đến thanh toán, cách đặt ngưỡng giá trị, xử lý đơn vượt ngân sách, chống chia nhỏ đơn hàng, ủy quyền khi vắng mặt và cách rà soát bảng phân cấp sau vài tháng vận hành. Nguyên tắc bốn mắt và phân tách nhiệm vụ nói chung đã được trình bày trong một bài riêng."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao bảng phân cấp mua hàng hay “đẹp trên giấy”"
+      },
+      {
+        "type": "p",
+        "text": "Nhiều doanh nghiệp đã có quy chế mua hàng, nhưng thực tế vận hành khác xa văn bản. Một số nguyên nhân thường gặp:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Ngưỡng được sao chép từ doanh nghiệp khác hoặc đặt từ nhiều năm trước, không còn phù hợp với quy mô công trình hiện tại.",
+          "Mọi khoản mua đều phải lên ban giám đốc, nên lãnh đạo ký theo thói quen mà không thật sự xem xét – phê duyệt trở thành thủ tục.",
+          "Không quy định rõ phê duyệt cái gì: duyệt nhu cầu, duyệt nhà cung cấp hay duyệt giá trị cam kết, nên một người ký cùng lúc cả ba.",
+          "Đơn hàng được chia nhỏ để lọt dưới ngưỡng, hoặc mua trước rồi hợp thức hóa sau với lý do “gấp”.",
+          "Khi người duyệt đi công tác, hồ sơ nằm chờ vì không có cơ chế ủy quyền chính thức."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Phê duyệt cái gì: bốn điểm quyết định trong chuỗi mua hàng"
+      },
+      {
+        "type": "p",
+        "text": "Một chuỗi mua hàng công trình thường có bốn quyết định khác nhau, và mỗi quyết định nên do người hiểu rõ nhất vấn đề đó chịu trách nhiệm. Tách bạch như vậy giúp mỗi cấp duyệt nhanh hơn vì chỉ phải trả lời một câu hỏi."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "approval-points",
+          "kind": "flow",
+          "title": "Bốn điểm phê duyệt trong chuỗi mua hàng",
+          "caption": "Mỗi điểm phê duyệt trả lời một câu hỏi khác nhau; ngưỡng giá trị quan trọng nhất ở bước đơn hàng/hợp đồng, nơi cam kết thương mại được tạo ra.",
+          "alt": "Sơ đồ quy trình phân cấp phê duyệt mua hàng gồm bốn điểm: duyệt phiếu yêu cầu, duyệt kết quả chọn nhà cung cấp, duyệt đơn hàng hoặc hợp đồng theo ngưỡng giá trị, duyệt đề nghị thanh toán.",
+          "steps": [
+            {
+              "label": "Phiếu yêu cầu",
+              "detail": "Có cần không? Đúng khối lượng, đúng kế hoạch?"
+            },
+            {
+              "label": "Chọn nhà cung cấp",
+              "detail": "So sánh báo giá, lý do chọn"
+            },
+            {
+              "label": "Đơn hàng / hợp đồng",
+              "detail": "Cam kết thương mại – áp ngưỡng giá trị"
+            },
+            {
+              "label": "Đề nghị thanh toán",
+              "detail": "Đã nhận hàng, đủ chứng từ chưa?"
+            }
+          ],
+          "highlight": 2
+        }
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Phiếu yêu cầu vật tư: xác nhận nhu cầu – đúng chủng loại, đúng khối lượng theo dự toán và kế hoạch thi công. Người duyệt thường là chỉ huy trưởng hoặc giám đốc dự án.",
+          "Kết quả chọn nhà cung cấp: xác nhận quy trình chào giá đúng, so sánh minh bạch, lý do chọn hợp lý. Phòng mua hàng đề xuất, cấp quản lý độc lập duyệt.",
+          "Đơn hàng hoặc hợp đồng mua: đây là lúc doanh nghiệp tạo ra cam kết thương mại, nên ngưỡng giá trị được áp chặt nhất ở bước này.",
+          "Đề nghị thanh toán: xác nhận hàng đã nhận, chứng từ đã đủ, số tiền khớp với đơn hàng – thuộc trách nhiệm kế toán và tài chính."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Ngưỡng giá trị không nhất thiết áp dụng giống nhau ở cả bốn điểm. Phiếu yêu cầu nằm trong kế hoạch mua đã duyệt có thể chỉ cần một cấp; trong khi đơn hàng cùng giá trị nhưng chọn nhà cung cấp không có giá thấp nhất thì nên cần thêm một cấp giải trình."
+      },
+      {
+        "type": "h2",
+        "text": "Thiết kế ngưỡng giá trị: ví dụ một bảng phân cấp"
+      },
+      {
+        "type": "p",
+        "text": "Ví dụ giả định cho một nhà thầu quy mô vừa: đơn hàng dưới 50 triệu đồng do chỉ huy trưởng duyệt; từ 50 đến 500 triệu thêm trưởng phòng mua hàng; từ 500 triệu đến 2 tỷ thêm giám đốc dự án; trên 2 tỷ cần tổng giám đốc. Con số cụ thể phụ thuộc quy mô doanh nghiệp, nhưng logic nên giữ: càng lớn càng thêm cấp, và mỗi cấp thêm vào phải có lý do để xem xét."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "threshold-matrix",
+          "kind": "matrix",
+          "title": "Ví dụ bảng phân cấp theo giá trị đơn hàng",
+          "caption": "Ngưỡng càng cao thì càng thêm cấp duyệt; đơn hàng vượt ngân sách luôn cần thêm giám đốc dự án dù giá trị nhỏ.",
+          "alt": "Ma trận ví dụ giả định về phân cấp phê duyệt mua hàng: bốn mức giá trị đơn hàng và các cấp phê duyệt tương ứng gồm chỉ huy trưởng, trưởng phòng mua hàng, giám đốc dự án và tổng giám đốc.",
+          "note": "Ví dụ giả định – mỗi doanh nghiệp tự đặt ngưỡng",
+          "corner": "Giá trị đơn hàng",
+          "columns": [
+            "Chỉ huy trưởng",
+            "TP mua hàng",
+            "GĐ dự án",
+            "Tổng giám đốc"
+          ],
+          "rows": [
+            {
+              "label": "Dưới 50 triệu",
+              "cells": [
+                "✓",
+                "—",
+                "—",
+                "—"
+              ]
+            },
+            {
+              "label": "50–500 triệu",
+              "cells": [
+                "✓",
+                "✓",
+                "—",
+                "—"
+              ]
+            },
+            {
+              "label": "500 triệu – 2 tỷ",
+              "cells": [
+                "✓",
+                "✓",
+                "✓",
+                "—"
+              ]
+            },
+            {
+              "label": "Trên 2 tỷ",
+              "cells": [
+                "✓",
+                "✓",
+                "✓",
+                "✓"
+              ]
+            },
+            {
+              "label": "Vượt ngân sách",
+              "cells": [
+                "✓",
+                "✓",
+                "✓",
+                "Theo ngưỡng"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Khi đặt ngưỡng, cần thống nhất vài quy ước để tránh tranh cãi: giá trị tính trước hay sau thuế GTGT; với hợp đồng khung thì tính theo từng đơn đặt hàng hay theo giá trị ước tính cả hợp đồng; và phụ lục tăng giá trị thì xét theo phần tăng thêm hay theo tổng giá trị mới. Nên chọn tổng giá trị mới, để một hợp đồng không thể lớn dần qua nhiều phụ lục nhỏ mà không ai ở cấp cao nhìn thấy."
+      },
+      {
+        "type": "h3",
+        "text": "Ngưỡng theo tình trạng ngân sách"
+      },
+      {
+        "type": "p",
+        "text": "Giá trị chưa đủ để quyết định mức rủi ro. Một đơn hàng 300 triệu nằm gọn trong ngân sách hạng mục ít rủi ro hơn một đơn 100 triệu làm hạng mục vượt ngân sách. Vì vậy, nhiều doanh nghiệp bổ sung quy tắc: đơn hàng làm vượt ngân sách luôn cần thêm giám đốc dự án duyệt, kèm giải trình và phương án bù đắp, bất kể giá trị."
+      },
+      {
+        "type": "h3",
+        "text": "Chống chia nhỏ đơn hàng"
+      },
+      {
+        "type": "p",
+        "text": "Chia nhỏ là lỗ hổng phổ biến nhất của mọi bảng phân cấp. Cách phòng ngừa thực tế: quy định rõ trong quy chế rằng các đơn cùng nhà cung cấp, cùng chủng loại, cùng công trình trong một khoảng thời gian ngắn được cộng gộp để xác định cấp duyệt; dùng hợp đồng nguyên tắc cho vật tư mua lặp lại; và định kỳ lọc báo cáo các đơn hàng có giá trị sát dưới ngưỡng để kiểm tra."
+      },
+      {
+        "type": "h3",
+        "text": "Mua khẩn cấp"
+      },
+      {
+        "type": "p",
+        "text": "Công trường luôn có tình huống cần mua ngay. Thay vì để “gấp” trở thành lý do bỏ qua quy trình, hãy thiết kế một luồng khẩn cấp có hạn mức thấp, cho phép mua trước và duyệt bổ sung trong thời hạn ngắn, và theo dõi riêng số lượng đơn khẩn cấp của từng công trường. Nếu một công trường liên tục mua khẩn cấp, vấn đề nằm ở kế hoạch mua hàng chứ không phải ở quy trình duyệt."
+      },
+      {
+        "type": "h2",
+        "text": "Ủy quyền, vắng mặt và thời hạn xử lý"
+      },
+      {
+        "type": "p",
+        "text": "Một bảng phân cấp tốt phải trả lời được câu hỏi: khi người duyệt vắng mặt thì sao? Các nguyên tắc nên có:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Ủy quyền bằng văn bản hoặc trên hệ thống, có thời hạn bắt đầu và kết thúc, không ủy quyền vô thời hạn.",
+          "Người nhận ủy quyền không được là chính người lập đề nghị, để không phá vỡ nguyên tắc bốn mắt.",
+          "Mỗi cấp có thời hạn xử lý; quá hạn thì hệ thống nhắc người duyệt và cấp trên, thay vì để hồ sơ nằm im.",
+          "Mọi phê duyệt thay đều được ghi nhận là “duyệt theo ủy quyền” để truy vết sau này."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "Một bảng phân cấp mua hàng tốt không làm chậm công trường – nó chỉ khiến những khoản mua lớn phải được nhìn kỹ hơn."
+      },
+      {
+        "type": "h2",
+        "text": "Rà soát bảng phân cấp sau vài tháng vận hành"
+      },
+      {
+        "type": "p",
+        "text": "Bảng phân cấp nên được xem lại định kỳ, ví dụ mỗi sáu tháng, dựa trên dữ liệu thực tế thay vì cảm nhận. Một vài câu hỏi hữu ích: thời gian duyệt trung bình ở mỗi cấp là bao lâu; tỷ lệ hồ sơ bị trả lại ở cấp nào cao nhất; bao nhiêu đơn hàng có giá trị nằm sát dưới ngưỡng; bao nhiêu đơn đi theo luồng khẩn cấp; và lãnh đạo cấp cao có thực sự đọc những gì mình ký hay không. Nếu tổng giám đốc duyệt hàng trăm đơn mỗi tháng, ngưỡng của cấp này có lẽ đang quá thấp."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ phân cấp phê duyệt mua hàng như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trong ConBase Construction ERP, phiếu yêu cầu vật tư có kiểm tra tồn kho, và khi gửi duyệt sẽ đi qua luồng phê duyệt cấu hình được nhiều bước, theo ngưỡng giá trị, có ủy quyền và nhắc khi quá hạn xử lý (nhắc là thông báo, hệ thống không tự duyệt thay). Luồng phê duyệt được thiết kế trên màn hình cấu hình, không cần lập trình. Đơn hàng có thể tạo từ kết quả chào giá niêm phong, từ phiếu yêu cầu hoặc từ hợp đồng nguyên tắc. Ở bước cam kết, doanh nghiệp có thể chọn chính sách vượt ngân sách: không kiểm tra (mặc định), cảnh báo hoặc chặn. Phân quyền theo vai trò, phạm vi dữ liệu và nhật ký thay đổi giúp xác định ai đã duyệt gì, khi nào."
+      },
+      {
+        "type": "p",
+        "text": "Hệ thống không tự phát hiện việc chia nhỏ đơn hàng; việc này vẫn dựa trên quy chế của doanh nghiệp và các báo cáo mua hàng được lọc định kỳ. Nếu muốn xem cách cấu hình một bảng phân cấp trên dữ liệu mẫu, doanh nghiệp có thể đăng ký demo hoặc buổi tư vấn với đội ngũ ConBase."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Ngưỡng phê duyệt mua hàng nên tính trước hay sau thuế GTGT?",
+        "a": "Cả hai đều được, miễn là thống nhất trong toàn doanh nghiệp và ghi rõ trong quy chế. Nhiều doanh nghiệp chọn giá trị trước thuế vì đó là số dùng để so với ngân sách."
+      },
+      {
+        "q": "Làm sao ngăn việc chia nhỏ đơn hàng để lọt ngưỡng?",
+        "a": "Quy định cộng gộp các đơn cùng nhà cung cấp, cùng chủng loại, cùng công trình trong một khoảng thời gian; dùng hợp đồng nguyên tắc cho vật tư mua lặp lại; và định kỳ kiểm tra các đơn có giá trị sát dưới ngưỡng."
+      },
+      {
+        "q": "Có nên để tổng giám đốc duyệt mọi đơn hàng không?",
+        "a": "Không nên. Khi phải duyệt quá nhiều, lãnh đạo thường ký theo thói quen và phê duyệt mất ý nghĩa; nên dành cấp cao nhất cho các khoản lớn hoặc vượt ngân sách."
+      },
+      {
+        "q": "Người được ủy quyền duyệt cần đáp ứng điều kiện gì?",
+        "a": "Ủy quyền nên có thời hạn rõ ràng, người nhận ủy quyền không được là người lập đề nghị, và mọi phê duyệt thay phải được ghi nhận để truy vết."
+      }
+    ]
+  },
+  "en": {
+    "slug": "procurement-approval-thresholds",
+    "title": "Procurement Approval Thresholds: Designing Limits and Delegation",
+    "description": "Design procurement approval thresholds by value, budget status and document type; stop order splitting and delegate during absences so sites never wait.",
+    "category": "Procurement",
+    "author": "ConBase team",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Procurement approval thresholds decide who in a construction company may sign which purchase, and up to what value. Set them too tight and the CEO signs orders for nails while the site waits for materials; set them too loose and a multi-billion-dong order can go through on a single signature."
+      },
+      {
+        "type": "p",
+        "text": "This article focuses on purchasing only: where in the chain from purchase request to payment approvals belong, how to set value limits, how to handle over-budget orders, how to stop order splitting, how to delegate during absences, and how to review the approval matrix after a few months of use. The four-eyes principle and segregation of duties in general are covered in a separate article."
+      },
+      {
+        "type": "h2",
+        "text": "Why procurement approval matrices often look better on paper"
+      },
+      {
+        "type": "p",
+        "text": "Many companies already have a purchasing policy, yet day-to-day practice differs from the document. Common reasons:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Limits were copied from another company or set years ago and no longer fit the size of current projects.",
+          "Every purchase must go to the board, so executives sign out of habit without really reviewing – approval becomes a formality.",
+          "It is unclear what is being approved – the need, the supplier or the committed value – so one person signs all three at once.",
+          "Orders are split to stay under a limit, or goods are bought first and “regularised” later because it was “urgent”.",
+          "When an approver travels, documents sit and wait because there is no formal delegation."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "What is being approved: four decision points in the procurement chain"
+      },
+      {
+        "type": "p",
+        "text": "A site procurement chain usually contains four different decisions, and each should be owned by the person who understands it best. Separating them makes every level faster because each approver answers only one question."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "approval-points",
+          "kind": "flow",
+          "title": "Four approval points in the procurement chain",
+          "caption": "Each approval point answers a different question; value thresholds matter most at the order/contract step, where the commercial commitment is created.",
+          "alt": "Process diagram of procurement approval thresholds with four points: approve the purchase request, approve the supplier selection, approve the order or contract by value threshold, approve the payment request.",
+          "steps": [
+            {
+              "label": "Purchase request",
+              "detail": "Is it needed? Right quantity, in the plan?"
+            },
+            {
+              "label": "Supplier selection",
+              "detail": "Quotes compared, reason for the choice"
+            },
+            {
+              "label": "Order / contract",
+              "detail": "Commercial commitment – value threshold"
+            },
+            {
+              "label": "Payment request",
+              "detail": "Goods received, documents complete?"
+            }
+          ],
+          "highlight": 2
+        }
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Material purchase request: confirms the need – the right item and quantity against the estimate and the construction schedule. Usually approved by the site manager or project director.",
+          "Supplier selection: confirms that quotations were requested properly, compared transparently and the choice is justified. Procurement proposes, an independent manager approves.",
+          "Purchase order or supply contract: this is where the company creates a commercial commitment, so value thresholds are applied most strictly here.",
+          "Payment request: confirms goods were received, documents are complete and the amount matches the order – the responsibility of accounting and finance."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Value limits do not have to be identical at all four points. A purchase request that sits inside an approved procurement plan may need just one level, while an order of the same value that does not go to the lowest bidder should need an extra level and a written justification."
+      },
+      {
+        "type": "h2",
+        "text": "Designing value limits: an example approval matrix"
+      },
+      {
+        "type": "p",
+        "text": "Hypothetical example for a mid-sized contractor: orders below VND 50 million are approved by the site manager; from 50 to 500 million the procurement manager is added; from 500 million to 2 billion the project director is added; above 2 billion the CEO must approve. The exact figures depend on the size of the business, but the logic should hold: the larger the value, the more levels, and every added level must have a reason to review."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "threshold-matrix",
+          "kind": "matrix",
+          "title": "Example approval limits by order value",
+          "caption": "The higher the value, the more approval levels are added; an order over budget always needs the project director, however small it is.",
+          "alt": "Hypothetical matrix of procurement approval thresholds: four order value bands and the approval levels for each – site manager, procurement manager, project director and CEO.",
+          "note": "Hypothetical example – each company sets its own limits",
+          "corner": "Order value (VND)",
+          "columns": [
+            "Site manager",
+            "Procurement mgr",
+            "Project director",
+            "CEO"
+          ],
+          "rows": [
+            {
+              "label": "Below 50 million",
+              "cells": [
+                "✓",
+                "—",
+                "—",
+                "—"
+              ]
+            },
+            {
+              "label": "50–500 million",
+              "cells": [
+                "✓",
+                "✓",
+                "—",
+                "—"
+              ]
+            },
+            {
+              "label": "500 million – 2 billion",
+              "cells": [
+                "✓",
+                "✓",
+                "✓",
+                "—"
+              ]
+            },
+            {
+              "label": "Above 2 billion",
+              "cells": [
+                "✓",
+                "✓",
+                "✓",
+                "✓"
+              ]
+            },
+            {
+              "label": "Over budget",
+              "cells": [
+                "✓",
+                "✓",
+                "✓",
+                "By value band"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "When setting limits, agree on a few conventions to avoid disputes: whether values are before or after VAT; for framework agreements, whether the limit applies to each call-off order or to the estimated value of the whole agreement; and whether a value-increasing appendix is judged by the increase or by the new total. Choose the new total, so a contract cannot grow through many small appendices without anyone senior noticing."
+      },
+      {
+        "type": "h3",
+        "text": "Limits based on budget status"
+      },
+      {
+        "type": "p",
+        "text": "Value alone does not define risk. A VND 300 million order that fits comfortably within the work-package budget is less risky than a 100 million order that pushes the package over budget. Many companies therefore add a rule: any order that causes a budget overrun always needs the project director, with a justification and a recovery plan, regardless of value."
+      },
+      {
+        "type": "h3",
+        "text": "Stopping order splitting"
+      },
+      {
+        "type": "p",
+        "text": "Splitting is the most common loophole in any approval matrix. Practical safeguards: state in the policy that orders to the same supplier, for the same item and the same project within a short period are added together to determine the approval level; use framework agreements for materials bought repeatedly; and regularly filter reports for orders valued just below a limit."
+      },
+      {
+        "type": "h3",
+        "text": "Emergency purchases"
+      },
+      {
+        "type": "p",
+        "text": "Sites always face situations that require buying immediately. Instead of letting “urgent” become a way around the process, design an emergency route with a low limit that allows buying first and approving afterwards within a short deadline, and track the number of emergency orders per site. If one site keeps buying in emergency mode, the problem lies in its procurement planning, not in the approval process."
+      },
+      {
+        "type": "h2",
+        "text": "Delegation, absences and response times"
+      },
+      {
+        "type": "p",
+        "text": "A good approval matrix must answer the question: what happens when the approver is away? Principles worth adopting:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Delegate in writing or in the system, with a start and end date – never open-ended.",
+          "The delegate must not be the person who raised the request, so the four-eyes principle is not broken.",
+          "Each level has a response time; when it is exceeded, the system reminds the approver and their manager instead of letting the document sit.",
+          "Every approval made on someone’s behalf is recorded as “approved under delegation” for later traceability."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "A good procurement approval matrix does not slow the site down – it simply makes sure large purchases get a closer look."
+      },
+      {
+        "type": "h2",
+        "text": "Reviewing the matrix after a few months"
+      },
+      {
+        "type": "p",
+        "text": "The approval matrix should be reviewed periodically, for example every six months, using actual data rather than impressions. Useful questions: how long does each level take on average; which level returns the most documents; how many orders sit just below a limit; how many went through the emergency route; and do senior executives actually read what they sign? If the CEO approves hundreds of orders a month, that level’s limit is probably too low."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports procurement approval thresholds"
+      },
+      {
+        "type": "p",
+        "text": "In ConBase Construction ERP, material purchase requests include a stock check, and on submission they go through a configurable multi-step approval workflow with value thresholds, delegation and reminders when a step is overdue (reminders are notifications only; the system never approves on anyone’s behalf). Workflows are designed on a configuration screen without programming. Purchase orders can be created from a sealed RFQ award, from a purchase request or from a framework agreement. At the commitment step, the company can choose an over-budget policy: no check (the default), warn or block. Role-based permissions, data scopes and the audit log show who approved what, and when."
+      },
+      {
+        "type": "p",
+        "text": "The system does not automatically detect order splitting; that still relies on the company’s policy and on regularly filtered procurement reports. If you would like to see how an approval matrix is configured on sample data, you can request a demo or a consultation with the ConBase team."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Should procurement approval limits be set before or after VAT?",
+        "a": "Either works as long as it is consistent across the company and written into the policy. Many companies use the pre-tax value because that is the figure compared with the budget."
+      },
+      {
+        "q": "How can we prevent orders being split to stay under a limit?",
+        "a": "Require orders to the same supplier, for the same item and project within a set period to be added together; use framework agreements for repeat materials; and regularly check orders valued just below a limit."
+      },
+      {
+        "q": "Should the CEO approve every purchase order?",
+        "a": "No. With too many approvals, executives sign out of habit and approval loses its meaning; reserve the top level for large or over-budget purchases."
+      },
+      {
+        "q": "What conditions should apply to a delegated approver?",
+        "a": "Delegation should have a clear time limit, the delegate must not be the person who raised the request, and every approval made on someone’s behalf should be recorded for traceability."
+      }
+    ]
+  }
+}

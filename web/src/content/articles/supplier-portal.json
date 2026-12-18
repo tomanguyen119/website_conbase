@@ -1,0 +1,491 @@
+{
+  "key": "supplier-portal",
+  "published": "2026-12-18",
+  "cover": "rfq",
+  "modules": [
+    "procurement"
+  ],
+  "related": [
+    "rfq-sealed-quotation",
+    "partner-master-data",
+    "subcontractor-management"
+  ],
+  "vi": {
+    "slug": "cong-nha-cung-cap",
+    "title": "Cổng nhà cung cấp: đăng ký, hồ sơ pháp lý và báo giá trực tuyến",
+    "description": "Cổng nhà cung cấp giúp nhà thầu nhận đăng ký, xác minh hồ sơ pháp lý, theo dõi hạn giấy tờ và nhận báo giá trực tuyến công bằng. Cách vận hành, phân quyền.",
+    "category": "Quản lý mua hàng",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "Cổng nhà cung cấp là nơi nhà cung cấp vật tư và thầu phụ tự đăng ký, cập nhật hồ sơ pháp lý, nhận yêu cầu báo giá và theo dõi đơn hàng của mình, thay vì gửi qua email, Zalo hay đến tận văn phòng nộp bản giấy. Ở nhiều doanh nghiệp xây dựng, thông tin nhà cung cấp nằm rải rác trong hộp thư của từng nhân viên mua hàng: hồ sơ hết hạn không ai biết, báo giá đến lúc nào không rõ, và khi nhân viên nghỉ việc thì lịch sử giao dịch cũng đi theo."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này trình bày cổng nhà cung cấp nên làm gì, những hồ sơ cần thu thập khi đăng ký, cách xác minh và theo dõi hạn hồ sơ, cách nhận báo giá trực tuyến công bằng, và những nguyên tắc phân quyền để cổng không trở thành lỗ hổng bảo mật."
+      },
+      {
+        "type": "h2",
+        "text": "Cổng nhà cung cấp giải quyết vấn đề gì"
+      },
+      {
+        "type": "p",
+        "text": "Quan hệ với nhà cung cấp và thầu phụ trải qua nhiều bước: tìm kiếm, đánh giá hồ sơ, mời báo giá, ký hợp đồng, đặt hàng, giao nhận, thanh toán. Khi tất cả đi qua kênh cá nhân, doanh nghiệp gặp các vấn đề quen thuộc:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Phòng mua hàng mất nhiều thời gian nhập lại thông tin nhà cung cấp, mỗi người nhập một kiểu, dẫn đến trùng lặp.",
+          "Giấy phép, chứng chỉ hết hạn mà vẫn được mời thầu hoặc đặt hàng vì không ai theo dõi ngày hết hạn.",
+          "Báo giá gửi qua email cá nhân, có thể bị xem trước khi hết hạn nộp, khó chứng minh tính công bằng.",
+          "Nhà cung cấp liên tục gọi điện hỏi tình trạng đơn hàng và thanh toán, chiếm thời gian của cả hai bên."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Một cổng nhà cung cấp tốt chuyển phần nhập liệu và cập nhật sang chính nhà cung cấp, còn doanh nghiệp giữ quyền xác minh, phê duyệt và ra quyết định."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "portal-layers",
+          "kind": "stack",
+          "title": "Bốn lớp thông tin của một nhà cung cấp trên cổng",
+          "caption": "Giao dịch chỉ đáng tin khi các lớp bên dưới – hồ sơ đăng ký, pháp lý đã xác minh và năng lực – được cập nhật và kiểm soát.",
+          "alt": "Sơ đồ bốn lớp của cổng nhà cung cấp: trên cùng là giao dịch báo giá, đơn hàng, giao hàng; tiếp theo là năng lực vật tư và ngành nghề; hồ sơ pháp lý đã xác minh; dưới cùng là hồ sơ đăng ký.",
+          "layers": [
+            {
+              "label": "Giao dịch",
+              "detail": "Báo giá, xác nhận đơn hàng, báo giao hàng"
+            },
+            {
+              "label": "Năng lực",
+              "detail": "Nhóm vật tư, ngành nghề, khu vực phục vụ"
+            },
+            {
+              "label": "Hồ sơ pháp lý",
+              "detail": "Tải lên, xác minh, theo dõi ngày hết hạn"
+            },
+            {
+              "label": "Hồ sơ đăng ký",
+              "detail": "Thông tin doanh nghiệp, người liên hệ"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Đăng ký nhà cung cấp và hồ sơ pháp lý"
+      },
+      {
+        "type": "p",
+        "text": "Quy trình đăng ký nên mở cho nhà cung cấp mới tự khai báo, nhưng một hồ sơ chỉ được dùng để mời báo giá hoặc đặt hàng sau khi đã qua bước duyệt nội bộ. Bộ hồ sơ thường được yêu cầu gồm:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Thông tin doanh nghiệp: tên, mã số thuế, địa chỉ, người đại diện, người liên hệ phụ trách kinh doanh và kế toán.",
+          "Bản chụp giấy chứng nhận đăng ký doanh nghiệp và các giấy phép, chứng chỉ ngành nghề nếu lĩnh vực yêu cầu.",
+          "Hồ sơ năng lực: nhóm vật tư hoặc ngành nghề cung cấp, khu vực phục vụ, năng lực sản xuất hoặc thi công, công trình đã thực hiện.",
+          "Thông tin tài khoản ngân hàng dùng để thanh toán.",
+          "Các chứng chỉ chất lượng, hệ thống quản lý chất lượng nếu có."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Yêu cầu cụ thể về giấy phép và chứng chỉ năng lực thay đổi theo loại công việc và theo quy định từng thời kỳ, vì vậy danh sách hồ sơ bắt buộc nên do bộ phận pháp chế hoặc mua hàng rà soát định kỳ thay vì cố định một lần."
+      },
+      {
+        "type": "h3",
+        "text": "Xác minh và theo dõi ngày hết hạn"
+      },
+      {
+        "type": "p",
+        "text": "Hồ sơ do nhà cung cấp tải lên chưa phải hồ sơ đã được xác minh. Mỗi tài liệu nên có trạng thái riêng: chờ xác minh, đã xác minh, bị từ chối kèm lý do. Với tài liệu có thời hạn như giấy phép, chứng chỉ, bảo hiểm, hệ thống cần ghi ngày hết hạn và đưa ra danh sách hồ sơ sắp hết hạn để phòng mua hàng nhắc nhà cung cấp cập nhật trước khi mời họ vào gói mua tiếp theo."
+      },
+      {
+        "type": "p",
+        "text": "Thông tin tài khoản ngân hàng cần được kiểm soát đặc biệt. Một thủ đoạn gian lận phổ biến là giả mạo yêu cầu đổi số tài khoản nhận tiền. Nguyên tắc an toàn là mọi thay đổi tài khoản phải được xác nhận lại qua một kênh độc lập với kênh gửi yêu cầu, và người xác nhận không phải là người duyệt thanh toán."
+      },
+      {
+        "type": "quote",
+        "text": "Cổng nhà cung cấp chuyển việc nhập liệu cho nhà cung cấp, nhưng quyền xác minh và quyết định phải ở lại doanh nghiệp."
+      },
+      {
+        "type": "h2",
+        "text": "Nhận báo giá trực tuyến công bằng"
+      },
+      {
+        "type": "p",
+        "text": "Khi doanh nghiệp phát hành yêu cầu báo giá cho một gói vật tư hoặc gói thầu phụ, cổng cho phép các nhà cung cấp được mời xem cùng một bộ yêu cầu, cùng thời hạn và nộp báo giá vào hệ thống. Điều này có ba lợi ích: mọi bên nhận thông tin như nhau, thời điểm nộp được ghi nhận khách quan, và báo giá có thể được niêm phong cho đến khi hết hạn nộp."
+      },
+      {
+        "type": "p",
+        "text": "Nên mời nhà cung cấp theo nhóm vật tư hoặc ngành nghề họ đã đăng ký và đã được xác minh. Như vậy người mua không phải nhớ “ai bán cái gì”, và nhà cung cấp có hồ sơ hết hạn sẽ không vô tình lọt vào danh sách mời. Cách mở, so sánh và chấm điểm báo giá niêm phong được trình bày chi tiết trong bài về chào giá cạnh tranh."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "who-does-what",
+          "kind": "matrix",
+          "title": "Ai làm gì trên cổng nhà cung cấp",
+          "caption": "Nhà cung cấp tự nhập và cập nhật dữ liệu của mình; phòng mua hàng giữ quyền xác minh, mở báo giá và phát hành đơn hàng.",
+          "alt": "Bảng phân vai trên cổng nhà cung cấp: nhà cung cấp đăng ký, tải hồ sơ, nộp báo giá, xác nhận đơn hàng và báo giao hàng; phòng mua hàng xác minh hồ sơ pháp lý, mở báo giá và phát hành đơn hàng.",
+          "corner": "Việc",
+          "columns": [
+            "Nhà cung cấp",
+            "Phòng mua hàng"
+          ],
+          "rows": [
+            {
+              "label": "Đăng ký hồ sơ",
+              "cells": [
+                "✓",
+                "Duyệt"
+              ]
+            },
+            {
+              "label": "Tải hồ sơ pháp lý",
+              "cells": [
+                "✓",
+                "Xác minh"
+              ]
+            },
+            {
+              "label": "Nộp báo giá",
+              "cells": [
+                "✓",
+                "—"
+              ]
+            },
+            {
+              "label": "Mở, so sánh báo giá",
+              "cells": [
+                "—",
+                "✓"
+              ]
+            },
+            {
+              "label": "Phát hành đơn hàng",
+              "cells": [
+                "Xem, xác nhận",
+                "✓"
+              ]
+            },
+            {
+              "label": "Báo giao hàng",
+              "cells": [
+                "✓",
+                "Theo dõi"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Đơn hàng, giao hàng và trao đổi tài liệu"
+      },
+      {
+        "type": "p",
+        "text": "Sau khi chọn nhà cung cấp, cổng tiếp tục hữu ích ở giai đoạn thực hiện. Nhà cung cấp xem được đơn hàng phát hành cho mình, xác nhận và khai báo từng chuyến giao hàng với số lượng, ngày dự kiến. Công trường biết trước hàng sắp về để chuẩn bị nhân lực, mặt bằng nhận hàng; phòng mua hàng theo dõi được đơn nào đã giao đủ, đơn nào còn thiếu."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Nhà cung cấp tải lên phiếu giao hàng, chứng chỉ xuất xứ, chứng chỉ chất lượng ngay khi giao, công trường không phải chờ bản giấy.",
+          "Mọi trao đổi tài liệu gắn với đơn hàng hoặc yêu cầu báo giá cụ thể, không lẫn vào hộp thư cá nhân.",
+          "Lịch sử giao dịch thuộc về doanh nghiệp, không phụ thuộc vào nhân viên mua hàng phụ trách."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Nguyên tắc phân quyền và bảo mật cho cổng"
+      },
+      {
+        "type": "p",
+        "text": "Cổng nhà cung cấp mở hệ thống ra bên ngoài, vì vậy phải được thiết kế theo nguyên tắc quyền tối thiểu:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Mỗi nhà cung cấp chỉ thấy dữ liệu của chính mình: yêu cầu báo giá được mời, báo giá đã nộp, đơn hàng của mình.",
+          "Không hiển thị ngân sách, giá dự toán, giá của đối thủ hay tên các nhà cung cấp khác được mời.",
+          "Tài khoản cổng tách biệt với tài khoản nhân viên nội bộ; khi nhà cung cấp đổi người liên hệ, tài khoản cũ phải được khóa.",
+          "Các thay đổi quan trọng như thông tin pháp lý, tài khoản ngân hàng cần qua bước duyệt nội bộ và được ghi nhật ký."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ cổng nhà cung cấp như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP có cổng nhà cung cấp và thầu phụ. Nhà cung cấp có thể tự đăng ký qua trang đăng ký công khai; doanh nghiệp duyệt đăng ký, xác minh hồ sơ pháp lý, theo dõi danh sách hồ sơ sắp hết hạn và quản lý nhóm vật tư, ngành nghề mà mỗi nhà cung cấp phục vụ. Qua cổng, nhà cung cấp nộp báo giá cho yêu cầu báo giá được mời, xem đơn hàng, khai báo giao hàng và tải tệp lên. Yêu cầu báo giá trong ConBase được niêm phong: giá ẩn với mọi người cho đến khi mở, sau đó có bảng so sánh và chấm điểm."
+      },
+      {
+        "type": "p",
+        "text": "Hiện phân hệ nhà cung cấp chưa có chức năng xếp hạng, đánh giá nhà cung cấp riêng, nên việc đánh giá định kỳ vẫn cần quy trình nội bộ. Hệ thống có phân quyền theo vai trò, phạm vi dữ liệu và nhật ký thay đổi. Doanh nghiệp có thể đăng ký demo để xem cổng trên dữ liệu mẫu."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Cổng nhà cung cấp là gì?",
+        "a": "Là kênh trực tuyến để nhà cung cấp và thầu phụ tự đăng ký, cập nhật hồ sơ, nộp báo giá và theo dõi đơn hàng của mình. Doanh nghiệp vẫn giữ quyền xác minh, phê duyệt và ra quyết định."
+      },
+      {
+        "q": "Cần thu thập hồ sơ gì khi nhà cung cấp đăng ký?",
+        "a": "Thường gồm thông tin doanh nghiệp, giấy đăng ký doanh nghiệp, giấy phép hoặc chứng chỉ ngành nghề nếu có yêu cầu, hồ sơ năng lực và tài khoản ngân hàng. Danh sách bắt buộc nên được rà soát định kỳ theo quy định hiện hành."
+      },
+      {
+        "q": "Nhà cung cấp có xem được giá của đối thủ trên cổng không?",
+        "a": "Không nên. Mỗi nhà cung cấp chỉ được thấy dữ liệu của chính mình; báo giá nên được niêm phong cho đến khi hết hạn nộp."
+      },
+      {
+        "q": "Làm sao phòng tránh gian lận đổi tài khoản ngân hàng?",
+        "a": "Mọi thay đổi tài khoản nhận tiền nên được xác nhận lại qua một kênh độc lập và qua bước duyệt nội bộ, do người khác với người duyệt thanh toán thực hiện."
+      }
+    ]
+  },
+  "en": {
+    "slug": "supplier-portal-construction",
+    "title": "Supplier portal for contractors: registration, documents, quotes",
+    "description": "A supplier portal lets contractors take registrations, verify legal documents, track expiry and receive fair online quotes. How to run it and control access.",
+    "category": "Procurement",
+    "author": "ConBase team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "A supplier portal is where material suppliers and subcontractors register themselves, keep their legal documents up to date, receive requests for quotation and follow their own orders, instead of sending everything by email, chat apps or paper at the office. In many construction companies supplier information is scattered across individual buyers’ inboxes: expired documents go unnoticed, nobody knows exactly when a quote arrived, and when a buyer leaves, the transaction history leaves too."
+      },
+      {
+        "type": "p",
+        "text": "This article explains what a supplier portal should do, which documents to collect at registration, how to verify them and track their expiry, how to receive online quotations fairly, and which access principles keep the portal from becoming a security gap."
+      },
+      {
+        "type": "h2",
+        "text": "What problem a supplier portal solves"
+      },
+      {
+        "type": "p",
+        "text": "A relationship with a supplier or subcontractor goes through many steps: sourcing, document review, invitation to quote, contract, ordering, delivery and payment. When all of this runs through personal channels, the familiar problems appear:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Procurement spends hours re-keying supplier details, each buyer in a different way, which creates duplicates.",
+          "Licences and certificates expire, yet the supplier is still invited or ordered from because nobody tracks expiry dates.",
+          "Quotes arrive in personal inboxes and can be seen before the deadline, making fairness hard to prove.",
+          "Suppliers keep calling to ask about order and payment status, wasting time on both sides."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "A good supplier portal moves data entry and updates to the supplier, while the company keeps the right to verify, approve and decide."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "portal-layers",
+          "kind": "stack",
+          "title": "Four layers of supplier information on a portal",
+          "caption": "Transactions are only trustworthy when the layers beneath – registration, verified legal documents and capabilities – are kept current and controlled.",
+          "alt": "Four-layer diagram of a supplier portal: transactions (quotes, orders, deliveries) on top, then capabilities by material and trade, verified legal documents, and the registration profile at the base.",
+          "layers": [
+            {
+              "label": "Transactions",
+              "detail": "Quotes, order confirmations, delivery notices"
+            },
+            {
+              "label": "Capabilities",
+              "detail": "Material groups, trades, service areas"
+            },
+            {
+              "label": "Legal documents",
+              "detail": "Uploaded, verified, expiry tracked"
+            },
+            {
+              "label": "Registration profile",
+              "detail": "Company details, contact persons"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Supplier registration and legal documents"
+      },
+      {
+        "type": "p",
+        "text": "Registration should be open for new suppliers to fill in themselves, but a profile can only be used for invitations or orders after it passes internal approval. A typical document set includes:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Company details: name, tax code, address, legal representative, sales and accounting contacts.",
+          "A copy of the business registration certificate and any trade licences or certificates the field requires.",
+          "A capability profile: material groups or trades supplied, service area, production or construction capacity, past projects.",
+          "The bank account details used for payment.",
+          "Quality certificates or quality management system certification, if any."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Specific licence and capability certificate requirements vary by type of work and change over time, so the list of mandatory documents should be reviewed periodically by legal or procurement staff rather than fixed once."
+      },
+      {
+        "type": "h3",
+        "text": "Verification and expiry tracking"
+      },
+      {
+        "type": "p",
+        "text": "A document uploaded by a supplier is not yet a verified document. Each document should have its own status: pending verification, verified, or rejected with a reason. For documents with a validity period such as licences, certificates and insurance, the system should record the expiry date and produce a list of documents about to expire, so procurement can ask the supplier to update them before inviting them to the next package."
+      },
+      {
+        "type": "p",
+        "text": "Bank account details deserve special control. A common fraud is a fake request to change the account that receives payment. The safe rule is that any account change must be confirmed through a channel independent of the one the request came from, and the person confirming should not be the person approving payments."
+      },
+      {
+        "type": "quote",
+        "text": "A supplier portal hands data entry to suppliers, but verification and decisions must stay with the company."
+      },
+      {
+        "type": "h2",
+        "text": "Fair online quotations"
+      },
+      {
+        "type": "p",
+        "text": "When the company issues a request for quotation for a material package or a subcontract package, the portal lets every invited supplier see the same requirements and deadline and submit their quote into the system. This brings three benefits: everyone gets the same information, submission times are recorded objectively, and quotes can be sealed until the deadline passes."
+      },
+      {
+        "type": "p",
+        "text": "Suppliers should be invited by the material groups or trades they registered and were verified for. Buyers no longer need to remember “who sells what”, and a supplier with expired documents does not slip into the invitation list by accident. How to open, compare and score sealed quotations is covered in detail in the article on competitive RFQs."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "who-does-what",
+          "kind": "matrix",
+          "title": "Who does what on a supplier portal",
+          "caption": "Suppliers enter and maintain their own data; procurement keeps the right to verify, open quotes and issue purchase orders.",
+          "alt": "Responsibility matrix for a supplier portal: suppliers register, upload legal documents, submit quotes, confirm orders and declare deliveries; procurement verifies documents, opens quotes and issues purchase orders.",
+          "corner": "Task",
+          "columns": [
+            "Supplier",
+            "Procurement"
+          ],
+          "rows": [
+            {
+              "label": "Register profile",
+              "cells": [
+                "✓",
+                "Approve"
+              ]
+            },
+            {
+              "label": "Upload legal documents",
+              "cells": [
+                "✓",
+                "Verify"
+              ]
+            },
+            {
+              "label": "Submit quote",
+              "cells": [
+                "✓",
+                "—"
+              ]
+            },
+            {
+              "label": "Open, compare quotes",
+              "cells": [
+                "—",
+                "✓"
+              ]
+            },
+            {
+              "label": "Issue purchase order",
+              "cells": [
+                "View, confirm",
+                "✓"
+              ]
+            },
+            {
+              "label": "Declare delivery",
+              "cells": [
+                "✓",
+                "Track"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Orders, deliveries and document exchange"
+      },
+      {
+        "type": "p",
+        "text": "Once a supplier is selected, the portal remains useful during delivery. Suppliers see the orders issued to them, confirm them and declare each delivery with quantity and expected date. The site knows in advance what is coming and can prepare labour and unloading space; procurement can see which orders are fully delivered and which are still open."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Suppliers upload delivery notes, certificates of origin and quality certificates at delivery, so the site does not wait for paper copies.",
+          "Every document exchanged is tied to a specific order or request for quotation, not lost in a personal inbox.",
+          "Transaction history belongs to the company, not to whichever buyer handled the supplier."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Access and security principles for a portal"
+      },
+      {
+        "type": "p",
+        "text": "A supplier portal opens the system to outsiders, so it must follow the principle of least privilege:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Each supplier sees only its own data: the requests it was invited to, the quotes it submitted, its own orders.",
+          "Budgets, estimate prices, competitors’ prices and the names of other invited suppliers are never shown.",
+          "Portal accounts are separate from internal staff accounts; when a supplier changes contact person, the old account is closed.",
+          "Important changes such as legal details or bank accounts go through internal approval and are logged."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports a supplier portal"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP includes a supplier and subcontractor portal. Suppliers can register through a public registration page; the company approves registrations, verifies legal documents, follows a list of documents nearing expiry and manages the material groups and trades each supplier serves. Through the portal, suppliers submit quotes for requests they were invited to, view purchase orders, declare deliveries and upload files. RFQs in ConBase are sealed: prices are hidden from everyone until opened, followed by a comparison and evaluation."
+      },
+      {
+        "type": "p",
+        "text": "The supplier module does not currently include a separate supplier rating feature, so periodic supplier evaluation still needs an internal process. The system has role-based permissions, data scopes and an audit log. Companies can request a demo to see the portal on sample data."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is a supplier portal?",
+        "a": "An online channel where suppliers and subcontractors register, update their documents, submit quotes and follow their own orders. The company keeps the right to verify, approve and decide."
+      },
+      {
+        "q": "Which documents should suppliers provide at registration?",
+        "a": "Usually company details, business registration, any licences or trade certificates required, a capability profile and bank account details. The mandatory list should be reviewed periodically against current regulations."
+      },
+      {
+        "q": "Can suppliers see competitors’ prices on the portal?",
+        "a": "They should not. Each supplier sees only its own data, and quotes should stay sealed until the submission deadline."
+      },
+      {
+        "q": "How do you prevent bank account change fraud?",
+        "a": "Any change to the receiving account should be confirmed through an independent channel and an internal approval step, by someone other than the payment approver."
+      }
+    ]
+  }
+}

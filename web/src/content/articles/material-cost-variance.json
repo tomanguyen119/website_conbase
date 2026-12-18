@@ -1,0 +1,452 @@
+{
+  "key": "material-cost-variance",
+  "published": "2026-12-18",
+  "cover": "costControl",
+  "modules": [
+    "cost",
+    "materials"
+  ],
+  "related": [
+    "inventory-count-average-cost",
+    "ai-cost-anomaly-detection",
+    "price-book-management"
+  ],
+  "vi": {
+    "slug": "chenh-lech-chi-phi-vat-tu",
+    "title": "Chênh lệch chi phí vật tư: tách đúng phần do giá và phần do lượng",
+    "description": "Chênh lệch chi phí vật tư công trình đến từ giá mua hay từ lượng tiêu hao? Công thức tách chênh lệch, ví dụ giả định và cách giải trình để hành động đúng chỗ.",
+    "category": "Quản lý chi phí",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "Chênh lệch chi phí vật tư là con số xuất hiện trong hầu hết các cuộc họp chi phí của nhà thầu: hạng mục bê tông vượt vài trăm triệu, hạng mục thép vượt vài phần trăm. Nhưng nếu chỉ biết tổng chênh lệch chi phí vật tư mà không biết nó đến từ giá mua hay từ lượng dùng, cuộc họp thường kết thúc bằng những lời giải thích chung chung và không ai thực sự phải hành động."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này trình bày cách tách chênh lệch vật tư thành phần do giá và phần do lượng, tách tiếp phần do lượng thành thay đổi khối lượng công việc và tiêu hao vượt định mức, cùng những điều kiện dữ liệu cần có để phép phân tích đáng tin."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao tổng chênh lệch vật tư không đủ để ra quyết định"
+      },
+      {
+        "type": "p",
+        "text": "Một hạng mục vượt 228 triệu tiền vật tư có thể vì giá thép tăng, vì công trường dùng hao hụt nhiều, vì thiết kế thay đổi làm khối lượng tăng, hoặc đơn giản vì vật tư của hạng mục khác bị xuất nhầm vào đây. Mỗi nguyên nhân có người chịu trách nhiệm khác nhau và cách xử lý khác nhau: chênh giá là câu chuyện của phòng mua hàng và hợp đồng khung; chênh tiêu hao là câu chuyện của chỉ huy trưởng và thủ kho; khối lượng tăng do thay đổi thiết kế là cơ sở để lập hồ sơ phát sinh với chủ đầu tư."
+      },
+      {
+        "type": "p",
+        "text": "Nếu không tách, các bên dễ đổ lỗi cho nhau: mua hàng nói công trường dùng phung phí, công trường nói giá mua quá cao. Phân tích chênh lệch đúng cách biến cuộc tranh luận thành một bảng số có thể kiểm chứng."
+      },
+      {
+        "type": "h2",
+        "text": "Công thức tách chênh lệch do giá và do lượng"
+      },
+      {
+        "type": "p",
+        "text": "Cách tách phổ biến trong kế toán quản trị dựa trên bốn đại lượng: lượng dự toán (hoặc lượng định mức cho khối lượng thực hiện), đơn giá dự toán, lượng thực tế và đơn giá thực tế. Từ đó:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Chênh lệch do giá = (đơn giá thực tế − đơn giá dự toán) × lượng thực tế. Phần này cho biết doanh nghiệp mua đắt hay rẻ hơn kế hoạch cho chính lượng đã dùng.",
+          "Chênh lệch do lượng = (lượng thực tế − lượng dự toán) × đơn giá dự toán. Phần này cho biết công trường dùng nhiều hay ít hơn kế hoạch, định giá theo giá kế hoạch để loại bỏ ảnh hưởng của giá.",
+          "Tổng chênh lệch = chênh do giá + chênh do lượng = chi phí thực tế − chi phí dự toán."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Ví dụ giả định: bê tông móng"
+      },
+      {
+        "type": "p",
+        "text": "Ngân sách bê tông móng lập cho 1.000 m³ (đã gồm hao hụt cho phép) với đơn giá 1,5 triệu đồng/m³, tức 1,5 tỷ đồng. Thực tế công trường nhận và dùng 1.080 m³ với đơn giá bình quân 1,6 triệu đồng/m³, chi phí 1,728 tỷ đồng. Tổng chênh lệch là 228 triệu. Chênh do giá là 0,1 triệu × 1.080 = 108 triệu. Chênh do lượng là 80 m³ × 1,5 triệu = 120 triệu."
+      },
+      {
+        "type": "h2",
+        "text": "Tách tiếp phần do lượng: khối lượng công việc hay tiêu hao?"
+      },
+      {
+        "type": "p",
+        "text": "Chênh lệch do lượng chưa phải điểm dừng. 80 m³ vượt có thể đến từ hai nguồn rất khác nhau. Nếu thiết kế điều chỉnh làm móng lớn hơn và đã có xác nhận thay đổi, phần tăng khối lượng công việc không phải lỗi của công trường mà là cơ sở để đề nghị phát sinh. Nếu khối lượng công việc không đổi mà vật tư dùng nhiều hơn, đó là tiêu hao vượt định mức: hao hụt khi đổ, thất thoát, sai kích thước ván khuôn, hoặc ghi nhận sai."
+      },
+      {
+        "type": "p",
+        "text": "Tiếp tục ví dụ giả định: trong 80 m³ vượt, 50 m³ do móng được điều chỉnh kích thước theo bản vẽ sửa đổi đã được chủ đầu tư xác nhận, tương đương 75 triệu theo giá dự toán; 30 m³ còn lại là tiêu hao vượt, tương đương 45 triệu. Bức tranh lúc này rõ ràng hơn nhiều: 108 triệu là bài toán mua hàng, 75 triệu cần đưa vào hồ sơ phát sinh, và chỉ 45 triệu là trách nhiệm kiểm soát tiêu hao của công trường."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "variance-split",
+          "kind": "bars",
+          "title": "Tách 228 triệu chênh lệch vật tư theo nguyên nhân",
+          "caption": "Khi tách ra, chỉ 45 triệu thuộc về tiêu hao vượt tại công trường; phần do giá và do thay đổi thiết kế cần người khác xử lý.",
+          "alt": "Biểu đồ cột ví dụ giả định về chênh lệch chi phí vật tư bê tông móng: tổng 228 triệu gồm 108 triệu do giá, 75 triệu do thay đổi khối lượng thiết kế và 45 triệu do tiêu hao vượt.",
+          "note": "Ví dụ giả định",
+          "unit": "triệu đ",
+          "items": [
+            {
+              "label": "Tổng chênh lệch",
+              "value": 228,
+              "tone": "muted"
+            },
+            {
+              "label": "Do giá mua",
+              "value": 108
+            },
+            {
+              "label": "Do thay đổi thiết kế",
+              "value": 75
+            },
+            {
+              "label": "Do tiêu hao vượt",
+              "value": 45,
+              "tone": "accent"
+            }
+          ]
+        }
+      },
+      {
+        "type": "quote",
+        "text": "Một con số chênh lệch chỉ có giá trị khi nó chỉ ra được ai cần làm gì tiếp theo."
+      },
+      {
+        "type": "h2",
+        "text": "Điều kiện dữ liệu để phân tích chênh lệch đáng tin"
+      },
+      {
+        "type": "p",
+        "text": "Công thức đơn giản, nhưng dữ liệu đầu vào thì không. Phân tích chỉ có ý nghĩa khi bốn điều kiện sau được đáp ứng:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Lượng dự toán có ở cấp vật tư và hạng mục: ngân sách chỉ ghi tổng tiền vật liệu của hạng mục thì không thể tách lượng và giá. Dự toán thi công nội bộ cần giữ được hao phí vật tư theo từng công tác.",
+          "Vật tư xuất dùng gắn đúng hạng mục: phiếu xuất kho phải ghi dự án và hạng mục WBS nhận vật tư. Xuất “cho công trình” chung chung làm mất khả năng so sánh ở cấp hạng mục.",
+          "Đơn giá thực tế nhất quán: dùng cùng một phương pháp tính giá xuất kho, ví dụ bình quân di động theo kho và vật tư, để chênh do giá không bị méo vì cách tính.",
+          "Khối lượng công việc đã được xác nhận: để biết lượng vật tư “đáng lẽ phải dùng” cho phần việc đã làm, cần khối lượng thực hiện được xác nhận, không phải ước tính phần trăm."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Thêm một lưu ý: vật tư đã nhập về công trường nhưng chưa dùng hết không phải tiêu hao. Trước khi kết luận vượt định mức, hãy kiểm kê tồn tại công trường; nhiều “khoản vượt” biến mất khi đếm được số thép còn nằm ở bãi."
+      },
+      {
+        "type": "h2",
+        "text": "Đọc và giải trình chênh lệch theo từng nguyên nhân"
+      },
+      {
+        "type": "p",
+        "text": "Sau khi tách, mỗi nhóm chênh lệch nên có một người giải trình và một hướng hành động mặc định. Bảng dưới đây là gợi ý để doanh nghiệp điều chỉnh theo cơ cấu của mình:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "variance-owners",
+          "kind": "matrix",
+          "title": "Mỗi loại chênh lệch vật tư có người giải trình riêng",
+          "caption": "Gắn từng loại chênh lệch với người giải trình và hành động mặc định giúp cuộc họp chi phí kết thúc bằng việc cần làm, không bằng lời giải thích chung.",
+          "alt": "Bảng phân tích chênh lệch chi phí vật tư: chênh do giá, do thay đổi thiết kế, do tiêu hao vượt và do ghi nhận sai, mỗi loại kèm nguyên nhân thường gặp, người giải trình và hành động.",
+          "corner": "Loại chênh lệch",
+          "columns": [
+            "Nguyên nhân thường gặp",
+            "Người giải trình",
+            "Hành động"
+          ],
+          "rows": [
+            {
+              "label": "Do giá",
+              "cells": [
+                "Giá thị trường tăng",
+                "Mua hàng",
+                "Hợp đồng khung, chào giá"
+              ]
+            },
+            {
+              "label": "Do thay đổi thiết kế",
+              "cells": [
+                "Bản vẽ sửa đổi",
+                "QS, hợp đồng",
+                "Lập hồ sơ phát sinh"
+              ]
+            },
+            {
+              "label": "Do tiêu hao vượt",
+              "cells": [
+                "Hao hụt, thất thoát",
+                "Chỉ huy trưởng",
+                "Kiểm soát xuất, kiểm kê"
+              ]
+            },
+            {
+              "label": "Do ghi nhận sai",
+              "cells": [
+                "Xuất nhầm hạng mục",
+                "Thủ kho, kế toán",
+                "Điều chỉnh chứng từ"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Với chênh do giá, cần phân biệt biến động thị trường mà mọi nhà thầu cùng chịu với việc mua lẻ, mua gấp, không qua chào giá cạnh tranh. Với tiêu hao vượt, nên xem theo thời gian: vượt đều mỗi tháng thường là vấn đề quy trình, vượt đột biến một tháng thường là sự cố hoặc ghi nhận sai. Với thay đổi thiết kế, điều quan trọng nhất là thời gian: hồ sơ phát sinh lập càng muộn càng khó được chấp thuận."
+      },
+      {
+        "type": "p",
+        "text": "Cuối cùng, kết quả phân tích nên quay lại dự toán. Nếu một loại vật tư liên tục tiêu hao vượt ở nhiều dự án, có thể định mức nội bộ đang quá chặt so với điều kiện thi công thực tế, và lần dự toán sau cần điều chỉnh có căn cứ."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ phân tích chênh lệch vật tư như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trong ConBase Construction ERP, phiếu xuất kho cho dự án và hạng mục WBS ghi nhận chi phí thực tế vào sổ chi phí dự án, với giá xuất tính theo bình quân di động theo kho, vật tư và lô. Màn hình kiểm soát chi phí đặt ngân sách cạnh cam kết, thực tế và chênh lệch trên ma trận WBS × mã chi phí. Hai quy tắc kiểm tra bất thường liên quan trực tiếp đến vật tư: gắn cờ khi lượng xuất vượt quá 10% so với lượng trong dự toán đã duyệt (mức cao khi từ 25% trở lên), và khi giá mua cao hơn 15% so với trung vị giá đã mua trước đó. Thư viện giá có thể được xây dựng từ lịch sử mua hàng để làm cơ sở so sánh đơn giá, và chức năng kiểm kê giúp xác định tồn thực tế trước khi kết luận tiêu hao."
+      },
+      {
+        "type": "p",
+        "text": "Các ngưỡng của quy tắc bất thường là cố định, hệ thống chỉ gắn cờ để người phụ trách xem xét và không tự sửa ngân sách hay chứng từ. Việc tách chênh lệch theo giá và lượng như trong bài vẫn cần người phân tích dựa trên dữ liệu này. Doanh nghiệp có thể đăng ký demo để xem luồng xuất vật tư và kiểm soát chi phí trên dữ liệu mẫu."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Chênh lệch chi phí vật tư do giá được tính thế nào?",
+        "a": "Lấy đơn giá thực tế trừ đơn giá dự toán rồi nhân với lượng thực tế đã dùng. Kết quả cho biết doanh nghiệp mua đắt hay rẻ hơn kế hoạch cho chính lượng vật tư đó."
+      },
+      {
+        "q": "Vì sao phải tách chênh lệch do lượng thành khối lượng công việc và tiêu hao?",
+        "a": "Vì khối lượng tăng do thay đổi thiết kế có thể là cơ sở đề nghị phát sinh với chủ đầu tư, còn tiêu hao vượt là trách nhiệm kiểm soát của công trường. Gộp chung sẽ làm sai người chịu trách nhiệm."
+      },
+      {
+        "q": "Cần dữ liệu gì để phân tích chênh lệch vật tư theo hạng mục?",
+        "a": "Cần lượng và đơn giá dự toán ở cấp vật tư, phiếu xuất kho gắn đúng hạng mục, phương pháp tính giá xuất nhất quán và khối lượng công việc đã được xác nhận."
+      },
+      {
+        "q": "Vật tư tồn tại công trường có tính là tiêu hao không?",
+        "a": "Không. Trước khi kết luận tiêu hao vượt định mức, nên kiểm kê tồn tại công trường để loại phần vật tư đã nhập nhưng chưa dùng."
+      }
+    ]
+  },
+  "en": {
+    "slug": "material-cost-variance-analysis",
+    "title": "Material Cost Variance in Construction: Splitting Price and Usage",
+    "description": "Is your material cost variance caused by purchase price or by usage? How to split the variance, a worked hypothetical example and who should explain each part.",
+    "category": "Cost management",
+    "author": "ConBase team",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Material cost variance comes up in almost every contractor cost meeting: the concrete package is a few hundred million over, the rebar package a few percent over. But if you only know the total material cost variance and not whether it comes from purchase price or quantity used, the meeting usually ends in vague explanations and nobody actually has to act."
+      },
+      {
+        "type": "p",
+        "text": "This article shows how to split a material variance into a price part and a usage part, how to split the usage part further into changes in work quantity and consumption above norm, and what data is needed for the analysis to be trustworthy."
+      },
+      {
+        "type": "h2",
+        "text": "Why a total material variance is not enough to decide anything"
+      },
+      {
+        "type": "p",
+        "text": "A package that is 228 million over on materials might be there because steel prices rose, because the site wasted more, because a design change increased quantities, or simply because another package’s materials were issued to it by mistake. Each cause has a different owner and a different remedy: a price variance belongs to procurement and framework agreements; excess consumption belongs to the site manager and storekeeper; extra quantity from a design change is the basis for a variation claim to the client."
+      },
+      {
+        "type": "p",
+        "text": "Without the split, people blame each other: procurement says the site is wasteful, the site says the buying price is too high. A proper variance analysis turns the argument into a table of figures that can be checked."
+      },
+      {
+        "type": "h2",
+        "text": "Formula: splitting price and usage variance"
+      },
+      {
+        "type": "p",
+        "text": "The common management accounting split uses four quantities: budgeted quantity (or the norm quantity for the work done), budgeted unit price, actual quantity and actual unit price. From these:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Price variance = (actual unit price − budgeted unit price) × actual quantity. It shows whether you bought dearer or cheaper than planned for the quantity actually used.",
+          "Usage variance = (actual quantity − budgeted quantity) × budgeted unit price. It shows whether the site used more or less than planned, valued at planned prices to remove the price effect.",
+          "Total variance = price variance + usage variance = actual cost − budgeted cost."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Hypothetical example: foundation concrete"
+      },
+      {
+        "type": "p",
+        "text": "The foundation concrete budget covers 1,000 m³ (including allowed wastage) at VND 1.5 million/m³, i.e. 1.5 billion. The site actually received and used 1,080 m³ at an average of 1.6 million/m³, costing 1.728 billion. Total variance is 228 million. Price variance is 0.1 million × 1,080 = 108 million. Usage variance is 80 m³ × 1.5 million = 120 million."
+      },
+      {
+        "type": "h2",
+        "text": "Splitting usage further: work quantity or consumption?"
+      },
+      {
+        "type": "p",
+        "text": "The usage variance is not the end of the story. The extra 80 m³ can come from two very different sources. If the design was revised to enlarge the footings and the change has been confirmed, the extra work quantity is not the site’s fault but grounds for a variation claim. If the work quantity did not change but more material was used, that is consumption above norm: spillage, losses, poorly sized formwork, or recording errors."
+      },
+      {
+        "type": "p",
+        "text": "Continuing the hypothetical example: of the 80 m³, 50 m³ is due to footings resized under a revised drawing confirmed by the client, worth 75 million at budget price; the remaining 30 m³ is excess consumption, worth 45 million. The picture is now much clearer: 108 million is a procurement issue, 75 million belongs in a variation claim, and only 45 million is the site’s consumption-control responsibility."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "variance-split",
+          "kind": "bars",
+          "title": "Splitting a 228 million material variance by cause",
+          "caption": "Once split, only 45 million is excess consumption on site; the price and design-change parts need other people to act.",
+          "alt": "Hypothetical material cost variance bar chart for foundation concrete: total 228 million made up of 108 million price, 75 million design quantity change and 45 million excess consumption.",
+          "note": "Hypothetical example",
+          "unit": "million VND",
+          "items": [
+            {
+              "label": "Total variance",
+              "value": 228,
+              "tone": "muted"
+            },
+            {
+              "label": "Purchase price",
+              "value": 108
+            },
+            {
+              "label": "Design change",
+              "value": 75
+            },
+            {
+              "label": "Excess consumption",
+              "value": 45,
+              "tone": "accent"
+            }
+          ]
+        }
+      },
+      {
+        "type": "quote",
+        "text": "A variance figure is only worth something when it tells you who needs to do what next."
+      },
+      {
+        "type": "h2",
+        "text": "Data conditions for a trustworthy variance analysis"
+      },
+      {
+        "type": "p",
+        "text": "The formula is simple; the inputs are not. The analysis only means something when four conditions are met:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Budgeted quantities exist at material and package level: a budget holding only a lump sum for materials per package cannot be split into quantity and price. The internal construction estimate must keep material consumption per work item.",
+          "Material issues are tagged to the right package: each stock issue must name the project and the WBS item receiving it. Issuing generically “to the site” destroys package-level comparison.",
+          "Actual prices are consistent: use one costing method for issues, for example moving average by warehouse and material, so the price variance is not distorted by the method.",
+          "Work quantities are verified: to know how much material “should” have been used for the work done, you need verified completed quantities, not a percentage guess."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "One more point: material delivered to site but not yet used is not consumption. Before concluding that usage exceeded the norm, count the stock on site; many “overruns” disappear once the rebar still lying in the yard is counted."
+      },
+      {
+        "type": "h2",
+        "text": "Reading and explaining variance by cause"
+      },
+      {
+        "type": "p",
+        "text": "After the split, each variance group should have an owner who explains it and a default course of action. The table below is a starting point that companies can adapt to their own structure:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "variance-owners",
+          "kind": "matrix",
+          "title": "Each type of material variance has its own owner",
+          "caption": "Linking each variance type to an owner and a default action makes cost meetings end with tasks rather than general explanations.",
+          "alt": "Material cost variance analysis table: price, design change, excess consumption and recording error variances, each with typical causes, the person who explains it and the action to take.",
+          "corner": "Variance type",
+          "columns": [
+            "Typical cause",
+            "Explained by",
+            "Action"
+          ],
+          "rows": [
+            {
+              "label": "Price",
+              "cells": [
+                "Market price increase",
+                "Procurement",
+                "Framework deals, RFQs"
+              ]
+            },
+            {
+              "label": "Design change",
+              "cells": [
+                "Revised drawings",
+                "QS, contracts",
+                "Prepare variation claim"
+              ]
+            },
+            {
+              "label": "Excess consumption",
+              "cells": [
+                "Wastage, losses",
+                "Site manager",
+                "Control issues, stock counts"
+              ]
+            },
+            {
+              "label": "Recording error",
+              "cells": [
+                "Issued to wrong package",
+                "Storekeeper, accounts",
+                "Correct the documents"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "For price variance, distinguish market movements that every contractor faces from small, rushed purchases made without competitive quotes. For excess consumption, look at the trend: a steady monthly overrun usually signals a process problem, a one-month spike usually an incident or a recording error. For design changes, timing matters most: the later a variation claim is prepared, the harder it is to get accepted."
+      },
+      {
+        "type": "p",
+        "text": "Finally, feed the findings back into estimating. If a material is consistently overconsumed across several projects, the internal norm may be too tight for real site conditions, and the next estimate should adjust it with evidence."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports material variance analysis"
+      },
+      {
+        "type": "p",
+        "text": "In ConBase Construction ERP, stock issues to a project and WBS item post incurred cost to the project cost ledger, with issue prices based on moving average cost by warehouse, material and lot. The cost control view places budget alongside committed, incurred and variance on a WBS × cost code matrix. Two anomaly rules relate directly to materials: one flags issued quantities more than 10% above the approved estimate quantity (high severity from 25%), the other flags purchase prices more than 15% above the median of previous purchases. The price library can be built from purchase history as a basis for comparing unit prices, and stock counts help establish actual stock on hand before drawing conclusions about consumption."
+      },
+      {
+        "type": "p",
+        "text": "The anomaly thresholds are fixed; the system only flags items for a responsible person to review and never edits budgets or documents. Splitting variance into price and usage as described here is still done by an analyst working from this data. You can request a demo to see material issues and cost control on sample data."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How is material price variance calculated?",
+        "a": "Subtract the budgeted unit price from the actual unit price and multiply by the actual quantity used. The result shows whether you paid more or less than planned for that quantity."
+      },
+      {
+        "q": "Why split usage variance into work quantity and consumption?",
+        "a": "Extra quantity from a design change may support a variation claim to the client, while excess consumption is the site’s control responsibility. Lumping them together assigns responsibility to the wrong people."
+      },
+      {
+        "q": "What data is needed to analyse material variance by package?",
+        "a": "Budgeted quantities and prices at material level, stock issues tagged to the right package, a consistent issue costing method and verified work quantities."
+      },
+      {
+        "q": "Does unused material on site count as consumption?",
+        "a": "No. Before concluding that consumption exceeded the norm, count the stock on site to exclude material delivered but not yet used."
+      }
+    ]
+  }
+}

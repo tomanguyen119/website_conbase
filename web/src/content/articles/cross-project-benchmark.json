@@ -1,0 +1,480 @@
+{
+  "key": "cross-project-benchmark",
+  "published": "2026-12-18",
+  "cover": "benchmark",
+  "modules": [
+    "reporting",
+    "cost"
+  ],
+  "related": [
+    "estimating-library",
+    "project-profitability",
+    "internal-construction-estimate"
+  ],
+  "vi": {
+    "slug": "so-sanh-chi-phi-giua-cac-du-an",
+    "title": "So sánh chi phí dự án: benchmark các công trình để dự toán tốt hơn",
+    "description": "So sánh chi phí dự án đã làm giúp kiểm tra dự toán mới, phát hiện bất thường và đặt mục tiêu sát thực tế. Cách chuẩn hóa dữ liệu, chọn chỉ số và đọc kết quả.",
+    "category": "Chuyển đổi số",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "So sánh chi phí dự án là cách nhanh nhất để biết một dự toán mới có “hợp lý” hay không: nếu năm công trình nhà ở tương tự trước đây có chi phí phần thân quanh một mức, mà dự toán mới cao hơn hẳn, đó là tín hiệu cần kiểm tra. Vấn đề là ở đa số doanh nghiệp xây dựng, dữ liệu của các dự án cũ nằm rải rác trong file quyết toán, file dự toán và sổ kế toán, mỗi dự án một cấu trúc – nên so sánh thường chỉ dựa vào trí nhớ của người có kinh nghiệm."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này hướng dẫn cách làm benchmark chi phí giữa các dự án (cross-project benchmarking) một cách có phương pháp: chuẩn hóa dữ liệu trước khi so sánh, chọn chỉ số phù hợp, đọc kết quả thận trọng và dùng nó để dự toán, mua hàng và kiểm soát chi phí tốt hơn."
+      },
+      {
+        "type": "h2",
+        "text": "Benchmark chi phí dùng để làm gì"
+      },
+      {
+        "type": "p",
+        "text": "Benchmark không phải là một báo cáo để trưng bày, mà là công cụ hỗ trợ ra quyết định ở nhiều khâu:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Kiểm tra chéo dự toán: so chi phí trên m² sàn, tỷ trọng vật tư – nhân công – máy với nhóm dự án tương tự để phát hiện thiếu sót hoặc tính trùng.",
+          "Đặt ngân sách và mục tiêu: dùng khoảng chi phí thực tế của các dự án đã hoàn thành làm cơ sở thảo luận ngân sách giao khoán.",
+          "Phát hiện bất thường trong thi công: hao hụt vật tư hoặc chi phí nhân công trên đơn vị khối lượng cao hơn hẳn các dự án khác.",
+          "Đánh giá nhà cung cấp, thầu phụ: so đơn giá và mức độ phát sinh giữa các đối tác trên nhiều công trình.",
+          "Hỗ trợ quyết định dự thầu: biết doanh nghiệp thực sự làm loại công trình nào với chi phí cạnh tranh."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao so sánh thô giữa các dự án thường sai"
+      },
+      {
+        "type": "p",
+        "text": "Lấy tổng chi phí của dự án A chia diện tích sàn rồi đặt cạnh dự án B là cách làm phổ biến nhưng dễ dẫn đến kết luận sai. Các nguyên nhân thường gặp:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Khác phạm vi: dự án A có hai tầng hầm, dự án B không có; một dự án bao gồm hoàn thiện nội thất, dự án kia bàn giao thô.",
+          "Khác thời điểm: giá thép, xi măng, nhân công thay đổi theo năm; so sánh dự án năm trước với dự án năm nay mà không điều chỉnh là so táo với cam.",
+          "Khác khu vực: chi phí vận chuyển, nhân công và điều kiện thi công giữa đô thị lớn và tỉnh xa có thể khác đáng kể.",
+          "Khác định nghĩa: dự án này hạch toán chi phí chung vào công trình, dự án kia để ở văn phòng; mã chi phí không thống nhất.",
+          "Dự án chưa hoàn thành: chi phí thực tế của dự án đang thi công chưa phản ánh chi phí cuối cùng."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Chuẩn hóa dữ liệu trước khi so sánh"
+      },
+      {
+        "type": "p",
+        "text": "Để benchmark có giá trị, mỗi dự án cần được đưa về cùng một “ngôn ngữ”. Điều kiện tiên quyết là doanh nghiệp dùng thống nhất cấu trúc WBS và mã chi phí cho mọi dự án – nếu không, việc chuẩn hóa sẽ phải làm tay cho từng dự án, tốn công và dễ sai."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "normalise-steps",
+          "kind": "flow",
+          "title": "Năm bước chuẩn hóa trước khi so sánh chi phí dự án",
+          "caption": "So sánh chi phí giữa các dự án chỉ có ý nghĩa khi dự án tương tự, cùng đơn vị đo, cùng mặt bằng giá và cùng phạm vi.",
+          "alt": "Quy trình năm bước chuẩn hóa dữ liệu để so sánh chi phí dự án: chọn dự án tương tự, quy về đơn vị đo chung, đưa về cùng mặt bằng giá, tách phạm vi khác biệt, kiểm tra cỡ mẫu.",
+          "steps": [
+            {
+              "label": "Chọn dự án tương tự",
+              "detail": "Cùng loại công trình, quy mô, kết cấu"
+            },
+            {
+              "label": "Quy về đơn vị chung",
+              "detail": "Chi phí trên m² sàn, m³ bê tông, tấn thép"
+            },
+            {
+              "label": "Cùng mặt bằng giá",
+              "detail": "Điều chỉnh theo thời điểm và khu vực"
+            },
+            {
+              "label": "Tách phạm vi khác biệt",
+              "detail": "Loại hạng mục chỉ có ở một dự án"
+            },
+            {
+              "label": "Kiểm tra cỡ mẫu",
+              "detail": "Đủ số dự án mới đọc trung vị, khoảng"
+            }
+          ],
+          "highlight": 2
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Chọn đơn vị so sánh phù hợp"
+      },
+      {
+        "type": "p",
+        "text": "Chi phí trên m² sàn phù hợp cho nhà ở, văn phòng; công trình hạ tầng nên dùng chi phí trên km đường hoặc trên m³ bê tông; nhà xưởng có thể dùng chi phí trên m² mái. Với từng nhóm công việc, đơn vị khối lượng (m³ bê tông, tấn cốt thép, m² trát) cho phép so sánh sâu hơn tổng chi phí."
+      },
+      {
+        "type": "h3",
+        "text": "Đưa về cùng mặt bằng giá"
+      },
+      {
+        "type": "p",
+        "text": "Có thể điều chỉnh bằng chỉ số giá xây dựng do cơ quan có thẩm quyền công bố hoặc bằng bộ đơn giá nội bộ theo thời điểm. Doanh nghiệp nên ghi rõ phương pháp điều chỉnh và nguồn chỉ số để người đọc hiểu con số đã được xử lý thế nào; khi cần, hãy kiểm tra quy định và nguồn chỉ số hiện hành."
+      },
+      {
+        "type": "h2",
+        "text": "Chọn chỉ số benchmark"
+      },
+      {
+        "type": "p",
+        "text": "Một bộ chỉ số gọn thường hữu ích hơn hàng chục chỉ tiêu. Gợi ý cho doanh nghiệp xây dựng dân dụng và công nghiệp:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Chi phí trên đơn vị công suất (m² sàn, km, m² mái) theo từng phần: phần ngầm, phần thân, hoàn thiện, cơ điện.",
+          "Cơ cấu chi phí: tỷ trọng vật tư, nhân công, máy, thầu phụ, chi phí chung.",
+          "Hao hụt vật tư chính so với định mức đã duyệt: thép, bê tông, gạch.",
+          "Chênh lệch giữa dự toán và chi phí thực tế khi hoàn thành.",
+          "Tỷ lệ phát sinh so với giá trị hợp đồng ban đầu.",
+          "Đơn giá mua bình quân của vật tư chính theo nhà cung cấp."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Ví dụ giả định: dùng benchmark kiểm tra dự toán mới"
+      },
+      {
+        "type": "p",
+        "text": "Ví dụ giả định: phòng dự toán lập dự toán phần thân cho một chung cư 15 tầng, ra 4,6 triệu đồng/m² sàn. Bốn dự án chung cư tương tự đã hoàn thành trong hai năm gần đây, sau khi đưa về cùng mặt bằng giá, có chi phí phần thân lần lượt 3,6; 3,9; 4,1 và 3,8 triệu đồng/m² sàn – trung vị khoảng 3,85 triệu."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "benchmark-example",
+          "kind": "bars",
+          "title": "Chi phí phần thân trên m² sàn: dự án cũ và dự toán mới",
+          "caption": "Dự toán mới cao hơn khoảng 20% so với trung vị bốn dự án tương tự – không phải là sai, nhưng là tín hiệu cần giải thích trước khi trình duyệt.",
+          "alt": "Biểu đồ cột so sánh chi phí dự án phần thân trên mỗi m² sàn của bốn dự án nhà ở tương tự đã hoàn thành với dự toán mới, dự toán mới nổi bật cao hơn nhóm so sánh.",
+          "note": "Ví dụ giả định",
+          "unit": "triệu đ/m² sàn",
+          "items": [
+            {
+              "label": "Dự án A",
+              "value": 3.6,
+              "tone": "muted"
+            },
+            {
+              "label": "Dự án B",
+              "value": 3.9,
+              "tone": "muted"
+            },
+            {
+              "label": "Dự án C",
+              "value": 4.1,
+              "tone": "muted"
+            },
+            {
+              "label": "Dự án D",
+              "value": 3.8,
+              "tone": "muted"
+            },
+            {
+              "label": "Dự toán mới",
+              "value": 4.6,
+              "tone": "accent"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Mức chênh khoảng 20% không có nghĩa dự toán sai. Có thể dự án mới có nhịp dầm lớn hơn, yêu cầu bê tông mác cao hơn, hoặc biện pháp thi công khác. Nhưng đây là tín hiệu để người kiểm tra đặt câu hỏi cụ thể: hàm lượng thép trên m² sàn có cao bất thường không, khối lượng ván khuôn có bị tính trùng không, đơn giá nhân công có khác mặt bằng chung không. Sau khi rà soát, phòng dự toán có thể giữ nguyên con số kèm giải trình, hoặc điều chỉnh."
+      },
+      {
+        "type": "quote",
+        "text": "Benchmark không cho biết dự toán đúng hay sai; nó cho biết câu hỏi nào cần được đặt ra trước khi trình duyệt."
+      },
+      {
+        "type": "h2",
+        "text": "Nguyên tắc dùng benchmark đúng cách"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Cỡ mẫu tối thiểu: so với một hoặc hai dự án dễ bị dẫn dắt bởi trường hợp đặc biệt; hãy dùng trung vị và khoảng thay vì một con số trung bình.",
+          "Chỉ so với dự án tương tự: cùng loại công trình, quy mô và kết cấu.",
+          "Không thay thế dự toán chi tiết: benchmark là công cụ kiểm tra chéo, không phải cơ sở để lập giá.",
+          "Bảo mật dữ liệu: chi phí thực tế của dự án là thông tin nhạy cảm; chỉ những vai trò phù hợp mới nên xem chi tiết theo dự án.",
+          "Cập nhật liên tục: mỗi dự án hoàn thành và quyết toán là thêm một điểm dữ liệu cho lần so sánh tiếp theo."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Cuối cùng, cần giao rõ người chịu trách nhiệm dữ liệu benchmark – thường là phòng kinh tế – kế hoạch hoặc bộ phận dự toán. Người này xác nhận dự án nào đủ điều kiện đưa vào nhóm so sánh, ghi chú các đặc điểm riêng (nền đất yếu, tiến độ rút ngắn, thiết kế thay đổi nhiều) và đảm bảo chi phí đã được chốt trước khi dùng. Một điểm dữ liệu sai có thể làm lệch kết luận của nhiều lần so sánh sau đó."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ so sánh chi phí dự án như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP có chức năng Benchmark dự án với 31 chỉ số chia thành 6 nhóm, chỉ so sánh với các dự án tương tự và yêu cầu cỡ mẫu tối thiểu trước khi hiển thị kết quả. Vì dự toán, ngân sách và chi phí thực tế của mọi dự án được ghi nhận trên cùng cấu trúc WBS và mã chi phí, dữ liệu so sánh lấy trực tiếp từ hệ thống thay vì tổng hợp tay. Doanh nghiệp có thể tùy chọn tham gia nhóm so sánh ngành; nhóm này chỉ được dùng khi đủ tối thiểu 5 doanh nghiệp và 10 dự án."
+      },
+      {
+        "type": "p",
+        "text": "Kết quả benchmark tuân theo phân quyền dữ liệu của người xem. Hệ thống không tự sửa dự toán hay ngân sách – việc giải trình và điều chỉnh vẫn do người phụ trách quyết định. Doanh nghiệp quan tâm có thể đăng ký buổi demo để xem chức năng này trên dữ liệu mẫu."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Cần bao nhiêu dự án để so sánh chi phí có ý nghĩa?",
+        "a": "Không có con số tuyệt đối, nhưng so với một hoặc hai dự án thường không đủ tin cậy. Nên có vài dự án tương tự và đọc kết quả theo trung vị và khoảng thay vì một con số."
+      },
+      {
+        "q": "Có thể so sánh dự án đang thi công với dự án đã hoàn thành không?",
+        "a": "Có thể cho các phần việc đã hoàn thành, nhưng tổng chi phí của dự án đang thi công chưa phải chi phí cuối cùng. Với dự án đang chạy, nên so theo dự báo chi phí hoàn thành và ghi rõ đó là dự báo."
+      },
+      {
+        "q": "Làm sao đưa chi phí các năm khác nhau về cùng mặt bằng giá?",
+        "a": "Có thể dùng chỉ số giá xây dựng được công bố hoặc bộ đơn giá nội bộ theo thời điểm. Điều quan trọng là ghi rõ phương pháp và nguồn chỉ số để người đọc hiểu cách điều chỉnh."
+      },
+      {
+        "q": "Benchmark có thay thế được dự toán chi tiết không?",
+        "a": "Không. Benchmark là công cụ kiểm tra chéo và đặt câu hỏi; dự toán vẫn phải lập từ khối lượng, định mức và đơn giá cụ thể của công trình."
+      }
+    ]
+  },
+  "en": {
+    "slug": "cross-project-cost-benchmarking",
+    "title": "Cross-project cost benchmarking: compare jobs to estimate better",
+    "description": "Comparing costs across completed projects helps check estimates, spot anomalies and set realistic targets. How to normalise data, pick metrics and read results.",
+    "category": "Digital transformation",
+    "author": "ConBase team",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Cross-project cost benchmarking is the quickest way to tell whether a new estimate is “reasonable”: if five similar residential projects had superstructure costs around one level and the new estimate is far above it, something needs checking. The problem is that in most construction companies the data from past projects is scattered across final account files, estimate workbooks and accounting ledgers, each with its own structure – so comparisons usually rely on the memory of experienced staff."
+      },
+      {
+        "type": "p",
+        "text": "This article explains how to benchmark costs across projects methodically: normalise data before comparing, choose suitable metrics, read results with care, and use them to improve estimating, purchasing and cost control."
+      },
+      {
+        "type": "h2",
+        "text": "What cost benchmarking is for"
+      },
+      {
+        "type": "p",
+        "text": "A benchmark is not a showcase report but a decision aid at several stages:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Cross-checking estimates: compare cost per m² of floor and the material–labour–equipment mix with similar projects to catch omissions or double counting.",
+          "Setting budgets and targets: use the actual cost range of completed projects as a basis for discussing internal target budgets.",
+          "Spotting anomalies on site: material wastage or labour cost per unit of work far above other projects.",
+          "Evaluating suppliers and subcontractors: compare rates and the level of variations across partners and projects.",
+          "Supporting bid decisions: knowing which project types the company actually delivers at a competitive cost."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Why raw comparisons between projects mislead"
+      },
+      {
+        "type": "p",
+        "text": "Dividing project A’s total cost by its floor area and placing it next to project B is common practice, but it easily leads to wrong conclusions. Typical reasons:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Different scope: project A has two basement levels and project B has none; one includes interior fit-out while the other is handed over as a shell.",
+          "Different dates: steel, cement and labour prices change year to year; comparing last year’s project with this year’s without adjustment is comparing apples and oranges.",
+          "Different regions: transport, labour and site conditions can differ markedly between big cities and remote provinces.",
+          "Different definitions: one project books overheads to the job, another keeps them at head office; cost codes are inconsistent.",
+          "Unfinished projects: actual cost to date on a live project is not its final cost."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Normalise data before comparing"
+      },
+      {
+        "type": "p",
+        "text": "For a benchmark to be useful, every project has to speak the same “language”. The prerequisite is a consistent WBS and cost code structure across all projects – otherwise normalisation has to be done by hand for each project, which is slow and error-prone."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "normalise-steps",
+          "kind": "flow",
+          "title": "Five normalisation steps before comparing project costs",
+          "caption": "Comparing costs across projects only means something when the projects are similar, measured in the same unit, at the same price level and with the same scope.",
+          "alt": "Five-step process to normalise data for cross-project cost comparison: choose similar projects, convert to a common unit, bring to the same price level, separate scope differences, check sample size.",
+          "steps": [
+            {
+              "label": "Choose similar projects",
+              "detail": "Same building type, size, structure"
+            },
+            {
+              "label": "Use a common unit",
+              "detail": "Cost per m² floor, m³ concrete, tonne steel"
+            },
+            {
+              "label": "Same price level",
+              "detail": "Adjust for date and region"
+            },
+            {
+              "label": "Separate scope gaps",
+              "detail": "Remove items only one project has"
+            },
+            {
+              "label": "Check sample size",
+              "detail": "Enough projects before reading medians"
+            }
+          ],
+          "highlight": 2
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Choose the right comparison unit"
+      },
+      {
+        "type": "p",
+        "text": "Cost per m² of floor suits housing and offices; infrastructure is better compared per km of road or per m³ of concrete; factories may use cost per m² of roof. Within each work package, quantity units (m³ of concrete, tonnes of rebar, m² of plaster) allow a deeper comparison than total cost."
+      },
+      {
+        "type": "h3",
+        "text": "Bring costs to the same price level"
+      },
+      {
+        "type": "p",
+        "text": "Adjustments can use construction price indices published by the competent authorities or the company’s own dated price book. Record the adjustment method and the index source so readers understand how the figure was processed; where needed, check current regulations and index sources."
+      },
+      {
+        "type": "h2",
+        "text": "Choosing benchmark metrics"
+      },
+      {
+        "type": "p",
+        "text": "A compact set of metrics is usually more useful than dozens. Suggestions for building and industrial contractors:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Cost per unit of capacity (m² floor, km, m² roof) by part: substructure, superstructure, finishes, MEP.",
+          "Cost mix: share of materials, labour, equipment, subcontracts and overheads.",
+          "Wastage of main materials against approved norms: steel, concrete, bricks.",
+          "Variance between the estimate and actual cost at completion.",
+          "Variation rate relative to the original contract value.",
+          "Average purchase price of main materials by supplier."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Hypothetical example: using a benchmark to check a new estimate"
+      },
+      {
+        "type": "p",
+        "text": "Hypothetical example: the estimating team prices the superstructure of a 15-storey apartment block at VND 4.6 million per m² of floor. Four similar completed apartment projects from the last two years, after adjustment to the same price level, came in at 3.6, 3.9, 4.1 and 3.8 million per m² – a median of about 3.85 million."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "benchmark-example",
+          "kind": "bars",
+          "title": "Superstructure cost per m² floor: past projects vs new estimate",
+          "caption": "The new estimate is about 20% above the median of four similar projects – not necessarily wrong, but a signal to explain before it goes for approval.",
+          "alt": "Bar chart comparing project superstructure cost per square metre of floor area for four similar completed residential projects and a new estimate, with the new estimate highlighted above the comparison group.",
+          "note": "Hypothetical example",
+          "unit": "million VND/m²",
+          "items": [
+            {
+              "label": "Project A",
+              "value": 3.6,
+              "tone": "muted"
+            },
+            {
+              "label": "Project B",
+              "value": 3.9,
+              "tone": "muted"
+            },
+            {
+              "label": "Project C",
+              "value": 4.1,
+              "tone": "muted"
+            },
+            {
+              "label": "Project D",
+              "value": 3.8,
+              "tone": "muted"
+            },
+            {
+              "label": "New estimate",
+              "value": 4.6,
+              "tone": "accent"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "A gap of about 20% does not mean the estimate is wrong. The new project may have longer beam spans, a higher concrete grade or a different construction method. But it is a signal for the reviewer to ask specific questions: is rebar per m² of floor unusually high, has formwork been counted twice, are labour rates out of line with the norm? After review the team can keep the figure with an explanation, or revise it."
+      },
+      {
+        "type": "quote",
+        "text": "A benchmark does not tell you whether an estimate is right or wrong; it tells you which questions to ask before approval."
+      },
+      {
+        "type": "h2",
+        "text": "Using benchmarks properly"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Minimum sample size: comparing with one or two projects is easily skewed by special cases; use medians and ranges rather than a single average.",
+          "Compare only similar projects: same building type, size and structure.",
+          "Do not replace detailed estimating: a benchmark is a cross-check, not a basis for pricing.",
+          "Protect the data: actual project cost is sensitive; only suitable roles should see project-level detail.",
+          "Keep it current: each completed and settled project adds another data point for the next comparison."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Finally, assign a clear owner for benchmark data – usually the commercial and planning team or the estimating department. This person confirms which projects qualify for the comparison group, notes their special features (soft ground, compressed schedule, heavy design changes) and makes sure costs are closed before they are used. One wrong data point can distort the conclusions of many later comparisons."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports cross-project cost comparison"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP has a Project Benchmark feature with 31 metrics in 6 groups, comparing only with similar projects and requiring a minimum sample before showing results. Because estimates, budgets and actual costs of every project are recorded on the same WBS and cost code structure, comparison data comes straight from the system rather than being compiled by hand. Companies can opt in to an industry comparison pool; it is only used once at least 5 companies and 10 projects take part."
+      },
+      {
+        "type": "p",
+        "text": "Benchmark results follow the viewer’s data permissions. The system does not change estimates or budgets on its own – explanations and adjustments remain decisions for the responsible people. Interested companies can request a demo to see the feature on sample data."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How many projects do you need for a meaningful cost comparison?",
+        "a": "There is no absolute number, but one or two projects are rarely reliable. Use several similar projects and read results as medians and ranges rather than a single figure."
+      },
+      {
+        "q": "Can you compare a live project with completed ones?",
+        "a": "Yes for completed work packages, but a live project’s total cost to date is not its final cost. For running projects, compare the estimate at completion and label it clearly as a forecast."
+      },
+      {
+        "q": "How do you bring costs from different years to the same price level?",
+        "a": "Use published construction price indices or a dated internal price book. What matters is recording the method and index source so readers understand the adjustment."
+      },
+      {
+        "q": "Can benchmarking replace detailed estimating?",
+        "a": "No. Benchmarking is a tool for cross-checking and asking questions; the estimate must still be built from the project’s own quantities, norms and rates."
+      }
+    ]
+  }
+}

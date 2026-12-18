@@ -1,0 +1,434 @@
+{
+  "key": "handover-documents",
+  "published": "2026-12-18",
+  "cover": "acceptance",
+  "modules": [
+    "construction",
+    "contracts"
+  ],
+  "related": [
+    "project-closeout-checklist",
+    "quality-inspection-acceptance",
+    "project-document-control"
+  ],
+  "vi": {
+    "slug": "ho-so-nghiem-thu-ban-giao",
+    "title": "Hồ sơ hoàn công: chuẩn bị nghiệm thu hoàn thành và bàn giao công trình",
+    "description": "Hồ sơ hoàn công thường thiếu vì bị dồn đến cuối dự án. Bộ hồ sơ gồm những gì, ai chuẩn bị, và cách lập song song với thi công để nghiệm thu, bàn giao đúng hạn.",
+    "category": "Quản lý thi công",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "Hồ sơ hoàn công là phần việc mà hầu như công trường nào cũng hứa “làm sau”. Khi công trình đã xong phần thi công, chủ đầu tư muốn nghiệm thu hoàn thành và đưa vào sử dụng, thì nhà thầu mới bắt đầu tìm lại chứng chỉ vật liệu, biên bản nghiệm thu của hai năm trước và vẽ lại bản vẽ hoàn công theo trí nhớ của người còn ở lại. Hệ quả là bàn giao bị kéo dài, khoản thanh toán cuối và tiền giữ lại bị treo."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này tập trung vào bộ hồ sơ phục vụ nghiệm thu hoàn thành và bàn giao: gồm những nhóm tài liệu nào, ai chịu trách nhiệm, và làm sao để lập song song với thi công. Thành phần hồ sơ cụ thể phụ thuộc vào loại công trình, hợp đồng và quy định về quản lý chất lượng công trình tại thời điểm thực hiện; doanh nghiệp cần đối chiếu với quy định hiện hành và yêu cầu riêng của chủ đầu tư."
+      },
+      {
+        "type": "h2",
+        "text": "Hồ sơ hoàn công là gì và vì sao hay bị thiếu"
+      },
+      {
+        "type": "p",
+        "text": "Hiểu theo nghĩa rộng mà các nhà thầu thường dùng, hồ sơ hoàn công là tập hợp tài liệu chứng minh công trình đã được thi công đúng thiết kế, đúng chất lượng và đủ điều kiện đưa vào sử dụng. Nó không chỉ là bản vẽ hoàn công, mà là toàn bộ dấu vết của quá trình thi công. Hồ sơ hay bị thiếu vì những lý do quen thuộc:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Không có danh mục hồ sơ cần nộp ngay từ đầu, nên mỗi người hiểu một kiểu.",
+          "Chứng chỉ vật liệu, kết quả thí nghiệm nằm ở nhà cung cấp, phòng thí nghiệm, email cá nhân.",
+          "Thay đổi thiết kế được thực hiện ngoài hiện trường nhưng bản vẽ không được cập nhật.",
+          "Kỹ sư phụ trách hạng mục đã chuyển sang công trình khác khi đến lúc lập hồ sơ.",
+          "Thầu phụ không bị ràng buộc phải nộp hồ sơ phần việc của mình trước khi được thanh toán."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Bộ hồ sơ gồm những nhóm nào"
+      },
+      {
+        "type": "p",
+        "text": "Mỗi dự án có yêu cầu riêng, nhưng hầu hết bộ hồ sơ hoàn công và nghiệm thu bàn giao có thể chia thành năm nhóm. Chia nhóm từ đầu giúp giao trách nhiệm rõ và kiểm tra tiến độ lập hồ sơ như kiểm tra tiến độ thi công:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "dossier-structure",
+          "kind": "tree",
+          "title": "Cấu trúc bộ hồ sơ hoàn công điển hình",
+          "caption": "Chia hồ sơ hoàn công thành nhóm ngay từ đầu dự án giúp biết thiếu gì từ sớm, thay vì phát hiện khi chủ đầu tư yêu cầu bàn giao.",
+          "alt": "Sơ đồ cây cấu trúc bộ hồ sơ hoàn công và hồ sơ nghiệm thu bàn giao công trình: hồ sơ pháp lý và hợp đồng, bản vẽ hoàn công, nghiệm thu và chất lượng, vật liệu và thiết bị, vận hành và bảo hành.",
+          "root": "Hồ sơ hoàn công",
+          "children": [
+            {
+              "label": "Pháp lý, hợp đồng",
+              "children": [
+                "Hợp đồng, phụ lục",
+                "Thay đổi thiết kế"
+              ]
+            },
+            {
+              "label": "Bản vẽ hoàn công",
+              "children": [
+                "Kết cấu, kiến trúc",
+                "Cơ điện (MEP)"
+              ]
+            },
+            {
+              "label": "Nghiệm thu, chất lượng",
+              "children": [
+                "Biên bản nghiệm thu",
+                "Nhật ký thi công",
+                "NCR đã đóng"
+              ]
+            },
+            {
+              "label": "Vật liệu, thiết bị",
+              "children": [
+                "Chứng chỉ, xuất xứ",
+                "Kết quả thí nghiệm"
+              ]
+            },
+            {
+              "label": "Vận hành, bảo hành",
+              "children": [
+                "Hướng dẫn vận hành",
+                "Bảo trì, bảo hành"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Pháp lý, hợp đồng và thay đổi thiết kế"
+      },
+      {
+        "type": "p",
+        "text": "Gồm hợp đồng, phụ lục, các văn bản phê duyệt thay đổi thiết kế và phát sinh. Đây là căn cứ để giải thích vì sao công trình hoàn thành khác bản vẽ thiết kế ban đầu, và cũng là nền tảng cho quyết toán sau này."
+      },
+      {
+        "type": "h3",
+        "text": "Bản vẽ hoàn công"
+      },
+      {
+        "type": "p",
+        "text": "Bản vẽ hoàn công thể hiện công trình như đã xây, bao gồm vị trí, kích thước thực tế và các thay đổi so với thiết kế. Với hệ thống cơ điện, bản vẽ hoàn công đặc biệt quan trọng cho vận hành và bảo trì – tuyến ống, tủ điện, van khóa nằm ở đâu."
+      },
+      {
+        "type": "h3",
+        "text": "Nghiệm thu, chất lượng, vật liệu và vận hành"
+      },
+      {
+        "type": "p",
+        "text": "Biên bản nghiệm thu công việc, giai đoạn; nhật ký thi công; phiếu NCR và bằng chứng đã khắc phục; chứng chỉ xuất xưởng, chứng nhận xuất xứ, kết quả thí nghiệm vật liệu; hồ sơ thiết bị, tài liệu hướng dẫn vận hành, quy trình bảo trì và các cam kết bảo hành. Nhóm cuối thường bị xem nhẹ nhưng lại là thứ chủ đầu tư và đơn vị vận hành cần nhất sau bàn giao."
+      },
+      {
+        "type": "h2",
+        "text": "Lập hồ sơ song song với thi công"
+      },
+      {
+        "type": "p",
+        "text": "Nguyên tắc quan trọng nhất là không có “giai đoạn lập hồ sơ hoàn công” tách riêng ở cuối dự án. Hồ sơ được lập dần theo từng đợt nghiệm thu, và phần còn thiếu được kiểm tra định kỳ như một hạng mục tiến độ:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "build-as-you-go",
+          "kind": "compare",
+          "title": "Lập hồ sơ hoàn công: dồn cuối hay song song",
+          "caption": "Hồ sơ lập song song với thi công gần như hoàn tất khi công trình xong; hồ sơ dồn cuối kéo dài bàn giao và thu tiền.",
+          "alt": "So sánh hai cách lập hồ sơ hoàn công: dồn đến cuối dự án mới tập hợp và lập song song theo từng đợt nghiệm thu với danh mục hồ sơ theo hạng mục.",
+          "left": {
+            "title": "Dồn đến cuối dự án",
+            "items": [
+              "Tìm lại chứng chỉ đã thất lạc",
+              "Vẽ hoàn công theo trí nhớ",
+              "Nhân sự đã chuyển công trình",
+              "Bàn giao, thu tiền bị chậm"
+            ]
+          },
+          "right": {
+            "title": "Song song với thi công",
+            "items": [
+              "Danh mục hồ sơ theo hạng mục",
+              "Đủ hồ sơ mới nghiệm thu đợt",
+              "Bản vẽ cập nhật khi có thay đổi",
+              "Kiểm tra định kỳ phần còn thiếu"
+            ]
+          }
+        }
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Lập danh mục hồ sơ theo hạng mục WBS ngay khi khởi công, thống nhất với tư vấn giám sát và chủ đầu tư về biểu mẫu.",
+          "Gắn yêu cầu hồ sơ vào từng đợt nghiệm thu: chưa đủ biên bản, chứng chỉ, kết quả thí nghiệm thì chưa đóng đợt nghiệm thu đó.",
+          "Yêu cầu nhà cung cấp gửi chứng chỉ cùng lô hàng, kiểm tra khi nhận hàng, không đợi đến cuối dự án.",
+          "Cập nhật bản vẽ hoàn công ngay khi có thay đổi được phê duyệt, lưu theo phiên bản.",
+          "Đưa nghĩa vụ nộp hồ sơ vào hợp đồng thầu phụ và gắn với hồ sơ thanh toán đợt.",
+          "Mỗi tháng rà soát tỷ lệ hồ sơ đã đủ theo nhóm và theo hạng mục trong họp giao ban."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "Hồ sơ hoàn công tốt nhất là hồ sơ gần như đã xong vào ngày công trình xong."
+      },
+      {
+        "type": "h2",
+        "text": "Nghiệm thu hoàn thành và bàn giao đưa vào sử dụng"
+      },
+      {
+        "type": "p",
+        "text": "Khi thi công hoàn thành, nghiệm thu hoàn thành hạng mục hoặc công trình là mốc chuyển trách nhiệm quan trọng. Trước buổi nghiệm thu, nhà thầu nên tự kiểm tra: danh sách tồn tại (punch list) đã xử lý, các NCR đã đóng, kết quả chạy thử thiết bị đã có, bộ hồ sơ đủ theo danh mục. Những tồn tại nhỏ không ảnh hưởng đến sử dụng có thể được ghi nhận kèm thời hạn xử lý thay vì làm chậm cả buổi nghiệm thu, tùy thỏa thuận giữa các bên."
+      },
+      {
+        "type": "p",
+        "text": "Bàn giao không chỉ là giao chìa khóa. Cần bàn giao kèm hồ sơ vận hành, đào tạo đơn vị vận hành nếu hợp đồng yêu cầu, danh mục thiết bị và điều kiện bảo hành. Từ thời điểm này, thời hạn bảo hành và bảo lãnh bảo hành bắt đầu chạy, vì vậy ngày bàn giao cần được ghi nhận chính xác. Các bước tiếp theo như quyết toán, thanh lý hợp đồng và đóng dự án nội bộ sẽ thuận lợi hơn nhiều khi hồ sơ đã đầy đủ."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ hồ sơ nghiệm thu và bàn giao như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP quản lý tài liệu dự án có phiên bản và cho phép công bố tài liệu lên cổng thông tin dành cho chủ đầu tư. Nghiệm thu với chủ đầu tư và với thầu phụ được ghi nhận theo đơn giá hợp đồng hoặc theo giai đoạn với hợp đồng trọn gói; hồ sơ thanh toán có danh mục tài liệu cần kèm. Nhật ký công trường có quy trình xác nhận, tab chất lượng lưu các lần kiểm tra và phiếu NCR, và bảo lãnh (gồm bảo lãnh bảo hành) được theo dõi với nhắc hạn trước 30 và 7 ngày. Sau bàn giao, quyết toán và thanh lý hợp đồng cũng được ghi nhận trong cùng hệ thống."
+      },
+      {
+        "type": "p",
+        "text": "ConBase không tự lập bản vẽ hoàn công, không có chức năng nhận dạng chữ (OCR) cho tài liệu scan, và không thay thế trách nhiệm pháp lý của các bên trong nghiệm thu; danh mục hồ sơ theo quy định vẫn do doanh nghiệp xác định. Doanh nghiệp có thể đăng ký demo để xem cách tài liệu, nghiệm thu và bảo lãnh được liên kết trên dữ liệu mẫu."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Hồ sơ hoàn công gồm những gì?",
+        "a": "Thường gồm hồ sơ pháp lý và hợp đồng, bản vẽ hoàn công, biên bản nghiệm thu, nhật ký thi công, chứng chỉ và kết quả thí nghiệm vật liệu, tài liệu vận hành và bảo hành. Thành phần cụ thể cần đối chiếu với quy định hiện hành và hợp đồng."
+      },
+      {
+        "q": "Ai chịu trách nhiệm lập bản vẽ hoàn công?",
+        "a": "Thông thường nhà thầu thi công lập bản vẽ hoàn công cho phần việc mình thực hiện, được tư vấn giám sát kiểm tra xác nhận; trách nhiệm cụ thể theo hợp đồng và quy định áp dụng."
+      },
+      {
+        "q": "Khi nào nên bắt đầu lập hồ sơ hoàn công?",
+        "a": "Ngay từ khi khởi công. Lập danh mục theo hạng mục và gắn yêu cầu hồ sơ vào từng đợt nghiệm thu giúp bộ hồ sơ gần như hoàn tất khi công trình xong."
+      },
+      {
+        "q": "Có thể nghiệm thu hoàn thành khi còn tồn tại nhỏ không?",
+        "a": "Tùy thỏa thuận giữa các bên, những tồn tại không ảnh hưởng đến sử dụng có thể được ghi nhận kèm thời hạn xử lý; cần đối chiếu quy định và hợp đồng cụ thể."
+      }
+    ]
+  },
+  "en": {
+    "slug": "handover-acceptance-documents",
+    "title": "As-built dossier: preparing completion acceptance and handover",
+    "description": "As-built documents go missing when they are left to the end. What the handover dossier contains, who prepares it, and how to build it alongside the works.",
+    "category": "Site management",
+    "author": "ConBase team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "The as-built dossier is the job almost every site promises to “do later”. Once construction is finished and the client wants completion acceptance and occupation, the contractor starts hunting for material certificates, acceptance records from two years ago, and redraws as-built drawings from the memory of whoever is still around. The result is a delayed handover, with the final payment and retention money held back."
+      },
+      {
+        "type": "p",
+        "text": "This article focuses on the dossier needed for completion acceptance and handover: which groups of documents it contains, who is responsible, and how to build it alongside the works. The exact contents depend on the type of works, the contract and the construction quality regulations in force at the time; companies should check current regulations and the client’s own requirements."
+      },
+      {
+        "type": "h2",
+        "text": "What the as-built dossier is and why it is often incomplete"
+      },
+      {
+        "type": "p",
+        "text": "In the broad sense contractors usually mean, the as-built dossier is the set of documents proving the works were built to design, to the required quality, and are fit for use. It is not just the as-built drawings but the full trail of the construction process. It is often incomplete for familiar reasons:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "There is no list of required documents from the start, so everyone interprets it differently.",
+          "Material certificates and test results sit with suppliers, laboratories and personal email accounts.",
+          "Design changes are made on site but the drawings are not updated.",
+          "The engineer responsible for a work item has moved to another project by the time the dossier is compiled.",
+          "Subcontractors are not required to submit documents for their scope before being paid."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Which groups the dossier contains"
+      },
+      {
+        "type": "p",
+        "text": "Every project has its own requirements, but most as-built and handover dossiers fall into five groups. Grouping them early makes responsibilities clear and lets you track dossier progress the way you track construction progress:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "dossier-structure",
+          "kind": "tree",
+          "title": "A typical as-built handover dossier",
+          "caption": "Grouping the as-built dossier from the start shows what is missing early, instead of discovering it when the client asks for handover.",
+          "alt": "Tree diagram of an as-built and handover acceptance dossier for a construction project: legal and contract documents, as-built drawings, acceptance and quality, materials and equipment, operation and warranty.",
+          "root": "As-built dossier",
+          "children": [
+            {
+              "label": "Legal, contract",
+              "children": [
+                "Contract, appendices",
+                "Design changes"
+              ]
+            },
+            {
+              "label": "As-built drawings",
+              "children": [
+                "Structure, architecture",
+                "MEP"
+              ]
+            },
+            {
+              "label": "Acceptance, quality",
+              "children": [
+                "Acceptance records",
+                "Site diary",
+                "Closed NCRs"
+              ]
+            },
+            {
+              "label": "Materials, equipment",
+              "children": [
+                "Certificates, origin",
+                "Test results"
+              ]
+            },
+            {
+              "label": "Operation, warranty",
+              "children": [
+                "O&M manuals",
+                "Maintenance, warranty"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Legal, contract and design changes"
+      },
+      {
+        "type": "p",
+        "text": "The contract, appendices, and approvals of design changes and variations. These explain why the finished works differ from the original design, and they also underpin the final account later on."
+      },
+      {
+        "type": "h3",
+        "text": "As-built drawings"
+      },
+      {
+        "type": "p",
+        "text": "As-built drawings show the works as actually built, including real positions, dimensions and changes from the design. For MEP systems they are especially important for operation and maintenance – where the pipe runs, panels and isolation valves actually are."
+      },
+      {
+        "type": "h3",
+        "text": "Acceptance, quality, materials and operation"
+      },
+      {
+        "type": "p",
+        "text": "Acceptance records for work items and stages; the site diary; NCRs and evidence of rectification; mill certificates, certificates of origin and material test results; equipment records, operation manuals, maintenance procedures and warranty commitments. The last group is often treated lightly, yet it is what the client and the facility operator need most after handover."
+      },
+      {
+        "type": "h2",
+        "text": "Building the dossier alongside the works"
+      },
+      {
+        "type": "p",
+        "text": "The most important principle is that there is no separate “as-built phase” at the end of the project. The dossier is built up with each acceptance stage, and what is missing is reviewed regularly like any schedule item:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "build-as-you-go",
+          "kind": "compare",
+          "title": "As-built dossier: at the end or as you go",
+          "caption": "A dossier built alongside the works is nearly complete when the works finish; one left to the end delays handover and payment.",
+          "alt": "Comparison of two ways to compile an as-built handover dossier: gathering everything at the end of the project versus building it with each acceptance stage using a document list per work item.",
+          "left": {
+            "title": "Left to the end",
+            "items": [
+              "Hunting for lost certificates",
+              "As-builts drawn from memory",
+              "Staff already moved on",
+              "Handover and payment delayed"
+            ]
+          },
+          "right": {
+            "title": "Built as you go",
+            "items": [
+              "Document list per work item",
+              "Stage accepted only when complete",
+              "Drawings updated on each change",
+              "Regular check of what is missing"
+            ]
+          }
+        }
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Draw up a document list per WBS work item at project start, agreeing the templates with the supervising consultant and the client.",
+          "Tie document requirements to each acceptance stage: no records, certificates or test results, no closing that stage.",
+          "Ask suppliers to send certificates with each delivery and check them on receipt, not at the end of the project.",
+          "Update as-built drawings as soon as a change is approved, keeping versions.",
+          "Put the obligation to submit documents into subcontracts and link it to interim payment claims.",
+          "Review the completion rate of the dossier by group and work item every month in the site meeting."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "The best as-built dossier is the one that is almost finished on the day the works are finished."
+      },
+      {
+        "type": "h2",
+        "text": "Completion acceptance and handover for use"
+      },
+      {
+        "type": "p",
+        "text": "When construction is finished, completion acceptance of a work item or the whole works is a key transfer of responsibility. Before the acceptance meeting the contractor should self-check: punch-list items resolved, NCRs closed, commissioning results available, dossier complete against the list. Minor defects that do not affect use may be recorded with a deadline instead of holding up the whole acceptance, depending on what the parties agree."
+      },
+      {
+        "type": "p",
+        "text": "Handover is more than handing over keys. It should include the O&M documentation, operator training if the contract requires it, the equipment list and warranty conditions. From this moment warranty periods and warranty guarantees start to run, so the handover date must be recorded accurately. The steps that follow – final account, contract liquidation and internal project close-out – are much easier when the dossier is complete."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports acceptance and handover documents"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP manages versioned project documents and lets you publish documents to the client portal. Acceptance with the client and with subcontractors is recorded by contract unit price, or by stage for lump-sum contracts; payment claims carry a checklist of supporting documents. The site diary has a confirmation workflow, the quality tab stores inspections and NCRs, and guarantees (including warranty guarantees) are tracked with reminders 30 and 7 days before expiry. After handover, the final settlement and contract liquidation are recorded in the same system."
+      },
+      {
+        "type": "p",
+        "text": "ConBase does not produce as-built drawings, has no text recognition (OCR) for scanned documents, and does not replace the parties’ legal responsibilities in acceptance; the statutory document list is still for the company to determine. You can request a demo to see how documents, acceptance and guarantees are linked on sample data."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What does an as-built dossier contain?",
+        "a": "Usually legal and contract documents, as-built drawings, acceptance records, the site diary, material certificates and test results, and operation and warranty documents. The exact contents should be checked against current regulations and the contract."
+      },
+      {
+        "q": "Who prepares the as-built drawings?",
+        "a": "Usually the contractor prepares as-built drawings for its scope, checked and confirmed by the supervising consultant; specific responsibilities follow the contract and applicable rules."
+      },
+      {
+        "q": "When should the as-built dossier be started?",
+        "a": "At project start. A document list per work item, tied to each acceptance stage, means the dossier is almost complete when the works finish."
+      },
+      {
+        "q": "Can completion be accepted with minor defects outstanding?",
+        "a": "Depending on what the parties agree, defects that do not affect use can be recorded with a deadline; check the regulations and the specific contract."
+      }
+    ]
+  }
+}

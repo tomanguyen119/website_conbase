@@ -1,0 +1,441 @@
+{
+  "key": "ai-governance",
+  "published": "2026-12-18",
+  "cover": "aiOs",
+  "modules": [
+    "ai"
+  ],
+  "related": [
+    "ai-in-construction-management",
+    "audit-trail-data-governance",
+    "ai-assistant-permissions"
+  ],
+  "vi": {
+    "slug": "quan-tri-ai-an-toan",
+    "title": "Quản trị AI an toàn: khóa API, nhật ký, dừng khẩn cấp, không tự quyết",
+    "description": "Quản trị AI trong doanh nghiệp xây dựng: người chịu trách nhiệm, khóa API, ngân sách, mức tự chủ, nhật ký và nút dừng khẩn cấp để AI không tự quyết.",
+    "category": "AI trong ngành xây dựng",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "Quản trị AI đang trở thành việc cần làm ngay khi doanh nghiệp xây dựng bắt đầu dùng AI để đọc hồ sơ mời thầu, tóm tắt báo cáo hay soạn phiếu yêu cầu mua. Khi chỉ một vài người thử nghiệm, rủi ro còn nhỏ; khi AI được kết nối vào ERP và dùng hằng ngày, những câu hỏi như “ai trả tiền cho mô hình?”, “AI đã làm gì hôm qua?”, “nếu AI đề xuất sai thì dừng thế nào?” cần có câu trả lời rõ ràng trước khi sự cố xảy ra."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này không bàn về việc AI làm được gì, mà về cách quản trị nó: một khung gồm chính sách và trách nhiệm, mức tự chủ, kiểm soát kỹ thuật, nhật ký và đánh giá – áp dụng được cho doanh nghiệp xây dựng vừa và nhỏ."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao cần quản trị AI, không chỉ “dùng thử” AI"
+      },
+      {
+        "type": "p",
+        "text": "AI tạo sinh khác phần mềm truyền thống ở chỗ kết quả không hoàn toàn lặp lại được và có thể sai một cách rất thuyết phục. Trong doanh nghiệp xây dựng, một con số sai trong bảng so sánh giá, một điều khoản phạt bị bỏ sót trong hợp đồng hay một phiếu mua hàng trùng có thể gây thiệt hại thực. Các rủi ro cần quản trị thường gồm:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Rủi ro dữ liệu: AI truy cập dữ liệu vượt quyền của người dùng, hoặc dữ liệu nội bộ được gửi tới nhà cung cấp mô hình mà không được kiểm soát.",
+          "Rủi ro quyết định: kết quả của AI được dùng như sự thật mà không ai kiểm tra lại.",
+          "Rủi ro hành động: AI được cấp quyền ghi dữ liệu, tạo chứng từ hoặc thay đổi ngân sách mà không qua con người.",
+          "Rủi ro chi phí: chi phí gọi mô hình tăng không kiểm soát khi nhiều người và nhiều quy trình cùng dùng.",
+          "Rủi ro trách nhiệm: khi có sai sót, không xác định được ai đã cấu hình, ai đã xác nhận."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Khung bốn lớp quản trị AI"
+      },
+      {
+        "type": "p",
+        "text": "Một khung quản trị đơn giản có thể chia thành bốn lớp, từ quyết định quản lý ở trên đến bằng chứng vận hành ở dưới. Lớp trên đặt ra mục tiêu; lớp dưới cho phép kiểm tra mục tiêu đó có được tuân thủ hay không."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "governance-layers",
+          "kind": "stack",
+          "title": "Bốn lớp quản trị AI trong doanh nghiệp xây dựng",
+          "caption": "Quản trị AI bắt đầu từ chính sách và người chịu trách nhiệm, rồi mới đến mức tự chủ, kiểm soát kỹ thuật và nhật ký làm nền.",
+          "alt": "Sơ đồ bốn lớp quản trị AI: chính sách và người chịu trách nhiệm ở trên cùng, mức tự chủ của AI, kiểm soát kỹ thuật như phân quyền, khóa API, ngân sách, dừng khẩn cấp, và nền tảng nhật ký, đánh giá.",
+          "layers": [
+            {
+              "label": "Chính sách, trách nhiệm",
+              "detail": "Ai sở hữu, việc gì được và không được dùng AI"
+            },
+            {
+              "label": "Mức tự chủ",
+              "detail": "Quan sát, khuyến nghị, đề xuất – con người quyết"
+            },
+            {
+              "label": "Kiểm soát kỹ thuật",
+              "detail": "Quyền người dùng, khóa API, ngân sách, dừng khẩn cấp"
+            },
+            {
+              "label": "Nhật ký và đánh giá",
+              "detail": "Ghi mọi lần chạy, kiểm thử trước khi mở rộng"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Chính sách và người chịu trách nhiệm"
+      },
+      {
+        "type": "p",
+        "text": "Mỗi ứng dụng AI cần một người sở hữu nghiệp vụ – ví dụ trưởng phòng mua hàng cho đề xuất mua hàng, trưởng phòng đấu thầu cho phân tích hồ sơ mời thầu – và một người quản trị kỹ thuật. Chính sách nên ghi rõ việc gì được dùng AI, việc gì không (chẳng hạn không dùng AI để quyết định giá dự thầu hay phê duyệt thanh toán), và loại dữ liệu nào không được gửi tới mô hình bên ngoài."
+      },
+      {
+        "type": "h2",
+        "text": "Mức tự chủ: AI được làm đến đâu"
+      },
+      {
+        "type": "p",
+        "text": "Thay vì hỏi “có dùng AI hay không”, hãy hỏi “AI được tự chủ đến mức nào cho từng việc”. Một thang phổ biến gồm bốn mức: quan sát, khuyến nghị, đề xuất và tự thực hiện."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "autonomy-levels",
+          "kind": "matrix",
+          "title": "Mức tự chủ của AI và vai trò của con người",
+          "caption": "Với các việc liên quan đến tiền, ngân sách và hợp đồng, nên dừng ở mức đề xuất: AI soạn nháp, con người xác nhận.",
+          "alt": "Bảng mức tự chủ trong quản trị AI: quan sát, khuyến nghị, đề xuất và tự thực hiện; AI làm gì, con người làm gì và ví dụ trong doanh nghiệp xây dựng ở từng mức.",
+          "corner": "Mức tự chủ",
+          "columns": [
+            "AI làm gì",
+            "Con người",
+            "Ví dụ"
+          ],
+          "rows": [
+            {
+              "label": "Quan sát",
+              "cells": [
+                "Đọc, tóm tắt",
+                "Tự đọc kết quả",
+                "Tóm tắt nhật ký thi công"
+              ]
+            },
+            {
+              "label": "Khuyến nghị",
+              "cells": [
+                "Gợi ý, cảnh báo",
+                "Quyết định có làm",
+                "Cảnh báo giá mua cao"
+              ]
+            },
+            {
+              "label": "Đề xuất",
+              "cells": [
+                "Tạo bản nháp",
+                "Xác nhận hoặc từ chối",
+                "Phiếu yêu cầu mua nháp"
+              ]
+            },
+            {
+              "label": "Tự thực hiện",
+              "cells": [
+                "Ghi dữ liệu trực tiếp",
+                "Không dùng cho tiền",
+                "—"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Với doanh nghiệp xây dựng, hầu hết ứng dụng nên dừng ở mức quan sát, khuyến nghị hoặc đề xuất. Mức đề xuất đặc biệt phù hợp với nghiệp vụ có quy trình phê duyệt: AI soạn bản nháp, con người xác nhận, rồi chứng từ đi qua quy trình bình thường. Nguyên tắc quan trọng: mức tự chủ chỉ nên được nâng sau khi có bằng chứng đánh giá, còn hạ xuống thì có thể làm bất cứ lúc nào."
+      },
+      {
+        "type": "quote",
+        "text": "Nâng mức tự chủ của AI cần bằng chứng; hạ mức tự chủ chỉ cần một quyết định."
+      },
+      {
+        "type": "h2",
+        "text": "Kiểm soát kỹ thuật: khóa API, ngân sách, quyền và nút dừng"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Khóa API riêng của doanh nghiệp: doanh nghiệp tự ký hợp đồng với nhà cung cấp mô hình, tự quản lý khóa, khóa được lưu mã hóa và chỉ người quản trị được thay đổi. Điều này giúp doanh nghiệp nắm điều khoản sử dụng dữ liệu và chi phí.",
+          "Ngân sách chi phí: đặt hạn mức token hoặc chi phí theo tháng, theo dõi mức dùng để tránh hóa đơn bất ngờ.",
+          "Phân quyền: AI chạy dưới quyền của người dùng hoặc trong phạm vi được cấp, không có tài khoản toàn quyền.",
+          "Dừng khẩn cấp: một công tắc cho phép người quản trị dừng ngay mọi hoạt động của AI khi phát hiện bất thường, mà các chức năng nghiệp vụ khác vẫn chạy bình thường."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Nhật ký và đánh giá: bằng chứng để tin AI"
+      },
+      {
+        "type": "p",
+        "text": "Không thể quản trị điều không ghi lại được. Mỗi lần AI chạy nên để lại dấu vết: ai yêu cầu, AI đã dùng dữ liệu và công cụ nào, kết quả là gì, ai xác nhận hay từ chối. Nhật ký này phục vụ ba mục đích: điều tra khi có sự cố, đo chất lượng (tỷ lệ đề xuất bị từ chối, lý do), và kiểm soát chi phí."
+      },
+      {
+        "type": "p",
+        "text": "Trước khi mở rộng một ứng dụng AI sang nhiều dự án hoặc nâng mức tự chủ, nên chạy bộ kiểm thử với các tình huống đã biết đáp án – ví dụ giả định: một bộ 30 trang hợp đồng mẫu đã được pháp chế đánh dấu các điều khoản phạt, để xem AI tìm được bao nhiêu và có trích dẫn sai không. Mỗi phiên bản cấu hình AI nên được lưu lại để biết kết quả nào đến từ phiên bản nào."
+      },
+      {
+        "type": "h2",
+        "text": "Kế hoạch xử lý khi AI sai"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Phát hiện: người dùng có kênh báo lỗi rõ ràng; cảnh báo khi tỷ lệ từ chối đề xuất tăng đột biến.",
+          "Ngăn chặn: hạ mức tự chủ hoặc dùng nút dừng khẩn cấp cho ứng dụng bị ảnh hưởng.",
+          "Khắc phục: rà soát các đề xuất đã được xác nhận trong khoảng thời gian liên quan dựa trên nhật ký.",
+          "Rút kinh nghiệm: cập nhật bộ kiểm thử bằng chính tình huống đã gây lỗi trước khi bật lại."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ quản trị AI như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP không cung cấp sẵn khóa AI: doanh nghiệp tự cấu hình khóa API của nhà cung cấp mô hình qua cổng AI hỗ trợ nhiều nhà cung cấp; khóa được mã hóa, có ngân sách token và chi phí hằng tháng cùng nhật ký sử dụng. Khu vực điều hành AI quản lý các agent theo phiên bản, mức tự chủ, bộ đánh giá và nhật ký sự kiện, có nút dừng khẩn cấp; ma trận tự chủ của doanh nghiệp chỉ có thể hạ mức tự chủ của agent. Trong các agent mẫu, chỉ agent thí điểm mua hàng tạo đề xuất hành động; các agent còn lại ở chế độ quan sát, chỉ đọc. Trợ lý AI chạy với quyền của người hỏi và chỉ tạo hai loại đề xuất nháp – phiếu yêu cầu mua và kế hoạch chi tuần – cần người xác nhận."
+      },
+      {
+        "type": "p",
+        "text": "AI trong ConBase không tự duyệt, không sửa ngân sách hay hợp đồng, và hệ thống không bao giờ tự chuyển tiền. Một số chức năng “thông minh” như cảnh báo bất thường chi phí hay điểm rủi ro dự án dựa trên quy tắc với ngưỡng cố định, không dùng mô hình ngôn ngữ. Nhật ký kiểm toán của nền tảng ghi lại các thay đổi dữ liệu. Doanh nghiệp có thể đăng ký buổi tư vấn để thảo luận khung quản trị AI phù hợp với quy mô của mình."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Doanh nghiệp xây dựng nhỏ có cần quản trị AI không?",
+        "a": "Có, nhưng ở mức gọn: một người chịu trách nhiệm, danh sách việc được và không được dùng AI, hạn mức chi phí và quy tắc mọi đề xuất phải có người xác nhận. Khung đơn giản vẫn tốt hơn không có khung."
+      },
+      {
+        "q": "Vì sao nên dùng khóa API riêng của doanh nghiệp?",
+        "a": "Khóa riêng giúp doanh nghiệp tự ký điều khoản sử dụng dữ liệu với nhà cung cấp mô hình, kiểm soát chi phí và thu hồi quyền khi cần, thay vì phụ thuộc vào khóa dùng chung."
+      },
+      {
+        "q": "Nút dừng khẩn cấp dùng khi nào?",
+        "a": "Khi phát hiện AI đưa ra kết quả sai hàng loạt, chi phí tăng bất thường hoặc nghi ngờ rò rỉ dữ liệu. Dừng AI không làm ảnh hưởng các chức năng nghiệp vụ khác."
+      },
+      {
+        "q": "AI có nên được tự phê duyệt chứng từ không?",
+        "a": "Với các việc liên quan đến tiền, ngân sách và hợp đồng, không nên. Mức phù hợp là đề xuất: AI soạn nháp, người có thẩm quyền xác nhận và chứng từ đi qua quy trình phê duyệt."
+      }
+    ]
+  },
+  "en": {
+    "slug": "safe-ai-governance-construction",
+    "title": "Safe AI governance: API keys, logs, emergency stop, no auto-decisions",
+    "description": "AI governance for contractors: accountable owners, API keys and budgets, autonomy levels, logs, evaluation and an emergency stop so AI never decides alone.",
+    "category": "AI in construction",
+    "author": "ConBase team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "AI governance becomes urgent as soon as a construction company starts using AI to read invitations to bid, summarise reports or draft purchase requests. While a handful of people experiment, the risk is small; once AI is connected to the ERP and used daily, questions such as “who pays for the model?”, “what did the AI do yesterday?” and “how do we stop it if it proposes something wrong?” need clear answers before an incident happens."
+      },
+      {
+        "type": "p",
+        "text": "This article is not about what AI can do but how to govern it: a framework of policy and accountability, autonomy levels, technical controls, logging and evaluation – workable for small and mid-sized construction companies."
+      },
+      {
+        "type": "h2",
+        "text": "Why govern AI rather than just “try” it"
+      },
+      {
+        "type": "p",
+        "text": "Generative AI differs from traditional software: its outputs are not fully repeatable and it can be wrong in very convincing ways. In a construction company, a wrong figure in a price comparison, a missed penalty clause in a contract or a duplicate purchase request can cause real losses. The risks to govern usually include:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Data risk: the AI accesses data beyond the user’s permissions, or internal data is sent to a model provider without control.",
+          "Decision risk: AI output is treated as fact without anyone checking it.",
+          "Action risk: the AI is allowed to write data, create documents or change budgets without a person in the loop.",
+          "Cost risk: model costs grow unchecked as more people and processes use it.",
+          "Accountability risk: when something goes wrong, nobody can tell who configured it or who confirmed it."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "A four-layer AI governance framework"
+      },
+      {
+        "type": "p",
+        "text": "A simple governance framework can be split into four layers, from management decisions at the top to operational evidence at the bottom. The upper layers set the goals; the lower layers let you check whether those goals are being met."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "governance-layers",
+          "kind": "stack",
+          "title": "Four layers of AI governance in a construction company",
+          "caption": "AI governance starts with policy and accountable owners, then autonomy levels and technical controls, all resting on logs and evaluation.",
+          "alt": "Diagram of four AI governance layers: policy and accountability at the top, AI autonomy levels, technical controls such as permissions, API keys, budgets and an emergency stop, and a foundation of logs and evaluation.",
+          "layers": [
+            {
+              "label": "Policy, accountability",
+              "detail": "Who owns it; where AI may and may not be used"
+            },
+            {
+              "label": "Autonomy levels",
+              "detail": "Observe, recommend, propose – people decide"
+            },
+            {
+              "label": "Technical controls",
+              "detail": "User permissions, API keys, budget, emergency stop"
+            },
+            {
+              "label": "Logs and evaluation",
+              "detail": "Record every run; test before expanding"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Policy and accountable owners"
+      },
+      {
+        "type": "p",
+        "text": "Each AI use case needs a business owner – for example the head of procurement for purchase proposals, the head of tendering for bid document analysis – and a technical administrator. The policy should state what AI may be used for and what not (for instance, not to decide bid prices or approve payments), and which kinds of data must not be sent to external models."
+      },
+      {
+        "type": "h2",
+        "text": "Autonomy levels: how far AI may go"
+      },
+      {
+        "type": "p",
+        "text": "Instead of asking “do we use AI or not?”, ask “how much autonomy does AI get for each task?”. A common scale has four levels: observe, recommend, propose and act alone."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "autonomy-levels",
+          "kind": "matrix",
+          "title": "AI autonomy levels and the human role",
+          "caption": "For anything involving money, budgets or contracts, stop at the propose level: the AI drafts, a person confirms.",
+          "alt": "Table of autonomy levels in AI governance: observe, recommend, propose and act alone; what the AI does, what people do, and a construction example at each level.",
+          "corner": "Autonomy level",
+          "columns": [
+            "AI does",
+            "People",
+            "Example"
+          ],
+          "rows": [
+            {
+              "label": "Observe",
+              "cells": [
+                "Reads, summarises",
+                "Read the output",
+                "Summarise site diaries"
+              ]
+            },
+            {
+              "label": "Recommend",
+              "cells": [
+                "Suggests, alerts",
+                "Decide whether to act",
+                "Alert on high purchase price"
+              ]
+            },
+            {
+              "label": "Propose",
+              "cells": [
+                "Creates a draft",
+                "Confirm or reject",
+                "Draft purchase request"
+              ]
+            },
+            {
+              "label": "Act alone",
+              "cells": [
+                "Writes data directly",
+                "Not for money matters",
+                "—"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "For construction companies most use cases should stop at observe, recommend or propose. The propose level suits processes with approval workflows particularly well: the AI drafts, a person confirms, and the document then goes through the normal workflow. One important rule: autonomy should only be raised on evidence from evaluation, while it can be lowered at any time."
+      },
+      {
+        "type": "quote",
+        "text": "Raising AI autonomy requires evidence; lowering it only requires a decision."
+      },
+      {
+        "type": "h2",
+        "text": "Technical controls: API keys, budgets, permissions and a stop button"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "The company’s own API key: the company contracts directly with the model provider and manages its keys, which are stored encrypted and changeable only by administrators. This keeps data-use terms and costs under the company’s control.",
+          "Cost budget: set a monthly token or cost limit and monitor usage to avoid surprise bills.",
+          "Permissions: the AI runs under the user’s permissions or within a granted scope, never through an all-access account.",
+          "Emergency stop: a switch lets administrators halt all AI activity immediately when something looks wrong, while other business functions keep running normally."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Logs and evaluation: evidence for trusting AI"
+      },
+      {
+        "type": "p",
+        "text": "You cannot govern what you do not record. Every AI run should leave a trace: who requested it, which data and tools the AI used, what the result was, who confirmed or rejected it. This log serves three purposes: investigating incidents, measuring quality (rejection rates and reasons), and controlling cost."
+      },
+      {
+        "type": "p",
+        "text": "Before extending an AI use case to more projects or raising its autonomy, run a test suite of cases with known answers – hypothetical example: a 30-page sample contract in which the legal team has marked every penalty clause, to see how many the AI finds and whether any citations are wrong. Each version of the AI configuration should be kept, so you know which result came from which version."
+      },
+      {
+        "type": "h2",
+        "text": "An incident plan for when AI gets it wrong"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Detect: users have a clear channel to report errors; alerts fire when the proposal rejection rate spikes.",
+          "Contain: lower the autonomy level or use the emergency stop for the affected use case.",
+          "Remediate: use the logs to review proposals confirmed during the affected period.",
+          "Learn: add the case that caused the error to the test suite before switching back on."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports AI governance"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP ships with no AI key: the company configures its own API key from a model provider through a multi-provider AI gateway; keys are encrypted, with a monthly token and cost budget and a usage log. The AI command area manages agents with versions, autonomy levels, evaluation suites and an event log, and has an emergency stop; the company’s autonomy matrix can only lower an agent’s autonomy. Among the template agents, only the procurement pilot proposes actions; the others run in observe mode, read-only. The AI assistant runs with the asker’s permissions and creates only two kinds of draft proposal – a purchase request and a weekly payment plan – which require human confirmation."
+      },
+      {
+        "type": "p",
+        "text": "AI in ConBase does not approve anything, does not change budgets or contracts, and the system never transfers money. Some “intelligent” features such as cost anomaly alerts and project risk scores are rule-based with fixed thresholds and do not use a language model. The platform’s audit log records data changes. Companies can request a consultation to discuss an AI governance framework suited to their size."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Does a small construction company need AI governance?",
+        "a": "Yes, in a compact form: one accountable owner, a list of what AI may and may not be used for, a cost limit, and a rule that every proposal needs human confirmation. A simple framework beats none."
+      },
+      {
+        "q": "Why use the company’s own API key?",
+        "a": "Your own key lets the company agree data-use terms directly with the model provider, control costs and revoke access when needed, instead of relying on a shared key."
+      },
+      {
+        "q": "When should the emergency stop be used?",
+        "a": "When the AI produces wrong results at scale, costs spike unexpectedly or a data leak is suspected. Stopping the AI does not affect other business functions."
+      },
+      {
+        "q": "Should AI be allowed to approve documents by itself?",
+        "a": "Not for anything involving money, budgets or contracts. The appropriate level is propose: the AI drafts, an authorised person confirms, and the document goes through the approval workflow."
+      }
+    ]
+  }
+}

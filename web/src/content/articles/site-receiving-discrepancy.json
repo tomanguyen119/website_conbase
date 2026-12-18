@@ -1,0 +1,470 @@
+{
+  "key": "site-receiving-discrepancy",
+  "published": "2026-12-18",
+  "cover": "stockDocuments",
+  "modules": [
+    "procurement",
+    "materials"
+  ],
+  "related": [
+    "three-way-matching",
+    "site-warehouse-management",
+    "payables-management"
+  ],
+  "vi": {
+    "slug": "nhan-hang-cong-truong-bien-ban-sai-lech",
+    "title": "Nhận hàng công trường: biên bản sai lệch và trả hàng đúng quy trình",
+    "description": "Nhận hàng công trường đúng cách: kiểm đếm theo thực nhận, lập biên bản sai lệch, xử lý hàng thiếu, sai quy cách, hư hỏng và trả hàng cho nhà cung cấp.",
+    "category": "Quản lý mua hàng",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "Nhận hàng công trường là điểm duy nhất mà doanh nghiệp xây dựng có thể xác nhận vật tư thực sự đã về đủ, đúng quy cách trước khi trả tiền. Thế nhưng ở nhiều công trường, việc nhận hàng diễn ra vội vàng: thủ kho ký phiếu giao hàng của tài xế, ghi số lượng theo phiếu chứ không theo số đếm, và các sai lệch chỉ được báo miệng cho phòng mua hàng, để rồi hóa đơn vẫn về đủ số tiền."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này hướng dẫn cách tổ chức nhận hàng tại công trường, lập biên bản sai lệch giao nhận, xử lý hàng thiếu, thừa, sai quy cách, hư hỏng và thủ tục trả hàng cho nhà cung cấp, sao cho dữ liệu kho, chi phí dự án và công nợ phải trả cùng phản ánh đúng thực tế."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao nhận hàng công trường hay phát sinh sai lệch"
+      },
+      {
+        "type": "p",
+        "text": "Khác với kho của doanh nghiệp sản xuất, kho công trường thường chật, tạm thời và nhận hàng vào những giờ khó kiểm soát: sáng sớm, ban đêm khi đổ bê tông, hoặc giữa lúc đang thi công cao điểm. Các nguyên nhân sai lệch phổ biến:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Người nhận không biết trước đơn hàng gồm những gì, nên không có căn cứ để đối chiếu.",
+          "Vật tư rời như cát, đá, thép cuộn khó đếm chính xác nếu không có cân hoặc phương pháp đo thống nhất.",
+          "Nhà cung cấp giao gộp nhiều đơn hàng trên một chuyến, hoặc giao thay thế mã tương đương mà không báo trước.",
+          "Áp lực tiến độ khiến công trường nhận cả hàng chưa đạt để dùng ngay, rồi không ai ghi lại."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Mỗi sai lệch không được ghi nhận tại thời điểm giao hàng đều trở thành tranh cãi về sau, khi hàng đã dùng và nhà cung cấp chỉ còn căn cứ là chữ ký trên phiếu giao hàng."
+      },
+      {
+        "type": "h2",
+        "text": "Quy trình nhận hàng tại công trường"
+      },
+      {
+        "type": "p",
+        "text": "Quy trình nhận hàng không cần phức tạp, nhưng phải được thực hiện giống nhau ở mọi công trường và mọi ca làm việc."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "receiving-steps",
+          "kind": "flow",
+          "title": "Sáu bước nhận hàng tại công trường",
+          "caption": "Phiếu nhập ghi theo số thực nhận; mọi chênh lệch với đơn hàng được ghi bằng biên bản sai lệch ngay khi xe còn ở công trường.",
+          "alt": "Sơ đồ quy trình nhận hàng công trường sáu bước: chuẩn bị theo đơn hàng, kiểm đếm và kiểm tra quy cách, đối chiếu chứng từ, lập phiếu nhập theo thực nhận, lập biên bản sai lệch, xử lý bù, trả hoặc giảm giá.",
+          "steps": [
+            {
+              "label": "Chuẩn bị theo đơn hàng",
+              "detail": "Biết trước mã, số lượng, ngày giao"
+            },
+            {
+              "label": "Kiểm đếm, kiểm quy cách",
+              "detail": "Đếm, cân, đo; xem tình trạng hàng"
+            },
+            {
+              "label": "Đối chiếu chứng từ",
+              "detail": "Phiếu giao hàng, chứng chỉ chất lượng"
+            },
+            {
+              "label": "Phiếu nhập theo thực nhận",
+              "detail": "Không nhập theo số trên phiếu giao"
+            },
+            {
+              "label": "Biên bản sai lệch",
+              "detail": "Hai bên ký, có ảnh, ghi rõ loại sai lệch"
+            },
+            {
+              "label": "Bù, trả hoặc giảm giá",
+              "detail": "Phòng mua hàng xử lý với nhà cung cấp"
+            }
+          ],
+          "highlight": 4
+        }
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Chuẩn bị: thủ kho hoặc người được giao nhận hàng xem danh sách đơn hàng sắp giao, biết mã vật tư, số lượng, quy cách và ngày dự kiến.",
+          "Kiểm đếm và kiểm tra quy cách: đếm, cân hoặc đo theo phương pháp đã thống nhất cho từng loại vật tư; kiểm tra nhãn mác, tình trạng bao bì, hư hỏng.",
+          "Đối chiếu chứng từ: phiếu giao hàng, chứng chỉ xuất xứ và chứng chỉ chất lượng theo yêu cầu của hợp đồng; với vật tư cần thí nghiệm, ghi nhận lô và lấy mẫu theo quy định của dự án.",
+          "Lập phiếu nhập kho theo số lượng thực nhận và đạt yêu cầu, liên kết với đơn hàng tương ứng.",
+          "Lập biên bản sai lệch nếu có, có chữ ký của người giao và người nhận, kèm ảnh chụp.",
+          "Chuyển thông tin cho phòng mua hàng để xử lý với nhà cung cấp: giao bù, trả hàng hoặc điều chỉnh giá trị."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "Phiếu nhập ghi số đếm được, không ghi số in trên phiếu giao hàng."
+      },
+      {
+        "type": "h2",
+        "text": "Biên bản sai lệch giao nhận: ghi gì và ai ký"
+      },
+      {
+        "type": "p",
+        "text": "Biên bản sai lệch là bằng chứng để phòng mua hàng và kế toán xử lý với nhà cung cấp. Một biên bản tốt cần có: số đơn hàng và chuyến giao, mã và tên vật tư, số lượng theo đơn hàng, theo phiếu giao và thực nhận, loại sai lệch, mô tả tình trạng, ảnh chụp, đề xuất xử lý, chữ ký người giao và người nhận. Nếu tài xế không có thẩm quyền ký, cần ghi rõ và báo ngay cho nhà cung cấp trong ngày."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "discrepancy-types",
+          "kind": "matrix",
+          "title": "Năm loại sai lệch giao nhận và cách xử lý",
+          "caption": "Mỗi loại sai lệch có cách ghi phiếu nhập và hướng xử lý riêng; thống nhất trước giúp công trường không phải gọi điện hỏi mỗi lần.",
+          "alt": "Bảng các loại sai lệch khi nhận hàng công trường: thiếu số lượng, thừa số lượng, sai quy cách, hư hỏng và thiếu chứng từ; với mỗi loại có cách ghi phiếu nhập và hướng xử lý với nhà cung cấp.",
+          "corner": "Loại sai lệch",
+          "columns": [
+            "Phiếu nhập",
+            "Hướng xử lý"
+          ],
+          "rows": [
+            {
+              "label": "Thiếu số lượng",
+              "cells": [
+                "Nhập số thực nhận",
+                "Giao bù hoặc giảm hóa đơn"
+              ]
+            },
+            {
+              "label": "Thừa số lượng",
+              "cells": [
+                "Nhập theo đơn hàng",
+                "Trả lại hoặc bổ sung đơn"
+              ]
+            },
+            {
+              "label": "Sai quy cách",
+              "cells": [
+                "Không nhập",
+                "Trả lại, đổi hàng đúng"
+              ]
+            },
+            {
+              "label": "Hư hỏng, kém chất lượng",
+              "cells": [
+                "Nhập phần đạt",
+                "Trả phần hỏng, giảm giá"
+              ]
+            },
+            {
+              "label": "Thiếu chứng từ",
+              "cells": [
+                "Nhập, chờ chứng từ",
+                "Hạn bổ sung trước khi dùng"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Ví dụ giả định"
+      },
+      {
+        "type": "p",
+        "text": "Đơn hàng thép D16 đặt 12 tấn. Phiếu giao hàng ghi 12 tấn, nhưng cân tại trạm cân gần công trường được 11,6 tấn. Đồng thời 0,3 tấn trong số đó bị gỉ nặng do để ngoài trời trên xe nhiều ngày. Thủ kho lập phiếu nhập 11,3 tấn, lập biên bản sai lệch gồm hai dòng: thiếu 0,4 tấn và 0,3 tấn hư hỏng trả lại. Khi hóa đơn về ghi 12 tấn, kế toán đối chiếu với phiếu nhập và biên bản để chỉ chấp nhận thanh toán 11,3 tấn cho đến khi nhà cung cấp giao bù hoặc điều chỉnh hóa đơn."
+      },
+      {
+        "type": "h2",
+        "text": "Trả hàng cho nhà cung cấp"
+      },
+      {
+        "type": "p",
+        "text": "Trả hàng có hai tình huống khác nhau và cần được ghi nhận khác nhau:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Trả ngay khi giao: hàng sai quy cách hoặc hư hỏng được từ chối tại chỗ, không nhập kho; chỉ cần biên bản sai lệch ghi rõ số lượng từ chối.",
+          "Trả sau khi đã nhập: hàng phát hiện lỗi khi mở bao, khi thí nghiệm không đạt, hoặc thừa so với nhu cầu; cần chứng từ xuất trả nhà cung cấp để giảm tồn kho và giảm giá trị phải trả."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Với trường hợp thứ hai, phiếu xuất trả phải tham chiếu phiếu nhập gốc để giá trị trả lại tính đúng theo giá đã nhập. Nếu vật tư đã được xuất cho hạng mục thi công rồi mới phát hiện lỗi, cần thêm bước nhập lại từ công trường về kho trước khi trả, để chi phí của hạng mục được giảm tương ứng."
+      },
+      {
+        "type": "h2",
+        "text": "Liên kết nhận hàng với chi phí và công nợ"
+      },
+      {
+        "type": "p",
+        "text": "Nhận hàng không chỉ là nghiệp vụ kho. Phiếu nhập theo số thực nhận là căn cứ để đối chiếu với hóa đơn trong bước đối chiếu ba chiều, là căn cứ cập nhật tình trạng giao hàng của đơn hàng, và khi vật tư được xuất cho công trình thì trở thành chi phí thực tế của hạng mục. Một biên bản sai lệch bị bỏ quên có thể khiến doanh nghiệp trả tiền cho hàng không nhận, đồng thời làm sai lệch tồn kho và giá bình quân."
+      },
+      {
+        "type": "p",
+        "text": "Vì vậy, nên theo dõi định kỳ các chỉ số: số biên bản sai lệch chưa xử lý xong, thời gian xử lý trung bình, và số sai lệch theo từng nhà cung cấp. Đây là dữ liệu khách quan cho việc đánh giá và lựa chọn nhà cung cấp ở các gói mua sau."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ nhận hàng và xử lý sai lệch như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trong ConBase Construction ERP, nhà cung cấp có thể khai báo giao hàng qua cổng nhà cung cấp, và công trường có danh sách hàng chờ nhận theo đơn hàng. Phiếu nhập kho được tạo từ đơn hàng; chứng từ kho hỗ trợ các nghiệp vụ nhập, xuất, chuyển kho, điều chỉnh, trả lại nhà cung cấp và nhập lại từ công trường. Biên bản sai lệch giao nhận được quản lý như một chứng từ riêng, và đối chiếu đơn hàng – nhận hàng – hóa đơn nằm trong cùng phân hệ mua hàng."
+      },
+      {
+        "type": "p",
+        "text": "Vật tư xuất cho dự án theo hạng mục WBS được ghi nhận vào sổ chi phí dự án. Ảnh hiện trường có thể chụp qua chức năng vấn đề hiện trường trên trình duyệt điện thoại, nơi có hàng đợi ngoại tuyến cho vấn đề và ảnh; các chứng từ kho cần kết nối mạng. Doanh nghiệp có thể đăng ký demo để xem quy trình trên dữ liệu mẫu."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Khi nhận hàng công trường nên ghi số lượng theo phiếu giao hay theo thực nhận?",
+        "a": "Luôn ghi theo số lượng thực nhận và đạt yêu cầu. Chênh lệch so với phiếu giao hàng hoặc đơn hàng được ghi vào biên bản sai lệch."
+      },
+      {
+        "q": "Biên bản sai lệch giao nhận cần những thông tin gì?",
+        "a": "Số đơn hàng, mã vật tư, số lượng theo đơn, theo phiếu giao và thực nhận, loại sai lệch, ảnh chụp, đề xuất xử lý và chữ ký người giao, người nhận."
+      },
+      {
+        "q": "Hàng đã nhập kho rồi mới phát hiện lỗi thì xử lý thế nào?",
+        "a": "Lập chứng từ xuất trả nhà cung cấp tham chiếu phiếu nhập gốc. Nếu vật tư đã xuất cho hạng mục, cần nhập lại từ công trường về kho trước để giảm chi phí hạng mục."
+      },
+      {
+        "q": "Hóa đơn ghi nhiều hơn số thực nhận thì sao?",
+        "a": "Kế toán chỉ nên chấp nhận thanh toán theo số lượng đã nhận, căn cứ phiếu nhập và biên bản sai lệch, cho đến khi nhà cung cấp giao bù hoặc điều chỉnh hóa đơn."
+      }
+    ]
+  },
+  "en": {
+    "slug": "site-receiving-and-discrepancies",
+    "title": "Receiving goods on site: discrepancy reports and supplier returns",
+    "description": "How to receive materials on site: count what arrives, write discrepancy reports, handle short, wrong or damaged goods and return them to suppliers.",
+    "category": "Procurement",
+    "author": "ConBase team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "Receiving goods on site is the only point where a construction company can confirm that materials actually arrived in full and to specification before it pays. Yet on many sites receiving is rushed: the storekeeper signs the driver’s delivery note, records the quantity printed on it rather than the quantity counted, and discrepancies are reported to procurement verbally – and the invoice still arrives for the full amount."
+      },
+      {
+        "type": "p",
+        "text": "This article explains how to organise receiving on site, write receipt discrepancy reports, handle short, excess, wrong and damaged deliveries, and return goods to suppliers, so that stock records, project costs and payables all reflect what really happened."
+      },
+      {
+        "type": "h2",
+        "text": "Why site receiving so often goes wrong"
+      },
+      {
+        "type": "p",
+        "text": "Unlike a factory warehouse, a site store is usually cramped and temporary, and receives goods at hard-to-control times: early morning, at night during a pour, or in the middle of peak works. Common causes of discrepancies:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "The receiver does not know in advance what the order contains, so there is nothing to check against.",
+          "Bulk materials such as sand, aggregate and coiled rebar are hard to count without a weighbridge or an agreed measuring method.",
+          "Suppliers combine several orders on one truck, or substitute an equivalent item without notice.",
+          "Schedule pressure leads the site to accept substandard goods for immediate use, and nobody records it."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Every discrepancy not recorded at delivery becomes an argument later, when the goods have been used and the supplier’s only evidence is a signature on the delivery note."
+      },
+      {
+        "type": "h2",
+        "text": "The site receiving process"
+      },
+      {
+        "type": "p",
+        "text": "The receiving process does not need to be complex, but it must be done the same way on every site and every shift."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "receiving-steps",
+          "kind": "flow",
+          "title": "Six steps for receiving goods on site",
+          "caption": "The goods receipt records what was actually received; any difference from the order is captured in a discrepancy report while the truck is still on site.",
+          "alt": "Six-step process for receiving goods on a construction site: prepare from the PO, count and check specifications, check documents, post the receipt as received, write a discrepancy report, then replace, return or reduce price.",
+          "steps": [
+            {
+              "label": "Prepare from the PO",
+              "detail": "Know codes, quantities, delivery date"
+            },
+            {
+              "label": "Count and check specs",
+              "detail": "Count, weigh, measure; check condition"
+            },
+            {
+              "label": "Check documents",
+              "detail": "Delivery note, quality certificates"
+            },
+            {
+              "label": "Receipt as received",
+              "detail": "Not the quantity on the delivery note"
+            },
+            {
+              "label": "Discrepancy report",
+              "detail": "Signed by both, photos, type of issue"
+            },
+            {
+              "label": "Replace, return or credit",
+              "detail": "Procurement settles with the supplier"
+            }
+          ],
+          "highlight": 4
+        }
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Prepare: the storekeeper or designated receiver reviews upcoming deliveries and knows the item codes, quantities, specifications and expected dates.",
+          "Count and check specifications: count, weigh or measure using the agreed method for each material; check labels, packaging and damage.",
+          "Check documents: delivery note, certificates of origin and quality certificates required by the contract; for materials requiring testing, record the lot and take samples according to the project’s requirements.",
+          "Post the goods receipt for the quantity actually received and accepted, linked to the purchase order.",
+          "Write a discrepancy report if needed, signed by the deliverer and the receiver, with photos.",
+          "Pass it to procurement to settle with the supplier: top-up delivery, return, or value adjustment."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "The goods receipt records what was counted, not what was printed on the delivery note."
+      },
+      {
+        "type": "h2",
+        "text": "Receipt discrepancy reports: what to record and who signs"
+      },
+      {
+        "type": "p",
+        "text": "The discrepancy report is the evidence procurement and accounting use with the supplier. A good report includes: order number and delivery, item code and name, quantities ordered, on the delivery note and actually received, type of discrepancy, description of condition, photos, proposed resolution, and signatures of the deliverer and receiver. If the driver has no authority to sign, note this and inform the supplier the same day."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "discrepancy-types",
+          "kind": "matrix",
+          "title": "Five types of delivery discrepancy and how to handle them",
+          "caption": "Each type of discrepancy has its own receipt rule and resolution; agreeing them in advance saves the site from phoning the office every time.",
+          "alt": "Table of discrepancy types when receiving goods on a construction site: short delivery, over-delivery, wrong specification, damaged goods and missing documents, each with how to post the receipt and how to resolve it with the supplier.",
+          "corner": "Discrepancy",
+          "columns": [
+            "Goods receipt",
+            "Resolution"
+          ],
+          "rows": [
+            {
+              "label": "Short delivery",
+              "cells": [
+                "Post quantity received",
+                "Top-up or reduced invoice"
+              ]
+            },
+            {
+              "label": "Over-delivery",
+              "cells": [
+                "Post ordered quantity",
+                "Return or amend the order"
+              ]
+            },
+            {
+              "label": "Wrong specification",
+              "cells": [
+                "Do not receive",
+                "Return, replace correctly"
+              ]
+            },
+            {
+              "label": "Damaged or substandard",
+              "cells": [
+                "Post accepted part",
+                "Return damaged, credit"
+              ]
+            },
+            {
+              "label": "Missing documents",
+              "cells": [
+                "Post, await documents",
+                "Deadline before use"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Hypothetical example"
+      },
+      {
+        "type": "p",
+        "text": "A rebar order for 12 tonnes of D16. The delivery note says 12 tonnes, but the weighbridge near the site shows 11.6 tonnes. In addition, 0.3 tonnes are heavily rusted after days on an open truck. The storekeeper posts a receipt for 11.3 tonnes and writes a discrepancy report with two lines: 0.4 tonnes short and 0.3 tonnes damaged and returned. When the invoice arrives for 12 tonnes, accounting matches it against the receipt and the report and approves payment for 11.3 tonnes only, until the supplier delivers the balance or issues an adjusted invoice."
+      },
+      {
+        "type": "h2",
+        "text": "Returning goods to suppliers"
+      },
+      {
+        "type": "p",
+        "text": "There are two different return situations, and they must be recorded differently:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Rejected at delivery: wrong or damaged goods are refused on the spot and never received into stock; the discrepancy report recording the rejected quantity is enough.",
+          "Returned after receipt: defects found when opening packs, failed tests, or surplus to need; a return-to-supplier document is needed to reduce stock and the amount payable."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "In the second case the return document should reference the original receipt so the returned value is calculated at the price received. If the material had already been issued to a work item before the defect was found, it must first be returned from site to the store before going back to the supplier, so that the work item’s cost is reduced accordingly."
+      },
+      {
+        "type": "h2",
+        "text": "Linking receiving to cost and payables"
+      },
+      {
+        "type": "p",
+        "text": "Receiving is not just a warehouse task. A receipt based on actual quantities is the basis for matching against the invoice in three-way matching, for updating the order’s delivery status, and – once material is issued to the works – for the actual cost of the work item. A forgotten discrepancy report can mean paying for goods never received, while also distorting stock levels and average cost."
+      },
+      {
+        "type": "p",
+        "text": "It is therefore worth reviewing regularly: the number of open discrepancy reports, average time to resolve them, and discrepancies per supplier. This is objective data for evaluating and selecting suppliers for future packages."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports receiving and discrepancies"
+      },
+      {
+        "type": "p",
+        "text": "In ConBase Construction ERP, suppliers can declare deliveries through the supplier portal, and the site has a list of pending receipts by purchase order. Goods receipts are created from the purchase order; stock documents cover receipts, issues, transfers, adjustments, returns to supplier and returns from site. Receipt discrepancy reports are managed as a separate document, and PO – receipt – invoice matching sits in the same procurement module."
+      },
+      {
+        "type": "p",
+        "text": "Materials issued to a project by WBS item are recorded in the project cost ledger. Site photos can be taken through the field issues feature in the mobile browser, which has an offline queue for issues and photos; stock documents require a network connection. Companies can request a demo to see the process on sample data."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Should the site record the quantity on the delivery note or the quantity received?",
+        "a": "Always the quantity actually received and accepted. Differences from the delivery note or the order go into a discrepancy report."
+      },
+      {
+        "q": "What should a receipt discrepancy report contain?",
+        "a": "Order number, item code, quantities ordered, on the delivery note and received, type of discrepancy, photos, proposed resolution and signatures of both deliverer and receiver."
+      },
+      {
+        "q": "What if a defect is found after the goods were received?",
+        "a": "Issue a return-to-supplier document referencing the original receipt. If the material was already issued to a work item, return it from site to the store first so the item’s cost is reduced."
+      },
+      {
+        "q": "What if the invoice is for more than was received?",
+        "a": "Accounting should only approve payment for the quantity received, based on the goods receipt and discrepancy report, until the supplier delivers the balance or adjusts the invoice."
+      }
+    ]
+  }
+}

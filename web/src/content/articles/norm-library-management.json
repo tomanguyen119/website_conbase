@@ -1,0 +1,411 @@
+{
+  "key": "norm-library-management",
+  "published": "2026-12-18",
+  "cover": "normLibrary",
+  "modules": [
+    "estimation"
+  ],
+  "related": [
+    "estimating-library",
+    "unit-price-analysis",
+    "price-book-management"
+  ],
+  "vi": {
+    "slug": "quan-ly-thu-vien-dinh-muc",
+    "title": "Định mức xây dựng doanh nghiệp: xây dựng và quản lý thư viện định mức",
+    "description": "Cách xây dựng và quản lý thư viện định mức xây dựng của doanh nghiệp: tách nguồn công bố và nội bộ, kế thừa có ghi nhận, đo năng suất thực tế, phân quyền.",
+    "category": "Dự toán xây dựng",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "Định mức xây dựng là nền móng của mọi bảng dự toán: từ hao phí vật liệu, nhân công, máy cho từng công tác mà ra đơn giá, rồi ra giá trị dự toán. Hầu hết nhà thầu đều dùng định mức công bố của Nhà nước và địa phương, nhưng rất ít doanh nghiệp có một thư viện định mức nội bộ được quản lý bài bản – định mức “của công ty” thường nằm rải rác trong các file Excel của từng người lập dự toán, mỗi file một kiểu điều chỉnh, không ai biết con số nào đã được kiểm chứng."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này tập trung vào cách xây dựng và quản trị thư viện định mức doanh nghiệp: tách bạch nguồn, kế thừa có ghi nhận, lấy số liệu thực tế để hiệu chỉnh, phân quyền và chu kỳ rà soát. Cách dùng định mức trong phân tích đơn giá và bộ giá được trình bày ở các bài viết liên quan."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao cần thư viện định mức doanh nghiệp"
+      },
+      {
+        "type": "p",
+        "text": "Định mức công bố phản ánh mức hao phí trung bình, phục vụ việc xác định và quản lý chi phí đầu tư xây dựng. Khi nhà thầu lập giá dự thầu hoặc dự toán thi công nội bộ, câu hỏi lại khác: với tổ đội, máy móc và biện pháp thi công của chính mình, một mét khối tường thật sự tốn bao nhiêu công, bao nhiêu vữa? Sai lệch vài phần trăm trên những công tác khối lượng lớn có thể quyết định một gói thầu lãi hay lỗ."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Định mức doanh nghiệp giúp dự toán nội bộ sát thực tế hơn, từ đó ngân sách và giá giao khoán hợp lý hơn.",
+          "Có định mức nội bộ, doanh nghiệp đo được hiệu quả thi công: tổ đội nào đang tiêu hao vượt định mức, công tác nào cần cải tiến biện pháp.",
+          "Một thư viện chung giúp các dự toán viên dùng cùng con số, tránh mỗi người một bản điều chỉnh riêng.",
+          "Khi nhân sự nghỉ việc, tri thức về năng suất thực tế vẫn ở lại với công ty."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Tách bạch nguồn định mức"
+      },
+      {
+        "type": "p",
+        "text": "Nguyên tắc đầu tiên là mỗi bộ định mức phải gắn với một nguồn rõ ràng. Có thể chia thành bốn tầng: định mức Nhà nước công bố, định mức địa phương, định mức doanh nghiệp và định mức riêng cho một dự án. Hai tầng công bố được nhập từ văn bản chính thức, ghi rõ văn bản căn cứ, ngày hiệu lực, và để ở chế độ chỉ đọc. Không ai được sửa trực tiếp vào bộ công bố, vì khi đó không còn phân biệt được đâu là số gốc, đâu là số đã điều chỉnh."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "norm-sources",
+          "kind": "stack",
+          "title": "Bốn tầng nguồn trong thư viện định mức doanh nghiệp",
+          "caption": "Định mức công bố là nền chỉ đọc; định mức doanh nghiệp và định mức dự án kế thừa từ đó và ghi rõ phần điều chỉnh.",
+          "alt": "Sơ đồ bốn tầng nguồn định mức xây dựng trong thư viện doanh nghiệp: định mức dự án, định mức doanh nghiệp, định mức địa phương và định mức Nhà nước công bố ở tầng nền.",
+          "layers": [
+            {
+              "label": "Định mức dự án",
+              "detail": "Điều chỉnh theo biện pháp riêng của một công trình"
+            },
+            {
+              "label": "Định mức doanh nghiệp",
+              "detail": "Kế thừa bộ gốc, sửa theo năng suất đã đo"
+            },
+            {
+              "label": "Định mức địa phương",
+              "detail": "Bộ công bố của địa phương – chỉ đọc"
+            },
+            {
+              "label": "Định mức Nhà nước",
+              "detail": "Bộ công bố, nhập từ văn bản chính thức – chỉ đọc"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Văn bản công bố định mức được sửa đổi, thay thế theo thời gian. Thư viện cần lưu cả các bộ cũ để đối chiếu với dự toán đã lập trước đây, đồng thời đánh dấu rõ bộ nào còn hiệu lực. Việc xác định văn bản nào đang áp dụng cho từng loại công trình nên do người có chuyên môn kiểm tra và xác nhận, không nên phụ thuộc vào một bộ dữ liệu sao chép từ nguồn không rõ ràng."
+      },
+      {
+        "type": "h2",
+        "text": "Kế thừa và điều chỉnh có ghi nhận"
+      },
+      {
+        "type": "p",
+        "text": "Cách thực tế nhất để có định mức doanh nghiệp là kế thừa từ bộ công bố rồi điều chỉnh những công tác quan trọng, thay vì tự xây lại toàn bộ. Bộ doanh nghiệp giữ liên kết với mã gốc, nên khi tra một mã định mức, người lập dự toán thấy cả số công bố và số nội bộ cạnh nhau."
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Chọn bộ gốc phù hợp với loại công trình và thời điểm.",
+          "Xác định danh sách công tác cần điều chỉnh: ưu tiên công tác có khối lượng lớn hoặc chi phí lớn như bê tông, cốt thép, ván khuôn, xây, trát, ốp lát.",
+          "Với mỗi điều chỉnh, ghi rõ thành phần hao phí nào thay đổi, giá trị cũ, giá trị mới, lý do và căn cứ (số liệu đo, biện pháp thi công, loại máy).",
+          "Trình người có thẩm quyền kiểm tra trước khi đưa vào sử dụng chung."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Định mức dự án là tầng hẹp nhất: dùng khi một công trình có biện pháp đặc thù, ví dụ dùng cốp pha nhôm hệ thống thay cốp pha gỗ, hoặc vận chuyển vật liệu lên cao bằng vận thăng thay vì cẩu tháp. Định mức dự án không nên tự động trở thành định mức doanh nghiệp; chỉ khi biện pháp đó được lặp lại ở nhiều công trình và có số liệu đo mới nên nâng lên tầng doanh nghiệp."
+      },
+      {
+        "type": "h2",
+        "text": "Lấy số liệu thực tế để hiệu chỉnh định mức"
+      },
+      {
+        "type": "p",
+        "text": "Định mức doanh nghiệp chỉ có giá trị khi dựa trên số liệu đo được. Nguồn số liệu tốt nhất là chính các công trình đang thi công: khối lượng hoàn thành đã được xác nhận, số công theo tổ đội từ nhật ký công trường, lượng vật tư xuất kho theo hạng mục. Từ đó tính ra hao phí thực tế trên một đơn vị khối lượng."
+      },
+      {
+        "type": "h3",
+        "text": "Ví dụ giả định"
+      },
+      {
+        "type": "p",
+        "text": "Doanh nghiệp theo dõi công tác xây tường gạch ở ba công trình. Định mức tham chiếu đang dùng trong dự toán là 1,60 công/m³. Số liệu đo được: công trình A 1,42, công trình B 1,55, công trình C 1,48 công/m³. Thay vì lấy số thấp nhất, phòng dự toán đề xuất định mức nội bộ 1,50 công/m³ – đủ an toàn để bao gồm điều kiện thi công kém thuận lợi hơn, nhưng vẫn phản ánh năng suất thật của tổ đội. Các con số chỉ là ví dụ minh họa, không phải định mức công bố."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "labour-norm",
+          "kind": "bars",
+          "title": "Hao phí nhân công xây 1 m³ tường: tham chiếu và thực đo",
+          "caption": "Ba công trình đo được 1,42–1,55 công/m³; doanh nghiệp chọn 1,50 làm định mức nội bộ thay vì dùng thẳng số tham chiếu 1,60.",
+          "alt": "Biểu đồ cột giả định so sánh hao phí nhân công xây tường: định mức tham chiếu 1,60 công/m³, ba công trình đo thực tế 1,42, 1,55 và 1,48, định mức doanh nghiệp đề xuất 1,50.",
+          "note": "Ví dụ giả định",
+          "unit": "công/m³",
+          "items": [
+            {
+              "label": "Định mức tham chiếu",
+              "value": 1.6,
+              "tone": "muted"
+            },
+            {
+              "label": "Công trình A",
+              "value": 1.42
+            },
+            {
+              "label": "Công trình B",
+              "value": 1.55
+            },
+            {
+              "label": "Công trình C",
+              "value": 1.48
+            },
+            {
+              "label": "Định mức DN đề xuất",
+              "value": 1.5,
+              "tone": "accent"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Khi hiệu chỉnh, cần lưu ý ba điểm: số liệu phải đủ nhiều mẫu để tránh kết luận từ một công trình bất thường; điều kiện thi công của các mẫu phải tương đương; và định mức nội bộ dùng cho dự toán thi công, không thay thế định mức công bố khi hợp đồng hoặc quy định yêu cầu áp dụng định mức công bố."
+      },
+      {
+        "type": "h2",
+        "text": "Phân quyền, phiên bản và chu kỳ rà soát"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Chỉ một nhóm nhỏ, thường là trưởng phòng dự toán và người được ủy quyền, được tạo hoặc sửa bộ định mức doanh nghiệp; dự toán viên chỉ đọc và đề xuất.",
+          "Mỗi lần thay đổi tạo một bản ghi có người sửa, thời điểm và lý do; dự toán đã duyệt vẫn giữ số tại thời điểm duyệt.",
+          "Rà soát định kỳ, ví dụ sáu tháng hoặc một năm, so sánh định mức nội bộ với số đo từ các công trình vừa hoàn thành.",
+          "Mã hóa nhất quán với mã định mức gốc để tra cứu và so sánh dễ dàng."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "Định mức doanh nghiệp không phải là con số tự đặt ra, mà là kết quả đo đạc có ghi nguồn và được rà soát định kỳ."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ quản lý thư viện định mức như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trong ConBase Construction ERP, mỗi bộ định mức có loại nguồn: Nhà nước, địa phương, doanh nghiệp hoặc dự án. Bộ Nhà nước và địa phương sau khi công bố ở chế độ chỉ đọc; bộ doanh nghiệp kế thừa từ bộ gốc và điều chỉnh. Định mức có thành phần hao phí vật liệu, nhân công, máy; có thể nhập từ Excel/CSV với bước xem trước và báo lỗi từng dòng; tra cứu theo mã, theo tên không dấu, tìm gần đúng và so sánh cùng một mã giữa các nguồn. Văn bản pháp lý làm căn cứ được quản lý kèm hiệu lực và cần người có quyền xác nhận. Từ phân tích đơn giá, người dùng có thể lưu một phân tích đã điều chỉnh thành định mức."
+      },
+      {
+        "type": "p",
+        "text": "Cần lưu ý: ConBase không cài sẵn dữ liệu định mức Nhà nước – doanh nghiệp tự nhập từ các tệp công bố chính thức và kiểm tra lại. Về phía thực tế, hệ thống cảnh báo khi lượng vật tư xuất cho dự án vượt khối lượng của dự toán đã duyệt quá ngưỡng cố định, là một tín hiệu để rà soát định mức. Doanh nghiệp có thể đăng ký buổi tư vấn để xem cách tổ chức thư viện định mức trên dữ liệu của mình."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Định mức doanh nghiệp khác định mức Nhà nước công bố thế nào?",
+        "a": "Định mức công bố phản ánh mức hao phí phổ biến và dùng để xác định, quản lý chi phí đầu tư. Định mức doanh nghiệp phản ánh năng suất và biện pháp thi công của chính nhà thầu, dùng cho dự toán thi công nội bộ và giá dự thầu."
+      },
+      {
+        "q": "Có nên sửa trực tiếp vào bộ định mức công bố?",
+        "a": "Không nên. Bộ công bố nên ở chế độ chỉ đọc; mọi điều chỉnh làm trên bộ doanh nghiệp kế thừa từ bộ gốc, có ghi lý do và căn cứ."
+      },
+      {
+        "q": "Lấy số liệu ở đâu để xây dựng định mức nội bộ?",
+        "a": "Từ chính các công trình: khối lượng đã xác nhận, số công theo tổ đội trong nhật ký công trường và lượng vật tư xuất kho theo hạng mục. Nên có nhiều mẫu trong điều kiện tương đương."
+      },
+      {
+        "q": "Bao lâu nên rà soát thư viện định mức một lần?",
+        "a": "Thường sáu tháng đến một năm, hoặc khi có văn bản công bố mới, biện pháp thi công mới. Mỗi lần rà soát nên so với số liệu từ các công trình vừa hoàn thành."
+      }
+    ]
+  },
+  "en": {
+    "slug": "construction-norm-library-management",
+    "title": "Construction norms: building and managing a company norm library",
+    "description": "How to build and manage a company construction norm library: separate published and internal norms, inherit with records, calibrate with site data.",
+    "category": "Construction estimating",
+    "author": "ConBase team",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Construction norms are the foundation of every estimate: the material, labour and plant consumption for each work item produces the unit rate, which produces the estimate value. Most Vietnamese contractors use norms published by national and local authorities, but few have a properly managed internal norm library – “company” norms tend to live in each estimator’s own spreadsheets, each with its own adjustments, and nobody knows which figures have been verified."
+      },
+      {
+        "type": "p",
+        "text": "This article focuses on how to build and govern a company norm library: separating sources, inheriting with a record of changes, calibrating with real data, access control and review cycles. How norms are used in unit price analysis and price books is covered in related articles."
+      },
+      {
+        "type": "h2",
+        "text": "Why a company norm library matters"
+      },
+      {
+        "type": "p",
+        "text": "Published norms reflect average consumption and serve to determine and manage construction investment costs. When a contractor prices a tender or prepares an internal construction estimate, the question is different: with our own crews, plant and methods, how many man-days and how much mortar does a cubic metre of wall really take? A few percent of error on high-volume items can decide whether a package makes or loses money."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Company norms make internal estimates closer to reality, so budgets and subcontract prices are more reasonable.",
+          "With internal norms the company can measure site efficiency: which crews consume above norm and which methods need improvement.",
+          "A shared library means estimators use the same figures instead of each keeping private adjustments.",
+          "When people leave, knowledge about real productivity stays with the company."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Keep norm sources separate"
+      },
+      {
+        "type": "p",
+        "text": "The first principle is that every norm set has a clear source. Think of four layers: national published norms, local published norms, company norms and project-specific norms. The two published layers are imported from official documents, with the legal basis and effective date recorded, and kept read-only. Nobody should edit a published set directly, because then nobody can tell original figures from adjusted ones."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "norm-sources",
+          "kind": "stack",
+          "title": "Four source layers in a company norm library",
+          "caption": "Published norms are the read-only base; company and project norms inherit from them and record every adjustment.",
+          "alt": "Diagram of four source layers in a construction norm library: project norms, company norms, local published norms and national published norms at the base.",
+          "layers": [
+            {
+              "label": "Project norms",
+              "detail": "Adjusted for one project’s method"
+            },
+            {
+              "label": "Company norms",
+              "detail": "Inherit a base set, adjusted to measured output"
+            },
+            {
+              "label": "Local published norms",
+              "detail": "Published by a province – read-only"
+            },
+            {
+              "label": "National published norms",
+              "detail": "Imported from official documents – read-only"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Published norm documents are amended and replaced over time. The library should keep older sets to reconcile with earlier estimates, while clearly marking which sets are currently in force. Deciding which document applies to each type of works should be checked and confirmed by a qualified person, not left to a data set copied from an unclear source."
+      },
+      {
+        "type": "h2",
+        "text": "Inherit and adjust with a record"
+      },
+      {
+        "type": "p",
+        "text": "The most practical way to get company norms is to inherit from a published set and adjust the items that matter, instead of rebuilding everything. The company set keeps its link to the original code, so when estimators look up a norm code they see the published and internal figures side by side."
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Choose a base set that fits the type of works and the period.",
+          "List the items to adjust: prioritise high-volume or high-cost items such as concrete, rebar, formwork, masonry, plastering and tiling.",
+          "For each adjustment record which consumption component changed, old and new values, the reason and the basis (measured data, method, plant type).",
+          "Submit to an authorised reviewer before releasing for general use."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Project norms are the narrowest layer: used when one project has a specific method, such as system aluminium formwork instead of timber, or hoists instead of a tower crane for vertical transport. Project norms should not automatically become company norms; only when a method is repeated across projects and backed by measured data should it be promoted."
+      },
+      {
+        "type": "h2",
+        "text": "Calibrate norms with site data"
+      },
+      {
+        "type": "p",
+        "text": "Company norms are only as good as the data behind them. The best source is your own projects: verified completed quantities, crew man-days from the site diary and material issues by work item. From these you calculate actual consumption per unit of quantity."
+      },
+      {
+        "type": "h3",
+        "text": "Hypothetical example"
+      },
+      {
+        "type": "p",
+        "text": "A contractor tracks masonry walls on three projects. The reference norm used in its estimates is 1.60 man-days/m³. Measured figures: project A 1.42, project B 1.55, project C 1.48 man-days/m³. Rather than taking the lowest value, the estimating department proposes an internal norm of 1.50 man-days/m³ – safe enough to cover less favourable conditions while still reflecting real crew productivity. These figures are illustrative only, not published norms."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "labour-norm",
+          "kind": "bars",
+          "title": "Labour per m³ of masonry wall: reference vs measured",
+          "caption": "Three projects measured 1.42–1.55 man-days/m³; the company adopts 1.50 as its internal norm instead of using the 1.60 reference directly.",
+          "alt": "Hypothetical bar chart comparing labour consumption for masonry walls: reference norm 1.60 man-days per m³, three measured projects at 1.42, 1.55 and 1.48, proposed company norm 1.50.",
+          "note": "Hypothetical example",
+          "unit": "man-days/m³",
+          "items": [
+            {
+              "label": "Reference norm",
+              "value": 1.6,
+              "tone": "muted"
+            },
+            {
+              "label": "Project A",
+              "value": 1.42
+            },
+            {
+              "label": "Project B",
+              "value": 1.55
+            },
+            {
+              "label": "Project C",
+              "value": 1.48
+            },
+            {
+              "label": "Proposed company norm",
+              "value": 1.5,
+              "tone": "accent"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "When calibrating, watch three points: enough samples to avoid conclusions from one unusual project; comparable site conditions across samples; and internal norms are for construction estimates, not a replacement for published norms where the contract or regulations require them."
+      },
+      {
+        "type": "h2",
+        "text": "Access, versions and review cycles"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Only a small group, usually the head of estimating and delegates, can create or edit company norm sets; estimators read and propose.",
+          "Every change creates a record of who, when and why; approved estimates keep the figures in force at approval.",
+          "Review periodically, for example every six or twelve months, comparing internal norms with data from recently completed projects.",
+          "Keep codes consistent with the original norm codes so lookup and comparison stay easy."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "A company norm is not a number someone made up, but a measured figure with a recorded source and a regular review."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports norm library management"
+      },
+      {
+        "type": "p",
+        "text": "In ConBase Construction ERP every norm set has a source type: national, local, company or project. Published national and local sets are read-only; company sets inherit from a base set and are adjusted. Norms hold material, labour and plant components; they can be imported from Excel/CSV with a preview and row-level errors; and they can be looked up by code, by accent-insensitive name or fuzzy search, with the same code compared across sources. Legal documents used as the basis are managed with their validity and need an authorised user to verify them. From unit price analysis, an adjusted analysis can be saved as a norm."
+      },
+      {
+        "type": "p",
+        "text": "Note that ConBase does not ship preloaded national norm data – companies import official published files themselves and check them. On the actual side, the system flags when material issued to a project exceeds the approved estimate quantity beyond a fixed threshold, a signal to review the norm. You can request a consultation to see how a norm library could be organised on your own data."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How do company norms differ from published national norms?",
+        "a": "Published norms reflect typical consumption and are used to determine and manage investment costs. Company norms reflect the contractor’s own productivity and methods and are used for internal construction estimates and tender pricing."
+      },
+      {
+        "q": "Should we edit published norm sets directly?",
+        "a": "No. Published sets should be read-only; adjustments belong in a company set that inherits from the base, with the reason and basis recorded."
+      },
+      {
+        "q": "Where does data for internal norms come from?",
+        "a": "From your own projects: verified quantities, crew man-days in the site diary and material issues by work item. Use several samples under comparable conditions."
+      },
+      {
+        "q": "How often should a norm library be reviewed?",
+        "a": "Typically every six to twelve months, or when new published norms or new methods appear. Each review should compare against data from recently completed projects."
+      }
+    ]
+  }
+}

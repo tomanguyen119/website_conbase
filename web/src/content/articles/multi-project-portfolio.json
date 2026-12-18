@@ -1,0 +1,436 @@
+{
+  "key": "multi-project-portfolio",
+  "published": "2026-12-18",
+  "cover": "projects",
+  "modules": [
+    "project",
+    "reporting"
+  ],
+  "related": [
+    "project-360-report",
+    "project-cashflow-forecast",
+    "construction-kpi-framework"
+  ],
+  "vi": {
+    "slug": "quan-ly-nhieu-du-an-cung-luc",
+    "title": "Quản lý nhiều dự án xây dựng cùng lúc: ưu tiên nguồn lực và danh mục",
+    "description": "Quản lý nhiều dự án xây dựng cùng lúc: chuẩn hóa dữ liệu, điều phối tiền, máy và nhân sự dùng chung, đặt tiêu chí ưu tiên và rà soát danh mục hằng tháng.",
+    "category": "Quản trị doanh nghiệp xây dựng",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "Quản lý nhiều dự án xây dựng cùng lúc là bài toán của hầu hết nhà thầu đã qua giai đoạn khởi nghiệp: năm, mười rồi hai mươi công trình chạy song song, dùng chung một đội máy, một nhóm kỹ sư chủ chốt và một quỹ tiền. Khi mỗi giám đốc dự án chỉ tối ưu cho công trình của mình, công ty có thể thiếu tiền, thiếu máy đúng lúc nhiều dự án cùng cần, dù nhìn riêng từng dự án đều có vẻ “ổn”."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết trình bày cách nhìn toàn danh mục dự án (portfolio): chuẩn hóa dữ liệu để so sánh được, nhận diện các nguồn lực dùng chung, đặt tiêu chí ưu tiên công khai và tổ chức buổi rà soát danh mục hằng tháng. Đây là góc nhìn của ban giám đốc, bổ sung cho báo cáo 360° mà từng giám đốc dự án dùng hằng ngày."
+      },
+      {
+        "type": "h2",
+        "text": "Từ quản lý từng dự án đến quản lý danh mục"
+      },
+      {
+        "type": "p",
+        "text": "Quản lý dự án trả lời câu hỏi “công trình này có đúng tiến độ, đúng ngân sách không”. Quản lý danh mục trả lời câu hỏi khác: “với nguồn lực có hạn, công ty nên dồn sức vào đâu, chấp nhận chậm ở đâu, và rủi ro tổng thể đang ở mức nào”. Một vài dấu hiệu cho thấy doanh nghiệp cần chuyển sang góc nhìn danh mục:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Máy thi công và đội thi công chủ lực thường xuyên bị “giành” giữa các công trường.",
+          "Kế toán phải gọi từng dự án mới biết tuần tới cần chi bao nhiêu.",
+          "Ban giám đốc chỉ biết một dự án có vấn đề khi chủ đầu tư phàn nàn hoặc khi đến kỳ quyết toán.",
+          "Không so sánh được hiệu quả giữa các dự án vì mỗi nơi tổ chức số liệu một kiểu.",
+          "Quyết định nhận thêm gói thầu mới dựa vào cảm giác “còn làm được”, không dựa vào năng lực thực tế còn trống."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Chuẩn hóa dữ liệu trước khi so sánh"
+      },
+      {
+        "type": "p",
+        "text": "Danh mục dự án chỉ nhìn được khi các dự án nói cùng một ngôn ngữ dữ liệu. Ba thứ cần thống nhất trước tiên:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Bộ mã chi phí dùng chung cho toàn công ty, để “chi phí máy” ở dự án A và dự án B mang cùng một nghĩa.",
+          "Mẫu WBS cho từng loại công trình như nhà xưởng, nhà ở, hạ tầng, để tiến độ và chi phí so được theo giai đoạn.",
+          "Cùng một cách đo tiến độ – theo khối lượng đã xác nhận – và cùng một cách tính chi phí dự báo khi hoàn thành."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Khi đã chuẩn hóa, mỗi dự án chỉ cần cung cấp cho cấp danh mục một bộ chỉ số tối thiểu: giá trị hợp đồng gồm phụ lục, chi phí dự báo khi hoàn thành, lợi nhuận dự kiến, tiến độ so với kế hoạch, nhu cầu tiền trong 4–8 tuần tới và các rủi ro đang mở. Con số phải được lấy từ cùng một hệ thống, cùng ngày chốt, thay vì mỗi dự án gửi một file báo cáo riêng."
+      },
+      {
+        "type": "h2",
+        "text": "Ba nguồn lực dùng chung cần điều phối"
+      },
+      {
+        "type": "h3",
+        "text": "Tiền"
+      },
+      {
+        "type": "p",
+        "text": "Tiền là nguồn lực dùng chung quan trọng nhất. Gần như tuần nào, tổng nhu cầu chi của các dự án cũng vượt số dư khả dụng. Thay vì ai đề nghị trước được chi trước, công ty cần một kế hoạch chi tuần tập trung với thứ tự ưu tiên rõ ràng: lương và bảo hiểm, nhà cung cấp vật tư trên đường găng, thầu phụ đã được nghiệm thu, rồi mới đến các khoản có thể giãn."
+      },
+      {
+        "type": "p",
+        "text": "Ví dụ giả định: tuần tới dự án A cần chi 6,5 tỷ đồng, dự án B 4,0 tỷ, dự án C 3,2 tỷ, tổng 13,7 tỷ trong khi số dư khả dụng chỉ có 10 tỷ. Rà soát cho thấy 1,8 tỷ của dự án A là tạm ứng cho lô vật tư chưa cần dùng trong tháng này, và 1,9 tỷ của dự án C là khoản có thể thương lượng giãn với nhà cung cấp. Quyết định ở cấp danh mục giúp khoản thiếu 3,7 tỷ được xử lý có chủ đích thay vì để các dự án tự xoay xở."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "cash-demand",
+          "kind": "bars",
+          "title": "Nhu cầu chi tuần tới vượt số dư khả dụng",
+          "caption": "Ba dự án cần 13,7 tỷ trong khi chỉ có 10 tỷ; khoản thiếu 3,7 tỷ phải được quyết định ở cấp danh mục, không để từng dự án tự xoay.",
+          "alt": "Biểu đồ cột ví dụ giả định khi quản lý nhiều dự án xây dựng: nhu cầu chi tuần tới của dự án A 6,5 tỷ, B 4,0 tỷ, C 3,2 tỷ, tổng 13,7 tỷ so với số dư khả dụng 10 tỷ.",
+          "note": "Ví dụ giả định",
+          "unit": "tỷ đ",
+          "items": [
+            {
+              "label": "Dự án A",
+              "value": 6.5
+            },
+            {
+              "label": "Dự án B",
+              "value": 4.0
+            },
+            {
+              "label": "Dự án C",
+              "value": 3.2
+            },
+            {
+              "label": "Tổng nhu cầu",
+              "value": 13.7,
+              "tone": "accent"
+            },
+            {
+              "label": "Số dư khả dụng",
+              "value": 10,
+              "tone": "muted"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Máy và thiết bị"
+      },
+      {
+        "type": "p",
+        "text": "Máy đào, cẩu tháp, cốp pha nhôm, giàn giáo là tài sản đắt tiền mà lịch sử dụng thường chồng lên nhau giữa các công trường. Một lịch điều động chung cho biết máy đang ở đâu, dự kiến trả khi nào, giúp tránh thuê ngoài không cần thiết trong khi máy của công ty đang nằm chờ ở công trình khác."
+      },
+      {
+        "type": "h3",
+        "text": "Con người chủ chốt"
+      },
+      {
+        "type": "p",
+        "text": "Chỉ huy trưởng giỏi, kỹ sư QS, cán bộ an toàn thường là nút thắt thật sự. Ở cấp danh mục cần biết ai đang phụ trách công trình nào, công trình nào sắp vào giai đoạn cao điểm cần thêm người, để quyết định có nên nhận thêm gói thầu mới hay chưa."
+      },
+      {
+        "type": "h2",
+        "text": "Tiêu chí ưu tiên giữa các dự án"
+      },
+      {
+        "type": "p",
+        "text": "Khi nguồn lực không đủ cho tất cả, cần một bộ tiêu chí công khai để ưu tiên, tránh quyết định theo cảm tính hay theo người nói to nhất. Các tiêu chí thường dùng gồm: mốc hợp đồng có phạt chậm sắp đến, khoản thanh toán lớn sắp đủ điều kiện, tầm quan trọng của chủ đầu tư với chiến lược công ty, biên lợi nhuận dự kiến và mức rủi ro hiện tại của dự án. Nên chấm điểm đơn giản, ghi lại lý do của từng quyết định để sau này nhìn lại và rút kinh nghiệm."
+      },
+      {
+        "type": "quote",
+        "text": "Quản lý danh mục không phải là cộng các báo cáo dự án lại, mà là quyết định nơi đặt nguồn lực có hạn."
+      },
+      {
+        "type": "h2",
+        "text": "Buổi rà soát danh mục hằng tháng"
+      },
+      {
+        "type": "p",
+        "text": "Rà soát danh mục là buổi làm việc của ban giám đốc với các giám đốc dự án, khác với họp giao ban của từng công trường. Một quy trình gọn gồm năm bước:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "portfolio-review",
+          "kind": "flow",
+          "title": "Năm bước rà soát danh mục dự án hằng tháng",
+          "caption": "Buổi rà soát dành thời gian cho dự án đỏ và vàng, xem nguồn lực chung rồi ra quyết định ưu tiên có người chịu trách nhiệm.",
+          "alt": "Sơ đồ quy trình rà soát khi quản lý nhiều dự án xây dựng: chốt số dự án, xếp hạng rủi ro, xem nguồn lực chung, quyết định ưu tiên và theo dõi hành động ở kỳ sau.",
+          "highlight": 3,
+          "steps": [
+            {
+              "label": "Chốt số dự án",
+              "detail": "Chi phí, tiến độ, tiền đến ngày chốt"
+            },
+            {
+              "label": "Xếp hạng rủi ro",
+              "detail": "Lọc dự án đỏ, vàng cần bàn"
+            },
+            {
+              "label": "Xem nguồn lực chung",
+              "detail": "Tiền, máy, nhân sự chủ chốt"
+            },
+            {
+              "label": "Quyết định ưu tiên",
+              "detail": "Ghi lý do, người và hạn thực hiện"
+            },
+            {
+              "label": "Theo dõi hành động",
+              "detail": "Kiểm tra lại ở kỳ rà soát sau"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Thời gian họp nên dành chủ yếu cho các dự án đỏ và vàng; dự án xanh chỉ cần xác nhận số liệu. Mỗi quyết định ưu tiên cần có người thực hiện, hạn hoàn thành và được xem lại ở kỳ sau. Với dòng tiền, nhịp tháng là quá chậm – nên có thêm một buổi ngắn mỗi tuần để chốt kế hoạch chi."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ quản lý nhiều dự án như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trong ConBase Construction ERP, các chứng từ như đơn hàng, hợp đồng, phiếu xuất kho, nghiệm thu, hồ sơ thanh toán đều gắn với dự án, còn bộ mã chi phí và mẫu WBS được dùng chung cho toàn công ty, nên số liệu giữa các dự án so sánh được. Màn hình tổng hợp doanh nghiệp giúp ban giám đốc nhìn toàn danh mục, kèm điểm rủi ro dự án tính theo 15 yếu tố với ngưỡng cố định – đây là chấm điểm theo quy tắc, không phải dự đoán bằng AI. Phân hệ dòng tiền dự báo theo dự án và toàn công ty, chỉ ra khoảng thiếu vốn, hỗ trợ thứ tự ưu tiên thanh toán và kế hoạch chi tuần dựa trên số dư khả dụng; hệ thống không tự vay hay chuyển tiền."
+      },
+      {
+        "type": "p",
+        "text": "Thiết bị được điều động, thu hồi và chuyển giữa các công trình với nhật ký sử dụng và chi phí; phân quyền theo dự án giúp mỗi giám đốc dự án thấy đúng phạm vi của mình trong khi ban giám đốc thấy toàn cảnh. Chức năng benchmark so sánh chỉ số giữa các dự án tương tự. ConBase hiện chưa có sổ đăng ký rủi ro chi tiết và chưa phải công cụ lập lịch nguồn lực dạng Gantt đầy đủ. Nếu muốn xem cách nhìn danh mục dự án trên dữ liệu mẫu, bạn có thể đăng ký buổi demo."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Quản lý danh mục dự án khác quản lý dự án thế nào?",
+        "a": "Quản lý dự án tập trung vào tiến độ, chi phí, chất lượng của một công trình. Quản lý danh mục nhìn toàn bộ các dự án để phân bổ tiền, máy, nhân sự có hạn và kiểm soát rủi ro tổng thể của công ty."
+      },
+      {
+        "q": "Làm sao ưu tiên tiền giữa nhiều công trình?",
+        "a": "Lập kế hoạch chi tuần tập trung, xếp thứ tự theo tiêu chí công khai như lương, vật tư đường găng, thầu phụ đã nghiệm thu, và ghi lại lý do các khoản được giãn."
+      },
+      {
+        "q": "Nên rà soát danh mục dự án bao lâu một lần?",
+        "a": "Rà soát tổng thể hằng tháng là phù hợp với đa số nhà thầu, kèm một buổi ngắn hằng tuần cho kế hoạch chi tiền."
+      },
+      {
+        "q": "Cần chuẩn hóa gì trước khi quản lý nhiều dự án trên một hệ thống?",
+        "a": "Trước hết là bộ mã chi phí dùng chung, mẫu WBS theo loại công trình và cùng một cách đo tiến độ, tính chi phí dự báo, để số liệu các dự án so sánh được."
+      }
+    ]
+  },
+  "en": {
+    "slug": "multi-project-portfolio-management",
+    "title": "Multi-project portfolio management for construction contractors",
+    "description": "Managing multiple construction projects at once: standardise data, coordinate shared cash, equipment and people, set priority criteria and review the portfolio.",
+    "category": "Construction business management",
+    "author": "ConBase team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "Multi-project portfolio management is a challenge for almost every contractor past the start-up stage: five, ten and then twenty projects run in parallel, sharing one equipment fleet, one group of key engineers and one pool of cash. When each project director optimises only for their own site, the company can run short of cash or equipment exactly when several projects need them, even though each project looks “fine” on its own."
+      },
+      {
+        "type": "p",
+        "text": "This article explains how to look at the whole project portfolio: standardise data so projects can be compared, identify shared resources, set transparent priority criteria and run a monthly portfolio review. It is the board's view, complementing the 360° report that each project director uses day to day."
+      },
+      {
+        "type": "h2",
+        "text": "From managing projects to managing a portfolio"
+      },
+      {
+        "type": "p",
+        "text": "Project management answers “is this project on schedule and on budget?”. Portfolio management answers a different question: “with limited resources, where should the company focus, where can it accept delay, and what is the overall level of risk?”. Signs that a company needs a portfolio view include:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Equipment and core crews are constantly “fought over” between sites.",
+          "Accounting has to call every project to find out how much needs paying next week.",
+          "The board only learns about a troubled project when the client complains or the final account is due.",
+          "Project performance cannot be compared because each site organises its figures differently.",
+          "Decisions to take on new tenders rest on a feeling that “we can still cope”, not on real spare capacity."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Standardise data before comparing"
+      },
+      {
+        "type": "p",
+        "text": "A portfolio is only visible when projects speak the same data language. Three things need to be agreed first:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "One cost code set for the whole company, so “plant cost” means the same on project A and project B.",
+          "WBS templates per project type, such as factories, housing and infrastructure, so progress and cost can be compared by phase.",
+          "One way of measuring progress – by verified quantities – and one way of calculating the estimate at completion."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Once standardised, each project only needs to provide a minimum set of figures to the portfolio level: contract value including appendices, estimate at completion, forecast profit, progress against plan, cash needs for the next 4–8 weeks and open risks. The figures should come from one system with one cut-off date, not from a separate report file sent by each project."
+      },
+      {
+        "type": "h2",
+        "text": "Three shared resources to coordinate"
+      },
+      {
+        "type": "h3",
+        "text": "Cash"
+      },
+      {
+        "type": "p",
+        "text": "Cash is the most important shared resource. Almost every week, total payment needs across projects exceed the available balance. Instead of first come, first paid, the company needs a central weekly payment plan with a clear order of priority: wages and insurance, suppliers of critical-path materials, subcontractors with certified work, and only then items that can be deferred."
+      },
+      {
+        "type": "p",
+        "text": "Hypothetical example: next week project A needs VND 6.5 billion, project B 4.0 billion and project C 3.2 billion, a total of 13.7 billion against an available balance of only 10 billion. A review shows that 1.8 billion of project A is an advance for materials not needed this month, and 1.9 billion of project C can be deferred by agreement with the supplier. A portfolio-level decision means the 3.7 billion gap is handled deliberately rather than left to each project."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "cash-demand",
+          "kind": "bars",
+          "title": "Next week's payment needs exceed available cash",
+          "caption": "Three projects need VND 13.7 billion against VND 10 billion available; the 3.7 billion gap must be decided at portfolio level, not left to each project.",
+          "alt": "Hypothetical bar chart for multi-project construction management: next week's payment needs of project A 6.5, B 4.0 and C 3.2 billion VND, totalling 13.7 billion against 10 billion available.",
+          "note": "Hypothetical example",
+          "unit": "billion VND",
+          "items": [
+            {
+              "label": "Project A",
+              "value": 6.5
+            },
+            {
+              "label": "Project B",
+              "value": 4.0
+            },
+            {
+              "label": "Project C",
+              "value": 3.2
+            },
+            {
+              "label": "Total need",
+              "value": 13.7,
+              "tone": "accent"
+            },
+            {
+              "label": "Available cash",
+              "value": 10,
+              "tone": "muted"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Equipment"
+      },
+      {
+        "type": "p",
+        "text": "Excavators, tower cranes, aluminium formwork and scaffolding are expensive assets whose schedules often overlap between sites. A shared deployment schedule showing where each machine is and when it is due back helps avoid unnecessary hire while the company's own machine sits idle on another site."
+      },
+      {
+        "type": "h3",
+        "text": "Key people"
+      },
+      {
+        "type": "p",
+        "text": "Strong site managers, quantity surveyors and safety officers are often the real bottleneck. At portfolio level you need to know who is running which project and which projects are about to enter a peak phase needing more people, before deciding whether to take on another tender."
+      },
+      {
+        "type": "h2",
+        "text": "Priority criteria between projects"
+      },
+      {
+        "type": "p",
+        "text": "When resources cannot cover everything, transparent criteria are needed to set priorities, instead of deciding by gut feeling or by whoever speaks loudest. Common criteria include: upcoming contract milestones with delay penalties, large payments about to become due, the client's strategic importance, forecast margin and the project's current risk level. Keep the scoring simple and record the reason for each decision so you can look back and learn."
+      },
+      {
+        "type": "quote",
+        "text": "Portfolio management is not adding project reports together; it is deciding where to place limited resources."
+      },
+      {
+        "type": "h2",
+        "text": "The monthly portfolio review"
+      },
+      {
+        "type": "p",
+        "text": "The portfolio review is a working session between the board and project directors, distinct from each site's progress meeting. A compact process has five steps:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "portfolio-review",
+          "kind": "flow",
+          "title": "Five steps of a monthly portfolio review",
+          "caption": "The review spends its time on red and amber projects, looks at shared resources and ends with priority decisions that have an owner.",
+          "alt": "Process diagram of a monthly review for managing multiple construction projects: close project figures, rank risks, check shared resources, decide priorities and follow up actions next period.",
+          "highlight": 3,
+          "steps": [
+            {
+              "label": "Close project figures",
+              "detail": "Cost, progress, cash at cut-off date"
+            },
+            {
+              "label": "Rank by risk",
+              "detail": "Pick red and amber projects to discuss"
+            },
+            {
+              "label": "Check shared resources",
+              "detail": "Cash, equipment, key people"
+            },
+            {
+              "label": "Decide priorities",
+              "detail": "Record reason, owner and deadline"
+            },
+            {
+              "label": "Follow up actions",
+              "detail": "Check again at the next review"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Spend most of the meeting on red and amber projects; green projects only need their figures confirmed. Every priority decision needs an owner and a deadline and is checked at the next review. For cash, a monthly rhythm is too slow – add a short weekly session to fix the payment plan."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports multi-project management"
+      },
+      {
+        "type": "p",
+        "text": "In ConBase Construction ERP, documents such as purchase orders, contracts, stock issues, acceptances and payment claims are all linked to a project, while the cost code set and WBS templates are shared company-wide, so figures are comparable across projects. The enterprise summary gives the board a view of the whole portfolio, with a project risk score calculated from 15 factors against fixed thresholds – rule-based scoring, not an AI prediction. The cash flow module forecasts by project and for the company, shows funding gaps, supports payment priority and a weekly payment plan based on available balance; the system never borrows or transfers money."
+      },
+      {
+        "type": "p",
+        "text": "Equipment can be assigned, returned and transferred between sites with usage logs and costs; project-based permissions let each project director see their own scope while the board sees the full picture. The benchmark function compares metrics across similar projects. ConBase does not yet have a detailed risk register and is not a full Gantt-style resource scheduling tool. If you would like to see a portfolio view on sample data, you can request a demo."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How does portfolio management differ from project management?",
+        "a": "Project management focuses on the schedule, cost and quality of one project. Portfolio management looks across all projects to allocate limited cash, equipment and people and to control the company's overall risk."
+      },
+      {
+        "q": "How do you prioritise cash across several projects?",
+        "a": "Use a central weekly payment plan ranked by transparent criteria such as wages, critical-path materials and certified subcontract work, and record why items are deferred."
+      },
+      {
+        "q": "How often should the project portfolio be reviewed?",
+        "a": "A full review every month suits most contractors, plus a short weekly session for the payment plan."
+      },
+      {
+        "q": "What should be standardised before managing many projects in one system?",
+        "a": "First a shared cost code set, WBS templates by project type and one method for measuring progress and forecasting cost at completion, so projects can be compared."
+      }
+    ]
+  }
+}

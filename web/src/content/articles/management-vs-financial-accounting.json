@@ -1,0 +1,421 @@
+{
+  "key": "management-vs-financial-accounting",
+  "published": "2026-12-18",
+  "cover": "statements",
+  "modules": [
+    "finance",
+    "cost",
+    "reporting"
+  ],
+  "related": [
+    "erp-vs-accounting-software",
+    "project-profitability",
+    "overhead-allocation"
+  ],
+  "vi": {
+    "slug": "ke-toan-quan-tri-du-an",
+    "title": "Kế toán quản trị xây dựng: hai góc nhìn trên cùng dữ liệu dự án",
+    "description": "Kế toán quản trị xây dựng và kế toán tài chính khác nhau về mục đích, kỳ báo cáo và thời điểm ghi nhận. Cách đối chiếu hai góc nhìn trên cùng một dữ liệu dự án.",
+    "category": "Tài chính & dòng tiền",
+    "author": "Đội ngũ ConBase",
+    "body": [
+      {
+        "type": "p",
+        "text": "Kế toán quản trị xây dựng trả lời câu hỏi mà giám đốc hỏi mỗi tuần: công trình này đang lãi hay lỗ, và đến khi hoàn thành sẽ ra sao. Kế toán tài chính trả lời câu hỏi mà cơ quan thuế, ngân hàng và cổ đông hỏi: kết quả kinh doanh của doanh nghiệp trong kỳ là bao nhiêu theo đúng chế độ kế toán. Khi hai con số không khớp, cuộc họp thường biến thành tranh luận xem “số nào mới đúng”."
+      },
+      {
+        "type": "p",
+        "text": "Thực ra cả hai có thể cùng đúng, vì chúng nhìn cùng một dữ liệu từ hai góc khác nhau. Bài viết này giải thích khác biệt cốt lõi, vì sao lãi lỗ công trình theo quản trị và theo sổ sách thường lệch nhau, và cách tổ chức dữ liệu để hai góc nhìn đối chiếu được với nhau thay vì mỗi phòng một bảng tính."
+      },
+      {
+        "type": "h2",
+        "text": "Hai câu hỏi khác nhau, một nguồn dữ liệu"
+      },
+      {
+        "type": "p",
+        "text": "Kế toán tài chính phục vụ người bên ngoài doanh nghiệp, tuân theo chuẩn mực và chế độ kế toán, ghi nhận khi có chứng từ hợp lệ và tổng hợp theo tài khoản, theo kỳ. Kế toán quản trị dự án phục vụ người ra quyết định bên trong, do doanh nghiệp tự đặt quy tắc, theo dõi theo dự án, hạng mục WBS và mã chi phí, và quan tâm cả phần chưa xảy ra như cam kết và dự báo."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "two-views",
+          "kind": "matrix",
+          "title": "Kế toán quản trị dự án và kế toán tài chính",
+          "caption": "Hai góc nhìn dùng chung chứng từ gốc nhưng khác mục đích, kỳ báo cáo và cách ghi nhận – không bên nào thay thế bên nào.",
+          "alt": "Bảng so sánh kế toán quản trị xây dựng theo dự án với kế toán tài chính theo các tiêu chí người dùng, kỳ báo cáo, đơn vị theo dõi, thời điểm ghi nhận và chuẩn mực.",
+          "corner": "Tiêu chí",
+          "columns": [
+            "Kế toán quản trị dự án",
+            "Kế toán tài chính"
+          ],
+          "rows": [
+            {
+              "label": "Người dùng chính",
+              "cells": [
+                "Ban giám đốc, GĐ dự án",
+                "Cơ quan thuế, ngân hàng, cổ đông"
+              ]
+            },
+            {
+              "label": "Kỳ báo cáo",
+              "cells": [
+                "Theo tuần, tháng, vòng đời DA",
+                "Tháng, quý, năm tài chính"
+              ]
+            },
+            {
+              "label": "Đơn vị theo dõi",
+              "cells": [
+                "Dự án, WBS, mã chi phí",
+                "Tài khoản kế toán, pháp nhân"
+              ]
+            },
+            {
+              "label": "Ghi nhận chi phí",
+              "cells": [
+                "Từ lúc cam kết, kèm dự báo",
+                "Khi có chứng từ hợp lệ"
+              ]
+            },
+            {
+              "label": "Căn cứ quy tắc",
+              "cells": [
+                "Quy định nội bộ DN",
+                "Chuẩn mực, chế độ kế toán"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Vì mục đích khác nhau nên không nên ép một báo cáo phục vụ cả hai. Một báo cáo tài chính “điều chỉnh cho đẹp” để giám đốc đọc sẽ mất tính tuân thủ; một bảng lãi lỗ dự án làm theo đúng tài khoản kế toán sẽ thiếu thông tin để ra quyết định. Điều cần làm là giữ hai góc nhìn riêng nhưng xây trên cùng một nguồn."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao lãi lỗ công trình theo hai góc nhìn hay lệch nhau"
+      },
+      {
+        "type": "p",
+        "text": "Trong doanh nghiệp xây dựng, có ít nhất bốn nguồn chênh lệch thường gặp giữa con số quản trị và con số trên sổ sách:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Thời điểm ghi nhận doanh thu: quản trị thường tính theo khối lượng đã thực hiện và được xác nhận, còn sổ sách ghi theo hóa đơn và chính sách ghi nhận doanh thu doanh nghiệp đang áp dụng.",
+          "Chi phí chưa có chứng từ: vật tư đã về công trường nhưng hóa đơn chưa về, khối lượng thầu phụ đã làm nhưng chưa nghiệm thu – quản trị cần thấy, sổ sách chưa ghi.",
+          "Chi phí chung và chi phí văn phòng: quản trị phân bổ cho từng công trình theo quy tắc nội bộ, sổ sách có thể hạch toán vào chi phí quản lý doanh nghiệp.",
+          "Cam kết và dự báo: quản trị nhìn chi phí dự kiến khi hoàn thành, kế toán tài chính không ghi nhận các khoản chưa phát sinh."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Ví dụ giả định: tháng 6, một công trình đã thực hiện khối lượng được tư vấn giám sát xác nhận trị giá 12 tỷ đồng, nhưng hóa đơn mới xuất 9 tỷ vì hồ sơ đợt 4 còn chờ ký. Chi phí đã có hóa đơn là 8,4 tỷ, nhưng còn 1,6 tỷ vật tư và nhân công đã sử dụng chưa có chứng từ. Trên sổ sách, công trình lãi gộp 0,6 tỷ; theo quản trị, doanh thu 12 tỷ trừ chi phí 10 tỷ cho lãi gộp 2 tỷ. Không con số nào sai – chúng chỉ khác thời điểm. Điều nguy hiểm là không ai giải thích được khoản chênh 1,4 tỷ gồm những gì."
+      },
+      {
+        "type": "h2",
+        "text": "Nguyên tắc tổ chức dữ liệu để hai góc nhìn khớp được"
+      },
+      {
+        "type": "p",
+        "text": "Chìa khóa là mọi chứng từ phát sinh phải mang đủ thông tin cho cả hai góc nhìn ngay từ đầu: tài khoản kế toán cho sổ cái, và mã dự án, hạng mục WBS, mã chi phí cho sổ chi phí dự án. Khi đó, kế toán không phải nhập lại, còn phòng dự án không phải dựng bảng riêng."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "shared-source",
+          "kind": "stack",
+          "title": "Một nguồn chứng từ, hai góc nhìn",
+          "caption": "Hai báo cáo chỉ khớp được khi cùng đi lên từ một lớp chứng từ gốc có gắn dự án, hạng mục và mã chi phí.",
+          "alt": "Sơ đồ các lớp của kế toán quản trị xây dựng: quyết định quản trị ở trên, hai góc nhìn quản trị và tài chính, sổ chi phí dự án và sổ cái, dưới cùng là chứng từ gốc gắn dự án và mã chi phí.",
+          "layers": [
+            {
+              "label": "Quyết định quản trị",
+              "detail": "Giá dự thầu, cắt giảm chi phí, ưu tiên thu chi"
+            },
+            {
+              "label": "Hai góc nhìn",
+              "detail": "Lãi lỗ theo dự án và báo cáo tài chính theo kỳ"
+            },
+            {
+              "label": "Hai sổ",
+              "detail": "Sổ chi phí dự án và sổ cái kế toán"
+            },
+            {
+              "label": "Chứng từ gốc",
+              "detail": "Đơn hàng, nghiệm thu, hóa đơn, phiếu chi có mã dự án"
+            }
+          ]
+        }
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Thống nhất danh mục dùng chung: dự án, đối tác, vật tư, mã chi phí – mỗi thứ chỉ có một mã trên toàn doanh nghiệp.",
+          "Bắt buộc gắn mã dự án và mã chi phí trên đơn hàng, hợp đồng, phiếu xuất, hóa đơn mua vào và phiếu chi liên quan đến công trình.",
+          "Định nghĩa rõ từng trạng thái: cam kết, đã phát sinh, đã quyết toán, đã thanh toán, và báo cáo nào dùng trạng thái nào.",
+          "Viết thành văn bản quy tắc phân bổ chi phí chung cho công trình, áp dụng nhất quán giữa các kỳ.",
+          "Lập bảng đối chiếu hằng tháng giải thích chênh lệch giữa lãi lỗ quản trị và lãi lỗ trên sổ theo từng nguyên nhân."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "Hai con số khác nhau không đáng lo; điều đáng lo là không ai giải thích được vì sao chúng khác nhau."
+      },
+      {
+        "type": "h2",
+        "text": "Bảng đối chiếu hằng tháng: cầu nối giữa hai phòng"
+      },
+      {
+        "type": "p",
+        "text": "Bảng đối chiếu không cần phức tạp. Bắt đầu từ lãi gộp theo sổ sách của công trình, cộng hoặc trừ từng nhóm chênh lệch: doanh thu đã thực hiện chưa xuất hóa đơn, chi phí đã sử dụng chưa có chứng từ, chi phí chung phân bổ, các bút toán điều chỉnh cuối kỳ. Kết quả cuối cùng phải bằng lãi gộp theo quản trị. Khoản nào không giải thích được là tín hiệu cần kiểm tra: có thể là chứng từ gắn sai dự án, chi phí bị ghi trùng hoặc doanh thu được ước tính quá lạc quan."
+      },
+      {
+        "type": "p",
+        "text": "Phòng kế toán và phòng quản lý dự án nên cùng ký bảng này mỗi tháng. Sau vài kỳ, chênh lệch sẽ thu hẹp dần vì các lỗi gắn mã được sửa từ gốc, và ban giám đốc có một con số lãi lỗ công trình mà cả hai phòng cùng bảo vệ."
+      },
+      {
+        "type": "h2",
+        "text": "Ai làm gì trong mô hình hai góc nhìn"
+      },
+      {
+        "type": "p",
+        "text": "Kế toán trưởng chịu trách nhiệm sổ sách, hệ thống tài khoản và báo cáo tài chính theo quy định hiện hành – phần này luôn cần chuyên môn và chữ ký của người có thẩm quyền. Giám đốc dự án chịu trách nhiệm ngân sách, cam kết và dự báo chi phí hoàn thành của công trình. Bộ phận kiểm soát chi phí, nếu có, là người giữ bảng đối chiếu và quy tắc phân bổ. Ranh giới rõ ràng giúp tránh tình trạng phòng dự án tự “sửa” số kế toán hoặc ngược lại."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ hai góc nhìn này như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP ghi nhận chi phí dự án theo các giai đoạn cam kết, đã phát sinh và đã quyết toán trên ma trận WBS × mã chi phí, đặt cạnh ngân sách và dự báo; báo cáo lợi nhuận dự án tách riêng số thực tế, kế hoạch và dự báo. Chi phí có thể phân bổ theo WBS và mã chi phí trên từng chứng từ, từng dòng, kể cả phân bổ chi phí chung. Ở phân hệ tài chính – kế toán, bút toán sổ cái được sinh tự động từ chứng từ nghiệp vụ; hệ thống tài khoản mặc định cần kế toán trưởng rà soát, và báo cáo tài chính phải được kế toán trưởng kiểm tra với biểu mẫu hiện hành trước khi ký."
+      },
+      {
+        "type": "p",
+        "text": "ConBase không phải phần mềm kế toán được chứng nhận và không thay thế trách nhiệm chuyên môn của kế toán trưởng. Doanh nghiệp quan tâm có thể đăng ký buổi tư vấn để xem cách hai góc nhìn được dựng từ cùng một bộ chứng từ trên dữ liệu mẫu."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Kế toán quản trị dự án có bắt buộc theo chế độ kế toán không?",
+        "a": "Không. Kế toán quản trị do doanh nghiệp tự đặt quy tắc để phục vụ quyết định nội bộ; chỉ kế toán tài chính phải tuân theo chuẩn mực và chế độ kế toán hiện hành."
+      },
+      {
+        "q": "Vì sao lãi lỗ công trình trên sổ sách khác với báo cáo của giám đốc dự án?",
+        "a": "Thường do khác thời điểm ghi nhận doanh thu và chi phí, chi phí đã dùng chưa có chứng từ, cách phân bổ chi phí chung và việc quản trị tính cả cam kết, dự báo."
+      },
+      {
+        "q": "Có nên dùng một báo cáo cho cả hai mục đích?",
+        "a": "Không nên. Hãy giữ hai báo cáo riêng nhưng xây trên cùng một nguồn chứng từ và lập bảng đối chiếu hằng tháng giải thích chênh lệch."
+      },
+      {
+        "q": "Bảng đối chiếu hai góc nhìn gồm những gì?",
+        "a": "Đi từ lãi gộp theo sổ sách, cộng trừ doanh thu đã thực hiện chưa xuất hóa đơn, chi phí chưa có chứng từ, chi phí chung phân bổ và các điều chỉnh để ra lãi gộp quản trị."
+      }
+    ],
+    "readingMinutes": 6
+  },
+  "en": {
+    "slug": "project-management-accounting",
+    "title": "Construction Management Accounting: Two Views of Project Data",
+    "description": "Construction management accounting and financial accounting differ in purpose, period and timing. Learn how to reconcile both views on the same project data.",
+    "category": "Finance & cash flow",
+    "author": "ConBase team",
+    "body": [
+      {
+        "type": "p",
+        "text": "Construction management accounting answers the question the director asks every week: is this project making or losing money, and how will it end? Financial accounting answers the question asked by the tax office, banks and shareholders: what did the company earn in the period under the applicable accounting regime? When the two numbers differ, the meeting often turns into an argument about “which one is right”."
+      },
+      {
+        "type": "p",
+        "text": "In fact both can be right, because they look at the same data from two angles. This article explains the core differences, why project profit under management and financial views usually diverges, and how to organise data so the two views reconcile instead of each department keeping its own spreadsheet."
+      },
+      {
+        "type": "h2",
+        "text": "Two different questions, one data source"
+      },
+      {
+        "type": "p",
+        "text": "Financial accounting serves people outside the company, follows accounting standards and regulations, records transactions when valid documents exist and summarises them by account and by period. Project management accounting serves decision makers inside the company, follows rules the company sets itself, tracks by project, WBS work package and cost code, and also cares about what has not happened yet, such as commitments and forecasts."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "two-views",
+          "kind": "matrix",
+          "title": "Project management accounting vs financial accounting",
+          "caption": "Both views share the same source documents but differ in purpose, period and recognition – neither replaces the other.",
+          "alt": "Table comparing construction project management accounting with financial accounting by main users, reporting period, tracking unit, cost recognition timing and governing rules.",
+          "corner": "Criterion",
+          "columns": [
+            "Project management accounting",
+            "Financial accounting"
+          ],
+          "rows": [
+            {
+              "label": "Main users",
+              "cells": [
+                "Directors, project managers",
+                "Tax office, banks, shareholders"
+              ]
+            },
+            {
+              "label": "Reporting period",
+              "cells": [
+                "Weekly, monthly, project life",
+                "Month, quarter, fiscal year"
+              ]
+            },
+            {
+              "label": "Tracking unit",
+              "cells": [
+                "Project, WBS, cost code",
+                "GL account, legal entity"
+              ]
+            },
+            {
+              "label": "Cost recognition",
+              "cells": [
+                "From commitment, with forecast",
+                "When valid documents exist"
+              ]
+            },
+            {
+              "label": "Governing rules",
+              "cells": [
+                "Internal company policy",
+                "Accounting standards and regime"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Because the purposes differ, one report should not be forced to serve both. A financial statement “adjusted” for the director loses its compliance value; a project P&L built strictly on GL accounts lacks the information needed for decisions. The goal is to keep two separate views built on one source."
+      },
+      {
+        "type": "h2",
+        "text": "Why project profit differs between the two views"
+      },
+      {
+        "type": "p",
+        "text": "In construction companies there are at least four common sources of difference between management figures and book figures:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Revenue timing: management usually counts work performed and certified, while the books record revenue according to invoices and the revenue recognition policy the company applies.",
+          "Costs without documents yet: materials on site whose invoices have not arrived, subcontract work done but not yet certified – management needs to see it, the books do not record it yet.",
+          "Overheads and head office costs: management allocates them to projects under internal rules, while the books may charge them to general administrative expenses.",
+          "Commitments and forecasts: management looks at expected cost at completion; financial accounting does not record what has not been incurred."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Hypothetical example: in June a project has performed work certified by the supervising consultant worth VND 12 billion, but only 9 billion has been invoiced because claim no. 4 is awaiting signature. Invoiced cost is 8.4 billion, but 1.6 billion of materials and labour used has no documents yet. On the books the project shows a gross profit of 0.6 billion; under management accounting, revenue of 12 billion less cost of 10 billion gives 2 billion. Neither number is wrong – they differ in timing. The danger is when nobody can explain what the 1.4 billion gap consists of."
+      },
+      {
+        "type": "h2",
+        "text": "Principles for organising data so both views reconcile"
+      },
+      {
+        "type": "p",
+        "text": "The key is that every transaction document carries the information both views need from the start: the GL account for the general ledger, and the project code, WBS work package and cost code for the project cost ledger. Accounting then does not re-enter data, and the project team does not build separate spreadsheets."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "shared-source",
+          "kind": "stack",
+          "title": "One set of documents, two views",
+          "caption": "The two reports can only reconcile when both are built from one layer of source documents tagged with project, work package and cost code.",
+          "alt": "Layer diagram of construction management accounting: management decisions on top, the management and financial views, the project cost ledger and general ledger, and source documents tagged with project and cost code at the base.",
+          "layers": [
+            {
+              "label": "Management decisions",
+              "detail": "Bid price, cost cuts, payment priorities"
+            },
+            {
+              "label": "Two views",
+              "detail": "Project P&L and periodic financial statements"
+            },
+            {
+              "label": "Two ledgers",
+              "detail": "Project cost ledger and general ledger"
+            },
+            {
+              "label": "Source documents",
+              "detail": "Orders, certifications, invoices, payments with project code"
+            }
+          ]
+        }
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Agree on shared master data: projects, partners, materials, cost codes – each with a single code across the company.",
+          "Make project and cost codes mandatory on orders, contracts, stock issues, purchase invoices and project-related payments.",
+          "Define each state clearly – committed, incurred, settled, paid – and which report uses which state.",
+          "Write down the rules for allocating overheads to projects and apply them consistently from period to period.",
+          "Prepare a monthly reconciliation explaining the gap between management profit and book profit, cause by cause."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "Two different numbers are not the problem; the problem is when nobody can explain why they differ."
+      },
+      {
+        "type": "h2",
+        "text": "The monthly reconciliation: a bridge between two departments"
+      },
+      {
+        "type": "p",
+        "text": "The reconciliation need not be complicated. Start from the project’s gross profit on the books, then add or subtract each group of differences: work performed but not invoiced, costs used without documents, allocated overheads, period-end adjustments. The result must equal management gross profit. Anything unexplained is a signal to investigate: documents coded to the wrong project, duplicated costs or overly optimistic revenue estimates."
+      },
+      {
+        "type": "p",
+        "text": "Accounting and project management should sign this table together every month. After a few periods the gap narrows as coding errors are fixed at the source, and management gets one project profit figure that both departments stand behind."
+      },
+      {
+        "type": "h2",
+        "text": "Who does what in a two-view model"
+      },
+      {
+        "type": "p",
+        "text": "The chief accountant is responsible for the books, the chart of accounts and financial statements under current regulations – this always needs professional expertise and the signature of an authorised person. The project director owns the project budget, commitments and cost-at-completion forecast. A cost control function, where one exists, keeps the reconciliation and allocation rules. Clear boundaries prevent the project team from “fixing” accounting figures, or the other way round."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports both views"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP records project costs by stage – committed, incurred and settled – on a WBS × cost code matrix alongside budget and forecast, and the project profitability report keeps actual, plan and forecast separate. Costs can be allocated to WBS and cost codes per document and per line, including spreading overheads. In the finance and accounting module, general ledger entries are posted automatically from business documents; the default chart of accounts must be reviewed by the chief accountant, and financial statements must be checked by the chief accountant against the current forms before signing."
+      },
+      {
+        "type": "p",
+        "text": "ConBase is not certified accounting software and does not replace the professional responsibility of the chief accountant. Interested companies can request a consultation to see how both views are built from one set of documents on sample data."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Must project management accounting follow the accounting regime?",
+        "a": "No. Management accounting follows rules the company sets for internal decisions; only financial accounting must follow the applicable accounting standards and regulations."
+      },
+      {
+        "q": "Why does project profit in the books differ from the project director’s report?",
+        "a": "Usually because of different timing of revenue and cost recognition, costs used without documents yet, overhead allocation and the inclusion of commitments and forecasts in management figures."
+      },
+      {
+        "q": "Should one report serve both purposes?",
+        "a": "No. Keep two separate reports built on the same source documents and prepare a monthly reconciliation explaining the differences."
+      },
+      {
+        "q": "What goes into a reconciliation between the two views?",
+        "a": "Start from book gross profit and add or subtract work performed but not invoiced, costs without documents, allocated overheads and adjustments to arrive at management gross profit."
+      }
+    ],
+    "readingMinutes": 4
+  }
+}

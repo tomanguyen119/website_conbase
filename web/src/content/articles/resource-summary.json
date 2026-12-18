@@ -1,0 +1,526 @@
+{
+  "key": "resource-summary",
+  "published": "2026-12-18",
+  "cover": "estimateBoq",
+  "modules": [
+    "estimation",
+    "procurement"
+  ],
+  "related": [
+    "procurement-planning",
+    "unit-price-analysis",
+    "material-coding"
+  ],
+  "vi": {
+    "slug": "tong-hop-vat-tu-nhan-cong-may",
+    "title": "Tổng hợp vật tư dự toán: từ hao phí đến kế hoạch mua và nhân lực",
+    "description": "Tổng hợp vật tư dự toán cùng nhân công, máy từ hao phí định mức: cách tính, quy đổi đơn vị, kiểm tra và biến bảng tổng hợp thành kế hoạch mua, nhân lực.",
+    "category": "Dự toán xây dựng",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 7,
+    "body": [
+      {
+        "type": "p",
+        "text": "Tổng hợp vật tư dự toán là bước cộng dồn toàn bộ hao phí vật liệu, nhân công và máy thi công của tất cả công việc trong dự toán thành một danh sách tài nguyên duy nhất. Ở nhiều doanh nghiệp, bảng này chỉ được in ra làm phụ lục hồ sơ dự toán rồi cất đi, trong khi đây lại là nguồn dữ liệu tốt nhất để phòng mua hàng, ban chỉ huy công trường và bộ phận máy lập kế hoạch."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết giải thích bảng tổng hợp tài nguyên được tính như thế nào, nên tổng hợp ở cấp nào, những điểm dễ sai khi quy đổi đơn vị và hao hụt, và cách biến con số tổng thành kế hoạch mua vật tư, kế hoạch tổ đội và kế hoạch ca máy theo tiến độ."
+      },
+      {
+        "type": "h2",
+        "text": "Bảng tổng hợp tài nguyên là gì"
+      },
+      {
+        "type": "p",
+        "text": "Mỗi dòng công việc trong dự toán có khối lượng và một định mức hao phí: bao nhiêu vật liệu, bao nhiêu công thợ, bao nhiêu ca máy cho một đơn vị khối lượng. Nhân khối lượng với hao phí, rồi cộng theo từng mã tài nguyên trên toàn bộ dự toán, ta có bảng tổng hợp tài nguyên. Bảng thường chia thành các nhóm:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Vật liệu: xi măng, cát, đá, thép, gạch, bê tông thương phẩm, phụ gia, vật tư điện nước…, mỗi loại theo quy cách cụ thể.",
+          "Nhân công: số ngày công theo bậc thợ hoặc nhóm nghề – nề, cốp pha, cốt thép, điện nước, hoàn thiện.",
+          "Máy thi công: số ca máy theo loại máy – máy trộn, máy đầm, cần trục, máy đào, máy bơm bê tông.",
+          "Nhiên liệu, năng lượng: dầu, điện, nếu định mức máy được tách thành phần nhiên liệu."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "resource-tree",
+          "kind": "tree",
+          "title": "Bảng tổng hợp tài nguyên chia theo nhóm",
+          "caption": "Mỗi nhóm tài nguyên phục vụ một kế hoạch khác nhau: vật liệu cho mua hàng, nhân công cho tổ đội, máy cho điều động thiết bị.",
+          "alt": "Sơ đồ cây tổng hợp vật tư dự toán: bảng tổng hợp tài nguyên chia thành vật liệu, nhân công, máy thi công và nhiên liệu, mỗi nhóm có ví dụ tài nguyên cụ thể.",
+          "root": "Tổng hợp tài nguyên",
+          "children": [
+            {
+              "label": "Vật liệu",
+              "children": [
+                "Xi măng, cát, đá",
+                "Thép theo đường kính",
+                "Gạch, vữa",
+                "Bê tông thương phẩm"
+              ]
+            },
+            {
+              "label": "Nhân công",
+              "children": [
+                "Thợ nề",
+                "Thợ cốp pha",
+                "Thợ cốt thép",
+                "Thợ hoàn thiện"
+              ]
+            },
+            {
+              "label": "Máy thi công",
+              "children": [
+                "Máy trộn vữa",
+                "Máy đầm",
+                "Cần trục"
+              ]
+            },
+            {
+              "label": "Nhiên liệu",
+              "children": [
+                "Dầu diesel",
+                "Điện năng"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Điểm khác biệt quan trọng: bảng tổng hợp không nói gì về giá. Nó trả lời câu hỏi “cần bao nhiêu”, còn đơn giá trả lời câu hỏi “tốn bao nhiêu”. Vì vậy nó là cầu nối giữa phòng dự toán và các bộ phận vận hành."
+      },
+      {
+        "type": "h2",
+        "text": "Cách tính: khối lượng nhân định mức hao phí"
+      },
+      {
+        "type": "p",
+        "text": "Ví dụ giả định cho công tác xây tường gạch, với định mức minh họa (không phải định mức Nhà nước): khối lượng 450 m³ tường; hao phí cho 1 m³ gồm 550 viên gạch, 0,29 m³ vữa, 1,9 công thợ nề và 0,036 ca máy trộn vữa. Kết quả tổng hợp cho riêng công tác này:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Gạch: 450 × 550 = 247.500 viên.",
+          "Vữa: 450 × 0,29 = 130,5 m³ – sau đó được phân tích tiếp theo cấp phối thành xi măng và cát.",
+          "Nhân công: 450 × 1,9 = 855 công thợ nề.",
+          "Máy trộn vữa: 450 × 0,036 = 16,2 ca."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Lưu ý dòng vữa: vữa là bán thành phẩm. Nếu bảng tổng hợp dừng ở “130,5 m³ vữa” thì phòng mua hàng không đặt được hàng. Bảng tổng hợp đúng phải phân tích bán thành phẩm (vữa, bê tông trộn tại chỗ) xuống vật liệu gốc theo cấp phối, rồi mới cộng dồn với xi măng, cát của các công tác khác."
+      },
+      {
+        "type": "h3",
+        "text": "Quy đổi đơn vị tính"
+      },
+      {
+        "type": "p",
+        "text": "Định mức có thể ghi xi măng theo kg, trong khi nhà cung cấp bán theo tấn hoặc theo bao; thép trong định mức tính theo kg nhưng được mua theo cây hoặc theo tấn; gạch theo viên nhưng giao theo pallet. Nếu không quy đổi thống nhất, cùng một loại vật tư sẽ xuất hiện thành hai dòng với hai đơn vị, và tổng số lượng bị chia đôi. Nguyên tắc: mỗi vật tư có một đơn vị tính chuẩn trong danh mục, các đơn vị khác được quy đổi về đơn vị chuẩn bằng hệ số rõ ràng."
+      },
+      {
+        "type": "h2",
+        "text": "Tổng hợp ở cấp nào: toàn dự án, hạng mục hay giai đoạn"
+      },
+      {
+        "type": "p",
+        "text": "Một con số tổng cho cả dự án hữu ích khi đàm phán hợp đồng nguyên tắc với nhà cung cấp: biết cả công trình cần khoảng bao nhiêu tấn thép giúp thương lượng giá khung. Nhưng để đặt hàng từng đợt, công trường cần số lượng theo hạng mục hoặc theo giai đoạn thi công: phần móng cần gì, phần thân tầng 1–5 cần gì. Vì vậy nên giữ khả năng tổng hợp theo nhiều cấp:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Toàn dự án: phục vụ thương lượng giá, hợp đồng nguyên tắc, so sánh với công trình tương tự.",
+          "Theo hạng mục hoặc nhánh WBS: phục vụ kế hoạch mua từng đợt, giao khoán tổ đội theo phần việc.",
+          "Theo giai đoạn thời gian: khi gắn hạng mục với tiến độ, ta biết tháng nào cần bao nhiêu – đầu vào cho dòng tiền và kế hoạch kho."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Muốn tổng hợp theo hạng mục, cấu trúc dự toán phải được tổ chức theo hạng mục ngay từ đầu, và tốt nhất mỗi dòng công việc được gắn với một nút WBS. Đây là lý do tổng hợp tài nguyên nên dựa trên dự toán thi công nội bộ – được chia theo cách công trường thực sự thi công – thay vì dự toán dự thầu được chia theo bảng khối lượng của chủ đầu tư."
+      },
+      {
+        "type": "h2",
+        "text": "Từ con số tổng đến kế hoạch vận hành"
+      },
+      {
+        "type": "p",
+        "text": "Bảng tổng hợp mới là nhu cầu lý thuyết. Để thành kế hoạch, mỗi nhóm tài nguyên cần thêm vài lớp điều chỉnh, và thứ tự các bước gần như giống nhau với mọi công trình:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "to-plan",
+          "kind": "flow",
+          "title": "Từ tổng hợp tài nguyên đến kế hoạch vận hành",
+          "caption": "Bảng tổng hợp là nhu cầu lý thuyết; chỉ khi trừ tồn kho, phần thầu phụ cung cấp và phân bổ theo tiến độ mới thành kế hoạch mua dùng được.",
+          "alt": "Sơ đồ quy trình tổng hợp vật tư dự toán thành kế hoạch: khối lượng nhân định mức, quy đổi đơn vị, loại phần thầu phụ cung cấp và trừ tồn kho, phân bổ theo tiến độ, rồi lập kế hoạch mua, tổ đội và ca máy.",
+          "highlight": 3,
+          "steps": [
+            {
+              "label": "Khối lượng × định mức",
+              "detail": "Cộng dồn theo mã tài nguyên"
+            },
+            {
+              "label": "Quy đổi đơn vị",
+              "detail": "Về đơn vị chuẩn của danh mục"
+            },
+            {
+              "label": "Loại trừ, trừ tồn",
+              "detail": "Phần thầu phụ cấp, tồn kho sẵn có"
+            },
+            {
+              "label": "Phân bổ theo tiến độ",
+              "detail": "Tháng nào, hạng mục nào cần"
+            },
+            {
+              "label": "Lập kế hoạch",
+              "detail": "Mua vật tư, tổ đội, ca máy"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Vật liệu: kế hoạch mua"
+      },
+      {
+        "type": "p",
+        "text": "Trừ phần vật tư do thầu phụ tự cung cấp trong hợp đồng khoán gọn, trừ tồn kho hiện có hoặc vật tư điều chuyển từ công trình khác, cộng dự phòng cho hao hụt ngoài định mức nếu doanh nghiệp có chính sách riêng, rồi chia theo tiến độ để ra số lượng từng đợt đặt hàng. Với vật tư có thời gian giao hàng dài như thép hình, thiết bị, kính, ngày cần hàng phải lùi lại một khoảng tương ứng."
+      },
+      {
+        "type": "h3",
+        "text": "Nhân công: kế hoạch tổ đội"
+      },
+      {
+        "type": "p",
+        "text": "Số công thợ chia cho số ngày thi công dự kiến của hạng mục cho biết cần bao nhiêu người làm song song. Ví dụ giả định trên: 855 công nề trong 45 ngày nghĩa là khoảng 19 thợ nề mỗi ngày. Con số này giúp chỉ huy trưởng biết cần mấy tổ, có cần thêm thầu phụ nhân công hay không, và là cơ sở để giao khoán."
+      },
+      {
+        "type": "h3",
+        "text": "Máy thi công: kế hoạch ca máy"
+      },
+      {
+        "type": "p",
+        "text": "Số ca máy cho biết nên thuê hay điều động máy nội bộ, thuê theo ca hay theo tháng. Một hạng mục cần 16 ca máy trộn trải trong sáu tuần có thể tốn kém hơn nếu thuê theo tháng mà máy đứng nhiều ngày."
+      },
+      {
+        "type": "quote",
+        "text": "Dự toán cho biết công trình tốn bao nhiêu tiền; bảng tổng hợp tài nguyên cho biết công trình cần bao nhiêu thứ – và đó mới là điều công trường quan tâm mỗi sáng."
+      },
+      {
+        "type": "h2",
+        "text": "Những sai sót thường gặp khi tổng hợp vật tư"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Không phân tích bán thành phẩm xuống vật liệu gốc, làm thiếu xi măng, cát trong tổng hợp.",
+          "Cùng một vật tư mang nhiều tên hoặc nhiều mã khác nhau giữa các dòng dự toán, nên không cộng dồn được.",
+          "Tính hao hụt hai lần: định mức đã gồm hao hụt thi công nhưng phòng mua lại cộng thêm một tỷ lệ cố định.",
+          "Quên vật liệu luân chuyển: ván khuôn, giàn giáo được dùng nhiều lần, số lượng mua thực tế khác hẳn số lượng hao phí.",
+          "Dùng tổng hợp của dự toán dự thầu cho thi công, trong khi biện pháp thi công thực tế đã thay đổi.",
+          "Không cập nhật tổng hợp khi dự toán có phiên bản mới do phát sinh hoặc điều chỉnh thiết kế."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Dùng bảng tổng hợp để kiểm soát tiêu hao"
+      },
+      {
+        "type": "p",
+        "text": "Sau khi thi công, bảng tổng hợp trở thành thước đo. So sánh lượng vật tư thực xuất cho từng hạng mục với lượng trong dự toán đã duyệt giúp phát hiện sớm hao hụt bất thường, thất thoát hoặc khối lượng thực tế khác thiết kế. Để so sánh được, vật tư xuất kho phải ghi đúng công trình và hạng mục, và mã vật tư trong kho phải trùng với mã tài nguyên trong dự toán."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ tổng hợp tài nguyên như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trong ConBase Construction ERP, hao phí vật liệu, nhân công và máy được lưu trong thành phần định mức, và màn hình báo cáo dự toán có phần tổng hợp tài nguyên (vật liệu, nhân công, máy, nhiên liệu) cho toàn dự án hoặc theo từng hạng mục, có quy đổi đơn vị tính; báo cáo có thể xuất Excel. Các dòng dự toán có thể gắn với WBS và mã chi phí, và danh mục vật tư dùng chung có kiểm tra trùng và bảng quy đổi đơn vị."
+      },
+      {
+        "type": "p",
+        "text": "Ở phía vận hành, phòng mua hàng có kế hoạch mua hàng và phiếu yêu cầu vật tư có bước kiểm tra tồn kho; kho có ngưỡng tồn tối thiểu. Hệ thống có quy tắc cảnh báo khi lượng xuất dùng vượt lượng trong dự toán đã duyệt trên 10% (mức cao từ 25%) – đây là quy tắc ngưỡng cố định, người dùng quyết định xử lý. Việc chuyển số liệu tổng hợp thành kế hoạch mua vẫn do con người thực hiện và duyệt. Nếu muốn xem quy trình này trên dữ liệu của mình, bạn có thể đăng ký buổi demo với đội ngũ ConBase."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Tổng hợp vật tư dự toán dùng để làm gì?",
+        "a": "Bảng tổng hợp cho biết công trình cần bao nhiêu từng loại vật liệu, công thợ và ca máy. Nó là đầu vào cho kế hoạch mua hàng, kế hoạch tổ đội, kế hoạch máy và là thước đo để kiểm soát tiêu hao vật tư."
+      },
+      {
+        "q": "Có nên dùng tổng hợp vật tư của dự toán dự thầu để mua hàng không?",
+        "a": "Nên dùng dự toán thi công nội bộ, vì nó phản ánh biện pháp thi công thực tế và được chia theo hạng mục công trường. Dự toán dự thầu thường theo cấu trúc bảng khối lượng của chủ đầu tư."
+      },
+      {
+        "q": "Hao hụt vật tư đã nằm trong định mức chưa?",
+        "a": "Thông thường định mức hao phí đã bao gồm hao hụt thi công ở mức nhất định. Cần kiểm tra nguồn định mức trước khi cộng thêm tỷ lệ hao hụt để tránh tính hai lần."
+      },
+      {
+        "q": "Vì sao tổng hợp tài nguyên bị thiếu xi măng, cát?",
+        "a": "Nguyên nhân thường gặp là vữa hoặc bê tông trộn tại chỗ chưa được phân tích theo cấp phối xuống vật liệu gốc, nên xi măng, cát trong các bán thành phẩm này không được cộng vào tổng."
+      }
+    ]
+  },
+  "en": {
+    "slug": "resource-summary-from-estimate",
+    "title": "Estimate resource summary: from consumption to purchase and crew plans",
+    "description": "How to build a resource summary of materials, labour and plant from an estimate, handle unit conversions and wastage, and turn it into purchase and crew plans.",
+    "category": "Construction estimating",
+    "author": "ConBase team",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "An estimate resource summary adds up every material, labour and plant quantity consumed by all the work items in an estimate into a single list of resources. In many contractors this summary is printed as an appendix to the estimate dossier and filed away, yet it is the best data source the procurement team, the site management team and the plant department have for planning."
+      },
+      {
+        "type": "p",
+        "text": "This article explains how a resource summary is calculated, which level to summarise at, where unit conversions and wastage tend to go wrong, and how to turn totals into a material purchase plan, a crew plan and a plant plan aligned with the schedule."
+      },
+      {
+        "type": "h2",
+        "text": "What a resource summary is"
+      },
+      {
+        "type": "p",
+        "text": "Every work item in an estimate has a quantity and a consumption norm: how much material, how many labour-days and how many machine shifts per unit of work. Multiply quantity by consumption, add up by resource code across the whole estimate, and you have the resource summary. It is usually split into groups:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Materials: cement, sand, aggregate, rebar, bricks, ready-mix concrete, admixtures, MEP materials…, each with a specific specification.",
+          "Labour: labour-days by trade or skill grade – masonry, formwork, rebar, MEP, finishes.",
+          "Plant: machine shifts by type – mortar mixers, vibrators, cranes, excavators, concrete pumps.",
+          "Fuel and energy: diesel and electricity, where plant norms separate out the fuel component."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "resource-tree",
+          "kind": "tree",
+          "title": "A resource summary split into groups",
+          "caption": "Each resource group feeds a different plan: materials for procurement, labour for crews, plant for equipment allocation.",
+          "alt": "Tree diagram of an estimate resource summary split into materials, labour, plant and fuel, each with example resources such as cement, rebar, masons, mortar mixers and diesel.",
+          "root": "Resource summary",
+          "children": [
+            {
+              "label": "Materials",
+              "children": [
+                "Cement, sand, aggregate",
+                "Rebar by diameter",
+                "Bricks, mortar",
+                "Ready-mix concrete"
+              ]
+            },
+            {
+              "label": "Labour",
+              "children": [
+                "Masons",
+                "Formwork carpenters",
+                "Rebar fixers",
+                "Finishing trades"
+              ]
+            },
+            {
+              "label": "Plant",
+              "children": [
+                "Mortar mixers",
+                "Vibrators",
+                "Cranes"
+              ]
+            },
+            {
+              "label": "Fuel",
+              "children": [
+                "Diesel",
+                "Electricity"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "One important point: the summary says nothing about price. It answers “how much do we need”, while unit rates answer “how much will it cost”. Because it is independent of price, the resource summary is the natural bridge between the estimating team and the operational teams who need quantities to order, staff and schedule machines."
+      },
+      {
+        "type": "h2",
+        "text": "The calculation: quantity times consumption"
+      },
+      {
+        "type": "p",
+        "text": "Hypothetical example for brick walling, using illustrative norms (not official norms): 450 m³ of wall; consumption per m³ of 550 bricks, 0.29 m³ of mortar, 1.9 mason-days and 0.036 mortar-mixer shifts. The summary for this item alone:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Bricks: 450 × 550 = 247,500 bricks.",
+          "Mortar: 450 × 0.29 = 130.5 m³ – then broken down by mix design into cement and sand.",
+          "Labour: 450 × 1.9 = 855 mason-days.",
+          "Mortar mixer: 450 × 0.036 = 16.2 shifts."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Note the mortar line: mortar is an intermediate product. If the summary stops at “130.5 m³ of mortar”, procurement cannot place an order. A correct summary breaks intermediate products (mortar, site-mixed concrete) down into base materials by mix design, then adds them to the cement and sand from other items."
+      },
+      {
+        "type": "h3",
+        "text": "Unit conversion"
+      },
+      {
+        "type": "p",
+        "text": "A norm may express cement in kilograms while suppliers sell by the tonne or by the bag; rebar is in kilograms in the norm but bought by the bar or the tonne; bricks are counted individually but delivered by the pallet. Without a consistent conversion, the same material appears as two lines with two units and the total is split. The rule: each material has one base unit in the catalogue, and other units convert to it with an explicit factor."
+      },
+      {
+        "type": "h2",
+        "text": "Which level to summarise at: project, section or period"
+      },
+      {
+        "type": "p",
+        "text": "A single total for the whole project is useful for negotiating a framework agreement: knowing roughly how many tonnes of rebar the job needs helps agree a price band. But to order in batches, the site needs quantities by section or construction stage: what the foundations need, what floors 1–5 need. So keep the ability to summarise at several levels:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Whole project: price negotiation, framework agreements, comparison with similar projects.",
+          "By section or WBS branch: batch purchase plans and work packages for crews.",
+          "By time period: once sections are linked to the schedule, you know what is needed each month – input for cash flow and warehouse planning."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "To summarise by section, the estimate must be structured by section from the start, ideally with each work item linked to a WBS node. That is why the resource summary should come from the internal construction estimate – organised the way the site actually builds – rather than the tender estimate, which follows the client’s bill of quantities."
+      },
+      {
+        "type": "h2",
+        "text": "From totals to operational plans"
+      },
+      {
+        "type": "p",
+        "text": "The summary is still only theoretical demand. To become a plan, each resource group needs a few adjustments, and the order of steps is almost the same on every project:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "to-plan",
+          "kind": "flow",
+          "title": "From resource summary to operational plans",
+          "caption": "The summary is theoretical demand; only after removing stock and subcontractor-supplied items and phasing by schedule does it become a usable purchase plan.",
+          "alt": "Process diagram turning an estimate resource summary into plans: quantity times norm, unit conversion, removing subcontractor-supplied items and stock, phasing by schedule, then purchase, crew and plant plans.",
+          "highlight": 3,
+          "steps": [
+            {
+              "label": "Quantity × norm",
+              "detail": "Add up by resource code"
+            },
+            {
+              "label": "Convert units",
+              "detail": "To the catalogue base unit"
+            },
+            {
+              "label": "Exclude, net stock",
+              "detail": "Subcontractor supply, stock on hand"
+            },
+            {
+              "label": "Phase by schedule",
+              "detail": "Which month, which section"
+            },
+            {
+              "label": "Build the plans",
+              "detail": "Materials, crews, plant shifts"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Materials: the purchase plan"
+      },
+      {
+        "type": "p",
+        "text": "Remove materials supplied by subcontractors under labour-and-materials packages, net off stock on hand or transfers from other sites, add a contingency for wastage beyond the norm if the company has such a policy, then split by schedule to get quantities per order. For long-lead items such as structural steel, equipment and glazing, the need date must be brought forward accordingly."
+      },
+      {
+        "type": "h3",
+        "text": "Labour: the crew plan"
+      },
+      {
+        "type": "p",
+        "text": "Labour-days divided by the planned duration of the section gives the number of workers needed in parallel. In the example above, 855 mason-days over 45 days means about 19 masons a day. That tells the site manager how many crews are needed, whether a labour-only subcontractor is required, and gives a basis for work packages."
+      },
+      {
+        "type": "h3",
+        "text": "Plant: the shift plan"
+      },
+      {
+        "type": "p",
+        "text": "Machine shifts show whether to hire or reallocate company plant, and whether to hire by the shift or by the month. A section needing 16 mixer shifts spread over six weeks may cost more on a monthly hire if the machine stands idle; conversely, a tower crane must be planned by occupation time, not just by the number of norm shifts."
+      },
+      {
+        "type": "quote",
+        "text": "The estimate tells you how much the project costs; the resource summary tells you how much of everything it needs – and that is what the site cares about every morning."
+      },
+      {
+        "type": "h2",
+        "text": "Common resource summary mistakes"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Not breaking intermediate products down into base materials, so cement and sand are understated.",
+          "The same material carrying different names or codes across estimate lines, so totals cannot be added up.",
+          "Counting wastage twice: the norm already includes construction wastage, then procurement adds a flat percentage.",
+          "Forgetting reusable materials: formwork and scaffolding are used many times, so purchased quantities differ greatly from consumption.",
+          "Using the tender estimate summary for construction although the actual construction method has changed.",
+          "Not updating the summary when a new estimate version is issued for variations or design changes."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Using the summary to control consumption"
+      },
+      {
+        "type": "p",
+        "text": "Once work starts, the summary becomes a yardstick. Comparing material actually issued to each section with the quantity in the approved estimate reveals abnormal wastage, losses or field quantities that differ from the design. For that comparison to work, issues must be recorded against the right project and section, and warehouse material codes must match the resource codes in the estimate. That is why a single material catalogue shared by estimating and warehouses matters more than many people think."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports resource summaries"
+      },
+      {
+        "type": "p",
+        "text": "In ConBase Construction ERP, material, labour and plant consumption is stored as norm components, and the estimate report includes a resource summary (materials, labour, plant, fuel) for the whole project or by section, with unit-of-measure conversion; reports can be exported to Excel. Estimate lines can be linked to the WBS and cost codes, and the shared material catalogue has duplicate detection and unit conversion tables."
+      },
+      {
+        "type": "p",
+        "text": "On the operational side, procurement has purchase plans and purchase requests with a stock check; warehouses support minimum stock levels. A rule flags when quantities issued exceed the approved estimate by more than 10% (high from 25%) – a fixed-threshold rule, with people deciding what to do. Turning summary figures into a purchase plan is still done and approved by people. If you would like to see this on your own data, you can request a demo from the ConBase team."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is an estimate resource summary used for?",
+        "a": "It shows how much of each material, labour trade and machine type the project needs. It feeds the purchase plan, crew plan and plant plan, and serves as the yardstick for controlling material consumption."
+      },
+      {
+        "q": "Should we buy materials based on the tender estimate summary?",
+        "a": "Use the internal construction estimate instead, because it reflects the actual construction method and is organised by site sections. The tender estimate usually follows the client’s bill of quantities."
+      },
+      {
+        "q": "Is wastage already included in consumption norms?",
+        "a": "Norms usually include construction wastage to some degree. Check the norm source before adding a wastage percentage, to avoid counting it twice."
+      },
+      {
+        "q": "Why is cement or sand missing from the summary?",
+        "a": "Usually because mortar or site-mixed concrete has not been broken down by mix design into base materials, so the cement and sand inside them are not added to the totals."
+      }
+    ]
+  }
+}

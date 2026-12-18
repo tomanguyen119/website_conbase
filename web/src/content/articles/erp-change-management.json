@@ -1,0 +1,433 @@
+{
+  "key": "erp-change-management",
+  "published": "2026-12-18",
+  "cover": "apps",
+  "modules": [
+    "project"
+  ],
+  "related": [
+    "erp-implementation-roadmap",
+    "excel-to-erp-migration",
+    "digital-transformation-roadmap"
+  ],
+  "vi": {
+    "slug": "quan-tri-thay-doi-khi-trien-khai-erp",
+    "title": "Triển khai phần mềm quản lý: quản trị thay đổi con người khi lên ERP",
+    "description": "Triển khai phần mềm quản lý thường vấp vì con người, không vì công nghệ. Cách quản trị thay đổi khi lên ERP: người dùng chủ chốt, đào tạo theo vai trò.",
+    "category": "Chuyển đổi số",
+    "author": "Đội ngũ ConBase",
+    "body": [
+      {
+        "type": "p",
+        "text": "Triển khai phần mềm quản lý trong doanh nghiệp xây dựng hiếm khi thất bại vì phần mềm không chạy. Nó thất bại vì kế toán vẫn giữ file Excel riêng “cho chắc”, chỉ huy trưởng nhập dữ liệu vào cuối tháng cho xong việc, còn phòng mua hàng tiếp tục duyệt đơn qua tin nhắn. Sau sáu tháng, hệ thống có đủ màn hình nhưng không ai tin số liệu trong đó."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này bàn về phần con người của dự án ERP: vì sao người dùng phản đối, ai cần được thuyết phục trước, cách đào tạo và hỗ trợ để thói quen mới thực sự hình thành, và đo mức độ chấp nhận bằng chỉ số nào. Các bước kỹ thuật như chuẩn hóa danh mục hay chuyển dữ liệu đã được trình bày ở những bài khác."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao người dùng phản đối hệ thống mới"
+      },
+      {
+        "type": "p",
+        "text": "Phản đối hiếm khi là sự lười biếng. Trong doanh nghiệp xây dựng, nó thường có lý do rất cụ thể, và nếu không được gọi tên thì sẽ âm thầm làm chậm cả dự án:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Sợ mất quyền kiểm soát: người quen nắm số liệu trong file riêng lo rằng khi dữ liệu minh bạch, vai trò của mình bị thu hẹp.",
+          "Thêm việc mà không thấy lợi: chỉ huy trưởng phải nhập thêm dữ liệu nhưng không nhận lại báo cáo nào giúp công việc của mình.",
+          "Sợ sai và bị đánh giá: người lớn tuổi hoặc ít dùng máy tính ngại thao tác sai trước mặt đồng nghiệp.",
+          "Thiếu thời gian: công trường đang vào cao điểm, không ai muốn học thứ mới đúng lúc này.",
+          "Từng thất bại: doanh nghiệp đã thử một phần mềm khác và bỏ dở, nên mọi người chờ xem lần này có “chết yểu” không."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Mỗi lý do cần một cách xử lý khác nhau. Sợ mất kiểm soát cần được giải quyết bằng vai trò mới rõ ràng; thêm việc cần được bù bằng báo cáo hữu ích trả về cho chính người nhập; sợ sai cần môi trường thực hành an toàn."
+      },
+      {
+        "type": "h2",
+        "text": "Áp đặt và quản trị thay đổi: hai kết quả rất khác nhau"
+      },
+      {
+        "type": "p",
+        "text": "Nhiều doanh nghiệp triển khai bằng một email thông báo ngày chạy thật và một buổi đào tạo chung. Cách này nhanh trên giấy nhưng thường dẫn đến tình trạng chạy song song kéo dài, dữ liệu nửa trong nửa ngoài hệ thống. Quản trị thay đổi tốn công hơn ở giai đoạn đầu nhưng rút ngắn đáng kể thời gian đến lúc hệ thống được tin dùng."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "forced-vs-managed",
+          "kind": "compare",
+          "title": "Áp đặt phần mềm và quản trị thay đổi",
+          "caption": "Cùng một phần mềm, kết quả khác hẳn khi người dùng hiểu lý do, được thử trước và có người hỗ trợ tại chỗ.",
+          "alt": "So sánh hai cách triển khai phần mềm quản lý trong doanh nghiệp xây dựng: áp đặt từ trên xuống và quản trị thay đổi có người dùng chủ chốt, đào tạo theo vai trò và đo mức sử dụng.",
+          "left": {
+            "title": "Áp đặt từ trên xuống",
+            "items": [
+              "Thông báo ngày chạy thật qua email",
+              "Đào tạo chung một buổi cho mọi người",
+              "Song song Excel “cho chắc” vô thời hạn",
+              "Đo thành công bằng ngày go-live"
+            ]
+          },
+          "right": {
+            "title": "Quản trị thay đổi",
+            "items": [
+              "Giải thích lợi ích theo từng vai trò",
+              "Người dùng chủ chốt ở mỗi phòng, công trường",
+              "Đào tạo theo vai trò trên dữ liệu thật",
+              "Ngày dừng Excel song song được công bố",
+              "Đo mức sử dụng và chất lượng dữ liệu"
+            ]
+          }
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Ai cần được thuyết phục trước"
+      },
+      {
+        "type": "p",
+        "text": "Không phải mọi người dùng đều có ảnh hưởng như nhau. Trong một doanh nghiệp xây dựng vừa và nhỏ, ba nhóm thường quyết định thành bại:"
+      },
+      {
+        "type": "h3",
+        "text": "Ban giám đốc: tài trợ và làm gương"
+      },
+      {
+        "type": "p",
+        "text": "Nếu giám đốc vẫn yêu cầu báo cáo Excel qua Zalo trong khi đã có báo cáo trên hệ thống, mọi người sẽ hiểu rằng hệ thống chỉ là hình thức. Người tài trợ dự án cần tự dùng báo cáo trên hệ thống trong họp giao ban, và từ chối nhận số liệu không đi qua hệ thống sau ngày đã công bố."
+      },
+      {
+        "type": "h3",
+        "text": "Kế toán trưởng và trưởng phòng: người giữ quy trình"
+      },
+      {
+        "type": "p",
+        "text": "Đây là những người đặt ra luồng phê duyệt và quy tắc dữ liệu. Họ cần được tham gia thiết kế từ đầu, nếu không họ sẽ tiếp tục chạy quy trình cũ song song và mọi khác biệt sẽ bị đổ cho phần mềm."
+      },
+      {
+        "type": "h3",
+        "text": "Người dùng chủ chốt ở công trường"
+      },
+      {
+        "type": "p",
+        "text": "Mỗi phòng ban và mỗi công trường thí điểm nên có một người dùng chủ chốt – không nhất thiết là người giỏi công nghệ nhất, mà là người được đồng nghiệp tin và chịu hỏi. Họ được đào tạo sâu hơn, tham gia kiểm thử quy trình và là người hỗ trợ đầu tiên khi đồng nghiệp gặp khó."
+      },
+      {
+        "type": "h2",
+        "text": "Đào tạo theo vai trò và hỗ trợ sau chạy thật"
+      },
+      {
+        "type": "p",
+        "text": "Đào tạo hiệu quả trả lời câu hỏi “sáng thứ Hai tôi làm gì trên hệ thống”, không phải giới thiệu mọi menu. Thủ kho cần biết nhập, xuất, chuyển kho và kiểm kê; giám đốc dự án cần biết đọc ngân sách, cam kết và dự báo; kế toán cần biết đối chiếu và lập lệnh chi. Mỗi nhóm nên được đào tạo trên dữ liệu của chính dự án thí điểm, kèm hướng dẫn ngắn một trang cho từng tác vụ thường làm."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "adoption-cycle",
+          "kind": "flow",
+          "title": "Năm bước đưa người dùng từ phản đối đến làm chủ",
+          "caption": "Bước hỗ trợ sau chạy thật quyết định thói quen mới có được giữ lại hay không.",
+          "alt": "Quy trình quản trị thay đổi khi triển khai phần mềm quản lý: hiểu lý do, tham gia thiết kế, đào tạo theo vai trò, hỗ trợ sau chạy thật và đo lường, củng cố.",
+          "highlight": 3,
+          "steps": [
+            {
+              "label": "Hiểu lý do",
+              "detail": "Vấn đề hiện tại và lợi ích cho từng vai trò"
+            },
+            {
+              "label": "Tham gia thiết kế",
+              "detail": "Người dùng chủ chốt góp ý quy trình"
+            },
+            {
+              "label": "Đào tạo theo vai trò",
+              "detail": "Trên dữ liệu thật của dự án thí điểm"
+            },
+            {
+              "label": "Hỗ trợ sau chạy thật",
+              "detail": "Có người giải đáp trong 4–6 tuần đầu"
+            },
+            {
+              "label": "Đo lường, củng cố",
+              "detail": "Theo dõi mức sử dụng, ghi nhận tiến bộ"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Bốn đến sáu tuần sau chạy thật là giai đoạn dễ “rơi rụng” nhất. Nên duy trì một kênh hỏi đáp có người trả lời trong ngày, một buổi rà soát ngắn mỗi tuần với người dùng chủ chốt để gom vướng mắc, và công bố rõ ngày dừng file Excel song song cho từng quy trình. Không có ngày dừng, chạy song song sẽ kéo dài vô thời hạn."
+      },
+      {
+        "type": "quote",
+        "text": "Hệ thống mới chỉ thực sự bắt đầu khi file Excel song song được đóng lại."
+      },
+      {
+        "type": "h2",
+        "text": "Đo mức độ chấp nhận bằng chỉ số cụ thể"
+      },
+      {
+        "type": "p",
+        "text": "Ngày chạy thật không phải thước đo thành công. Doanh nghiệp nên theo dõi vài chỉ số đơn giản trong ba tháng đầu, ví dụ:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Tỷ lệ đơn hàng, hợp đồng được tạo và phê duyệt trên hệ thống so với tổng số phát sinh.",
+          "Độ trễ nhập liệu: số ngày từ khi nghiệp vụ xảy ra đến khi có trên hệ thống.",
+          "Số lần phải sửa hoặc nhập bù dữ liệu do nhập sai mã dự án, mã chi phí.",
+          "Số báo cáo họp giao ban lấy trực tiếp từ hệ thống thay vì từ file riêng.",
+          "Số câu hỏi hỗ trợ mỗi tuần – nên giảm dần sau tháng đầu tiên."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Những chỉ số này nên được chia sẻ công khai theo phòng ban và công trường, kèm ghi nhận những nơi làm tốt. Mục đích là tạo động lực, không phải tìm người để phạt."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ quản trị thay đổi như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Phần mềm không thay thế được quản trị thay đổi, nhưng có thể làm cho thay đổi dễ hơn. ConBase Construction ERP cho phép phân quyền theo vai trò và phạm vi dữ liệu theo dự án, nên mỗi người chỉ thấy những gì liên quan đến công việc của mình. Luồng phê duyệt được cấu hình theo quy trình và ngưỡng của doanh nghiệp, có ủy quyền khi vắng mặt. Giao diện chạy trên trình duyệt và hiển thị tốt trên điện thoại (không có ứng dụng di động riêng), hiện chỉ có tiếng Việt. Bộ dữ liệu demo có sẵn giúp tổ chức buổi thực hành an toàn trước khi nhập dữ liệu thật, và nhật ký thay đổi ghi lại ai sửa gì để rà soát chất lượng nhập liệu trong giai đoạn đầu."
+      },
+      {
+        "type": "p",
+        "text": "Nếu doanh nghiệp đang lên kế hoạch triển khai, có thể đăng ký buổi tư vấn với đội ngũ ConBase để thảo luận phạm vi thí điểm và cách tổ chức người dùng chủ chốt phù hợp với quy mô của mình."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Vì sao triển khai phần mềm quản lý hay thất bại dù phần mềm tốt?",
+        "a": "Thường vì người dùng không thấy lợi ích cho mình, tiếp tục dùng Excel song song và lãnh đạo không dùng báo cáo trên hệ thống. Vấn đề nằm ở quản trị thay đổi nhiều hơn công nghệ."
+      },
+      {
+        "q": "Người dùng chủ chốt (key user) là ai?",
+        "a": "Là người ở mỗi phòng ban hoặc công trường được đào tạo sâu, tham gia thiết kế và kiểm thử quy trình, và là người hỗ trợ đầu tiên cho đồng nghiệp sau khi chạy thật."
+      },
+      {
+        "q": "Có nên chạy song song Excel và ERP không?",
+        "a": "Có thể chạy song song trong một thời gian ngắn để đối chiếu, nhưng phải công bố ngày dừng cụ thể cho từng quy trình. Chạy song song vô thời hạn làm dữ liệu bị chia đôi."
+      },
+      {
+        "q": "Đo mức độ chấp nhận hệ thống bằng gì?",
+        "a": "Bằng các chỉ số như tỷ lệ chứng từ tạo trên hệ thống, độ trễ nhập liệu, số lần nhập bù và số báo cáo họp lấy trực tiếp từ hệ thống."
+      }
+    ],
+    "readingMinutes": 5
+  },
+  "en": {
+    "slug": "erp-change-management",
+    "title": "ERP Change Management: Getting People to Adopt Management Software",
+    "description": "Software rollouts often fail because of people, not technology. How to manage change when moving to ERP: key users, role-based training and adoption metrics.",
+    "category": "Digital transformation",
+    "author": "ConBase team",
+    "body": [
+      {
+        "type": "p",
+        "text": "Implementing management software in a construction company rarely fails because the software does not work. It fails because the accountant keeps a private Excel file “just in case”, the site manager enters data at month end just to tick a box, and the purchasing team keeps approving orders over chat messages. Six months later the system has every screen, but nobody trusts its numbers."
+      },
+      {
+        "type": "p",
+        "text": "This article covers the people side of an ERP project: why users resist, who must be won over first, how to train and support people so new habits actually form, and which indicators show adoption. Technical steps such as standardising master data or migrating data are covered in other articles."
+      },
+      {
+        "type": "h2",
+        "text": "Why users resist a new system"
+      },
+      {
+        "type": "p",
+        "text": "Resistance is rarely laziness. In construction companies it usually has very concrete reasons, and if they are not named they quietly slow down the whole project:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Fear of losing control: people used to holding figures in their own files worry that transparent data will shrink their role.",
+          "More work with no visible benefit: site managers enter more data but get no report back that helps their own job.",
+          "Fear of mistakes and judgement: older staff or infrequent computer users are wary of making errors in front of colleagues.",
+          "No time: the site is at peak activity and nobody wants to learn something new right now.",
+          "Past failure: the company tried another system and abandoned it, so everyone waits to see whether this one will also die young."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Each reason needs a different response. Fear of losing control needs a clear new role; extra work must be repaid with useful reports for the person entering the data; fear of mistakes needs a safe place to practise."
+      },
+      {
+        "type": "h2",
+        "text": "Imposing versus managing change: very different results"
+      },
+      {
+        "type": "p",
+        "text": "Many companies roll out with an email announcing the go-live date and one general training session. It looks fast on paper but usually leads to a long period of parallel running, with data half in and half out of the system. Managing change takes more effort early on but considerably shortens the time until the system is trusted."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "forced-vs-managed",
+          "kind": "compare",
+          "title": "Imposing software vs managing change",
+          "caption": "The same software produces very different results when users understand why, try it first and have support on hand.",
+          "alt": "Comparison of two ways of implementing management software in a construction company: top-down imposition versus change management with key users, role-based training and usage measurement.",
+          "left": {
+            "title": "Top-down imposition",
+            "items": [
+              "Go-live date announced by email",
+              "One generic training session for all",
+              "Parallel Excel “just in case”, forever",
+              "Success measured by go-live date"
+            ]
+          },
+          "right": {
+            "title": "Managed change",
+            "items": [
+              "Benefits explained for each role",
+              "Key users in every department and site",
+              "Role-based training on real data",
+              "Announced end date for parallel Excel",
+              "Usage and data quality measured"
+            ]
+          }
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Who must be won over first"
+      },
+      {
+        "type": "p",
+        "text": "Not every user has the same influence. In a small or mid-sized construction company, three groups usually decide success or failure:"
+      },
+      {
+        "type": "h3",
+        "text": "Directors: sponsor and set the example"
+      },
+      {
+        "type": "p",
+        "text": "If the director still asks for Excel reports over messaging apps when the system already has the report, everyone will conclude the system is a formality. The project sponsor must use system reports in weekly meetings and refuse figures that did not go through the system after the announced date."
+      },
+      {
+        "type": "h3",
+        "text": "Chief accountant and department heads: owners of the process"
+      },
+      {
+        "type": "p",
+        "text": "These are the people who define approval flows and data rules. They must take part in the design from the start; otherwise they will keep running the old process in parallel and every discrepancy will be blamed on the software."
+      },
+      {
+        "type": "h3",
+        "text": "Key users on site"
+      },
+      {
+        "type": "p",
+        "text": "Each department and each pilot site should have a key user – not necessarily the most tech-savvy person, but someone colleagues trust who is willing to ask questions. Key users get deeper training, help test processes and are the first line of support when colleagues get stuck."
+      },
+      {
+        "type": "h2",
+        "text": "Role-based training and support after go-live"
+      },
+      {
+        "type": "p",
+        "text": "Effective training answers “what do I do in the system on Monday morning?”, not a tour of every menu. Storekeepers need receipts, issues, transfers and stock counts; project directors need to read budget, commitments and forecasts; accountants need reconciliation and payment orders. Each group should be trained on the pilot project’s own data, with a one-page guide for each common task."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "adoption-cycle",
+          "kind": "flow",
+          "title": "Five steps from resistance to ownership",
+          "caption": "Support after go-live decides whether the new habits stick.",
+          "alt": "Change management process when implementing management software: understand why, take part in design, role-based training, support after go-live, and measure and reinforce.",
+          "highlight": 3,
+          "steps": [
+            {
+              "label": "Understand why",
+              "detail": "Current problems and benefits for each role"
+            },
+            {
+              "label": "Take part in design",
+              "detail": "Key users comment on the processes"
+            },
+            {
+              "label": "Role-based training",
+              "detail": "On real data from the pilot project"
+            },
+            {
+              "label": "Support after go-live",
+              "detail": "Someone on hand for the first 4–6 weeks"
+            },
+            {
+              "label": "Measure, reinforce",
+              "detail": "Track usage, recognise progress"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "The four to six weeks after go-live are when adoption most easily slips. Keep a question channel answered within the day, hold a short weekly review with key users to collect issues, and announce a clear date to stop the parallel Excel file for each process. Without an end date, parallel running goes on indefinitely."
+      },
+      {
+        "type": "quote",
+        "text": "A new system only really starts when the parallel Excel file is closed."
+      },
+      {
+        "type": "h2",
+        "text": "Measure adoption with concrete indicators"
+      },
+      {
+        "type": "p",
+        "text": "The go-live date is not a measure of success. Track a few simple indicators in the first three months, for example:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Share of purchase orders and contracts created and approved in the system versus the total.",
+          "Data entry lag: days between a transaction happening and it appearing in the system.",
+          "Number of corrections or catch-up entries caused by wrong project or cost codes.",
+          "Number of weekly meeting reports taken directly from the system rather than from private files.",
+          "Support questions per week – which should fall after the first month."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Share these indicators openly by department and site, and recognise those doing well. The aim is motivation, not finding people to blame."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports change management"
+      },
+      {
+        "type": "p",
+        "text": "Software cannot replace change management, but it can make change easier. ConBase Construction ERP supports role-based permissions and project data scopes, so each person sees only what is relevant to their work. Approval flows are configured to the company’s own processes and thresholds, with delegation during absences. The interface runs in the browser and works on phones (there is no separate native mobile app), and is currently available in Vietnamese only. The bundled demo data set allows safe practice sessions before real data is entered, and the audit log records who changed what, which helps review data entry quality in the early weeks."
+      },
+      {
+        "type": "p",
+        "text": "Companies planning an implementation can request a consultation with the ConBase team to discuss pilot scope and how to organise key users for their size."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Why do management software rollouts fail even with good software?",
+        "a": "Usually because users see no benefit for themselves, keep using Excel in parallel and leaders do not use system reports. The issue is change management more than technology."
+      },
+      {
+        "q": "Who is a key user?",
+        "a": "Someone in each department or site who receives deeper training, helps design and test processes, and is the first point of support for colleagues after go-live."
+      },
+      {
+        "q": "Should Excel and the ERP run in parallel?",
+        "a": "Briefly, for reconciliation, but announce a specific end date for each process. Indefinite parallel running splits the data in two."
+      },
+      {
+        "q": "How do you measure system adoption?",
+        "a": "With indicators such as the share of documents created in the system, data entry lag, the number of catch-up entries and the number of meeting reports taken directly from the system."
+      }
+    ],
+    "readingMinutes": 4
+  }
+}

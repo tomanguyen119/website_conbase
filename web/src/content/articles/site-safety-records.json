@@ -1,0 +1,411 @@
+{
+  "key": "site-safety-records",
+  "published": "2026-12-18",
+  "cover": "field",
+  "modules": [
+    "construction"
+  ],
+  "related": [
+    "site-issue-tracking",
+    "digital-site-diary",
+    "subcontractor-management"
+  ],
+  "vi": {
+    "slug": "ghi-nhan-an-toan-lao-dong",
+    "title": "An toàn lao động công trường: ghi nhận vi phạm, sự cố và cận sự cố",
+    "description": "An toàn lao động công trường cần dữ liệu, không chỉ khẩu hiệu. Cách ghi nhận hành vi không an toàn, cận sự cố, sự cố và theo dõi khắc phục đến khi đóng.",
+    "category": "Quản lý thi công",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "An toàn lao động công trường thường được nhắc đến qua băng rôn, buổi huấn luyện đầu dự án và biên bản khi đã có tai nạn. Phần ở giữa – những lần công nhân làm việc trên cao không móc dây, lan can tạm bị tháo, dây điện kéo qua vũng nước, một thanh thép rơi từ tầng 8 xuống mà không ai bị thương – lại hiếm khi được ghi lại một cách có hệ thống."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này bàn về một việc cụ thể: ghi nhận an toàn. Ghi những gì, ai ghi, phân loại thế nào, theo dõi khắc phục ra sao, và dùng dữ liệu đó để ban chỉ huy hành động trước khi xảy ra tai nạn. Các yêu cầu pháp lý về an toàn, vệ sinh lao động và báo cáo tai nạn thay đổi theo thời gian, vì vậy doanh nghiệp cần đối chiếu với quy định hiện hành và tư vấn chuyên môn; bài viết chỉ bàn ở góc độ quản trị."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao ghi nhận an toàn thường thất bại"
+      },
+      {
+        "type": "p",
+        "text": "Hầu hết công trường đều có cán bộ an toàn và có sổ ghi chép. Vấn đề nằm ở chỗ dữ liệu không dẫn tới hành động:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Chỉ ghi khi có chuyện lớn: tai nạn, kiểm tra của cơ quan chức năng, yêu cầu của chủ đầu tư. Những gì “suýt xảy ra” bị bỏ qua.",
+          "Ghi nhận mang tính phạt: công nhân và thầu phụ né tránh báo cáo vì sợ bị trừ tiền, nên số liệu đẹp nhưng không thật.",
+          "Bản ghi không có người chịu trách nhiệm và hạn khắc phục, nên cùng một lan can hở được ghi ba ngày liên tiếp.",
+          "Dữ liệu nằm trong sổ giấy hoặc nhóm chat, không tổng hợp được theo khu vực, theo thầu phụ hay theo loại rủi ro."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Những gì cần ghi: từ hành vi không an toàn đến sự cố"
+      },
+      {
+        "type": "p",
+        "text": "Một hệ thống ghi nhận tốt không chỉ đếm tai nạn. Tai nạn là chỉ số “trễ” – khi nó xuất hiện thì đã muộn. Các sự kiện ở tầng thấp hơn, xảy ra nhiều hơn, mới là tín hiệu sớm giúp ngăn tai nạn:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "event-levels",
+          "kind": "stack",
+          "title": "Các tầng sự kiện an toàn cần ghi nhận",
+          "caption": "Tai nạn chỉ là phần nổi; ghi nhận được các tầng bên dưới mới là cơ hội ngăn tai nạn trước khi nó xảy ra.",
+          "alt": "Sơ đồ các tầng sự kiện an toàn lao động công trường từ trên xuống: tai nạn lao động, sự cố có thiệt hại, cận sự cố, hành vi và điều kiện không an toàn.",
+          "layers": [
+            {
+              "label": "Tai nạn lao động",
+              "detail": "Có người bị thương – báo cáo theo quy định"
+            },
+            {
+              "label": "Sự cố có thiệt hại",
+              "detail": "Hư hỏng thiết bị, công trình, không có thương tích"
+            },
+            {
+              "label": "Cận sự cố",
+              "detail": "Suýt xảy ra – không ai bị thương, chưa thiệt hại"
+            },
+            {
+              "label": "Hành vi, điều kiện không an toàn",
+              "detail": "Thiếu dây an toàn, lan can hở, điện câu tạm"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Cận sự cố (near miss) là tầng quan trọng nhất và cũng dễ bị bỏ sót nhất. Một tấm ván khuôn rơi xuống khu vực đã rào chắn, một xe cẩu suýt chạm dây điện, một công nhân trượt chân nhưng kịp bám lan can – đó là những lần may mắn. Nếu được ghi lại và phân tích, chúng cho biết chính xác nơi tai nạn tiếp theo có thể xảy ra. Doanh nghiệp nên thống nhất định nghĩa từng loại trong quy định nội bộ để mọi người phân loại giống nhau."
+      },
+      {
+        "type": "h2",
+        "text": "Một bản ghi an toàn tốt gồm những gì"
+      },
+      {
+        "type": "p",
+        "text": "Bản ghi nên ngắn, nhập được trong một đến hai phút ngay tại chỗ, nhưng đủ để người khác hành động:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Thời điểm và vị trí: khu vực, tầng, hạng mục.",
+          "Loại sự kiện: hành vi không an toàn, điều kiện không an toàn, cận sự cố, sự cố, tai nạn.",
+          "Mô tả ngắn và ảnh hiện trường.",
+          "Bên liên quan: tổ đội hoặc thầu phụ, thiết bị liên quan.",
+          "Mức độ rủi ro: thấp, trung bình, cao – theo ma trận rủi ro của doanh nghiệp.",
+          "Hành động: dừng việc tạm thời nếu cần, khắc phục, người phụ trách, hạn xử lý.",
+          "Kiểm tra và đóng: người kiểm tra, ngày đóng, ảnh sau khắc phục."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Điểm quan trọng là mỗi bản ghi phải có trạng thái mở hoặc đóng. Một lan can hở được ghi nhận mà không có ai phụ trách sửa và không ai kiểm tra lại thì bản ghi đó chỉ là bằng chứng rằng doanh nghiệp đã biết mà không làm."
+      },
+      {
+        "type": "h2",
+        "text": "Quy trình: từ ghi nhận đến đóng bản ghi"
+      },
+      {
+        "type": "p",
+        "text": "Vòng đời của một bản ghi an toàn nên đơn giản và giống nhau trên mọi công trường. Người ghi nhận có thể là bất kỳ ai – cán bộ an toàn, kỹ sư, chỉ huy trưởng, thậm chí tổ trưởng thầu phụ – nhưng người xác nhận đóng nên là người khác với người khắc phục:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "record-flow",
+          "kind": "flow",
+          "title": "Vòng đời một bản ghi an toàn",
+          "caption": "Bản ghi chỉ có giá trị khi được đóng bằng một hành động đã kiểm tra, không phải khi được lập.",
+          "alt": "Sơ đồ quy trình ghi nhận an toàn lao động công trường: ghi nhận tại chỗ kèm ảnh, phân loại mức độ, giao hành động khắc phục, kiểm tra và đóng, tổng hợp trong họp tuần.",
+          "highlight": 3,
+          "steps": [
+            {
+              "label": "Ghi nhận tại chỗ",
+              "detail": "Ảnh, vị trí, người liên quan"
+            },
+            {
+              "label": "Phân loại, mức độ",
+              "detail": "Hành vi, điều kiện, cận sự cố, sự cố"
+            },
+            {
+              "label": "Giao hành động",
+              "detail": "Người phụ trách, hạn xử lý"
+            },
+            {
+              "label": "Kiểm tra và đóng",
+              "detail": "Người khác xác nhận đã khắc phục"
+            },
+            {
+              "label": "Tổng hợp tuần",
+              "detail": "Xu hướng theo khu vực, thầu phụ"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Ví dụ giả định: một tuần dữ liệu an toàn"
+      },
+      {
+        "type": "p",
+        "text": "Ví dụ giả định: trong tuần, công trường ghi nhận 14 bản ghi – 9 hành vi và điều kiện không an toàn, 4 cận sự cố, 1 sự cố hư hỏng giàn giáo không có thương tích. Khi tổng hợp, ban chỉ huy thấy 3 trong 4 cận sự cố đều liên quan đến vật rơi ở mặt đứng phía đông, nơi thầu phụ hoàn thiện đang lắp khung nhôm. Hành động được đưa ra ngay trong họp tuần: bổ sung lưới chắn vật rơi, khoanh vùng lối đi bên dưới và yêu cầu thầu phụ huấn luyện lại. Không có tai nạn nào xảy ra để buộc phải thay đổi – dữ liệu đã làm việc đó."
+      },
+      {
+        "type": "quote",
+        "text": "Mỗi cận sự cố được ghi lại là một tai nạn được báo trước miễn phí."
+      },
+      {
+        "type": "h2",
+        "text": "Xây dựng văn hóa báo cáo, không phải văn hóa đổ lỗi"
+      },
+      {
+        "type": "p",
+        "text": "Phần mềm hay biểu mẫu không thể tự tạo ra dữ liệu trung thực. Công nhân và thầu phụ chỉ báo cáo cận sự cố khi họ tin rằng việc báo cáo không khiến họ bị phạt. Một số cách làm thực tế:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Tách rõ ghi nhận để học hỏi và xử lý vi phạm cố ý; không phạt người tự báo cáo cận sự cố.",
+          "Phản hồi nhanh: khi một bản ghi dẫn đến hành động, hãy nói lại trong buổi giao ca hoặc họp an toàn.",
+          "Đo chỉ số tích cực như số bản ghi được đóng đúng hạn, số buổi kiểm tra đã thực hiện, chứ không chỉ đếm tai nạn.",
+          "Đưa dữ liệu an toàn của thầu phụ vào đánh giá cuối gói thầu một cách công bằng, dựa trên xu hướng chứ không dựa trên một sự kiện."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ ghi nhận an toàn như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP có tab “An toàn” trong mỗi dự án để lưu các bản ghi an toàn, và bản ghi có thể được đóng khi đã xử lý xong; sự cố được ghi nhận riêng và theo dõi theo trạng thái. Vấn đề hiện trường có thể kèm ảnh trước và sau, chụp từ điện thoại qua giao diện web di động (ConBase không có ứng dụng di động riêng); riêng vấn đề hiện trường và ảnh có thể ghi khi mất sóng và đồng bộ lại khi có mạng. Nhật ký công trường ghi nhân lực theo tổ đội, thầu phụ, nên dữ liệu an toàn có thể được đọc cùng bối cảnh thi công từng ngày."
+      },
+      {
+        "type": "p",
+        "text": "Các định nghĩa như cận sự cố, ma trận mức độ rủi ro hay quy trình báo cáo tai nạn theo pháp luật là trách nhiệm của doanh nghiệp; ConBase là công cụ quản lý nội bộ và không thay thế nghĩa vụ báo cáo với cơ quan có thẩm quyền. Doanh nghiệp có thể đăng ký demo để xem cách phần ghi nhận an toàn và sự cố hoạt động trên dữ liệu mẫu."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Cận sự cố là gì?",
+        "a": "Cận sự cố là sự kiện suýt gây thương tích hoặc thiệt hại nhưng chưa xảy ra hậu quả, ví dụ vật rơi xuống khu vực không có người. Ghi nhận cận sự cố giúp phát hiện rủi ro trước khi có tai nạn."
+      },
+      {
+        "q": "Ai nên ghi nhận an toàn trên công trường?",
+        "a": "Bất kỳ ai phát hiện rủi ro đều nên ghi nhận được, không chỉ cán bộ an toàn. Việc kiểm tra và đóng bản ghi nên do người khác với người khắc phục thực hiện."
+      },
+      {
+        "q": "Chỉ số an toàn nào nên theo dõi hằng tuần?",
+        "a": "Ngoài số sự cố và tai nạn, nên theo dõi số cận sự cố được báo cáo, số bản ghi quá hạn khắc phục và xu hướng theo khu vực, theo thầu phụ."
+      },
+      {
+        "q": "Phần mềm có thay thế báo cáo tai nạn theo quy định không?",
+        "a": "Không. Phần mềm quản lý nội bộ giúp lưu và theo dõi dữ liệu; nghĩa vụ báo cáo tai nạn với cơ quan chức năng cần thực hiện theo quy định hiện hành."
+      }
+    ]
+  },
+  "en": {
+    "slug": "site-safety-records",
+    "title": "Site safety records: logging unsafe acts, near misses and incidents",
+    "description": "Construction site safety needs data, not just slogans. How to record unsafe acts, near misses and incidents, and track corrective actions until they are closed.",
+    "category": "Site management",
+    "author": "ConBase team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "Construction site safety is usually visible through banners, the induction at project start and the report written after an accident. What happens in between – people working at height without clipping on, a temporary guardrail removed, a cable run through a puddle, a rebar bar falling from level 8 without hurting anyone – is rarely recorded in any systematic way."
+      },
+      {
+        "type": "p",
+        "text": "This article covers one specific practice: safety recording. What to record, who records it, how to classify it, how to track the fix, and how to use the data so the site team acts before an accident happens. Legal requirements on occupational safety and accident reporting change over time, so companies should check current regulations and seek professional advice; this article stays at the management level."
+      },
+      {
+        "type": "h2",
+        "text": "Why safety recording often fails"
+      },
+      {
+        "type": "p",
+        "text": "Most sites have a safety officer and a logbook. The problem is that the data does not lead to action:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Records are made only when something big happens: an accident, an inspection by the authorities, a client request. What “almost happened” is ignored.",
+          "Recording is punitive: workers and subcontractors avoid reporting for fear of deductions, so the numbers look good but are not true.",
+          "Records have no owner and no due date, so the same open edge is logged three days in a row.",
+          "Data sits in paper books or chat groups and cannot be summarised by area, subcontractor or risk type."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "What to record: from unsafe acts to incidents"
+      },
+      {
+        "type": "p",
+        "text": "A good recording system does more than count accidents. Accidents are a lagging indicator – by the time they show up it is too late. Events at the lower levels, which happen far more often, are the early signals that help prevent accidents:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "event-levels",
+          "kind": "stack",
+          "title": "The levels of safety events worth recording",
+          "caption": "Accidents are only the tip; recording the levels underneath is the chance to prevent an accident before it happens.",
+          "alt": "Diagram of site safety event levels from top to bottom: workplace accidents, incidents with damage, near misses, and unsafe acts and conditions.",
+          "layers": [
+            {
+              "label": "Workplace accident",
+              "detail": "Someone injured – report as required by law"
+            },
+            {
+              "label": "Incident with damage",
+              "detail": "Equipment or works damaged, no injury"
+            },
+            {
+              "label": "Near miss",
+              "detail": "Almost happened – no injury, no damage"
+            },
+            {
+              "label": "Unsafe acts, conditions",
+              "detail": "No harness, open edge, makeshift wiring"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "The near miss is the most important level and the easiest to miss. A formwork panel falling into a barricaded zone, a crane nearly touching a power line, a worker slipping but catching the guardrail – these are lucky escapes. Recorded and analysed, they show exactly where the next accident could happen. Companies should define each category in their internal rules so everyone classifies events the same way."
+      },
+      {
+        "type": "h2",
+        "text": "What a good safety record contains"
+      },
+      {
+        "type": "p",
+        "text": "A record should be short enough to enter in one or two minutes on the spot, yet complete enough for someone else to act on:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Time and location: area, level, work item.",
+          "Event type: unsafe act, unsafe condition, near miss, incident, accident.",
+          "A short description and a site photo.",
+          "Parties involved: crew or subcontractor, any equipment.",
+          "Risk level: low, medium, high – using the company’s risk matrix.",
+          "Action: temporary stop if needed, the fix, the owner, the due date.",
+          "Verification and close-out: who checked, the closing date, an after photo."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "What matters is that every record has an open or closed status. An open edge that is recorded with nobody assigned to fix it and nobody to check is merely evidence that the company knew and did nothing."
+      },
+      {
+        "type": "h2",
+        "text": "The process: from capture to close-out"
+      },
+      {
+        "type": "p",
+        "text": "The life cycle of a safety record should be simple and identical on every site. Anyone can raise a record – safety officer, engineer, site manager, even a subcontractor foreman – but the person who closes it should be different from the person who fixed it:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "record-flow",
+          "kind": "flow",
+          "title": "The life cycle of a safety record",
+          "caption": "A record is worth something only when it is closed with a verified action, not when it is opened.",
+          "alt": "Process diagram for recording site safety: capture on the spot with photos, classify and rate severity, assign corrective action, verify and close, review in the weekly meeting.",
+          "highlight": 3,
+          "steps": [
+            {
+              "label": "Capture on the spot",
+              "detail": "Photo, location, people involved"
+            },
+            {
+              "label": "Classify, rate",
+              "detail": "Act, condition, near miss, incident"
+            },
+            {
+              "label": "Assign action",
+              "detail": "Owner and due date"
+            },
+            {
+              "label": "Verify and close",
+              "detail": "Someone else confirms the fix"
+            },
+            {
+              "label": "Weekly review",
+              "detail": "Trends by area and subcontractor"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Hypothetical example: one week of safety data"
+      },
+      {
+        "type": "p",
+        "text": "Hypothetical example: during one week the site logs 14 records – 9 unsafe acts and conditions, 4 near misses and 1 scaffold damage incident with no injury. In the summary, the site team sees that 3 of the 4 near misses involve falling objects on the east façade, where the finishing subcontractor is installing aluminium frames. Action is agreed in the weekly meeting: add debris netting, fence off the walkway below and require the subcontractor to re-brief its crew. No accident had to happen to force the change – the data did it."
+      },
+      {
+        "type": "quote",
+        "text": "Every near miss that gets recorded is an accident announced in advance, free of charge."
+      },
+      {
+        "type": "h2",
+        "text": "Building a reporting culture, not a blame culture"
+      },
+      {
+        "type": "p",
+        "text": "No form or software can create honest data on its own. Workers and subcontractors report near misses only when they believe reporting will not get them penalised. A few practical habits:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Separate recording for learning from handling deliberate violations; do not penalise people who report their own near misses.",
+          "Close the loop quickly: when a record leads to an action, mention it at the shift briefing or safety meeting.",
+          "Measure positive indicators such as records closed on time and inspections carried out, not only accidents.",
+          "Use subcontractor safety data fairly in end-of-package assessments, based on trends rather than a single event."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports safety recording"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP has a “Safety” tab in each project for safety records, which can be closed once resolved; incidents are recorded separately and tracked by status. Field issues can carry before and after photos taken from a phone through the mobile web interface (ConBase has no separate native app); field issues and photos specifically can be captured with no signal and synchronised when the network returns. The site diary records headcount by trade and subcontractor, so safety data can be read in the context of each day’s work."
+      },
+      {
+        "type": "p",
+        "text": "Definitions such as near miss, the risk severity matrix and the statutory accident-reporting procedure remain the company’s responsibility; ConBase is an internal management tool and does not replace the obligation to report to the authorities. You can request a demo to see how the safety and incident records work on sample data."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is a near miss?",
+        "a": "A near miss is an event that could have caused injury or damage but did not, such as an object falling into an empty area. Recording near misses reveals risks before an accident happens."
+      },
+      {
+        "q": "Who should record safety observations on site?",
+        "a": "Anyone who spots a risk should be able to record it, not only the safety officer. Verifying and closing the record should be done by someone other than the person who fixed it."
+      },
+      {
+        "q": "Which safety indicators should be reviewed weekly?",
+        "a": "Besides incidents and accidents, track near misses reported, records overdue for corrective action, and trends by area and subcontractor."
+      },
+      {
+        "q": "Does software replace statutory accident reporting?",
+        "a": "No. Internal management software stores and tracks the data; accident reporting to the authorities must still follow current regulations."
+      }
+    ]
+  }
+}

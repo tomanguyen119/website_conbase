@@ -1,0 +1,534 @@
+{
+  "key": "branch-department-structure",
+  "published": "2026-12-18",
+  "cover": "apps",
+  "modules": [
+    "project",
+    "finance"
+  ],
+  "related": [
+    "project-based-access",
+    "four-eyes-approval",
+    "audit-trail-data-governance"
+  ],
+  "vi": {
+    "slug": "co-cau-chi-nhanh-phong-ban-erp",
+    "title": "Cơ cấu tổ chức doanh nghiệp xây dựng trên ERP: chi nhánh và phòng ban",
+    "description": "Thiết lập cơ cấu tổ chức doanh nghiệp xây dựng trên ERP: phân biệt công ty, chi nhánh, phòng ban, dự án và gắn phạm vi dữ liệu để phân quyền, báo cáo không rối.",
+    "category": "Quản trị doanh nghiệp xây dựng",
+    "author": "Đội ngũ ConBase",
+    "body": [
+      {
+        "type": "p",
+        "text": "Cơ cấu tổ chức doanh nghiệp xây dựng thường được vẽ trên sơ đồ treo tường, nhưng khi đưa vào phần mềm quản lý thì nó trở thành thứ quyết định ai thấy dữ liệu nào, chứng từ nào được tổng hợp vào báo cáo nào và ai là người duyệt. Nhiều doanh nghiệp vội nhập danh sách phòng ban rồi chuyển sang dự toán, mua hàng; vài tháng sau mới phát hiện chỉ huy trưởng chi nhánh này xem được giá vốn của chi nhánh khác, hoặc báo cáo lãi lỗ theo chi nhánh không khớp với tổng công ty."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này không bàn về cách thiết kế bộ máy nhân sự. Nó tập trung vào câu hỏi hẹp hơn nhưng thực tế hơn: khi triển khai ERP, nên mô hình hóa công ty, chi nhánh, phòng ban và dự án như thế nào, gắn phạm vi dữ liệu ra sao, và cần chốt những quyết định nào trước khi cấu hình."
+      },
+      {
+        "type": "h2",
+        "text": "Bốn loại đơn vị, bốn câu hỏi khác nhau"
+      },
+      {
+        "type": "p",
+        "text": "Sai lầm phổ biến nhất là coi mọi ô trên sơ đồ tổ chức là cùng một loại. Trên ERP, mỗi loại đơn vị trả lời một câu hỏi riêng, và trộn lẫn chúng sẽ làm cả phân quyền lẫn báo cáo bị rối:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Công ty: ranh giới pháp nhân. Hợp đồng ký dưới tên ai, hóa đơn xuất từ mã số thuế nào, sổ sách thuộc về đâu. Một nhóm có công ty mẹ và công ty thành viên phải tách công ty ngay từ đầu.",
+          "Chi nhánh: đơn vị quản lý theo vùng hoặc theo mảng kinh doanh, thường “sở hữu” một nhóm dự án, kho và nhân sự. Chi nhánh là cấp gom số liệu phổ biến nhất trong báo cáo quản trị.",
+          "Phòng ban: đơn vị chức năng như dự toán, mua hàng, kỹ thuật, tài chính – kế toán. Phòng ban trả lời câu hỏi ai làm việc gì và ai duyệt, ít khi là nơi sở hữu chi phí công trình.",
+          "Dự án: đơn vị tạm thời, có hợp đồng, ngân sách, đội ngũ và vòng đời riêng. Hầu hết chi phí trực tiếp đều thuộc về một dự án cụ thể."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "org-tree",
+          "kind": "tree",
+          "title": "Cơ cấu tổ chức giả định của một nhà thầu",
+          "caption": "Công ty là ranh giới pháp nhân, chi nhánh gom dự án theo vùng, phòng ban là đơn vị chức năng; dự án là đơn vị tạm thời gắn với một chi nhánh.",
+          "alt": "Sơ đồ cây cơ cấu tổ chức doanh nghiệp xây dựng giả định: công ty mẹ gồm khối văn phòng với các phòng ban, chi nhánh miền Bắc và miền Nam quản lý dự án, và một công ty thành viên.",
+          "root": "Công ty (pháp nhân)",
+          "children": [
+            {
+              "label": "Khối văn phòng",
+              "children": [
+                "Phòng dự toán",
+                "Phòng mua hàng",
+                "Phòng tài chính – kế toán"
+              ]
+            },
+            {
+              "label": "Chi nhánh miền Bắc",
+              "children": [
+                "Phòng kỹ thuật chi nhánh",
+                "Dự án A",
+                "Dự án B"
+              ]
+            },
+            {
+              "label": "Chi nhánh miền Nam",
+              "children": [
+                "Dự án C",
+                "Kho tổng khu vực"
+              ]
+            },
+            {
+              "label": "Công ty thành viên",
+              "children": [
+                "Sổ sách, hợp đồng riêng"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Khi đã tách rõ bốn loại, nhiều câu hỏi tự có lời giải. Ví dụ: “Phòng mua hàng có sở hữu chi phí vật tư không?” – không, chi phí thuộc dự án; phòng mua hàng chỉ là đơn vị thực hiện và phê duyệt đơn hàng. “Chi nhánh có cần là pháp nhân riêng không?” – không nhất thiết; đó là quyết định pháp lý và thuế, cần tham khảo quy định hiện hành và tư vấn chuyên môn, còn ERP chỉ phản ánh lại quyết định đó."
+      },
+      {
+        "type": "h2",
+        "text": "Chọn cấp nào cho từng đơn vị"
+      },
+      {
+        "type": "p",
+        "text": "Trong thực tế, ranh giới không phải lúc nào cũng rõ. Một vài nguyên tắc giúp quyết định nhanh hơn:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "unit-types",
+          "kind": "matrix",
+          "title": "Bốn loại đơn vị và vai trò của chúng trên ERP",
+          "caption": "Mỗi loại đơn vị trả lời một câu hỏi khác nhau; nhầm lẫn giữa chúng là nguồn gốc của phân quyền rối và báo cáo cộng trùng.",
+          "alt": "Bảng so sánh cơ cấu tổ chức doanh nghiệp xây dựng trên ERP: công ty, chi nhánh, phòng ban và dự án khác nhau về pháp nhân, sở hữu dữ liệu, phạm vi phân quyền và thời gian tồn tại.",
+          "corner": "Đặc điểm",
+          "columns": [
+            "Công ty",
+            "Chi nhánh",
+            "Phòng ban",
+            "Dự án"
+          ],
+          "rows": [
+            {
+              "label": "Pháp nhân riêng",
+              "cells": [
+                "✓",
+                "—",
+                "—",
+                "—"
+              ]
+            },
+            {
+              "label": "Sở hữu dự án",
+              "cells": [
+                "✓",
+                "✓",
+                "—",
+                "—"
+              ]
+            },
+            {
+              "label": "Dùng làm phạm vi dữ liệu",
+              "cells": [
+                "✓",
+                "✓",
+                "Hạn chế",
+                "✓"
+              ]
+            },
+            {
+              "label": "Thời gian tồn tại",
+              "cells": [
+                "Lâu dài",
+                "Lâu dài",
+                "Lâu dài",
+                "Theo hợp đồng"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Khi nào là công ty, khi nào là chi nhánh"
+      },
+      {
+        "type": "p",
+        "text": "Nếu đơn vị có mã số thuế riêng, ký hợp đồng và xuất hóa đơn dưới tên mình, nó nên là một công ty trên hệ thống, kể cả khi trong nội bộ mọi người vẫn gọi là “chi nhánh”. Ngược lại, một văn phòng khu vực chỉ điều hành dự án dưới hợp đồng của công ty mẹ nên là chi nhánh. Cách đặt này giúp báo cáo theo pháp nhân và báo cáo quản trị theo vùng cùng tồn tại mà không phải nhập liệu hai lần."
+      },
+      {
+        "type": "h3",
+        "text": "Phòng ban: theo công ty hay theo từng chi nhánh"
+      },
+      {
+        "type": "p",
+        "text": "Có hai cách phổ biến. Cách thứ nhất: phòng ban chỉ ở văn phòng công ty, phục vụ toàn bộ chi nhánh – phù hợp với doanh nghiệp tập trung mua hàng và dự toán. Cách thứ hai: mỗi chi nhánh có phòng kỹ thuật, phòng kế toán riêng – phù hợp khi chi nhánh tự chủ cao. Đừng tạo phòng ban chỉ để “có cho đủ sơ đồ”; mỗi phòng ban trên hệ thống nên có người, có quy trình duyệt hoặc có quyền hạn cụ thể."
+      },
+      {
+        "type": "h3",
+        "text": "Ban chỉ huy công trường không phải phòng ban"
+      },
+      {
+        "type": "p",
+        "text": "Ban chỉ huy công trường gắn với một dự án và giải thể khi dự án kết thúc. Mô hình hóa ban chỉ huy như một phòng ban cố định sẽ khiến danh mục phình ra theo thời gian. Cách gọn hơn là dùng danh sách thành viên và vai trò của từng dự án: chỉ huy trưởng, kỹ sư giám sát, thủ kho công trường được gán vào dự án và tự động mất quyền khi được rút khỏi dự án."
+      },
+      {
+        "type": "h2",
+        "text": "Phạm vi dữ liệu: cơ cấu tổ chức quyết định ai thấy gì"
+      },
+      {
+        "type": "p",
+        "text": "Phân quyền trên ERP có hai trục: vai trò cho biết người dùng được làm thao tác gì, còn phạm vi dữ liệu cho biết họ được làm trên dữ liệu của đơn vị nào. Cơ cấu tổ chức chính là bộ khung để khai báo trục thứ hai. Ví dụ giả định: giám đốc chi nhánh miền Bắc có vai trò “Giám đốc chi nhánh” với phạm vi là chi nhánh miền Bắc; anh ấy duyệt được đơn hàng của dự án A và B, nhưng không thấy dự án C ở miền Nam. Kế toán trưởng công ty có phạm vi toàn công ty để lập báo cáo hợp nhất quản trị."
+      },
+      {
+        "type": "p",
+        "text": "Nếu cơ cấu được nhập sai – dự án C bị gắn nhầm vào chi nhánh miền Bắc – thì phân quyền dù thiết kế kỹ đến đâu cũng cho kết quả sai. Vì vậy việc gắn dự án, kho và nhân sự vào đúng đơn vị cần được kiểm tra chéo trước khi mở hệ thống cho người dùng."
+      },
+      {
+        "type": "quote",
+        "text": "Phân quyền đúng bắt đầu từ việc mỗi dự án, mỗi kho và mỗi người dùng được gắn vào đúng một đơn vị."
+      },
+      {
+        "type": "h2",
+        "text": "Những quyết định cần chốt trước khi cấu hình"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Danh sách pháp nhân và quan hệ giữa chúng; công ty nào ký hợp đồng với chủ đầu tư cho từng loại dự án.",
+          "Quy tắc mã hóa đơn vị: mã ngắn, ổn định, không chứa tên người hay năm, để báo cáo và tích hợp không bị gãy khi đổi tên.",
+          "Mỗi dự án thuộc chi nhánh nào; dự án liên danh hoặc chuyển giao giữa chi nhánh được xử lý ra sao.",
+          "Kho tổng, kho khu vực, kho công trường thuộc đơn vị nào và ai được xuất – nhập.",
+          "Cấp duyệt theo đơn vị: đơn hàng, hợp đồng thầu phụ, lệnh chi do chi nhánh duyệt đến ngưỡng nào, vượt ngưỡng chuyển lên công ty.",
+          "Quy tắc ủy quyền khi người duyệt đi công tác, nghỉ phép hoặc nghỉ việc."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Khi cơ cấu thay đổi: sáp nhập, tách, điều chuyển"
+      },
+      {
+        "type": "p",
+        "text": "Doanh nghiệp xây dựng thay đổi cơ cấu khá thường xuyên: mở chi nhánh mới để theo một chủ đầu tư lớn, gộp hai chi nhánh khi thị trường chững lại, điều chuyển chỉ huy trưởng giữa các vùng. Một vài nguyên tắc giúp lịch sử dữ liệu không bị phá vỡ:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Ngừng sử dụng đơn vị cũ thay vì xóa, để chứng từ quá khứ vẫn chỉ đúng nơi phát sinh.",
+          "Chuyển dự án sang chi nhánh mới từ một ngày xác định và ghi rõ lý do; báo cáo các kỳ trước giữ nguyên số liệu đã chốt.",
+          "Khi điều chuyển nhân sự, rút quyền ở đơn vị cũ cùng lúc với cấp quyền ở đơn vị mới, tránh tình trạng một người giữ quyền ở cả hai nơi.",
+          "Mọi thay đổi cơ cấu và phân quyền cần được ghi vào nhật ký thay đổi để trả lời được câu hỏi ai đã sửa, sửa gì, khi nào."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Lỗi thường gặp"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Sao chép nguyên sơ đồ nhân sự vào hệ thống, kể cả những tổ, nhóm không có quy trình hay quyền hạn riêng.",
+          "Dùng phòng ban làm nơi tập hợp chi phí công trình, khiến lãi lỗ theo dự án bị méo.",
+          "Cấp phạm vi “toàn công ty” cho quá nhiều người cho nhanh, rồi không ai thu hồi.",
+          "Đặt tên đơn vị kiểu “Chi nhánh anh Hùng” hoặc kèm năm thành lập, phải đổi tên liên tục.",
+          "Không có người chịu trách nhiệm duy trì cơ cấu sau khi triển khai xong."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ thiết lập cơ cấu tổ chức như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP quản lý tập trung cây cơ cấu công ty – chi nhánh – phòng ban và hỗ trợ nhiều công ty, nhiều chi nhánh trên cùng một hệ thống. Phân quyền kết hợp vai trò với phạm vi dữ liệu và được kiểm tra phía máy chủ trên mỗi yêu cầu; mỗi dự án có danh sách thành viên và vai trò riêng. Quy trình phê duyệt được cấu hình bằng trình thiết kế luồng duyệt, có ngưỡng và ủy quyền; nhật ký thay đổi ghi lại các thao tác để tra cứu khi cần. Trong Report Studio, báo cáo có thể phân tích theo chiều dự án và chi nhánh."
+      },
+      {
+        "type": "p",
+        "text": "Lưu ý: phân tích báo cáo theo phòng ban chưa được xác nhận là chức năng có sẵn, và giao diện ERP hiện chỉ có tiếng Việt. ConBase không phải phần mềm kế toán được chứng nhận, nên việc tổ chức sổ sách theo pháp nhân vẫn cần phần mềm kế toán của doanh nghiệp. Nếu bạn muốn rà soát cơ cấu hiện tại trước khi triển khai, có thể đăng ký buổi tư vấn với đội ngũ ConBase."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Chi nhánh có bắt buộc là pháp nhân riêng trên ERP không?",
+        "a": "Không. Chi nhánh trên ERP là đơn vị quản lý; chỉ những đơn vị có mã số thuế, ký hợp đồng và xuất hóa đơn riêng mới nên khai báo là công ty. Quyết định về hình thức pháp lý cần tham khảo quy định hiện hành."
+      },
+      {
+        "q": "Ban chỉ huy công trường có nên tạo thành phòng ban?",
+        "a": "Thường là không. Ban chỉ huy gắn với một dự án nên quản lý bằng danh sách thành viên và vai trò của dự án sẽ gọn hơn và tự thu hồi quyền khi dự án kết thúc."
+      },
+      {
+        "q": "Khi gộp hai chi nhánh thì xử lý dữ liệu cũ thế nào?",
+        "a": "Nên ngừng sử dụng chi nhánh cũ thay vì xóa, chuyển các dự án đang chạy sang chi nhánh mới từ một ngày xác định và giữ nguyên số liệu các kỳ đã chốt."
+      },
+      {
+        "q": "Phạm vi dữ liệu khác vai trò thế nào?",
+        "a": "Vai trò quy định người dùng được làm thao tác gì, như lập hay duyệt đơn hàng. Phạm vi dữ liệu quy định họ được thao tác trên dữ liệu của công ty, chi nhánh hay dự án nào."
+      }
+    ],
+    "readingMinutes": 7
+  },
+  "en": {
+    "slug": "company-branch-department-structure",
+    "title": "Construction company organisation structure in ERP: branches, departments",
+    "description": "Model your construction company organisation structure in ERP: company, branch, department, project – and the data scope that keeps permissions clean.",
+    "category": "Construction business management",
+    "author": "ConBase team",
+    "body": [
+      {
+        "type": "p",
+        "text": "A construction company organisation structure usually lives on a wall chart, but once it goes into management software it decides who sees which data, which documents roll up into which report and who approves what. Many companies type in a list of departments and rush on to estimating and procurement; months later they discover that a site manager in one branch can see cost prices from another branch, or that branch profit reports do not reconcile with the group."
+      },
+      {
+        "type": "p",
+        "text": "This article is not about designing an HR hierarchy. It focuses on a narrower, more practical question: when implementing an ERP, how should you model companies, branches, departments and projects, how should data scope be attached, and which decisions must be settled before configuration starts."
+      },
+      {
+        "type": "h2",
+        "text": "Four unit types, four different questions"
+      },
+      {
+        "type": "p",
+        "text": "The most common mistake is treating every box on the org chart as the same kind of thing. In an ERP each unit type answers its own question, and mixing them up tangles both permissions and reporting:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Company: the legal boundary. In whose name contracts are signed, from which tax code invoices are issued, which books the transactions belong to. A group with a parent and subsidiaries must separate companies from day one.",
+          "Branch: a management unit by region or business line, usually “owning” a set of projects, warehouses and staff. The branch is the most common roll-up level in management reports.",
+          "Department: a functional unit such as estimating, procurement, engineering or finance and accounting. Departments answer who does what and who approves; they rarely own project costs.",
+          "Project: a temporary unit with its own contract, budget, team and life cycle. Almost all direct cost belongs to a specific project."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "org-tree",
+          "kind": "tree",
+          "title": "A hypothetical contractor organisation structure",
+          "caption": "The company is the legal boundary, branches group projects by region, departments are functional units; a project is a temporary unit owned by one branch.",
+          "alt": "Tree diagram of a hypothetical construction company organisation structure: a parent company with head-office departments, northern and southern branches running projects, and a subsidiary.",
+          "root": "Company (legal entity)",
+          "children": [
+            {
+              "label": "Head office",
+              "children": [
+                "Estimating department",
+                "Procurement department",
+                "Finance & accounting"
+              ]
+            },
+            {
+              "label": "Northern branch",
+              "children": [
+                "Branch technical dept.",
+                "Project A",
+                "Project B"
+              ]
+            },
+            {
+              "label": "Southern branch",
+              "children": [
+                "Project C",
+                "Regional central store"
+              ]
+            },
+            {
+              "label": "Subsidiary company",
+              "children": [
+                "Own books and contracts"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Once the four types are separated, many questions answer themselves. “Does the procurement department own material cost?” No – the cost belongs to the project; procurement only executes and approves orders. “Must a branch be a separate legal entity?” Not necessarily; that is a legal and tax decision that should be checked against current regulations and professional advice, and the ERP simply reflects it."
+      },
+      {
+        "type": "h2",
+        "text": "Choosing the right level for each unit"
+      },
+      {
+        "type": "p",
+        "text": "In practice the boundaries are not always obvious. A few principles help you decide faster:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "unit-types",
+          "kind": "matrix",
+          "title": "Four unit types and their role in the ERP",
+          "caption": "Each unit type answers a different question; mixing them up is the root cause of tangled permissions and double-counted reports.",
+          "alt": "Comparison table of a construction company organisation structure in an ERP: company, branch, department and project differ in legal status, data ownership, permission scope and lifetime.",
+          "corner": "Characteristic",
+          "columns": [
+            "Company",
+            "Branch",
+            "Department",
+            "Project"
+          ],
+          "rows": [
+            {
+              "label": "Separate legal entity",
+              "cells": [
+                "✓",
+                "—",
+                "—",
+                "—"
+              ]
+            },
+            {
+              "label": "Owns projects",
+              "cells": [
+                "✓",
+                "✓",
+                "—",
+                "—"
+              ]
+            },
+            {
+              "label": "Used as data scope",
+              "cells": [
+                "✓",
+                "✓",
+                "Limited",
+                "✓"
+              ]
+            },
+            {
+              "label": "Lifetime",
+              "cells": [
+                "Long-term",
+                "Long-term",
+                "Long-term",
+                "Contract-bound"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Company or branch?"
+      },
+      {
+        "type": "p",
+        "text": "If a unit has its own tax code, signs contracts and issues invoices in its own name, it should be a company in the system, even if people internally still call it a “branch”. Conversely, a regional office that only runs projects under the parent company’s contracts should be a branch. This lets reporting by legal entity and management reporting by region coexist without entering data twice."
+      },
+      {
+        "type": "h3",
+        "text": "Departments: company-wide or per branch?"
+      },
+      {
+        "type": "p",
+        "text": "There are two common patterns. In the first, departments exist only at head office and serve all branches – a good fit for companies that centralise procurement and estimating. In the second, each branch has its own engineering and accounting departments – a good fit when branches are highly autonomous. Do not create departments just to complete the chart; every department in the system should have people, an approval workflow or specific authority."
+      },
+      {
+        "type": "h3",
+        "text": "A site management team is not a department"
+      },
+      {
+        "type": "p",
+        "text": "The site management team belongs to one project and is dissolved when the project ends. Modelling it as a permanent department makes the catalogue grow endlessly. A cleaner approach is to use each project’s member list and roles: the site manager, supervising engineers and site storekeeper are assigned to the project and automatically lose access when they are removed from it."
+      },
+      {
+        "type": "h2",
+        "text": "Data scope: structure decides who sees what"
+      },
+      {
+        "type": "p",
+        "text": "ERP permissions have two axes: the role says which actions a user may perform, and the data scope says on which unit’s data they may perform them. The organisation structure is the framework for declaring the second axis. A hypothetical example: the northern branch director has the role “Branch director” with the northern branch as scope; he can approve orders for projects A and B but cannot see project C in the south. The chief accountant has company-wide scope to prepare consolidated management reports."
+      },
+      {
+        "type": "p",
+        "text": "If the structure is entered wrongly – project C attached to the northern branch by mistake – no permission design, however careful, will give the right result. That is why the assignment of projects, warehouses and people to units should be cross-checked before users are let into the system."
+      },
+      {
+        "type": "quote",
+        "text": "Correct permissions start with every project, every warehouse and every user being attached to exactly one unit."
+      },
+      {
+        "type": "h2",
+        "text": "Decisions to settle before configuration"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "The list of legal entities and how they relate; which company signs client contracts for each type of project.",
+          "A unit coding rule: short, stable codes with no personal names or years, so reports and integrations do not break when a unit is renamed.",
+          "Which branch each project belongs to, and how joint-venture projects or projects transferred between branches are handled.",
+          "Which unit owns the central store, regional stores and site stores, and who may receive and issue stock.",
+          "Approval levels by unit: up to what threshold a branch approves orders, subcontracts and payment orders, and when approval moves up to the company.",
+          "Delegation rules for when an approver travels, is on leave or leaves the company."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "When the structure changes: mergers, splits, transfers"
+      },
+      {
+        "type": "p",
+        "text": "Construction companies restructure fairly often: a new branch is opened to follow a major client, two branches merge when the market slows, a site manager moves between regions. A few principles keep the data history intact:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Deactivate old units instead of deleting them, so past documents still point to where they originated.",
+          "Move a project to a new branch from a defined date and record the reason; reports for earlier periods keep their closed figures.",
+          "When staff are transferred, revoke access in the old unit at the same time as granting it in the new one, so nobody keeps rights in both.",
+          "Record every change to structure and permissions in the audit log, so you can answer who changed what and when."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Common mistakes"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Copying the HR chart into the system wholesale, including teams that have no workflow or authority of their own.",
+          "Using departments as cost collectors for site costs, which distorts project profit and loss.",
+          "Granting company-wide scope to too many people “to save time” and never revoking it.",
+          "Naming units after a person or a founding year, forcing constant renaming.",
+          "Having nobody responsible for maintaining the structure after go-live."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports organisation structure"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP manages the company – branch – department tree centrally and supports multiple companies and branches in one system. Permissions combine roles with data scope and are checked on the server for every request; each project has its own member list and roles. Approval workflows are configured in a workflow designer with thresholds and delegation, and the audit log records actions for later review. In Report Studio, reports can be analysed by project and branch dimensions."
+      },
+      {
+        "type": "p",
+        "text": "Note that reporting by department has not been verified as an available capability, and the ERP user interface is currently in Vietnamese only. ConBase is not certified accounting software, so keeping statutory books per legal entity still requires the company’s accounting software. If you would like to review your current structure before an implementation, you can request a consultation with the ConBase team."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Does a branch have to be a separate legal entity in the ERP?",
+        "a": "No. A branch in the ERP is a management unit; only units with their own tax code, contracts and invoices should be set up as companies. Decisions on legal form should be checked against current regulations."
+      },
+      {
+        "q": "Should the site management team be a department?",
+        "a": "Usually not. The site team belongs to one project, so managing it through the project’s member list and roles is cleaner and revokes access automatically when the project ends."
+      },
+      {
+        "q": "How should old data be handled when two branches merge?",
+        "a": "Deactivate the old branch rather than deleting it, move running projects to the new branch from a defined date, and leave closed periods unchanged."
+      },
+      {
+        "q": "How is data scope different from a role?",
+        "a": "A role defines which actions a user may perform, such as creating or approving orders. Data scope defines on which company, branch or project data they may perform them."
+      }
+    ],
+    "readingMinutes": 5
+  }
+}

@@ -9,9 +9,9 @@ Bằng chứng: `docs/test-evidence/e2e-results.json`, `docs/test-evidence/light
 | Hạng mục | Công cụ | Kết quả |
 |---|---|---|
 | Kiểm tra kiểu TypeScript (strict) | `tsc -b` | PASS – 0 lỗi |
-| Build + prerender | `npm run build` | PASS – 165 trang HTML, sitemap 160 URL; kiểm tra 53 bài viết: 0 lỗi |
+| Build + prerender | `npm run build` | PASS – 265 trang HTML, sitemap 260 URL; kiểm tra 103 bài viết: 0 lỗi |
 | Lead API – tích hợp trên SQL Server thật | xUnit + WebApplicationFactory (`dotnet test`) | **PASS 29/29** |
-| End-to-end website + API + CSDL | `node e2e/run-all.mjs` (Playwright, Chromium) | **PASS 213/213** |
+| End-to-end website + API + CSDL | `node e2e/run-all.mjs` (Playwright, Chromium) | **PASS 313/313** |
 | Trợ năng | axe-core 4.10 (WCAG 2.0/2.1 A + AA), 10 trang | PASS – 0 vi phạm serious/critical |
 | Hiệu năng / SEO / Best practices | Lighthouse 12, mobile, throttling mô phỏng | Performance 88–95, Accessibility 100, Best Practices 100, SEO 100 |
 | Trình duyệt Chrome | Chromium (Playwright) | PASS (toàn bộ bộ E2E) |
@@ -42,26 +42,27 @@ Chạy trên CSDL SQL Server thật `ConbaseWeb_Test` (migration chạy khi kh�
 | Rate limit | Giới hạn 3 → request thứ 4, 5 nhận 429 | PASS |
 | Mật khẩu | Băm có salt, xác minh đúng/sai, chính sách độ mạnh (3 trường hợp) | PASS ×4 |
 
-## 2. End-to-end (Playwright, 213 kiểm tra)
+## 2. End-to-end (Playwright, 313 kiểm tra)
 
 Chạy trên bản build production (`scripts/serve.mjs` – clean URL, header bảo mật, gzip, proxy `/api`) + Lead API + SQL Server.
 
 | Bộ | Số kiểm tra | Nội dung | Kết quả |
 |---|---|---|---|
-| pages | 164 | 163 URL (sitemap + `/` + 2 trang cảm ơn): HTTP 200, đúng 1 `<h1>`, title, description, `lang`, canonical, hreflang vi/en/x-default, OG/Twitter, JSON-LD hợp lệ, không lỗi console, mọi ảnh có `alt`, **không lẫn ngôn ngữ** (không có nhãn giao diện tiếng Việt trên trang EN và ngược lại); URL không tồn tại → 404 + noindex | PASS |
-| links | 1 | 206 link nội bộ duy nhất → tất cả 200 (không link gãy) | PASS |
-| images | 2 | Tất cả ảnh sản phẩm khai báo trong `shots.ts` + bản 800px tồn tại, `image/webp`; 212 ảnh minh họa bài viết (+ bản 880px) tồn tại, `image/webp` | PASS |
+| pages | 264 | 263 URL (sitemap + `/` + 2 trang cảm ơn): HTTP 200, đúng 1 `<h1>`, title, description, `lang`, canonical, hreflang vi/en/x-default, OG/Twitter, JSON-LD hợp lệ, không lỗi console, mọi ảnh có `alt`, **không lẫn ngôn ngữ** (không có nhãn giao diện tiếng Việt trên trang EN và ngược lại); URL không tồn tại → 404 + noindex | PASS |
+| links | 1 | Mọi link nội bộ duy nhất → tất cả 200 (không link gãy) | PASS |
+| images | 2 | Tất cả ảnh sản phẩm khai báo trong `shots.ts` + bản 800px tồn tại, `image/webp`; 412 ảnh minh họa bài viết (+ bản 880px) tồn tại, `image/webp` | PASS |
 | i18n | 6 | Chuyển VI ⇄ EN giữ đúng trang tương đương (trang chủ, giải pháp, ngành, bài viết, form, giới thiệu) và đổi `lang` | PASS |
 | form | 7 | Gửi rỗng → 7 trường báo lỗi; email/điện thoại sai bị chặn; gửi form tư vấn VI → trang cảm ơn hiển thị mã lead; CTA trang giải pháp chọn sẵn phân hệ; đặt lịch demo EN; lead lưu đủ UTM/landing/consent (xem trong trang quản trị); đổi trạng thái + ghi lịch sử liên hệ trong trang quản trị | PASS |
-| security | 7 | Danh sách lead không đăng nhập → 401; `/admin` noindex; header CSP/XFO/nosniff/Referrer-Policy; không có chuỗi kết nối / mật khẩu trong 224 file build; API từ chối payload thiếu; từ chối POST dạng form; thao tác quản trị không phiên/CSRF → 403 | PASS |
+| security | 7 | Danh sách lead không đăng nhập → 401; `/admin` noindex; header CSP/XFO/nosniff/Referrer-Policy; không có chuỗi kết nối / mật khẩu trong 374 file build; API từ chối payload thiếu; từ chối POST dạng form; thao tác quản trị không phiên/CSRF → 403 | PASS |
 | responsive | 9 | 360, 390, 768, 1024, 1440, 1920 px × 6 trang: không tràn ngang; menu di động điều hướng được; thanh CTA cố định trên di động hiển thị | PASS |
 | a11y | 12 | axe WCAG 2.1 AA trên 10 trang VI/EN: 0 vi phạm serious/critical; phím Tab đầu tiên vào "Bỏ qua, tới nội dung chính"; lightbox ảnh mở và đóng bằng Escape | PASS |
-| performance | 3 | Đo LCP/FCP/CLS trong trình duyệt với mạng ~1,6 Mbps + CPU chậm 4×: trang chủ LCP 404 ms, giải pháp 360 ms, bài viết 896 ms; CLS = 0 | PASS |
-| seo | 2 | robots.txt chặn /admin, /api, trang cảm ơn và trỏ sitemap; sitemap 160 URL kèm hreflang | PASS |
+| performance | 3 | Đo LCP/FCP/CLS trong trình duyệt với mạng ~1,6 Mbps + CPU chậm 4×: trang chủ LCP 420 ms, giải pháp 388 ms, bài viết 940 ms; CLS = 0 | PASS |
+| seo | 2 | robots.txt chặn /admin, /api, trang cảm ơn và trỏ sitemap; sitemap 260 URL kèm hreflang | PASS |
 
 Kiểm tra bổ sung khi thêm 50 bài viết: điều hướng trong ứng dụng tới bài viết (thân bài tải theo chunk) và mở trực tiếp URL bài viết
 (hydrate sau khi tải thân bài) – nội dung + FAQ hiển thị, không lỗi/cảnh báo console. API `GET /api/articles` có 4 kiểm thử xUnit
 (chỉ trả bài đã xuất bản, lọc danh mục, giới hạn pageSize, chỉ đọc). Script SQL chạy 2 lần trên CSDL dev → 106 dòng, lần 2 không ghi lại dòng nào.
+Đợt 2 (thêm 50 bài, 12/2026): script SQL áp dụng 2 lần trên CSDL dev → 206 dòng, tất cả đã xuất bản; `GET /api/articles/vi/<slug>` trả bài mới kèm đường dẫn ảnh minh họa.
 
 Lỗi đã phát hiện và sửa trong quá trình kiểm thử (test chạy lại sau khi sửa):
 - Sau khi migration chạy, mức cô lập SERIALIZABLE của migrator “rò” sang kết nối trong pool → worker gửi email lỗi `READPAST` (SQL 650).

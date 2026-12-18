@@ -1,0 +1,493 @@
+{
+  "key": "eac-forecast-methods",
+  "published": "2026-12-18",
+  "cover": "costControl",
+  "modules": [
+    "cost"
+  ],
+  "related": [
+    "earned-value-management",
+    "commitment-cost",
+    "monthly-cost-report"
+  ],
+  "vi": {
+    "slug": "du-bao-chi-phi-hoan-thanh-eac",
+    "title": "Dự báo chi phí hoàn thành (EAC): 5 phương pháp và khi nào dùng",
+    "description": "Dự báo chi phí hoàn thành (EAC) theo ngân sách còn lại, CPI, cam kết, khối lượng còn lại hay đánh giá thủ công: giả định, ví dụ và cách chọn cho từng hạng mục.",
+    "category": "Quản lý chi phí",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "Dự báo chi phí hoàn thành (EAC – Estimate at Completion) là con số trả lời câu hỏi quan trọng nhất của giám đốc dự án: khi làm xong, công trình này sẽ tốn bao nhiêu? Ngân sách cho biết dự định chi bao nhiêu, chi phí thực tế cho biết đã chi bao nhiêu, nhưng chỉ EAC cho biết sẽ kết thúc ở đâu – và còn kịp xoay xở hay không."
+      },
+      {
+        "type": "p",
+        "text": "Khó khăn là không có một công thức EAC đúng cho mọi trường hợp. Mỗi phương pháp dựa trên một giả định khác nhau về tương lai, và cùng một dữ liệu có thể cho ra những dự báo chênh nhau hàng trăm triệu đồng. Bài viết này trình bày năm phương pháp phổ biến, giả định đằng sau từng cách, và khi nào nên dùng cách nào. Nếu bạn cần ôn lại PV, EV, AC, CPI, hãy xem bài về earned value trước."
+      },
+      {
+        "type": "h2",
+        "text": "EAC gồm hai phần: đã chi và còn phải chi"
+      },
+      {
+        "type": "p",
+        "text": "Mọi phương pháp đều có chung cấu trúc: EAC bằng chi phí thực tế đến nay (AC) cộng chi phí ước tính để hoàn thành phần còn lại (ETC). Phần AC lấy từ sổ chi phí, không phải bàn cãi – miễn là sổ đã ghi đủ, đúng kỳ. Toàn bộ sự khác biệt giữa các phương pháp nằm ở cách ước tính ETC."
+      },
+      {
+        "type": "p",
+        "text": "Ví dụ giả định dùng xuyên suốt bài: hạng mục kết cấu có ngân sách hoàn thành (BAC) 10 tỷ đồng. Đến cuối tháng 6, giá trị thu được (EV) theo khối lượng đã xác nhận là 6 tỷ, chi phí thực tế (AC) là 6,6 tỷ, nên chỉ số hiệu quả chi phí CPI = 6 / 6,6 ≈ 0,91. Các hợp đồng, đơn hàng đã ký nhưng chưa thực hiện (cam kết còn mở) là 3,2 tỷ."
+      },
+      {
+        "type": "h2",
+        "text": "Năm phương pháp dự báo chi phí hoàn thành"
+      },
+      {
+        "type": "h3",
+        "text": "1. Theo ngân sách còn lại"
+      },
+      {
+        "type": "p",
+        "text": "EAC = AC + (BAC − EV). Phần việc còn lại được giả định sẽ tốn đúng như ngân sách, phần vượt đã xảy ra là chuyện một lần. Trong ví dụ: 6,6 + (10 − 6) = 10,6 tỷ. Cách này phù hợp khi nguyên nhân vượt chi đã rõ và không lặp lại, ví dụ một lần xử lý nền đất yếu ngoài dự kiến. Dùng nó khi nguyên nhân còn đó là tự trấn an."
+      },
+      {
+        "type": "h3",
+        "text": "2. Theo chỉ số CPI"
+      },
+      {
+        "type": "p",
+        "text": "EAC = BAC / CPI. Giả định hiệu quả chi phí đến nay sẽ tiếp tục đến hết. Trong ví dụ: 10 / 0,91 ≈ 11,0 tỷ. Phương pháp này phù hợp khi vượt chi có tính hệ thống – năng suất tổ đội thấp, giá vật tư tăng kéo dài – và khi EV được đo bằng khối lượng đã xác nhận, đủ tin cậy. Nếu EV chỉ là phần trăm ước lượng cảm tính, CPI và EAC theo CPI đều không đáng tin."
+      },
+      {
+        "type": "h3",
+        "text": "3. Theo cam kết"
+      },
+      {
+        "type": "p",
+        "text": "EAC = AC + cam kết còn mở + ước tính cho phần chưa cam kết. Thay vì suy ra từ chỉ số, phương pháp này dựa trên những gì đã ký: đơn hàng, hợp đồng thầu phụ còn phải thực hiện. Trong ví dụ, nếu phần việc chưa ký hợp đồng ước tính thêm 1 tỷ: 6,6 + 3,2 + 1,0 = 10,8 tỷ. Cách này rất hợp với giai đoạn giữa và cuối dự án, khi phần lớn chi phí đã được khóa bằng hợp đồng, với điều kiện cam kết được ghi nhận đầy đủ ngay khi ký."
+      },
+      {
+        "type": "h3",
+        "text": "4. Theo khối lượng còn lại"
+      },
+      {
+        "type": "p",
+        "text": "ETC = khối lượng còn lại × đơn giá dự kiến hiện tại, tính cho từng công việc rồi cộng lại. Đây là cách “lập lại dự toán cho phần còn lại”, tốn công nhất nhưng sát thực tế nhất khi đơn giá đã thay đổi đáng kể so với lúc lập ngân sách. Giả sử tính lại cho ra ETC 4,5 tỷ: EAC = 6,6 + 4,5 = 11,1 tỷ."
+      },
+      {
+        "type": "h3",
+        "text": "5. Đánh giá thủ công có lý do"
+      },
+      {
+        "type": "p",
+        "text": "Người phụ trách hạng mục nhập trực tiếp ETC dựa trên hiểu biết hiện trường: một phát sinh sắp được duyệt, một thầu phụ sắp phải thay, một đợt tăng giá đã báo trước. Cách này linh hoạt nhưng dễ bị lạc quan, nên luôn phải kèm lý do bằng văn bản và được người khác xem xét."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "eac-methods-example",
+          "kind": "bars",
+          "title": "Cùng một hạng mục, bốn con số EAC khác nhau",
+          "caption": "Từ cùng một dữ liệu, EAC dao động từ 10,6 đến 11,1 tỷ – chọn phương pháp là chọn giả định về phần việc còn lại.",
+          "alt": "Biểu đồ cột ví dụ giả định dự báo chi phí hoàn thành: ngân sách 10 tỷ; EAC theo ngân sách còn lại 10,6 tỷ, theo cam kết 10,8 tỷ, theo CPI 11,0 tỷ, theo khối lượng còn lại 11,1 tỷ.",
+          "note": "Ví dụ giả định",
+          "unit": "tỷ đ",
+          "items": [
+            {
+              "label": "Ngân sách (BAC)",
+              "value": 10,
+              "tone": "muted"
+            },
+            {
+              "label": "Theo ngân sách còn lại",
+              "value": 10.6
+            },
+            {
+              "label": "Theo cam kết",
+              "value": 10.8
+            },
+            {
+              "label": "Theo CPI",
+              "value": 11
+            },
+            {
+              "label": "Theo khối lượng còn lại",
+              "value": 11.1,
+              "tone": "accent"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Chọn phương pháp nào cho hạng mục nào"
+      },
+      {
+        "type": "p",
+        "text": "Không cần dùng một phương pháp cho cả dự án. Thực tế tốt là chọn theo đặc điểm và giai đoạn của từng hạng mục, ghi rõ phương pháp đã chọn bên cạnh con số để người đọc báo cáo hiểu nó dựa trên giả định gì."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "method-guide",
+          "kind": "matrix",
+          "title": "Giả định và tình huống phù hợp của từng phương pháp EAC",
+          "caption": "Mỗi phương pháp EAC là một giả định về tương lai; ghi phương pháp cạnh con số để người đọc báo cáo biết nên tin đến đâu.",
+          "alt": "Bảng so sánh các phương pháp dự báo chi phí hoàn thành EAC: ngân sách còn lại, CPI, cam kết, khối lượng còn lại và đánh giá thủ công, với giả định và tình huống phù hợp.",
+          "corner": "Phương pháp",
+          "columns": [
+            "Giả định",
+            "Phù hợp khi"
+          ],
+          "rows": [
+            {
+              "label": "Ngân sách còn lại",
+              "cells": [
+                "Vượt chi chỉ một lần",
+                "Nguyên nhân đã xử lý xong"
+              ]
+            },
+            {
+              "label": "Theo CPI",
+              "cells": [
+                "Hiệu quả cũ tiếp diễn",
+                "Vượt chi có tính hệ thống"
+              ]
+            },
+            {
+              "label": "Theo cam kết",
+              "cells": [
+                "Hợp đồng đã khóa chi phí",
+                "Giữa và cuối dự án"
+              ]
+            },
+            {
+              "label": "Khối lượng còn lại",
+              "cells": [
+                "Đơn giá hiện tại đúng",
+                "Giá đã đổi nhiều"
+              ]
+            },
+            {
+              "label": "Đánh giá thủ công",
+              "cells": [
+                "Người phụ trách hiểu rõ",
+                "Có sự kiện sắp xảy ra"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Đầu dự án, ít dữ liệu: dùng ngân sách còn lại hoặc khối lượng còn lại; CPI lúc này chưa ổn định.",
+          "Hạng mục vật tư chiếm tỷ trọng lớn, giá biến động: khối lượng còn lại với giá mới nhất.",
+          "Hạng mục giao thầu phụ trọn gói: theo cam kết, cộng dự phòng cho phát sinh đang đàm phán.",
+          "Hạng mục nhân công tự làm có năng suất kém kéo dài: theo CPI.",
+          "Mọi hạng mục: cho phép điều chỉnh thủ công nhưng bắt buộc ghi lý do."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "Một con số EAC không kèm phương pháp và giả định chỉ là một ý kiến được trình bày đẹp."
+      },
+      {
+        "type": "h2",
+        "text": "Quy trình dự báo hằng tháng"
+      },
+      {
+        "type": "p",
+        "text": "EAC chỉ có ích khi được cập nhật đều đặn và so sánh giữa các kỳ. Một quy trình gọn cho nhà thầu vừa và nhỏ:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Chốt chi phí thực tế và cam kết của tháng, bảo đảm chứng từ đã ghi đủ và đúng hạng mục.",
+          "Cập nhật khối lượng đã xác nhận để tính EV.",
+          "Người phụ trách từng hạng mục chọn phương pháp, cập nhật ETC và ghi lý do nếu thay đổi lớn.",
+          "Giám đốc dự án xem xét các hạng mục có EAC tăng so với kỳ trước, hỏi nguyên nhân và hành động.",
+          "Lưu ảnh chụp dự báo theo kỳ để theo dõi xu hướng – EAC tăng dần qua từng tháng là tín hiệu quan trọng hơn bất kỳ con số đơn lẻ nào."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Những bẫy thường gặp"
+      },
+      {
+        "type": "p",
+        "text": "Bẫy lớn nhất là chi phí thực tế ghi trễ: hóa đơn về chậm hai tháng làm AC thấp, CPI đẹp và mọi phương pháp đều cho EAC thấp hơn thực tế. Bẫy thứ hai là cộng trùng cam kết với chi phí thực tế khi một phần đơn hàng đã nhận hàng. Bẫy thứ ba là dự báo chỉ ở cấp tổng dự án, nơi các hạng mục lãi che lấp hạng mục lỗ. Cuối cùng, khi tiến độ trễ, chi phí gián tiếp theo thời gian – lán trại, quản lý công trường, thuê máy theo tháng – thường bị bỏ quên trong ETC."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ dự báo chi phí hoàn thành như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trong ConBase Construction ERP, sổ chi phí dự án tách các giai đoạn ngân sách, cam kết, thực tế, dự báo và đã thanh toán, theo ma trận WBS × mã chi phí. Phần kiểm soát chi phí hỗ trợ các phương pháp EAC theo cam kết, theo ngân sách còn lại và theo CPI; dự báo có thể nhập thủ công hoặc tính theo khối lượng còn lại. Hệ thống còn có kịch bản trễ tiến độ để ước tính tác động chi phí – kết quả là ước tính, không phải con số chắc chắn."
+      },
+      {
+        "type": "p",
+        "text": "Báo cáo lợi nhuận dự án tách riêng số thực tế, kế hoạch và dự báo; các chỉ số EV, CPI, SPI chỉ được hiển thị khi dữ liệu đủ tin cậy. Việc chọn phương pháp và chấp nhận dự báo vẫn là quyết định của con người. Bạn có thể đăng ký buổi demo để xem các phương pháp này trên dữ liệu mẫu."
+      }
+    ],
+    "faq": [
+      {
+        "q": "EAC là gì?",
+        "a": "EAC (Estimate at Completion) là dự báo tổng chi phí khi hoàn thành hạng mục hoặc dự án, bằng chi phí thực tế đến nay cộng chi phí ước tính cho phần còn lại."
+      },
+      {
+        "q": "Nên dùng phương pháp EAC nào?",
+        "a": "Tùy giả định phù hợp với hạng mục: ngân sách còn lại khi vượt chi là một lần, CPI khi vượt chi có tính hệ thống, cam kết khi chi phí đã được khóa bằng hợp đồng, khối lượng còn lại khi đơn giá đã thay đổi nhiều."
+      },
+      {
+        "q": "Vì sao EAC theo CPI có thể sai?",
+        "a": "Vì CPI phụ thuộc vào EV. Nếu tiến độ được ước lượng cảm tính thay vì đo bằng khối lượng đã xác nhận, hoặc chi phí thực tế ghi trễ, CPI sẽ sai và EAC sai theo."
+      },
+      {
+        "q": "Bao lâu nên cập nhật dự báo chi phí hoàn thành một lần?",
+        "a": "Ít nhất hằng tháng, cùng kỳ chốt chi phí. Quan trọng là lưu lại dự báo từng kỳ để thấy xu hướng tăng giảm."
+      }
+    ]
+  },
+  "en": {
+    "slug": "estimate-at-completion-methods",
+    "title": "Estimate at completion (EAC): 5 forecasting methods and when to use them",
+    "description": "Estimate at completion by remaining budget, CPI, commitments, remaining quantities or manual judgement: the assumptions, a worked example and how to choose.",
+    "category": "Cost management",
+    "author": "ConBase team",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Estimate at completion (EAC) answers the project manager’s most important question: when the work is finished, what will this project have cost? The budget says what we intended to spend and actual cost says what we have spent, but only the EAC says where we will end up – and whether there is still time to act."
+      },
+      {
+        "type": "p",
+        "text": "The difficulty is that no single EAC formula is right for every situation. Each method rests on a different assumption about the future, and the same data can produce forecasts hundreds of millions of dong apart. This article presents five common methods, the assumption behind each, and when to use which. If you need a refresher on PV, EV, AC and CPI, read the earned value article first."
+      },
+      {
+        "type": "h2",
+        "text": "EAC has two parts: spent and still to spend"
+      },
+      {
+        "type": "p",
+        "text": "Every method shares the same structure: EAC equals actual cost to date (AC) plus the estimate to complete the remaining work (ETC). AC comes from the cost ledger and is not up for debate – as long as the ledger is complete and posted to the right period. All the difference between methods lies in how ETC is estimated."
+      },
+      {
+        "type": "p",
+        "text": "A hypothetical example used throughout: the structural section has a budget at completion (BAC) of 10 billion VND. At the end of month 6, earned value (EV) based on verified quantities is 6 billion and actual cost (AC) is 6.6 billion, so the cost performance index CPI = 6 / 6.6 ≈ 0.91. Contracts and orders signed but not yet delivered (open commitments) total 3.2 billion."
+      },
+      {
+        "type": "h2",
+        "text": "Five methods for forecasting cost at completion"
+      },
+      {
+        "type": "h3",
+        "text": "1. Remaining budget"
+      },
+      {
+        "type": "p",
+        "text": "EAC = AC + (BAC − EV). The remaining work is assumed to cost exactly what was budgeted; the overrun so far is a one-off. In the example: 6.6 + (10 − 6) = 10.6 billion. It suits situations where the cause of the overrun is known and will not recur, such as a one-time treatment of unexpected soft ground. Using it while the cause persists is wishful thinking."
+      },
+      {
+        "type": "h3",
+        "text": "2. CPI-based"
+      },
+      {
+        "type": "p",
+        "text": "EAC = BAC / CPI. Cost efficiency to date is assumed to continue to the end. In the example: 10 / 0.91 ≈ 11.0 billion. It suits systematic overruns – low crew productivity, prolonged material price increases – and only when EV is measured from verified quantities. If EV is just a guessed percentage, neither CPI nor the CPI-based EAC can be trusted."
+      },
+      {
+        "type": "h3",
+        "text": "3. Commitment-based"
+      },
+      {
+        "type": "p",
+        "text": "EAC = AC + open commitments + an estimate for uncommitted work. Instead of inferring from an index, this method relies on what has been signed: orders and subcontracts still to be delivered. In the example, if work not yet contracted is estimated at another 1 billion: 6.6 + 3.2 + 1.0 = 10.8 billion. It works well in the middle and late stages of a project, when most cost is locked in by contracts – provided commitments are recorded completely at signing."
+      },
+      {
+        "type": "h3",
+        "text": "4. Remaining quantities"
+      },
+      {
+        "type": "p",
+        "text": "ETC = remaining quantity × current expected unit cost, calculated per work item and added up. This is “re-estimating the remaining work”: the most effort, but the closest to reality when unit costs have moved significantly since the budget. Suppose the re-estimate gives an ETC of 4.5 billion: EAC = 6.6 + 4.5 = 11.1 billion."
+      },
+      {
+        "type": "h3",
+        "text": "5. Manual judgement with reasons"
+      },
+      {
+        "type": "p",
+        "text": "The section owner enters ETC directly, based on site knowledge: a variation about to be approved, a subcontractor about to be replaced, an announced price increase. It is flexible but prone to optimism, so it must always come with a written reason and be reviewed by someone else."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "eac-methods-example",
+          "kind": "bars",
+          "title": "One section, four different EAC figures",
+          "caption": "From the same data, EAC ranges from 10.6 to 11.1 billion – choosing a method means choosing an assumption about the remaining work.",
+          "alt": "Hypothetical bar chart of estimate at completion: budget 10 billion; EAC by remaining budget 10.6 billion, by commitments 10.8 billion, by CPI 11.0 billion, by remaining quantities 11.1 billion.",
+          "note": "Hypothetical example",
+          "unit": "billion VND",
+          "items": [
+            {
+              "label": "Budget (BAC)",
+              "value": 10,
+              "tone": "muted"
+            },
+            {
+              "label": "Remaining budget",
+              "value": 10.6
+            },
+            {
+              "label": "Commitment-based",
+              "value": 10.8
+            },
+            {
+              "label": "CPI-based",
+              "value": 11
+            },
+            {
+              "label": "Remaining quantities",
+              "value": 11.1,
+              "tone": "accent"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Which method for which section"
+      },
+      {
+        "type": "p",
+        "text": "There is no need to use one method for the whole project. Good practice is to choose by the nature and stage of each section and to show the chosen method next to the figure, so readers of the report know which assumption it rests on."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "method-guide",
+          "kind": "matrix",
+          "title": "Assumptions and best fit for each EAC method",
+          "caption": "Each EAC method is an assumption about the future; show the method next to the figure so readers know how far to trust it.",
+          "alt": "Table comparing estimate at completion methods: remaining budget, CPI, commitments, remaining quantities and manual judgement, with each method’s assumption and when it fits best.",
+          "corner": "Method",
+          "columns": [
+            "Assumption",
+            "Best when"
+          ],
+          "rows": [
+            {
+              "label": "Remaining budget",
+              "cells": [
+                "Overrun is a one-off",
+                "Cause already resolved"
+              ]
+            },
+            {
+              "label": "CPI-based",
+              "cells": [
+                "Past efficiency continues",
+                "Overrun is systematic"
+              ]
+            },
+            {
+              "label": "Commitment-based",
+              "cells": [
+                "Contracts lock in cost",
+                "Mid to late project"
+              ]
+            },
+            {
+              "label": "Remaining quantities",
+              "cells": [
+                "Current unit costs hold",
+                "Prices have moved a lot"
+              ]
+            },
+            {
+              "label": "Manual judgement",
+              "cells": [
+                "Owner knows the section",
+                "A known event is coming"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Early in the project, little data: use remaining budget or remaining quantities; CPI is not yet stable.",
+          "Material-heavy sections with volatile prices: remaining quantities at the latest prices.",
+          "Sections let to subcontractors on a lump sum: commitment-based, plus a contingency for variations under negotiation.",
+          "Self-performed labour sections with persistently low productivity: CPI-based.",
+          "All sections: allow manual adjustment, but require a reason."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "An EAC figure without its method and assumptions is just an opinion presented nicely."
+      },
+      {
+        "type": "h2",
+        "text": "A monthly forecasting routine"
+      },
+      {
+        "type": "p",
+        "text": "An EAC is only useful when it is updated regularly and compared between periods. A lean routine for small and mid-sized contractors:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Close the month’s actual costs and commitments, making sure documents are complete and posted to the right section.",
+          "Update verified quantities to calculate EV.",
+          "Each section owner chooses a method, updates ETC and records a reason for large changes.",
+          "The project manager reviews sections whose EAC rose since last period, asks why and agrees actions.",
+          "Keep a snapshot of each period’s forecast to follow the trend – an EAC creeping up month after month is a more important signal than any single figure."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Common pitfalls"
+      },
+      {
+        "type": "p",
+        "text": "The biggest pitfall is late actual costs: invoices arriving two months late keep AC low, CPI looks good and every method gives an EAC below reality. The second is double-counting commitments and actual cost when part of an order has been received. The third is forecasting only at total project level, where profitable sections hide losing ones. Finally, when the schedule slips, time-related indirect costs – site facilities, site management, monthly plant hire – are often left out of the ETC."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports estimate at completion"
+      },
+      {
+        "type": "p",
+        "text": "In ConBase Construction ERP, the project cost ledger separates budget, committed, incurred, forecast and settled stages on a WBS × cost code matrix. Cost control supports EAC methods based on commitments, remaining budget and CPI; forecasts can be entered manually or calculated from remaining quantities. There is also a delay scenario to estimate the cost impact of a schedule slip – its result is an estimate, not a certainty."
+      },
+      {
+        "type": "p",
+        "text": "The project profitability report keeps actual, plan and forecast figures separate; EV, CPI and SPI are shown only when the data is reliable enough. Choosing a method and accepting a forecast remain human decisions. You can request a demo to see these methods on sample data."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is EAC?",
+        "a": "EAC (estimate at completion) is the forecast total cost of a section or project when finished: actual cost to date plus the estimated cost of the remaining work."
+      },
+      {
+        "q": "Which EAC method should I use?",
+        "a": "It depends on which assumption fits the section: remaining budget for one-off overruns, CPI for systematic overruns, commitments when cost is locked in by contracts, remaining quantities when unit costs have changed a lot."
+      },
+      {
+        "q": "Why can a CPI-based EAC be wrong?",
+        "a": "Because CPI depends on EV. If progress is guessed rather than measured from verified quantities, or actual costs are posted late, CPI is wrong and so is the EAC."
+      },
+      {
+        "q": "How often should the estimate at completion be updated?",
+        "a": "At least monthly, at the cost close. What matters is keeping each period’s forecast so you can see the trend."
+      }
+    ]
+  }
+}

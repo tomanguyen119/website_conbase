@@ -1,0 +1,386 @@
+{
+  "key": "labour-cost-tracking",
+  "published": "2026-12-18",
+  "cover": "projectLedger",
+  "modules": [
+    "cost",
+    "construction"
+  ],
+  "related": [
+    "subcontractor-progress-payment",
+    "digital-site-diary",
+    "project-cost-ledger"
+  ],
+  "vi": {
+    "slug": "chi-phi-nhan-cong-cong-trinh",
+    "title": "Chi phí nhân công xây dựng: theo dõi khoán, công nhật và tổ đội",
+    "description": "Chi phí nhân công xây dựng gồm khoán, công nhật, thầu phụ nhân công và lương biên chế. Cách ghi nhận theo hạng mục, đối chiếu khối lượng, tránh thất thoát.",
+    "category": "Quản lý chi phí",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Chi phí nhân công xây dựng thường là khoản khó kiểm soát nhất trên công trường. Vật tư có phiếu nhập, phiếu xuất; máy có nhật ký ca máy; còn nhân công lại đến từ nhiều nguồn – tổ đội nhận khoán, thầu phụ nhân công, thợ công nhật thuê theo ngày, kỹ sư và cán bộ biên chế – mỗi nguồn được ghi nhận bằng một loại chứng từ khác nhau, vào những thời điểm khác nhau."
+      },
+      {
+        "type": "p",
+        "text": "Hệ quả là đến cuối tháng, ban chỉ huy biết tổng số tiền đã trả cho nhân công nhưng không biết hạng mục nào đang tốn nhân công hơn dự toán, và khoản công nhật phát sinh thuộc về công việc nào. Bài viết này phân loại các hình thức nhân công phổ biến, nguyên tắc ghi nhận chi phí cho từng loại, và cách đối chiếu chi phí với khối lượng để phát hiện thất thoát sớm."
+      },
+      {
+        "type": "h2",
+        "text": "Bốn hình thức chi phí nhân công trên công trường"
+      },
+      {
+        "type": "p",
+        "text": "Mỗi hình thức có cơ sở tính tiền, chứng từ gốc và rủi ro riêng. Trộn chúng vào một dòng “chi phí nhân công” khiến không thể phân tích được gì."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Khoán theo khối lượng cho tổ đội: tổ nhận làm một phần việc với đơn giá khoán trên mỗi đơn vị khối lượng, được thanh toán theo khối lượng nghiệm thu nội bộ. Rủi ro: nghiệm thu khống, tạm ứng vượt khối lượng.",
+          "Thầu phụ nhân công có hợp đồng: tương tự khoán nhưng có hợp đồng, có thể có bảo lãnh, giữ lại, hóa đơn. Rủi ro: phát sinh ngoài phạm vi không được kiểm soát.",
+          "Công nhật: thuê theo ngày công cho việc lặt vặt, dọn dẹp, phụ trợ, sửa lỗi. Rủi ro: không gắn với khối lượng, dễ trở thành “túi” chứa mọi khoản khó giải thích.",
+          "Nhân sự biên chế: chỉ huy trưởng, kỹ sư, cán bộ kỹ thuật, an toàn – lương do phòng nhân sự tính, phân bổ về công trình theo kỳ. Rủi ro: phân bổ trễ hoặc không phân bổ, làm chi phí công trình thấp hơn thực tế."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Ví dụ giả định: tổ nề nhận khoán xây tường 450 m³ với đơn giá khoán 350.000 đồng/m³, tổng giá trị khoán 157,5 triệu đồng. Tháng 3, nghiệm thu nội bộ được 300 m³, tương ứng 105 triệu. Cùng tháng, công trường thuê thêm 40 công nhật dọn vệ sinh, đục sửa tường với giá 400.000 đồng/công, thành 16 triệu đồng. Câu hỏi quản trị là: 16 triệu công nhật đó thuộc hạng mục nào, và phần đục sửa tường có phải do lỗi của tổ nề hay không?"
+      },
+      {
+        "type": "h2",
+        "text": "Nguyên tắc ghi nhận: mọi đồng nhân công phải có địa chỉ"
+      },
+      {
+        "type": "p",
+        "text": "Mỗi khoản chi phí nhân công cần trả lời được ba câu hỏi: cho hạng mục nào (nút WBS), loại chi phí gì (mã chi phí nhân công trực tiếp, nhân công gián tiếp, công nhật phụ trợ), và dựa trên chứng từ nào (biên bản nghiệm thu khối lượng, bảng xác nhận công nhật, bảng phân bổ lương)."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "ad-hoc-vs-controlled",
+          "kind": "compare",
+          "title": "Chi phí nhân công cảm tính và có kiểm soát",
+          "caption": "Khi mỗi khoản nhân công có hạng mục, mã chi phí và chứng từ, công nhật không còn là “túi” chứa mọi khoản khó giải thích.",
+          "alt": "So sánh theo dõi chi phí nhân công xây dựng: ghi một dòng tổng theo bảng chấm công rời rạc so với ghi theo hạng mục WBS, mã chi phí và khối lượng đã nghiệm thu.",
+          "left": {
+            "title": "Ghi nhận cảm tính",
+            "items": [
+              "Một dòng tổng “nhân công” mỗi tháng",
+              "Công nhật không ghi cho việc gì",
+              "Tạm ứng tổ đội theo đề nghị",
+              "Lương biên chế không phân bổ"
+            ]
+          },
+          "right": {
+            "title": "Ghi nhận có kiểm soát",
+            "items": [
+              "Gắn hạng mục WBS và mã chi phí",
+              "Công nhật có lý do, người xác nhận",
+              "Tạm ứng trong giới hạn khối lượng",
+              "Lương biên chế phân bổ theo kỳ"
+            ]
+          }
+        }
+      },
+      {
+        "type": "p",
+        "text": "Với công nhật, nguyên tắc quan trọng nhất là xác nhận trong ngày: ai yêu cầu, làm việc gì, ở đâu, bao nhiêu người. Công nhật để đến cuối tuần mới tổng hợp gần như luôn mất thông tin. Nếu công nhật phát sinh do lỗi của tổ đội hay thầu phụ – như đục sửa tường xây lệch – cần ghi rõ để khấu trừ hoặc ít nhất có căn cứ đàm phán."
+      },
+      {
+        "type": "h2",
+        "text": "Đối chiếu chi phí nhân công với khối lượng"
+      },
+      {
+        "type": "p",
+        "text": "Đây là bước tạo ra giá trị thực sự. Chi phí nhân công khoán tự nó đã gắn với khối lượng, nhưng chi phí công nhật, nhân công tự làm và nhân sự gián tiếp thì không. Một số phép đối chiếu hữu ích:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Chi phí nhân công trên một đơn vị khối lượng của hạng mục, so với đơn giá nhân công trong dự toán thi công nội bộ.",
+          "Tổng số công thực tế, lấy từ số người theo tổ đội trong nhật ký công trường, so với số công hao phí trong bảng tổng hợp tài nguyên.",
+          "Tỷ lệ chi phí công nhật trên tổng chi phí nhân công trực tiếp theo tháng – tỷ lệ tăng đột biến là dấu hiệu cần hỏi.",
+          "Giá trị đã tạm ứng cho tổ đội so với giá trị khối lượng đã nghiệm thu – không để tạm ứng vượt quá khối lượng thực hiện."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Trong ví dụ trên, nếu nhật ký công trường cho thấy tổ nề có trung bình 20 người mỗi ngày trong 22 ngày làm việc của tháng 3, tức khoảng 440 công, trong khi 300 m³ tường theo định mức minh họa 1,9 công/m³ chỉ cần khoảng 570 công, thì năng suất tổ nề đang tốt – nhưng cần kiểm tra lại khối lượng 300 m³ đã nghiệm thu có đúng không. Con số “quá đẹp” cũng là tín hiệu cần kiểm tra."
+      },
+      {
+        "type": "quote",
+        "text": "Chi phí nhân công không khó đo vì thiếu số liệu, mà vì số liệu nằm rải rác ở nhật ký, biên bản và bảng lương mà không ai nối lại với nhau."
+      },
+      {
+        "type": "h2",
+        "text": "Quy trình hằng tháng cho chi phí nhân công"
+      },
+      {
+        "type": "p",
+        "text": "Một quy trình gọn giúp nối các nguồn dữ liệu lại thành báo cáo có ý nghĩa:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "monthly-flow",
+          "kind": "flow",
+          "title": "Từ công trường đến sổ chi phí nhân công",
+          "caption": "Nhân lực trong nhật ký, khối lượng nghiệm thu và bảng phân bổ lương phải hội tụ vào cùng hạng mục WBS trước khi chốt tháng.",
+          "alt": "Quy trình theo dõi chi phí nhân công xây dựng hằng tháng: giao khoán, ghi nhân lực trong nhật ký, nghiệm thu khối lượng, đề nghị thanh toán và ghi vào sổ chi phí theo hạng mục.",
+          "highlight": 2,
+          "steps": [
+            {
+              "label": "Giao khoán, hợp đồng",
+              "detail": "Đơn giá khoán gắn hạng mục WBS"
+            },
+            {
+              "label": "Nhân lực trong nhật ký",
+              "detail": "Số người theo tổ đội mỗi ngày"
+            },
+            {
+              "label": "Nghiệm thu khối lượng",
+              "detail": "Xác nhận nội bộ, có người kiểm"
+            },
+            {
+              "label": "Đề nghị thanh toán",
+              "detail": "Trừ tạm ứng, giữ lại nếu có"
+            },
+            {
+              "label": "Ghi sổ chi phí",
+              "detail": "Theo WBS và mã chi phí nhân công"
+            }
+          ]
+        }
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Giao khoán hoặc ký hợp đồng nhân công với đơn giá gắn hạng mục WBS ngay từ đầu.",
+          "Ghi số người theo tổ đội, thầu phụ trong nhật ký công trường hằng ngày; xác nhận công nhật trong ngày.",
+          "Nghiệm thu khối lượng nội bộ theo kỳ, người nghiệm thu khác người đề nghị.",
+          "Lập đề nghị thanh toán, trừ tạm ứng và giữ lại theo thỏa thuận.",
+          "Nhận số liệu lương biên chế đã phân bổ về công trình từ phòng nhân sự.",
+          "Chốt sổ chi phí tháng và so sánh với ngân sách nhân công theo hạng mục."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ theo dõi chi phí nhân công như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trong ConBase Construction ERP, nhật ký công trường ghi số người theo tổ đội, nghề và thầu phụ cho từng ngày – đây là số người, không phải bảng chấm công; hệ thống không có chức năng chấm công hay tính lương. Chi phí lương có thể được nhập từ HrOnline dưới dạng tổng theo dự án và theo kỳ thông qua hợp đồng kết nối phiên bản đầu; kết nối với hệ thống HrOnline thực tế có thể cần thêm bộ chuyển đổi. Thầu phụ được quản lý qua gói thầu phụ, hợp đồng, nghiệm thu theo đơn giá hợp đồng và hồ sơ thanh toán."
+      },
+      {
+        "type": "p",
+        "text": "Chi phí được phân bổ theo WBS và mã chi phí trên từng chứng từ hoặc từng dòng, và sổ chi phí dự án tách ngân sách, cam kết, thực tế. Hệ thống có quy tắc cảnh báo khi chi phí đi trước tiến độ từ 15 điểm phần trăm – một ngưỡng cố định, con người quyết định xử lý. Nếu muốn xem quy trình này trên dữ liệu mẫu, bạn có thể đăng ký buổi demo với đội ngũ ConBase."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Chi phí nhân công xây dựng gồm những gì?",
+        "a": "Thường gồm nhân công khoán theo khối lượng cho tổ đội, thầu phụ nhân công có hợp đồng, công nhật thuê theo ngày và lương nhân sự biên chế được phân bổ về công trình."
+      },
+      {
+        "q": "Làm sao kiểm soát chi phí công nhật?",
+        "a": "Xác nhận công nhật ngay trong ngày với người yêu cầu, công việc, vị trí và số người; gắn vào hạng mục cụ thể; theo dõi tỷ lệ công nhật trên tổng chi phí nhân công theo tháng."
+      },
+      {
+        "q": "Có nên tạm ứng cho tổ đội vượt khối lượng đã làm không?",
+        "a": "Không nên. Giá trị tạm ứng cộng đã thanh toán nên nằm trong giá trị khối lượng đã nghiệm thu, trừ khi có thỏa thuận và phê duyệt riêng."
+      },
+      {
+        "q": "Vì sao lương cán bộ công trường cần phân bổ về công trình?",
+        "a": "Nếu không phân bổ, chi phí công trình thấp hơn thực tế và lãi gộp bị phóng đại. Phân bổ theo kỳ giúp so sánh đúng giữa các công trình."
+      }
+    ]
+  },
+  "en": {
+    "slug": "site-labour-cost-tracking",
+    "title": "Construction labour cost: tracking piece-rate, day-work and crews",
+    "description": "Construction labour cost covers piece-rate crews, labour-only subcontracts, day-work and staff: how to post it by section, and check it against quantities.",
+    "category": "Cost management",
+    "author": "ConBase team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "Construction labour cost is usually the hardest cost to control on site. Materials have receipts and issue notes; plant has shift logs; but labour comes from many sources – crews on piece-rate packages, labour-only subcontractors, day-workers hired by the day, salaried engineers and staff – each recorded on a different document, at a different time."
+      },
+      {
+        "type": "p",
+        "text": "As a result, at month end the site team knows how much was paid for labour in total but not which section is using more labour than estimated, or which work the extra day-work belongs to. This article classifies the common forms of site labour, the posting rules for each, and how to reconcile labour cost with quantities to catch leaks early."
+      },
+      {
+        "type": "h2",
+        "text": "Four forms of labour cost on site"
+      },
+      {
+        "type": "p",
+        "text": "Each form has its own payment basis, source document and risks. Lumping them into one “labour cost” line makes analysis impossible."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Piece-rate packages for crews: a crew takes on part of the work at a rate per unit of quantity and is paid on internally certified quantities. Risk: inflated certification, advances beyond work done.",
+          "Labour-only subcontracts: similar to piece-rate but with a contract, possibly guarantees, retention and invoices. Risk: uncontrolled extra work outside the scope.",
+          "Day-work: daily hire for odd jobs, clean-up, support and rework. Risk: not tied to any quantity, so it easily becomes a “bucket” for anything hard to explain.",
+          "Salaried staff: site manager, engineers, technical and safety staff – paid through HR and allocated to the project each period. Risk: late or missing allocation, making project cost look lower than it is."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Hypothetical example: the masonry crew takes on 450 m³ of brick walling at a piece rate of 350,000 VND/m³, a package value of 157.5 million VND. In March, 300 m³ is certified internally, worth 105 million. In the same month, the site hires 40 day-work days for clean-up and wall rework at 400,000 VND per day, totalling 16 million. The management question is: which section does that 16 million belong to, and was the wall rework caused by the masonry crew?"
+      },
+      {
+        "type": "h2",
+        "text": "Posting rule: every labour dong needs an address"
+      },
+      {
+        "type": "p",
+        "text": "Each labour cost item must answer three questions: for which section (WBS node), what type of cost (direct labour, indirect labour or support day-work cost code), and based on which document (quantity certificate, day-work sheet, payroll allocation)."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "ad-hoc-vs-controlled",
+          "kind": "compare",
+          "title": "Ad hoc vs controlled labour cost recording",
+          "caption": "When every labour item has a section, cost code and document, day-work stops being a bucket for anything hard to explain.",
+          "alt": "Comparison of construction labour cost tracking: a single monthly total from scattered attendance sheets versus posting by WBS section, cost code and certified quantities.",
+          "left": {
+            "title": "Ad hoc recording",
+            "items": [
+              "One “labour” total each month",
+              "Day-work not linked to any task",
+              "Crew advances paid on request",
+              "Salaried staff never allocated"
+            ]
+          },
+          "right": {
+            "title": "Controlled recording",
+            "items": [
+              "Linked to WBS section and cost code",
+              "Day-work with reason and sign-off",
+              "Advances within certified quantities",
+              "Salaried staff allocated each period"
+            ]
+          }
+        }
+      },
+      {
+        "type": "p",
+        "text": "For day-work, the most important rule is same-day sign-off: who requested it, what work, where, and how many people. Day-work collected at the end of the week almost always loses information. If day-work is caused by a crew’s or subcontractor’s mistake – such as reworking a wall built out of line – record it so it can be back-charged, or at least negotiated."
+      },
+      {
+        "type": "h2",
+        "text": "Reconciling labour cost with quantities"
+      },
+      {
+        "type": "p",
+        "text": "This is where the real value lies. Piece-rate labour is already tied to quantities, but day-work, self-performed labour and indirect staff are not. Some useful reconciliations:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Labour cost per unit of quantity for each section, compared with the labour rate in the internal construction estimate.",
+          "Actual labour-days, taken from crew headcount in the site diary, compared with the labour-days in the resource summary.",
+          "Day-work as a share of total direct labour cost per month – a sudden rise is a signal to ask questions.",
+          "Advances paid to crews compared with the value of certified quantities – never let advances run ahead of work done."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "In the example, if the site diary shows the masonry crew averaging 20 people a day over 22 working days in March, about 440 labour-days, while 300 m³ of walling at an illustrative norm of 1.9 days/m³ would need about 570, the crew is performing well – but the 300 m³ certified should be checked again. A figure that looks “too good” is also a signal to check."
+      },
+      {
+        "type": "quote",
+        "text": "Labour cost is not hard to measure for lack of data, but because the data sits in diaries, certificates and payroll that nobody connects."
+      },
+      {
+        "type": "h2",
+        "text": "A monthly routine for labour cost"
+      },
+      {
+        "type": "p",
+        "text": "A lean routine connects the data sources into a meaningful report:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "monthly-flow",
+          "kind": "flow",
+          "title": "From site to the labour cost ledger",
+          "caption": "Diary headcount, certified quantities and payroll allocation must converge on the same WBS section before the month is closed.",
+          "alt": "Monthly construction labour cost tracking process: award packages, record headcount in the site diary, certify quantities, prepare payment requests and post to the cost ledger by section.",
+          "highlight": 2,
+          "steps": [
+            {
+              "label": "Award packages",
+              "detail": "Piece rates linked to WBS sections"
+            },
+            {
+              "label": "Headcount in diary",
+              "detail": "People per crew each day"
+            },
+            {
+              "label": "Certify quantities",
+              "detail": "Internal sign-off by a second person"
+            },
+            {
+              "label": "Payment request",
+              "detail": "Deduct advances, retention if any"
+            },
+            {
+              "label": "Post to cost ledger",
+              "detail": "By WBS and labour cost code"
+            }
+          ]
+        }
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Award piece-rate packages or labour contracts with rates linked to WBS sections from the outset.",
+          "Record headcount by crew and subcontractor in the site diary every day; sign off day-work the same day.",
+          "Certify quantities internally each period, with the certifier different from the requester.",
+          "Prepare payment requests, deducting advances and retention as agreed.",
+          "Receive salaried staff costs allocated to the project from HR.",
+          "Close the month’s cost ledger and compare with the labour budget by section."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports labour cost tracking"
+      },
+      {
+        "type": "p",
+        "text": "In ConBase Construction ERP, the site diary records headcount by crew, trade and subcontractor for each day – headcount, not timesheets; the system does not do time and attendance or payroll. Payroll cost can be imported from HrOnline as totals per project and period through a first-version connector contract; connecting to a live HrOnline system may need an additional adapter. Subcontractors are managed through subcontract work packages, contracts, acceptance at contract rates and payment claims."
+      },
+      {
+        "type": "p",
+        "text": "Costs are allocated to WBS and cost codes per document or per line, and the project cost ledger separates budget, committed and incurred cost. A rule flags when cost runs ahead of progress by 15 percentage points or more – a fixed threshold, with people deciding what to do. To see this routine on sample data, you can request a demo from the ConBase team."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What does construction labour cost include?",
+        "a": "Typically piece-rate packages for crews, labour-only subcontracts, day-work hired by the day, and salaried staff costs allocated to the project."
+      },
+      {
+        "q": "How can day-work be controlled?",
+        "a": "Sign it off the same day with the requester, the task, the location and the headcount; link it to a specific section; and track day-work as a share of total labour cost each month."
+      },
+      {
+        "q": "Should crews receive advances beyond the work done?",
+        "a": "Generally no. Advances plus payments should stay within the value of certified quantities, unless a separate agreement has been approved."
+      },
+      {
+        "q": "Why allocate site staff salaries to the project?",
+        "a": "Without allocation, project cost is understated and gross margin is overstated. Allocating each period makes comparisons between projects fair."
+      }
+    ]
+  }
+}

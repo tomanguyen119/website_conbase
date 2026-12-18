@@ -1,0 +1,465 @@
+{
+  "key": "project-closeout-checklist",
+  "published": "2026-12-18",
+  "cover": "contracts",
+  "modules": [
+    "project",
+    "contracts",
+    "finance"
+  ],
+  "related": [
+    "final-account-settlement",
+    "quality-inspection-acceptance",
+    "project-document-control"
+  ],
+  "vi": {
+    "slug": "dong-du-an-ban-giao-cong-trinh",
+    "title": "Bàn giao công trình và đóng dự án: checklist từ hiện trường đến sổ sách",
+    "description": "Checklist bàn giao công trình và đóng dự án: nghiệm thu, quyết toán, thanh lý hợp đồng, chốt công nợ, bảo lãnh, khóa chi phí, lưu hồ sơ và rút bài học.",
+    "category": "Quản lý dự án",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 7,
+    "body": [
+      {
+        "type": "p",
+        "text": "Bàn giao công trình thường được coi là vạch đích của một dự án xây dựng: chủ đầu tư nhận chìa khóa, ban chỉ huy rút quân, cả công ty chuyển sự chú ý sang công trình mới. Nhưng trên sổ sách, dự án vẫn còn mở rất lâu sau đó – quyết toán chưa xong, thầu phụ chưa thanh lý, tiền giữ lại bảo hành chưa thu, vật tư thừa vẫn nằm ở kho công trường và chi phí vẫn có thể bị ghi thêm vào một công trình đã kết thúc."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này đưa ra một checklist đóng dự án theo bốn luồng việc – kỹ thuật, hợp đồng, tài chính và tri thức – để doanh nghiệp xây dựng đóng dự án dứt điểm, có người chịu trách nhiệm cho từng đầu việc và không để “đuôi” dự án kéo dài nhiều năm."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao dự án khó đóng dứt điểm"
+      },
+      {
+        "type": "p",
+        "text": "Giai đoạn cuối dự án có ba đặc điểm khiến việc đóng dễ bị bỏ dở. Thứ nhất, nhân sự chủ chốt đã được điều sang công trình khác nên không còn ai “sở hữu” các việc tồn đọng. Thứ hai, các việc còn lại nằm rải rác ở nhiều bộ phận: phòng kỹ thuật giữ hồ sơ hoàn công, phòng kinh tế – hợp đồng lo quyết toán, kế toán theo dõi công nợ, kho quản lý vật tư thừa. Thứ ba, giá trị từng việc nhỏ nên dễ bị xếp sau, trong khi tổng lại có thể là một khoản tiền đáng kể."
+      },
+      {
+        "type": "p",
+        "text": "Hệ quả thường gặp là lãi lỗ thực của công trình chỉ được biết sau một hai năm, bảo lãnh hết hạn mà không ai gia hạn hoặc giải tỏa, và những bài học đắt giá không bao giờ được ghi lại cho dự án sau. Vì vậy, đóng dự án nên được quản lý như một giai đoạn có kế hoạch, có người phụ trách và có tiêu chí hoàn thành, chứ không phải việc “làm dần”."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "closeout-flow",
+          "kind": "flow",
+          "title": "Năm bước đóng dự án sau bàn giao công trình",
+          "caption": "Bàn giao công trình chỉ là bước đầu; dự án chỉ thực sự đóng khi hợp đồng, công nợ, chi phí nội bộ và bài học đều đã chốt.",
+          "alt": "Sơ đồ quy trình năm bước đóng dự án: nghiệm thu và bàn giao công trình, quyết toán và thanh lý hợp đồng, chốt công nợ và bảo lãnh, khóa chi phí nội bộ, lưu hồ sơ và rút bài học.",
+          "steps": [
+            {
+              "label": "Nghiệm thu, bàn giao",
+              "detail": "Biên bản, danh mục tồn tại, hồ sơ hoàn công"
+            },
+            {
+              "label": "Quyết toán, thanh lý",
+              "detail": "Với chủ đầu tư, thầu phụ, nhà cung cấp"
+            },
+            {
+              "label": "Công nợ và bảo lãnh",
+              "detail": "Thu – trả dứt điểm, theo dõi tiền giữ lại"
+            },
+            {
+              "label": "Khóa chi phí nội bộ",
+              "detail": "Chốt theo hạng mục, lãi lỗ cuối cùng"
+            },
+            {
+              "label": "Lưu hồ sơ, bài học",
+              "detail": "Lưu trữ tập trung, cập nhật định mức"
+            }
+          ],
+          "highlight": 3
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Luồng 1: bàn giao kỹ thuật và hiện trường"
+      },
+      {
+        "type": "p",
+        "text": "Đây là luồng việc mà chủ đầu tư nhìn thấy rõ nhất. Mục tiêu là công trình được nghiệm thu hoàn thành, đưa vào sử dụng, và mọi tồn tại kỹ thuật đều có kế hoạch xử lý. Các yêu cầu cụ thể về hồ sơ và thủ tục phụ thuộc loại công trình, nguồn vốn và quy định hiện hành, vì vậy doanh nghiệp nên đối chiếu với văn bản đang có hiệu lực và yêu cầu trong hợp đồng."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Biên bản nghiệm thu hoàn thành hạng mục và toàn bộ công trình, có đủ chữ ký các bên theo hợp đồng.",
+          "Danh mục tồn tại (punch list): mỗi tồn tại có vị trí, mô tả, ảnh hiện trạng, người xử lý và hạn hoàn thành; chỉ đóng khi có ảnh sau xử lý.",
+          "Hồ sơ hoàn công, bản vẽ hoàn công, nhật ký thi công, kết quả thí nghiệm và chứng chỉ vật liệu được tập hợp đầy đủ.",
+          "Tài liệu hướng dẫn vận hành, bảo trì, danh mục thiết bị và phụ tùng bàn giao cho đơn vị quản lý sử dụng.",
+          "Thu hồi vật tư thừa về kho tổng hoặc điều chuyển sang công trình khác, lập chứng từ để không còn tồn kho “treo” ở công trường đã đóng.",
+          "Điều chuyển máy móc, thiết bị, lán trại; kiểm tra tình trạng trước khi đưa sang dự án mới."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Luồng 2: quyết toán và thanh lý hợp đồng"
+      },
+      {
+        "type": "p",
+        "text": "Một dự án thường có hàng chục hợp đồng: hợp đồng với chủ đầu tư ở đầu ra và nhiều hợp đồng thầu phụ, cung cấp vật tư, thuê máy ở đầu vào. Dự án chỉ đóng được khi từng hợp đồng đều có trạng thái rõ ràng: đã quyết toán, đã thanh lý, hoặc còn nghĩa vụ bảo hành với thời hạn cụ thể."
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Lập danh sách toàn bộ hợp đồng của dự án kèm giá trị ký, giá trị phụ lục, lũy kế nghiệm thu, lũy kế thanh toán và số còn lại.",
+          "Ưu tiên quyết toán hợp đồng với chủ đầu tư, vì đây là dòng tiền vào lớn nhất; hồ sơ quyết toán dựa trên lũy kế nghiệm thu và các phụ lục phát sinh đã ký.",
+          "Quyết toán thầu phụ và nhà cung cấp theo khối lượng thực tế đã nghiệm thu, khấu trừ tạm ứng, tiền giữ lại và các khoản phạt (nếu có).",
+          "Lập biên bản thanh lý cho từng hợp đồng đã hoàn tất nghĩa vụ; với hợp đồng còn bảo hành, ghi rõ thời hạn và giá trị giữ lại."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Cách chuẩn bị hồ sơ quyết toán được trình bày trong bài viết riêng; ở đây điều quan trọng là không hợp đồng nào bị bỏ quên."
+      },
+      {
+        "type": "h2",
+        "text": "Luồng 3: công nợ, bảo lãnh và chi phí nội bộ"
+      },
+      {
+        "type": "p",
+        "text": "Luồng tài chính quyết định con số lãi lỗ cuối cùng của công trình. Kế toán và giám đốc dự án cần cùng rà soát để không bỏ sót khoản nào."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Công nợ phải thu chủ đầu tư: giá trị đã nghiệm thu chưa thanh toán, tiền giữ lại bảo hành, ngày đến hạn thu.",
+          "Công nợ phải trả thầu phụ và nhà cung cấp: đối chiếu số dư, xử lý hóa đơn còn thiếu, chênh lệch giữa nghiệm thu và hóa đơn.",
+          "Tạm ứng nội bộ của ban chỉ huy công trường: hoàn ứng hoặc thu hồi trước khi nhân sự chuyển sang dự án khác.",
+          "Bảo lãnh thực hiện hợp đồng, bảo lãnh tạm ứng, bảo lãnh bảo hành: cái nào cần giải tỏa, cái nào cần chuyển đổi, cái nào sắp hết hạn.",
+          "Chi phí nội bộ: rà soát chi phí chưa phân bổ, chốt chi phí theo từng hạng mục và khóa để không ghi thêm vào phạm vi đã chốt."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Ví dụ giả định: một công trình trị giá 60 tỷ đồng còn tiền giữ lại bảo hành 3 tỷ đồng, hai thầu phụ chưa thanh lý với tổng giá trị còn lại 1,2 tỷ đồng và một bảo lãnh tạm ứng chưa giải tỏa. Nếu không có danh sách theo dõi, rất dễ quên thu khoản bảo hành khi đến hạn hoặc tiếp tục trả phí cho một bảo lãnh không còn cần thiết."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "checklist-tree",
+          "kind": "tree",
+          "title": "Checklist đóng dự án theo bốn luồng việc",
+          "caption": "Chia checklist theo luồng việc giúp mỗi bộ phận biết rõ phần của mình và giám đốc dự án thấy ngay luồng nào còn tồn.",
+          "alt": "Sơ đồ cây checklist bàn giao công trình và đóng dự án gồm bốn nhánh: kỹ thuật, hợp đồng, tài chính và tri thức, mỗi nhánh có các đầu việc cần hoàn tất.",
+          "root": "Đóng dự án",
+          "children": [
+            {
+              "label": "Kỹ thuật – hiện trường",
+              "children": [
+                "Biên bản nghiệm thu",
+                "Danh mục tồn tại",
+                "Hồ sơ hoàn công",
+                "Thu hồi vật tư, máy"
+              ]
+            },
+            {
+              "label": "Hợp đồng",
+              "children": [
+                "Quyết toán chủ đầu tư",
+                "Quyết toán thầu phụ, NCC",
+                "Biên bản thanh lý"
+              ]
+            },
+            {
+              "label": "Tài chính",
+              "children": [
+                "Công nợ phải thu, phải trả",
+                "Tạm ứng nội bộ",
+                "Bảo lãnh, tiền giữ lại"
+              ]
+            },
+            {
+              "label": "Tri thức",
+              "children": [
+                "Lưu trữ hồ sơ",
+                "Họp rút kinh nghiệm",
+                "Cập nhật định mức, đơn giá"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Luồng 4: lưu hồ sơ và rút bài học kinh nghiệm"
+      },
+      {
+        "type": "p",
+        "text": "Luồng việc hay bị bỏ qua nhất lại là luồng tạo ra giá trị lâu dài. Hồ sơ dự án cần được lưu trữ tập trung, có phân loại và phân quyền, để khi chủ đầu tư hỏi lại trong thời gian bảo hành hay khi cơ quan kiểm tra yêu cầu, công ty tìm ra ngay mà không phải lục từng ổ cứng cá nhân."
+      },
+      {
+        "type": "p",
+        "text": "Song song, nên tổ chức một buổi họp rút kinh nghiệm trong vòng vài tuần sau bàn giao, khi mọi người còn nhớ rõ. Buổi họp nên trả lời những câu hỏi cụ thể: hạng mục nào vượt ngân sách và vì sao, định mức nào trong dự toán nội bộ khác xa thực tế, thầu phụ và nhà cung cấp nào nên tiếp tục hợp tác, phát sinh nào lẽ ra có thể đàm phán tốt hơn. Kết quả cần được chuyển thành hành động: cập nhật thư viện định mức, đơn giá nội bộ, danh sách đối tác và mẫu WBS cho dự án sau."
+      },
+      {
+        "type": "quote",
+        "text": "Một dự án chỉ thật sự kết thúc khi con số lãi lỗ đã chốt và bài học đã được ghi vào dữ liệu của công ty."
+      },
+      {
+        "type": "h2",
+        "text": "Tổ chức việc đóng dự án như một giai đoạn có kế hoạch"
+      },
+      {
+        "type": "p",
+        "text": "Để checklist không nằm trên giấy, doanh nghiệp nên chỉ định một người chịu trách nhiệm chung (thường là giám đốc dự án hoặc trưởng phòng kinh tế), đặt mốc thời gian cho từng luồng và rà soát định kỳ cho đến khi mọi đầu việc đóng. Một quy tắc thực tế: không đóng mã dự án trên hệ thống khi còn hợp đồng chưa có trạng thái, còn công nợ chưa đối chiếu hoặc còn chi phí chưa phân bổ."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ đóng dự án như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP không có một màn hình “checklist đóng dự án” riêng, nhưng dữ liệu cần cho từng luồng việc đã nằm trong hệ thống: nghiệm thu với chủ đầu tư và thầu phụ, quyết toán và thanh lý hợp đồng, công nợ phải thu, phải trả, hồ sơ thanh toán có tiền giữ lại và thu hồi tạm ứng, sổ bảo lãnh tập trung với nhắc hạn trước 30 và 7 ngày. Với chi phí nội bộ, chức năng quyết toán chi phí theo WBS khóa không cho ghi chi phí mới vào phạm vi đã chốt và chỉ mở lại khi có thao tác mở lại được ghi nhận; báo cáo lợi nhuận dự án tách rõ số thực tế, kế hoạch và dự báo."
+      },
+      {
+        "type": "p",
+        "text": "Tài liệu dự án được lưu theo phiên bản, gắn với dự án và phân quyền theo vai trò; nhật ký thay đổi giúp truy vết ai đã sửa gì. Dữ liệu chi phí của các dự án đã đóng cũng là đầu vào cho chức năng so sánh (benchmark) giữa các dự án tương tự. Nếu doanh nghiệp muốn xem cách tổ chức các bước này trên dữ liệu của mình, có thể đăng ký buổi trình diễn hoặc tư vấn với đội ngũ ConBase."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Bàn giao công trình và đóng dự án khác nhau thế nào?",
+        "a": "Bàn giao công trình là việc chuyển công trình đã nghiệm thu cho chủ đầu tư đưa vào sử dụng. Đóng dự án rộng hơn: gồm cả quyết toán, thanh lý hợp đồng, chốt công nợ, bảo lãnh, khóa chi phí nội bộ, lưu hồ sơ và rút bài học."
+      },
+      {
+        "q": "Ai nên chịu trách nhiệm đóng dự án?",
+        "a": "Nên chỉ định một đầu mối chung, thường là giám đốc dự án hoặc trưởng phòng kinh tế – hợp đồng, phối hợp với kế toán và phòng kỹ thuật. Mỗi luồng việc vẫn có người phụ trách riêng và hạn hoàn thành."
+      },
+      {
+        "q": "Có nên khóa chi phí dự án ngay sau khi bàn giao?",
+        "a": "Nên khóa theo từng hạng mục khi chi phí của hạng mục đó đã đầy đủ, thay vì chờ toàn bộ dự án. Việc mở lại chỉ nên thực hiện khi có lý do rõ ràng và được ghi nhận."
+      },
+      {
+        "q": "Họp rút kinh nghiệm sau dự án nên làm gì?",
+        "a": "Tập trung vào những chênh lệch có số liệu: hạng mục vượt ngân sách, định mức sai lệch, đối tác làm tốt hoặc kém. Kết quả cần được cập nhật vào định mức, đơn giá và danh sách đối tác cho dự án sau."
+      }
+    ]
+  },
+  "en": {
+    "slug": "project-closeout-checklist",
+    "title": "Construction project closeout checklist: from handover to final books",
+    "description": "A construction project closeout checklist: handover, final account, contract liquidation, balances, guarantees, internal cost lock, archiving and lessons learned.",
+    "category": "Project management",
+    "author": "ConBase team",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "A construction project closeout is often treated as a formality: the client receives the keys, the site team moves on and the company turns its attention to the next job. On the books, however, the project stays open long after handover – the final account is unfinished, subcontracts are not liquidated, retention has not been collected, surplus materials sit in the site store and costs can still be posted to a job that has ended."
+      },
+      {
+        "type": "p",
+        "text": "This article sets out a closeout checklist in four workstreams – technical, contracts, finance and knowledge – so that contractors can close projects cleanly, with an owner for every task and no “tail” dragging on for years."
+      },
+      {
+        "type": "h2",
+        "text": "Why projects are hard to close cleanly"
+      },
+      {
+        "type": "p",
+        "text": "The end of a project has three features that make closeout easy to abandon. First, key people have already been reassigned, so nobody “owns” the open items. Second, the remaining work is scattered across departments: engineering holds the as-built records, the commercial team handles the final account, accounting tracks balances and the warehouse manages surplus stock. Third, each item looks small and gets deprioritised, while together they can add up to a significant sum."
+      },
+      {
+        "type": "p",
+        "text": "The usual result is that the true profit or loss of a job is only known a year or two later, guarantees expire without being extended or released, and expensive lessons are never written down for the next project. Closeout should therefore be managed as a planned phase with an owner and completion criteria, not as something to “finish when we can”."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "closeout-flow",
+          "kind": "flow",
+          "title": "Five steps to close a project after handover",
+          "caption": "Handover is only the first step; a project is truly closed when contracts, balances, internal costs and lessons have all been settled.",
+          "alt": "Process diagram of the five project closeout steps: acceptance and handover, contract final account and liquidation, balances and guarantees, internal cost lock, archiving and lessons learned.",
+          "steps": [
+            {
+              "label": "Acceptance, handover",
+              "detail": "Minutes, punch list, as-built records"
+            },
+            {
+              "label": "Final account, liquidation",
+              "detail": "With client, subcontractors, suppliers"
+            },
+            {
+              "label": "Balances and guarantees",
+              "detail": "Collect and pay out, track retention"
+            },
+            {
+              "label": "Lock internal costs",
+              "detail": "Close by work item, final profit or loss"
+            },
+            {
+              "label": "Archive and lessons",
+              "detail": "Central archive, update norms"
+            }
+          ],
+          "highlight": 3
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Workstream 1: technical and site handover"
+      },
+      {
+        "type": "p",
+        "text": "This is the workstream the client sees most clearly. The goal is that the works are accepted as complete, put into use, and every outstanding defect has a plan. The exact documents and procedures depend on the type of works, the funding source and current regulations, so contractors should check the rules in force and the contract requirements."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Completion acceptance minutes for each section and for the whole works, signed by the parties named in the contract.",
+          "A punch list: every item has a location, description, photo of the current state, owner and due date, and is closed only with an after photo.",
+          "As-built records, as-built drawings, the site diary, test results and material certificates collected in full.",
+          "Operation and maintenance manuals, equipment and spare-parts lists handed over to the operator.",
+          "Surplus materials returned to the central warehouse or transferred to another project, with stock documents so nothing is left “hanging” in a closed site store.",
+          "Plant, equipment and site facilities transferred, with condition checks before they go to the next project."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Workstream 2: final account and contract liquidation"
+      },
+      {
+        "type": "p",
+        "text": "A project typically has dozens of contracts: the client contract on the revenue side and many subcontracts, supply and plant-hire contracts on the cost side. The project can only close when every contract has a clear status: settled, liquidated, or still under warranty with a specific end date."
+      },
+      {
+        "type": "ol",
+        "items": [
+          "List every project contract with signed value, appendices, cumulative certified work, cumulative payments and the remaining balance.",
+          "Prioritise the client final account, as it is the largest cash inflow; it rests on cumulative acceptances and signed variation appendices.",
+          "Settle subcontractors and suppliers on accepted actual quantities, deducting advances, retention and any penalties.",
+          "Sign liquidation minutes for every contract whose obligations are complete; for contracts still under warranty, record the period and retained amount."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "How to prepare the final account from the day the contract is signed is covered in a separate article; what matters here is that no contract ends up in a state where nobody is following it."
+      },
+      {
+        "type": "h2",
+        "text": "Workstream 3: balances, guarantees and internal costs"
+      },
+      {
+        "type": "p",
+        "text": "The finance workstream determines the final profit figure for the job. Accounting and the project director should review it together so that nothing is missed."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Client receivables: certified but unpaid work, warranty retention and due dates.",
+          "Payables to subcontractors and suppliers: reconcile balances, chase missing invoices, resolve gaps between acceptances and invoices.",
+          "Internal advances held by the site team: cleared or recovered before staff move to another project.",
+          "Performance, advance-payment and warranty guarantees: which to release, which to convert and which are about to expire.",
+          "Internal costs: review unallocated costs, close costs by work item and lock them so nothing more is posted to the closed scope."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Hypothetical example: a VND 60 billion job still has VND 3 billion of warranty retention outstanding, two subcontracts not yet liquidated with VND 1.2 billion remaining, and an advance-payment guarantee not yet released. Without a tracking list it is easy to forget to collect the retention when due, or to keep paying fees on a guarantee that is no longer needed."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "checklist-tree",
+          "kind": "tree",
+          "title": "Project closeout checklist in four workstreams",
+          "caption": "Splitting the checklist by workstream tells each department exactly what it owns and shows the project director which stream is still open.",
+          "alt": "Tree diagram of a project closeout checklist with four branches: technical, contracts, finance and knowledge, each listing the tasks to complete before the project is closed.",
+          "root": "Project closeout",
+          "children": [
+            {
+              "label": "Technical – site",
+              "children": [
+                "Acceptance minutes",
+                "Punch list",
+                "As-built records",
+                "Return materials, plant"
+              ]
+            },
+            {
+              "label": "Contracts",
+              "children": [
+                "Client final account",
+                "Subcontract, supplier accounts",
+                "Liquidation minutes"
+              ]
+            },
+            {
+              "label": "Finance",
+              "children": [
+                "Receivables and payables",
+                "Internal advances",
+                "Guarantees, retention"
+              ]
+            },
+            {
+              "label": "Knowledge",
+              "children": [
+                "Archive records",
+                "Lessons-learned meeting",
+                "Update norms and rates"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Workstream 4: archiving and lessons learned"
+      },
+      {
+        "type": "p",
+        "text": "The most frequently skipped workstream is the one that creates lasting value. Project records should be archived centrally, classified and access-controlled, so that when the client asks a question during the warranty period or an inspector requests a document, the company finds it at once instead of searching personal drives."
+      },
+      {
+        "type": "p",
+        "text": "In parallel, hold a lessons-learned meeting within a few weeks of handover, while memories are fresh. It should answer specific questions: which work items went over budget and why, which norms in the internal estimate were far from reality, which subcontractors and suppliers are worth keeping, which variations could have been negotiated better. The output must turn into action: updated norm and rate libraries, partner lists and WBS templates for the next project."
+      },
+      {
+        "type": "quote",
+        "text": "A project is only really finished when the profit figure is locked and the lessons are written into the company’s data."
+      },
+      {
+        "type": "h2",
+        "text": "Run closeout as a planned phase"
+      },
+      {
+        "type": "p",
+        "text": "To keep the checklist from staying on paper, appoint one overall owner (usually the project director or head of the commercial department), set dates for each workstream and review regularly until every item is closed. A practical rule: do not close the project code in the system while any contract lacks a status, any balance is unreconciled or any cost is unallocated."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports project closeout"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP does not have a dedicated “closeout checklist” screen, but the data each workstream needs is already in the system: client and subcontract acceptances, contract final accounts and liquidation, receivables and payables, payment claims with retention and advance recovery, and a central guarantee register with reminders 30 and 7 days before expiry. For internal costs, WBS cost settlement locks new costs out of the settled scope and only reopens it through a recorded reopen action; the project profitability view keeps actual, plan and forecast figures separate."
+      },
+      {
+        "type": "p",
+        "text": "Project documents are stored with versions, linked to the project and access-controlled by role, and the audit log shows who changed what. Cost data from closed projects also feeds the benchmark function that compares similar projects. If you would like to see how these steps work on your own data, you can request a demo or consultation with the ConBase team."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is the difference between handover and project closeout?",
+        "a": "Handover is transferring the accepted works to the client for use. Closeout is broader: it also covers the final account, contract liquidation, balances, guarantees, locking internal costs, archiving and lessons learned."
+      },
+      {
+        "q": "Who should own project closeout?",
+        "a": "Appoint a single owner, usually the project director or head of the commercial team, working with accounting and engineering. Each workstream still has its own owner and due date."
+      },
+      {
+        "q": "Should project costs be locked right after handover?",
+        "a": "Lock costs work item by work item once each is complete, rather than waiting for the whole project. Reopening should only happen for a clear reason and be recorded."
+      },
+      {
+        "q": "What should a lessons-learned meeting cover?",
+        "a": "Focus on variances backed by data: items over budget, norms that were off, partners who performed well or poorly. The results should be written into norms, rates and partner lists for the next project."
+      }
+    ]
+  }
+}

@@ -1,0 +1,427 @@
+{
+  "key": "lot-serial-traceability",
+  "published": "2026-12-18",
+  "cover": "stockDocuments",
+  "modules": [
+    "materials"
+  ],
+  "related": [
+    "material-coding",
+    "quality-inspection-acceptance",
+    "site-receiving-discrepancy"
+  ],
+  "vi": {
+    "slug": "truy-vet-lo-serial-vat-tu",
+    "title": "Truy xuất nguồn gốc vật tư xây dựng: quản lý theo lô, serial, chứng chỉ",
+    "description": "Truy xuất nguồn gốc vật tư theo lô và serial: dữ liệu cần ghi khi nhận, lưu kho, xuất dùng, cách gắn chứng chỉ CO, CQ và khoanh vùng khi một lô không đạt.",
+    "category": "Quản lý mua hàng",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Truy xuất nguồn gốc vật tư là khả năng trả lời hai câu hỏi về bất kỳ lô vật tư nào trên công trường: lô này đến từ đâu, có chứng chỉ và kết quả thí nghiệm gì; và lô này đã được dùng vào cấu kiện, hạng mục nào. Khi mọi thứ suôn sẻ, ít ai quan tâm. Nhưng khi một mẫu thép hay xi măng thí nghiệm không đạt, hoặc một thiết bị đã lắp hỏng trong thời gian bảo hành, doanh nghiệp không truy vết được sẽ phải trả giá bằng thời gian, chi phí kiểm tra diện rộng và cả uy tín với chủ đầu tư."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này giải thích khi nào cần quản lý vật tư theo lô và theo serial, dữ liệu tối thiểu cần ghi ở từng khâu nhận, lưu kho, xuất dùng, cách gắn chứng chỉ chất lượng với lô, và cách xử lý khi một lô có vấn đề."
+      },
+      {
+        "type": "h2",
+        "text": "Lô và serial: hai cấp độ truy vết khác nhau"
+      },
+      {
+        "type": "p",
+        "text": "Quản lý theo lô và theo serial đều là truy vết, nhưng phù hợp với hai loại vật tư khác nhau:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Theo lô: một nhóm vật tư cùng nguồn gốc sản xuất, cùng chứng chỉ, ví dụ thép cùng số mẻ luyện, xi măng cùng lô sản xuất, cáp điện cùng cuộn, gạch cùng đợt nung. Các đơn vị trong cùng lô được coi là như nhau.",
+          "Theo serial: từng đơn vị có số nhận dạng riêng, thường là thiết bị lắp đặt vào công trình như máy bơm, tủ điện, máy biến áp, điều hòa, thang máy, cửa chống cháy. Mỗi đơn vị có hồ sơ bảo hành riêng."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Không nên quản lý mọi vật tư theo lô. Cát, đá, đinh, dây buộc hầu như không cần. Nên tập trung vào vật tư ảnh hưởng đến kết cấu và an toàn, vật tư mà hồ sơ chất lượng yêu cầu chứng chỉ theo lô, và thiết bị có bảo hành."
+      },
+      {
+        "type": "h2",
+        "text": "Dữ liệu cần ghi ở từng khâu"
+      },
+      {
+        "type": "p",
+        "text": "Truy vết chỉ đứt ở một khâu là mất giá trị. Vì vậy dữ liệu lô phải đi liền từ lúc nhận đến lúc dùng."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "lot-trace-tree",
+          "kind": "tree",
+          "title": "Một lô vật tư cần truy được những gì",
+          "caption": "Truy xuất nguồn gốc vật tư nghĩa là từ một số lô đi được về nhà cung cấp, chứng chỉ, kết quả thí nghiệm và tới tận vị trí đã sử dụng.",
+          "alt": "Sơ đồ cây truy xuất nguồn gốc vật tư theo lô: nguồn gốc gồm nhà cung cấp, đơn hàng, chứng chỉ; nhận hàng gồm phiếu nhập, ngày, kho; thí nghiệm gồm mẫu và kết quả; sử dụng gồm phiếu xuất, hạng mục WBS và vị trí cấu kiện.",
+          "root": "Lô thép D20 (giả định)",
+          "children": [
+            {
+              "label": "Nguồn gốc",
+              "children": [
+                "Nhà cung cấp, nhà sản xuất",
+                "Đơn hàng",
+                "Chứng chỉ CO, CQ"
+              ]
+            },
+            {
+              "label": "Nhận hàng",
+              "children": [
+                "Phiếu nhập",
+                "Ngày nhận",
+                "Kho nhận"
+              ]
+            },
+            {
+              "label": "Thí nghiệm",
+              "children": [
+                "Mẫu lấy",
+                "Kết quả đạt / không đạt"
+              ]
+            },
+            {
+              "label": "Sử dụng",
+              "children": [
+                "Phiếu xuất",
+                "Hạng mục WBS",
+                "Vị trí cấu kiện"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Khi nhận hàng: ghi số lô hoặc serial trên từng dòng phiếu nhập, đối chiếu với nhãn mác thực tế và với chứng chỉ đi kèm. Nếu một chuyến giao có nhiều lô, tách thành nhiều dòng.",
+          "Khi lưu kho: xếp riêng theo lô để không lẫn, nhất là với thép và xi măng; ghi lô lên thẻ treo hoặc khu vực để hàng.",
+          "Khi thí nghiệm: ghi mẫu lấy từ lô nào, ngày lấy, phòng thí nghiệm và kết quả. Lô chưa có kết quả với các vật tư bắt buộc thí nghiệm nên ở trạng thái chờ, chưa xuất dùng.",
+          "Khi xuất dùng: phiếu xuất phải ghi lô hoặc serial và hạng mục, vị trí sử dụng; nếu dùng nhiều lô cho một cấu kiện thì ghi đủ các lô.",
+          "Khi chuyển kho hoặc trả lại: giữ nguyên số lô trên chứng từ chuyển, không gộp lô."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Gắn chứng chỉ chất lượng với lô vật tư"
+      },
+      {
+        "type": "p",
+        "text": "Chứng chỉ xuất xứ (CO) và chứng chỉ chất lượng (CQ) thường được cấp theo lô hoặc theo lô hàng giao. Thực tế hay gặp là công trường giữ một tập chứng chỉ chung cho cả hợp đồng, không biết chứng chỉ nào ứng với chuyến hàng nào. Đến lúc lập hồ sơ nghiệm thu hoặc hồ sơ hoàn công thì phải đi tìm lại."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Yêu cầu nhà cung cấp gửi chứng chỉ ngay khi giao, ghi rõ số lô tương ứng; quy định này nên có trong hợp đồng.",
+          "Lưu chứng chỉ dạng số theo dự án, đặt tên hoặc gắn thông tin số lô để tìm lại được.",
+          "Kiểm tra số lô trên chứng chỉ trùng với số lô trên nhãn hàng thực tế khi nhận.",
+          "Lô thiếu chứng chỉ chỉ được nhập ở trạng thái chờ bổ sung, có thời hạn, trước khi đưa vào sử dụng."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Yêu cầu cụ thể về chứng chỉ, tần suất lấy mẫu và thí nghiệm phụ thuộc vào tiêu chuẩn áp dụng, chỉ dẫn kỹ thuật của dự án và quy định hiện hành, vì vậy doanh nghiệp cần đối chiếu với hồ sơ thiết kế và tư vấn giám sát."
+      },
+      {
+        "type": "quote",
+        "text": "Một chứng chỉ không gắn với số lô chỉ chứng minh được nhà cung cấp có chứng chỉ, không chứng minh được vật tư trên công trường là vật tư đạt."
+      },
+      {
+        "type": "h2",
+        "text": "Khi một lô có vấn đề: khoanh vùng và xử lý"
+      },
+      {
+        "type": "p",
+        "text": "Ví dụ giả định: kết quả thí nghiệm kéo thép của một lô thép D20 không đạt giới hạn chảy theo yêu cầu. Lô này về công trình 18 tấn, đã xuất 11 tấn trong hai tuần. Nếu phiếu xuất có ghi lô, ban chỉ huy biết ngay 11 tấn đó đã dùng cho dầm sàn tầng 6 và cột tầng 6–7, còn 7 tấn đang trong kho. Việc cần làm trở nên rõ ràng."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "failed-test",
+          "kind": "compare",
+          "title": "Khi một lô thép thí nghiệm không đạt",
+          "caption": "Có truy vết theo lô, phạm vi ảnh hưởng thu hẹp về đúng các cấu kiện đã dùng lô đó thay vì nghi ngờ cả một tầng.",
+          "alt": "So sánh xử lý khi lô vật tư thí nghiệm không đạt: không truy vết theo lô thì không biết lô đã dùng ở đâu, phải kiểm tra diện rộng; có truy xuất nguồn gốc vật tư thì khoanh vùng đúng cấu kiện, chặn phần tồn và làm việc với nhà cung cấp.",
+          "left": {
+            "title": "Không truy vết theo lô",
+            "items": [
+              "Không biết lô đã dùng ở cấu kiện nào",
+              "Phải kiểm tra, khoan mẫu diện rộng",
+              "Phần còn tồn vẫn có thể bị xuất dùng",
+              "Khó yêu cầu nhà cung cấp chịu trách nhiệm"
+            ]
+          },
+          "right": {
+            "title": "Có truy vết theo lô",
+            "items": [
+              "Khoanh vùng đúng cấu kiện đã dùng lô",
+              "Chặn ngay phần lô còn trong kho",
+              "Đủ chứng từ làm việc với nhà cung cấp",
+              "Lập NCR với phạm vi rõ ràng"
+            ]
+          }
+        }
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Chặn ngay phần lô còn tồn, đánh dấu không được xuất.",
+          "Lập phiếu không phù hợp (NCR) với phạm vi là các cấu kiện đã dùng lô, phối hợp tư vấn giám sát và thiết kế để quyết định biện pháp kiểm tra bổ sung hoặc xử lý.",
+          "Làm việc với nhà cung cấp trên cơ sở đơn hàng, phiếu nhập, chứng chỉ và kết quả thí nghiệm của đúng lô đó; trả phần tồn và thỏa thuận trách nhiệm.",
+          "Ghi nhận chi phí xử lý vào đúng hạng mục để phản ánh trong báo cáo chi phí và làm căn cứ yêu cầu bồi hoàn nếu có."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Serial và bảo hành thiết bị"
+      },
+      {
+        "type": "p",
+        "text": "Với thiết bị lắp đặt, serial giúp bàn giao cho chủ đầu tư danh sách thiết bị kèm vị trí lắp, ngày lắp và thời hạn bảo hành của từng chiếc. Khi một máy bơm hỏng sau bàn giao, đội bảo hành biết ngay nó thuộc đơn hàng nào, nhà cung cấp nào, còn bảo hành hay không."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ truy xuất nguồn gốc vật tư như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP hỗ trợ theo dõi vật tư theo lô và serial trong phân hệ kho; giá bình quân di động được tính theo kho, mã vật tư và lô. Các chứng từ kho – nhập từ đơn hàng, xuất, chuyển kho, trả nhà cung cấp, nhập lại từ công trường – giữ liên kết với đơn hàng và nhà cung cấp, và vật tư xuất cho dự án theo hạng mục WBS được ghi nhận vào sổ chi phí dự án. Phân hệ chất lượng có kiểm tra QA/QC và phiếu không phù hợp (NCR)."
+      },
+      {
+        "type": "p",
+        "text": "Chứng chỉ chất lượng có thể được nhà cung cấp tải lên qua cổng nhà cung cấp hoặc lưu trong quản lý tài liệu dự án có phiên bản; việc đối chiếu số lô trên chứng chỉ với hàng thực tế vẫn là bước kiểm tra của người nhận hàng. ConBase không có chức năng nhận dạng chữ (OCR) để đọc tự động chứng chỉ. Doanh nghiệp có thể đăng ký demo để xem trên dữ liệu mẫu."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Truy xuất nguồn gốc vật tư xây dựng là gì?",
+        "a": "Là khả năng biết một lô vật tư đến từ nhà cung cấp nào, có chứng chỉ và kết quả thí nghiệm gì, và đã được dùng vào cấu kiện, hạng mục nào trên công trình."
+      },
+      {
+        "q": "Vật tư nào nên quản lý theo lô, vật tư nào theo serial?",
+        "a": "Vật tư cùng nguồn sản xuất như thép, xi măng, cáp điện nên quản lý theo lô; thiết bị lắp đặt có bảo hành như máy bơm, tủ điện, điều hòa nên quản lý theo serial."
+      },
+      {
+        "q": "Lô vật tư chưa có chứng chỉ CO, CQ có được nhập kho không?",
+        "a": "Có thể nhập ở trạng thái chờ bổ sung với thời hạn rõ ràng, nhưng không nên đưa vào sử dụng cho đến khi đủ chứng chỉ và kết quả thí nghiệm theo yêu cầu của dự án."
+      },
+      {
+        "q": "Khi một lô thí nghiệm không đạt thì làm gì trước?",
+        "a": "Chặn ngay phần lô còn tồn, xác định các cấu kiện đã dùng lô qua phiếu xuất, rồi lập NCR và phối hợp tư vấn giám sát, thiết kế để quyết định biện pháp xử lý."
+      }
+    ]
+  },
+  "en": {
+    "slug": "material-lot-and-serial-traceability",
+    "title": "Construction material traceability: lots, serials and certificates",
+    "description": "Material traceability by lot and serial: what to record at receipt, storage and issue, linking CO and CQ certificates, and containing a lot that fails tests.",
+    "category": "Procurement",
+    "author": "ConBase team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "Material traceability is the ability to answer two questions about any lot on site: where did it come from, and what certificates and test results does it have; and which elements and work items was it used in. When all goes well, few people care. But when a rebar or cement sample fails a test, or an installed piece of equipment fails under warranty, a company that cannot trace pays in time, wide-area checks and credibility with the client."
+      },
+      {
+        "type": "p",
+        "text": "This article explains when to manage materials by lot and by serial number, the minimum data to record at receipt, storage and issue, how to link quality certificates to lots, and how to handle a lot that turns out to be defective."
+      },
+      {
+        "type": "h2",
+        "text": "Lots and serial numbers: two levels of traceability"
+      },
+      {
+        "type": "p",
+        "text": "Lot and serial tracking are both traceability, but suit different kinds of material:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "By lot: a group of items with the same production origin and certificates, such as rebar from the same heat, cement from the same production batch, cable from the same drum or bricks from the same firing. Items in a lot are treated as identical.",
+          "By serial number: each unit has its own identifier, typically equipment installed in the building such as pumps, switchboards, transformers, air conditioners, lifts and fire doors. Each unit has its own warranty record."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Not every material should be tracked by lot. Sand, aggregate, nails and tie wire rarely need it. Focus on materials that affect structure and safety, materials whose quality records require lot certificates, and equipment under warranty."
+      },
+      {
+        "type": "h2",
+        "text": "Data to record at each step"
+      },
+      {
+        "type": "p",
+        "text": "Traceability broken at one step is worthless. Lot data must flow unbroken from receipt to use."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "lot-trace-tree",
+          "kind": "tree",
+          "title": "What a material lot should trace back to",
+          "caption": "Material traceability means going from a lot number back to the supplier, certificates and test results, and forward to where it was used.",
+          "alt": "Tree diagram of material lot traceability: origin (supplier, purchase order, certificates), receipt (goods receipt, date, warehouse), testing (samples, results) and use (issue note, WBS item, structural location).",
+          "root": "Rebar lot D20 (hypothetical)",
+          "children": [
+            {
+              "label": "Origin",
+              "children": [
+                "Supplier, manufacturer",
+                "Purchase order",
+                "Origin, quality certs"
+              ]
+            },
+            {
+              "label": "Receipt",
+              "children": [
+                "Goods receipt",
+                "Date received",
+                "Receiving store"
+              ]
+            },
+            {
+              "label": "Testing",
+              "children": [
+                "Samples taken",
+                "Pass / fail result"
+              ]
+            },
+            {
+              "label": "Use",
+              "children": [
+                "Issue note",
+                "WBS item",
+                "Structural location"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "ol",
+        "items": [
+          "At receipt: record the lot or serial number on each receipt line, checked against the actual labels and the accompanying certificates. If one delivery contains several lots, split them into separate lines.",
+          "In storage: keep lots apart, especially rebar and cement; mark the lot on tags or storage areas.",
+          "At testing: record which lot each sample came from, the sampling date, laboratory and result. For materials that must be tested, lots without a result stay on hold and are not issued.",
+          "At issue: the issue note must state the lot or serial number and the work item and location; if several lots go into one element, record them all.",
+          "On transfer or return: keep the lot number on the transfer document and never merge lots."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Linking quality certificates to lots"
+      },
+      {
+        "type": "p",
+        "text": "Certificates of origin (CO) and certificates of quality (CQ) are usually issued per lot or per consignment. A common situation is that the site keeps one bundle of certificates for the whole contract with no idea which certificate belongs to which delivery. When acceptance or as-built records are prepared, someone has to go hunting for them."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Require suppliers to send certificates at delivery, stating the matching lot number; put this requirement in the contract.",
+          "Store digital certificates by project, named or tagged with the lot number so they can be found again.",
+          "At receipt, check that the lot number on the certificate matches the lot number on the actual goods.",
+          "A lot without certificates is received only on hold, with a deadline, before it may be used."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Specific requirements for certificates, sampling frequency and testing depend on the applicable standards, the project specifications and current regulations, so companies should check them against the design documents and with the supervision consultant."
+      },
+      {
+        "type": "quote",
+        "text": "A certificate not tied to a lot number only proves that the supplier has a certificate, not that the material on site complies."
+      },
+      {
+        "type": "h2",
+        "text": "When a lot has a problem: containment and response"
+      },
+      {
+        "type": "p",
+        "text": "Hypothetical example: a tensile test on a lot of D20 rebar fails to meet the required yield strength. The lot arrived on site as 18 tonnes, and 11 tonnes were issued over two weeks. If issue notes recorded the lot, the site team knows at once that those 11 tonnes went into the level 6 beams and slabs and the level 6–7 columns, and that 7 tonnes are still in the store. The next steps become clear."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "failed-test",
+          "kind": "compare",
+          "title": "When a rebar lot fails its test",
+          "caption": "With lot traceability, the impact narrows to the elements that actually used that lot instead of casting doubt over a whole floor.",
+          "alt": "Comparison of handling a failed material test: without lot traceability nobody knows where the lot was used and wide checks are needed; with material traceability the affected elements are identified, remaining stock is blocked and the supplier is engaged.",
+          "left": {
+            "title": "No lot traceability",
+            "items": [
+              "Unknown which elements used the lot",
+              "Wide-area checks and core sampling",
+              "Remaining stock may still be issued",
+              "Hard to hold the supplier accountable"
+            ]
+          },
+          "right": {
+            "title": "Lot traceability",
+            "items": [
+              "Pinpoint the elements that used the lot",
+              "Block remaining stock of the lot",
+              "Documents ready for the supplier",
+              "Raise an NCR with a clear scope"
+            ]
+          }
+        }
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Immediately block the remaining stock of the lot so it cannot be issued.",
+          "Raise a non-conformance report (NCR) scoped to the elements that used the lot, and work with the supervision consultant and designer on further testing or remedial measures.",
+          "Engage the supplier using the purchase order, receipt, certificates and test results for that exact lot; return the remaining stock and agree responsibility.",
+          "Record remediation costs against the right work item so they appear in cost reports and support any recovery claim."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Serial numbers and equipment warranties"
+      },
+      {
+        "type": "p",
+        "text": "For installed equipment, serial numbers let you hand the client a list of equipment with installation location, installation date and warranty period for each unit. When a pump fails after handover, the warranty team knows straight away which order and supplier it came from and whether it is still under warranty."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports material traceability"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP supports lot and serial tracking in the inventory module; moving average cost is calculated per warehouse, material and lot. Stock documents – receipts from purchase orders, issues, transfers, returns to supplier and returns from site – stay linked to orders and suppliers, and materials issued to a project by WBS item are recorded in the project cost ledger. The quality module includes QA/QC inspections and non-conformance reports (NCR)."
+      },
+      {
+        "type": "p",
+        "text": "Quality certificates can be uploaded by suppliers through the supplier portal or stored in versioned project document management; matching the lot number on a certificate to the actual goods remains a receiver’s check. ConBase has no optical character recognition (OCR) to read certificates automatically. Companies can request a demo to see this on sample data."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is construction material traceability?",
+        "a": "The ability to know which supplier a lot came from, what certificates and test results it has, and which elements and work items it was used in."
+      },
+      {
+        "q": "Which materials should be tracked by lot and which by serial number?",
+        "a": "Materials from a common production batch, such as rebar, cement and cable, are tracked by lot; installed equipment with warranties, such as pumps, switchboards and air conditioners, by serial number."
+      },
+      {
+        "q": "Can a lot without CO or CQ certificates be received?",
+        "a": "It can be received on hold with a clear deadline, but should not be used until the certificates and any required test results are in place."
+      },
+      {
+        "q": "What comes first when a lot fails its test?",
+        "a": "Block the remaining stock, identify the elements that used the lot from issue notes, then raise an NCR and work with the supervision consultant and designer on remediation."
+      }
+    ]
+  }
+}

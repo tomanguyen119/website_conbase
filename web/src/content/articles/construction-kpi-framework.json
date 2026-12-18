@@ -1,0 +1,514 @@
+{
+  "key": "construction-kpi-framework",
+  "published": "2026-12-18",
+  "cover": "executive360",
+  "modules": [
+    "reporting",
+    "project"
+  ],
+  "related": [
+    "ceo-dashboard-kpis",
+    "project-profitability",
+    "self-service-reporting"
+  ],
+  "vi": {
+    "slug": "bo-kpi-doanh-nghiep-xay-dung",
+    "title": "KPI doanh nghiệp xây dựng: bộ chỉ số theo cấp công ty, dự án, bộ phận",
+    "description": "KPI doanh nghiệp xây dựng nên chia theo ba cấp công ty – dự án – bộ phận. Cách chọn chỉ số, viết định nghĩa, giao người sở hữu và lấy dữ liệu từ chứng từ gốc.",
+    "category": "Quản trị doanh nghiệp xây dựng",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 7,
+    "body": [
+      {
+        "type": "p",
+        "text": "KPI doanh nghiệp xây dựng thường được đặt ra vào đầu năm, treo lên bảng tin rồi bị quên, vì không ai biết số liệu lấy từ đâu và ai chịu trách nhiệm cải thiện. Một bộ KPI dùng được phải nối từ mục tiêu của công ty xuống từng dự án và từng bộ phận, với định nghĩa rõ ràng và nguồn dữ liệu kiểm chứng được."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết đề xuất cách xây dựng bộ KPI theo ba cấp – công ty, dự án, bộ phận – cách viết “thẻ định nghĩa” cho từng chỉ số, cách cân bằng chỉ số kết quả với chỉ số dẫn dắt, và nhịp rà soát để KPI thực sự dẫn đến hành động. Nếu bạn đang tìm cách trình bày chỉ số trên màn hình cho giám đốc, hãy đọc thêm bài về dashboard quản trị; bài này tập trung vào việc thiết kế chính bộ chỉ số."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao KPI trong doanh nghiệp xây dựng hay thất bại"
+      },
+      {
+        "type": "p",
+        "text": "Đặc thù của ngành xây dựng là doanh thu và chi phí gắn với từng công trình, kéo dài nhiều năm và được ghi nhận theo nghiệm thu chứ không đều theo tháng. Vì vậy những KPI quen thuộc từ ngành thương mại như doanh số tháng hay số đơn hàng thường cho tín hiệu sai. Các lỗi phổ biến gồm:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Chỉ số không có định nghĩa thống nhất: “lợi nhuận dự án” ở phòng kế toán là số đã hạch toán, còn ở ban chỉ huy là số dự kiến khi hoàn thành.",
+          "KPI cấp công ty không nối xuống dự án, nên giám đốc dự án không biết mình đóng góp vào mục tiêu chung như thế nào.",
+          "Quá nhiều chỉ số: mỗi phòng đưa ra hàng chục KPI và không ai theo dõi hết.",
+          "Chỉ đo kết quả cuối kỳ, khi đã quá muộn để điều chỉnh.",
+          "Số liệu do chính người được đánh giá tự tổng hợp trên Excel, khó kiểm chứng và dễ bị “làm đẹp”."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Ba cấp KPI: công ty – dự án – bộ phận"
+      },
+      {
+        "type": "p",
+        "text": "Cách tiếp cận bền vững là coi bộ KPI như một cái cây. Ở gốc là vài mục tiêu của công ty; mỗi mục tiêu được phân rã thành chỉ số ở cấp dự án, còn các bộ phận chức năng có chỉ số đo chất lượng quy trình mà họ phụ trách. Mỗi chỉ số cấp dưới phải trả lời được câu hỏi: nó giúp chỉ số cấp trên tốt lên như thế nào?"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "kpi-levels",
+          "kind": "tree",
+          "title": "Bộ KPI doanh nghiệp xây dựng theo ba cấp",
+          "caption": "Mục tiêu công ty được phân rã thành chỉ số dự án dùng chung; các bộ phận đo chất lượng quy trình mà họ sở hữu.",
+          "alt": "Sơ đồ cây KPI doanh nghiệp xây dựng ba cấp: cấp công ty (backlog, lợi nhuận, dòng tiền), cấp dự án (chi phí, tiến độ, thu tiền) và cấp bộ phận (dự toán, mua hàng, kế toán, chỉ huy trưởng).",
+          "root": "KPI doanh nghiệp xây dựng",
+          "children": [
+            {
+              "label": "Cấp công ty",
+              "children": [
+                "Backlog hợp đồng",
+                "Lợi nhuận dự kiến",
+                "Dòng tiền thuần",
+                "Tuổi nợ phải thu"
+              ]
+            },
+            {
+              "label": "Cấp dự án",
+              "children": [
+                "Chênh lệch EAC/ngân sách",
+                "Cam kết/ngân sách",
+                "Tiến độ khối lượng",
+                "Nghiệm thu chưa thu tiền"
+              ]
+            },
+            {
+              "label": "Cấp bộ phận",
+              "children": [
+                "Dự toán: độ chính xác",
+                "Mua hàng: thời gian PR–PO",
+                "Kế toán: ngày chốt số",
+                "Chỉ huy: báo cáo đúng hạn"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Cấp công ty"
+      },
+      {
+        "type": "p",
+        "text": "Năm đến tám chỉ số phản ánh sức khỏe toàn doanh nghiệp: giá trị hợp đồng còn phải thực hiện (backlog), lợi nhuận gộp dự kiến của danh mục dự án, dòng tiền thuần và khoảng thiếu vốn dự báo, tuổi công nợ phải thu, tỷ lệ trúng thầu tính theo giá trị. Chỉ số cấp công ty thường được xem theo tháng hoặc theo quý."
+      },
+      {
+        "type": "h3",
+        "text": "Cấp dự án"
+      },
+      {
+        "type": "p",
+        "text": "Mọi dự án dùng cùng một bộ chỉ số để so sánh được với nhau: chênh lệch giữa chi phí dự báo khi hoàn thành (EAC) và ngân sách, tỷ lệ chi phí cam kết trên ngân sách, tiến độ theo khối lượng đã xác nhận so với kế hoạch, giá trị đã thi công nhưng chưa nghiệm thu, giá trị đã nghiệm thu nhưng chưa thu tiền, số vấn đề chất lượng và an toàn còn mở quá hạn."
+      },
+      {
+        "type": "h3",
+        "text": "Cấp bộ phận"
+      },
+      {
+        "type": "p",
+        "text": "Bộ phận chức năng nên được đo bằng chất lượng và tốc độ của quy trình mà họ sở hữu. Phòng dự toán đo thời gian hoàn thành hồ sơ và độ lệch giữa dự toán với chi phí thực tế của các dự án đã đóng. Phòng mua hàng đo thời gian từ phiếu yêu cầu đến đơn hàng và tỷ lệ giá trị mua qua chào giá cạnh tranh. Phòng kế toán đo số ngày chốt số tháng và giá trị chi phí chưa phân bổ vào công trình. Ban chỉ huy đo tỷ lệ nhật ký và báo cáo tiến độ nộp đúng hạn."
+      },
+      {
+        "type": "h2",
+        "text": "Thẻ định nghĩa: mỗi KPI cần năm thông tin"
+      },
+      {
+        "type": "p",
+        "text": "Trước khi đưa một chỉ số vào bộ KPI, hãy viết cho nó một “thẻ định nghĩa”. Nếu chưa điền đủ năm ô dưới đây, chỉ số đó chưa sẵn sàng để dùng:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Công thức chính xác, kể cả trường hợp đặc biệt – ví dụ lợi nhuận dự kiến tính trên giá trị hợp đồng đã gồm phụ lục phát sinh đã ký hay chưa.",
+          "Nguồn dữ liệu: chứng từ hoặc màn hình nào tạo ra con số – sổ chi phí dự án, biên bản nghiệm thu, hồ sơ thanh toán, đơn hàng.",
+          "Người sở hữu: một người cụ thể chịu trách nhiệm giải thích và cải thiện, không phải “phòng ban” chung chung.",
+          "Tần suất và thời điểm chốt: theo tuần, tháng hay quý; số liệu được chốt vào ngày nào.",
+          "Ngưỡng hành động: mức nào là xanh, vàng, đỏ và khi chuyển đỏ thì ai phải làm gì."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "kpi-cards",
+          "kind": "matrix",
+          "title": "Thẻ định nghĩa rút gọn cho bốn KPI",
+          "caption": "Mỗi KPI cần nguồn dữ liệu, một người sở hữu, tần suất và ngưỡng hành động; thiếu một ô là chỉ số chưa sẵn sàng.",
+          "alt": "Bảng ví dụ thẻ định nghĩa KPI doanh nghiệp xây dựng: chênh lệch EAC, tiến độ khối lượng, nghiệm thu chưa thu tiền và thời gian PR đến PO, với nguồn dữ liệu, người sở hữu, tần suất và ngưỡng đỏ.",
+          "note": "Ví dụ giả định",
+          "corner": "KPI",
+          "columns": [
+            "Nguồn dữ liệu",
+            "Người sở hữu",
+            "Tần suất",
+            "Ngưỡng đỏ"
+          ],
+          "rows": [
+            {
+              "label": "Chênh lệch EAC",
+              "cells": [
+                "Sổ chi phí, dự báo",
+                "Giám đốc dự án",
+                "Tháng",
+                "Vượt 3%"
+              ]
+            },
+            {
+              "label": "Tiến độ khối lượng",
+              "cells": [
+                "Tiến độ đã xác nhận",
+                "Chỉ huy trưởng",
+                "Tuần",
+                "Chậm 5 điểm"
+              ]
+            },
+            {
+              "label": "Nghiệm thu chưa thu",
+              "cells": [
+                "Hồ sơ thanh toán",
+                "Giám đốc dự án",
+                "Tuần",
+                "Quá 30 ngày"
+              ]
+            },
+            {
+              "label": "Thời gian PR–PO",
+              "cells": [
+                "Phiếu yêu cầu, đơn hàng",
+                "Trưởng mua hàng",
+                "Tuần",
+                "Quá 7 ngày"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Thẻ định nghĩa cũng là nơi ghi lại mỗi lần công thức thay đổi. Nếu giữa năm công ty quyết định tính lợi nhuận dự kiến theo cách khác, các con số trước và sau thời điểm đó không còn so sánh trực tiếp được – cần ghi chú rõ để người đọc báo cáo không kết luận sai."
+      },
+      {
+        "type": "h2",
+        "text": "Cân bằng chỉ số kết quả và chỉ số dẫn dắt"
+      },
+      {
+        "type": "p",
+        "text": "Chỉ số kết quả cho biết điều gì đã xảy ra: lợi nhuận đã ghi nhận, tiền đã thu. Chỉ số dẫn dắt báo trước điều sắp xảy ra: cam kết đã vượt ngân sách dù chi phí thực tế còn thấp, khối lượng đã thi công nhưng chưa lập hồ sơ nghiệm thu, bảo lãnh sắp hết hạn. Một bộ KPI tốt có ít nhất một chỉ số dẫn dắt cho mỗi mục tiêu."
+      },
+      {
+        "type": "p",
+        "text": "Ví dụ giả định: mục tiêu công ty là dòng tiền thuần dương trong mỗi quý. Chỉ số kết quả là dòng tiền thuần thực tế. Chỉ số dẫn dắt ở cấp dự án là “giá trị đã nghiệm thu nhưng chưa lập hồ sơ thanh toán” và “số ngày từ nghiệm thu đến khi chủ đầu tư xác nhận hồ sơ”. Nếu dự án A có 3,2 tỷ đồng đã nghiệm thu nhưng chưa lập hồ sơ quá 20 ngày, giám đốc tài chính biết sớm một khoản thu sẽ bị trễ, trước khi nó hiện ra trên báo cáo dòng tiền quý."
+      },
+      {
+        "type": "quote",
+        "text": "KPI chỉ có giá trị khi một người cụ thể biết phải làm gì vào sáng thứ Hai lúc chỉ số chuyển sang màu đỏ."
+      },
+      {
+        "type": "h2",
+        "text": "Triển khai bộ KPI trong 90 ngày"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Tuần 1–2: ban giám đốc chọn 3–5 mục tiêu năm và tối đa 8 KPI cấp công ty.",
+          "Tuần 3–4: phân rã thành bộ chỉ số dự án dùng chung cho mọi công trình; thống nhất cấu trúc WBS và bộ mã chi phí để số liệu so sánh được.",
+          "Tuần 5–6: mỗi bộ phận đề xuất 3–4 chỉ số quy trình, viết thẻ định nghĩa để ban giám đốc duyệt.",
+          "Tuần 7–10: chạy thử, đối chiếu số tính từ hệ thống với số tổng hợp thủ công, sửa định nghĩa ở chỗ chưa khớp.",
+          "Tuần 11–13: đưa KPI vào họp giao ban tháng; mỗi chỉ số đỏ phải có người giải trình và hành động kèm hạn hoàn thành."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Không nên gắn KPI với thưởng phạt ngay trong quý đầu. Khi định nghĩa và dữ liệu chưa ổn định, việc gắn với thu nhập sẽ khiến mọi người tranh luận về con số thay vì cải thiện công việc."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ đo KPI như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP không áp đặt một bộ KPI cố định, nhưng cung cấp nền dữ liệu để tính chỉ số từ chứng từ gốc. Chi phí dự án được theo dõi theo các trạng thái ngân sách, cam kết, thực tế và dự báo trên ma trận WBS × mã chi phí; tiến độ được cộng dồn từ các báo cáo khối lượng đã được người thứ hai xác nhận; nghiệm thu, hồ sơ thanh toán, công nợ phải thu và dòng tiền nằm trong cùng hệ thống. Report Studio có lớp dữ liệu ngữ nghĩa với các thước đo có công thức được quản lý phiên bản, cho phép dựng báo cáo và dashboard có bộ lọc, khoan sâu, phân tích theo dự án, chi nhánh, đối tác, mã chi phí, WBS và thời gian."
+      },
+      {
+        "type": "p",
+        "text": "Màn hình tổng hợp doanh nghiệp có các bảng theo vai trò như CEO, CFO, giám đốc dự án, chỉ huy trưởng và kế toán, trong đó mỗi con số được gắn nhãn thực tế, đã xác nhận, kế hoạch, dự báo hoặc suy luận – điều quan trọng khi một bộ KPI trộn cả số đã xảy ra và số dự kiến. Một số chỉ số cấp bộ phận có thể cần được thiết kế thêm trên Report Studio tùy dữ liệu của từng doanh nghiệp. Bạn có thể đăng ký buổi tư vấn để cùng rà soát bộ KPI hiện có trên dữ liệu mẫu."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Doanh nghiệp xây dựng nên có bao nhiêu KPI?",
+        "a": "Cấp công ty nên giới hạn khoảng 5–8 chỉ số, mỗi dự án dùng chung một bộ khoảng 6–10 chỉ số và mỗi bộ phận 3–4 chỉ số quy trình. Ít mà được theo dõi đều đặn tốt hơn nhiều mà bị bỏ quên."
+      },
+      {
+        "q": "KPI dự án xây dựng khác KPI công ty thế nào?",
+        "a": "KPI công ty phản ánh sức khỏe toàn danh mục như backlog, lợi nhuận và dòng tiền. KPI dự án đo chi phí, tiến độ, nghiệm thu và thu tiền của từng công trình theo cùng định nghĩa để so sánh được."
+      },
+      {
+        "q": "Chỉ số dẫn dắt trong xây dựng là gì?",
+        "a": "Là chỉ số báo trước kết quả, như cam kết vượt ngân sách hay khối lượng đã nghiệm thu nhưng chưa lập hồ sơ thanh toán. Nó cho phép hành động trước khi lợi nhuận hay dòng tiền bị ảnh hưởng."
+      },
+      {
+        "q": "Có nên gắn KPI với lương thưởng ngay từ đầu?",
+        "a": "Nên chạy thử ít nhất một quý để ổn định định nghĩa và dữ liệu. Gắn thưởng phạt khi số liệu chưa tin cậy dễ dẫn đến tranh cãi và làm đẹp số."
+      }
+    ]
+  },
+  "en": {
+    "slug": "construction-company-kpi-framework",
+    "title": "Construction company KPIs: a framework by company, project and team",
+    "description": "A construction company KPI framework at three levels – company, project, department: choosing metrics, writing definitions, assigning owners and sourcing data.",
+    "category": "Construction business management",
+    "author": "ConBase team",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Construction company KPIs are often set at the start of the year, pinned to a noticeboard and then forgotten, because nobody knows where the numbers come from or who is responsible for improving them. A usable KPI set has to cascade from company goals down to every project and every department, with clear definitions and data sources that can be verified."
+      },
+      {
+        "type": "p",
+        "text": "This article proposes a KPI framework at three levels – company, project and department – shows how to write a “definition card” for each metric, how to balance lagging and leading indicators, and how to set a review rhythm so that KPIs actually lead to action. If you are looking for how to present metrics on a screen for the CEO, see our article on management dashboards; this one focuses on designing the KPI set itself."
+      },
+      {
+        "type": "h2",
+        "text": "Why KPIs often fail in construction companies"
+      },
+      {
+        "type": "p",
+        "text": "In construction, revenue and cost belong to individual projects that run for years and are recognised through certified work, not evenly month by month. That is why KPIs borrowed from trading businesses, such as monthly sales or order counts, often send the wrong signals. Typical mistakes include:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "No shared definitions: “project profit” in accounting is the booked figure, while on site it means the forecast at completion.",
+          "Company KPIs do not cascade to projects, so project directors cannot see how they contribute to the overall goal.",
+          "Too many metrics: every department proposes dozens of KPIs and nobody follows them all.",
+          "Only end-of-period results are measured, when it is too late to correct course.",
+          "Figures are compiled in Excel by the very people being assessed, which makes them hard to verify and easy to polish."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Three KPI levels: company, project, department"
+      },
+      {
+        "type": "p",
+        "text": "A durable approach treats the KPI set as a tree. At the root are a few company goals; each goal breaks down into project-level metrics, while functional departments have metrics that measure the quality of the processes they own. Every lower-level metric must answer one question: how does it help the metric above it improve?"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "kpi-levels",
+          "kind": "tree",
+          "title": "Construction company KPIs at three levels",
+          "caption": "Company goals cascade into a shared set of project KPIs; departments measure the quality of the processes they own.",
+          "alt": "Tree diagram of construction company KPIs at three levels: company (backlog, profit, cash flow), project (cost, progress, collections) and department (estimating, procurement, accounting, site management).",
+          "root": "Construction company KPIs",
+          "children": [
+            {
+              "label": "Company level",
+              "children": [
+                "Contract backlog",
+                "Forecast profit",
+                "Net cash flow",
+                "Receivables ageing"
+              ]
+            },
+            {
+              "label": "Project level",
+              "children": [
+                "EAC vs budget variance",
+                "Committed vs budget",
+                "Quantity-based progress",
+                "Certified, not collected"
+              ]
+            },
+            {
+              "label": "Department level",
+              "children": [
+                "Estimating: accuracy",
+                "Procurement: PR-to-PO time",
+                "Accounting: days to close",
+                "Site: reports on time"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Company level"
+      },
+      {
+        "type": "p",
+        "text": "Five to eight metrics that reflect the health of the whole business: remaining contract value (backlog), forecast gross profit of the project portfolio, net cash flow and forecast funding gap, receivables ageing, and win rate by value. Company-level metrics are usually reviewed monthly or quarterly."
+      },
+      {
+        "type": "h3",
+        "text": "Project level"
+      },
+      {
+        "type": "p",
+        "text": "Every project uses the same set of metrics so they can be compared: variance between estimate at completion (EAC) and budget, committed cost as a share of budget, progress by verified quantities against plan, work done but not yet certified, work certified but not yet collected, and overdue open quality and safety issues."
+      },
+      {
+        "type": "h3",
+        "text": "Department level"
+      },
+      {
+        "type": "p",
+        "text": "Functional departments should be measured by the quality and speed of the processes they own. Estimating measures turnaround time and the gap between estimates and actual cost on closed projects. Procurement measures time from purchase request to purchase order and the share of spend bought through competitive quotations. Accounting measures days to close the month and the value of cost not yet allocated to projects. Site management measures how many diaries and progress reports are submitted on time."
+      },
+      {
+        "type": "h2",
+        "text": "Definition cards: five facts every KPI needs"
+      },
+      {
+        "type": "p",
+        "text": "Before a metric joins the KPI set, write a “definition card” for it. If any of the five fields below is still empty, the metric is not ready to use:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "The exact formula, including edge cases – for example whether forecast profit is based on contract value including signed variation appendices or not.",
+          "Data source: which document or screen produces the number – project cost ledger, acceptance records, payment claims, purchase orders.",
+          "Owner: one named person responsible for explaining and improving it, not a vague “department”.",
+          "Frequency and cut-off: weekly, monthly or quarterly, and the date on which figures are closed.",
+          "Action thresholds: what counts as green, amber and red, and who does what when it turns red."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "kpi-cards",
+          "kind": "matrix",
+          "title": "Short definition cards for four KPIs",
+          "caption": "Every KPI needs a data source, one owner, a frequency and an action threshold; if a cell is empty, the KPI is not ready.",
+          "alt": "Example table of construction company KPI definition cards: EAC variance, quantity-based progress, certified but not collected and PR-to-PO time, with data source, owner, frequency and red threshold.",
+          "note": "Hypothetical example",
+          "corner": "KPI",
+          "columns": [
+            "Data source",
+            "Owner",
+            "Frequency",
+            "Red threshold"
+          ],
+          "rows": [
+            {
+              "label": "EAC variance",
+              "cells": [
+                "Cost ledger, forecast",
+                "Project director",
+                "Monthly",
+                "Over by 3%"
+              ]
+            },
+            {
+              "label": "Quantity progress",
+              "cells": [
+                "Verified progress",
+                "Site manager",
+                "Weekly",
+                "5 points behind"
+              ]
+            },
+            {
+              "label": "Certified, not collected",
+              "cells": [
+                "Payment claims",
+                "Project director",
+                "Weekly",
+                "Over 30 days"
+              ]
+            },
+            {
+              "label": "PR-to-PO time",
+              "cells": [
+                "Requests, orders",
+                "Head of procurement",
+                "Weekly",
+                "Over 7 days"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "The definition card is also where formula changes are recorded. If the company decides mid-year to calculate forecast profit differently, figures before and after that date are no longer directly comparable – note it clearly so that readers of the report do not draw the wrong conclusions."
+      },
+      {
+        "type": "h2",
+        "text": "Balance lagging and leading indicators"
+      },
+      {
+        "type": "p",
+        "text": "Lagging indicators tell you what has already happened: profit booked, cash collected. Leading indicators warn you about what is coming: commitments already over budget while actual cost is still low, work completed but not yet submitted for acceptance, guarantees about to expire. A good KPI set has at least one leading indicator for each goal."
+      },
+      {
+        "type": "p",
+        "text": "Hypothetical example: the company goal is positive net cash flow every quarter. The lagging indicator is actual net cash flow. The leading indicators at project level are “value certified but not yet claimed” and “days from acceptance to client approval of the claim”. If project A has VND 3.2 billion certified but not claimed for more than 20 days, the finance director knows early that a receipt will be late, before it shows up in the quarterly cash flow report."
+      },
+      {
+        "type": "quote",
+        "text": "A KPI is only worth having when a named person knows what to do on Monday morning when it turns red."
+      },
+      {
+        "type": "h2",
+        "text": "Rolling out a KPI set in 90 days"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Weeks 1–2: the board selects 3–5 annual goals and no more than 8 company-level KPIs.",
+          "Weeks 3–4: cascade them into a project KPI set shared by all sites; agree a common WBS structure and cost code set so figures are comparable.",
+          "Weeks 5–6: each department proposes 3–4 process metrics and writes definition cards for board approval.",
+          "Weeks 7–10: run a pilot, reconcile system-calculated figures with manual ones and fix definitions where they do not match.",
+          "Weeks 11–13: bring the KPIs into the monthly management meeting; every red metric needs an owner who explains it and an action with a deadline."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Avoid tying KPIs to bonuses in the first quarter. While definitions and data are still settling, linking them to pay makes people argue about numbers instead of improving the work."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports KPI measurement"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP does not impose a fixed KPI set, but it provides the data foundation to calculate metrics from source documents. Project cost is tracked through budget, committed, incurred and forecast stages on a WBS × cost code matrix; progress is rolled up from quantity entries verified by a second person; acceptances, payment claims, receivables and cash flow live in the same system. Report Studio has a semantic data layer with versioned measure formulas, so you can build reports and dashboards with filters and drill-down, analysed by project, branch, partner, cost code, WBS and date."
+      },
+      {
+        "type": "p",
+        "text": "The enterprise summary offers role-based boards for the CEO, CFO, project director, site manager and accountant, where each figure is labelled actual, confirmed, plan, forecast or inferred – important when a KPI set mixes what has happened with what is expected. Some department-level metrics may need to be designed in Report Studio depending on each company's data. You can request a consultation to review your current KPI set on sample data. Note that the ERP interface itself is in Vietnamese."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How many KPIs should a construction company have?",
+        "a": "Keep company level to about 5–8 metrics, a shared set of roughly 6–10 per project and 3–4 process metrics per department. A few metrics tracked consistently beat many that are ignored."
+      },
+      {
+        "q": "How do project KPIs differ from company KPIs?",
+        "a": "Company KPIs reflect the health of the whole portfolio, such as backlog, profit and cash flow. Project KPIs measure each project's cost, progress, acceptance and collections using the same definitions so they can be compared."
+      },
+      {
+        "q": "What is a leading indicator in construction?",
+        "a": "A metric that signals a result in advance, such as commitments exceeding budget or certified work not yet claimed. It lets you act before profit or cash flow is affected."
+      },
+      {
+        "q": "Should KPIs be linked to bonuses from the start?",
+        "a": "Run them for at least one quarter first to stabilise definitions and data. Linking pay to unreliable figures tends to cause disputes and number polishing."
+      }
+    ]
+  }
+}

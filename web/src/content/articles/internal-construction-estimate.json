@@ -1,0 +1,440 @@
+{
+  "key": "internal-construction-estimate",
+  "published": "2026-12-18",
+  "cover": "estimate",
+  "modules": [
+    "estimation",
+    "cost"
+  ],
+  "related": [
+    "budget-revision-control",
+    "tender-pricing-strategy",
+    "subcontractor-management"
+  ],
+  "vi": {
+    "slug": "du-toan-thi-cong-noi-bo",
+    "title": "Dự toán thi công nội bộ: khác dự toán dự thầu thế nào, giao khoán ra sao",
+    "description": "Dự toán thi công nội bộ khác dự toán dự thầu ở mục đích, định mức, nguồn giá và cấu trúc. Hướng dẫn lập, tính lãi kế hoạch và dùng làm căn cứ giao khoán.",
+    "category": "Dự toán xây dựng",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "Dự toán thi công nội bộ là bộ dự toán nhà thầu tự lập sau khi trúng thầu để trả lời câu hỏi: với biện pháp, tổ đội và nguồn cung của chính mình, làm công trình này thật sự hết bao nhiêu tiền? Nhiều doanh nghiệp bỏ qua bước này, lấy luôn dự toán dự thầu hoặc bảng giá hợp đồng làm căn cứ quản lý. Kết quả là ngân sách cho công trường quá rộng, giá giao khoán cho thầu phụ, tổ đội không có căn cứ, và lãi kế hoạch chỉ được biết khi đã quá muộn."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết phân biệt dự toán thi công nội bộ với dự toán dự thầu, hướng dẫn các bước lập, cách tính lãi kế hoạch và cách dùng dự toán nội bộ làm căn cứ giao khoán."
+      },
+      {
+        "type": "h2",
+        "text": "Dự toán dự thầu và dự toán thi công nội bộ khác nhau thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Dự toán dự thầu phục vụ việc xác định giá chào: nó phải bám theo bảng khối lượng mời thầu, cấu trúc và yêu cầu của hồ sơ, và thường được lập trong thời gian ngắn khi biện pháp thi công chưa chốt. Dự toán thi công nội bộ phục vụ việc quản lý chi phí: nó dùng định mức và giá phản ánh thực tế của doanh nghiệp, được tổ chức theo cách công trường sẽ thi công và mua hàng."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "tender-vs-internal",
+          "kind": "matrix",
+          "title": "Dự toán dự thầu và dự toán thi công nội bộ",
+          "caption": "Hai bộ dự toán trả lời hai câu hỏi khác nhau: bán với giá bao nhiêu, và làm thật hết bao nhiêu.",
+          "alt": "Bảng so sánh dự toán dự thầu với dự toán thi công nội bộ theo mục đích, định mức, nguồn giá, cấu trúc và người sử dụng.",
+          "corner": "Tiêu chí",
+          "columns": [
+            "Dự toán dự thầu",
+            "Dự toán thi công"
+          ],
+          "rows": [
+            {
+              "label": "Mục đích",
+              "cells": [
+                "Xác định giá chào",
+                "Đặt chi phí mục tiêu"
+              ]
+            },
+            {
+              "label": "Định mức",
+              "cells": [
+                "Theo yêu cầu hồ sơ thầu",
+                "Định mức doanh nghiệp"
+              ]
+            },
+            {
+              "label": "Nguồn giá",
+              "cells": [
+                "Bộ giá áp dụng cho gói thầu",
+                "Báo giá NCC, giá mua gần đây"
+              ]
+            },
+            {
+              "label": "Cấu trúc",
+              "cells": [
+                "Theo BOQ hợp đồng",
+                "Theo WBS và gói giao khoán"
+              ]
+            },
+            {
+              "label": "Người dùng chính",
+              "cells": [
+                "Phòng đấu thầu",
+                "Ban chỉ huy, mua hàng"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Khối lượng: dự toán dự thầu dùng khối lượng mời thầu; dự toán nội bộ dùng khối lượng đã kiểm tra lại theo bản vẽ thi công, kể cả các công việc phụ trợ không có trong BOQ hợp đồng như biện pháp, lán trại, đường tạm.",
+          "Định mức: dự toán nội bộ ưu tiên định mức doanh nghiệp đã kiểm chứng, phản ánh năng suất tổ đội và loại máy thực tế.",
+          "Giá: dùng báo giá nhà cung cấp, giá mua gần đây, giá khoán thầu phụ dự kiến, thay vì bảng giá công bố.",
+          "Cấu trúc: tổ chức theo WBS thi công và gói giao khoán, không nhất thiết theo thứ tự BOQ hợp đồng."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Các bước lập dự toán thi công nội bộ"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Rà soát hợp đồng: phạm vi, BOQ, đơn giá, điều kiện điều chỉnh giá, các khoản giữ lại; ghi nhận các rủi ro thương mại.",
+          "Chốt biện pháp thi công chính: phương án móng, cốp pha, vận chuyển lên cao, phân đợt đổ bê tông – vì biện pháp quyết định định mức và máy.",
+          "Kiểm tra khối lượng theo bản vẽ thi công, bổ sung công việc phụ trợ và biện pháp.",
+          "Áp định mức doanh nghiệp và bộ giá nội bộ cho từng công tác; với công tác sẽ giao thầu phụ trọn gói, dùng giá khoán dự kiến.",
+          "Tính chi phí chung công trường: ban chỉ huy, lán trại, điện nước, bảo hiểm, an toàn, thí nghiệm.",
+          "Gắn từng dòng với WBS và mã chi phí, so sánh với hợp đồng để ra lãi kế hoạch, trình duyệt."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Ánh xạ với BOQ hợp đồng"
+      },
+      {
+        "type": "p",
+        "text": "Vì cấu trúc khác nhau, cần giữ liên kết giữa dòng dự toán nội bộ và dòng BOQ hợp đồng tương ứng. Liên kết này cho phép so sánh chi phí nội bộ với doanh thu ở cùng một hạng mục, và sau này đối chiếu khi nghiệm thu với chủ đầu tư."
+      },
+      {
+        "type": "h2",
+        "text": "Lãi kế hoạch: so sánh đúng thứ cần so sánh"
+      },
+      {
+        "type": "p",
+        "text": "Lãi kế hoạch là chênh lệch giữa giá trị hợp đồng và chi phí dự kiến. Để con số có ý nghĩa, phải so sánh cùng phạm vi: thường so chi phí trực tiếp theo hợp đồng với chi phí trực tiếp trong dự toán nội bộ trước, sau đó mới xét đến chi phí chung, chi phí quản lý doanh nghiệp và dự phòng."
+      },
+      {
+        "type": "p",
+        "text": "Ví dụ giả định: hợp đồng có giá trị 50 tỷ đồng, trong đó chi phí trực tiếp tính theo đơn giá hợp đồng là 42 tỷ đồng. Dự toán thi công nội bộ cho phần trực tiếp là 38,5 tỷ đồng. Lãi kế hoạch trên chi phí trực tiếp là 3,5 tỷ đồng. Từ đó trừ tiếp chi phí chung công trường và phần phân bổ chi phí văn phòng để ra lãi gộp kế hoạch của dự án."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "planned-margin",
+          "kind": "bars",
+          "title": "Từ chi phí trực tiếp theo hợp đồng đến lãi kế hoạch",
+          "caption": "Dự toán thi công nội bộ thấp hơn chi phí trực tiếp theo hợp đồng 3,5 tỷ đồng – đó là lãi kế hoạch trên phần chi phí trực tiếp cần bảo vệ.",
+          "alt": "Biểu đồ cột giả định về dự toán thi công nội bộ: chi phí trực tiếp theo hợp đồng 42 tỷ, dự toán thi công nội bộ 38,5 tỷ, lãi kế hoạch trên chi phí trực tiếp 3,5 tỷ đồng.",
+          "note": "Ví dụ giả định",
+          "unit": "tỷ đồng",
+          "items": [
+            {
+              "label": "CPTT theo hợp đồng",
+              "value": 42,
+              "tone": "muted"
+            },
+            {
+              "label": "Dự toán thi công nội bộ",
+              "value": 38.5
+            },
+            {
+              "label": "Lãi kế hoạch trên CPTT",
+              "value": 3.5,
+              "tone": "accent"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Phân tích lãi kế hoạch theo từng hạng mục thường cho thấy bức tranh không đều: hạng mục kết cấu có thể lãi tốt, trong khi hạng mục hoàn thiện hoặc cơ điện lại lỗ vì đơn giá hợp đồng thấp. Biết sớm điều này giúp giám đốc dự án tập trung kiểm soát đúng chỗ và chuẩn bị đàm phán phát sinh."
+      },
+      {
+        "type": "h2",
+        "text": "Dùng dự toán nội bộ làm căn cứ giao khoán"
+      },
+      {
+        "type": "p",
+        "text": "Giao khoán cho tổ đội hoặc thầu phụ là cách phổ biến để chuyển rủi ro năng suất ra khỏi công ty. Dự toán thi công nội bộ là căn cứ để đặt trần giá khoán: giá khoán cho một gói công việc không nên vượt giá trị dự toán nội bộ của chính gói đó, trừ khi có lý do và được phê duyệt."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Chia dự toán nội bộ thành các gói giao khoán rõ phạm vi: ví dụ gói nhân công kết cấu, gói xây trát, gói cơ điện trọn gói.",
+          "Ghi rõ trong mỗi gói phần nào công ty cấp vật tư, phần nào thầu phụ tự lo, để tránh tính trùng hoặc bỏ sót.",
+          "So sánh báo giá nhận được với dự toán nội bộ của gói trước khi chọn thầu phụ.",
+          "Khi giá khoán thấp hơn dự toán, phần chênh lệch là dư địa; khi cao hơn, phải xem lại định mức, biện pháp hoặc chấp nhận giảm lãi có phê duyệt."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "Dự toán dự thầu cho biết công ty bán với giá bao nhiêu; dự toán thi công nội bộ cho biết công ty được phép tiêu bao nhiêu."
+      },
+      {
+        "type": "h2",
+        "text": "Từ dự toán nội bộ đến ngân sách và kiểm soát chi phí"
+      },
+      {
+        "type": "p",
+        "text": "Sau khi được duyệt, dự toán thi công nội bộ trở thành đầu vào để lập ngân sách gốc của dự án theo WBS và mã chi phí. Mọi đơn hàng, hợp đồng thầu phụ, phiếu xuất kho sau đó được so với ngân sách này. Việc lập ngân sách, giữ ngân sách gốc và điều chỉnh có kiểm soát được trình bày chi tiết trong bài viết về ngân sách dự án."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ dự toán thi công nội bộ như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP có loại hồ sơ dự toán “thi công nội bộ” bên cạnh dự toán thiết kế, dự thầu, hợp đồng, điều chỉnh và quyết toán, mỗi hồ sơ có phương án và phiên bản. Chức năng dự toán nội bộ từ hợp đồng tính lãi kế hoạch bằng cách so sánh phần chi phí trực tiếp giữa hợp đồng và dự toán nội bộ. Bộ giá cho phép dùng nguồn báo giá nhà cung cấp, giá nội bộ dự án và giá xây dựng từ lịch sử mua hàng; từng dòng dự toán gắn được với WBS và mã chi phí; có liên kết giữa BOQ thương mại và BOQ thi công."
+      },
+      {
+        "type": "p",
+        "text": "Dự toán đã duyệt có thể dùng để lập ngân sách dự án, và phân hệ thầu phụ quản lý gói công việc, chào giá, hợp đồng, nghiệm thu, thanh toán. Lưu ý phần so sánh lãi kế hoạch hiện chỉ xét chi phí trực tiếp; chi phí chung và chi phí quản lý cần được xem xét thêm. Doanh nghiệp có thể đăng ký buổi trình diễn để xem quy trình trên dữ liệu mẫu."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Dự toán thi công là gì?",
+        "a": "Dự toán thi công (dự toán thi công nội bộ) là dự toán nhà thầu tự lập sau khi trúng thầu, dùng định mức, giá và biện pháp thực tế của mình để xác định chi phí mục tiêu. Nó là căn cứ cho ngân sách, giao khoán và kiểm soát chi phí."
+      },
+      {
+        "q": "Có thể dùng luôn dự toán dự thầu để quản lý chi phí không?",
+        "a": "Không nên. Dự toán dự thầu bám theo hồ sơ mời thầu và thường lập khi biện pháp chưa chốt, nên không phản ánh chi phí thật và không có cấu trúc theo cách công trường thi công."
+      },
+      {
+        "q": "Lãi kế hoạch được tính thế nào?",
+        "a": "So sánh giá trị hợp đồng với chi phí dự kiến cùng phạm vi, thường bắt đầu từ chi phí trực tiếp, sau đó trừ chi phí chung công trường và phần phân bổ chi phí quản lý."
+      },
+      {
+        "q": "Giá giao khoán có được vượt dự toán nội bộ không?",
+        "a": "Nguyên tắc là không, vì dự toán nội bộ là trần chi phí cho từng gói. Trường hợp cần vượt phải có lý do rõ ràng và được người có thẩm quyền phê duyệt."
+      }
+    ]
+  },
+  "en": {
+    "slug": "internal-construction-budget-estimate",
+    "title": "Internal construction estimate vs tender estimate, and subcontract targets",
+    "description": "How an internal construction estimate differs from a tender estimate, how to build it, calculate planned margin and use it to set subcontract targets.",
+    "category": "Construction estimating",
+    "author": "ConBase team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "An internal construction estimate is the estimate a contractor prepares after winning a job to answer one question: with our own methods, crews and supply chain, what will this project really cost? Many companies skip this step and use the tender estimate or the contract price schedule to manage the job. The result is an overly loose site budget, subcontract and crew prices with no basis, and a planned margin that only becomes clear when it is too late."
+      },
+      {
+        "type": "p",
+        "text": "This article explains how an internal construction estimate differs from a tender estimate, the steps to build it, how to calculate planned margin and how to use it as the basis for subcontracting."
+      },
+      {
+        "type": "h2",
+        "text": "How a tender estimate and an internal construction estimate differ"
+      },
+      {
+        "type": "p",
+        "text": "A tender estimate exists to set the bid price: it follows the tender bill of quantities, the structure and requirements of the tender documents, and is usually prepared quickly before construction methods are fixed. An internal construction estimate exists to manage cost: it uses norms and prices that reflect the company’s reality and is organised the way the site will build and buy."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "tender-vs-internal",
+          "kind": "matrix",
+          "title": "Tender estimate vs internal construction estimate",
+          "caption": "The two estimates answer different questions: what price do we sell at, and what will it really cost us to build.",
+          "alt": "Table comparing a tender estimate with an internal construction budget estimate by purpose, norms, price source, structure and main users.",
+          "corner": "Criterion",
+          "columns": [
+            "Tender estimate",
+            "Construction estimate"
+          ],
+          "rows": [
+            {
+              "label": "Purpose",
+              "cells": [
+                "Set the bid price",
+                "Set the target cost"
+              ]
+            },
+            {
+              "label": "Norms",
+              "cells": [
+                "As tender documents require",
+                "Company norms"
+              ]
+            },
+            {
+              "label": "Price source",
+              "cells": [
+                "Price set for the tender",
+                "Supplier quotes, recent buys"
+              ]
+            },
+            {
+              "label": "Structure",
+              "cells": [
+                "Contract BOQ",
+                "WBS and work packages"
+              ]
+            },
+            {
+              "label": "Main users",
+              "cells": [
+                "Tender team",
+                "Site team, procurement"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Quantities: the tender estimate uses tender quantities; the internal estimate uses quantities re-checked against construction drawings, including temporary works not in the contract BOQ such as methods, site facilities and temporary roads.",
+          "Norms: the internal estimate prefers verified company norms reflecting real crew productivity and plant types.",
+          "Prices: supplier quotes, recent purchase prices and expected subcontract prices rather than published price lists.",
+          "Structure: organised by construction WBS and work packages, not necessarily in contract BOQ order."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Steps to build an internal construction estimate"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Review the contract: scope, BOQ, rates, price adjustment terms, retention; record commercial risks.",
+          "Fix the main construction methods: foundations, formwork, vertical transport, pour sequence – methods drive norms and plant.",
+          "Check quantities against construction drawings and add temporary and method-related work.",
+          "Apply company norms and internal prices to each item; for items to be fully subcontracted, use the expected subcontract price.",
+          "Calculate site overheads: site management, facilities, utilities, insurance, safety, testing.",
+          "Link every line to a WBS item and cost code, compare with the contract to get the planned margin, and submit for approval."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Mapping to the contract BOQ"
+      },
+      {
+        "type": "p",
+        "text": "Because the structures differ, each internal estimate line should stay linked to the matching contract BOQ line. This link allows internal cost to be compared with revenue at the same work item, and later supports reconciliation when work is certified by the client."
+      },
+      {
+        "type": "h2",
+        "text": "Planned margin: compare like with like"
+      },
+      {
+        "type": "p",
+        "text": "Planned margin is the difference between contract value and expected cost. To be meaningful the comparison must cover the same scope: usually contract direct cost against internal direct cost first, then site overheads, head-office overheads and contingency."
+      },
+      {
+        "type": "p",
+        "text": "Hypothetical example: a contract is worth VND 50 billion, of which direct cost at contract rates is VND 42 billion. The internal construction estimate for direct cost is VND 38.5 billion. The planned margin on direct cost is VND 3.5 billion. Site overheads and the allocated share of head-office cost are then deducted to reach the project’s planned gross margin."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "planned-margin",
+          "kind": "bars",
+          "title": "From contract direct cost to planned margin",
+          "caption": "The internal construction estimate is VND 3.5 billion below the contract direct cost – the planned margin on direct cost that must be protected.",
+          "alt": "Hypothetical bar chart of an internal construction estimate: contract direct cost VND 42 billion, internal construction estimate VND 38.5 billion, planned margin on direct cost VND 3.5 billion.",
+          "note": "Hypothetical example",
+          "unit": "billion VND",
+          "items": [
+            {
+              "label": "Contract direct cost",
+              "value": 42,
+              "tone": "muted"
+            },
+            {
+              "label": "Internal construction estimate",
+              "value": 38.5
+            },
+            {
+              "label": "Planned margin on direct cost",
+              "value": 3.5,
+              "tone": "accent"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Analysing planned margin by work item usually shows an uneven picture: structure may be profitable while finishes or MEP lose money because contract rates are low. Knowing this early lets the project director focus control where it matters and prepare for variation negotiations."
+      },
+      {
+        "type": "h2",
+        "text": "Use the internal estimate to set subcontract targets"
+      },
+      {
+        "type": "p",
+        "text": "Subcontracting to crews or specialist subcontractors is a common way to move productivity risk out of the company. The internal construction estimate sets the ceiling: the subcontract price for a work package should not exceed that package’s internal estimate value unless there is a reason and an approval."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Split the internal estimate into clearly scoped packages, for example structural labour, masonry and plastering, or MEP turnkey.",
+          "State in each package what the company supplies and what the subcontractor provides, to avoid double counting or gaps.",
+          "Compare quotes received with the package’s internal estimate before selecting a subcontractor.",
+          "Where the price is below the estimate the difference is headroom; where it is above, revisit norms or methods, or accept a lower margin with approval."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "The tender estimate tells you what you sell for; the internal construction estimate tells you what you are allowed to spend."
+      },
+      {
+        "type": "h2",
+        "text": "From internal estimate to budget and cost control"
+      },
+      {
+        "type": "p",
+        "text": "Once approved, the internal construction estimate becomes the input for the project’s baseline budget by WBS and cost code. Every purchase order, subcontract and material issue is then compared with that budget. Building the budget, keeping the baseline and controlling revisions are covered in the article on project budgets."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports internal construction estimates"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP has an “internal construction” estimate dossier type alongside design, tender, contract, adjustment and settlement estimates, each with variants and versions. The internal-estimate-from-contract function calculates planned margin by comparing direct cost between the contract and the internal estimate. Price sets can use supplier quotes, project-internal prices and prices built from purchase history; each estimate line can be linked to a WBS item and cost code; and commercial and construction BOQs can be mapped to each other."
+      },
+      {
+        "type": "p",
+        "text": "An approved estimate can be used to create the project budget, and the subcontract area manages work packages, quotations, contracts, acceptances and payments. Note that the planned-margin comparison currently covers direct cost only; overheads and management costs need separate review. You can request a demo to see the workflow on sample data."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is an internal construction estimate?",
+        "a": "It is the estimate a contractor prepares after winning a job, using its own norms, prices and methods to set a target cost. It is the basis for the budget, subcontracting and cost control."
+      },
+      {
+        "q": "Can we just use the tender estimate to control cost?",
+        "a": "It is not recommended. The tender estimate follows the tender documents and is usually prepared before methods are fixed, so it does not reflect real cost or the way the site builds."
+      },
+      {
+        "q": "How is planned margin calculated?",
+        "a": "Compare contract value with expected cost over the same scope, usually starting with direct cost, then deducting site overheads and the allocated share of head-office cost."
+      },
+      {
+        "q": "Can a subcontract price exceed the internal estimate?",
+        "a": "As a rule no, because the internal estimate is the cost ceiling for each package. Exceptions need a clear reason and approval by an authorised person."
+      }
+    ]
+  }
+}

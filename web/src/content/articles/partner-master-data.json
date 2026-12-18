@@ -1,0 +1,447 @@
+{
+  "key": "partner-master-data",
+  "published": "2026-12-18",
+  "cover": "opportunities",
+  "modules": [
+    "bidding",
+    "procurement",
+    "contracts"
+  ],
+  "related": [
+    "subcontractor-management",
+    "material-coding",
+    "rfq-sealed-quotation"
+  ],
+  "vi": {
+    "slug": "quan-ly-du-lieu-doi-tac-xay-dung",
+    "title": "Quản lý nhà cung cấp và thầu phụ: một danh mục đối tác dùng chung",
+    "description": "Quản lý nhà cung cấp và thầu phụ bằng một danh mục đối tác chung: cấu trúc hồ sơ, chống trùng theo mã số thuế, nhắc hạn giấy tờ pháp lý, xác minh tài khoản.",
+    "category": "Quản trị doanh nghiệp xây dựng",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Quản lý nhà cung cấp và thầu phụ ở nhiều doanh nghiệp xây dựng vướng một vấn đề rất cơ bản: cùng một công ty xuất hiện ba, bốn lần với tên viết khác nhau trên phần mềm kế toán, file mua hàng và danh sách thầu phụ của từng công trường. Hậu quả là công nợ bị chia nhỏ, hồ sơ pháp lý hết hạn mà không ai biết, và đôi khi tiền được chuyển vào một tài khoản ngân hàng chưa từng được xác minh."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết hướng dẫn xây dựng một danh mục đối tác duy nhất cho chủ đầu tư, nhà cung cấp và thầu phụ: cấu trúc hồ sơ, quy tắc chống trùng, quản lý hồ sơ pháp lý có thời hạn và quy trình đưa đối tác mới vào sử dụng. Về lựa chọn, giao khoán và theo dõi thầu phụ trong thi công, bạn có thể đọc thêm bài quản lý thầu phụ."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao cần một danh mục đối tác dùng chung"
+      },
+      {
+        "type": "p",
+        "text": "Một doanh nghiệp có thể vừa là nhà cung cấp, vừa là thầu phụ, thậm chí là chủ đầu tư của một dự án khác. Nếu mỗi vai trò là một danh sách riêng, công ty không thấy được bức tranh đầy đủ về quan hệ với đối tác đó: đang nợ họ bao nhiêu, họ nợ mình bao nhiêu, bảo lãnh nào đang mở, hợp đồng nào đang có tranh chấp."
+      },
+      {
+        "type": "p",
+        "text": "Một danh mục đối tác dùng chung giải quyết điều này: mỗi pháp nhân có đúng một hồ sơ, và vai trò – chủ đầu tư, nhà cung cấp, thầu phụ, đơn vị cho thuê máy – là thuộc tính gắn vào hồ sơ đó. Mọi hợp đồng, đơn hàng, hóa đơn, công nợ đều trỏ về cùng một mã đối tác."
+      },
+      {
+        "type": "h2",
+        "text": "Cấu trúc một hồ sơ đối tác"
+      },
+      {
+        "type": "p",
+        "text": "Hồ sơ đối tác nên được tổ chức thành các nhóm thông tin rõ ràng, mỗi nhóm có người chịu trách nhiệm cập nhật: phòng mua hàng hoặc phòng kinh doanh lo thông tin chung, phòng pháp chế hoặc hành chính lo giấy tờ, kế toán lo tài khoản ngân hàng."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "partner-record",
+          "kind": "tree",
+          "title": "Cấu trúc một hồ sơ đối tác dùng chung",
+          "caption": "Mỗi pháp nhân có đúng một hồ sơ; vai trò chủ đầu tư, nhà cung cấp, thầu phụ là thuộc tính gắn vào hồ sơ đó.",
+          "alt": "Sơ đồ cây hồ sơ đối tác khi quản lý nhà cung cấp và thầu phụ: thông tin pháp nhân, vai trò, hồ sơ pháp lý có ngày hết hạn, tài khoản ngân hàng đã xác minh và người liên hệ.",
+          "root": "Hồ sơ đối tác",
+          "children": [
+            {
+              "label": "Thông tin pháp nhân",
+              "children": [
+                "Tên đăng ký",
+                "Mã số thuế",
+                "Địa chỉ",
+                "Người đại diện"
+              ]
+            },
+            {
+              "label": "Vai trò",
+              "children": [
+                "Chủ đầu tư",
+                "Nhà cung cấp",
+                "Thầu phụ",
+                "Cho thuê máy"
+              ]
+            },
+            {
+              "label": "Hồ sơ pháp lý",
+              "children": [
+                "Đăng ký kinh doanh",
+                "Chứng chỉ năng lực",
+                "Ngày hết hạn"
+              ]
+            },
+            {
+              "label": "Tài khoản ngân hàng",
+              "children": [
+                "Tài khoản đã xác minh",
+                "Lịch sử thay đổi"
+              ]
+            },
+            {
+              "label": "Liên hệ",
+              "children": [
+                "Đầu mối hợp đồng",
+                "Liên hệ theo dự án"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Với nhà cung cấp và thầu phụ, nên ghi thêm nhóm vật tư và chuyên ngành thi công mà họ đáp ứng. Khi lập yêu cầu chào giá, người mua có thể lọc đúng đối tác phù hợp thay vì gửi cho những người quen thuộc nhất."
+      },
+      {
+        "type": "h2",
+        "text": "Quy tắc chống trùng đối tác"
+      },
+      {
+        "type": "p",
+        "text": "Trùng lặp là bệnh kinh niên của danh mục đối tác. Một vài quy tắc đơn giản ngăn được phần lớn trường hợp:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Dùng mã số thuế làm khóa nhận diện pháp nhân trong nước; trước khi tạo mới, bắt buộc tìm theo mã số thuế.",
+          "Tên đăng ký ghi đúng theo giấy đăng ký kinh doanh; tên gọi tắt để ở một trường riêng.",
+          "Chi nhánh của cùng pháp nhân: thống nhất là hồ sơ riêng hay địa chỉ phụ, và áp dụng nhất quán.",
+          "Cá nhân, tổ đội không có mã số thuế: dùng quy tắc đặt tên riêng và hạn chế người được tạo mới.",
+          "Chỉ một nhóm nhỏ có quyền tạo và kích hoạt đối tác; người dùng khác gửi đề nghị."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Khi chuyển từ Excel sang hệ thống mới, hãy dành thời gian gộp trùng trước khi nhập: gom các bản ghi có cùng mã số thuế, chọn một bản chính, chuyển công nợ và hợp đồng về bản đó, và chuyển đối tác lâu không giao dịch sang trạng thái ngừng dùng thay vì xóa để vẫn tra cứu được lịch sử."
+      },
+      {
+        "type": "h2",
+        "text": "Hồ sơ pháp lý và nhắc hạn"
+      },
+      {
+        "type": "p",
+        "text": "Giấy đăng ký kinh doanh, chứng chỉ năng lực hoạt động xây dựng, chứng nhận chất lượng của nhà sản xuất, hợp đồng bảo hiểm… đều có thời hạn hoặc có thể thay đổi. Nhà thầu thường chỉ kiểm tra khi lập hồ sơ dự thầu hoặc khi chủ đầu tư yêu cầu, và lúc phát hiện thầu phụ đã hết hạn chứng chỉ thì đã rất bị động."
+      },
+      {
+        "type": "p",
+        "text": "Nên lưu từng giấy tờ kèm ngày hiệu lực, người đã xác minh, và có danh sách giấy tờ sắp hết hạn được xem định kỳ. Yêu cầu cụ thể về chứng chỉ và năng lực cho từng loại công việc thay đổi theo quy định từng thời kỳ; doanh nghiệp nên kiểm tra văn bản hiện hành hoặc hỏi ý kiến chuyên gia pháp lý."
+      },
+      {
+        "type": "h2",
+        "text": "Quy trình đưa đối tác mới vào sử dụng"
+      },
+      {
+        "type": "p",
+        "text": "Một quy trình rõ ràng giúp đối tác mới được dùng nhanh mà không bỏ qua bước kiểm tra nào:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "onboarding",
+          "kind": "flow",
+          "title": "Quy trình đưa đối tác mới vào sử dụng",
+          "caption": "Đối tác chỉ được đặt hàng, ký hợp đồng sau khi đã kiểm tra trùng và xác minh hồ sơ pháp lý, tài khoản ngân hàng.",
+          "alt": "Sơ đồ quy trình quản lý nhà cung cấp và thầu phụ mới: đăng ký hoặc đề xuất, kiểm tra trùng theo mã số thuế, xác minh hồ sơ và tài khoản ngân hàng, kích hoạt, rà soát định kỳ.",
+          "highlight": 2,
+          "steps": [
+            {
+              "label": "Đăng ký hoặc đề xuất",
+              "detail": "NCC tự đăng ký hoặc nhân viên đề nghị"
+            },
+            {
+              "label": "Kiểm tra trùng",
+              "detail": "Tìm theo mã số thuế và tên"
+            },
+            {
+              "label": "Xác minh hồ sơ",
+              "detail": "Pháp lý, tài khoản ngân hàng"
+            },
+            {
+              "label": "Kích hoạt",
+              "detail": "Được chào giá, đặt hàng, ký hợp đồng"
+            },
+            {
+              "label": "Rà soát định kỳ",
+              "detail": "Hạn giấy tờ, thay đổi thông tin"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Đặc biệt với tài khoản ngân hàng: mọi thay đổi nên được xác minh qua một kênh độc lập – ví dụ gọi lại số điện thoại đã đăng ký từ trước, không dùng số trong email yêu cầu đổi – và do người thứ hai phê duyệt. Đây là điểm mà các vụ lừa đảo giả danh nhà cung cấp thường nhắm tới."
+      },
+      {
+        "type": "quote",
+        "text": "Một đối tác, một hồ sơ, một tài khoản đã xác minh – ba điều đơn giản giúp tránh phần lớn rủi ro thanh toán."
+      },
+      {
+        "type": "h2",
+        "text": "Ví dụ giả định: gộp danh mục sau nhiều năm dùng Excel"
+      },
+      {
+        "type": "p",
+        "text": "Một nhà thầu có khoảng 1.850 dòng nhà cung cấp và thầu phụ nằm rải rác trên nhiều file. Khi gom theo mã số thuế, còn khoảng 1.120 pháp nhân. Khoảng 300 đối tác không có giao dịch trong 24 tháng được chuyển sang trạng thái ngừng dùng. Riêng 46 đối tác có nhiều hơn một số tài khoản ngân hàng được đưa vào danh sách xác minh lại trước kỳ thanh toán tiếp theo. Sau khi gộp, lần đầu tiên công ty thấy được tổng công nợ thật với từng đối tác lớn – và phát hiện hai nhà cung cấp đang có số dư trả trước chưa được trừ."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ quản lý đối tác như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP dùng một danh mục đối tác chung cho chủ đầu tư, nhà cung cấp và thầu phụ, có danh bạ liên hệ, tài khoản ngân hàng và xuất dữ liệu. Ở phía mua hàng, phân hệ nhà cung cấp quản lý hồ sơ đăng ký, xác minh giấy tờ pháp lý, danh sách giấy tờ sắp hết hạn, nhóm vật tư và chuyên ngành mà đối tác đáp ứng. Cổng nhà cung cấp cho phép đối tác tự đăng ký, gửi báo giá, xem đơn hàng, thông báo giao hàng và tải tài liệu lên; nhân viên công ty vẫn là người xác minh. Hợp đồng, đơn hàng và công nợ đều gắn với hồ sơ đối tác, nên xem được toàn bộ quan hệ với một pháp nhân."
+      },
+      {
+        "type": "p",
+        "text": "ConBase hiện chưa có phân hệ chấm điểm, xếp hạng nhà cung cấp riêng trong danh mục; một số chỉ số so sánh nhà cung cấp nằm trong chức năng benchmark. Hệ thống không chuyển tiền, và lệnh chi chỉ được đánh dấu đã chi khi một người dùng khác xác nhận. Bạn có thể đăng ký buổi tư vấn để xem cách chuẩn hóa danh mục đối tác hiện có."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Có nên tách danh sách chủ đầu tư, nhà cung cấp và thầu phụ không?",
+        "a": "Không nên. Một pháp nhân có thể giữ nhiều vai trò, nên dùng một danh mục đối tác chung và gắn vai trò như thuộc tính để thấy đầy đủ công nợ và hợp đồng với họ."
+      },
+      {
+        "q": "Làm sao tránh trùng nhà cung cấp?",
+        "a": "Dùng mã số thuế làm khóa nhận diện, bắt buộc tìm trước khi tạo mới, ghi tên đúng theo đăng ký kinh doanh và giới hạn số người được tạo đối tác."
+      },
+      {
+        "q": "Hồ sơ thầu phụ cần lưu những gì?",
+        "a": "Tối thiểu gồm thông tin pháp nhân, giấy đăng ký kinh doanh, chứng chỉ năng lực phù hợp kèm ngày hết hạn, tài khoản ngân hàng đã xác minh và người liên hệ. Yêu cầu cụ thể nên đối chiếu quy định hiện hành."
+      },
+      {
+        "q": "Xử lý yêu cầu đổi tài khoản ngân hàng của nhà cung cấp thế nào?",
+        "a": "Xác minh qua kênh độc lập như số điện thoại đã đăng ký từ trước, để người thứ hai phê duyệt và rà soát các thay đổi trước mỗi kỳ thanh toán."
+      }
+    ]
+  },
+  "en": {
+    "slug": "partner-master-data-management",
+    "title": "Supplier and subcontractor management: one shared partner master",
+    "description": "Manage suppliers and subcontractors with one shared partner master: record structure, duplicate checks by tax code, expiry reminders and bank verification.",
+    "category": "Construction business management",
+    "author": "ConBase team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "Supplier and subcontractor management in many construction companies runs into a very basic problem: the same company appears three or four times under different spellings in the accounting software, purchasing files and each site's subcontractor list. As a result, balances are split, legal documents expire without anyone noticing, and money is sometimes sent to a bank account that was never verified."
+      },
+      {
+        "type": "p",
+        "text": "This article explains how to build a single partner master for clients, suppliers and subcontractors: record structure, duplicate-prevention rules, managing legal documents with expiry dates and an onboarding process for new partners. For selecting, packaging and monitoring subcontractors during construction, see our article on subcontractor management."
+      },
+      {
+        "type": "h2",
+        "text": "Why one shared partner list"
+      },
+      {
+        "type": "p",
+        "text": "A company can be a supplier, a subcontractor and even the client on another project. If each role has its own list, you cannot see the full relationship with that partner: how much you owe them, how much they owe you, which guarantees are open, which contracts are in dispute."
+      },
+      {
+        "type": "p",
+        "text": "A shared partner master solves this: each legal entity has exactly one record, and the role – client, supplier, subcontractor, equipment hire – is an attribute of that record. Every contract, purchase order, invoice and balance points to the same partner code."
+      },
+      {
+        "type": "h2",
+        "text": "Structure of a partner record"
+      },
+      {
+        "type": "p",
+        "text": "Organise the partner record into clear groups of information, each with someone responsible for updating it: purchasing or sales for general details, legal or administration for documents, accounting for bank accounts."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "partner-record",
+          "kind": "tree",
+          "title": "Structure of a shared partner record",
+          "caption": "Each legal entity has exactly one record; the roles of client, supplier and subcontractor are attributes of that record.",
+          "alt": "Tree diagram of a partner record for supplier and subcontractor management: legal entity details, roles, legal documents with expiry dates, verified bank accounts and contacts.",
+          "root": "Partner record",
+          "children": [
+            {
+              "label": "Legal entity",
+              "children": [
+                "Registered name",
+                "Tax code",
+                "Address",
+                "Legal representative"
+              ]
+            },
+            {
+              "label": "Roles",
+              "children": [
+                "Client",
+                "Supplier",
+                "Subcontractor",
+                "Equipment hire"
+              ]
+            },
+            {
+              "label": "Legal documents",
+              "children": [
+                "Business registration",
+                "Capability certificate",
+                "Expiry date"
+              ]
+            },
+            {
+              "label": "Bank accounts",
+              "children": [
+                "Verified account",
+                "Change history"
+              ]
+            },
+            {
+              "label": "Contacts",
+              "children": [
+                "Contract contact",
+                "Contacts per project"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "For suppliers and subcontractors, also record the material groups and trades they cover. When preparing a request for quotation, buyers can then filter the right partners instead of sending it to the most familiar names."
+      },
+      {
+        "type": "h2",
+        "text": "Rules to prevent duplicates"
+      },
+      {
+        "type": "p",
+        "text": "Duplicates are the chronic disease of partner lists. A few simple rules prevent most of them:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Use the tax code as the identifier for domestic legal entities; searching by tax code is mandatory before creating a new record.",
+          "Record the registered name exactly as on the business registration; keep short names in a separate field.",
+          "Branches of the same entity: decide whether they are separate records or extra addresses, and apply it consistently.",
+          "Individuals and crews without a tax code: use a dedicated naming rule and limit who may create them.",
+          "Only a small group may create and activate partners; other users submit a request."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "When moving from Excel to a new system, take time to merge duplicates before importing: group records with the same tax code, pick a master record, move balances and contracts to it, and set long-inactive partners to inactive rather than deleting them so their history remains searchable."
+      },
+      {
+        "type": "h2",
+        "text": "Legal documents and expiry reminders"
+      },
+      {
+        "type": "p",
+        "text": "Business registrations, construction capability certificates, manufacturers' quality certificates, insurance policies and so on all expire or change. Contractors often check them only when preparing a bid or when the client asks, and discovering then that a subcontractor's certificate has lapsed leaves little room to react."
+      },
+      {
+        "type": "p",
+        "text": "Store each document with its validity dates and who verified it, and review a list of documents nearing expiry regularly. Specific certificate and capability requirements for each type of work change over time; check current regulations or seek legal advice."
+      },
+      {
+        "type": "h2",
+        "text": "Onboarding a new partner"
+      },
+      {
+        "type": "p",
+        "text": "A clear process lets new partners be used quickly without skipping any checks:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "onboarding",
+          "kind": "flow",
+          "title": "Onboarding a new partner",
+          "caption": "A partner can receive orders or contracts only after the duplicate check and verification of legal documents and bank account.",
+          "alt": "Process diagram for onboarding new suppliers and subcontractors: registration or request, duplicate check by tax code, verification of documents and bank account, activation and periodic review.",
+          "highlight": 2,
+          "steps": [
+            {
+              "label": "Register or request",
+              "detail": "Supplier self-registers or staff request"
+            },
+            {
+              "label": "Check duplicates",
+              "detail": "Search by tax code and name"
+            },
+            {
+              "label": "Verify documents",
+              "detail": "Legal papers, bank account"
+            },
+            {
+              "label": "Activate",
+              "detail": "Can quote, receive orders, sign"
+            },
+            {
+              "label": "Review periodically",
+              "detail": "Document expiry, changed details"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Bank accounts deserve special care: every change should be verified through an independent channel – for example by calling back a phone number registered earlier, not the one in the email requesting the change – and approved by a second person. This is exactly where supplier impersonation fraud tends to strike."
+      },
+      {
+        "type": "quote",
+        "text": "One partner, one record, one verified bank account – three simple rules that avoid most payment risks."
+      },
+      {
+        "type": "h2",
+        "text": "Hypothetical example: merging the list after years of Excel"
+      },
+      {
+        "type": "p",
+        "text": "A contractor has about 1,850 supplier and subcontractor rows spread across many files. Grouped by tax code, they reduce to about 1,120 legal entities. Around 300 partners with no transactions in 24 months are set to inactive. A further 46 partners with more than one bank account are put on a list for re-verification before the next payment run. After the merge, the company sees its true total balance with each major partner for the first time – and finds two suppliers holding prepayments that had not been offset."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports partner management"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP uses one partner master for clients, suppliers and subcontractors, with contacts, bank accounts and data export. On the purchasing side, the vendor module manages registrations, verification of legal documents, a list of documents nearing expiry, and the material groups and trades each partner covers. The supplier portal lets partners self-register, submit quotations, view purchase orders, notify deliveries and upload files, while company staff remain responsible for verification. Contracts, purchase orders and balances are all linked to the partner record, so you can see the whole relationship with one legal entity."
+      },
+      {
+        "type": "p",
+        "text": "ConBase does not yet have a dedicated supplier rating module in the partner list; some supplier comparison metrics are available in the benchmark function. The system never transfers money, and a payment order is marked as paid only when a different user confirms it. You can request a consultation to see how to standardise your existing partner list."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Should clients, suppliers and subcontractors be kept in separate lists?",
+        "a": "No. One legal entity can hold several roles, so use a shared partner master with roles as attributes to see all balances and contracts with them."
+      },
+      {
+        "q": "How do you prevent duplicate suppliers?",
+        "a": "Use the tax code as the identifier, require a search before creating a record, record the registered name exactly and limit who can create partners."
+      },
+      {
+        "q": "What should a subcontractor file contain?",
+        "a": "At minimum legal entity details, business registration, relevant capability certificates with expiry dates, a verified bank account and contacts. Check specific requirements against current regulations."
+      },
+      {
+        "q": "How should a supplier's request to change bank account be handled?",
+        "a": "Verify it through an independent channel such as a previously registered phone number, have a second person approve it, and review changes before every payment run."
+      }
+    ]
+  }
+}

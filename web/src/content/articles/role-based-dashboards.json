@@ -1,0 +1,481 @@
+{
+  "key": "role-based-dashboards",
+  "published": "2026-12-18",
+  "cover": "dashboards",
+  "modules": [
+    "reporting"
+  ],
+  "related": [
+    "ceo-dashboard-kpis",
+    "self-service-reporting",
+    "scheduled-reports"
+  ],
+  "vi": {
+    "slug": "dashboard-theo-vai-tro",
+    "title": "Dashboard theo vai trò: CEO, CFO, giám đốc dự án và công trường",
+    "description": "Dashboard theo vai trò giúp CEO, CFO, giám đốc dự án, chỉ huy trưởng và kế toán thấy đúng việc của mình. Cách thiết kế từ câu hỏi, phân quyền và nhịp xem.",
+    "category": "Chuyển đổi số",
+    "author": "Đội ngũ ConBase",
+    "body": [
+      {
+        "type": "p",
+        "text": "Dashboard theo vai trò là cách trả lời một thực tế đơn giản: giám đốc, kế toán trưởng và chỉ huy trưởng không cần nhìn cùng một màn hình. Nhiều doanh nghiệp xây dựng dựng một dashboard tổng hợp với hàng chục biểu đồ rồi chia sẻ cho tất cả mọi người. Kết quả là giám đốc thấy quá nhiều chi tiết, công trường thấy những con số không liên quan, còn kế toán vẫn mở Excel để tìm việc cần làm hôm nay."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này trình bày cách thiết kế dashboard cho năm vai trò điển hình trong doanh nghiệp xây dựng – CEO, giám đốc tài chính, giám đốc dự án, chỉ huy trưởng và kế toán – bắt đầu từ câu hỏi mỗi người cần trả lời, cách giữ một định nghĩa chỉ số chung, và cách phân quyền để mỗi người chỉ thấy dữ liệu thuộc phạm vi của mình."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao một dashboard chung không phục vụ được ai"
+      },
+      {
+        "type": "p",
+        "text": "Mỗi vai trò ra những quyết định khác nhau, ở những khoảng thời gian khác nhau. CEO quyết định về danh mục dự án, nhân sự chủ chốt và chiến lược đấu thầu – nhịp tuần hoặc tháng. Chỉ huy trưởng quyết định điều tổ đội nào, gọi vật tư nào – nhịp ngày. Một dashboard cố phục vụ cả hai sẽ hoặc quá tổng quát cho công trường, hoặc quá chi tiết cho ban giám đốc."
+      },
+      {
+        "type": "p",
+        "text": "Ngoài ra, dashboard chung thường phải ẩn bớt dữ liệu nhạy cảm như giá vốn, lợi nhuận, lương khoán để có thể chia sẻ rộng, và chính việc đó làm nó mất giá trị với người cần xem những con số này."
+      },
+      {
+        "type": "h2",
+        "text": "Bắt đầu từ câu hỏi, không phải từ biểu đồ"
+      },
+      {
+        "type": "p",
+        "text": "Cách thiết kế hiệu quả nhất là ngồi với từng vai trò và hỏi: mỗi sáng thứ Hai, anh chị cần biết điều gì để quyết định việc trong tuần? Câu trả lời thường ngắn và cụ thể hơn nhiều so với danh sách chỉ số trong sách. Bảng dưới đây là gợi ý xuất phát, cần điều chỉnh theo quy mô và cách tổ chức của từng doanh nghiệp."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "role-matrix",
+          "kind": "matrix",
+          "title": "Mỗi vai trò, một câu hỏi và một nhịp xem",
+          "caption": "Dashboard theo vai trò bắt đầu từ câu hỏi người dùng cần trả lời, rồi mới chọn chỉ số và tần suất cập nhật.",
+          "alt": "Bảng dashboard theo vai trò trong doanh nghiệp xây dựng: CEO, CFO, giám đốc dự án, chỉ huy trưởng và kế toán, mỗi vai trò có câu hỏi chính, chỉ số tiêu biểu và nhịp xem.",
+          "corner": "Vai trò",
+          "columns": [
+            "Câu hỏi chính",
+            "Chỉ số tiêu biểu",
+            "Nhịp xem"
+          ],
+          "rows": [
+            {
+              "label": "CEO",
+              "cells": [
+                "Danh mục dự án có ổn không?",
+                "Lãi gộp dự báo, rủi ro",
+                "Tuần"
+              ]
+            },
+            {
+              "label": "CFO",
+              "cells": [
+                "Tiền có đủ trong 8 tuần?",
+                "Thiếu hụt vốn, phải thu",
+                "Tuần, ngày"
+              ]
+            },
+            {
+              "label": "Giám đốc dự án",
+              "cells": [
+                "Dự án có vượt chi không?",
+                "EAC, cam kết, tiến độ",
+                "Tuần"
+              ]
+            },
+            {
+              "label": "Chỉ huy trưởng",
+              "cells": [
+                "Hôm nay vướng gì?",
+                "Sự cố mở, vật tư chờ",
+                "Ngày"
+              ]
+            },
+            {
+              "label": "Kế toán",
+              "cells": [
+                "Việc gì đến hạn?",
+                "Đến hạn trả, chờ đối chiếu",
+                "Ngày"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "CEO: nhìn danh mục, không nhìn chứng từ"
+      },
+      {
+        "type": "p",
+        "text": "Dashboard của CEO nên trả lời ba điều: dự án nào đang có dấu hiệu lỗ hoặc vượt chi, dòng tiền toàn công ty có thiếu hụt trong vài tuần tới không, và cơ hội kinh doanh nào sắp đến hạn quyết định. Mỗi chỉ số cần có ngưỡng cảnh báo và khả năng bấm xuống dự án cụ thể, nhưng mặc định chỉ hiển thị khoảng 6–8 con số."
+      },
+      {
+        "type": "h3",
+        "text": "CFO: tiền, công nợ và bảo lãnh"
+      },
+      {
+        "type": "p",
+        "text": "Giám đốc tài chính cần thấy số dư khả dụng, dự báo thu chi theo tuần, khoản thiếu hụt vốn nếu có, công nợ phải thu quá hạn và bảo lãnh sắp hết hạn. Điều quan trọng là phân biệt rõ số thực tế, đã xác nhận và dự báo, vì quyết định vay hay giãn thanh toán phụ thuộc vào độ chắc chắn của từng con số."
+      },
+      {
+        "type": "h3",
+        "text": "Giám đốc dự án: ngân sách, cam kết, tiến độ"
+      },
+      {
+        "type": "p",
+        "text": "Với giám đốc dự án, câu hỏi trung tâm là dự án có hoàn thành trong ngân sách và đúng hạn không. Dashboard nên đặt cạnh nhau ngân sách, cam kết, chi phí thực tế, dự báo chi phí hoàn thành và tiến độ theo khối lượng đã xác nhận, cùng danh sách phát sinh và hồ sơ thanh toán đang chờ."
+      },
+      {
+        "type": "h3",
+        "text": "Chỉ huy trưởng và kế toán: danh sách việc cần làm"
+      },
+      {
+        "type": "p",
+        "text": "Ở tầng vận hành, dashboard thực chất là danh sách việc: sự cố hiện trường chưa xử lý, vật tư đã yêu cầu chưa về, nghiệm thu chờ ký với chỉ huy trưởng; khoản đến hạn trả, sao kê chưa đối chiếu, chứng từ chờ duyệt với kế toán. Biểu đồ đẹp ít giá trị ở đây; một danh sách được sắp theo mức ưu tiên hữu ích hơn nhiều."
+      },
+      {
+        "type": "h2",
+        "text": "Một định nghĩa chỉ số, nhiều cách hiển thị"
+      },
+      {
+        "type": "p",
+        "text": "Rủi ro lớn nhất của dashboard theo vai trò là mỗi người tự định nghĩa chỉ số. Nếu CEO thấy lãi gộp dự án theo một công thức, còn giám đốc dự án thấy theo công thức khác, cuộc họp sẽ lại xoay quanh câu hỏi số nào đúng. Giải pháp là tách tầng định nghĩa khỏi tầng hiển thị."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "drill-levels",
+          "kind": "stack",
+          "title": "Các tầng của dashboard theo vai trò",
+          "caption": "Mọi dashboard dùng chung một tầng định nghĩa chỉ số và chứng từ gốc; chỉ tầng hiển thị là khác nhau theo vai trò.",
+          "alt": "Sơ đồ các tầng dashboard theo vai trò: tầng doanh nghiệp cho CEO và CFO, tầng dự án cho giám đốc dự án, tầng hiện trường cho chỉ huy trưởng, tầng định nghĩa chỉ số và chứng từ gốc dùng chung.",
+          "layers": [
+            {
+              "label": "Tầng doanh nghiệp",
+              "detail": "CEO, CFO: danh mục dự án, dòng tiền công ty"
+            },
+            {
+              "label": "Tầng dự án",
+              "detail": "Giám đốc dự án: ngân sách, cam kết, tiến độ"
+            },
+            {
+              "label": "Tầng hiện trường, nghiệp vụ",
+              "detail": "Chỉ huy trưởng, kế toán: việc cần xử lý"
+            },
+            {
+              "label": "Định nghĩa chỉ số dùng chung",
+              "detail": "Một công thức cho mỗi chỉ số, có phiên bản"
+            },
+            {
+              "label": "Chứng từ gốc",
+              "detail": "Đơn hàng, nghiệm thu, hóa đơn, phiếu thu chi"
+            }
+          ]
+        }
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Liệt kê các chỉ số dùng chung và viết định nghĩa một câu cho mỗi chỉ số: lấy từ chứng từ nào, trạng thái nào, tính thế nào.",
+          "Giao một người sở hữu cho mỗi định nghĩa và ghi lại khi công thức thay đổi.",
+          "Ghi nhãn rõ trên mọi con số: thực tế, đã xác nhận, kế hoạch hay dự báo.",
+          "Dựng dashboard từng vai trò bằng cách chọn chỉ số từ danh sách chung, không tạo công thức riêng.",
+          "Rà soát mỗi quý: chỉ số nào không ai xem thì bỏ, câu hỏi mới nào cần thêm."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "Dashboard tốt không phải dashboard có nhiều biểu đồ nhất, mà là dashboard giúp người xem quyết định nhanh nhất."
+      },
+      {
+        "type": "h2",
+        "text": "Phân quyền: thấy đúng phạm vi, không hơn"
+      },
+      {
+        "type": "p",
+        "text": "Dashboard theo vai trò chỉ an toàn khi đi kèm phân quyền theo phạm vi dữ liệu. Giám đốc dự án chỉ nên thấy các dự án mình phụ trách; chỉ huy trưởng không cần thấy giá vốn hay lợi nhuận; kế toán công trường không cần thấy dữ liệu của chi nhánh khác. Phân quyền cần được kiểm tra ở tầng dữ liệu, không chỉ ẩn biểu đồ trên giao diện, để báo cáo xuất ra hay gửi định kỳ cũng tôn trọng cùng một phạm vi."
+      },
+      {
+        "type": "h2",
+        "text": "Những sai lầm thường gặp"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Sao chép một dashboard mẫu cho mọi vai trò rồi chỉ đổi tiêu đề.",
+          "Đưa quá nhiều chỉ số lên màn hình đầu tiên, không có ngưỡng cảnh báo.",
+          "Trộn số thực tế với số dự báo mà không ghi nhãn.",
+          "Chỉ ẩn biểu đồ thay vì phân quyền dữ liệu thật sự.",
+          "Không bao giờ rà soát lại, để dashboard phình to theo thời gian."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ dashboard theo vai trò như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP có màn hình tổng hợp doanh nghiệp với các bảng theo vai trò cho CEO, CFO, giám đốc dự án, chỉ huy trưởng và kế toán, trong đó mỗi con số được ghi nhãn thực tế, đã xác nhận, kế hoạch, dự báo hoặc suy luận. Doanh nghiệp có thể tự dựng dashboard bằng công cụ Dashboard Builder với bộ lọc chung, lọc chéo, bấm xuống chi tiết và mẫu theo vai trò, dựa trên lớp dữ liệu ngữ nghĩa có công thức theo phiên bản và đánh dấu trường nhạy cảm. Phân quyền theo vai trò và phạm vi dữ liệu được kiểm tra ở máy chủ trên mọi truy vấn; báo cáo gửi định kỳ được tạo theo quyền của từng người nhận."
+      },
+      {
+        "type": "p",
+        "text": "Giao diện chạy trên trình duyệt, xem được trên điện thoại và hiện chỉ có tiếng Việt. Doanh nghiệp có thể đăng ký demo để xem các bảng theo vai trò trên dữ liệu mẫu."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Dashboard theo vai trò khác dashboard tổng hợp thế nào?",
+        "a": "Dashboard theo vai trò chỉ hiển thị những chỉ số giúp một vai trò cụ thể ra quyết định, với nhịp cập nhật phù hợp và phạm vi dữ liệu theo quyền. Dashboard tổng hợp cố phục vụ mọi người nên thường quá dày hoặc quá chung."
+      },
+      {
+        "q": "Chỉ huy trưởng có cần dashboard không?",
+        "a": "Có, nhưng ở dạng danh sách việc cần xử lý trong ngày như sự cố mở, vật tư chờ, nghiệm thu chờ ký, thay vì biểu đồ tài chính."
+      },
+      {
+        "q": "Làm sao để các dashboard không mâu thuẫn số liệu?",
+        "a": "Dùng chung một tầng định nghĩa chỉ số có người sở hữu và ghi lại thay đổi công thức, rồi chỉ khác nhau ở tầng hiển thị theo vai trò."
+      },
+      {
+        "q": "Ẩn biểu đồ có đủ để bảo mật dữ liệu không?",
+        "a": "Không. Phân quyền cần được kiểm tra ở tầng dữ liệu để báo cáo xuất file hay gửi định kỳ cũng chỉ chứa dữ liệu trong phạm vi của người nhận."
+      }
+    ],
+    "readingMinutes": 5
+  },
+  "en": {
+    "slug": "role-based-dashboards",
+    "title": "Role-Based Dashboards for CEOs, CFOs, Project and Site Managers",
+    "description": "Role-based dashboards show CEOs, CFOs, project directors, site managers and accountants what matters. Design from questions, data permissions and review rhythm.",
+    "category": "Digital transformation",
+    "author": "ConBase team",
+    "body": [
+      {
+        "type": "p",
+        "text": "Role-based dashboards respond to a simple fact: the director, the chief accountant and the site manager do not need to look at the same screen. Many construction companies build one consolidated dashboard with dozens of charts and share it with everyone. The result is that the director sees too much detail, the site sees irrelevant figures, and the accountant still opens Excel to find today’s tasks."
+      },
+      {
+        "type": "p",
+        "text": "This article shows how to design dashboards for five typical roles in a construction company – CEO, CFO, project director, site manager and accountant – starting from the question each person must answer, keeping one shared definition per metric, and setting permissions so each person sees only data within their scope."
+      },
+      {
+        "type": "h2",
+        "text": "Why one shared dashboard serves nobody"
+      },
+      {
+        "type": "p",
+        "text": "Each role makes different decisions on different time scales. The CEO decides on the project portfolio, key people and bidding strategy – weekly or monthly. The site manager decides which crew goes where and which materials to call off – daily. A dashboard trying to serve both is either too general for the site or too detailed for management."
+      },
+      {
+        "type": "p",
+        "text": "A shared dashboard also has to hide sensitive data such as cost price, margin or piece-rate labour to be widely shareable, and that is exactly what makes it useless for the people who need those figures."
+      },
+      {
+        "type": "h2",
+        "text": "Start from questions, not charts"
+      },
+      {
+        "type": "p",
+        "text": "The most effective design method is to sit with each role and ask: every Monday morning, what do you need to know to decide this week’s work? The answers are usually much shorter and more specific than textbook KPI lists. The table below is a starting point to adapt to each company’s size and organisation."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "role-matrix",
+          "kind": "matrix",
+          "title": "Each role, one question and one viewing rhythm",
+          "caption": "A role-based dashboard starts from the question its user must answer, then chooses metrics and refresh frequency.",
+          "alt": "Table of role-based dashboards in a construction company: CEO, CFO, project director, site manager and accountant, each with a main question, typical metrics and viewing rhythm.",
+          "corner": "Role",
+          "columns": [
+            "Main question",
+            "Typical metrics",
+            "Rhythm"
+          ],
+          "rows": [
+            {
+              "label": "CEO",
+              "cells": [
+                "Is the portfolio healthy?",
+                "Forecast margin, risk",
+                "Weekly"
+              ]
+            },
+            {
+              "label": "CFO",
+              "cells": [
+                "Enough cash for 8 weeks?",
+                "Funding gap, receivables",
+                "Weekly, daily"
+              ]
+            },
+            {
+              "label": "Project director",
+              "cells": [
+                "Will the project overrun?",
+                "EAC, commitments, progress",
+                "Weekly"
+              ]
+            },
+            {
+              "label": "Site manager",
+              "cells": [
+                "What is blocking today?",
+                "Open issues, pending materials",
+                "Daily"
+              ]
+            },
+            {
+              "label": "Accountant",
+              "cells": [
+                "What falls due?",
+                "Payables due, unreconciled",
+                "Daily"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "CEO: the portfolio, not the documents"
+      },
+      {
+        "type": "p",
+        "text": "The CEO dashboard should answer three things: which projects show signs of loss or overrun, whether company cash will fall short in the coming weeks, and which business opportunities are approaching a decision. Each metric needs a warning threshold and drill-down to the project, but by default it shows only about 6–8 figures."
+      },
+      {
+        "type": "h3",
+        "text": "CFO: cash, receivables and guarantees"
+      },
+      {
+        "type": "p",
+        "text": "The CFO needs available balances, weekly receipts and payments forecast, any funding gap, overdue receivables and guarantees about to expire. It is essential to separate actual, confirmed and forecast figures, because decisions to borrow or defer payments depend on how certain each number is."
+      },
+      {
+        "type": "h3",
+        "text": "Project director: budget, commitments, progress"
+      },
+      {
+        "type": "p",
+        "text": "For the project director the central question is whether the project will finish within budget and on time. The dashboard should put budget, commitments, actual cost, estimate at completion and progress by certified quantities side by side, with lists of pending variations and payment claims."
+      },
+      {
+        "type": "h3",
+        "text": "Site manager and accountant: a to-do list"
+      },
+      {
+        "type": "p",
+        "text": "At the operational level a dashboard is really a task list: open site issues, requested materials not yet delivered and acceptances awaiting signature for the site manager; payables falling due, unreconciled bank lines and documents awaiting approval for the accountant. Attractive charts add little here; a list sorted by priority is far more useful."
+      },
+      {
+        "type": "h2",
+        "text": "One metric definition, many displays"
+      },
+      {
+        "type": "p",
+        "text": "The biggest risk with role-based dashboards is that everyone defines metrics their own way. If the CEO sees project margin calculated one way and the project director another, meetings turn back into arguments about which number is right. The solution is to separate the definition layer from the display layer."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "drill-levels",
+          "kind": "stack",
+          "title": "Layers of role-based dashboards",
+          "caption": "All dashboards share one layer of metric definitions and source documents; only the display layer differs by role.",
+          "alt": "Layer diagram of role-based dashboards: company level for CEO and CFO, project level for project directors, site and operations level for site managers and accountants, then shared metric definitions and source documents.",
+          "layers": [
+            {
+              "label": "Company level",
+              "detail": "CEO, CFO: project portfolio, company cash"
+            },
+            {
+              "label": "Project level",
+              "detail": "Project director: budget, commitments, progress"
+            },
+            {
+              "label": "Site and operations level",
+              "detail": "Site manager, accountant: items to act on"
+            },
+            {
+              "label": "Shared metric definitions",
+              "detail": "One versioned formula per metric"
+            },
+            {
+              "label": "Source documents",
+              "detail": "Orders, certifications, invoices, receipts, payments"
+            }
+          ]
+        }
+      },
+      {
+        "type": "ol",
+        "items": [
+          "List the shared metrics and write a one-sentence definition for each: which documents, which status, how it is calculated.",
+          "Give each definition an owner and record when the formula changes.",
+          "Label every figure clearly as actual, confirmed, plan or forecast.",
+          "Build each role’s dashboard by choosing metrics from the shared list, not by creating private formulas.",
+          "Review quarterly: drop metrics nobody looks at, add new questions that need answering."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "A good dashboard is not the one with the most charts, but the one that helps its viewer decide fastest."
+      },
+      {
+        "type": "h2",
+        "text": "Permissions: see the right scope, nothing more"
+      },
+      {
+        "type": "p",
+        "text": "Role-based dashboards are only safe with data-scope permissions. A project director should see only their own projects; a site manager does not need cost price or margin; a site accountant does not need another branch’s data. Permissions must be enforced at the data layer, not just by hiding charts in the interface, so exported files and scheduled reports respect the same scope."
+      },
+      {
+        "type": "h2",
+        "text": "Common mistakes"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Copying one template dashboard for every role and just changing the title.",
+          "Putting too many metrics on the first screen, with no warning thresholds.",
+          "Mixing actual and forecast figures without labels.",
+          "Hiding charts instead of truly restricting data access.",
+          "Never reviewing dashboards, so they swell over time."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports role-based dashboards"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP has an enterprise summary with role boards for the CEO, CFO, project director, site manager and accountant, where every figure is labelled actual, confirmed, plan, forecast or inferred. Companies can build their own dashboards with the Dashboard Builder, using global filters, cross-filtering, drill-down and role templates on a semantic data layer with versioned formulas and sensitive-field marking. Role-based permissions and data scopes are checked on the server for every query, and scheduled reports are generated under each recipient’s own permissions."
+      },
+      {
+        "type": "p",
+        "text": "The interface runs in the browser, can be viewed on phones and is currently available in Vietnamese only. Companies can request a demo to see the role boards on sample data."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How does a role-based dashboard differ from a consolidated dashboard?",
+        "a": "A role-based dashboard shows only the metrics that help a specific role decide, with a suitable refresh rhythm and data scoped by permission. A consolidated dashboard tries to serve everyone and is usually too dense or too generic."
+      },
+      {
+        "q": "Does a site manager need a dashboard?",
+        "a": "Yes, but in the form of a daily task list – open issues, pending materials, acceptances awaiting signature – rather than financial charts."
+      },
+      {
+        "q": "How do you stop dashboards contradicting each other?",
+        "a": "Use one shared layer of metric definitions with named owners and a record of formula changes, and let dashboards differ only in the display layer."
+      },
+      {
+        "q": "Is hiding charts enough to protect data?",
+        "a": "No. Permissions must be enforced at the data layer so exported files and scheduled reports contain only data within the recipient’s scope."
+      }
+    ],
+    "readingMinutes": 4
+  }
+}

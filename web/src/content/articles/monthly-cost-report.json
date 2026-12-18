@@ -1,0 +1,408 @@
+{
+  "key": "monthly-cost-report",
+  "published": "2026-12-18",
+  "cover": "profitability",
+  "modules": [
+    "cost",
+    "reporting"
+  ],
+  "related": [
+    "eac-forecast-methods",
+    "project-profitability",
+    "self-service-reporting"
+  ],
+  "vi": {
+    "slug": "bao-cao-chi-phi-du-an-hang-thang",
+    "title": "Báo cáo chi phí công trình hằng tháng: cấu trúc, chốt số, bình luận",
+    "description": "Báo cáo chi phí công trình hằng tháng nên có những phần nào, chốt số vào ngày nào và viết bình luận chênh lệch ra sao để ban giám đốc ra quyết định kịp thời.",
+    "category": "Quản lý chi phí",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "Báo cáo chi phí công trình hằng tháng là tài liệu mà giám đốc dự án, kế toán và ban giám đốc cùng đọc, nhưng ở nhiều doanh nghiệp xây dựng nó lại là một file Excel dài hàng chục trang, ra muộn hai tuần và không ai đọc hết. Một báo cáo chi phí công trình tốt không cần nhiều số; nó cần đúng số, chốt đúng hạn và có bình luận chỉ ra việc phải làm."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này đề xuất cấu trúc năm phần cho báo cáo tháng, lịch chốt số thực tế cho nhà thầu, cách viết bình luận chênh lệch có giá trị và những lỗi khiến báo cáo mất niềm tin. Nội dung tập trung vào báo cáo định kỳ theo từng dự án, khác với dashboard theo dõi hằng ngày."
+      },
+      {
+        "type": "h2",
+        "text": "Báo cáo tháng để làm gì – và không để làm gì"
+      },
+      {
+        "type": "p",
+        "text": "Trước khi thiết kế mẫu, cần thống nhất mục đích. Báo cáo chi phí tháng trả lời ba câu hỏi: đến cuối kỳ dự án đã tiêu bao nhiêu so với kế hoạch, dự kiến khi hoàn thành sẽ tốn bao nhiêu, và cần quyết định gì ngay bây giờ. Nó không phải nhật ký kế toán, không phải danh sách mọi chứng từ trong tháng, và không phải nơi để giải thích tiến độ thi công chi tiết."
+      },
+      {
+        "type": "p",
+        "text": "Khi mục đích rõ, việc cắt bớt trở nên dễ dàng. Mọi bảng số không giúp trả lời ba câu hỏi trên nên được chuyển sang phụ lục hoặc bỏ hẳn."
+      },
+      {
+        "type": "h2",
+        "text": "Cấu trúc năm phần của một báo cáo chi phí tháng"
+      },
+      {
+        "type": "p",
+        "text": "Một cấu trúc gọn, đọc từ trên xuống theo mức độ chi tiết tăng dần, giúp ban giám đốc chỉ cần đọc trang đầu, còn giám đốc dự án và QS đi sâu vào phần sau:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "report-structure",
+          "kind": "stack",
+          "title": "Năm phần của báo cáo chi phí công trình hằng tháng",
+          "caption": "Đọc từ trên xuống, mức chi tiết tăng dần: ban giám đốc dừng ở trang tóm tắt, QS và kế toán đi đến phần đối soát nguồn.",
+          "alt": "Sơ đồ các tầng của báo cáo chi phí công trình hằng tháng: tóm tắt điều hành, bảng chi phí theo hạng mục, phân tích chênh lệch, dự báo và hành động, phụ lục đối soát nguồn chứng từ.",
+          "layers": [
+            {
+              "label": "Tóm tắt điều hành",
+              "detail": "Ba con số chính và tối đa ba vấn đề cần quyết định"
+            },
+            {
+              "label": "Chi phí theo hạng mục",
+              "detail": "Ngân sách, cam kết, thực tế, dự báo hoàn thành"
+            },
+            {
+              "label": "Phân tích chênh lệch",
+              "detail": "Bình luận cho các hạng mục vượt ngưỡng"
+            },
+            {
+              "label": "Dự báo và hành động",
+              "detail": "EAC, người phụ trách, hạn xử lý"
+            },
+            {
+              "label": "Phụ lục đối soát",
+              "detail": "Khớp số với sổ chi phí và nguồn chứng từ"
+            }
+          ]
+        }
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Tóm tắt điều hành: ngân sách hiện hành, dự báo chi phí khi hoàn thành (EAC), lãi dự kiến, kèm tối đa ba vấn đề cần ban giám đốc quyết định. Một trang, không hơn.",
+          "Bảng chi phí theo hạng mục: mỗi dòng là một hạng mục WBS cấp 2 hoặc 3, các cột gồm ngân sách gốc, ngân sách điều chỉnh, cam kết, chi phí thực tế lũy kế, phát sinh trong tháng, EAC và chênh lệch dự báo.",
+          "Phân tích chênh lệch: chỉ bình luận những hạng mục vượt ngưỡng đã thống nhất, ví dụ chênh lệch EAC so với ngân sách trên 3% hoặc trên một số tiền nhất định.",
+          "Dự báo và hành động: thay đổi EAC so với tháng trước, lý do, và danh sách hành động có người phụ trách, hạn xử lý.",
+          "Phụ lục đối soát: tổng chi phí trong báo cáo khớp với sổ chi phí dự án, liệt kê các khoản chưa phân bổ hoặc đang chờ chứng từ."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Lịch chốt số: báo cáo đúng hạn bắt đầu từ ngày cắt sổ"
+      },
+      {
+        "type": "p",
+        "text": "Báo cáo ra muộn thường không phải vì người lập chậm, mà vì không có ngày cắt sổ rõ ràng: hóa đơn về lắt nhắt, nghiệm thu thầu phụ chưa xong, phiếu xuất kho chưa nhập. Một lịch chốt số đơn giản, áp dụng cho mọi dự án, sẽ giải quyết phần lớn vấn đề:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "month-close",
+          "kind": "flow",
+          "title": "Lịch chốt số báo cáo chi phí tháng",
+          "caption": "Ngày cắt sổ cố định và thứ tự chốt rõ ràng giúp báo cáo ra trong tuần đầu tháng; bước cập nhật dự báo là phần cần thời gian suy nghĩ nhất.",
+          "alt": "Quy trình chốt số báo cáo chi phí công trình hằng tháng: cắt sổ cuối tháng, hoàn tất chứng từ, phân bổ và đối soát, cập nhật dự báo chi phí hoàn thành, họp duyệt và phát hành báo cáo.",
+          "highlight": 3,
+          "steps": [
+            {
+              "label": "Cắt sổ cuối tháng",
+              "detail": "Chứng từ sau ngày cắt sang kỳ sau"
+            },
+            {
+              "label": "Hoàn tất chứng từ",
+              "detail": "Xuất kho, nghiệm thu, hóa đơn trong kỳ"
+            },
+            {
+              "label": "Phân bổ và đối soát",
+              "detail": "Chi phí chung, khoản chưa phân bổ"
+            },
+            {
+              "label": "Cập nhật dự báo",
+              "detail": "EAC theo hạng mục, lý do thay đổi"
+            },
+            {
+              "label": "Họp duyệt, phát hành",
+              "detail": "Giám đốc dự án ký, gửi ban giám đốc"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Hai nguyên tắc quan trọng. Thứ nhất, chứng từ về sau ngày cắt sổ vào kỳ sau, không sửa lại báo cáo đã phát hành; nếu có sai sót trọng yếu, ghi điều chỉnh ở kỳ sau kèm giải thích. Thứ hai, những khoản đã biết chắc nhưng chưa có hóa đơn – ví dụ khối lượng thầu phụ đã thi công nhưng chưa nghiệm thu – nên được phản ánh qua cam kết và dự báo, thay vì để báo cáo “đẹp” giả tạo."
+      },
+      {
+        "type": "h2",
+        "text": "Viết bình luận chênh lệch sao cho có giá trị"
+      },
+      {
+        "type": "p",
+        "text": "Phần bình luận là chỗ báo cáo tạo ra giá trị hoặc trở nên vô dụng. Những câu như “chi phí vượt do giá vật tư tăng” không giúp ai quyết định gì. Một bình luận tốt có bốn thành phần: con số, nguyên nhân cụ thể, tác động đến dự báo, và hành động."
+      },
+      {
+        "type": "h3",
+        "text": "Ví dụ giả định"
+      },
+      {
+        "type": "p",
+        "text": "Thay vì viết “hạng mục kết cấu vượt chi phí”, hãy viết: “Hạng mục kết cấu phần thân: EAC tăng 380 triệu so với tháng trước, lên 15,6 tỷ trên ngân sách 15,2 tỷ. Nguyên nhân: đơn hàng thép đợt 3 ký ở giá cao hơn ngân sách khoảng 6% và khối lượng cốp pha thuê thêm do chậm tháo dỡ. Hành động: phòng mua hàng chào giá lại cho đợt 4 trước ngày 15; chỉ huy trưởng lập kế hoạch luân chuyển cốp pha, báo cáo trong họp giao ban tuần tới.”"
+      },
+      {
+        "type": "quote",
+        "text": "Bình luận chênh lệch tốt kết thúc bằng một hành động có tên người và có ngày."
+      },
+      {
+        "type": "p",
+        "text": "Ngưỡng bình luận nên được thống nhất từ đầu dự án. Bình luận mọi dòng sẽ làm loãng sự chú ý; chỉ bình luận các dòng vượt ngưỡng giúp người đọc tập trung vào vài vấn đề thật sự quan trọng."
+      },
+      {
+        "type": "h2",
+        "text": "Những lỗi khiến báo cáo chi phí mất niềm tin"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Số liệu trong báo cáo không khớp với sổ chi phí hay sổ kế toán và không có phần đối soát giải thích chênh lệch.",
+          "Chỉ báo cáo chi phí thực tế, bỏ qua cam kết, nên hạng mục trông an toàn cho đến khi hóa đơn về.",
+          "Dự báo hoàn thành được “giữ nguyên bằng ngân sách” tháng này qua tháng khác, rồi nhảy vọt ở tháng cuối.",
+          "Mỗi tháng thay đổi mẫu biểu, cách nhóm hạng mục, khiến không so sánh được xu hướng.",
+          "Báo cáo gửi qua email dưới dạng file đính kèm cho cả những người không được xem giá vốn."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Lỗi cuối cùng thường bị xem nhẹ. Báo cáo chi phí chứa giá vốn, đơn giá thầu phụ và lãi dự kiến – những thông tin nhạy cảm. Phân phối báo cáo cần tôn trọng phân quyền như chính hệ thống nguồn."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ báo cáo chi phí hằng tháng như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trong ConBase Construction ERP, sổ chi phí dự án ghi nhận theo các giai đoạn cam kết, thực tế và đã quyết toán, đặt cạnh ngân sách gốc và điều chỉnh trên ma trận WBS × mã chi phí, có phân kỳ ngân sách theo tháng. Dự báo chi phí hoàn thành có thể tính theo phương pháp dựa trên cam kết, theo ngân sách còn lại hoặc theo CPI, và dự báo có thể nhập thủ công hoặc theo khối lượng còn lại. Báo cáo lợi nhuận dự án tách riêng số thực tế, kế hoạch và dự báo. Với Report Studio, doanh nghiệp tự dựng mẫu báo cáo tháng gồm thẻ KPI, bảng, ma trận, biểu đồ và đoạn văn bản bình luận, xuất ra Excel, PDF hoặc CSV."
+      },
+      {
+        "type": "p",
+        "text": "Báo cáo có thể được lập lịch gửi định kỳ; mỗi người nhận chỉ thấy dữ liệu theo quyền của mình và email chỉ chứa đường dẫn, không đính kèm số liệu. Phần bình luận và quyết định vẫn do con người viết và chịu trách nhiệm. Doanh nghiệp có thể đăng ký demo để xem cách dựng một báo cáo chi phí tháng trên dữ liệu mẫu."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Báo cáo chi phí công trình hằng tháng cần những phần nào?",
+        "a": "Tối thiểu gồm tóm tắt điều hành, bảng chi phí theo hạng mục, phân tích chênh lệch, dự báo kèm hành động và phụ lục đối soát với sổ chi phí. Trang tóm tắt nên đọc được trong vài phút."
+      },
+      {
+        "q": "Nên chốt số báo cáo chi phí vào ngày nào?",
+        "a": "Nên cố định một ngày cắt sổ cuối tháng cho mọi dự án và phát hành báo cáo trong tuần làm việc đầu tiên của tháng sau. Chứng từ về sau ngày cắt sổ được ghi vào kỳ sau."
+      },
+      {
+        "q": "Có cần đưa chi phí cam kết vào báo cáo tháng không?",
+        "a": "Có. Thiếu cam kết, báo cáo chỉ phản ánh hóa đơn đã về và thường cho thấy hạng mục an toàn cho đến khi quá muộn để điều chỉnh."
+      },
+      {
+        "q": "Bình luận chênh lệch thế nào là đủ?",
+        "a": "Một bình luận tốt nêu con số, nguyên nhân cụ thể, tác động đến dự báo hoàn thành và hành động có người phụ trách, có hạn xử lý."
+      }
+    ]
+  },
+  "en": {
+    "slug": "monthly-project-cost-report",
+    "title": "Monthly Construction Cost Report: Structure, Close and Commentary",
+    "description": "What should a monthly construction cost report contain, when should the numbers be closed and how do you write variance commentary that drives timely decisions?",
+    "category": "Cost management",
+    "author": "ConBase team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "The monthly construction cost report is read by the project director, accounting and senior management alike, yet in many contractors it is a dozens-of-pages Excel file that arrives two weeks late and is never read in full. A good monthly construction cost report does not need many numbers; it needs the right numbers, closed on time, with commentary that points to what must be done."
+      },
+      {
+        "type": "p",
+        "text": "This article proposes a five-part structure for the monthly report, a practical close calendar for contractors, how to write variance commentary that adds value, and the mistakes that destroy trust in the report. It focuses on periodic per-project reporting rather than day-to-day dashboards."
+      },
+      {
+        "type": "h2",
+        "text": "What the monthly report is for – and what it is not"
+      },
+      {
+        "type": "p",
+        "text": "Before designing a template, agree on the purpose. A monthly cost report answers three questions: how much has the project spent to date against plan, how much will it cost at completion, and what decisions are needed now. It is not an accounting journal, not a list of every document in the month and not the place to explain the construction programme in detail."
+      },
+      {
+        "type": "p",
+        "text": "Once the purpose is clear, cutting becomes easy. Any table that does not help answer those three questions belongs in an appendix or nowhere."
+      },
+      {
+        "type": "h2",
+        "text": "A five-part structure for the monthly cost report"
+      },
+      {
+        "type": "p",
+        "text": "A compact structure, read top to bottom with increasing detail, lets senior management stop at the first page while the project director and QS go deeper:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "report-structure",
+          "kind": "stack",
+          "title": "Five parts of a monthly construction cost report",
+          "caption": "Read top to bottom with increasing detail: management stops at the summary, QS and accounting go down to the source reconciliation.",
+          "alt": "Layers of a monthly construction cost report: executive summary, cost by work package, variance analysis, forecast and actions, and a reconciliation appendix to source documents.",
+          "layers": [
+            {
+              "label": "Executive summary",
+              "detail": "Three key figures and at most three decisions needed"
+            },
+            {
+              "label": "Cost by work package",
+              "detail": "Budget, committed, actual, forecast at completion"
+            },
+            {
+              "label": "Variance analysis",
+              "detail": "Commentary on packages over the threshold"
+            },
+            {
+              "label": "Forecast and actions",
+              "detail": "EAC, owners, due dates"
+            },
+            {
+              "label": "Reconciliation appendix",
+              "detail": "Ties to the cost ledger and source documents"
+            }
+          ]
+        }
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Executive summary: current budget, estimate at completion (EAC), expected margin, and at most three issues needing a management decision. One page, no more.",
+          "Cost by work package: one row per level-2 or level-3 WBS item, with columns for original budget, revised budget, committed, cumulative actual, this month’s cost, EAC and forecast variance.",
+          "Variance analysis: comment only on packages beyond an agreed threshold, for example EAC more than 3% over budget or above a fixed amount.",
+          "Forecast and actions: change in EAC since last month, the reasons, and a list of actions with owners and due dates.",
+          "Reconciliation appendix: report totals tie to the project cost ledger, listing unallocated items and costs awaiting documents."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "The close calendar: an on-time report starts with a cut-off date"
+      },
+      {
+        "type": "p",
+        "text": "Reports are late less because the preparer is slow than because there is no clear cut-off: invoices trickle in, subcontract certifications are unfinished, stock issues are not entered. A simple close calendar applied to every project solves most of this:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "month-close",
+          "kind": "flow",
+          "title": "Monthly cost report close calendar",
+          "caption": "A fixed cut-off and a clear close sequence get the report out in the first week; updating the forecast is the step that needs the most thought.",
+          "alt": "Monthly construction cost report close process: month-end cut-off, complete documents, allocate and reconcile, update the estimate at completion, review meeting and issue the report.",
+          "highlight": 3,
+          "steps": [
+            {
+              "label": "Month-end cut-off",
+              "detail": "Later documents go to the next period"
+            },
+            {
+              "label": "Complete documents",
+              "detail": "Issues, certifications, invoices in period"
+            },
+            {
+              "label": "Allocate and reconcile",
+              "detail": "Overheads, unallocated items"
+            },
+            {
+              "label": "Update forecast",
+              "detail": "EAC by package, reasons for change"
+            },
+            {
+              "label": "Review and issue",
+              "detail": "Project director signs, sends to management"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Two principles matter. First, documents arriving after the cut-off go into the next period; do not reopen an issued report – if there is a material error, record an adjustment next period with an explanation. Second, costs that are certain but not yet invoiced – for example subcontract work done but not yet certified – should show up through commitments and the forecast, rather than letting the report look artificially “good”."
+      },
+      {
+        "type": "h2",
+        "text": "Writing variance commentary that adds value"
+      },
+      {
+        "type": "p",
+        "text": "Commentary is where the report either creates value or becomes useless. Sentences like “costs exceeded due to higher material prices” help nobody decide anything. Good commentary has four elements: the figure, a specific cause, the impact on the forecast, and an action."
+      },
+      {
+        "type": "h3",
+        "text": "Hypothetical example"
+      },
+      {
+        "type": "p",
+        "text": "Instead of “the structure package is over cost”, write: “Superstructure: EAC up 380 million since last month, to 15.6 billion against a budget of 15.2 billion. Cause: the third rebar order was signed about 6% above budget price, and extra formwork hire due to late striking. Action: procurement to re-quote the fourth order before the 15th; site manager to plan formwork rotation and report at next week’s site meeting.”"
+      },
+      {
+        "type": "quote",
+        "text": "Good variance commentary ends with an action that has a name and a date."
+      },
+      {
+        "type": "p",
+        "text": "The commentary threshold should be agreed at the start of the project. Commenting on every row dilutes attention; commenting only on rows beyond the threshold keeps readers focused on the few issues that really matter."
+      },
+      {
+        "type": "h2",
+        "text": "Mistakes that destroy trust in the cost report"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Report figures do not tie to the cost ledger or the accounting books, and there is no reconciliation explaining the difference.",
+          "Reporting actual cost only and ignoring commitments, so packages look safe until invoices arrive.",
+          "Keeping the forecast at completion “equal to budget” month after month, then jumping in the final month.",
+          "Changing the template or package grouping every month, so trends cannot be compared.",
+          "Emailing the report as an attachment to people who are not allowed to see cost prices."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "The last mistake is often underestimated. A cost report contains cost prices, subcontract rates and expected margin – sensitive information. Distribution should respect permissions just as the source system does."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports the monthly cost report"
+      },
+      {
+        "type": "p",
+        "text": "In ConBase Construction ERP, the project cost ledger records committed, incurred and settled stages alongside original and revised budgets on a WBS × cost code matrix, with monthly budget phasing. The estimate at completion can use a commitment-based, budget-remaining or CPI method, and forecasts can be entered manually or based on remaining quantities. The project profitability report keeps actual, plan and forecast figures separate. With Report Studio, a company can build its own monthly report template with KPI cards, tables, matrices, charts and text commentary, exported to Excel, PDF or CSV."
+      },
+      {
+        "type": "p",
+        "text": "Reports can be scheduled for periodic delivery; each recipient sees data only under their own permissions, and the email carries a link only, not the figures. Commentary and decisions remain written and owned by people. You can request a demo to see a monthly cost report built on sample data."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What should a monthly construction cost report include?",
+        "a": "At minimum an executive summary, cost by work package, variance analysis, forecast with actions, and a reconciliation appendix to the cost ledger. The summary page should be readable in a few minutes."
+      },
+      {
+        "q": "When should monthly cost figures be closed?",
+        "a": "Fix one month-end cut-off date for all projects and issue the report in the first working week of the following month. Documents arriving after the cut-off go into the next period."
+      },
+      {
+        "q": "Should committed cost be in the monthly report?",
+        "a": "Yes. Without commitments, the report only reflects invoices received and usually shows packages as safe until it is too late to act."
+      },
+      {
+        "q": "What makes variance commentary good enough?",
+        "a": "It states the figure, a specific cause, the impact on the estimate at completion, and an action with an owner and a due date."
+      }
+    ]
+  }
+}

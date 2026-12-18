@@ -1,0 +1,431 @@
+{
+  "key": "baseline-schedule-management",
+  "published": "2026-12-18",
+  "cover": "wbsProgress",
+  "modules": [
+    "project"
+  ],
+  "related": [
+    "wbs-guide",
+    "progress-by-verified-quantity",
+    "earned-value-management"
+  ],
+  "vi": {
+    "slug": "baseline-tien-do-du-an",
+    "title": "Baseline tiến độ: so sánh kế hoạch gốc, điều chỉnh và thực tế",
+    "description": "Baseline tiến độ là kế hoạch gốc được khóa làm mốc. Cách lập, khi nào được lập lại, cách đọc chênh lệch gốc – điều chỉnh – thực tế để quản lý chậm trễ.",
+    "category": "Quản lý dự án",
+    "author": "Đội ngũ ConBase",
+    "body": [
+      {
+        "type": "p",
+        "text": "Baseline tiến độ là bản kế hoạch gốc đã được duyệt và khóa lại để làm mốc so sánh trong suốt dự án. Ở nhiều công trường, kế hoạch tiến độ là một file được sửa liên tục: hạng mục nào trễ thì kéo ngày kết thúc ra, và đến tháng thứ sáu, bản kế hoạch “luôn đúng hạn” trong khi công trình đã chậm hai tháng so với cam kết ban đầu."
+      },
+      {
+        "type": "p",
+        "text": "Không có baseline, doanh nghiệp mất ba thứ: biết mình đã chậm bao nhiêu, biết chậm vì đâu, và có căn cứ để đề nghị gia hạn khi chậm do chủ đầu tư hoặc phát sinh. Bài viết giải thích cách lập baseline, quy tắc khi nào được lập lại, và cách đọc chênh lệch giữa kế hoạch gốc, kế hoạch điều chỉnh và thực tế."
+      },
+      {
+        "type": "h2",
+        "text": "Baseline tiến độ là gì và gồm những gì"
+      },
+      {
+        "type": "p",
+        "text": "Baseline là “ảnh chụp” của kế hoạch tại thời điểm được duyệt. Nó không chỉ là ngày kết thúc dự án, mà là toàn bộ ngày bắt đầu – kết thúc kế hoạch của từng hạng mục WBS, trọng số của từng hạng mục và, nếu có, khối lượng kế hoạch theo kỳ. Sau khi chụp, bản kế hoạch làm việc vẫn có thể được cập nhật hằng tuần, nhưng baseline thì không đổi."
+      },
+      {
+        "type": "p",
+        "text": "Trong quản lý, người ta thường theo dõi đồng thời ba đường:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Baseline gốc: kế hoạch được duyệt khi khởi động, thường khớp với tiến độ trong hồ sơ dự thầu hoặc hợp đồng.",
+          "Kế hoạch hiện hành: baseline đã được điều chỉnh chính thức sau những thay đổi được chấp thuận như phát sinh khối lượng, gia hạn hợp đồng.",
+          "Thực tế và dự báo: ngày đã thực hiện cho phần đã làm và ngày dự kiến cho phần còn lại, dựa trên khối lượng đã xác nhận."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "overwrite-vs-baseline",
+          "kind": "compare",
+          "title": "Ghi đè kế hoạch hay giữ baseline tiến độ",
+          "caption": "Ghi đè làm mất dấu vết chậm trễ; giữ baseline cho phép tách phần chậm do phát sinh được duyệt với phần chậm nội bộ.",
+          "alt": "So sánh hai cách quản lý tiến độ: sửa trực tiếp ngày kế hoạch làm mất lịch sử, trong khi giữ baseline tiến độ cho phép so sánh kế hoạch gốc, kế hoạch điều chỉnh và thực tế.",
+          "left": {
+            "title": "Sửa thẳng ngày kế hoạch",
+            "items": [
+              "Kế hoạch luôn “đúng hạn” trên giấy",
+              "Không biết đã trễ bao nhiêu so với gốc",
+              "Thiếu căn cứ khi đề nghị gia hạn",
+              "Mỗi báo cáo một con số"
+            ]
+          },
+          "right": {
+            "title": "Giữ baseline, lập phiên bản",
+            "items": [
+              "Kế hoạch gốc được khóa làm mốc",
+              "Điều chỉnh có lý do, có người duyệt",
+              "Tách chậm do phát sinh và chậm nội bộ",
+              "So sánh gốc – điều chỉnh – thực tế"
+            ]
+          }
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Khi nào được lập lại baseline"
+      },
+      {
+        "type": "p",
+        "text": "Lập lại baseline quá dễ thì baseline mất ý nghĩa; không bao giờ lập lại thì baseline trở nên phi thực tế sau một phát sinh lớn. Nguyên tắc chung là chỉ lập lại khi có thay đổi được chấp thuận chính thức, không lập lại để che chậm trễ nội bộ. Các trường hợp hợp lý thường gồm:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Phát sinh khối lượng hoặc thay đổi thiết kế đã được chủ đầu tư chấp thuận bằng phụ lục.",
+          "Gia hạn thời gian thực hiện hợp đồng có văn bản.",
+          "Thay đổi biện pháp thi công lớn được ban giám đốc duyệt, ví dụ chuyển từ đổ bê tông tại chỗ sang cấu kiện đúc sẵn.",
+          "Dự án tạm dừng theo yêu cầu chủ đầu tư và được khởi động lại."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Mỗi lần lập lại phải giữ phiên bản cũ, ghi lý do, văn bản căn cứ và người duyệt. Điều kiện gia hạn cụ thể phụ thuộc hợp đồng và quy định hiện hành, nên bộ phận hợp đồng cần kiểm tra trước khi coi một khoảng chậm là “có căn cứ”."
+      },
+      {
+        "type": "quote",
+        "text": "Baseline chỉ được dời khi phạm vi hoặc hợp đồng thay đổi, không phải khi công trường chậm."
+      },
+      {
+        "type": "h2",
+        "text": "Đọc chênh lệch: gốc – điều chỉnh – thực tế"
+      },
+      {
+        "type": "p",
+        "text": "Ví dụ giả định: phần thân của một tòa nhà văn phòng có baseline gốc hoàn thành vào ngày thứ 120 kể từ khởi công. Tháng thứ ba, chủ đầu tư chấp thuận phát sinh thêm một tầng kỹ thuật, kế hoạch điều chỉnh dời mốc sang ngày 135. Đến nay, dựa trên khối lượng đã xác nhận, dự báo phần thân hoàn thành vào ngày 142."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "finish-variance",
+          "kind": "bars",
+          "title": "Ngày hoàn thành phần thân: gốc, điều chỉnh, dự báo",
+          "caption": "15 ngày chậm có căn cứ từ phát sinh đã được chủ đầu tư chấp thuận; 7 ngày còn lại là chậm nội bộ cần biện pháp khắc phục.",
+          "alt": "Biểu đồ cột ví dụ giả định về baseline tiến độ: phần thân hoàn thành ngày 120 theo kế hoạch gốc, ngày 135 theo kế hoạch điều chỉnh sau phát sinh và dự báo thực tế ngày 142.",
+          "note": "Ví dụ giả định",
+          "unit": "ngày từ khởi công",
+          "items": [
+            {
+              "label": "Baseline gốc",
+              "value": 120,
+              "tone": "muted"
+            },
+            {
+              "label": "Kế hoạch điều chỉnh",
+              "value": 135
+            },
+            {
+              "label": "Dự báo thực tế",
+              "value": 142,
+              "tone": "accent"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Nếu chỉ nhìn bản kế hoạch đã sửa, công trường chậm 7 ngày. Nếu chỉ nhìn hợp đồng ban đầu, công trường chậm 22 ngày. Cả hai con số đều đúng nhưng trả lời hai câu hỏi khác nhau: 15 ngày là chậm có căn cứ, được dùng trong hồ sơ đề nghị gia hạn; 7 ngày là chậm nội bộ, cần biện pháp như tăng ca, bổ sung tổ đội hay điều chỉnh trình tự. Ba đường song song giúp cuộc họp giao ban không tranh luận về con số mà tập trung vào hành động."
+      },
+      {
+        "type": "h3",
+        "text": "Chênh lệch theo hạng mục, không chỉ ở mốc cuối"
+      },
+      {
+        "type": "p",
+        "text": "Ngày kết thúc dự án thường là chỉ báo muộn. Chênh lệch ở từng hạng mục WBS – nhất là những hạng mục nằm trên đường găng – cho tín hiệu sớm hơn nhiều. Một hạng mục chống thấm tầng hầm trễ 10 ngày có thể chưa làm dời mốc tổng, nhưng sẽ dời nếu hạng mục kế tiếp phụ thuộc vào nó."
+      },
+      {
+        "type": "h2",
+        "text": "Baseline phải gắn với khối lượng và chi phí"
+      },
+      {
+        "type": "p",
+        "text": "Ngày tháng trong baseline chỉ có ý nghĩa khi tiến độ thực tế được đo bằng khối lượng đã xác nhận, không phải phần trăm ước lượng. Nếu mỗi hạng mục có trọng số – theo giá trị ngân sách hoặc theo khối lượng – thì từ baseline có thể suy ra đường tiến độ kế hoạch cộng dồn theo thời gian, và so với đường tiến độ thực tế cộng dồn từ khối lượng đã nghiệm thu nội bộ."
+      },
+      {
+        "type": "p",
+        "text": "Cũng nên giữ baseline tiến độ và ngân sách gốc đồng bộ. Khi một phát sinh làm dời tiến độ, thường nó cũng làm thay đổi ngân sách. Lập lại baseline tiến độ mà không điều chỉnh ngân sách tương ứng sẽ làm các chỉ số kiểu giá trị thu được (EVM) bị méo."
+      },
+      {
+        "type": "h2",
+        "text": "Quy trình quản lý baseline gợi ý"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Lập kế hoạch tiến độ theo WBS, có ngày bắt đầu – kết thúc và trọng số cho từng gói công việc.",
+          "Rà soát với chỉ huy trưởng và bộ phận dự toán, đối chiếu với tiến độ hợp đồng.",
+          "Duyệt và chụp baseline gốc; từ đây không sửa trực tiếp baseline.",
+          "Cập nhật thực tế hằng tuần từ khối lượng đã xác nhận, dự báo lại phần còn lại.",
+          "Khi có thay đổi được chấp thuận, lập baseline mới kèm lý do và văn bản căn cứ.",
+          "Báo cáo định kỳ cả ba đường: gốc, điều chỉnh, thực tế – dự báo."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Những lỗi thường gặp"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Chỉ lưu ngày kết thúc dự án làm baseline, không lưu ngày của từng hạng mục.",
+          "Lập lại baseline mỗi tháng “cho sát thực tế”, khiến baseline không còn là mốc.",
+          "Cập nhật thực tế bằng phần trăm cảm tính, nên dự báo luôn lạc quan.",
+          "Không lưu văn bản căn cứ, đến khi đề nghị gia hạn thì không chứng minh được nguyên nhân chậm."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ quản lý baseline tiến độ như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trong ConBase Construction ERP, mỗi hạng mục WBS có ngày bắt đầu – kết thúc kế hoạch, ngày thực tế và trọng số. Trình lập WBS cho phép lưu đường cơ sở (baseline) và so sánh giữa các phiên bản. Tiến độ thực tế được cộng dồn từ các báo cáo khối lượng đã được người thứ hai xác nhận, và màn hình kế hoạch – thực tế so sánh tiến độ kế hoạch với tiến độ đã xác nhận. Ở phía chi phí, ngân sách cũng có phiên bản gốc và điều chỉnh để giữ đồng bộ với baseline tiến độ."
+      },
+      {
+        "type": "p",
+        "text": "Cần lưu ý: ConBase chưa có trình lập lịch Gantt nội bộ đầy đủ như các phần mềm lập kế hoạch chuyên dụng; biểu đồ Gantt hiện hiển thị trên cổng chủ đầu tư và dòng thời gian 4D trong mô-đun BIM, nơi cũng thể hiện phụ thuộc công việc và đường găng theo ngày lịch. Mô-đun kế hoạch thi công đang được hoàn thiện. Nếu bạn muốn xem cách baseline được dùng trên một dự án mẫu, có thể đăng ký buổi demo."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Baseline tiến độ là gì?",
+        "a": "Là bản kế hoạch tiến độ đã được duyệt và khóa lại làm mốc so sánh, gồm ngày bắt đầu – kết thúc và trọng số của từng hạng mục, không thay đổi khi kế hoạch làm việc được cập nhật."
+      },
+      {
+        "q": "Khi nào nên lập lại baseline tiến độ?",
+        "a": "Chỉ khi có thay đổi được chấp thuận chính thức như phát sinh có phụ lục, gia hạn hợp đồng hoặc thay đổi biện pháp lớn được duyệt. Không lập lại để che chậm trễ nội bộ."
+      },
+      {
+        "q": "Baseline khác kế hoạch hiện hành thế nào?",
+        "a": "Baseline là mốc cố định; kế hoạch hiện hành là baseline sau các điều chỉnh được duyệt. So sánh hai đường giúp tách phần chậm có căn cứ với phần chậm nội bộ."
+      },
+      {
+        "q": "Có cần phần mềm Gantt mới quản lý được baseline?",
+        "a": "Không bắt buộc. Điều cốt lõi là lưu được ngày kế hoạch và trọng số theo từng hạng mục WBS, giữ các phiên bản và đo thực tế bằng khối lượng đã xác nhận."
+      }
+    ],
+    "readingMinutes": 6
+  },
+  "en": {
+    "slug": "schedule-baseline-management",
+    "title": "Schedule baseline management: original vs revised vs actual",
+    "description": "A schedule baseline is the approved plan locked as a reference: how to set it, when to re-baseline, and how to read original vs revised vs actual variance.",
+    "category": "Project management",
+    "author": "ConBase team",
+    "body": [
+      {
+        "type": "p",
+        "text": "A schedule baseline is the original plan, approved and locked as the reference for comparison throughout the project. On many sites the programme is a file that keeps getting edited: whenever an item slips, its finish date is pushed out, and by month six the plan is “always on time” while the works are two months behind the original commitment."
+      },
+      {
+        "type": "p",
+        "text": "Without a baseline a company loses three things: knowing how late it is, knowing why, and having grounds to request an extension when the delay is caused by the client or a variation. This article explains how to set a baseline, the rules for re-baselining and how to read variance between the original plan, the revised plan and actual progress."
+      },
+      {
+        "type": "h2",
+        "text": "What a schedule baseline is and contains"
+      },
+      {
+        "type": "p",
+        "text": "A baseline is a snapshot of the plan at the moment of approval. It is not just the project finish date, but the planned start and finish of every WBS item, the weight of each item and, where used, planned quantities by period. Once captured, the working plan can still be updated weekly, but the baseline does not change."
+      },
+      {
+        "type": "p",
+        "text": "In practice, three lines are tracked side by side:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Original baseline: the plan approved at kickoff, usually matching the programme in the tender or the contract.",
+          "Current plan: the baseline formally revised after approved changes such as variations or contract extensions.",
+          "Actual and forecast: dates achieved for completed work and expected dates for the rest, based on verified quantities."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "overwrite-vs-baseline",
+          "kind": "compare",
+          "title": "Overwrite the plan or keep a schedule baseline",
+          "caption": "Overwriting erases the trace of delay; keeping a baseline separates delay caused by approved changes from internal slippage.",
+          "alt": "Comparison of two ways to manage a schedule: editing planned dates directly loses history, while keeping a schedule baseline allows original, revised and actual dates to be compared.",
+          "left": {
+            "title": "Edit planned dates directly",
+            "items": [
+              "The plan is always “on time” on paper",
+              "No idea how late against the original",
+              "No basis for an extension request",
+              "A different number in every report"
+            ]
+          },
+          "right": {
+            "title": "Keep a baseline, version it",
+            "items": [
+              "Original plan locked as reference",
+              "Revisions have a reason and an approver",
+              "Change-driven vs internal delay separated",
+              "Original – revised – actual compared"
+            ]
+          }
+        }
+      },
+      {
+        "type": "h2",
+        "text": "When re-baselining is allowed"
+      },
+      {
+        "type": "p",
+        "text": "If re-baselining is too easy, the baseline loses its meaning; if it never happens, the baseline becomes unrealistic after a major change. The general rule is to re-baseline only for formally approved changes, never to hide internal delay. Reasonable cases usually include:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Variations in quantity or design changes approved by the client through a contract appendix.",
+          "A written extension of the contract period.",
+          "A major change of construction method approved by the board, for example switching from cast-in-place concrete to precast elements.",
+          "A suspension requested by the client followed by a restart."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Each re-baseline must keep the previous version and record the reason, the supporting document and the approver. Specific extension conditions depend on the contract and current regulations, so the contracts team should check them before treating any delay as “justified”."
+      },
+      {
+        "type": "quote",
+        "text": "The baseline moves when scope or the contract changes – not when the site falls behind."
+      },
+      {
+        "type": "h2",
+        "text": "Reading variance: original – revised – actual"
+      },
+      {
+        "type": "p",
+        "text": "A hypothetical example: the superstructure of an office building has an original baseline finish on day 120 from the start of works. In month three the client approves an additional plant floor, and the revised plan moves the milestone to day 135. Today, based on verified quantities, the superstructure is forecast to finish on day 142."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "finish-variance",
+          "kind": "bars",
+          "title": "Superstructure finish: original, revised, forecast",
+          "caption": "15 days of delay are backed by a change the client approved; the remaining 7 days are internal slippage that needs a recovery plan.",
+          "alt": "Hypothetical bar chart of a schedule baseline: superstructure finishes on day 120 in the original baseline, day 135 in the revised plan after a change, and is forecast to finish on day 142.",
+          "note": "Hypothetical example",
+          "unit": "days from start",
+          "items": [
+            {
+              "label": "Original baseline",
+              "value": 120,
+              "tone": "muted"
+            },
+            {
+              "label": "Revised plan",
+              "value": 135
+            },
+            {
+              "label": "Forecast actual",
+              "value": 142,
+              "tone": "accent"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Looking only at the edited plan, the site is 7 days late. Looking only at the original contract, it is 22 days late. Both numbers are right but answer different questions: 15 days are justified delay to be used in the extension request; 7 days are internal slippage that needs action such as overtime, extra crews or resequencing. Three lines side by side let the weekly meeting stop arguing about numbers and focus on actions."
+      },
+      {
+        "type": "h3",
+        "text": "Variance by work item, not only at the final milestone"
+      },
+      {
+        "type": "p",
+        "text": "The project finish date is usually a lagging indicator. Variance on individual WBS items – especially those on the critical path – gives a much earlier signal. Basement waterproofing that is 10 days late may not yet move the overall milestone, but it will if the next item depends on it."
+      },
+      {
+        "type": "h2",
+        "text": "The baseline must be tied to quantities and cost"
+      },
+      {
+        "type": "p",
+        "text": "Baseline dates only mean something when actual progress is measured by verified quantities rather than estimated percentages. If each item has a weight – by budget value or by quantity – the baseline yields a cumulative planned progress curve over time, which can be compared with the cumulative actual curve built from internally accepted quantities."
+      },
+      {
+        "type": "p",
+        "text": "Keep the schedule baseline and the original budget in step as well. A change that moves the schedule usually changes the budget too. Re-baselining the schedule without the matching budget revision distorts earned value (EVM) indicators."
+      },
+      {
+        "type": "h2",
+        "text": "A suggested baseline management process"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Plan the schedule by WBS, with start and finish dates and a weight for each work package.",
+          "Review with the site manager and estimating team, and check against the contract programme.",
+          "Approve and capture the original baseline; from here on, never edit the baseline directly.",
+          "Update actuals weekly from verified quantities and re-forecast the remaining work.",
+          "When an approved change occurs, create a new baseline with its reason and supporting document.",
+          "Report all three lines regularly: original, revised, actual and forecast."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Common mistakes"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Saving only the project finish date as the baseline, not the dates of each item.",
+          "Re-baselining every month “to stay realistic”, so the baseline is no longer a reference.",
+          "Updating actuals with gut-feel percentages, so forecasts are always optimistic.",
+          "Not keeping supporting documents, so the cause of delay cannot be proven in an extension request."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports schedule baselines"
+      },
+      {
+        "type": "p",
+        "text": "In ConBase Construction ERP, every WBS item has planned start and finish dates, actual dates and a weight. The WBS builder can save baselines and compare versions. Actual progress is rolled up from quantity entries verified by a second person, and the plan-versus-actual view compares planned progress with verified progress. On the cost side, budgets also have original and revised versions so they can stay in step with the schedule baseline."
+      },
+      {
+        "type": "p",
+        "text": "Note that ConBase does not yet have a full internal Gantt scheduler like dedicated planning software; a Gantt chart is currently shown on the client portal, and a 4D timeline in the BIM module also displays task dependencies and the critical path in calendar days. The construction planning module is still being completed. If you would like to see how baselines work on a sample project, you can request a demo."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is a schedule baseline?",
+        "a": "It is the approved programme locked as a reference, including the start and finish dates and weight of each work item, and it does not change when the working plan is updated."
+      },
+      {
+        "q": "When should a schedule be re-baselined?",
+        "a": "Only for formally approved changes such as variations with an appendix, contract extensions or major approved method changes. Never to hide internal delay."
+      },
+      {
+        "q": "How is the baseline different from the current plan?",
+        "a": "The baseline is a fixed reference; the current plan is the baseline after approved revisions. Comparing them separates justified delay from internal slippage."
+      },
+      {
+        "q": "Do I need Gantt software to manage a baseline?",
+        "a": "Not necessarily. The essentials are planned dates and weights per WBS item, kept versions, and actual progress measured by verified quantities."
+      }
+    ],
+    "readingMinutes": 4
+  }
+}

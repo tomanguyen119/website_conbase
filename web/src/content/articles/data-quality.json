@@ -1,0 +1,471 @@
+{
+  "key": "data-quality",
+  "published": "2026-12-18",
+  "cover": "dashboard",
+  "modules": [
+    "reporting"
+  ],
+  "related": [
+    "material-coding",
+    "audit-trail-data-governance",
+    "self-service-reporting"
+  ],
+  "vi": {
+    "slug": "chat-luong-du-lieu-xay-dung",
+    "title": "Dữ liệu doanh nghiệp xây dựng: đúng, đủ, kịp thời và có nguồn",
+    "description": "Dữ liệu doanh nghiệp xây dựng chỉ có giá trị khi đúng, đủ, kịp thời và có nguồn. Bốn tiêu chí chất lượng dữ liệu, cách đo hằng tháng và ai chịu trách nhiệm.",
+    "category": "Chuyển đổi số",
+    "author": "Đội ngũ ConBase",
+    "body": [
+      {
+        "type": "p",
+        "text": "Dữ liệu doanh nghiệp xây dựng ngày càng nhiều: đơn hàng, phiếu nhập xuất, biên bản nghiệm thu, hồ sơ thanh toán, nhật ký công trường. Nhưng nhiều dữ liệu không có nghĩa là dữ liệu tốt. Khi báo cáo chi phí cho thấy một hạng mục lãi bất thường, câu hỏi đầu tiên của giám đốc thường là “số này có đúng không?” – và nếu không ai trả lời chắc chắn được, mọi dashboard đẹp đều mất giá trị."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này đề xuất một khung đơn giản gồm bốn tiêu chí – đúng, đủ, kịp thời và có nguồn – để đánh giá chất lượng dữ liệu trong doanh nghiệp xây dựng, cách biến chúng thành phép kiểm tra đo được hằng tháng, và cách phân trách nhiệm để lỗi được sửa từ gốc thay vì vá ở báo cáo."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao chất lượng dữ liệu là vấn đề quản trị, không chỉ của IT"
+      },
+      {
+        "type": "p",
+        "text": "Dữ liệu sai trong xây dựng có hậu quả rất cụ thể. Chi phí gắn nhầm công trình làm một dự án trông lãi, dự án khác trông lỗ, và quyết định giá dự thầu lần sau dựa trên con số sai. Vật tư bị tạo hai mã khiến tồn kho bị chia đôi, công trường đặt mua thêm trong khi kho vẫn còn. Khối lượng nghiệm thu nhập trễ một tháng làm dự báo dòng tiền lệch đúng một tháng."
+      },
+      {
+        "type": "p",
+        "text": "Những lỗi này không thể giải quyết bằng phần mềm đơn thuần. Chúng đến từ quy trình nhập liệu, từ danh mục không thống nhất và từ việc không ai được giao chịu trách nhiệm cho một loại dữ liệu. Vì vậy chất lượng dữ liệu phải được quản lý như một chỉ tiêu vận hành, có chủ sở hữu và có số đo."
+      },
+      {
+        "type": "h2",
+        "text": "Bốn tiêu chí: đúng, đủ, kịp thời, có nguồn"
+      },
+      {
+        "type": "p",
+        "text": "Có nhiều khung lý thuyết về chất lượng dữ liệu, nhưng với doanh nghiệp xây dựng vừa và nhỏ, bốn tiêu chí dưới đây đủ để bắt đầu và dễ giải thích cho cả công trường lẫn phòng kế toán."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "four-dimensions",
+          "kind": "tree",
+          "title": "Bốn tiêu chí chất lượng dữ liệu xây dựng",
+          "caption": "Mỗi tiêu chí có những phép kiểm tra cụ thể, đo được hằng tháng – không phải khẩu hiệu chung chung.",
+          "alt": "Sơ đồ cây bốn tiêu chí chất lượng dữ liệu doanh nghiệp xây dựng: đúng, đủ, kịp thời và có nguồn, mỗi tiêu chí kèm các phép kiểm tra như mã trùng, thiếu mã chi phí, độ trễ nhập liệu, chứng từ đính kèm.",
+          "root": "Chất lượng dữ liệu",
+          "children": [
+            {
+              "label": "Đúng",
+              "children": [
+                "Đúng dự án, đúng mã chi phí",
+                "Đơn vị tính nhất quán",
+                "Không trùng mã, trùng chứng từ"
+              ]
+            },
+            {
+              "label": "Đủ",
+              "children": [
+                "Đủ trường bắt buộc",
+                "Đủ chứng từ đính kèm",
+                "Không chi phí chưa phân bổ"
+              ]
+            },
+            {
+              "label": "Kịp thời",
+              "children": [
+                "Nhập trong số ngày quy định",
+                "Chốt số đúng lịch"
+              ]
+            },
+            {
+              "label": "Có nguồn",
+              "children": [
+                "Truy được về chứng từ gốc",
+                "Biết ai nhập, ai duyệt",
+                "Ghi rõ thực tế hay dự báo"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Đúng"
+      },
+      {
+        "type": "p",
+        "text": "Dữ liệu phản ánh đúng sự việc: đúng dự án, đúng hạng mục, đúng mã chi phí, đúng đơn vị tính, đúng đối tác. Lỗi thường gặp nhất là gắn mã chi phí theo thói quen – mọi thứ đều vào “chi phí khác” – hoặc nhầm đơn vị giữa tấn và kg, m³ và m²."
+      },
+      {
+        "type": "h3",
+        "text": "Đủ"
+      },
+      {
+        "type": "p",
+        "text": "Các trường cần thiết cho báo cáo đều được điền, chứng từ gốc được đính kèm, mọi chi phí đều đã được phân bổ cho dự án hoặc trung tâm chi phí. Một hóa đơn không có mã dự án vẫn đúng về mặt kế toán nhưng “vô hình” với báo cáo lãi lỗ công trình."
+      },
+      {
+        "type": "h3",
+        "text": "Kịp thời"
+      },
+      {
+        "type": "p",
+        "text": "Dữ liệu được nhập trong khoảng thời gian đã thống nhất sau khi nghiệp vụ xảy ra, và số liệu được chốt đúng lịch. Một báo cáo chi phí tháng chính xác nhưng có vào ngày 25 tháng sau thì đã quá muộn để điều chỉnh."
+      },
+      {
+        "type": "h3",
+        "text": "Có nguồn"
+      },
+      {
+        "type": "p",
+        "text": "Mọi con số trên báo cáo phải truy được về chứng từ gốc, biết ai nhập, ai duyệt, khi nào, và được ghi rõ là số thực tế, đã xác nhận, kế hoạch hay dự báo. Đây là tiêu chí giúp trả lời câu hỏi “số này ở đâu ra” trong vài phút thay vì vài ngày."
+      },
+      {
+        "type": "h2",
+        "text": "Biến tiêu chí thành phép kiểm tra hằng tháng"
+      },
+      {
+        "type": "p",
+        "text": "Tiêu chí chỉ có ý nghĩa khi đo được. Mỗi tháng, trước khi chốt báo cáo quản trị, bộ phận kiểm soát hoặc kế toán có thể chạy một bộ kiểm tra ngắn và ghi lại số lỗi theo loại. Ví dụ giả định: một doanh nghiệp có năm công trình đang thi công chạy kiểm tra tháng 9 và thu được kết quả sau."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "monthly-check",
+          "kind": "bars",
+          "title": "Kết quả kiểm tra dữ liệu một tháng",
+          "caption": "Lỗi thiếu mã chi phí chiếm nhiều nhất – sửa ở khâu nhập chứng từ hiệu quả hơn sửa ở báo cáo cuối tháng.",
+          "alt": "Biểu đồ cột ví dụ giả định về kiểm tra chất lượng dữ liệu xây dựng trong một tháng: 46 chứng từ thiếu mã chi phí, 38 nhập trễ quá 7 ngày, 25 thiếu chứng từ đính kèm, 12 vật tư nghi trùng mã.",
+          "note": "Ví dụ giả định",
+          "unit": "số lỗi",
+          "items": [
+            {
+              "label": "Thiếu mã chi phí",
+              "value": 46,
+              "tone": "accent"
+            },
+            {
+              "label": "Nhập trễ quá 7 ngày",
+              "value": 38
+            },
+            {
+              "label": "Thiếu chứng từ đính kèm",
+              "value": 25
+            },
+            {
+              "label": "Vật tư nghi trùng mã",
+              "value": 12,
+              "tone": "muted"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Con số tuyệt đối không quan trọng bằng xu hướng. Nếu lỗi thiếu mã chi phí giảm từ 46 xuống 15 sau hai tháng nhờ bắt buộc chọn mã ngay khi lập đơn hàng, đó là cải thiện thực sự. Nếu số lỗi không đổi, cần xem lại quy trình chứ không phải nhắc nhở thêm."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Chứng từ chi phí không có mã dự án hoặc mã chi phí.",
+          "Chứng từ được nhập sau ngày nghiệp vụ quá số ngày quy định.",
+          "Vật tư, đối tác có tên gần giống nhau, nghi trùng mã.",
+          "Hóa đơn mua vào trùng số, trùng nhà cung cấp trong thời gian ngắn.",
+          "Khối lượng nghiệm thu chưa được người thứ hai xác nhận.",
+          "Chi phí đã phát sinh nhưng chưa phân bổ cho hạng mục nào."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "Dữ liệu tốt không đến từ việc kiểm tra báo cáo, mà từ việc kiểm soát chứng từ ngay lúc nhập."
+      },
+      {
+        "type": "h2",
+        "text": "Ai chịu trách nhiệm cho chất lượng dữ liệu"
+      },
+      {
+        "type": "p",
+        "text": "Nguyên tắc đơn giản: người tạo ra dữ liệu chịu trách nhiệm cho tính đúng và kịp thời; người duyệt chịu trách nhiệm cho tính đủ; người sở hữu danh mục chịu trách nhiệm cho tính nhất quán. Cụ thể, danh mục vật tư nên có một người quản lý ở phòng vật tư, danh mục mã chi phí do bộ phận kiểm soát chi phí giữ, danh mục đối tác do phòng mua hàng hoặc kế toán giữ. Người dùng ở công trường có thể đề xuất mã mới nhưng không tự tạo mã chính thức."
+      },
+      {
+        "type": "p",
+        "text": "Kết quả kiểm tra hằng tháng nên được trình bày ngắn gọn trong họp giao ban, theo phòng ban và theo công trường. Khi chất lượng dữ liệu trở thành một chỉ tiêu được nhìn thấy, người nhập liệu sẽ có động lực sửa từ gốc."
+      },
+      {
+        "type": "h2",
+        "text": "Những sai lầm thường gặp"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Dọn dữ liệu một lần trước khi triển khai rồi bỏ mặc, để lỗi quay lại sau vài tháng.",
+          "Sửa số trực tiếp trên báo cáo Excel thay vì sửa chứng từ gốc.",
+          "Cho phép mọi người tự tạo mã vật tư, mã đối tác.",
+          "Không phân biệt số thực tế với số ước tính trên cùng một báo cáo.",
+          "Không ghi lại ai đã sửa dữ liệu, nên không học được từ lỗi."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ chất lượng dữ liệu như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP có một số cơ chế giúp kiểm soát chất lượng dữ liệu từ khâu nhập: danh mục vật tư có phát hiện trùng và trạng thái nháp – đang dùng – ngừng dùng; nhập định mức từ Excel có bước xem trước kèm lỗi từng dòng; kiểm tra BOQ theo quy tắc (đơn vị, thiếu khối lượng hoặc đơn giá, dòng trùng). Khối lượng tiến độ được người thứ hai xác nhận, phiên bản dự toán đã duyệt được khóa kèm dấu vân tay nội dung, và nhật ký thay đổi ghi lại ai sửa gì, khi nào. Các quy tắc bất thường chi phí với ngưỡng cố định gắn cờ hóa đơn nghi trùng hay chi phí chưa phân bổ để người phụ trách xem xét."
+      },
+      {
+        "type": "p",
+        "text": "Ở tầng báo cáo, lớp dữ liệu ngữ nghĩa có công thức theo phiên bản và truy vết nguồn, còn các bảng tổng hợp ghi nhãn số thực tế, đã xác nhận, kế hoạch hay dự báo. Hệ thống không tự sửa dữ liệu; việc sửa vẫn do người có quyền thực hiện. Doanh nghiệp có thể đăng ký demo để xem các cơ chế này trên dữ liệu mẫu."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Chất lượng dữ liệu trong doanh nghiệp xây dựng gồm những tiêu chí nào?",
+        "a": "Một khung đơn giản gồm bốn tiêu chí: đúng (đúng dự án, mã chi phí, đơn vị), đủ (đủ trường và chứng từ), kịp thời (nhập và chốt đúng hạn) và có nguồn (truy được về chứng từ gốc)."
+      },
+      {
+        "q": "Ai nên chịu trách nhiệm cho chất lượng dữ liệu?",
+        "a": "Người tạo dữ liệu chịu trách nhiệm tính đúng và kịp thời, người duyệt chịu trách nhiệm tính đủ, và mỗi danh mục như vật tư, mã chi phí, đối tác nên có một người sở hữu."
+      },
+      {
+        "q": "Bao lâu nên kiểm tra chất lượng dữ liệu một lần?",
+        "a": "Nên kiểm tra hằng tháng trước khi chốt báo cáo quản trị, và theo dõi xu hướng số lỗi theo loại qua các tháng."
+      },
+      {
+        "q": "Có nên sửa số trực tiếp trên báo cáo không?",
+        "a": "Không. Hãy sửa chứng từ gốc để lỗi không lặp lại ở báo cáo kỳ sau và để dữ liệu luôn truy được nguồn."
+      }
+    ],
+    "readingMinutes": 6
+  },
+  "en": {
+    "slug": "construction-data-quality",
+    "title": "Construction Data Quality: Accurate, Complete, Timely, Traceable",
+    "description": "Construction data is only valuable when accurate, complete, timely and traceable. Four data quality dimensions, how to measure them monthly and who owns them.",
+    "category": "Digital transformation",
+    "author": "ConBase team",
+    "body": [
+      {
+        "type": "p",
+        "text": "Construction companies generate more and more data: purchase orders, stock receipts and issues, acceptance minutes, payment claims, site diaries. But more data does not mean good data. When a cost report shows a work package with unusually high margin, the director’s first question is often “is this number right?” – and if nobody can answer with confidence, even the best-looking dashboard loses its value."
+      },
+      {
+        "type": "p",
+        "text": "This article proposes a simple framework of four dimensions – accurate, complete, timely and traceable – for assessing data quality in a construction company, how to turn them into monthly measurable checks, and how to assign responsibility so errors are fixed at the source instead of being patched in reports."
+      },
+      {
+        "type": "h2",
+        "text": "Why data quality is a management issue, not just IT’s"
+      },
+      {
+        "type": "p",
+        "text": "Bad data in construction has very concrete consequences. Costs booked to the wrong project make one project look profitable and another look loss-making, and the next bid price is based on the wrong figures. A material created under two codes splits the stock in two, so the site orders more while the warehouse still holds some. Certified quantities entered a month late shift the cash flow forecast by exactly a month."
+      },
+      {
+        "type": "p",
+        "text": "These errors cannot be solved by software alone. They come from data entry processes, inconsistent master data and nobody being made responsible for a given type of data. Data quality must therefore be managed as an operational target, with an owner and a measurement."
+      },
+      {
+        "type": "h2",
+        "text": "Four dimensions: accurate, complete, timely, traceable"
+      },
+      {
+        "type": "p",
+        "text": "There are many theoretical data quality frameworks, but for small and mid-sized construction companies the four dimensions below are enough to start and easy to explain to both site teams and accountants."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "four-dimensions",
+          "kind": "tree",
+          "title": "Four dimensions of construction data quality",
+          "caption": "Each dimension has concrete checks that can be measured monthly – not vague slogans.",
+          "alt": "Tree diagram of four construction company data quality dimensions: accurate, complete, timely and traceable, each with checks such as duplicate codes, missing cost codes, data entry lag and attached documents.",
+          "root": "Data quality",
+          "children": [
+            {
+              "label": "Accurate",
+              "children": [
+                "Right project, right cost code",
+                "Consistent units",
+                "No duplicate codes or documents"
+              ]
+            },
+            {
+              "label": "Complete",
+              "children": [
+                "Mandatory fields filled",
+                "Supporting documents attached",
+                "No unallocated costs"
+              ]
+            },
+            {
+              "label": "Timely",
+              "children": [
+                "Entered within agreed days",
+                "Closed on schedule"
+              ]
+            },
+            {
+              "label": "Traceable",
+              "children": [
+                "Links to source document",
+                "Who entered, who approved",
+                "Labelled actual or forecast"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Accurate"
+      },
+      {
+        "type": "p",
+        "text": "Data reflects what actually happened: right project, right work package, right cost code, right unit, right partner. The most common error is coding by habit – everything goes to “other costs” – or mixing up units such as tonnes and kilograms, cubic and square metres."
+      },
+      {
+        "type": "h3",
+        "text": "Complete"
+      },
+      {
+        "type": "p",
+        "text": "Fields needed for reporting are filled in, source documents are attached and every cost is allocated to a project or cost centre. An invoice without a project code may be correct for accounting but is “invisible” to the project P&L."
+      },
+      {
+        "type": "h3",
+        "text": "Timely"
+      },
+      {
+        "type": "p",
+        "text": "Data is entered within an agreed time after the transaction, and figures are closed on schedule. A monthly cost report that is accurate but arrives on the 25th of the following month is too late to act on."
+      },
+      {
+        "type": "h3",
+        "text": "Traceable"
+      },
+      {
+        "type": "p",
+        "text": "Every figure in a report must trace back to a source document, show who entered and approved it and when, and be labelled as actual, confirmed, plan or forecast. This dimension lets you answer “where does this number come from?” in minutes rather than days."
+      },
+      {
+        "type": "h2",
+        "text": "Turn the dimensions into monthly checks"
+      },
+      {
+        "type": "p",
+        "text": "Dimensions only matter if they are measured. Each month, before closing the management report, the controlling or accounting team can run a short set of checks and record the number of errors by type. Hypothetical example: a company with five active sites runs its September check and gets the following results."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "monthly-check",
+          "kind": "bars",
+          "title": "Results of one month’s data check",
+          "caption": "Missing cost codes are the largest group – fixing them at document entry beats fixing them in the month-end report.",
+          "alt": "Hypothetical bar chart of a monthly construction data quality check: 46 documents missing cost codes, 38 entered more than 7 days late, 25 without supporting documents, 12 materials suspected as duplicate codes.",
+          "note": "Hypothetical example",
+          "unit": "errors",
+          "items": [
+            {
+              "label": "Missing cost code",
+              "value": 46,
+              "tone": "accent"
+            },
+            {
+              "label": "Entered over 7 days late",
+              "value": 38
+            },
+            {
+              "label": "No supporting document",
+              "value": 25
+            },
+            {
+              "label": "Suspected duplicate material",
+              "value": 12,
+              "tone": "muted"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "The absolute numbers matter less than the trend. If missing cost codes fall from 46 to 15 in two months because a code must be chosen when the purchase order is created, that is real improvement. If the count stays flat, the process needs to change rather than more reminders being sent."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Cost documents without a project or cost code.",
+          "Documents entered more than the agreed number of days after the transaction.",
+          "Materials or partners with near-identical names, suspected duplicates.",
+          "Purchase invoices with the same number from the same supplier within a short period.",
+          "Certified quantities not yet confirmed by a second person.",
+          "Incurred costs not yet allocated to any work package."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "Good data does not come from checking reports; it comes from controlling documents at the moment of entry."
+      },
+      {
+        "type": "h2",
+        "text": "Who is responsible for data quality"
+      },
+      {
+        "type": "p",
+        "text": "A simple principle: whoever creates the data is responsible for accuracy and timeliness; whoever approves it is responsible for completeness; the owner of each master list is responsible for consistency. In practice, the material catalogue should have one owner in the materials department, cost codes are kept by cost control, and the partner list by purchasing or accounting. Site users may propose new codes but do not create official codes themselves."
+      },
+      {
+        "type": "p",
+        "text": "Monthly check results should be presented briefly in the weekly meeting, by department and by site. Once data quality is a visible target, the people entering data have a reason to fix errors at the source."
+      },
+      {
+        "type": "h2",
+        "text": "Common mistakes"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Cleaning data once before go-live and then leaving it, so errors return within months.",
+          "Correcting figures directly in Excel reports instead of fixing the source document.",
+          "Letting everyone create their own material and partner codes.",
+          "Mixing actual and estimated figures in the same report without labels.",
+          "Not recording who changed data, so nothing is learned from errors."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports data quality"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP has several mechanisms that help control data quality at entry: the material catalogue detects duplicates and uses draft, active and inactive statuses; norm import from Excel has a preview step with row-level errors; BOQs are checked by rules (units, missing quantity or price, duplicate lines). Progress quantities are confirmed by a second person, approved estimate versions are locked with a content fingerprint, and the audit log records who changed what and when. Cost anomaly rules with fixed thresholds flag suspected duplicate invoices or unallocated costs for the person in charge to review."
+      },
+      {
+        "type": "p",
+        "text": "At the reporting layer, the semantic data layer has versioned formulas and lineage, and summary views label figures as actual, confirmed, plan or forecast. The system does not correct data by itself; corrections are made by authorised users. Companies can request a demo to see these mechanisms on sample data."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What dimensions make up data quality in a construction company?",
+        "a": "A simple framework has four: accurate (right project, cost code and unit), complete (fields and documents present), timely (entered and closed on time) and traceable (linked to the source document)."
+      },
+      {
+        "q": "Who should be responsible for data quality?",
+        "a": "The person creating data owns accuracy and timeliness, the approver owns completeness, and each master list such as materials, cost codes or partners should have a named owner."
+      },
+      {
+        "q": "How often should data quality be checked?",
+        "a": "Monthly, before closing the management report, while tracking the trend of errors by type over time."
+      },
+      {
+        "q": "Should figures be corrected directly in reports?",
+        "a": "No. Fix the source document so the error does not recur in the next report and the data stays traceable."
+      }
+    ],
+    "readingMinutes": 4
+  }
+}

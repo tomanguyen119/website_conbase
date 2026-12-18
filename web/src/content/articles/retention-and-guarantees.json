@@ -1,0 +1,454 @@
+{
+  "key": "retention-and-guarantees",
+  "published": "2026-12-18",
+  "cover": "contracts",
+  "modules": [
+    "finance",
+    "contracts"
+  ],
+  "related": [
+    "payment-claims-receivables",
+    "advance-payment-recovery",
+    "final-account-settlement"
+  ],
+  "vi": {
+    "slug": "tien-giu-lai-bao-lanh-hop-dong",
+    "title": "Bảo lãnh hợp đồng xây dựng và tiền giữ lại: quản lý, nhắc hạn",
+    "description": "Bảo lãnh hợp đồng xây dựng và tiền giữ lại: phân biệt bảo lãnh dự thầu, thực hiện, tạm ứng, bảo hành; theo dõi hạn, giải tỏa đúng lúc và bài toán dòng tiền.",
+    "category": "Tài chính & dòng tiền",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "Bảo lãnh hợp đồng xây dựng và tiền giữ lại là hai công cụ chủ đầu tư dùng để bảo đảm nhà thầu thực hiện nghĩa vụ. Với nhà thầu, cả hai đều “khóa” tiền hoặc hạn mức tín dụng trong nhiều tháng, có khi nhiều năm – và một bảo lãnh hết hạn không ai để ý có thể khiến chủ đầu tư tạm dừng thanh toán, trong khi một bảo lãnh lẽ ra đã được giải tỏa vẫn tiếp tục chịu phí."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này đi sâu vào vòng đời của từng loại bảo lãnh và khoản tiền giữ lại: khi nào phát sinh, khi nào được giải tỏa, cách lập sổ theo dõi, cách tính bài toán thay tiền giữ lại bằng bảo lãnh, và chiều ngược lại khi chính nhà thầu là bên nhận bảo lãnh của thầu phụ."
+      },
+      {
+        "type": "h2",
+        "text": "Tiền giữ lại và bảo lãnh: hai cách bảo đảm khác nhau"
+      },
+      {
+        "type": "p",
+        "text": "Hai công cụ này cùng mục đích nhưng tác động lên nhà thầu rất khác:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Tiền giữ lại là phần giá trị chủ đầu tư chưa trả trong mỗi đợt thanh toán, thường theo một tỷ lệ phần trăm, và chỉ trả khi nhà thầu hoàn thành nghĩa vụ – thường là hết thời hạn bảo hành. Nhà thầu đã bỏ vốn làm khối lượng nhưng chưa nhận được tiền.",
+          "Bảo lãnh là cam kết của ngân hàng (hoặc tổ chức được phép) sẽ trả cho bên thụ hưởng nếu nhà thầu vi phạm nghĩa vụ. Nhà thầu không bị giữ tiền mặt, nhưng phải trả phí bảo lãnh, có thể phải ký quỹ, và bị chiếm dụng hạn mức tín dụng.",
+          "Tỷ lệ giữ lại, loại và giá trị bảo lãnh, thời hạn và điều kiện giải tỏa đều do hợp đồng quy định, trong khuôn khổ pháp luật hiện hành về hợp đồng xây dựng – cần kiểm tra văn bản đang có hiệu lực cho từng dự án."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Bốn loại bảo lãnh thường gặp"
+      },
+      {
+        "type": "p",
+        "text": "Trong vòng đời một hợp đồng, nhà thầu thường phải cung cấp lần lượt bốn loại bảo lãnh. Nhìn chúng trên một trục thời gian giúp thấy rõ lúc nào hạn mức tín dụng bị chiếm nhiều nhất."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "guarantee-types",
+          "kind": "matrix",
+          "title": "Bốn loại bảo lãnh trong vòng đời một hợp đồng",
+          "caption": "Mỗi loại bảo lãnh gắn với một giai đoạn; biết mốc giải tỏa của từng loại giúp lấy lại hạn mức tín dụng đúng lúc.",
+          "alt": "Ma trận bốn loại bảo lãnh hợp đồng xây dựng: bảo lãnh dự thầu, bảo lãnh thực hiện hợp đồng, bảo lãnh tạm ứng và bảo lãnh bảo hành, với mục đích, thời điểm nộp và thời điểm thường được giải tỏa.",
+          "corner": "Loại bảo lãnh",
+          "columns": [
+            "Bảo đảm cho",
+            "Nộp khi",
+            "Thường giải tỏa khi"
+          ],
+          "rows": [
+            {
+              "label": "Dự thầu",
+              "cells": [
+                "Cam kết khi dự thầu",
+                "Nộp hồ sơ dự thầu",
+                "Có kết quả, ký hợp đồng"
+              ]
+            },
+            {
+              "label": "Thực hiện hợp đồng",
+              "cells": [
+                "Nghĩa vụ thi công",
+                "Trước khi hợp đồng hiệu lực",
+                "Nghiệm thu, chuyển bảo hành"
+              ]
+            },
+            {
+              "label": "Tạm ứng",
+              "cells": [
+                "Khoản tiền tạm ứng",
+                "Trước khi nhận tạm ứng",
+                "Thu hồi hết tạm ứng"
+              ]
+            },
+            {
+              "label": "Bảo hành",
+              "cells": [
+                "Nghĩa vụ bảo hành",
+                "Thay cho tiền giữ lại",
+                "Hết thời hạn bảo hành"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Bảo lãnh dự thầu"
+      },
+      {
+        "type": "p",
+        "text": "Nộp cùng hồ sơ dự thầu và thường được trả lại khi có kết quả lựa chọn nhà thầu. Nhà thầu tham gia nhiều gói cùng lúc nên theo dõi tổng giá trị bảo lãnh dự thầu đang mở, vì chúng có thể chiếm phần đáng kể hạn mức trong mùa đấu thầu."
+      },
+      {
+        "type": "h3",
+        "text": "Bảo lãnh thực hiện hợp đồng và bảo lãnh tạm ứng"
+      },
+      {
+        "type": "p",
+        "text": "Bảo lãnh thực hiện thường phải có trước khi hợp đồng có hiệu lực và kéo dài đến khi công trình được nghiệm thu, chuyển sang giai đoạn bảo hành. Bảo lãnh tạm ứng gắn với khoản tạm ứng và có thể được giảm dần khi tạm ứng được thu hồi nếu hợp đồng cho phép. Chậm tiến độ là nguyên nhân phổ biến khiến hai loại này phải gia hạn – và mỗi lần gia hạn là thêm phí, thêm thủ tục với ngân hàng."
+      },
+      {
+        "type": "h3",
+        "text": "Bảo lãnh bảo hành"
+      },
+      {
+        "type": "p",
+        "text": "Thường được dùng để thay thế tiền giữ lại trong thời gian bảo hành. Đây là lựa chọn có tính toán, được phân tích ở phần sau."
+      },
+      {
+        "type": "h2",
+        "text": "Vòng đời một bảo lãnh và những mốc phải nhắc"
+      },
+      {
+        "type": "p",
+        "text": "Mỗi bảo lãnh đi qua các bước giống nhau: phát hành, theo dõi, đến hạn thì gia hạn hoặc giải tỏa, cuối cùng là đóng hồ sơ. Rủi ro nằm ở bước giữa: không ai nhắc, không ai chịu trách nhiệm."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "guarantee-lifecycle",
+          "kind": "flow",
+          "title": "Vòng đời một bảo lãnh và các mốc cần nhắc",
+          "caption": "Nhắc trước 30 ngày để kịp xin gia hạn hoặc chuẩn bị giải tỏa, nhắc lại trước 7 ngày; bảo lãnh không ai theo dõi là rủi ro cho cả hai bên.",
+          "alt": "Sơ đồ quy trình vòng đời bảo lãnh hợp đồng xây dựng: phát hành, ghi sổ bảo lãnh tập trung, nhắc trước 30 và 7 ngày khi sắp hết hạn, quyết định gia hạn hoặc giải tỏa, đóng hồ sơ và thu hồi bản gốc.",
+          "steps": [
+            {
+              "label": "Phát hành",
+              "detail": "Ngân hàng, giá trị, hiệu lực, thụ hưởng"
+            },
+            {
+              "label": "Ghi sổ tập trung",
+              "detail": "Gắn hợp đồng, người phụ trách"
+            },
+            {
+              "label": "Nhắc hạn",
+              "detail": "Trước 30 ngày và trước 7 ngày"
+            },
+            {
+              "label": "Gia hạn hoặc giải tỏa",
+              "detail": "Theo tình trạng nghĩa vụ thực tế"
+            },
+            {
+              "label": "Đóng hồ sơ",
+              "detail": "Thu hồi bản gốc, văn bản giải tỏa"
+            }
+          ],
+          "highlight": 2
+        }
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Ghi mọi bảo lãnh vào một sổ tập trung: số bảo lãnh, ngân hàng phát hành, bên thụ hưởng, giá trị, ngày hiệu lực, ngày hết hạn, hợp đồng liên quan, người phụ trách.",
+          "Đặt nhắc trước khoảng 30 ngày để kịp đánh giá: nghĩa vụ đã xong chưa, cần gia hạn hay đề nghị giải tỏa; nhắc lại trước khoảng 7 ngày.",
+          "Khi nghĩa vụ đã hoàn thành, chủ động gửi văn bản đề nghị giải tỏa kèm bằng chứng (biên bản nghiệm thu, xác nhận thu hồi đủ tạm ứng, xác nhận hết bảo hành).",
+          "Lưu lại kết quả: đã giải tỏa, đã gia hạn, hết hạn, hay bị bên thụ hưởng yêu cầu thực hiện – để báo cáo hạn mức chính xác."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Thay tiền giữ lại bằng bảo lãnh bảo hành: bài toán dòng tiền"
+      },
+      {
+        "type": "p",
+        "text": "Ví dụ giả định: hợp đồng 20 tỷ đồng, giữ lại 5%, tức 1 tỷ, trong 24 tháng bảo hành. Nếu hợp đồng cho phép thay bằng bảo lãnh bảo hành cùng giá trị, nhà thầu nhận ngay 1 tỷ tiền mặt. Đổi lại, giả sử phí bảo lãnh khoảng 1,5% mỗi năm, tổng phí hai năm vào khoảng 30 triệu đồng, cộng với phần hạn mức tín dụng bị chiếm. Nếu 1 tỷ đó giúp giảm vay vốn lưu động hoặc tránh chậm trả nhà cung cấp, đây thường là lựa chọn có lợi. Nếu hạn mức đang căng cho các gói thầu mới, phép tính có thể ngược lại. Mức phí thực tế tùy ngân hàng và hồ sơ tín dụng của từng doanh nghiệp."
+      },
+      {
+        "type": "p",
+        "text": "Dù chọn cách nào, tiền giữ lại cần được theo dõi như một khoản phải thu riêng, có ngày đến hạn, chứ không lẫn vào công nợ chung. Rất nhiều khoản giữ lại bị “quên” vì đến hạn sau khi đội dự án đã giải thể và không còn ai chủ động đề nghị thanh toán."
+      },
+      {
+        "type": "h2",
+        "text": "Chiều ngược lại: bảo lãnh và tiền giữ lại của thầu phụ"
+      },
+      {
+        "type": "p",
+        "text": "Nhà thầu chính cũng là bên giữ tiền và nhận bảo lãnh của thầu phụ, nhà cung cấp. Nguyên tắc nên áp dụng là “back-to-back” có kiểm soát: điều kiện giữ lại và bảo lãnh với thầu phụ tương ứng với nghĩa vụ mà nhà thầu chính phải chịu trước chủ đầu tư, và được theo dõi trên cùng sổ. Khi thầu phụ đề nghị giải tỏa, cần kiểm tra phần việc của họ đã qua bảo hành chưa và chủ đầu tư có đang khiếu nại hạng mục đó không."
+      },
+      {
+        "type": "quote",
+        "text": "Bảo lãnh không chỉ là tờ giấy trong két sắt – đó là hạn mức tín dụng, phí và quyền thanh toán đang bị khóa lại."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ quản lý bảo lãnh và tiền giữ lại như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trong ConBase Construction ERP, bảo lãnh được quản lý trong một sổ tập trung, bao gồm cả bảo lãnh dự thầu ghi nhận từ gói thầu, với nhắc trước 30 ngày và 7 ngày khi sắp hết hạn; mỗi bảo lãnh có thể được ghi nhận giải tỏa, gia hạn, hết hạn hoặc bị yêu cầu thực hiện. Hồ sơ thanh toán tính sẵn tiền giữ lại, thu hồi tạm ứng và thuế GTGT theo hợp đồng; hợp đồng có điều khoản thanh toán và màn hình đối chiếu tiến độ thanh toán; quyết toán và thanh lý hợp đồng được theo dõi trong cùng hệ thống. Công nợ phải thu, phải trả theo đối tác và hợp đồng đi vào dự báo dòng tiền."
+      },
+      {
+        "type": "p",
+        "text": "Hệ thống không kết nối với ngân hàng để phát hành hay giải tỏa bảo lãnh; các thao tác đó vẫn thực hiện với ngân hàng và được cập nhật lại vào sổ. Doanh nghiệp có thể đăng ký demo để xem sổ bảo lãnh trên dữ liệu mẫu."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Tiền giữ lại khác bảo lãnh bảo hành thế nào?",
+        "a": "Tiền giữ lại là phần giá trị chủ đầu tư chưa trả cho đến khi hết nghĩa vụ; bảo lãnh bảo hành là cam kết của ngân hàng thay cho khoản tiền đó. Thay giữ lại bằng bảo lãnh giúp nhà thầu nhận tiền sớm nhưng phải chịu phí và chiếm hạn mức tín dụng."
+      },
+      {
+        "q": "Bảo lãnh thực hiện hợp đồng hết hạn khi công trình chậm tiến độ thì sao?",
+        "a": "Nhà thầu thường phải gia hạn bảo lãnh theo yêu cầu của hợp đồng; nếu để hết hạn, chủ đầu tư có thể tạm dừng thanh toán hoặc áp dụng biện pháp theo hợp đồng. Vì vậy cần nhắc hạn sớm để kịp làm thủ tục với ngân hàng."
+      },
+      {
+        "q": "Nên nhắc hạn bảo lãnh trước bao lâu?",
+        "a": "Một mốc khoảng 30 ngày để đánh giá và làm thủ tục gia hạn hoặc giải tỏa, và một mốc khoảng 7 ngày để nhắc lại là cách làm phổ biến."
+      },
+      {
+        "q": "Tỷ lệ giữ lại và giá trị bảo lãnh do đâu quyết định?",
+        "a": "Do hợp đồng quy định trong khuôn khổ pháp luật áp dụng cho dự án. Quy định có thể thay đổi, nên cần kiểm tra văn bản hiện hành hoặc tham khảo tư vấn chuyên môn."
+      }
+    ]
+  },
+  "en": {
+    "slug": "retention-and-bank-guarantees",
+    "title": "Construction Contract Guarantees and Retention: Tracking Expiry",
+    "description": "Construction contract guarantees and retention: bid, performance, advance and warranty guarantees, tracking expiry, timely release and the cash flow trade-off.",
+    "category": "Finance & cash flow",
+    "author": "ConBase team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "Construction contract guarantees and retention are the two tools a client uses to make sure the contractor meets its obligations. For the contractor, both lock up cash or credit lines for months, sometimes years – and a guarantee that expires unnoticed can lead the client to suspend payments, while a guarantee that should have been released keeps incurring fees."
+      },
+      {
+        "type": "p",
+        "text": "This article goes through the life of each type of guarantee and of retention: when they arise, when they are released, how to keep a register, how to work out whether to replace retention with a guarantee, and the reverse case where the contractor holds guarantees from its own subcontractors."
+      },
+      {
+        "type": "h2",
+        "text": "Retention and guarantees: two different forms of security"
+      },
+      {
+        "type": "p",
+        "text": "The two tools serve the same purpose but affect the contractor very differently:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Retention is the part of each payment the client holds back, usually a percentage, and pays only when the contractor has fulfilled its obligations – typically at the end of the warranty period. The contractor has funded the work but not yet been paid for it.",
+          "A guarantee is a commitment by a bank (or another authorised institution) to pay the beneficiary if the contractor defaults. No cash is held back, but the contractor pays guarantee fees, may need to deposit collateral and uses up credit lines.",
+          "Retention rates, guarantee types and amounts, validity and release conditions are set by the contract within the construction contract regulations in force – check the current rules for each project."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Four common types of guarantee"
+      },
+      {
+        "type": "p",
+        "text": "Over the life of a contract, a contractor usually provides four guarantees in turn. Seeing them on one timeline shows when credit lines are most heavily used."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "guarantee-types",
+          "kind": "matrix",
+          "title": "Four guarantees across the life of a contract",
+          "caption": "Each guarantee belongs to a stage; knowing when each is normally released lets the contractor recover credit lines on time.",
+          "alt": "Matrix of four construction contract guarantees: bid bond, performance guarantee, advance payment guarantee and warranty guarantee, with what each secures, when it is issued and when it is usually released.",
+          "corner": "Guarantee",
+          "columns": [
+            "Secures",
+            "Issued when",
+            "Usually released when"
+          ],
+          "rows": [
+            {
+              "label": "Bid bond",
+              "cells": [
+                "Commitment of the bid",
+                "Bid is submitted",
+                "Result known, contract signed"
+              ]
+            },
+            {
+              "label": "Performance",
+              "cells": [
+                "Contract obligations",
+                "Before contract takes effect",
+                "Handover, warranty starts"
+              ]
+            },
+            {
+              "label": "Advance payment",
+              "cells": [
+                "The advance amount",
+                "Before advance is paid",
+                "Advance fully recovered"
+              ]
+            },
+            {
+              "label": "Warranty",
+              "cells": [
+                "Warranty obligations",
+                "Replaces retention",
+                "Warranty period ends"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Bid bond"
+      },
+      {
+        "type": "p",
+        "text": "Submitted with the bid and normally returned once the tender result is known. A contractor bidding for several packages at once should track the total value of open bid bonds, as they can take up a significant share of credit lines during a busy tender season."
+      },
+      {
+        "type": "h3",
+        "text": "Performance and advance payment guarantees"
+      },
+      {
+        "type": "p",
+        "text": "The performance guarantee is usually required before the contract takes effect and runs until the works are handed over and the warranty period starts. The advance payment guarantee is tied to the advance and may be reduced as the advance is recovered if the contract allows. Delays are a common reason these two must be extended – and each extension means more fees and more paperwork with the bank."
+      },
+      {
+        "type": "h3",
+        "text": "Warranty guarantee"
+      },
+      {
+        "type": "p",
+        "text": "Often used to replace retention during the warranty period. It is a calculated choice, analysed below."
+      },
+      {
+        "type": "h2",
+        "text": "The life of a guarantee and the dates to watch"
+      },
+      {
+        "type": "p",
+        "text": "Every guarantee goes through the same steps: issuance, tracking, extension or release when due, and finally closing the file. The risk lies in the middle step: nobody reminds, nobody owns it."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "guarantee-lifecycle",
+          "kind": "flow",
+          "title": "The life of a guarantee and its reminder points",
+          "caption": "A reminder 30 days ahead leaves time to extend or prepare release, with a second one 7 days ahead; an untracked guarantee is a risk for both sides.",
+          "alt": "Process diagram of a construction contract guarantee lifecycle: issuance, entry in a central guarantee register, reminders 30 and 7 days before expiry, decision to extend or release, then closing the file and retrieving the original.",
+          "steps": [
+            {
+              "label": "Issued",
+              "detail": "Bank, amount, validity, beneficiary"
+            },
+            {
+              "label": "Central register",
+              "detail": "Linked to contract and an owner"
+            },
+            {
+              "label": "Expiry reminders",
+              "detail": "30 days and 7 days before expiry"
+            },
+            {
+              "label": "Extend or release",
+              "detail": "Based on actual obligations"
+            },
+            {
+              "label": "Close the file",
+              "detail": "Retrieve original, release letter"
+            }
+          ],
+          "highlight": 2
+        }
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Record every guarantee in a central register: guarantee number, issuing bank, beneficiary, amount, effective date, expiry date, related contract and owner.",
+          "Set a reminder about 30 days ahead to assess whether the obligation is complete and whether to extend or request release; remind again about 7 days ahead.",
+          "When the obligation is fulfilled, proactively send a release request with evidence (handover minutes, confirmation the advance is fully recovered, end-of-warranty confirmation).",
+          "Record the outcome – released, extended, expired or called by the beneficiary – so credit line reporting stays accurate."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Replacing retention with a warranty guarantee: the cash flow trade-off"
+      },
+      {
+        "type": "p",
+        "text": "Hypothetical example: a VND 20 billion contract with 5% retention, i.e. 1 billion, held for a 24-month warranty period. If the contract allows replacing it with a warranty guarantee of the same value, the contractor receives 1 billion in cash immediately. In return, assuming a guarantee fee of about 1.5% a year, the two-year fee is around VND 30 million, plus the credit line it occupies. If that 1 billion reduces working capital borrowing or avoids paying suppliers late, it is usually worthwhile. If credit lines are tight for new tenders, the answer may be the opposite. Actual fees depend on the bank and on each company’s credit profile."
+      },
+      {
+        "type": "p",
+        "text": "Either way, retention should be tracked as a separate receivable with its own due date, not mixed into general receivables. Much retention is “forgotten” because it falls due after the project team has been disbanded and nobody is left to request payment."
+      },
+      {
+        "type": "h2",
+        "text": "The other direction: guarantees and retention from subcontractors"
+      },
+      {
+        "type": "p",
+        "text": "The main contractor also holds retention and guarantees from subcontractors and suppliers. A sensible principle is controlled “back-to-back”: retention and guarantee terms with subcontractors reflect the obligations the main contractor carries towards the client, and are tracked in the same register. When a subcontractor requests release, check whether their work has passed its warranty and whether the client has an open complaint on that item."
+      },
+      {
+        "type": "quote",
+        "text": "A guarantee is not just a document in a safe – it is credit, fees and payment rights that are locked up."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports guarantees and retention"
+      },
+      {
+        "type": "p",
+        "text": "In ConBase Construction ERP, guarantees are managed in a central register, including bid bonds recorded from tender packages, with reminders 30 days and 7 days before expiry; each guarantee can be recorded as released, extended, expired or called. Payment claims calculate retention, advance recovery and VAT according to the contract; contracts hold payment terms and a payment progress reconciliation screen; final settlement and contract liquidation are tracked in the same system. Receivables and payables by partner and contract feed the cash flow forecast."
+      },
+      {
+        "type": "p",
+        "text": "The system does not connect to banks to issue or release guarantees; those steps are still carried out with the bank and then updated in the register. You can request a demo to see the guarantee register on sample data."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is the difference between retention and a warranty guarantee?",
+        "a": "Retention is money the client holds back until obligations are fulfilled; a warranty guarantee is a bank commitment that replaces that money. Replacing retention gets the contractor paid sooner but costs fees and uses credit lines."
+      },
+      {
+        "q": "What happens if a performance guarantee expires while the project is delayed?",
+        "a": "The contractor usually has to extend it as the contract requires; if it lapses, the client may suspend payments or take contractual measures. Early reminders leave time to arrange the extension with the bank."
+      },
+      {
+        "q": "How far ahead should guarantee expiry reminders be set?",
+        "a": "A common approach is a first reminder about 30 days ahead to assess and arrange extension or release, and a second about 7 days ahead."
+      },
+      {
+        "q": "Who decides the retention rate and guarantee amounts?",
+        "a": "The contract does, within the regulations that apply to the project. Rules can change, so check the current regulations or seek professional advice."
+      }
+    ]
+  }
+}

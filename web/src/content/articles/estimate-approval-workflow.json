@@ -1,0 +1,397 @@
+{
+  "key": "estimate-approval-workflow",
+  "published": "2026-12-18",
+  "cover": "estimateDossier",
+  "modules": [
+    "estimation"
+  ],
+  "related": [
+    "estimate-version-comparison",
+    "four-eyes-approval",
+    "estimate-cost-summary"
+  ],
+  "vi": {
+    "slug": "quy-trinh-duyet-du-toan",
+    "title": "Duyệt dự toán: quy trình lập – kiểm – duyệt – khóa cho nhà thầu",
+    "description": "Quy trình duyệt dự toán bốn bước lập – kiểm – duyệt – khóa: ai làm gì, kiểm tra những gì trước khi trình, duyệt nội dung nào và sửa dự toán đã khóa ra sao.",
+    "category": "Dự toán xây dựng",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Duyệt dự toán là khâu biến một bảng tính của dự toán viên thành con số chính thức của công ty: căn cứ để chào giá, ký hợp đồng, lập ngân sách và giao khoán. Thế nhưng ở nhiều doanh nghiệp xây dựng, “duyệt” chỉ là việc giám đốc mở file Excel đính kèm email, xem dòng tổng rồi trả lời “đồng ý”. Vài ngày sau file được sửa tiếp, gửi lại với tên “final_v3_sua”, và không ai chứng minh được con số nào đã thực sự được duyệt."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này mô tả một quy trình duyệt dự toán bốn bước – lập, kiểm, duyệt, khóa – với vai trò rõ ràng, nội dung kiểm tra cụ thể và cách xử lý khi cần sửa dự toán đã khóa."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao dự toán cần quy trình duyệt chặt chẽ"
+      },
+      {
+        "type": "p",
+        "text": "Một sai sót trong dự toán lan rộng hơn nhiều so với sai sót trong một chứng từ đơn lẻ. Khối lượng nhân nhầm hệ số, đơn giá dùng bộ giá hết hiệu lực hay thiếu một hạng mục biện pháp có thể làm lệch giá dự thầu, ngân sách và lãi kế hoạch của cả dự án. Quy trình duyệt tốt đạt ba mục tiêu: phát hiện lỗi trước khi con số được dùng, phân định trách nhiệm giữa người lập và người duyệt, và bảo đảm con số đã duyệt không bị thay đổi âm thầm."
+      },
+      {
+        "type": "h2",
+        "text": "Bốn trạng thái của một phiên bản dự toán"
+      },
+      {
+        "type": "p",
+        "text": "Cách đơn giản và hiệu quả nhất là gắn mỗi phiên bản dự toán với một trạng thái, và chỉ cho phép chuyển trạng thái theo đúng thứ tự."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "status-flow",
+          "kind": "flow",
+          "title": "Bốn trạng thái của một phiên bản dự toán",
+          "caption": "Sau khi khóa, phiên bản dự toán không bị sửa nữa; mọi thay đổi đi qua một phiên bản mới và lặp lại vòng kiểm – duyệt.",
+          "alt": "Sơ đồ quy trình duyệt dự toán qua bốn trạng thái: đang lập, đang kiểm tra, đã duyệt, đã khóa, và nhánh tạo phiên bản mới khi cần thay đổi.",
+          "steps": [
+            {
+              "label": "Đang lập",
+              "detail": "Dự toán viên sửa tự do, tự kiểm tra"
+            },
+            {
+              "label": "Đang kiểm tra",
+              "detail": "Người kiểm soát soát lỗi, trả lại nếu sai"
+            },
+            {
+              "label": "Đã duyệt",
+              "detail": "Người khác người lập phê duyệt nội dung"
+            },
+            {
+              "label": "Đã khóa",
+              "detail": "Dùng làm căn cứ ngân sách, không sửa"
+            },
+            {
+              "label": "Phiên bản mới",
+              "detail": "Thay đổi đi qua lại vòng kiểm – duyệt"
+            }
+          ],
+          "highlight": 3
+        }
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Đang lập: dự toán viên nhập khối lượng, áp định mức, đơn giá, được sửa tự do. Trước khi trình, người lập tự chạy các bước kiểm tra cơ bản.",
+          "Đang kiểm tra: phiên bản được chuyển cho người kiểm soát (thường là trưởng nhóm dự toán hoặc QS cấp cao). Người lập không sửa được trong thời gian này; nếu có lỗi, người kiểm tra trả lại kèm ý kiến.",
+          "Đã duyệt: người có thẩm quyền – không phải người lập – phê duyệt nội dung. Từ đây con số được dùng làm căn cứ chính thức.",
+          "Đã khóa: phiên bản không còn được chỉnh sửa. Mọi báo cáo, bản in, ngân sách lấy từ phiên bản này đều cho cùng một kết quả."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Kiểm tra gì trước khi trình duyệt"
+      },
+      {
+        "type": "p",
+        "text": "Người duyệt thường không có thời gian soát từng dòng của một bảng dự toán hàng nghìn dòng. Vì vậy chất lượng của bước kiểm tra quyết định chất lượng của cả quy trình. Một danh mục kiểm tra tối thiểu nên gồm:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Khối lượng: các dòng khối lượng bằng 0 hoặc âm, khối lượng bất thường so với các hạng mục tương tự, diễn giải khối lượng thiếu.",
+          "Định mức: mã định mức không tồn tại trong thư viện, dùng bộ định mức hết hiệu lực, hao phí bị sửa tay không có lý do.",
+          "Đơn giá: tài nguyên chưa có giá, giá lấy từ bộ giá không đúng khu vực hoặc thời điểm, đơn giá chênh lệch lớn với các dự toán trước.",
+          "Tổng hợp kinh phí: mẫu tổng hợp, tỷ lệ chi phí gián tiếp, thuế dùng đúng phiên bản đã thống nhất.",
+          "Phạm vi: đối chiếu với danh mục hạng mục của hồ sơ thiết kế hoặc hồ sơ mời thầu để không bỏ sót."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Nhiều mục trong danh sách này kiểm tra được bằng quy tắc, không cần đọc từng dòng. Người kiểm tra con người nên tập trung vào những điều quy tắc không thấy: biện pháp thi công có hợp lý không, giả định nào rủi ro, hạng mục nào nên có dự phòng."
+      },
+      {
+        "type": "h2",
+        "text": "Duyệt cái gì: nội dung phải được đóng băng"
+      },
+      {
+        "type": "p",
+        "text": "Nguyên tắc quan trọng nhất là người duyệt phải duyệt đúng nội dung sẽ được sử dụng. Nếu dự toán vẫn sửa được trong lúc chờ duyệt hoặc sau khi duyệt, chữ ký duyệt mất ý nghĩa. Có hai cách bảo đảm: khóa chỉnh sửa khi phiên bản ở trạng thái kiểm tra và duyệt, và lưu một “dấu vân tay” của nội dung tại thời điểm duyệt để có thể chứng minh nội dung không thay đổi."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "file-vs-frozen",
+          "kind": "compare",
+          "title": "Duyệt file gửi qua email và duyệt nội dung đã đóng băng",
+          "caption": "Phê duyệt chỉ có giá trị khi chứng minh được đúng nội dung nào đã được duyệt và nội dung đó không bị sửa sau đó.",
+          "alt": "So sánh cách duyệt dự toán bằng file Excel gửi qua email với cách duyệt nội dung dự toán đã đóng băng, có người lập khác người duyệt và có dấu vân tay nội dung.",
+          "left": {
+            "title": "Duyệt file qua email",
+            "items": [
+              "Nhiều bản file, không rõ bản nào",
+              "Người lập tự duyệt được",
+              "Sửa sau khi duyệt không ai biết",
+              "Ý kiến kiểm tra nằm rải rác"
+            ]
+          },
+          "right": {
+            "title": "Duyệt nội dung đóng băng",
+            "items": [
+              "Một phiên bản, một trạng thái",
+              "Người lập không được tự duyệt",
+              "Dấu vân tay nội dung đã duyệt",
+              "Ý kiến, người, thời điểm được lưu"
+            ]
+          }
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Phân cấp duyệt theo loại và giá trị"
+      },
+      {
+        "type": "p",
+        "text": "Không phải dự toán nào cũng cần cùng một cấp duyệt. Doanh nghiệp có thể quy định: dự toán dự thầu dưới một ngưỡng giá trị do trưởng phòng dự toán duyệt; trên ngưỡng hoặc gói thầu chiến lược do giám đốc duyệt; dự toán thi công nội bộ dùng làm căn cứ ngân sách cần thêm ý kiến của giám đốc dự án. Ví dụ giả định: một doanh nghiệp đặt ngưỡng 20 tỷ đồng cho dự toán dự thầu – dưới ngưỡng một cấp duyệt, trên ngưỡng hai cấp. Dù phân cấp thế nào, nguyên tắc người lập không tự duyệt luôn được giữ."
+      },
+      {
+        "type": "quote",
+        "text": "Một dự toán chỉ thực sự được duyệt khi chứng minh được nội dung nào đã được duyệt, ai duyệt và nội dung đó chưa bị sửa."
+      },
+      {
+        "type": "h2",
+        "text": "Sửa dự toán đã khóa: tạo phiên bản mới"
+      },
+      {
+        "type": "p",
+        "text": "Dự toán sẽ phải thay đổi: chủ đầu tư điều chỉnh thiết kế, giá vật liệu biến động, phát hiện sai sót sau khi duyệt. Cách xử lý đúng không phải là mở khóa và sửa, mà là tạo một phiên bản mới từ phiên bản đã khóa, ghi lý do điều chỉnh, rồi đi lại vòng kiểm tra – duyệt. Phiên bản cũ vẫn được giữ nguyên để đối chiếu."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Ghi rõ lý do tạo phiên bản mới: thay đổi thiết kế, cập nhật giá, sửa lỗi, yêu cầu của chủ đầu tư.",
+          "So sánh phiên bản mới với phiên bản đã khóa theo hạng mục và theo thành phần chi phí để người duyệt chỉ cần xem phần thay đổi.",
+          "Sau khi phiên bản mới được duyệt, cập nhật các nơi dùng dự toán – ngân sách, kế hoạch mua hàng – theo quy trình điều chỉnh có kiểm soát."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ quy trình duyệt dự toán như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trong ConBase Construction ERP, phiên bản dự toán đi qua các trạng thái Đang lập → Đang kiểm tra → Đã duyệt → Đã khóa. Hệ thống lưu dấu vân tay SHA-256 của nội dung đã duyệt và không cho người trình tự duyệt; quy trình mặc định có một bước duyệt và chạy trên công cụ quy trình phê duyệt chung của hệ thống. Chức năng kiểm tra QS dựa trên quy tắc cố định và tra cứu thư viện (không dùng mô hình ngôn ngữ), chỉ đọc và đưa ra danh sách điểm cần xem, không tự sửa dự toán."
+      },
+      {
+        "type": "p",
+        "text": "Báo cáo dự toán được đọc từ ảnh chụp dữ liệu đã lưu kèm mã kiểm tra, lịch sử xuất file được ghi lại, và chức năng so sánh phiên bản cho thấy chênh lệch theo hạng mục và thành phần chi phí. Nhật ký thay đổi ghi nhận ai đã làm gì. Doanh nghiệp có thể đăng ký buổi trình diễn để xem quy trình lập – kiểm – duyệt – khóa trên dữ liệu mẫu."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Quy trình duyệt dự toán gồm những bước nào?",
+        "a": "Một quy trình phổ biến gồm bốn bước: lập, kiểm tra, duyệt và khóa. Mỗi bước có người chịu trách nhiệm riêng và người lập không tự duyệt dự toán của mình."
+      },
+      {
+        "q": "Vì sao phải khóa dự toán sau khi duyệt?",
+        "a": "Khóa bảo đảm con số dùng cho ngân sách, hợp đồng và báo cáo đúng là con số đã được duyệt. Mọi thay đổi sau đó phải đi qua một phiên bản mới."
+      },
+      {
+        "q": "Muốn sửa dự toán đã duyệt thì làm thế nào?",
+        "a": "Tạo phiên bản mới từ phiên bản đã khóa, ghi lý do điều chỉnh, so sánh với phiên bản cũ rồi trình kiểm tra và duyệt lại. Phiên bản cũ được giữ để đối chiếu."
+      },
+      {
+        "q": "Người kiểm tra dự toán nên tập trung vào điều gì?",
+        "a": "Các lỗi kiểm tra được bằng quy tắc nên được kiểm tra tự động; người kiểm tra tập trung vào biện pháp thi công, giả định rủi ro, phạm vi và dự phòng."
+      }
+    ]
+  },
+  "en": {
+    "slug": "estimate-approval-workflow",
+    "title": "Estimate approval workflow: draft, review, approve and lock",
+    "description": "An estimate approval workflow in four steps – draft, review, approve, lock: who does what, what to check, what gets approved and how to change a locked estimate.",
+    "category": "Construction estimating",
+    "author": "ConBase team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "Estimate approval is the step that turns an estimator’s spreadsheet into the company’s official figure: the basis for bidding, signing contracts, setting budgets and subcontracting. Yet in many construction companies “approval” means a director opening an Excel attachment, glancing at the total and replying “agreed”. A few days later the file is edited again and resent as “final_v3_revised”, and nobody can prove which figures were actually approved."
+      },
+      {
+        "type": "p",
+        "text": "This article describes a four-step estimate approval workflow – draft, review, approve, lock – with clear roles, concrete checks and a way to handle changes to a locked estimate."
+      },
+      {
+        "type": "h2",
+        "text": "Why estimates need a strict approval workflow"
+      },
+      {
+        "type": "p",
+        "text": "An estimating error spreads much further than an error in a single document. A quantity multiplied by the wrong factor, a rate taken from an expired price set or a missing temporary-works item can distort the bid price, the budget and the planned margin of a whole project. A good approval workflow achieves three things: it catches errors before the figures are used, separates the responsibilities of author and approver, and ensures approved figures cannot change silently."
+      },
+      {
+        "type": "h2",
+        "text": "The four statuses of an estimate version"
+      },
+      {
+        "type": "p",
+        "text": "The simplest effective approach is to give every estimate version a status and only allow status changes in the right order."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "status-flow",
+          "kind": "flow",
+          "title": "The four statuses of an estimate version",
+          "caption": "Once locked, an estimate version is no longer edited; every change goes through a new version and repeats the review and approval cycle.",
+          "alt": "Process diagram of an estimate approval workflow with four statuses – draft, in review, approved, locked – and a branch that creates a new version when changes are needed.",
+          "steps": [
+            {
+              "label": "Draft",
+              "detail": "Estimator edits freely and self-checks"
+            },
+            {
+              "label": "In review",
+              "detail": "Checker reviews, returns if wrong"
+            },
+            {
+              "label": "Approved",
+              "detail": "Approved by someone other than the author"
+            },
+            {
+              "label": "Locked",
+              "detail": "Basis for the budget, no more edits"
+            },
+            {
+              "label": "New version",
+              "detail": "Changes repeat the review cycle"
+            }
+          ],
+          "highlight": 3
+        }
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Draft: the estimator enters quantities, applies norms and rates, and edits freely. Before submitting, the author runs basic checks.",
+          "In review: the version goes to a checker (usually the estimating lead or a senior QS). The author cannot edit it during review; if there are errors, the checker returns it with comments.",
+          "Approved: an authorised person – not the author – approves the content. From here the figures are the official basis.",
+          "Locked: the version can no longer be edited. Every report, printout and budget taken from it gives the same result."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "What to check before submitting for approval"
+      },
+      {
+        "type": "p",
+        "text": "Approvers rarely have time to check every line of an estimate with thousands of rows, so the quality of the review step determines the quality of the whole workflow. A minimum checklist should include:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Quantities: zero or negative lines, quantities out of line with similar items, missing quantity build-ups.",
+          "Norms: norm codes not in the library, expired norm sets, consumption edited by hand without a reason.",
+          "Rates: resources without prices, prices from the wrong region or period, rates far from previous estimates.",
+          "Cost summary: the agreed version of the summary template, indirect cost rates and taxes.",
+          "Scope: compare with the item list in the design or tender documents to avoid omissions."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Many of these checks can be done with rules rather than reading line by line. Human reviewers should focus on what rules cannot see: whether the construction method is sensible, which assumptions are risky and which items deserve contingency."
+      },
+      {
+        "type": "h2",
+        "text": "What gets approved: frozen content"
+      },
+      {
+        "type": "p",
+        "text": "The key principle is that the approver approves exactly the content that will be used. If the estimate can still be edited while awaiting approval or after approval, the signature means nothing. Two safeguards help: lock editing while the version is in review and approval, and store a “fingerprint” of the content at approval so you can prove it has not changed."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "file-vs-frozen",
+          "kind": "compare",
+          "title": "Approving emailed files vs approving frozen content",
+          "caption": "An approval only means something if you can prove exactly which content was approved and that it has not changed since.",
+          "alt": "Comparison of approving an estimate as an Excel file sent by email versus approving frozen estimate content, with separate author and approver and a fingerprint of the approved content.",
+          "left": {
+            "title": "Emailed file approval",
+            "items": [
+              "Many file copies, unclear which",
+              "Authors can approve their own",
+              "Edits after approval go unseen",
+              "Review comments scattered"
+            ]
+          },
+          "right": {
+            "title": "Frozen-content approval",
+            "items": [
+              "One version, one status",
+              "Authors cannot self-approve",
+              "Fingerprint of approved content",
+              "Comments, people, times recorded"
+            ]
+          }
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Approval levels by type and value"
+      },
+      {
+        "type": "p",
+        "text": "Not every estimate needs the same level of approval. A company might decide that tender estimates below a value threshold are approved by the head of estimating; above it, or for strategic tenders, by a director; and internal construction estimates used for budgets also need the project director’s input. Hypothetical example: a company sets a VND 20 billion threshold for tender estimates – one approval level below it, two above. Whatever the levels, the rule that authors do not approve their own work always holds."
+      },
+      {
+        "type": "quote",
+        "text": "An estimate is only truly approved when you can prove what was approved, who approved it and that it has not been changed."
+      },
+      {
+        "type": "h2",
+        "text": "Changing a locked estimate: create a new version"
+      },
+      {
+        "type": "p",
+        "text": "Estimates will change: the client revises the design, material prices move, an error is found after approval. The right response is not to unlock and edit, but to create a new version from the locked one, record the reason, and go through review and approval again. The old version stays unchanged for reference."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Record why the new version was created: design change, price update, error correction, client request.",
+          "Compare the new version with the locked one by work item and cost component so the approver only reviews what changed.",
+          "Once the new version is approved, update downstream uses – budget, procurement plan – through a controlled revision process."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports the estimate approval workflow"
+      },
+      {
+        "type": "p",
+        "text": "In ConBase Construction ERP an estimate version moves through Draft → In review → Approved → Locked. The system stores a SHA-256 fingerprint of the approved content and does not allow the submitter to approve; the default workflow has one approval step and runs on the system’s general approval workflow engine. The QS check is based on fixed rules and library lookups (not a language model); it is read-only and produces a list of points to review without changing the estimate."
+      },
+      {
+        "type": "p",
+        "text": "Estimate reports are read from a saved data snapshot with a checksum, export history is recorded, and version comparison shows differences by work item and cost component. The audit log records who did what. You can request a demo to see the draft – review – approve – lock workflow on sample data."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What are the steps of an estimate approval workflow?",
+        "a": "A common workflow has four steps: draft, review, approve and lock. Each step has its own owner, and authors do not approve their own estimates."
+      },
+      {
+        "q": "Why lock an estimate after approval?",
+        "a": "Locking ensures that the figures used for budgets, contracts and reports are exactly the approved figures. Any later change must go through a new version."
+      },
+      {
+        "q": "How do we change an approved estimate?",
+        "a": "Create a new version from the locked one, record the reason, compare it with the old version and submit it for review and approval again. The old version is kept for reference."
+      },
+      {
+        "q": "What should an estimate reviewer focus on?",
+        "a": "Errors that rules can catch should be checked automatically; the reviewer should focus on construction methods, risky assumptions, scope and contingency."
+      }
+    ]
+  }
+}

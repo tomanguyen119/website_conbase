@@ -1,0 +1,455 @@
+{
+  "key": "bank-reconciliation",
+  "published": "2026-12-18",
+  "cover": "cashflow",
+  "modules": [
+    "finance"
+  ],
+  "related": [
+    "weekly-payment-plan",
+    "payables-management",
+    "receivables-collection"
+  ],
+  "vi": {
+    "slug": "doi-chieu-so-phu-ngan-hang",
+    "title": "Đối chiếu ngân hàng: cách khớp sổ phụ với chứng từ trong xây dựng",
+    "description": "Đối chiếu ngân hàng cho nhà thầu: nhập sổ phụ Excel, CSV, MT940, ghép tự động với phiếu thu chi, xử lý khoản lệch và phân tách người lập, người duyệt.",
+    "category": "Tài chính & dòng tiền",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "Đối chiếu ngân hàng là việc so từng giao dịch trên sổ phụ (sao kê) của ngân hàng với phiếu thu, phiếu chi và lệnh chi đã ghi trong sổ tiền gửi của doanh nghiệp. Với nhà thầu xây dựng có nhiều công trình, nhiều tài khoản và hàng trăm giao dịch mỗi tháng, đối chiếu ngân hàng làm thủ công trên Excel thường bị dồn đến cuối kỳ, kéo dài nhiều ngày và vẫn để sót khoản lệch."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này đi vào phần thực hành: chuẩn bị dữ liệu sổ phụ, quy trình đối chiếu năm bước, những trường hợp lệch đặc thù của doanh nghiệp xây dựng, một ví dụ giả định và cách phân công để việc đối chiếu thực sự là một bước kiểm soát chứ không chỉ là thủ tục cuối tháng."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao sổ phụ của nhà thầu hay lệch với sổ sách"
+      },
+      {
+        "type": "p",
+        "text": "Chênh lệch giữa sổ phụ và sổ tiền gửi phần lớn không phải do gian lận, mà do cách tiền thực tế di chuyển trong ngành xây dựng:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Chủ đầu tư thanh toán gộp nhiều hồ sơ, hoặc trả một phần sau khi đã trừ tiền giữ lại và thu hồi tạm ứng, nên số tiền về không khớp với bất kỳ hóa đơn nào.",
+          "Một tài khoản dùng chung cho nhiều công trình, nội dung chuyển khoản không ghi mã công trình hay số hợp đồng.",
+          "Phí chuyển tiền, phí quản lý tài khoản, lãi tiền gửi được ngân hàng tự động ghi nhận nhưng kế toán chưa lập chứng từ.",
+          "Chuyển tiền giữa các tài khoản của chính công ty, hoặc giữa công ty và chi nhánh, dễ bị ghi một chiều.",
+          "Lệnh chi đã lập trong sổ nhưng ngân hàng chưa thực hiện, hoặc tiền đã chuyển nhưng chưa ghi sổ."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Chuẩn bị dữ liệu: sổ phụ và sổ tiền gửi"
+      },
+      {
+        "type": "p",
+        "text": "Mỗi ngân hàng xuất sổ phụ theo một mẫu Excel hoặc CSV khác nhau: tên cột, định dạng ngày, cách ghi nợ – có. Một số ngân hàng cung cấp thêm định dạng MT940, một chuẩn tin điện có cấu trúc ổn định hơn. Dù định dạng nào, nên giữ nguyên tệp gốc tải về, không sửa tay trước khi nhập, và đối chiếu theo từng tài khoản, từng kỳ. Phía doanh nghiệp, sổ tiền gửi phải được cập nhật đủ phiếu thu, phiếu chi, lệnh chi của kỳ trước khi bắt đầu."
+      },
+      {
+        "type": "h2",
+        "text": "Quy trình đối chiếu năm bước"
+      },
+      {
+        "type": "p",
+        "text": "Một quy trình gọn, lặp lại được mỗi tuần hoặc mỗi tháng, thường gồm năm bước. Điểm mấu chốt là kiểm tra số dư trước khi ghép giao dịch: nếu số dư đầu kỳ đã lệch, mọi việc ghép phía sau đều thiếu nền tảng."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "recon-steps",
+          "kind": "flow",
+          "title": "Năm bước đối chiếu sổ phụ ngân hàng",
+          "caption": "Khớp số dư trước, ghép giao dịch sau; bước người xem xét các giao dịch chưa khớp là nơi phát hiện sai sót thật sự.",
+          "alt": "Sơ đồ quy trình đối chiếu ngân hàng năm bước: nhập sổ phụ Excel, CSV hoặc MT940, kiểm tra số dư đầu và cuối kỳ, ghép tự động, người xử lý giao dịch chưa khớp, lập biên bản và khóa kỳ.",
+          "steps": [
+            {
+              "label": "Nhập sổ phụ",
+              "detail": "Excel/CSV của ngân hàng hoặc MT940"
+            },
+            {
+              "label": "Khớp số dư",
+              "detail": "Số dư đầu, cuối kỳ với sổ tiền gửi"
+            },
+            {
+              "label": "Ghép tự động",
+              "detail": "Theo số tiền, ngày, nội dung, đối tác"
+            },
+            {
+              "label": "Xử lý chưa khớp",
+              "detail": "Người xem xét, ghi nhận hoặc điều chỉnh"
+            },
+            {
+              "label": "Chốt và lưu",
+              "detail": "Bảng đối chiếu, người lập, người duyệt"
+            }
+          ],
+          "highlight": 3
+        }
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Nhập sổ phụ: tải tệp từ ngân hàng, xem trước để chắc chắn các cột được đọc đúng (ngày, số tiền, nợ/có, nội dung).",
+          "Khớp số dư: số dư đầu kỳ và cuối kỳ trên sổ phụ phải khớp với sổ tiền gửi sau khi tính các khoản chênh lệch đã biết từ kỳ trước.",
+          "Ghép tự động: ghép các giao dịch chắc chắn theo số tiền, ngày gần nhau, nội dung hoặc tài khoản đối tác.",
+          "Xử lý giao dịch chưa khớp: người phụ trách xem xét từng dòng còn lại, ghép thủ công, lập chứng từ bổ sung hoặc treo chờ xác minh.",
+          "Chốt và lưu: lập bảng đối chiếu cuối kỳ, có người lập và người kiểm tra, rồi khóa để không ai sửa lại số đã chốt."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Ghép tự động và những trường hợp cần người xem xét"
+      },
+      {
+        "type": "p",
+        "text": "Ghép tự động hiệu quả với các giao dịch có số tiền và đối tác rõ ràng, như chi trả nhà cung cấp theo lệnh chi. Nhưng không nên để máy “đoán” với các giao dịch mơ hồ; một khoản ghép sai còn nguy hiểm hơn một khoản chưa ghép, vì nó che đi chênh lệch thật."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "mismatch-cases",
+          "kind": "matrix",
+          "title": "Các trường hợp lệch thường gặp và cách xử lý",
+          "caption": "Phần lớn chênh lệch đến từ vài nhóm quen thuộc; xác định đúng nhóm giúp xử lý nhanh và không ghi trùng.",
+          "alt": "Bảng các trường hợp lệch khi đối chiếu ngân hàng trong doanh nghiệp xây dựng: chủ đầu tư trả gộp nhiều đợt, phí ngân hàng, chuyển khoản nội bộ, tiền về chưa rõ nguồn, lệnh chi chưa trừ tiền, kèm dấu hiệu và cách xử lý.",
+          "corner": "Tình huống",
+          "columns": [
+            "Dấu hiệu trên sổ phụ",
+            "Cách xử lý"
+          ],
+          "rows": [
+            {
+              "label": "CĐT trả gộp nhiều đợt",
+              "cells": [
+                "Một khoản lớn, nhiều hồ sơ",
+                "Phân bổ cho từng khoản nợ"
+              ]
+            },
+            {
+              "label": "Phí, lãi ngân hàng",
+              "cells": [
+                "Khoản nhỏ, nội dung phí",
+                "Ghi nhận chứng từ phí/lãi"
+              ]
+            },
+            {
+              "label": "Chuyển tiền nội bộ",
+              "cells": [
+                "Hai tài khoản cùng công ty",
+                "Ghép cặp, không ghi doanh thu"
+              ]
+            },
+            {
+              "label": "Tiền về chưa rõ nguồn",
+              "cells": [
+                "Nội dung thiếu, sai mã",
+                "Treo chờ xác minh đối tác"
+              ]
+            },
+            {
+              "label": "Lệnh chi chưa trừ tiền",
+              "cells": [
+                "Sổ có, sổ phụ chưa có",
+                "Theo dõi sang kỳ sau"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Tiền về gộp từ chủ đầu tư"
+      },
+      {
+        "type": "p",
+        "text": "Đây là trường hợp đặc thù nhất của ngành. Một khoản tiền về cần được phân bổ cho đúng hồ sơ thanh toán và đúng hợp đồng, phần chênh lệch so với giá trị đề nghị phải được giải thích: do giữ lại, do thu hồi tạm ứng, do chủ đầu tư giảm trừ hay do trả thiếu. Nếu chỉ ghi “thu tiền công trình” rồi để đó, công nợ phải thu sẽ sai ngay từ kỳ này."
+      },
+      {
+        "type": "h3",
+        "text": "Khoản treo chưa rõ nguồn"
+      },
+      {
+        "type": "p",
+        "text": "Khoản tiền về không xác định được đối tác nên được treo ở một tài khoản chờ xử lý, có người chịu trách nhiệm và thời hạn xác minh, thay vì ghi tạm vào một công trình bất kỳ."
+      },
+      {
+        "type": "h2",
+        "text": "Ví dụ giả định: cuối tháng lệch 37 triệu đồng"
+      },
+      {
+        "type": "p",
+        "text": "Ví dụ giả định: tài khoản thanh toán của một nhà thầu cuối tháng có số dư theo sổ phụ cao hơn sổ tiền gửi 37 triệu đồng. Sau khi ghép tự động, còn lại bốn dòng: lãi tiền gửi 2 triệu chưa ghi nhận; phí ngân hàng 1 triệu chưa lập chứng từ; một khoản chi 88 triệu cho nhà cung cấp ngân hàng đã trừ tiền nhưng phiếu chi chưa được ghi sổ; và một khoản 124 triệu từ chủ đầu tư ghi nội dung chung chung. Ba khoản đầu xử lý trong vài phút, vì đã có chứng từ gốc hoặc thông báo của ngân hàng. Khoản cuối cần xác minh với chủ đầu tư và hóa ra là thanh toán một phần hồ sơ đợt 3 sau khi trừ tiền giữ lại. Cộng lại: 2 − 1 − 88 + 124 = 37 triệu, khớp hoàn toàn."
+      },
+      {
+        "type": "quote",
+        "text": "Đối chiếu ngân hàng mỗi tuần mất ít thời gian hơn nhiều so với một lần mỗi quý – và khoản lệch được phát hiện khi người liên quan còn nhớ."
+      },
+      {
+        "type": "h2",
+        "text": "Ai đối chiếu, ai duyệt: phân tách nhiệm vụ"
+      },
+      {
+        "type": "p",
+        "text": "Người lập lệnh chi không nên là người duy nhất đối chiếu tài khoản mà mình chi ra, vì khi đó một khoản chi sai có thể được “ghép” với chính chứng từ sai. Cách làm an toàn hơn: thủ quỹ hoặc kế toán thanh toán lập chứng từ, một kế toán khác đối chiếu, kế toán trưởng kiểm tra bảng đối chiếu cuối kỳ. Với doanh nghiệp nhỏ chưa đủ người, ít nhất cần một người thứ hai xem lại danh sách giao dịch ghép thủ công và các khoản treo."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ đối chiếu ngân hàng như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trong ConBase Construction ERP, kế toán có thể nhập sổ phụ của ngân hàng Việt Nam dưới dạng Excel hoặc CSV, hoặc tệp MT940, xem trước dữ liệu, chạy ghép tự động với chứng từ và ghép hoặc bỏ ghép thủ công từng giao dịch. Sổ quỹ và sổ tiền gửi được xem theo từng tài khoản. Phiếu thu có thể phân bổ cho nhiều khoản công nợ, phù hợp với trường hợp chủ đầu tư trả gộp. Lệnh chi chỉ được đánh dấu đã chi khi một người dùng khác xác nhận kèm mã giao dịch ngân hàng, và kỳ kế toán có thể khóa sau khi chốt."
+      },
+      {
+        "type": "p",
+        "text": "Phần kết nối ngân hàng trực tiếp mới triển khai một phần: đã có kết nối qua SePay (chỉ VND) và một chuẩn dữ liệu chung, nhưng chưa kết nối trực tiếp với ngân hàng nào; hệ thống không thực hiện chuyển tiền. ConBase cũng không phải phần mềm kế toán được chứng nhận, nên kế toán trưởng vẫn chịu trách nhiệm về sổ sách. Doanh nghiệp có thể đăng ký demo để xem quy trình trên dữ liệu mẫu."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Nên đối chiếu ngân hàng bao lâu một lần?",
+        "a": "Với doanh nghiệp xây dựng có nhiều giao dịch, nên đối chiếu hằng tuần và chốt chính thức hằng tháng. Đối chiếu càng thường xuyên thì khoản lệch càng dễ giải thích."
+      },
+      {
+        "q": "MT940 là gì?",
+        "a": "MT940 là một định dạng tin điện chuẩn cho sổ phụ tài khoản, có cấu trúc cố định nên dễ nhập vào phần mềm hơn tệp Excel mà mỗi ngân hàng trình bày một kiểu. Không phải ngân hàng nào cũng cung cấp định dạng này cho mọi khách hàng."
+      },
+      {
+        "q": "Xử lý khoản tiền về không rõ người chuyển thế nào?",
+        "a": "Treo khoản đó ở tài khoản chờ xử lý, giao người chịu trách nhiệm xác minh với ngân hàng hoặc đối tác trong thời hạn cụ thể, không ghi tạm vào một công trình bất kỳ."
+      },
+      {
+        "q": "Chủ đầu tư trả thiếu so với hồ sơ thanh toán thì ghi nhận ra sao?",
+        "a": "Ghi nhận đúng số tiền thực nhận cho hồ sơ tương ứng, phần còn lại vẫn là công nợ phải thu, và làm rõ lý do chênh lệch như giữ lại, thu hồi tạm ứng hay giảm trừ."
+      }
+    ]
+  },
+  "en": {
+    "slug": "bank-statement-reconciliation",
+    "title": "Bank Reconciliation for Contractors: Matching Statements to Records",
+    "description": "Bank reconciliation for contractors: import Excel, CSV or MT940 statements, auto-match vouchers, resolve differences and separate preparer from reviewer.",
+    "category": "Finance & cash flow",
+    "author": "ConBase team",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Bank reconciliation means comparing every transaction on the bank statement with the receipts, payments and payment orders recorded in the company’s bank book. For a contractor with many projects, several accounts and hundreds of transactions a month, bank reconciliation done by hand in Excel tends to be pushed to period end, takes days and still misses differences."
+      },
+      {
+        "type": "p",
+        "text": "This article is practical: preparing statement data, a five-step reconciliation process, the mismatches typical of construction companies, a hypothetical example, and how to assign roles so reconciliation is a real control rather than a month-end formality."
+      },
+      {
+        "type": "h2",
+        "text": "Why contractors’ statements often differ from the books"
+      },
+      {
+        "type": "p",
+        "text": "Most differences between the bank statement and the bank book are not fraud; they come from the way money actually moves in construction:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "The client pays several claims at once, or pays part of a claim after deducting retention and advance recovery, so the amount received matches no single invoice.",
+          "One account is shared by several projects and transfer narratives do not mention a project code or contract number.",
+          "Transfer fees, account fees and deposit interest are booked automatically by the bank but no voucher has been prepared yet.",
+          "Transfers between the company’s own accounts, or between head office and a branch, are easily recorded on one side only.",
+          "A payment order is in the books but not yet executed by the bank, or money left the account but was not yet recorded."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Preparing data: the statement and the bank book"
+      },
+      {
+        "type": "p",
+        "text": "Each bank exports statements in its own Excel or CSV layout – column names, date formats and debit/credit conventions differ. Some banks also provide MT940, a standard message format with a more stable structure. Whatever the format, keep the original downloaded file, do not edit it by hand before importing, and reconcile one account and one period at a time. On the company side, the bank book must contain all receipts, payments and payment orders for the period before you start."
+      },
+      {
+        "type": "h2",
+        "text": "A five-step reconciliation process"
+      },
+      {
+        "type": "p",
+        "text": "A compact process that can be repeated weekly or monthly usually has five steps. The key is checking balances before matching transactions: if the opening balance already differs, all matching that follows has no foundation."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "recon-steps",
+          "kind": "flow",
+          "title": "Five steps of bank statement reconciliation",
+          "caption": "Match balances first, then transactions; the step where a person reviews unmatched items is where real errors are found.",
+          "alt": "Five-step bank reconciliation process: import the bank statement as Excel, CSV or MT940, check opening and closing balances, auto-match, a person resolves unmatched items, then sign off and lock the period.",
+          "steps": [
+            {
+              "label": "Import statement",
+              "detail": "Bank Excel/CSV export or MT940"
+            },
+            {
+              "label": "Check balances",
+              "detail": "Opening and closing vs the bank book"
+            },
+            {
+              "label": "Auto-match",
+              "detail": "By amount, date, reference, partner"
+            },
+            {
+              "label": "Resolve unmatched",
+              "detail": "A person reviews, records or adjusts"
+            },
+            {
+              "label": "Sign off",
+              "detail": "Reconciliation sheet, preparer, reviewer"
+            }
+          ],
+          "highlight": 3
+        }
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Import the statement: load the bank file and preview it to make sure columns are read correctly (date, amount, debit/credit, narrative).",
+          "Check balances: the opening and closing balances on the statement must agree with the bank book after allowing for known differences carried from the previous period.",
+          "Auto-match: match the certain transactions by amount, close dates, narrative or the partner’s account.",
+          "Resolve unmatched items: the person responsible reviews each remaining line, matches it manually, prepares a missing voucher or holds it for investigation.",
+          "Sign off: prepare the period-end reconciliation sheet with a preparer and a reviewer, then lock it so agreed figures cannot be changed."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Auto-matching and the cases that need a person"
+      },
+      {
+        "type": "p",
+        "text": "Auto-matching works well for transactions with a clear amount and partner, such as supplier payments made by payment order. But a machine should not “guess” ambiguous items; a wrong match is more dangerous than no match, because it hides a real difference."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "mismatch-cases",
+          "kind": "matrix",
+          "title": "Common mismatches and how to handle them",
+          "caption": "Most differences fall into a few familiar groups; identifying the right group makes them quick to resolve without double entries.",
+          "alt": "Table of common bank reconciliation mismatches in a construction company: client pays several claims at once, bank fees, internal transfers, unidentified receipts, payment orders not yet debited, with signs and actions.",
+          "corner": "Situation",
+          "columns": [
+            "Sign on the statement",
+            "Action"
+          ],
+          "rows": [
+            {
+              "label": "Client pays several claims",
+              "cells": [
+                "One large credit, many claims",
+                "Allocate to each receivable"
+              ]
+            },
+            {
+              "label": "Bank fees, interest",
+              "cells": [
+                "Small amount, fee narrative",
+                "Record fee/interest voucher"
+              ]
+            },
+            {
+              "label": "Internal transfer",
+              "cells": [
+                "Two accounts, same company",
+                "Pair them, not revenue"
+              ]
+            },
+            {
+              "label": "Unidentified receipt",
+              "cells": [
+                "Missing or wrong reference",
+                "Hold until partner confirmed"
+              ]
+            },
+            {
+              "label": "Payment not yet debited",
+              "cells": [
+                "In books, not on statement",
+                "Carry to next period"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Combined payments from the client"
+      },
+      {
+        "type": "p",
+        "text": "This is the most construction-specific case. A receipt must be allocated to the right payment claim and contract, and any difference from the claimed amount must be explained: retention, advance recovery, a client deduction or an underpayment. If it is simply booked as “project receipt” and left there, receivables are wrong from this period on."
+      },
+      {
+        "type": "h3",
+        "text": "Unidentified receipts"
+      },
+      {
+        "type": "p",
+        "text": "A receipt whose payer cannot be identified should be held in a suspense account with a named owner and a deadline for investigation, rather than temporarily booked to any project."
+      },
+      {
+        "type": "h2",
+        "text": "Hypothetical example: a VND 37 million difference at month end"
+      },
+      {
+        "type": "p",
+        "text": "Hypothetical example: at month end a contractor’s operating account shows a statement balance VND 37 million higher than the bank book. After auto-matching, four lines remain: 2 million of deposit interest not yet recorded; a 1 million bank fee without a voucher; an 88 million supplier payment debited by the bank but with no payment voucher recorded yet; and a 124 million receipt from the client with a vague narrative. The first three take minutes because source documents or bank advices exist. The last needs checking with the client and turns out to be a partial payment of claim no. 3 after retention. In total: 2 − 1 − 88 + 124 = 37 million, fully explained."
+      },
+      {
+        "type": "quote",
+        "text": "Reconciling the bank every week takes far less time than doing it once a quarter – and differences are found while people still remember them."
+      },
+      {
+        "type": "h2",
+        "text": "Who reconciles and who reviews: segregation of duties"
+      },
+      {
+        "type": "p",
+        "text": "The person who prepares payment orders should not be the only one reconciling the account they pay from, otherwise a wrong payment can be “matched” to an equally wrong document. A safer setup: the cashier or payments accountant prepares vouchers, another accountant reconciles, and the chief accountant reviews the period-end sheet. In a small company without enough staff, at least a second person should review manually matched transactions and suspense items."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports bank reconciliation"
+      },
+      {
+        "type": "p",
+        "text": "In ConBase Construction ERP, accountants can import statements from Vietnamese banks as Excel or CSV, or as MT940 files, preview the data, run auto-matching against vouchers and manually match or unmatch individual transactions. Cash and bank books can be viewed per account. A receipt voucher can be allocated across several receivables, which suits combined client payments. A payment order is only marked as paid when a different user confirms it with the bank transaction reference, and fiscal periods can be locked after closing."
+      },
+      {
+        "type": "p",
+        "text": "Direct bank connectivity is only partially available: a connection via SePay (VND only) and a generic data contract are in place, but no bank is directly connected yet, and the system never transfers money. ConBase is not certified accounting software either, so the chief accountant remains responsible for the books. You can request a demo to see the process on sample data."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How often should a contractor reconcile its bank accounts?",
+        "a": "With many transactions, reconcile weekly and sign off formally each month. The more often you reconcile, the easier differences are to explain."
+      },
+      {
+        "q": "What is MT940?",
+        "a": "MT940 is a standard message format for account statements with a fixed structure, so it is easier to import than Excel files that each bank lays out differently. Not every bank offers it to every customer."
+      },
+      {
+        "q": "How should an unidentified receipt be handled?",
+        "a": "Hold it in a suspense account, assign someone to confirm the payer with the bank or partner within a set deadline, and do not book it temporarily to an arbitrary project."
+      },
+      {
+        "q": "How do we record a client paying less than the claim?",
+        "a": "Record the amount actually received against the corresponding claim, keep the remainder as a receivable, and document the reason for the difference, such as retention, advance recovery or a deduction."
+      }
+    ]
+  }
+}

@@ -1,0 +1,453 @@
+{
+  "key": "ai-assistant-permissions",
+  "published": "2026-12-18",
+  "cover": "aiAssistant",
+  "modules": [
+    "ai"
+  ],
+  "related": [
+    "project-based-access",
+    "ai-in-construction-management",
+    "ai-governance"
+  ],
+  "vi": {
+    "slug": "tro-ly-ai-va-phan-quyen",
+    "title": "Trợ lý AI doanh nghiệp: làm việc trong phạm vi quyền của người hỏi",
+    "description": "Trợ lý AI doanh nghiệp chỉ an toàn khi nó chạy dưới quyền của người hỏi, trả lời có nguồn và không tự hành động. Nguyên tắc thiết kế cho doanh nghiệp xây dựng.",
+    "category": "AI trong ngành xây dựng",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "Trợ lý AI doanh nghiệp hứa hẹn một điều rất hấp dẫn với lãnh đạo công ty xây dựng: hỏi bằng tiếng Việt “dự án nào đang vượt ngân sách?” và nhận câu trả lời ngay, thay vì chờ báo cáo cuối tuần. Nhưng câu hỏi quan trọng hơn là: trợ lý đó được phép nhìn thấy những gì? Nếu một cán bộ vật tư hỏi “lãi gộp các công trình năm nay bao nhiêu?” và AI trả lời đầy đủ, hệ thống phân quyền mà doanh nghiệp xây dựng nhiều năm đã bị vô hiệu chỉ bằng một câu hỏi."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này trình bày ba nguyên tắc để trợ lý AI hoạt động an toàn trong doanh nghiệp xây dựng: chạy trong phạm vi quyền của người hỏi, trả lời có nguồn, và chỉ đề xuất chứ không tự hành động."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao trợ lý AI trước hết là bài toán phân quyền"
+      },
+      {
+        "type": "p",
+        "text": "Dữ liệu của một doanh nghiệp xây dựng có độ nhạy rất khác nhau. Khối lượng nghiệm thu, nhật ký công trường có thể chia sẻ rộng; nhưng giá vốn, lãi gộp, đơn giá thầu phụ, công nợ từng đối tác thường chỉ dành cho một nhóm nhỏ. Hệ thống ERP đã kiểm soát điều này qua vai trò và phạm vi dữ liệu theo dự án. Trợ lý AI tạo ra một “cửa sau” mới nếu nó được kết nối với dữ liệu bằng một tài khoản kỹ thuật có toàn quyền."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Rò rỉ theo chiều ngang: giám đốc dự án A hỏi và nhận được số liệu của dự án B.",
+          "Rò rỉ theo chiều dọc: nhân viên hỏi và nhận được thông tin chỉ dành cho ban giám đốc.",
+          "Rò rỉ gián tiếp: AI không hiện con số nhạy cảm nhưng tiết lộ qua so sánh, ví dụ “dự án này lãi hơn dự án kia 3 điểm phần trăm”.",
+          "Hành động vượt quyền: AI được phép tạo hoặc sửa chứng từ mà người hỏi không có quyền tạo."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Nguyên tắc 1: AI không có quyền riêng"
+      },
+      {
+        "type": "p",
+        "text": "Cách an toàn nhất là trợ lý AI không có quyền nào của riêng mình. Mỗi lần trả lời, nó truy vấn dữ liệu dưới đúng danh tính và quyền của người đang hỏi. Hệ thống phía máy chủ kiểm tra quyền như với mọi thao tác khác – AI không được “nhìn” dữ liệu rồi tự quyết định có nên nói ra hay không, vì việc đó phụ thuộc vào mô hình và có thể bị lách bằng cách đặt câu hỏi khéo."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "permission-scope",
+          "kind": "tree",
+          "title": "Phạm vi quyền mà trợ lý AI kế thừa từ người hỏi",
+          "caption": "Trợ lý AI không có quyền riêng: vai trò, dự án, độ nhạy dữ liệu và loại hành động của người hỏi quyết định những gì AI được đọc và làm.",
+          "alt": "Sơ đồ cây phạm vi quyền của trợ lý AI doanh nghiệp: kế thừa vai trò, phạm vi dự án, độ nhạy của trường dữ liệu và loại hành động được phép của người đang hỏi.",
+          "root": "Quyền của người hỏi",
+          "children": [
+            {
+              "label": "Vai trò",
+              "children": [
+                "Giám đốc dự án",
+                "Kế toán",
+                "Cán bộ vật tư"
+              ]
+            },
+            {
+              "label": "Phạm vi dự án",
+              "children": [
+                "Dự án là thành viên",
+                "Chi nhánh được giao"
+              ]
+            },
+            {
+              "label": "Độ nhạy dữ liệu",
+              "children": [
+                "Giá vốn, lãi gộp",
+                "Đơn giá thầu phụ"
+              ]
+            },
+            {
+              "label": "Loại hành động",
+              "children": [
+                "Chỉ đọc",
+                "Tạo đề xuất nháp"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Hệ quả thực tế: hai người hỏi cùng một câu có thể nhận hai câu trả lời khác nhau, và điều đó là đúng. Doanh nghiệp cũng cần rà soát lại phân quyền trước khi triển khai AI, vì những quyền “mở tạm cho tiện” trước đây sẽ trở nên dễ khai thác hơn khi có thể hỏi bằng ngôn ngữ tự nhiên."
+      },
+      {
+        "type": "h2",
+        "text": "Nguyên tắc 2: trả lời có nguồn, phân biệt số liệu và suy luận"
+      },
+      {
+        "type": "p",
+        "text": "Trong quản lý xây dựng, một con số không có nguồn gần như vô dụng: kế toán trưởng sẽ hỏi lại “số này lấy từ đâu, chốt đến ngày nào?”. Trợ lý AI cần chỉ rõ nguồn của câu trả lời – báo cáo nào, chứng từ nào, dữ liệu tính đến thời điểm nào – để người dùng kiểm tra lại được."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Số liệu thực tế: lấy từ dữ liệu đã ghi nhận, ví dụ chi phí thực tế lũy kế đến hôm qua.",
+          "Số liệu kế hoạch hoặc dự báo: cần ghi rõ là kế hoạch, dự báo, không trình bày như thực tế.",
+          "Suy luận của AI: nhận xét, giải thích nguyên nhân – phải được đánh dấu là suy luận để người đọc thận trọng.",
+          "Khi không đủ dữ liệu hoặc không có quyền: AI nên nói rõ thay vì đoán."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Với tài liệu dài như hồ sơ mời thầu hay hợp đồng, nguồn nên là trích dẫn nguyên văn kèm số trang, để người kiểm tra đối chiếu với văn bản gốc."
+      },
+      {
+        "type": "h2",
+        "text": "Nguyên tắc 3: đọc thì được, ghi thì phải đề xuất"
+      },
+      {
+        "type": "p",
+        "text": "Trả lời câu hỏi là đọc dữ liệu. Tạo phiếu yêu cầu mua, lập kế hoạch chi hay sửa ngân sách là ghi dữ liệu – và ghi dữ liệu trong doanh nghiệp xây dựng luôn gắn với trách nhiệm và phê duyệt. Trợ lý AI không nên bỏ qua quy trình đó."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "request-path",
+          "kind": "flow",
+          "title": "Đường đi của một câu hỏi gửi trợ lý AI",
+          "caption": "Mỗi bước đều đi qua kiểm tra quyền; khi câu hỏi dẫn đến hành động, AI chỉ tạo đề xuất nháp và con người xác nhận.",
+          "alt": "Quy trình trợ lý AI doanh nghiệp xử lý câu hỏi: xác định người hỏi, gọi công cụ truy vấn dưới quyền người hỏi, lọc dữ liệu, trả lời kèm nguồn, tạo đề xuất chờ người xác nhận.",
+          "steps": [
+            {
+              "label": "Người dùng đặt câu hỏi",
+              "detail": "Đã đăng nhập, xác định danh tính"
+            },
+            {
+              "label": "Gọi công cụ truy vấn",
+              "detail": "Chạy dưới quyền của người hỏi"
+            },
+            {
+              "label": "Hệ thống kiểm tra quyền",
+              "detail": "Lọc dự án, trường dữ liệu nhạy cảm"
+            },
+            {
+              "label": "Trả lời kèm nguồn",
+              "detail": "Chỉ rõ báo cáo, chứng từ, thời điểm"
+            },
+            {
+              "label": "Đề xuất chờ xác nhận",
+              "detail": "Người có thẩm quyền duyệt hoặc từ chối"
+            }
+          ],
+          "highlight": 2
+        }
+      },
+      {
+        "type": "p",
+        "text": "Mô hình phù hợp là “đề xuất – xác nhận”: AI tạo bản nháp, người có thẩm quyền xem lại, sửa nếu cần, rồi xác nhận hoặc từ chối. Sau khi xác nhận, bản nháp đi tiếp qua quy trình phê duyệt thông thường như mọi chứng từ khác. AI không tự duyệt, không tự sửa ngân sách hay giá trị hợp đồng."
+      },
+      {
+        "type": "quote",
+        "text": "Trợ lý AI tốt không phải là trợ lý biết nhiều nhất, mà là trợ lý chỉ biết đúng những gì người hỏi được phép biết."
+      },
+      {
+        "type": "h2",
+        "text": "Ví dụ giả định: cùng một câu hỏi, hai người hỏi"
+      },
+      {
+        "type": "p",
+        "text": "Ví dụ giả định: doanh nghiệp có ba dự án đang thi công. Giám đốc dự án X chỉ là thành viên của dự án X; kế toán trưởng có quyền xem cả ba dự án và giá vốn. Cả hai cùng hỏi: “Dự án nào đang có chi phí thực tế vượt ngân sách?”."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Giám đốc dự án X nhận câu trả lời chỉ về dự án X, ví dụ các hạng mục cốt thép và ván khuôn đang vượt ngân sách, kèm nguồn là báo cáo chi phí so ngân sách tính đến ngày hôm qua.",
+          "Kế toán trưởng nhận câu trả lời cho cả ba dự án, kèm mức chênh lệch theo từng dự án.",
+          "Nếu giám đốc dự án X hỏi thêm “còn dự án Y thì sao?”, câu trả lời đúng là AI không có quyền truy cập dữ liệu dự án Y – không phải là một câu trả lời mơ hồ hay một con số ước đoán."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Checklist trước khi triển khai trợ lý AI"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Rà soát vai trò và phạm vi dữ liệu của mọi người dùng; thu hồi các quyền mở tạm.",
+          "Xác định trường dữ liệu nhạy cảm (giá vốn, lãi gộp, đơn giá thầu phụ) và ai được xem.",
+          "Xác nhận trợ lý truy vấn dữ liệu dưới quyền người hỏi, không qua tài khoản kỹ thuật toàn quyền.",
+          "Giới hạn loại hành động AI được đề xuất, và yêu cầu người xác nhận cho mọi đề xuất.",
+          "Bật nhật ký sử dụng và ngân sách chi phí AI; chọn nhà cung cấp mô hình và quản lý khóa API tập trung.",
+          "Đào tạo người dùng: kiểm tra nguồn, không coi suy luận của AI là số liệu."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ trợ lý AI có phân quyền như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trong ConBase Construction ERP, trợ lý AI dùng các công cụ truy vấn của hệ thống và chạy với đúng quyền của người hỏi; phân quyền theo vai trò và phạm vi dữ liệu dự án được kiểm tra phía máy chủ trên mọi API. Trợ lý chỉ có thể tạo hai loại đề xuất – phiếu yêu cầu mua nháp và kế hoạch chi tuần nháp – và mỗi đề xuất phải được người dùng xác nhận hoặc từ chối. Trợ lý hiện chưa đọc file đính kèm. Riêng các chức năng phân tích hồ sơ mời thầu và hợp đồng bằng AI luôn kèm trích dẫn nguyên văn và số trang, và chỉ những nội dung đã được người xác nhận mới được sử dụng."
+      },
+      {
+        "type": "p",
+        "text": "Trợ lý cần doanh nghiệp tự cấu hình khóa API của nhà cung cấp mô hình; khóa được mã hóa, có ngân sách chi phí hằng tháng và nhật ký sử dụng. Khi chưa cấu hình, trợ lý không hoạt động và các chức năng còn lại của ERP vẫn dùng bình thường. Doanh nghiệp có thể đăng ký buổi tư vấn để xem trợ lý vận hành với các vai trò khác nhau trên dữ liệu mẫu."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Trợ lý AI có thấy được toàn bộ dữ liệu của công ty không?",
+        "a": "Không nên. Trợ lý an toàn chỉ truy vấn dữ liệu dưới quyền của người đang hỏi, nên mỗi người chỉ nhận được câu trả lời trong phạm vi dữ liệu mình được phép xem."
+      },
+      {
+        "q": "Vì sao hai người hỏi cùng một câu lại nhận câu trả lời khác nhau?",
+        "a": "Vì vai trò và phạm vi dự án của họ khác nhau. Đây là hành vi đúng của một trợ lý AI có phân quyền, không phải lỗi."
+      },
+      {
+        "q": "Trợ lý AI có tự tạo hoặc duyệt chứng từ không?",
+        "a": "Không nên. Trợ lý chỉ nên tạo đề xuất nháp; người có thẩm quyền xem lại và xác nhận, sau đó chứng từ đi qua quy trình phê duyệt thông thường."
+      },
+      {
+        "q": "Làm sao biết câu trả lời của AI là đúng?",
+        "a": "Yêu cầu trợ lý chỉ rõ nguồn và thời điểm dữ liệu, rồi đối chiếu với báo cáo hoặc chứng từ gốc. Phân biệt rõ số liệu thực tế với nhận xét, suy luận của AI."
+      }
+    ]
+  },
+  "en": {
+    "slug": "ai-assistant-and-permissions",
+    "title": "Enterprise AI assistant: working within the asker’s permissions",
+    "description": "An enterprise AI assistant is only safe if it runs under the asker’s permissions, answers with sources and never acts alone. Design principles for contractors.",
+    "category": "AI in construction",
+    "author": "ConBase team",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "An enterprise AI assistant makes a very attractive promise to construction company leaders: ask in plain language “which projects are over budget?” and get an answer immediately instead of waiting for the weekly report. The more important question is what that assistant is allowed to see. If a materials officer asks “what is our gross margin by project this year?” and the AI answers in full, a permission system the company built over years has been bypassed with a single question."
+      },
+      {
+        "type": "p",
+        "text": "This article sets out three principles for running an AI assistant safely in a construction company: work within the asker’s permissions, answer with sources, and propose rather than act."
+      },
+      {
+        "type": "h2",
+        "text": "Why an AI assistant is first a permissions problem"
+      },
+      {
+        "type": "p",
+        "text": "Construction company data varies greatly in sensitivity. Verified quantities and site diaries can be shared widely; cost, gross margin, subcontractor rates and payables by partner are usually for a small group. The ERP already controls this through roles and project data scope. An AI assistant opens a new “back door” if it connects to data through a technical account with full access."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Horizontal leaks: the director of project A asks and receives figures for project B.",
+          "Vertical leaks: a staff member asks and receives information meant for the board.",
+          "Indirect leaks: the AI hides a sensitive number but reveals it through comparison, such as “this project earns 3 percentage points more than that one”.",
+          "Over-privileged actions: the AI can create or edit documents the asker is not allowed to create."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Principle 1: the AI has no permissions of its own"
+      },
+      {
+        "type": "p",
+        "text": "The safest design is an assistant with no permissions of its own. Every time it answers, it queries data under the exact identity and permissions of the person asking. The server checks access as it does for any other operation – the AI must not “see” data and then decide whether to reveal it, because that depends on the model and can be circumvented with cleverly worded questions."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "permission-scope",
+          "kind": "tree",
+          "title": "The permission scope an AI assistant inherits from the asker",
+          "caption": "An AI assistant has no permissions of its own: the asker’s role, projects, data sensitivity and allowed actions decide what the AI may read and do.",
+          "alt": "Tree diagram of an enterprise AI assistant’s permission scope: it inherits the role, project scope, field sensitivity and allowed action types of the person asking.",
+          "root": "Asker’s permissions",
+          "children": [
+            {
+              "label": "Role",
+              "children": [
+                "Project director",
+                "Accountant",
+                "Materials officer"
+              ]
+            },
+            {
+              "label": "Project scope",
+              "children": [
+                "Projects as member",
+                "Assigned branch"
+              ]
+            },
+            {
+              "label": "Data sensitivity",
+              "children": [
+                "Cost, gross margin",
+                "Subcontractor rates"
+              ]
+            },
+            {
+              "label": "Action type",
+              "children": [
+                "Read only",
+                "Create draft proposal"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "The practical consequence: two people asking the same question may get two different answers, and that is correct. Companies should also review permissions before rolling out AI, because access “opened temporarily for convenience” becomes far easier to exploit once anyone can ask in natural language."
+      },
+      {
+        "type": "h2",
+        "text": "Principle 2: answer with sources; separate data from inference"
+      },
+      {
+        "type": "p",
+        "text": "In construction management a number without a source is almost useless: the chief accountant will ask “where does this come from, and up to which date?”. An AI assistant needs to state the source of its answer – which report, which document, data as of when – so users can check it."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Actual figures: taken from recorded data, such as cumulative actual cost up to yesterday.",
+          "Plan or forecast figures: must be labelled as plan or forecast, not presented as actuals.",
+          "AI inference: comments and explanations of causes must be marked as inference so readers treat them with care.",
+          "Missing data or no access: the AI should say so plainly rather than guess."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "For long documents such as invitations to bid or contracts, the source should be a verbatim quote with a page number so the reviewer can check it against the original."
+      },
+      {
+        "type": "h2",
+        "text": "Principle 3: reading is fine; writing must be a proposal"
+      },
+      {
+        "type": "p",
+        "text": "Answering a question reads data. Creating a purchase request, drafting a payment plan or changing a budget writes data – and in a construction company writing data always comes with accountability and approval. An AI assistant should not bypass that process."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "request-path",
+          "kind": "flow",
+          "title": "The path of a question sent to an AI assistant",
+          "caption": "Every step passes a permission check; when a question leads to action, the AI only creates a draft proposal and a person confirms it.",
+          "alt": "Process of an enterprise AI assistant handling a question: identify the asker, call query tools under the asker’s permissions, filter data, answer with sources, create a proposal awaiting human confirmation.",
+          "steps": [
+            {
+              "label": "User asks a question",
+              "detail": "Signed in, identity known"
+            },
+            {
+              "label": "Query tools are called",
+              "detail": "Run under the asker’s permissions"
+            },
+            {
+              "label": "System checks access",
+              "detail": "Filters projects and sensitive fields"
+            },
+            {
+              "label": "Answer with sources",
+              "detail": "Names the report, document, date"
+            },
+            {
+              "label": "Proposal awaits approval",
+              "detail": "Authorised person confirms or rejects"
+            }
+          ],
+          "highlight": 2
+        }
+      },
+      {
+        "type": "p",
+        "text": "The right model is “propose – confirm”: the AI creates a draft, an authorised person reviews it, edits if needed, then confirms or rejects it. Once confirmed, the draft goes through the normal approval workflow like any other document. The AI does not approve anything itself and does not change budgets or contract values."
+      },
+      {
+        "type": "quote",
+        "text": "A good AI assistant is not the one that knows the most, but the one that knows exactly what the asker is allowed to know."
+      },
+      {
+        "type": "h2",
+        "text": "Hypothetical example: one question, two askers"
+      },
+      {
+        "type": "p",
+        "text": "Hypothetical example: a company has three projects on site. The director of project X is a member of project X only; the chief accountant can see all three projects and their costs. Both ask: “Which projects have actual cost over budget?”."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "The director of project X gets an answer about project X only, for example that rebar and formwork packages are over budget, citing the cost-versus-budget report as of yesterday.",
+          "The chief accountant gets an answer covering all three projects, with the variance for each.",
+          "If the director of project X then asks “what about project Y?”, the correct answer is that the AI has no access to project Y data – not a vague reply or an estimated figure."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Checklist before rolling out an AI assistant"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Review every user’s role and data scope; revoke temporarily opened access.",
+          "Identify sensitive fields (cost, gross margin, subcontractor rates) and who may see them.",
+          "Confirm that the assistant queries data under the asker’s permissions, not through an all-access technical account.",
+          "Limit the action types the AI may propose, and require human confirmation for every proposal.",
+          "Turn on usage logging and an AI cost budget; choose the model provider and manage API keys centrally.",
+          "Train users: check sources, and never treat AI inference as data."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports a permission-aware AI assistant"
+      },
+      {
+        "type": "p",
+        "text": "In ConBase Construction ERP, the AI assistant uses the system’s query tools and runs with exactly the asker’s permissions; role-based permissions and project data scope are checked on the server for every API. The assistant can create only two types of proposal – a draft purchase request and a draft weekly payment plan – and each must be confirmed or rejected by a user. The assistant does not yet read file attachments. The separate AI features for analysing invitations to bid and contracts always include a verbatim quote and page number, and only content confirmed by a person is used."
+      },
+      {
+        "type": "p",
+        "text": "The assistant requires the company to configure its own API key from a model provider; keys are encrypted, with a monthly cost budget and a usage log. Without a configured key the assistant does not run, while the rest of the ERP works as normal. Companies can request a consultation to see the assistant working with different roles on sample data."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Can an AI assistant see all of the company’s data?",
+        "a": "It should not. A safe assistant only queries data under the permissions of the person asking, so each person gets answers within the data they are allowed to see."
+      },
+      {
+        "q": "Why do two people asking the same question get different answers?",
+        "a": "Because their roles and project scopes differ. That is the correct behaviour of a permission-aware AI assistant, not a bug."
+      },
+      {
+        "q": "Does the AI assistant create or approve documents by itself?",
+        "a": "It should not. The assistant should only create draft proposals; an authorised person reviews and confirms them, after which the document goes through the normal approval workflow."
+      },
+      {
+        "q": "How do you know whether an AI answer is correct?",
+        "a": "Ask the assistant to state the source and data date, then check against the original report or document. Keep actual figures clearly separate from the AI’s comments and inferences."
+      }
+    ]
+  }
+}

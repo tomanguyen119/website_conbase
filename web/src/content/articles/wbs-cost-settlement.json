@@ -1,0 +1,405 @@
+{
+  "key": "wbs-cost-settlement",
+  "published": "2026-12-18",
+  "cover": "projectLedger",
+  "modules": [
+    "cost"
+  ],
+  "related": [
+    "project-cost-ledger",
+    "final-account-settlement",
+    "audit-trail-data-governance"
+  ],
+  "vi": {
+    "slug": "chot-chi-phi-hang-muc",
+    "title": "Khóa sổ chi phí dự án theo hạng mục: chốt số và mở lại có kiểm soát",
+    "description": "Khóa sổ chi phí dự án theo từng hạng mục WBS giúp giá thành không bị sửa âm thầm. Điều kiện chốt, cách xử lý chứng từ đến muộn và quy tắc mở lại có kiểm soát.",
+    "category": "Quản lý chi phí",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Khóa sổ chi phí dự án thường chỉ được nghĩ đến khi công trình kết thúc. Nhưng một dự án kéo dài hai, ba năm có những hạng mục như móng, tầng hầm hay kết cấu phần thân hoàn thành từ rất sớm; nếu không chốt chi phí và khóa sổ chi phí dự án theo từng hạng mục, giá thành của chúng vẫn có thể bị ghi thêm, ghi nhầm hoặc điều chuyển suốt nhiều tháng sau, và con số lãi lỗ mà ban giám đốc đã xem không còn đứng vững."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này trình bày khi nào một hạng mục đủ điều kiện chốt chi phí, các bước chốt, cách xử lý chứng từ đến muộn, và nguyên tắc mở lại có kiểm soát. Đây là việc khóa sổ nội bộ ở cấp hạng mục WBS; quyết toán hợp đồng với chủ đầu tư và kỳ kế toán của doanh nghiệp là những việc liên quan nhưng khác nhau."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao nên chốt chi phí theo hạng mục, không đợi cuối dự án"
+      },
+      {
+        "type": "p",
+        "text": "Chốt chi phí từng hạng mục mang lại ba lợi ích. Thứ nhất, số liệu của phần việc đã hoàn thành được cố định, nên báo cáo lãi lỗ lũy kế không thay đổi bất ngờ. Thứ hai, giá thành thực tế của hạng mục trở thành dữ liệu đáng tin cho dự toán và so sánh giữa các dự án sau này. Thứ ba, việc khóa ngăn những chi phí “không biết ghi vào đâu” bị đẩy vào hạng mục cũ đã xong – một thói quen phổ biến khi hạng mục đang thi công sắp vượt ngân sách."
+      },
+      {
+        "type": "p",
+        "text": "Điều này khác với khóa kỳ kế toán. Khóa kỳ kế toán ngăn sửa chứng từ của một tháng; chốt chi phí hạng mục ngăn ghi thêm chi phí vào một phần phạm vi công việc, bất kể chứng từ thuộc tháng nào. Hai lớp khóa bổ sung cho nhau."
+      },
+      {
+        "type": "h2",
+        "text": "Khi nào một hạng mục đủ điều kiện chốt chi phí"
+      },
+      {
+        "type": "p",
+        "text": "Không nên chốt chỉ vì hạng mục “đã thi công xong”. Một danh sách điều kiện tối thiểu giúp tránh phải mở lại liên tục:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Khối lượng đã được nghiệm thu với chủ đầu tư và với các thầu phụ liên quan.",
+          "Các hợp đồng thầu phụ, giao khoán, thuê máy chỉ phục vụ hạng mục đã quyết toán hoặc đã xác định giá trị cuối cùng.",
+          "Không còn cam kết mở: đơn hàng chưa giao đã được hủy hoặc đóng, phần dư cam kết đã được giải phóng.",
+          "Vật tư thừa đã được nhập trả kho hoặc điều chuyển, không còn nằm “treo” trên hạng mục.",
+          "Chi phí chung công trường của kỳ cuối đã được phân bổ."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Các bước chốt chi phí hạng mục"
+      },
+      {
+        "type": "p",
+        "text": "Khi các điều kiện cơ bản đã thỏa, việc chốt chi phí nên đi theo một trình tự cố định, do QS hoặc kế toán dự án thực hiện và giám đốc dự án xác nhận:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "settlement-steps",
+          "kind": "flow",
+          "title": "Trình tự chốt chi phí một hạng mục WBS",
+          "caption": "Bước khóa phạm vi chỉ làm sau khi cam kết mở và chứng từ treo đã được xử lý; sau đó mọi thay đổi đi qua thủ tục mở lại.",
+          "alt": "Quy trình khóa sổ chi phí dự án theo hạng mục: kiểm tra điều kiện, đóng cam kết mở, xử lý chứng từ treo, xác nhận giá thành hạng mục, khóa phạm vi và mở lại khi có ngoại lệ.",
+          "highlight": 4,
+          "steps": [
+            {
+              "label": "Kiểm tra điều kiện",
+              "detail": "Nghiệm thu xong, hợp đồng đã quyết toán"
+            },
+            {
+              "label": "Đóng cam kết mở",
+              "detail": "Hủy phần chưa giao, giải phóng phần dư"
+            },
+            {
+              "label": "Xử lý chứng từ treo",
+              "detail": "Hóa đơn chờ, tạm ứng chưa hoàn"
+            },
+            {
+              "label": "Xác nhận giá thành",
+              "detail": "So với ngân sách, ghi chú chênh lệch"
+            },
+            {
+              "label": "Khóa phạm vi",
+              "detail": "Không ghi thêm chi phí vào hạng mục"
+            },
+            {
+              "label": "Mở lại khi ngoại lệ",
+              "detail": "Có lý do, người duyệt, ghi vết"
+            }
+          ]
+        }
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Kiểm tra điều kiện theo danh sách trên và ghi lại kết quả.",
+          "Rà soát cam kết còn mở của hạng mục; đóng hoặc giải phóng từng khoản kèm lý do.",
+          "Xử lý chứng từ treo: hóa đơn nhà cung cấp chưa đối chiếu, tạm ứng tổ đội chưa hoàn ứng, phiếu xuất kho chưa ghi nhận.",
+          "Xác nhận giá thành cuối cùng của hạng mục, so với ngân sách, ghi chú các chênh lệch lớn để làm bài học kinh nghiệm.",
+          "Khóa phạm vi chi phí: từ thời điểm này, chứng từ mới không được ghi vào hạng mục đã chốt."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Xử lý chứng từ đến muộn sau khi đã chốt"
+      },
+      {
+        "type": "p",
+        "text": "Dù chuẩn bị kỹ, vẫn luôn có chứng từ đến muộn: hóa đơn thí nghiệm, phí kiểm định, khoản bồi thường nhỏ cho hàng xóm công trường. Ví dụ giả định: hạng mục móng được chốt chi phí vào tháng 4 với giá thành 6,35 tỷ đồng. Tháng 7, hóa đơn thí nghiệm nén tĩnh cọc trị giá 42 triệu mới về. Có hai cách xử lý hợp lý:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Mở lại hạng mục móng theo thủ tục có kiểm soát, ghi khoản 42 triệu, rồi khóa lại. Phù hợp khi khoản chi trọng yếu hoặc cần giá thành hạng mục chính xác cho dữ liệu dự toán sau này.",
+          "Ghi vào một mã “chi phí phát sinh sau chốt” ở cấp dự án, có tham chiếu hạng mục gốc. Phù hợp với các khoản nhỏ, tránh mở lại nhiều lần."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Điều không nên làm là ghi khoản này vào hạng mục đang thi công gần nhất chỉ vì nó còn “mở”. Cách làm đó vừa làm sai giá thành hai hạng mục, vừa che mất thông tin rằng hạng mục móng thực tế tốn nhiều hơn. Doanh nghiệp nên quy định ngưỡng giá trị để chọn giữa hai cách và áp dụng nhất quán."
+      },
+      {
+        "type": "h2",
+        "text": "Mở lại có kiểm soát: khóa chỉ có ý nghĩa khi mở lại có quy tắc"
+      },
+      {
+        "type": "p",
+        "text": "Một cơ chế khóa mà ai cũng mở được thì không khác gì không khóa. Ngược lại, khóa cứng tuyệt đối sẽ khiến người dùng tìm đường vòng – ghi chi phí vào sai chỗ. Mục tiêu là mở lại được, nhưng có lý do, có người duyệt và có dấu vết."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "reopen-control",
+          "kind": "compare",
+          "title": "Mở lại hạng mục đã chốt: tùy tiện và có kiểm soát",
+          "caption": "Mở lại có kiểm soát giữ được giá trị của việc khóa sổ mà vẫn cho phép điều chỉnh chính đáng.",
+          "alt": "So sánh hai cách mở lại khóa sổ chi phí dự án: mở tùy tiện không lý do, không dấu vết, với mở lại có kiểm soát gồm đề nghị có lý do, người duyệt khác, ghi vết và khóa lại ngay.",
+          "left": {
+            "title": "Mở lại tùy tiện",
+            "items": [
+              "Ai có quyền nhập cũng sửa được số đã chốt",
+              "Không ghi lý do, không có dấu vết",
+              "Báo cáo lãi lỗ thay đổi âm thầm",
+              "Hạng mục mở hàng tháng không khóa lại"
+            ]
+          },
+          "right": {
+            "title": "Mở lại có kiểm soát",
+            "items": [
+              "Đề nghị có lý do và chứng từ kèm theo",
+              "Người duyệt khác người đề nghị",
+              "Ghi vết, báo cho người dùng báo cáo",
+              "Khóa lại ngay sau khi điều chỉnh"
+            ]
+          }
+        }
+      },
+      {
+        "type": "p",
+        "text": "Một quy tắc thực tế: chỉ giám đốc dự án hoặc kế toán trưởng được mở lại; người đề nghị ghi rõ chứng từ cần ghi nhận và giá trị; sau khi ghi xong, hạng mục được khóa lại trong cùng ngày; báo cáo chi phí tháng có một dòng liệt kê các lần mở lại trong kỳ. Nếu số lần mở lại nhiều, đó là tín hiệu điều kiện chốt đang được kiểm tra quá sơ sài."
+      },
+      {
+        "type": "quote",
+        "text": "Khóa sổ không nhằm ngăn sửa sai, mà nhằm buộc mọi lần sửa phải được nhìn thấy."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ chốt chi phí hạng mục như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP có chức năng quyết toán chi phí theo WBS: khi một phạm vi hạng mục đã được quyết toán, chi phí mới không thể ghi vào phạm vi đó, và phạm vi có thể được mở lại khi cần. Sổ chi phí dự án theo dõi các giai đoạn cam kết, thực tế và đã quyết toán, giúp rà soát cam kết còn mở trước khi chốt. Hợp đồng có quy trình quyết toán và thanh lý riêng; phân hệ tài chính có kỳ kế toán và khóa sổ kỳ – lớp khóa bổ sung cho việc chốt theo hạng mục."
+      },
+      {
+        "type": "p",
+        "text": "Mọi thao tác đều được kiểm tra phân quyền ở máy chủ theo vai trò, và hệ thống có nhật ký kiểm toán để tra cứu thay đổi. Quy định ai được mở lại, ngưỡng nào thì mở lại hay ghi vào mã chi phí sau chốt vẫn là quyết định của doanh nghiệp. Nếu muốn xem cách chốt chi phí hạng mục trên dữ liệu mẫu, doanh nghiệp có thể đăng ký demo hoặc tư vấn với đội ngũ ConBase."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Khóa sổ chi phí theo hạng mục khác gì khóa kỳ kế toán?",
+        "a": "Khóa kỳ kế toán ngăn sửa chứng từ của một tháng đã khóa; khóa chi phí hạng mục ngăn ghi thêm chi phí vào một phạm vi công việc đã chốt, bất kể chứng từ thuộc kỳ nào. Hai lớp khóa bổ sung cho nhau."
+      },
+      {
+        "q": "Khi nào nên chốt chi phí một hạng mục?",
+        "a": "Khi khối lượng đã nghiệm thu, các hợp đồng liên quan đã quyết toán, không còn cam kết mở, vật tư thừa đã xử lý và chi phí chung kỳ cuối đã phân bổ."
+      },
+      {
+        "q": "Hóa đơn đến sau khi đã chốt hạng mục thì ghi vào đâu?",
+        "a": "Hoặc mở lại hạng mục theo thủ tục có kiểm soát rồi khóa lại, hoặc ghi vào mã chi phí phát sinh sau chốt có tham chiếu hạng mục gốc. Không nên ghi vào hạng mục khác đang thi công."
+      },
+      {
+        "q": "Ai nên có quyền mở lại hạng mục đã chốt?",
+        "a": "Nên giới hạn ở giám đốc dự án hoặc kế toán trưởng, với lý do và chứng từ kèm theo, và người duyệt khác người đề nghị."
+      }
+    ]
+  },
+  "en": {
+    "slug": "wbs-cost-close-out",
+    "title": "Closing Project Costs by WBS Item: Lock the Books, Reopen With Control",
+    "description": "Closing project costs per WBS item stops finished-package costs changing quietly. Close conditions, late invoices and rules for controlled reopening.",
+    "category": "Cost management",
+    "author": "ConBase team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "Closing the books on project costs is usually thought about only when the project ends. But a two- or three-year project has packages such as foundations, basement or superstructure that finish very early; if you do not close project costs per work package, their cost can still be added to, mis-posted or reallocated for months afterwards, and the profit figure management has already seen no longer holds."
+      },
+      {
+        "type": "p",
+        "text": "This article covers when a package is ready to be closed, the close steps, how to handle late documents and the principles of controlled reopening. This is an internal close at WBS item level; the final account with the client and the company’s accounting periods are related but different matters."
+      },
+      {
+        "type": "h2",
+        "text": "Why close costs per package instead of waiting for project end"
+      },
+      {
+        "type": "p",
+        "text": "Closing each package brings three benefits. First, the figures for finished work are fixed, so cumulative profit reports do not change unexpectedly. Second, the package’s actual cost becomes reliable data for future estimates and cross-project comparison. Third, the lock stops “nowhere else to put it” costs being pushed into an old, finished package – a common habit when the active package is about to overrun."
+      },
+      {
+        "type": "p",
+        "text": "This is different from locking an accounting period. A period lock prevents changes to a month’s documents; a package close prevents more cost being posted to part of the work scope, whatever month the document belongs to. The two locks complement each other."
+      },
+      {
+        "type": "h2",
+        "text": "When is a package ready to be closed?"
+      },
+      {
+        "type": "p",
+        "text": "Do not close a package just because it is “physically finished”. A minimum checklist avoids constant reopening:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Quantities have been certified with the client and with the subcontractors involved.",
+          "Subcontracts, labour packages and equipment hire serving only that package are settled or their final value is agreed.",
+          "No open commitments remain: undelivered orders are cancelled or closed, and leftover commitments released.",
+          "Surplus materials have been returned to store or transferred, not left “hanging” on the package.",
+          "Site overheads for the final period have been allocated."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Steps to close a package’s costs"
+      },
+      {
+        "type": "p",
+        "text": "Once the basic conditions are met, the close should follow a fixed sequence, run by the QS or project accountant and confirmed by the project director:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "settlement-steps",
+          "kind": "flow",
+          "title": "Sequence for closing a WBS item’s costs",
+          "caption": "Lock the scope only after open commitments and pending documents are dealt with; after that, every change goes through reopening.",
+          "alt": "Process for closing project costs by WBS item: check conditions, close open commitments, clear pending documents, confirm package cost, lock the scope and reopen only for exceptions.",
+          "highlight": 4,
+          "steps": [
+            {
+              "label": "Check conditions",
+              "detail": "Quantities certified, contracts settled"
+            },
+            {
+              "label": "Close commitments",
+              "detail": "Cancel undelivered, release leftovers"
+            },
+            {
+              "label": "Clear pending items",
+              "detail": "Unmatched invoices, open advances"
+            },
+            {
+              "label": "Confirm package cost",
+              "detail": "Against budget, note variances"
+            },
+            {
+              "label": "Lock the scope",
+              "detail": "No more cost posted to the package"
+            },
+            {
+              "label": "Reopen by exception",
+              "detail": "Reason, approver, audit trail"
+            }
+          ]
+        }
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Check the conditions on the list above and record the result.",
+          "Review the package’s open commitments; close or release each one with a reason.",
+          "Clear pending items: unmatched supplier invoices, crew advances not yet accounted for, unrecorded stock issues.",
+          "Confirm the package’s final cost, compare with budget, and note major variances as lessons learned.",
+          "Lock the cost scope: from now on, new documents cannot be posted to the closed package."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Handling documents that arrive after the close"
+      },
+      {
+        "type": "p",
+        "text": "However careful you are, late documents always come: testing invoices, inspection fees, small compensation payments to neighbours. Hypothetical example: the foundation package is closed in April at a cost of VND 6.35 billion. In July, a 42 million invoice for static pile load testing arrives. There are two sensible options:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Reopen the foundation package through the controlled procedure, post the 42 million, then lock it again. Suitable when the amount is material or an accurate package cost is needed for future estimating data.",
+          "Post it to a project-level “post-close cost” code with a reference to the original package. Suitable for small items, avoiding repeated reopening."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "What you should not do is post it to the nearest active package just because it is still “open”. That misstates the cost of two packages and hides the fact that the foundations really cost more. Set a value threshold for choosing between the two options and apply it consistently."
+      },
+      {
+        "type": "h2",
+        "text": "Controlled reopening: a lock only means something if reopening has rules"
+      },
+      {
+        "type": "p",
+        "text": "A lock anyone can open is no lock at all. On the other hand, an absolute hard lock pushes users to find workarounds – posting costs in the wrong place. The goal is that packages can be reopened, but with a reason, an approver and a trail."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "reopen-control",
+          "kind": "compare",
+          "title": "Reopening a closed package: ad hoc versus controlled",
+          "caption": "Controlled reopening keeps the value of the close while still allowing legitimate adjustments.",
+          "alt": "Comparison of two ways to reopen a project cost close: ad hoc reopening with no reason or trail, versus controlled reopening with a reasoned request, a separate approver, an audit trail and an immediate re-lock.",
+          "left": {
+            "title": "Ad hoc reopening",
+            "items": [
+              "Anyone who can post can change closed figures",
+              "No reason recorded, no trail",
+              "Profit reports change silently",
+              "Packages reopened monthly and left open"
+            ]
+          },
+          "right": {
+            "title": "Controlled reopening",
+            "items": [
+              "Request with a reason and supporting document",
+              "Approver different from requester",
+              "Logged and reported to report users",
+              "Locked again right after the adjustment"
+            ]
+          }
+        }
+      },
+      {
+        "type": "p",
+        "text": "A practical rule: only the project director or chief accountant may reopen; the requester states the document to be posted and its value; once posted, the package is locked again the same day; and the monthly cost report lists reopenings in the period. Frequent reopening is a sign that close conditions are being checked too loosely."
+      },
+      {
+        "type": "quote",
+        "text": "A close is not there to stop corrections, but to make every correction visible."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports package cost close-out"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP has a WBS cost settlement function: once a WBS scope is settled, new costs cannot be posted to it, and the scope can be reopened when needed. The project cost ledger tracks committed, incurred and settled stages, which helps review open commitments before closing. Contracts have their own settlement and liquidation process, and the finance module has fiscal periods with period locking – an additional lock layer alongside package close."
+      },
+      {
+        "type": "p",
+        "text": "Every operation is permission-checked on the server by role, and the system keeps an audit log for reviewing changes. Who may reopen, and the threshold for reopening versus posting to a post-close code, remain company decisions. If you would like to see package cost close-out on sample data, you can request a demo or consultation with the ConBase team."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How is a package cost close different from an accounting period lock?",
+        "a": "A period lock prevents changes to documents in a locked month; a package close prevents more cost being posted to a closed scope of work, whatever period the document belongs to. The two locks complement each other."
+      },
+      {
+        "q": "When should a package’s costs be closed?",
+        "a": "When quantities are certified, related contracts are settled, no commitments remain open, surplus materials are dealt with and final-period overheads are allocated."
+      },
+      {
+        "q": "Where should an invoice arriving after the close be posted?",
+        "a": "Either reopen the package through the controlled procedure and lock it again, or post it to a post-close cost code referencing the original package. Do not post it to another active package."
+      },
+      {
+        "q": "Who should be allowed to reopen a closed package?",
+        "a": "Limit it to the project director or chief accountant, with a reason and supporting document, and an approver different from the requester."
+      }
+    ]
+  }
+}

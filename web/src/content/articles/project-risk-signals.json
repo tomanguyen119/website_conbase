@@ -1,0 +1,489 @@
+{
+  "key": "project-risk-signals",
+  "published": "2026-12-18",
+  "cover": "project360",
+  "modules": [
+    "project",
+    "cost",
+    "reporting"
+  ],
+  "related": [
+    "project-360-report",
+    "ai-cost-anomaly-detection",
+    "cost-overrun-causes"
+  ],
+  "vi": {
+    "slug": "tin-hieu-rui-ro-du-an-xay-dung",
+    "title": "Rủi ro dự án xây dựng: nhận diện sớm tín hiệu từ dữ liệu vận hành",
+    "description": "Rủi ro dự án xây dựng lộ ra sớm trong dữ liệu tiến độ, chi phí, mua hàng, hợp đồng. Cách đọc tín hiệu, điểm rủi ro theo quy tắc và biến cảnh báo thành hành động.",
+    "category": "Quản lý dự án",
+    "author": "Đội ngũ ConBase",
+    "body": [
+      {
+        "type": "p",
+        "text": "Rủi ro dự án xây dựng hiếm khi xuất hiện đột ngột. Trước khi một công trình vượt chi phí hay trễ mốc bàn giao, dữ liệu vận hành thường đã phát tín hiệu từ nhiều tuần trước: khối lượng xác nhận chậm dần, đơn hàng ký với giá cao hơn thường lệ, hồ sơ thanh toán bị chủ đầu tư trả lại, phiếu không phù hợp mở mãi không đóng. Vấn đề là những tín hiệu này nằm rải rác ở nhiều bộ phận và không ai được giao nhiệm vụ đọc chúng cùng nhau."
+      },
+      {
+        "type": "p",
+        "text": "Nhiều doanh nghiệp lập sổ rủi ro khi khởi động dự án rồi cất đi. Bài viết này đi theo hướng khác: dùng dữ liệu đang phát sinh hằng ngày để nhận diện sớm rủi ro, hiểu cách hoạt động – và giới hạn – của điểm rủi ro theo quy tắc, và xây dựng nhịp xem xét để tín hiệu được biến thành hành động."
+      },
+      {
+        "type": "h2",
+        "text": "Rủi ro, vấn đề và tín hiệu khác nhau thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Rủi ro là điều có thể xảy ra và gây ảnh hưởng nếu xảy ra; vấn đề là điều đã xảy ra. Tín hiệu là dữ liệu cho thấy xác suất của một rủi ro đang tăng lên. Ví dụ: “giá thép tăng” là rủi ro; “ba đơn hàng thép gần nhất đều cao hơn giá trung vị lịch sử” là tín hiệu; “hạng mục kết cấu đã vượt ngân sách” là vấn đề."
+      },
+      {
+        "type": "p",
+        "text": "Phân biệt như vậy quan trọng vì phần lớn báo cáo dự án chỉ cho thấy vấn đề – chỉ số trễ. Chỉ số sớm thì nằm trong chứng từ vận hành: đơn hàng, báo cáo khối lượng, hồ sơ thanh toán, biên bản kiểm tra chất lượng. Đọc được chúng sớm vài tuần là đủ để chuyển từ “chấp nhận thiệt hại” sang “còn lựa chọn”."
+      },
+      {
+        "type": "h2",
+        "text": "Năm nhóm tín hiệu sớm cần theo dõi"
+      },
+      {
+        "type": "p",
+        "text": "Không cần hàng trăm chỉ số. Với đa số dự án thi công, năm nhóm tín hiệu dưới đây bao phủ phần lớn rủi ro phổ biến:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "signal-groups",
+          "kind": "matrix",
+          "title": "Năm nhóm tín hiệu rủi ro sớm và nguồn dữ liệu",
+          "caption": "Mỗi tín hiệu đến từ một chứng từ vận hành đã có sẵn; điều cần làm là đọc chúng đều đặn và giao cho đúng người phản ứng.",
+          "alt": "Bảng năm nhóm tín hiệu rủi ro dự án xây dựng: tiến độ, chi phí, mua hàng – vật tư, hợp đồng – dòng tiền và hiện trường, kèm ví dụ tín hiệu, nguồn dữ liệu và người phản ứng.",
+          "corner": "Nhóm",
+          "columns": [
+            "Tín hiệu ví dụ",
+            "Nguồn dữ liệu",
+            "Người phản ứng"
+          ],
+          "rows": [
+            {
+              "label": "Tiến độ",
+              "cells": [
+                "Khối lượng xác nhận chậm",
+                "Báo cáo khối lượng",
+                "Chỉ huy trưởng"
+              ]
+            },
+            {
+              "label": "Chi phí",
+              "cells": [
+                "Chi phí đi trước tiến độ",
+                "Sổ chi phí dự án",
+                "Giám đốc dự án"
+              ]
+            },
+            {
+              "label": "Mua hàng – vật tư",
+              "cells": [
+                "Giá cao hơn lịch sử",
+                "Đơn hàng, phiếu xuất",
+                "Phòng mua hàng"
+              ]
+            },
+            {
+              "label": "Hợp đồng – dòng tiền",
+              "cells": [
+                "Hồ sơ thanh toán bị trả",
+                "Hồ sơ TT, công nợ",
+                "Kế toán dự án"
+              ]
+            },
+            {
+              "label": "Hiện trường",
+              "cells": [
+                "NCR, sự cố mở lâu",
+                "QA/QC, an toàn",
+                "Kỹ sư QA/QC"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Tiến độ"
+      },
+      {
+        "type": "p",
+        "text": "Khối lượng được xác nhận trong kỳ thấp hơn kế hoạch liên tiếp hai, ba kỳ; báo cáo khối lượng nộp muộn hoặc bị trả lại nhiều; hạng mục trên đường găng bắt đầu muộn so với baseline."
+      },
+      {
+        "type": "h3",
+        "text": "Chi phí"
+      },
+      {
+        "type": "p",
+        "text": "Cam kết của một hạng mục tiến sát ngân sách khi công việc mới làm một phần; chi phí thực tế tăng nhanh hơn tiến độ đã xác nhận; chi phí chưa được phân bổ vào hạng mục nào tích tụ dần."
+      },
+      {
+        "type": "h3",
+        "text": "Mua hàng và vật tư"
+      },
+      {
+        "type": "p",
+        "text": "Đơn giá mua cao hơn lịch sử của chính doanh nghiệp; lượng vật tư xuất dùng vượt định mức; hóa đơn có dấu hiệu trùng; nhà cung cấp chính có hồ sơ pháp lý sắp hết hạn."
+      },
+      {
+        "type": "h3",
+        "text": "Hợp đồng và dòng tiền"
+      },
+      {
+        "type": "p",
+        "text": "Hồ sơ thanh toán bị trả lại hoặc chờ xác nhận quá lâu; công nợ phải thu quá hạn tăng; giá trị phải trả cho thầu phụ tiến sát hoặc vượt giá trị hợp đồng; bảo lãnh sắp đến hạn mà chưa có kế hoạch gia hạn."
+      },
+      {
+        "type": "h3",
+        "text": "Hiện trường"
+      },
+      {
+        "type": "p",
+        "text": "Phiếu không phù hợp (NCR) mở lâu không đóng, cùng một lỗi lặp lại ở nhiều khu vực; sự cố, cận sự cố an toàn tăng; vấn đề hiện trường tồn đọng không có người xử lý."
+      },
+      {
+        "type": "h2",
+        "text": "Điểm rủi ro theo quy tắc: cách hoạt động và giới hạn"
+      },
+      {
+        "type": "p",
+        "text": "Một cách thực tế để gom các tín hiệu là điểm rủi ro theo quy tắc: mỗi yếu tố có một ngưỡng cố định, vượt ngưỡng thì cộng điểm, tổng điểm xếp hạng dự án nào cần được chú ý trước. Ví dụ giả định: một dự án có tiến độ đã xác nhận 40%, nhưng chi phí thực tế đã bằng 58% ngân sách. Với quy tắc “chi phí đi trước tiến độ quá 15 điểm phần trăm”, tín hiệu được bật."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "cost-ahead",
+          "kind": "bars",
+          "title": "Chi phí đi trước tiến độ: một tín hiệu theo quy tắc",
+          "caption": "Chi phí đã dùng 58% ngân sách trong khi tiến độ xác nhận mới 40%; chênh 18 điểm vượt ngưỡng 15 điểm nên tín hiệu được bật.",
+          "alt": "Biểu đồ cột ví dụ giả định về rủi ro dự án xây dựng: tiến độ đã xác nhận 40%, chi phí thực tế bằng 58% ngân sách, vượt mức ngưỡng 55% tương ứng tiến độ cộng 15 điểm.",
+          "note": "Ví dụ giả định",
+          "unit": "%",
+          "items": [
+            {
+              "label": "Tiến độ đã xác nhận",
+              "value": 40
+            },
+            {
+              "label": "Ngưỡng (tiến độ + 15 điểm)",
+              "value": 55,
+              "tone": "muted"
+            },
+            {
+              "label": "Chi phí thực tế / ngân sách",
+              "value": 58,
+              "tone": "accent"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Ưu điểm của cách này là minh bạch: ai cũng biết vì sao một dự án bị gắn cờ và có thể kiểm tra lại từ chứng từ gốc. Nhưng cần hiểu rõ giới hạn:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Đây không phải dự đoán xác suất; điểm cao nghĩa là nhiều ngưỡng bị vượt, không phải dự án chắc chắn sẽ lỗ.",
+          "Ngưỡng cố định không phù hợp như nhau với mọi loại công trình; một dự án có tạm ứng vật tư lớn có thể “chi phí đi trước tiến độ” một cách hợp lý.",
+          "Tín hiệu chỉ tốt bằng dữ liệu: nếu khối lượng không được báo cáo đều, tiến độ sẽ thấp giả tạo và cảnh báo sẽ sai.",
+          "Quá nhiều cảnh báo không được xử lý sẽ khiến mọi người bỏ qua tất cả."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "Một tín hiệu rủi ro chỉ có giá trị khi nó có người chịu trách nhiệm xem xét và hạn trả lời."
+      },
+      {
+        "type": "h2",
+        "text": "Từ tín hiệu đến hành động: nhịp xem xét hằng tuần"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Lọc: trước họp giao ban, giám đốc dự án xem các tín hiệu mới bật trong tuần, sắp theo mức độ.",
+          "Xác minh: kiểm tra chứng từ gốc để loại tín hiệu do dữ liệu sai hoặc nhập thiếu.",
+          "Giao việc: mỗi tín hiệu thật được giao cho một người với hạn phản hồi cụ thể.",
+          "Quyết định: người có thẩm quyền chọn biện pháp – đàm phán lại giá, bổ sung tổ đội, điều chỉnh ngân sách có lý do, hoặc chấp nhận rủi ro.",
+          "Theo dõi: tuần sau kiểm tra tín hiệu đã hết hay chưa; ghi lại bài học cho các dự án sau."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Ở cấp công ty, cùng nhịp này được áp dụng cho toàn danh mục: ban giám đốc không cần đọc chi tiết từng dự án, mà xem dự án nào có điểm rủi ro tăng và những tín hiệu nào đang lặp lại ở nhiều công trình."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ nhận diện rủi ro dự án như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP tính điểm rủi ro dự án từ 15 yếu tố theo quy tắc với ngưỡng cố định; mỗi dự án cũng có tab tổng hợp 360 gom tiến độ, chi phí, hợp đồng và hiện trường, còn bảng tổng hợp cấp công ty có góc nhìn rủi ro danh mục cho các vai trò như CEO, CFO, giám đốc dự án. Bảy quy tắc bất thường chi phí – giá cao hơn trung vị lịch sử, hóa đơn trùng, vượt ngân sách, chi phí chưa phân bổ, vật tư vượt định mức, chi phí đi trước tiến độ, phải trả vượt giá trị hợp đồng – dùng ngưỡng cố định, chưa cho doanh nghiệp tự cấu hình. Hệ thống chỉ cảnh báo; con người quyết định và hệ thống không tự sửa ngân sách. Bảo lãnh có nhắc hạn trước 30 và 7 ngày, hồ sơ pháp lý nhà cung cấp sắp hết hạn được theo dõi."
+      },
+      {
+        "type": "p",
+        "text": "Lưu ý: sổ đăng ký rủi ro (risk register) để ghi nhận, đánh giá và theo dõi biện pháp cho từng rủi ro đang nằm trong lộ trình phát triển, chưa có sẵn; điểm rủi ro hiện tại là tính toán theo quy tắc, không phải mô hình dự báo. Nếu bạn muốn xem cách các tín hiệu này hiện lên trên một dự án mẫu, có thể đăng ký buổi demo."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Những tín hiệu nào cảnh báo sớm rủi ro dự án xây dựng?",
+        "a": "Các tín hiệu phổ biến gồm khối lượng xác nhận chậm so với kế hoạch, chi phí đi trước tiến độ, giá mua cao hơn lịch sử, hồ sơ thanh toán bị trả lại và phiếu NCR mở lâu không đóng."
+      },
+      {
+        "q": "Điểm rủi ro theo quy tắc có dự đoán được dự án lỗ không?",
+        "a": "Không. Nó cho biết bao nhiêu ngưỡng đã bị vượt để ưu tiên xem xét, chứ không phải xác suất lỗ. Kết luận vẫn cần người hiểu dự án kiểm tra chứng từ gốc."
+      },
+      {
+        "q": "Sổ rủi ro và tín hiệu từ dữ liệu khác nhau thế nào?",
+        "a": "Sổ rủi ro liệt kê các rủi ro được nhận diện bằng phán đoán và biện pháp ứng phó. Tín hiệu từ dữ liệu cho biết rủi ro nào đang tăng lên trong thực tế; hai cách bổ sung cho nhau."
+      },
+      {
+        "q": "Làm sao tránh bị “ngập” cảnh báo?",
+        "a": "Chỉ theo dõi ít nhóm tín hiệu quan trọng, xác minh trước khi giao việc, và đảm bảo mỗi tín hiệu có người chịu trách nhiệm với hạn phản hồi."
+      }
+    ],
+    "readingMinutes": 6
+  },
+  "en": {
+    "slug": "early-project-risk-signals",
+    "title": "Construction project risk: spotting early signals in operational data",
+    "description": "Construction project risk shows early in schedule, cost, purchasing and contract data. Read the signals, use rule-based risk scores and turn alerts into action.",
+    "category": "Project management",
+    "author": "ConBase team",
+    "body": [
+      {
+        "type": "p",
+        "text": "Construction project risk rarely appears out of nowhere. Weeks before a project overruns its cost or misses a handover milestone, operational data has usually been sending signals: verified quantities slowing down, orders signed above usual prices, payment claims returned by the client, non-conformance reports left open. The problem is that these signals are scattered across departments, and nobody is tasked with reading them together."
+      },
+      {
+        "type": "p",
+        "text": "Many companies write a risk register at kickoff and then file it away. This article takes a different route: using the data generated every day to spot risk early, understanding how rule-based risk scores work – and where they stop – and building a review rhythm that turns signals into action."
+      },
+      {
+        "type": "h2",
+        "text": "Risks, issues and signals are different things"
+      },
+      {
+        "type": "p",
+        "text": "A risk is something that may happen and would have an impact if it did; an issue is something that has already happened. A signal is data showing that the likelihood of a risk is rising. For example: “steel prices rise” is a risk; “the last three steel orders were all above the historical median price” is a signal; “the structural work item is already over budget” is an issue."
+      },
+      {
+        "type": "p",
+        "text": "The distinction matters because most project reports only show issues – lagging indicators. Leading indicators sit in operational documents: purchase orders, quantity reports, payment claims, quality inspection records. Reading them a few weeks earlier is enough to move from “accepting the loss” to “still having options”."
+      },
+      {
+        "type": "h2",
+        "text": "Five groups of early signals to watch"
+      },
+      {
+        "type": "p",
+        "text": "You do not need hundreds of indicators. For most construction projects, the five signal groups below cover most common risks:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "signal-groups",
+          "kind": "matrix",
+          "title": "Five groups of early risk signals and their sources",
+          "caption": "Every signal comes from an operational document you already have; the job is to read them regularly and route them to the right person.",
+          "alt": "Table of five groups of construction project risk signals: schedule, cost, procurement and materials, contract and cash, and site, with an example signal, data source and responder for each.",
+          "corner": "Group",
+          "columns": [
+            "Example signal",
+            "Data source",
+            "Who responds"
+          ],
+          "rows": [
+            {
+              "label": "Schedule",
+              "cells": [
+                "Verified quantities lag",
+                "Quantity reports",
+                "Site manager"
+              ]
+            },
+            {
+              "label": "Cost",
+              "cells": [
+                "Cost ahead of progress",
+                "Project cost ledger",
+                "Project director"
+              ]
+            },
+            {
+              "label": "Procurement & materials",
+              "cells": [
+                "Price above history",
+                "POs, issue notes",
+                "Procurement team"
+              ]
+            },
+            {
+              "label": "Contract & cash",
+              "cells": [
+                "Payment claim returned",
+                "Claims, receivables",
+                "Project accountant"
+              ]
+            },
+            {
+              "label": "Site",
+              "cells": [
+                "NCRs, incidents left open",
+                "QA/QC, safety",
+                "QA/QC engineer"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Schedule"
+      },
+      {
+        "type": "p",
+        "text": "Quantities verified in the period fall below plan for two or three periods in a row; quantity reports are submitted late or returned often; critical-path items start later than the baseline."
+      },
+      {
+        "type": "h3",
+        "text": "Cost"
+      },
+      {
+        "type": "p",
+        "text": "Commitments on a work item approach its budget while only part of the work is done; actual cost grows faster than verified progress; costs not yet allocated to any work item keep accumulating."
+      },
+      {
+        "type": "h3",
+        "text": "Procurement and materials"
+      },
+      {
+        "type": "p",
+        "text": "Purchase prices exceed the company’s own history; materials issued exceed the norm; invoices look like duplicates; a key supplier’s legal documents are about to expire."
+      },
+      {
+        "type": "h3",
+        "text": "Contract and cash"
+      },
+      {
+        "type": "p",
+        "text": "Payment claims are returned or wait too long for certification; overdue receivables grow; amounts payable to a subcontractor approach or exceed the contract value; guarantees are nearing expiry without an extension plan."
+      },
+      {
+        "type": "h3",
+        "text": "Site"
+      },
+      {
+        "type": "p",
+        "text": "Non-conformance reports (NCRs) stay open, with the same defect repeating in several areas; safety incidents and near misses increase; field issues pile up without an owner."
+      },
+      {
+        "type": "h2",
+        "text": "Rule-based risk scores: how they work and their limits"
+      },
+      {
+        "type": "p",
+        "text": "A practical way to combine signals is a rule-based risk score: each factor has a fixed threshold, crossing it adds points, and the total ranks which projects need attention first. A hypothetical example: a project has 40% verified progress, but actual cost already equals 58% of the budget. Under the rule “cost ahead of progress by more than 15 percentage points”, the signal fires."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "cost-ahead",
+          "kind": "bars",
+          "title": "Cost ahead of progress: a rule-based signal",
+          "caption": "Cost has used 58% of budget while verified progress is only 40%; the 18-point gap exceeds the 15-point threshold, so the signal fires.",
+          "alt": "Hypothetical bar chart of a construction project risk signal: verified progress 40%, actual cost 58% of budget, above the 55% threshold equal to progress plus 15 points.",
+          "note": "Hypothetical example",
+          "unit": "%",
+          "items": [
+            {
+              "label": "Verified progress",
+              "value": 40
+            },
+            {
+              "label": "Threshold (progress + 15)",
+              "value": 55,
+              "tone": "muted"
+            },
+            {
+              "label": "Actual cost / budget",
+              "value": 58,
+              "tone": "accent"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "The strength of this approach is transparency: everyone knows why a project was flagged and can check it back to source documents. But its limits must be understood:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "It is not a probability forecast; a high score means many thresholds were crossed, not that the project will certainly lose money.",
+          "Fixed thresholds do not suit every project type equally; a project with large material advances can legitimately show cost ahead of progress.",
+          "Signals are only as good as the data: if quantities are not reported regularly, progress looks artificially low and alerts will be wrong.",
+          "Too many unhandled alerts lead people to ignore all of them."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "A risk signal is only worth something when someone owns the review and has a deadline to respond."
+      },
+      {
+        "type": "h2",
+        "text": "From signal to action: a weekly review rhythm"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Filter: before the weekly meeting, the project director reviews signals raised that week, sorted by severity.",
+          "Verify: check the source documents to discard signals caused by wrong or missing data.",
+          "Assign: each genuine signal is given to one person with a specific response date.",
+          "Decide: the person with authority chooses a response – renegotiate prices, add crews, revise the budget with a reason, or accept the risk.",
+          "Follow up: next week, check whether the signal has cleared, and record lessons for future projects."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "At company level the same rhythm applies to the whole portfolio: the board does not need to read every project in detail, but looks at which projects have rising risk scores and which signals are recurring across several sites."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports project risk detection"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP calculates a project risk score from 15 factors using rules with fixed thresholds; each project also has a 360 summary tab bringing together schedule, cost, contracts and site data, and the company-level summary offers a portfolio risk view for roles such as CEO, CFO and project director. Seven cost anomaly rules – price above the historical median, duplicate invoice, over budget, unallocated cost, material over norm, cost ahead of progress and payables exceeding the contract value – use fixed thresholds that companies cannot yet configure. The system only alerts; people decide, and the system never edits budgets. Guarantees have reminders 30 and 7 days before expiry, and expiring supplier legal documents are tracked."
+      },
+      {
+        "type": "p",
+        "text": "Note that a risk register for recording, assessing and tracking responses to individual risks is on the roadmap and not yet available; today’s risk score is a rule-based calculation, not a predictive model. If you would like to see how these signals appear on a sample project, you can request a demo."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Which signals give early warning of construction project risk?",
+        "a": "Common signals include verified quantities lagging the plan, cost running ahead of progress, purchase prices above history, returned payment claims and NCRs left open."
+      },
+      {
+        "q": "Can a rule-based risk score predict a loss-making project?",
+        "a": "No. It shows how many thresholds have been crossed so you can prioritise reviews, not a probability of loss. Conclusions still need someone who knows the project to check the source documents."
+      },
+      {
+        "q": "How is a risk register different from data signals?",
+        "a": "A risk register lists risks identified by judgement and the planned responses. Data signals show which risks are actually rising; the two complement each other."
+      },
+      {
+        "q": "How do we avoid alert fatigue?",
+        "a": "Track a small number of important signal groups, verify before assigning, and make sure each signal has an owner with a response date."
+      }
+    ],
+    "readingMinutes": 4
+  }
+}

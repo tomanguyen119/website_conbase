@@ -1,0 +1,556 @@
+{
+  "key": "project-kickoff-setup",
+  "published": "2026-12-18",
+  "cover": "projects",
+  "modules": [
+    "project",
+    "estimation"
+  ],
+  "related": [
+    "wbs-guide",
+    "budget-revision-control",
+    "baseline-schedule-management"
+  ],
+  "vi": {
+    "slug": "khoi-tao-du-an-xay-dung",
+    "title": "Khởi động dự án xây dựng: dữ liệu và quyết định cần có tuần đầu",
+    "description": "Khởi động dự án xây dựng đúng cách: hợp đồng, đội dự án, WBS, ngân sách gốc và các quyết định kiểm soát cần chốt trong tuần đầu trước khi phát sinh chứng từ.",
+    "category": "Quản lý dự án",
+    "author": "Đội ngũ ConBase",
+    "body": [
+      {
+        "type": "p",
+        "text": "Khởi động dự án xây dựng thường được hiểu là lễ khởi công, bàn giao mặt bằng và huy động lán trại. Nhưng có một việc khởi động khác ít được chú ý hơn: khởi tạo dữ liệu dự án. Nếu tuần đầu tiên trôi qua mà dự án chưa có cấu trúc hạng mục, chưa có ngân sách gốc và chưa rõ ai được duyệt gì, thì những đơn hàng vật tư đầu tiên sẽ được ghi vào “chi phí chung”, hợp đồng thầu phụ được ký mà không có gì để so sánh, và ba tháng sau không ai trả lời được dự án đang lãi hay lỗ."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này đưa ra danh sách dữ liệu và quyết định quản trị cần có trong tuần làm việc đầu tiên của một dự án, kèm một kế hoạch 5 ngày giả định và những lỗi hay gặp khi các bước bị làm ngược thứ tự."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao tuần đầu quyết định chất lượng dữ liệu cả dự án"
+      },
+      {
+        "type": "p",
+        "text": "Dữ liệu dự án có tính kế thừa: chứng từ hôm nay được gắn vào hạng mục và mã chi phí đã có, ngân sách hôm nay là mốc so sánh cho mọi báo cáo sau này. Khi khung dữ liệu xuất hiện muộn, có ba hậu quả quen thuộc:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Chi phí phát sinh trước khi có WBS bị dồn vào một hạng mục tạm, sau đó phải phân bổ lại bằng tay – thường không bao giờ được làm hết.",
+          "Không có ngân sách gốc đã duyệt, nên khi giá vật tư tăng, không ai chứng minh được dự án đã vượt bao nhiêu so với kế hoạch ban đầu.",
+          "Quyền truy cập được cấp tạm “cho kịp việc”, rồi trở thành vĩnh viễn."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Chi phí để sửa một khung dữ liệu sai tăng nhanh theo số chứng từ đã ghi. Vì thế đầu tư vài ngày đầu cho việc khởi tạo luôn rẻ hơn nhiều so với việc dọn dẹp vào cuối quý."
+      },
+      {
+        "type": "h2",
+        "text": "Danh sách dữ liệu cần có trước khi mở chứng từ"
+      },
+      {
+        "type": "p",
+        "text": "Thứ tự dưới đây không phải ngẫu nhiên: mỗi bước dùng kết quả của bước trước. Làm ngược thứ tự – ví dụ lập ngân sách khi chưa có WBS – sẽ phải làm lại."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "kickoff-flow",
+          "kind": "flow",
+          "title": "Trình tự khởi tạo dữ liệu một dự án mới",
+          "caption": "Ngân sách gốc là bước then chốt: trước khi có nó, mọi đơn hàng và hợp đồng thầu phụ đều không có gì để so sánh.",
+          "alt": "Sơ đồ quy trình khởi động dự án xây dựng: hợp đồng chủ đầu tư, đội dự án và phân quyền, WBS từ dự toán, ngân sách gốc, phê duyệt kích hoạt, rồi mới mở chứng từ mua hàng và thầu phụ.",
+          "steps": [
+            {
+              "label": "Hợp đồng chủ đầu tư",
+              "detail": "Giá trị, tạm ứng, giữ lại, mốc thanh toán"
+            },
+            {
+              "label": "Đội dự án & quyền",
+              "detail": "Thành viên, vai trò, người duyệt"
+            },
+            {
+              "label": "WBS & mã chi phí",
+              "detail": "Từ dự toán, theo cách thi công"
+            },
+            {
+              "label": "Ngân sách gốc",
+              "detail": "Ma trận WBS × mã chi phí, đã duyệt"
+            },
+            {
+              "label": "Phê duyệt kích hoạt",
+              "detail": "Kiểm tra đủ dữ liệu tối thiểu"
+            },
+            {
+              "label": "Mở chứng từ",
+              "detail": "Mua hàng, thầu phụ, nhật ký"
+            }
+          ],
+          "highlight": 3
+        }
+      },
+      {
+        "type": "h3",
+        "text": "1. Thông tin hợp đồng với chủ đầu tư"
+      },
+      {
+        "type": "p",
+        "text": "Giá trị hợp đồng, hình thức giá (trọn gói, đơn giá cố định, đơn giá điều chỉnh), tỷ lệ tạm ứng và cách thu hồi, tỷ lệ giữ lại, bảo lãnh, thời hạn thi công, các mốc thanh toán và điều kiện nghiệm thu. Đây là cơ sở cho kế hoạch dòng tiền và hồ sơ thanh toán sau này. Những điều khoản pháp lý cụ thể nên được bộ phận pháp chế hoặc tư vấn chuyên môn đọc lại theo quy định hiện hành."
+      },
+      {
+        "type": "h3",
+        "text": "2. Đội dự án và phân quyền"
+      },
+      {
+        "type": "p",
+        "text": "Ai là giám đốc dự án, chỉ huy trưởng, kỹ sư giám sát, thủ kho, kế toán dự án; ai lập và ai xác nhận khối lượng; ai duyệt đơn hàng đến ngưỡng nào. Mỗi người chỉ nên được cấp quyền trên đúng dự án mình tham gia."
+      },
+      {
+        "type": "h3",
+        "text": "3. WBS và mã chi phí"
+      },
+      {
+        "type": "p",
+        "text": "WBS nên được dựng từ bảng dự toán nhưng điều chỉnh theo cách công trường thực sự thi công và giao việc. Mỗi gói công việc chịu chi phí cần gắn với mã chi phí theo bản chất: vật tư, nhân công, máy, thầu phụ, chi phí chung."
+      },
+      {
+        "type": "h3",
+        "text": "4. Dự toán thi công và ngân sách gốc"
+      },
+      {
+        "type": "p",
+        "text": "Dự toán dự thầu phản ánh giá bán; ngân sách gốc phản ánh mức chi phí doanh nghiệp chấp nhận để thực hiện. Ngân sách gốc nên được lập theo ma trận hạng mục × mã chi phí, phân bổ theo tháng, được duyệt và khóa làm mốc. Mọi thay đổi sau đó đi qua phiên bản ngân sách điều chỉnh có lý do."
+      },
+      {
+        "type": "h3",
+        "text": "5. Kho, mua hàng và thầu phụ"
+      },
+      {
+        "type": "p",
+        "text": "Kho công trường có mở không hay nhận hàng thẳng vào thi công; những gói thầu phụ nào cần chọn trong tháng đầu; vật tư nào phải đặt sớm vì thời gian giao hàng dài."
+      },
+      {
+        "type": "h2",
+        "text": "Các quyết định kiểm soát phải chốt"
+      },
+      {
+        "type": "p",
+        "text": "Bên cạnh dữ liệu, giám đốc dự án và ban giám đốc cần thống nhất một số quy tắc vận hành. Những quy tắc này thường bị bỏ qua vì “để sau”, nhưng chính chúng quyết định dự án được kiểm soát hay chỉ được ghi chép:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Khi đơn hàng hoặc hợp đồng làm vượt ngân sách hạng mục: chỉ cảnh báo, hay chặn cho đến khi có điều chỉnh ngân sách được duyệt.",
+          "Ngưỡng phê duyệt mua hàng, thầu phụ và lệnh chi theo giá trị.",
+          "Ai xác nhận khối lượng thi công – người lập báo cáo không được tự xác nhận.",
+          "Kỳ báo cáo: chốt tiến độ và chi phí hằng tuần hay hằng tháng, vào ngày nào.",
+          "Quy ước đặt tên và mã cho hạng mục, tài liệu, ảnh hiện trường."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "Một dự án chưa có ngân sách gốc đã duyệt thì chưa nên được phép ký đơn hàng đầu tiên."
+      },
+      {
+        "type": "h2",
+        "text": "Ví dụ giả định: kế hoạch khởi tạo trong 5 ngày"
+      },
+      {
+        "type": "p",
+        "text": "Giả sử doanh nghiệp vừa trúng thầu một nhà xưởng hai tầng, thời gian thi công 10 tháng. Đội dự án có thể chia việc khởi tạo như sau, song song với công tác chuẩn bị mặt bằng:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "five-days",
+          "kind": "matrix",
+          "title": "Kế hoạch khởi tạo 5 ngày làm việc (giả định)",
+          "caption": "Mỗi ngày có một đầu ra cụ thể và một người chịu trách nhiệm; đến cuối tuần dự án có thể được trình kích hoạt.",
+          "alt": "Bảng kế hoạch giả định khởi động dự án xây dựng trong 5 ngày: việc chính, đầu ra và người chịu trách nhiệm cho từng ngày, từ hợp đồng chủ đầu tư đến trình kích hoạt dự án.",
+          "corner": "Ngày",
+          "columns": [
+            "Việc chính",
+            "Đầu ra",
+            "Phụ trách"
+          ],
+          "rows": [
+            {
+              "label": "Ngày 1",
+              "cells": [
+                "Đọc và nhập hợp đồng",
+                "Thông tin HĐ chủ đầu tư",
+                "Phòng hợp đồng"
+              ]
+            },
+            {
+              "label": "Ngày 2",
+              "cells": [
+                "Lập đội dự án",
+                "Thành viên, vai trò",
+                "Giám đốc dự án"
+              ]
+            },
+            {
+              "label": "Ngày 3",
+              "cells": [
+                "Dựng WBS từ dự toán",
+                "WBS, gắn mã chi phí",
+                "Dự toán + chỉ huy trưởng"
+              ]
+            },
+            {
+              "label": "Ngày 4",
+              "cells": [
+                "Lập ngân sách gốc",
+                "Ngân sách theo tháng",
+                "Dự toán + kế toán"
+              ]
+            },
+            {
+              "label": "Ngày 5",
+              "cells": [
+                "Rà soát, trình duyệt",
+                "Hồ sơ kích hoạt",
+                "Giám đốc dự án"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Kế hoạch này chỉ khả thi khi dự toán dự thầu đã ở dạng có cấu trúc, gắn được hạng mục, và khi doanh nghiệp đã có sẵn mẫu WBS, bộ mã chi phí dùng chung. Nếu mỗi dự án phải tự nghĩ lại cấu trúc từ đầu, tuần đầu sẽ kéo dài thành tháng đầu."
+      },
+      {
+        "type": "h2",
+        "text": "Cổng kích hoạt: chỉ mở chứng từ khi đủ dữ liệu tối thiểu"
+      },
+      {
+        "type": "p",
+        "text": "Một cách làm hiệu quả là đặt dự án ở trạng thái “đang khởi tạo” cho đến khi đáp ứng bộ dữ liệu tối thiểu, sau đó trình phê duyệt kích hoạt. Người duyệt – thường là giám đốc dự án hoặc phó tổng phụ trách – kiểm tra: hợp đồng đã nhập, đội dự án đã có người, WBS đã gắn mã chi phí, ngân sách gốc đã duyệt. Chỉ sau khi kích hoạt, công trường mới được tạo phiếu yêu cầu vật tư và phòng mua hàng mới được phát hành đơn hàng."
+      },
+      {
+        "type": "p",
+        "text": "Cổng kích hoạt không nhằm làm chậm công trường. Với những việc thật sự gấp trong tuần đầu – thuê máy đào, dựng lán trại – nên có một hạng mục “huy động” trong WBS mẫu và một ngân sách huy động được duyệt nhanh, thay vì cho phép chi ngoài hệ thống."
+      },
+      {
+        "type": "h2",
+        "text": "Lỗi thường gặp khi khởi động dự án"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Dùng nguyên dự toán dự thầu làm ngân sách thi công, không qua bước rà soát giá vốn thực tế.",
+          "Tạo WBS quá chi tiết ngay từ đầu, công trường không báo cáo nổi, sau đó bỏ dở.",
+          "Cấp cho cả đội dự án quyền xem giá vốn và lợi nhuận.",
+          "Nhập hợp đồng chủ đầu tư thiếu điều khoản tạm ứng, giữ lại, khiến dự báo dòng tiền sai ngay từ tháng đầu.",
+          "Để kế toán tự tạo mã chi phí mới cho từng dự án, phá vỡ khả năng so sánh giữa các công trình."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ khởi tạo dự án như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trong ConBase Construction ERP, dự án được tạo với thông tin chủ đầu tư và hợp đồng chủ đầu tư, danh sách thành viên và vai trò theo dự án, và trạng thái dự án có bước trình phê duyệt kích hoạt qua luồng duyệt. WBS có thể dựng từ cấu trúc dự toán, từ mẫu WBS hoặc nhập từ Excel; dòng dự toán gắn được với WBS và mã chi phí, và bộ mã chi phí mặc định 11 nhóm có thể nạp khi cần. Dự toán đi qua quy trình nháp – kiểm tra – duyệt – khóa, người lập không tự duyệt được. Ngân sách có phiên bản gốc và điều chỉnh theo ma trận WBS × mã chi phí, phân bổ theo tháng; quy tắc vượt ngân sách có thể đặt ở mức cảnh báo hoặc chặn (mặc định tắt). Tài liệu dự án được lưu theo phiên bản."
+      },
+      {
+        "type": "p",
+        "text": "ConBase không có sẵn định mức, đơn giá nhà nước; doanh nghiệp cần tự nhập từ nguồn chính thức. Hệ thống cũng chưa có trình lập lịch Gantt nội bộ đầy đủ; ngày kế hoạch được quản lý trên WBS. Nếu bạn muốn xây dựng mẫu khởi tạo dự án cho doanh nghiệp mình, có thể đăng ký buổi demo hoặc tư vấn."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Khởi động dự án xây dựng cần chuẩn bị những dữ liệu gì?",
+        "a": "Tối thiểu gồm thông tin hợp đồng chủ đầu tư, đội dự án và phân quyền, WBS gắn mã chi phí và ngân sách gốc đã duyệt. Sau đó mới nên mở chứng từ mua hàng và thầu phụ."
+      },
+      {
+        "q": "Có nên dùng dự toán dự thầu làm ngân sách thi công?",
+        "a": "Không nên dùng nguyên vẹn. Dự toán dự thầu phản ánh giá bán, còn ngân sách thi công cần được rà soát theo giá vốn và biện pháp thi công thực tế trước khi duyệt."
+      },
+      {
+        "q": "Việc gấp trong tuần đầu thì làm sao khi dự án chưa kích hoạt?",
+        "a": "Nên có hạng mục huy động trong WBS mẫu với ngân sách nhỏ được duyệt nhanh, để các khoản như thuê máy, dựng lán trại vẫn được ghi đúng nơi."
+      },
+      {
+        "q": "Ai nên phê duyệt kích hoạt dự án?",
+        "a": "Thường là giám đốc dự án hoặc lãnh đạo phụ trách khối thi công, người kiểm tra đủ hợp đồng, đội dự án, WBS và ngân sách gốc trước khi cho phép phát sinh chứng từ."
+      }
+    ],
+    "readingMinutes": 7
+  },
+  "en": {
+    "slug": "construction-project-kickoff-setup",
+    "title": "Construction project kickoff: the data and decisions for week one",
+    "description": "Set up a construction project kickoff properly: client contract, team, WBS, original budget and control decisions to settle in week one, before any transaction.",
+    "category": "Project management",
+    "author": "ConBase team",
+    "body": [
+      {
+        "type": "p",
+        "text": "A construction project kickoff usually means the groundbreaking, site handover and mobilising the site camp. But there is another kickoff that gets far less attention: setting up the project’s data. If the first week passes without a work breakdown, an original budget or clarity on who approves what, the first material orders get booked to “general costs”, subcontracts are signed with nothing to compare against, and three months later nobody can say whether the project is making or losing money."
+      },
+      {
+        "type": "p",
+        "text": "This article lists the data and management decisions a project needs in its first working week, with a hypothetical 5-day plan and the mistakes that happen when the steps are done in the wrong order."
+      },
+      {
+        "type": "h2",
+        "text": "Why week one decides data quality for the whole project"
+      },
+      {
+        "type": "p",
+        "text": "Project data is cumulative: today’s documents are attached to the work items and cost codes that already exist, and today’s budget is the reference for every later report. When the data framework arrives late, three familiar things happen:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Costs incurred before the WBS exists are dumped into a temporary item and must later be reallocated by hand – a job that is rarely finished.",
+          "Without an approved original budget, nobody can prove how far the project has drifted from the initial plan when material prices rise.",
+          "Access granted “temporarily to keep things moving” becomes permanent."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "The cost of fixing a wrong framework grows quickly with the number of documents already posted. A few days invested at the start are always far cheaper than a clean-up at quarter end."
+      },
+      {
+        "type": "h2",
+        "text": "The data you need before opening transactions"
+      },
+      {
+        "type": "p",
+        "text": "The order below is not arbitrary: each step uses the result of the previous one. Doing it in reverse – for example budgeting before the WBS exists – means doing it twice."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "kickoff-flow",
+          "kind": "flow",
+          "title": "The order of setting up a new project",
+          "caption": "The original budget is the pivotal step: until it exists, every order and subcontract has nothing to be compared against.",
+          "alt": "Process diagram of construction project kickoff setup: client contract, project team and permissions, WBS from the estimate, original budget, activation approval, and only then purchasing and subcontract documents.",
+          "steps": [
+            {
+              "label": "Client contract",
+              "detail": "Value, advance, retention, payment milestones"
+            },
+            {
+              "label": "Team & permissions",
+              "detail": "Members, roles, approvers"
+            },
+            {
+              "label": "WBS & cost codes",
+              "detail": "From the estimate, shaped by how you build"
+            },
+            {
+              "label": "Original budget",
+              "detail": "WBS × cost code matrix, approved"
+            },
+            {
+              "label": "Activation approval",
+              "detail": "Minimum data set checked"
+            },
+            {
+              "label": "Open transactions",
+              "detail": "Purchasing, subcontracts, site diary"
+            }
+          ],
+          "highlight": 3
+        }
+      },
+      {
+        "type": "h3",
+        "text": "1. Client contract information"
+      },
+      {
+        "type": "p",
+        "text": "Contract value, pricing type (lump sum, fixed unit rates, adjustable unit rates), advance payment and how it is recovered, retention rate, guarantees, construction period, payment milestones and acceptance conditions. This is the basis for the cash flow plan and later payment claims. Specific legal terms should be reviewed by the legal team or professional advisers against current regulations."
+      },
+      {
+        "type": "h3",
+        "text": "2. Project team and permissions"
+      },
+      {
+        "type": "p",
+        "text": "Who is the project director, site manager, supervising engineer, storekeeper and project accountant; who reports and who verifies quantities; who approves orders up to which value. Each person should only receive access to the projects they actually work on."
+      },
+      {
+        "type": "h3",
+        "text": "3. WBS and cost codes"
+      },
+      {
+        "type": "p",
+        "text": "Build the WBS from the estimate, but adjust it to how the site will actually build and assign work. Each cost-bearing work package should be linked to cost codes by nature: materials, labour, equipment, subcontract, overheads."
+      },
+      {
+        "type": "h3",
+        "text": "4. Construction estimate and original budget"
+      },
+      {
+        "type": "p",
+        "text": "The tender estimate reflects the selling price; the original budget reflects the cost the company accepts to deliver. Prepare the original budget as a work item × cost code matrix, phase it by month, approve it and lock it as the baseline. Every later change goes through a revised budget version with a reason."
+      },
+      {
+        "type": "h3",
+        "text": "5. Stores, procurement and subcontracts"
+      },
+      {
+        "type": "p",
+        "text": "Will there be a site store or will deliveries go straight into the works; which subcontract packages must be awarded in the first month; which materials must be ordered early because of long lead times."
+      },
+      {
+        "type": "h2",
+        "text": "Control decisions to settle"
+      },
+      {
+        "type": "p",
+        "text": "Beyond data, the project director and the board need to agree a few operating rules. They are often postponed, yet they decide whether the project is controlled or merely recorded:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "When an order or contract pushes a work item over budget: warn only, or block until a revised budget is approved.",
+          "Approval thresholds for purchases, subcontracts and payment orders by value.",
+          "Who verifies site quantities – the person who reports may not verify their own entry.",
+          "Reporting rhythm: whether progress and cost are closed weekly or monthly, and on which day.",
+          "Naming and coding conventions for work items, documents and site photos."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "A project without an approved original budget should not be allowed to sign its first purchase order."
+      },
+      {
+        "type": "h2",
+        "text": "Hypothetical example: a 5-day setup plan"
+      },
+      {
+        "type": "p",
+        "text": "Suppose a company has just won a two-storey factory with a 10-month construction period. The project team could split the setup work like this, in parallel with site preparation:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "five-days",
+          "kind": "matrix",
+          "title": "A 5-working-day kickoff plan (hypothetical)",
+          "caption": "Each day has a concrete output and one owner; by the end of the week the project can be submitted for activation.",
+          "alt": "Hypothetical construction project kickoff plan over 5 days: main task, output and owner for each day, from the client contract to submitting the project for activation.",
+          "corner": "Day",
+          "columns": [
+            "Main task",
+            "Output",
+            "Owner"
+          ],
+          "rows": [
+            {
+              "label": "Day 1",
+              "cells": [
+                "Read and enter contract",
+                "Client contract data",
+                "Contracts team"
+              ]
+            },
+            {
+              "label": "Day 2",
+              "cells": [
+                "Form project team",
+                "Members and roles",
+                "Project director"
+              ]
+            },
+            {
+              "label": "Day 3",
+              "cells": [
+                "Build WBS from estimate",
+                "WBS with cost codes",
+                "Estimator + site manager"
+              ]
+            },
+            {
+              "label": "Day 4",
+              "cells": [
+                "Prepare original budget",
+                "Monthly phased budget",
+                "Estimator + accountant"
+              ]
+            },
+            {
+              "label": "Day 5",
+              "cells": [
+                "Review and submit",
+                "Activation package",
+                "Project director"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "This plan only works if the tender estimate is already structured by work item, and if the company already has a WBS template and a shared set of cost codes. If every project has to reinvent its structure, the first week turns into the first month."
+      },
+      {
+        "type": "h2",
+        "text": "An activation gate: open transactions only with minimum data"
+      },
+      {
+        "type": "p",
+        "text": "An effective practice is to keep the project in a “setting up” status until it meets a minimum data set, then submit it for activation approval. The approver – usually the project director or the deputy general director in charge – checks that the contract is entered, the team is staffed, the WBS carries cost codes and the original budget is approved. Only after activation can the site raise material requests and procurement issue purchase orders."
+      },
+      {
+        "type": "p",
+        "text": "The activation gate is not meant to slow the site down. For genuinely urgent first-week work – hiring an excavator, building the site camp – include a “mobilisation” item in the WBS template with a mobilisation budget that can be approved quickly, instead of allowing spending outside the system."
+      },
+      {
+        "type": "h2",
+        "text": "Common kickoff mistakes"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Using the tender estimate unchanged as the construction budget, without reviewing real cost prices.",
+          "Building an overly detailed WBS on day one that the site cannot report against, then abandoning it.",
+          "Giving the whole project team visibility of cost prices and margin.",
+          "Entering the client contract without advance and retention terms, so the cash flow forecast is wrong from the first month.",
+          "Letting accountants create new cost codes for each project, destroying comparability between projects."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports project setup"
+      },
+      {
+        "type": "p",
+        "text": "In ConBase Construction ERP, a project is created with client details and the client contract, a project member list with roles, and a project status that includes submitting for activation approval through the workflow engine. The WBS can be built from the estimate structure, from a WBS template or imported from Excel; estimate lines can be linked to WBS items and cost codes, and a default 11-group cost code set can be loaded on demand. Estimates go through draft – review – approved – locked, and the submitter cannot approve their own estimate. Budgets have original and revised versions as a WBS × cost code matrix with monthly phasing; the over-budget rule can be set to warn or block (off by default). Project documents are stored with versions."
+      },
+      {
+        "type": "p",
+        "text": "ConBase does not ship government norms or prices; companies import them from official sources. The system also does not yet have a full internal Gantt scheduler; planned dates are managed on the WBS. If you want to build a project setup template for your company, you can request a demo or consultation."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What data does a construction project kickoff need?",
+        "a": "At minimum: client contract details, the project team and permissions, a WBS linked to cost codes and an approved original budget. Purchasing and subcontract documents should only start after that."
+      },
+      {
+        "q": "Can the tender estimate be used as the construction budget?",
+        "a": "Not unchanged. The tender estimate reflects the selling price, while the construction budget should be reviewed against real cost prices and construction methods before approval."
+      },
+      {
+        "q": "How do we handle urgent first-week costs before activation?",
+        "a": "Include a mobilisation item in the WBS template with a small budget that can be approved quickly, so costs such as equipment hire and site camp are still recorded in the right place."
+      },
+      {
+        "q": "Who should approve project activation?",
+        "a": "Usually the project director or the executive in charge of construction, who checks that the contract, team, WBS and original budget are in place before transactions are allowed."
+      }
+    ],
+    "readingMinutes": 5
+  }
+}
