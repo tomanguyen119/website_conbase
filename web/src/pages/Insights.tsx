@@ -1,10 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
 import { CalendarDays, Clock, UserRound } from 'lucide-react';
 import { articleKeys, type ArticleKey, type PageDef } from '../i18n/routes';
 import { formatDate, useLocale } from '../i18n/context';
 import { trailFor } from '../seo/head';
-import { shotSize, shotSrc, shotSrcSet } from '../content/shots';
 import type { ArticleBlock } from '../content/types';
 import { useArticleBody } from '../content/articles';
 import figureSizes from '../content/article-figures.json';
@@ -14,7 +12,7 @@ import { Breadcrumbs } from '../components/Breadcrumbs';
 import { PageHero } from '../components/PageHero';
 import { ShotFrame } from '../components/Shot';
 import { CtaBand } from '../components/CtaBand';
-import { SolutionCard } from './Solutions';
+import { ArticleCard, SolutionCard } from '../components/cards';
 import { LinkButton } from '../components/ui';
 import type { SolutionKey } from '../i18n/routes';
 
@@ -32,23 +30,6 @@ function ArticleCta({ module, articleKey }: { module: SolutionKey; articleKey: s
         <LinkButton to={path('quote')} variant="white" event="click_quote">{t.quote}</LinkButton>
       </div>
     </aside>
-  );
-}
-
-export function ArticleCard({ k }: { k: ArticleKey }) {
-  const { c, locale, path } = useLocale();
-  const a = c.articles[k];
-  const { width, height } = shotSize(a.cover);
-  return (
-    <Link to={path(`article:${k}`)} className="group flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-card ring-1 ring-slate-200 transition hover:ring-brand/40">
-      <img src={shotSrc(a.cover, true)} srcSet={shotSrcSet(a.cover)} sizes="(min-width: 768px) 400px, 100vw" width={width} height={height} alt="" loading="lazy" decoding="async" className="aspect-[16/9] w-full object-cover object-left-top" />
-      <div className="flex flex-1 flex-col p-6">
-        <span className="text-xs font-semibold uppercase tracking-wider text-accent-700">{a.category}</span>
-        <h3 className="mt-2 font-display text-lg font-bold leading-snug text-ink group-hover:text-brand">{a.title}</h3>
-        <p className="mt-2 line-clamp-3 flex-1 text-[14.5px] leading-relaxed text-ink-muted">{a.description}</p>
-        <p className="mt-4 text-[13px] text-ink-soft">{formatDate(a.published, locale)} · {a.readingMinutes} {c.ui.article.minutes}</p>
-      </div>
-    </Link>
   );
 }
 

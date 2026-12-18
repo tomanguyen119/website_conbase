@@ -107,6 +107,7 @@ Khi có biểu tượng AI chính thức hoặc bản vector, đặt file vào t
 | AI Agent (13 agent, mức tự chủ, nhà cung cấp AI) | `web/src/content/{vi,en}/agents.ts` (thẻ agent) + `agentDetails.ts` (trang riêng từng agent: dữ liệu được đọc, kết quả, ví dụ, phân hệ liên quan); đường dẫn trong `i18n/routes.ts` (`agentSlugs`) – đối chiếu mẫu agent và `AiModels.cs` trong ERP; chỉ ghi nhà cung cấp mà AI Gateway hỗ trợ (Gemini qua API tương thích OpenAI, cần chạy thử) |
 | Bài viết (Trung tâm kiến thức) | `web/src/content/articles/<key>.json` – xem §6 |
 | Chính sách bảo mật | `web/src/content/{vi,en}/legal.ts`; khi đổi nội dung, tăng `consentVersion` trong `web/src/config/site.ts` |
+| Trang mới / nội dung mới cho một trang | Nội dung chữ được tách theo trang lúc build. Trang mới cần: loader trong `web/src/pages/registry.ts`, và (nếu dùng chữ ngoài phần chung) nhóm nội dung trong `pageSections` của `web/src/content/index.ts`. Thiếu khai báo thì `npm run build` báo lỗi và chỉ ra trang – xem `WEBSITE_ARCHITECTURE.md` §1 "Tải theo trang" |
 | Ảnh sản phẩm | chạy lại `npm run screenshots` (xem script) – chỉ chụp từ ConBase thật. Ảnh Quản lý công việc (`images/product/work/`) cần dữ liệu demo: `ERP_PASS=… node scripts/demo-data/seed-work-demo.mjs`, rồi `backdate-work-demo.sql` **chỉ trên CSDL demo** |
 
 ## 6. Bài viết – Trung tâm kiến thức

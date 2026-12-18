@@ -7,16 +7,11 @@ import { PageHero } from '../components/PageHero';
 import { CtaBand } from '../components/CtaBand';
 import { Gallery } from '../components/Shot';
 import { LinkButton, Section, SectionHead } from '../components/ui';
-import { agentCard, type AgentIcon, type AgentLevel } from '../content/vi/agents';
+import { agentCard } from '../content/agentCard';
+import type { AgentLevel } from '../content/vi/agents';
 import { SolutionIcon } from '../components/icons';
-import { BrandGlyph } from '../components/brandGlyphs';
+import { agentIcons } from '../components/agentIcons';
 
-type GlyphIcon = (p: { className?: string; 'aria-hidden'?: boolean | 'true' | 'false' }) => JSX.Element;
-const glyph = (n: AgentIcon): GlyphIcon => function AgentGlyph({ className }) { return <BrandGlyph name={n} className={className} />; };
-export const agentIcons: Record<AgentIcon, GlyphIcon> = {
-  intel: glyph('intel'), profit: glyph('profit'), field: glyph('field'), bim: glyph('bim'), benchmark: glyph('benchmark'), carbon: glyph('carbon'), tender: glyph('tender'),
-  contract: glyph('contract'), material: glyph('material'), budget: glyph('budget'), purchase: glyph('purchase'), supplier: glyph('supplier'), cash: glyph('cash'),
-};
 const levelOrder: AgentLevel[] = ['observe', 'recommend', 'propose', 'execute'];
 const levelCls: Record<AgentLevel, string> = {
   observe: 'bg-slate-100 text-slate-700 ring-slate-500/20',

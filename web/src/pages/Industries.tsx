@@ -7,7 +7,7 @@ import { LinkButton, Section, SectionHead } from '../components/ui';
 import { ShotFrame, useLightbox } from '../components/Shot';
 import { PageHero } from '../components/PageHero';
 import { CtaBand } from '../components/CtaBand';
-import { SolutionCard } from './Solutions';
+import { SolutionCard } from '../components/cards';
 
 export function IndustriesIndex({ page }: { page: PageDef }) {
   const { c, locale, path } = useLocale();

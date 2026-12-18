@@ -28,8 +28,6 @@ export interface AgentsContent {
   detailLabels: AgentDetailLabels; details: Record<AgentCode, AgentDetail>;
 }
 
-/** Looks up an agent card by its code in a locale's agents content. */
-export const agentCard = (c: { agents: AgentsContent }, code: AgentCode): AgentCard => c.agents.groups.flatMap(g => g.agents).find(a => a.code === code)!;
 
 export const agents: AgentsContent = {
   metaTitle: 'AI Agent trong ConBase – 13 agent cho dự án, mua hàng, tài chính, đấu thầu | ConBase',

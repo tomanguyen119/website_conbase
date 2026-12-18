@@ -17,3 +17,7 @@ declare module 'virtual:article-meta-en' {
   const list: unknown[];
   export default list;
 }
+declare module 'virtual:content/*' {
+  const part: Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
+  export default part;
+}

@@ -29,12 +29,29 @@ Hoàn toàn tách biệt với ứng dụng ConBase ERP: repo riêng, cơ sở d
 |---|---|
 | Framework | React 18 + TypeScript (strict) + Tailwind CSS 3, Vite 6 |
 | Router | react-router-dom 7, URL không có dấu `/` cuối |
-| Tốc độ | CSS nhúng thẳng vào HTML (một file CSS duy nhất, không bị JS tải lại). Script hydrate gắn `fetchpriority="low"` để font và ảnh đầu trang được tải trước. Không preload font: đo trên Chrome thấy preload làm lần vẽ đầu chậm thêm khoảng 200 ms |
+| Tốc độ | CSS nhúng thẳng vào HTML (một file CSS). Nội dung chữ và mã được **tách theo trang** (xem "Tải theo trang" bên dưới). React chỉ hydrate sau khi trang đã vẽ xong và đã `load`, hoặc ngay khi người dùng tương tác. Không preload font: đo trên Chrome thấy preload làm lần vẽ đầu chậm thêm khoảng 200 ms |
 | Render | **Prerender toàn bộ** (SSR lúc build): `vite build --ssr src/entry-server.tsx` → `scripts/prerender.mjs` sinh `dist/<path>/index.html` cho 325 trang, sau đó React hydrate (`hydrateRoot`). Trình thu thập dữ liệu nhận HTML đầy đủ, không cần chạy JS |
 | Font | Inter 4.001 + Manrope 4.505 (variable, tự host, `font-display: swap`). Mỗi họ font là 1 file rút gọn, chứa đủ ký tự tiếng Anh và tiếng Việt (`src/assets/fonts`, tổng 86 KB; trước đây 6 file, 196 KB). `@fontsource-variable` chỉ còn dùng trong script dựng ảnh OG và PDF |
 | Icon | lucide-react (tree-shaken) |
 | Ảnh | WebP, ảnh chụp thật từ ConBase, 1600px + 800px (`srcset`), `width/height` cố định (CLS = 0), `loading="lazy"` trừ ảnh hero |
 | CSS | Một file ~33 KB (7 KB gzip) được **nhúng inline** vào HTML khi prerender → không có request chặn hiển thị |
+
+### Tải theo trang (nội dung, mã, hydrate)
+
+- **Nội dung chữ**: `src/content/<vi|en>/index.ts` vẫn là nguồn duy nhất.
+  - Khi build, plugin `contentSplit` trong `vite.config.ts` chia nội dung theo các hàm của `src/content/split.ts`.
+  - Phần `core` gồm nhãn giao diện, mã ảnh, các trang chung, và tóm tắt giải pháp, ngành, AI Agent dùng cho menu và thẻ.
+  - Có 8 nhóm (section): `solutions`, `industries`, `agents`, `pricing`, `compare`, `resources`, `tech`, `legal`. Mỗi nhóm thành một chunk `content-<l>-<nhóm>`.
+  - Bản đồ trang → nhóm nằm ở `pageSections` trong `src/content/index.ts`.
+- **Mã trang**: `src/pages/registry.ts` nạp lười từng trang. Các thành phần dùng chung (thẻ, ảnh, hero, CTA) nằm trong chunk `shared`, icon nằm trong chunk `icons`.
+- **Hydrate**: `prerender.mjs` thay script entry bằng `assets/boot-<hash>.js`.
+  - Thuộc tính `data-hydrate` liệt kê main và các chunk của trang, lấy từ manifest của Vite. Manifest bị xóa khỏi `dist` sau khi dùng.
+  - Script boot chờ `load` và lần vẽ nội dung đầu tiên (hoặc lần tương tác đầu tiên), thêm `modulepreload`, rồi import main.
+  - `main.tsx` nạp nội dung và mã của trang trước khi gọi `hydrateRoot`, rồi đặt `performance.mark('conbase:hydrated')`.
+  - Sau đó, khi trình duyệt rảnh, các nhóm nội dung còn lại được tải ngầm.
+- **Kiểm tra lúc build**: mỗi trang được render với toàn bộ nội dung và với `core` + các nhóm của trang. Nếu hai bản khác nhau, build báo lỗi, tức là trang đang dùng chữ của một nhóm chưa khai báo.
+  - Thêm trang mới: khai báo nhóm trong `pageSections` (nếu trang cần) và loader trong `src/pages/registry.ts`.
+  - Thêm trường mới vào phần tóm tắt dùng cho menu: sửa `src/content/split.ts`.
 
 ### Cấu trúc thư mục
 

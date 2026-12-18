@@ -13,7 +13,7 @@ Bằng chứng: `docs/test-evidence/e2e-results.json`, `docs/test-evidence/light
 | Lead API – tích hợp trên SQL Server thật | xUnit + WebApplicationFactory (`dotnet test`) | **PASS 56/56** |
 | End-to-end website + API + CSDL | `node e2e/run-all.mjs` (Playwright, Chromium) | **PASS 451/451** (tại máy và trên GitHub Actions run 50328936630) |
 | Trợ năng | axe-core 4.10 (WCAG 2.0/2.1 A + AA), 29 trang | PASS – 0 vi phạm serious/critical |
-| Hiệu năng / SEO / Best practices | Lighthouse 12, mobile, throttling mô phỏng | Performance 88–95, Accessibility 100, Best Practices 100, SEO 100 |
+| Hiệu năng / SEO / Best practices | Lighthouse 12, mobile, throttling mô phỏng | Performance 99 (6 trang đo, LCP 1,7–2,1 s), Accessibility 100, Best Practices 100, SEO 100 |
 | Trình duyệt Chrome | Chromium (Playwright) | PASS (toàn bộ bộ E2E 451/451 + `BROWSER=chromium e2e/smoke-browsers.mjs` 48/48) |
 | Trình duyệt Edge | — | **NOT TESTED** – Edge không có trong môi trường; Edge dùng cùng engine Chromium nhưng chưa chạy thật |
 | Trình duyệt Safari | `e2e/smoke-browsers.mjs` (WebKit) trong GitHub Actions | **PASS (WebKit, GitHub Actions run 50328936630)** – 20 trang × 2 khổ màn hình, menu di động, kiểm tra form, công cụ gợi ý gói, bảng so sánh. WebKit là engine của Safari, nhưng chưa chạy trên Safari thật/iPhone thật |
@@ -68,7 +68,7 @@ Chạy trên bản build production (`scripts/serve.mjs` – clean URL, header b
 | security | 9 | Chuyển hướng dấu `/` cuối không bao giờ trỏ sang site khác (`/%2F%2Fevil.example/`, `/%5Cevil.example/`); URL mã hóa sai → 400 và server vẫn chạy; Danh sách lead không đăng nhập → 401; `/admin` noindex; header CSP/XFO/nosniff/Referrer-Policy; không có chuỗi kết nối / mật khẩu trong 374 file build; API từ chối payload thiếu; từ chối POST dạng form; thao tác quản trị không phiên/CSRF → 403 | PASS |
 | responsive | 9 | 360, 390, 768, 1024, 1440, 1920 px × 19 trang (thêm AI Agent, trang riêng Agent đấu thầu, Tài sản & thiết bị, Kế toán, Mô hình BIM): không tràn ngang; menu di động điều hướng được; thanh CTA cố định trên di động hiển thị | PASS |
 | a11y | 40 | axe WCAG 2.1 AA trên 38 trang VI/EN (thêm AI Agent VI/EN, 2 trang agent riêng, Tài sản & thiết bị VI/EN, Kế toán, Phê duyệt, BIM, Chất lượng & An toàn, Cổng đối tác, Carbon VI/EN, Quản lý thầu phụ, Hồ sơ & Bản vẽ): 0 vi phạm serious/critical; phím Tab đầu tiên vào "Bỏ qua, tới nội dung chính"; lightbox ảnh mở và đóng bằng Escape | PASS |
-| performance | 3 | Đo LCP/FCP/CLS trong trình duyệt với mạng ~1,6 Mbps + CPU chậm 4×: trang chủ LCP 384 ms (FCP 256 ms, ~342 KB), giải pháp 344 ms, bài viết `erp-xay-dung-la-gi` 976 ms (dưới ngưỡng 2,5 s); CLS = 0 | PASS |
+| performance | 3 | Đo LCP/FCP/CLS trong trình duyệt với mạng ~1,6 Mbps + CPU chậm 4×: trang chủ LCP 340 ms (FCP 340 ms, ~346 KB), giải pháp 312 ms, bài viết `erp-xay-dung-la-gi` 832 ms (dưới ngưỡng 2,5 s); CLS = 0 | PASS |
 | seo | 2 | robots.txt chặn /admin, /api, trang cảm ơn và trỏ sitemap; sitemap 274 URL kèm hreflang | PASS |
 | pricing | 7 | Menu “Bảng giá” → `/vi/bang-gia` có 4 gói; không có giá cố định trên trang; bảng so sánh 10 tiêu chí + cấp phép vĩnh viễn + cấu trúc chi phí; CTA gói Enterprise mở form Nhận báo giá với “Gói quan tâm” = Enterprise; gửi báo giá → trang cảm ơn riêng; EN Professional → Professional; lead lưu `QUOTE`, gói, số pháp nhân, nguồn “Pricing Page” (xem trong trang quản trị) | PASS |
 | growth | 41 | Trang Kiến thức: hiện 12 bài mỗi lần, “Xem thêm bài viết” mở thêm 12 bài và đưa focus tới bài đầu tiên vừa mở, đổi chủ đề thì quay về 12 bài đầu, mọi link bài viết vẫn có trong HTML prerender (103/103). 8 phân hệ mới (Kế toán, Quy trình phê duyệt, BIM, Chất lượng & An toàn, Cổng chủ đầu tư & nhà cung cấp, Phát triển bền vững & Carbon, Quản lý thầu phụ, Hồ sơ & Bản vẽ): ảnh chụp ERP thật tải được, nút tư vấn mang đúng mã `module=`; trang BIM ghi nguồn mô hình IFC công khai (BIM4LCA, CC BY-SA 4.0); trang Carbon nêu rõ số liệu nội bộ chưa kiểm toán, hệ số trong ảnh là minh họa; trang Agent phát thải carbon dẫn tới phân hệ Carbon; trang Hồ sơ & Bản vẽ nói rõ chưa có trình xem bản vẽ trực tuyến và bản vẽ trong ảnh là bản mẫu; trang Quản lý thầu phụ gắn nhãn lộ trình cho vi phạm / bảo hành thầu phụ. Menu Giải pháp liệt kê 13 AI Agent và mở đúng trang agent; mỗi thẻ agent dẫn tới trang riêng (giới hạn cứng, phân hệ liên quan, breadcrumb 5 cấp). Trang Tài sản & thiết bị: 4 ảnh chụp ERP thật tải được, nút tư vấn mang `module=ASSETS`; trang AI Agent: 13 thẻ agent, nhà cung cấp OpenAI/Anthropic/Gemini, breadcrumb Giải pháp › AI › AI Agent, FAQ JSON-LD; trang AI có banner dẫn tới trang AI Agent; trang Kiến trúc: sơ đồ 4 chặng + 6 điều yên tâm, không còn lát cắt kỹ thuật; trang Bảo mật: 8 phần chi tiết kỹ thuật thu gọn mặc định. Trang Quản lý công việc: 6 ảnh chụp ERP thật tải được, mục lộ trình có nhãn, nút tư vấn mang `module=WORK`; trang Quản lý dự án không còn ghi “chưa có Gantt”; trang Bảo mật: 8 lớp, FAQ JSON-LD, breadcrumb dưới Nền tảng; trang Nền tảng liên kết 2 trang mới. Form “Gọi lại cho tôi”: gửi rỗng báo lỗi, gửi tên + điện thoại → hiện mã yêu cầu; công cụ gợi ý gói: chưa đủ 4 câu không gợi ý, 201–1.000 người → Enterprise, không hiện giá, CTA mở form báo giá chọn sẵn gói; Tài liệu: link PDF ẩn tới khi gửi form, gửi xong tải được PDF (200, `%PDF`), đủ 4 PDF; trang So sánh VI/EN: bảng 10 dòng, product tour 6 ảnh giao diện thật, FAQ JSON-LD; CTA cuối bài trỏ phân hệ + demo + báo giá; ảnh OG riêng 1200×630 của bài trả 200; quản trị: lọc loại “Gọi lại”, huy hiệu ưu tiên, bộ lọc quá 24h, xuất CSV (ADMIN) có BOM + tiêu đề + lead vừa tạo; không lỗi trang | PASS |
@@ -89,40 +89,47 @@ Lỗi đã phát hiện và sửa trong quá trình kiểm thử (test chạy l�
 
 ## 3. Lighthouse 12 (mobile, throttling mô phỏng Slow 4G, server preview có gzip)
 
-Đo lại ngày 18/12/2026 sau đợt tối ưu tốc độ: font rút gọn, CSS một file, JS ưu tiên thấp.
+Đo lại ngày 18/12/2026, sau đợt 2: tách nội dung chữ và mã theo từng trang, hydrate trì hoãn. Đo đủ 4 hạng mục trên 4 trang (`docs/test-evidence/lighthouse-summary.json`): Accessibility, Best Practices và SEO đều 100. Các lần đo lặp chỉ đo Performance.
 
-| Trang | Performance | Accessibility | Best practices | SEO | FCP | LCP | TBT | CLS |
-|---|---|---|---|---|---|---|---|---|
-| `/vi` | 95 | 100 | 100 | 100 | 1,4 s | 2,9 s | 40 ms | 0 |
-| `/en/solutions/cost-management` | 94 | 100 | 100 | 100 | 1,4 s | 3,0 s | 60 ms | 0 |
-| `/vi/dang-ky-tu-van` | 96 | 100 | 100 | 100 | 1,4 s | 2,8 s | 20 ms | 0 |
-| `/en/insights/construction-cost-control-wbs-cbs` | 93 | 100 | 100 | 100 | 1,4 s | 3,2 s | 60 ms | 0 |
+| Trang | Performance | FCP | LCP | TBT | CLS |
+|---|---|---|---|---|---|
+| `/vi` (3 lần đo) | 99 / 99 / 99 | 1,5 s | 2,0–2,1 s | 30–40 ms | 0 |
+| `/en` | 99 | 1,5 s | 1,9 s | 40 ms | 0 |
+| `/en/solutions/cost-management` | 99 | 1,5 s | 2,0 s | 20 ms | 0 |
+| `/vi/dang-ky-tu-van` | 99 | 1,5 s | 1,7 s | 20 ms | 0 |
+| `/vi/bang-gia` (2 lần đo) | 99 / 99 | 1,5 s | 1,7–1,9 s | 30 ms | 0 |
+| `/en/insights/construction-cost-control-wbs-cbs` | 99 | 1,5 s | 2,1 s | 40 ms | 0 |
 
-So với bản trước khi tối ưu (commit `41db4bb`), đo trên cùng máy, cùng lúc, chỉ hạng mục Performance:
+Diễn biến điểm Performance và LCP mô phỏng, đo trên cùng máy:
 
-| Trang | Điểm (trước → sau) | FCP (trước → sau) | LCP (trước → sau) |
+| Trang | Ban đầu (`41db4bb`) | Sau đợt 1: font, CSS (`c76f828`) | Sau đợt 2: tách theo trang |
 |---|---|---|---|
-| `/vi` | 83–84 → 94–95 | 3,2 s → 1,4 s | 3,5–3,6 s → 2,9 s |
-| `/en/solutions/cost-management` | 90 → 94 | 2,6 s → 1,4 s | 3,0 s → 3,0 s |
-| `/vi/dang-ky-tu-van` | 85 → 96 | 3,2 s → 1,4 s | 3,4 s → 2,8 s |
-| `/en/insights/construction-cost-control-wbs-cbs` | 89 → 93 | 2,6 s → 1,4 s | 3,2 s → 3,2 s |
+| `/vi` | 83–84, LCP 3,5–3,6 s | 94–95, LCP 2,9 s | 99, LCP 2,0 s |
+| `/en/solutions/cost-management` | 90, LCP 3,0 s | 94, LCP 3,0 s | 99, LCP 2,0 s |
+| `/vi/dang-ky-tu-van` | 85, LCP 3,4 s | 96, LCP 2,8 s | 99, LCP 1,7 s |
+| `/en/insights/construction-cost-control-wbs-cbs` | 89, LCP 3,2 s | 93, LCP 3,2 s | 99, LCP 2,1 s |
 
-Đo trên Chrome thật, Playwright, màn 390 px, mạng 1,6 Mbps và độ trễ 150 ms, CPU chậm 4×, không cache, lấy trung vị 5 lần đo:
+Những gì đợt 2 đã làm (chi tiết trong `WEBSITE_ARCHITECTURE.md` §1):
+- Mỗi trang chỉ tải phần nội dung chữ nó cần: phần chung cộng với nhóm của trang (giải pháp, ngành, AI Agent, bảng giá…), thay vì toàn bộ văn bản của site.
+- Mỗi trang chỉ tải mã của chính nó. JS trang chủ còn khoảng 124 KB gzip (trước khoảng 193 KB).
+- Hydrate trì hoãn: script `boot` nhỏ (không inline, CSP vẫn `'self'`) chỉ tải React sau khi trang đã vẽ xong nội dung đầu tiên và đã `load`. Nếu người dùng chạm, bấm phím hoặc focus trước thời điểm đó thì tải ngay.
+- Khi build, mỗi trang được render hai lần: một lần với toàn bộ nội dung và một lần chỉ với phần nội dung mà trình duyệt sẽ tải. Nếu hai bản khác nhau thì build dừng với lỗi. Đã thử bỏ nhóm "giải pháp" khỏi bản đồ: 42 trang báo lỗi và build thoát mã 1.
 
-| Trang | Dung lượng tải (trước → sau) | Font tải xong (trước → sau) | FCP (trước → sau) |
+Đo trên Chrome thật, Playwright, màn 390 px, mạng 1,6 Mbps và độ trễ 150 ms, CPU chậm 4×, không cache, lấy trung vị 5 lần đo. So sánh bản `c76f828` với bản hiện tại:
+
+| Trang | FCP | Font tải xong | Trang tương tác được (hydrate xong) |
 |---|---|---|---|
-| `/vi` | 451 KB → 337 KB | 2,61 s → 1,90 s | 340 ms → 340 ms |
-| `/vi/giai-phap/quan-ly-chi-phi` | 458 KB → 344 KB | 2,68 s → 1,95 s | 280 ms → 348 ms |
-| `/en` | 339 KB → 340 KB | 1,74 s → 1,90 s | 368 ms → 336 ms |
-
-Trang tiếng Anh vốn chỉ tải font Latin nên gần như không đổi. Trang tiếng Việt nhẹ hơn khoảng 114 KB (−25%) và chữ hiển thị đúng font sớm hơn khoảng 0,7 s.
+| `/vi` | 324 → 336 ms | 1,89 → 1,03 s | 2,21 → 2,05 s |
+| `/en` | ~như cũ | 1,89 → 1,03 s | 2,20 → 2,03 s |
+| `/vi/giai-phap/quan-ly-chi-phi` | ~như cũ | 1,95 → 1,10 s | 2,24 → 2,22 s |
+| `/vi/bang-gia` | ~như cũ | 1,77 → 0,93 s | 2,05 → 1,95 s |
 
 Ghi nhận trung thực:
-- LCP mô phỏng vẫn cao hơn ngưỡng "tốt" 2,5 s. Lighthouse tính cả khoảng 190 KB JS dùng để hydrate (react-dom, router, nội dung chữ của cả site) vào chuỗi tải.
-- Trong lần đo thật, LCP quan sát được là 165 ms, và bài E2E (mạng ~1,6 Mbps, CPU 4×) đo LCP trang chủ 384 ms.
-- Muốn giảm tiếp phải tách nội dung chữ theo từng trang. Việc này đụng nhiều file nên chưa làm.
+- Lần đo đầu của đợt 2 dao động 94–99, vì trên máy đo cục bộ sự kiện `load` đến trước lần vẽ đầu, nên JS hydrate bị tính vào chuỗi vẽ. Đã sửa: script `boot` chờ cả `load` lẫn lần vẽ nội dung đầu tiên. Sau khi sửa, 9 lần đo liên tiếp đều 99.
+- Trước khi React hydrate xong (khoảng 2 s trên mạng chậm), các liên kết vẫn hoạt động như thẻ `<a>` thường. Menu thả xuống và form cần JS, nên lần chạm đầu tiên ở những chỗ này chỉ kích hoạt việc tải JS và có thể phải chạm lại.
+- Sau `load`, trình duyệt tải ngầm (ưu tiên thấp) phần nội dung chữ còn lại, để chuyển trang trong site không phải chờ. Vì vậy tổng dung lượng tải về gần như không đổi so với trước; chỉ thứ tự tải thay đổi.
 - Đã thử preload font và bỏ, vì Chrome giữ lần vẽ đầu lâu thêm khoảng 200 ms.
-- So ảnh chụp trước và sau: trang tiếng Anh trùng khớp từng pixel. Trang tiếng Việt chỉ lệch viền khử răng cưa khoảng 1 px, vì trước đây một dòng chữ lấy glyph từ 3 file font nên kerning bị ngắt ở chỗ chuyển file. Hình dạng chữ không đổi.
+- Đợt 1 (font rút gọn) chỉ làm viền khử răng cưa của chữ tiếng Việt lệch khoảng 1 px, hình dạng chữ không đổi; trang tiếng Anh trùng khớp từng pixel.
 
 ## 4. Kiểm tra ảnh chụp sản phẩm
 

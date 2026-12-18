@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ChevronDown, Globe, Menu, X } from 'lucide-react';
-import { agentKeys, industryKeys, solutionKeys, alternatePath } from '../i18n/routes';
-import { agentCard } from '../content/vi/agents';
-import { agentIcons } from '../pages/Agents';
+import { agentKeys, industryKeys, solutionKeys, alternatePath, matchPath } from '../i18n/routes';
+import { agentCard } from '../content/agentCard';
+import { agentIcons } from './agentIcons';
 import { useLocale } from '../i18n/context';
-import { loadContent } from '../content';
+import { loadContent, sectionsFor } from '../content';
 import { site } from '../config/site';
 import { track } from '../lib/analytics';
 import { Logo } from './Logo';
@@ -44,10 +44,12 @@ export function Header() {
       {label}<ChevronDown className={`h-4 w-4 transition-transform ${open === m ? 'rotate-180' : ''}`} aria-hidden="true" />
     </button>
   );
+  // Warm the other language's texts for this page before the click (normally already loaded on idle).
+  const preloadOther = () => void loadContent(other, sectionsFor(matchPath(pathname)?.page.kind)).catch(() => {});
   const langLink = (
     <Link to={alternatePath(pathname, other)} hrefLang={other} title={c.ui.switchLabel}
       onClick={() => track('switch_language', { to: other })}
-      onMouseEnter={() => void loadContent(other)} onFocus={() => void loadContent(other)} onTouchStart={() => void loadContent(other)}
+      onMouseEnter={preloadOther} onFocus={preloadOther} onTouchStart={preloadOther}
       className="inline-flex items-center gap-1.5 rounded-md px-2.5 py-2 text-sm font-semibold text-ink-muted hover:text-brand">
       <Globe className="h-4 w-4" aria-hidden="true" />{other.toUpperCase()}<span className="sr-only" lang={other}> – {c.ui.switchTo}</span>
     </Link>

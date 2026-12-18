@@ -9,7 +9,7 @@ import { ShotFrame, useLightbox } from '../components/Shot';
 import { SolutionIcon } from '../components/icons';
 import { CostAxes } from '../components/CostAxes';
 import { CtaBand } from '../components/CtaBand';
-import { ArticleCard } from './Insights';
+import { ArticleCard } from '../components/cards';
 
 export function Home() {
   const { c, path } = useLocale();

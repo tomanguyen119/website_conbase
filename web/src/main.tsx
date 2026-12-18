@@ -7,8 +7,9 @@ import { App } from './App';
 import { initAnalytics } from './lib/analytics';
 import { captureAttribution } from './lib/attribution';
 import { localeOfPath, matchPath } from './i18n/routes';
-import { loadContent } from './content';
+import { loadContent, sectionsFor } from './content';
 import { loadArticleBody } from './content/articles';
+import { loadPage } from './pages/registry';
 
 captureAttribution();
 initAnalytics();
@@ -26,10 +27,12 @@ const app = (
 const m = matchPath(window.location.pathname);
 const current = m?.page;
 const ready = Promise.all([
-  loadContent(m?.locale ?? localeOfPath(window.location.pathname)),
+  loadContent(m?.locale ?? localeOfPath(window.location.pathname), sectionsFor(current?.kind)),
   current?.kind === 'article' && current.param ? loadArticleBody(current.param) : Promise.resolve(),
+  loadPage(current?.kind),
 ]);
 void ready.finally(() => {
   if (root.hasChildNodes()) hydrateRoot(root, app);
   else createRoot(root).render(app);
+  performance.mark('conbase:hydrated'); // measured by e2e/run-all.mjs (performance suite)
 });

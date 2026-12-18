@@ -5,7 +5,7 @@ import { shotSrc } from '../content/shots';
 import { getArticleBody } from '../content/articles';
 import { figureImagePath } from '../components/diagrams/types';
 import { locales, matchPath, localeOfPath, pathOf, type Locale, type PageDef, type SolutionKey, type IndustryKey, type ArticleKey, type AgentCode } from '../i18n/routes';
-import { agentCard } from '../content/vi/agents';
+import { agentCard } from '../content/agentCard';
 
 export interface Crumb { name: string; path: string }
 export interface HeadData {
