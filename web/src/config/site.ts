@@ -24,7 +24,7 @@ export const site = {
     metaPixelId: clean(env.VITE_META_PIXEL_ID),
   },
   /** Version of the privacy / consent text shown on the lead form; stored with every lead. */
-  consentVersion: '2026-12-v1',
+  consentVersion: '2026-12-v2',
 };
 
 export const telHref = (p: string) => `tel:${p.replace(/[^\d+]/g, '')}`;

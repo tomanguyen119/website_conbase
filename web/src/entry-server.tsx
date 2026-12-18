@@ -4,6 +4,12 @@ import { StaticRouter } from 'react-router-dom/server';
 import { App } from './App';
 import { headFor, renderHeadHtml } from './seo/head';
 import { registerArticleBodies, type ArticleRecord } from './content/articles';
+import { registerContent } from './content';
+import vi from './content/vi';
+import en from './content/en';
+
+registerContent('vi', vi);
+registerContent('en', en);
 
 // The prerender has every article body available synchronously (the browser loads them per article).
 registerArticleBodies(Object.values(import.meta.glob<ArticleRecord>('./content/articles/*.json', { eager: true, import: 'default' })));

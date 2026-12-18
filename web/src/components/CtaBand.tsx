@@ -3,6 +3,7 @@ import { useLocale } from '../i18n/context';
 import { site, telHref, zaloHref } from '../config/site';
 import { track } from '../lib/analytics';
 import { Container, LinkButton } from './ui';
+import { CallbackForm } from './CallbackForm';
 
 /** Closing call-to-action used at the end of every content page. */
 export function CtaBand({ title, text }: { title?: string; text?: string }) {
@@ -30,6 +31,7 @@ export function CtaBand({ title, text }: { title?: string; text?: string }) {
             <LinkButton to={path('demo')} variant="white" size="lg" event="click_demo">{c.ui.cta.demo}</LinkButton>
           </div>
         </div>
+        <div className="mt-10"><CallbackForm placement="cta_band" /></div>
       </Container>
     </section>
   );

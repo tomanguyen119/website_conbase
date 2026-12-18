@@ -9,7 +9,7 @@ import { locales, matchPath, localeOfPath, pathOf, type Locale, type PageDef, ty
 export interface Crumb { name: string; path: string }
 export interface HeadData {
   lang: Locale; title: string; description: string; canonical?: string; robots: string;
-  alternates: { hreflang: string; href: string }[]; ogType: 'website' | 'article'; ogImage: string; ogImageAlt: string; jsonLd: object[];
+  alternates: { hreflang: string; href: string }[]; ogType: 'website' | 'article'; ogImage: string; ogImageAlt: string; ogImageSize?: [number, number]; jsonLd: object[];
 }
 
 const abs = (p: string) => site.url + (p === '/' ? '/' : p);
@@ -33,6 +33,8 @@ function nameOf(page: PageDef, locale: Locale): string {
     case 'privacy': return c.ui.footer.privacy;
     case 'pricing': return c.ui.nav.pricing;
     case 'quote': return c.pricing.quote.eyebrow;
+    case 'compare': return c.ui.compareNav;
+    case 'resources': return c.ui.resourcesNav;
   }
 }
 
@@ -64,6 +66,8 @@ function meta(page: PageDef, locale: Locale): { title: string; description: stri
     case 'privacy': return { title: c.legal.metaTitle, description: c.legal.metaDescription, shot: 'dashboard' };
     case 'pricing': return { title: c.pricing.metaTitle, description: c.pricing.metaDescription, shot: 'executive360' };
     case 'quote': return { title: c.pricing.quote.metaTitle, description: c.pricing.quote.metaDescription, shot: 'dashboard' };
+    case 'compare': return { title: c.compare.metaTitle, description: c.compare.metaDescription, shot: 'costControl' };
+    case 'resources': return { title: c.resources.metaTitle, description: c.resources.metaDescription, shot: 'dashboard' };
   }
 }
 
@@ -103,6 +107,9 @@ export function headFor(pathname: string): HeadData {
   if (page.kind !== 'home') {
     jsonLd.push({ '@type': 'BreadcrumbList', itemListElement: trailFor(page, locale).map((b, i) => ({ '@type': 'ListItem', position: i + 1, name: b.name, item: abs(b.path) })) });
   }
+  if (page.kind === 'compare') {
+    jsonLd.push({ '@type': 'FAQPage', mainEntity: c.compare.faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
+  }
   if (page.kind === 'pricing') {
     // No Offer/price markup on purpose: prices are quoted per customer, never published.
     jsonLd.push({ '@type': 'FAQPage', mainEntity: c.pricing.faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
@@ -124,7 +131,11 @@ export function headFor(pathname: string): HeadData {
   return {
     lang: locale, title, description, canonical: page.noindex ? undefined : canonical,
     robots: page.noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large',
-    alternates, ogType: page.kind === 'article' ? 'article' : 'website', ogImage: abs(shotSrc(shot)), ogImageAlt: c.shots[shot].alt, jsonLd,
+    alternates, ogType: page.kind === 'article' ? 'article' : 'website', jsonLd,
+    // Articles get their own 1200×630 card (scripts/render-og.mjs); other pages use a real screenshot.
+    ...(page.kind === 'article'
+      ? { ogImage: abs(`/images/og/${page.param}-${locale}.jpg`), ogImageAlt: title, ogImageSize: [1200, 630] as [number, number] }
+      : { ogImage: abs(shotSrc(shot)), ogImageAlt: c.shots[shot].alt }),
   };
 }
 
@@ -141,7 +152,7 @@ export function renderHeadHtml(h: HeadData): string {
   for (const a of h.alternates) t.push(`<link data-head rel="alternate" hreflang="${a.hreflang}" href="${a.href}">`);
   const og: [string, string][] = [
     ['og:type', h.ogType], ['og:site_name', site.brand], ['og:title', h.title], ['og:description', h.description], ['og:locale', h.lang === 'vi' ? 'vi_VN' : 'en_US'],
-    ['og:image', h.ogImage], ['og:image:width', '1600'], ['og:image:height', '1000'], ['og:image:alt', h.ogImageAlt],
+    ['og:image', h.ogImage], ['og:image:width', String(h.ogImageSize?.[0] ?? 1600)], ['og:image:height', String(h.ogImageSize?.[1] ?? 1000)], ['og:image:alt', h.ogImageAlt],
   ];
   if (h.canonical) og.push(['og:url', h.canonical]);
   for (const [k, v] of og) t.push(`<meta data-head property="${k}" content="${esc(v)}">`);

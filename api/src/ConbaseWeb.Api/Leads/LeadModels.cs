@@ -7,12 +7,15 @@ public sealed record LeadRequest(
     string? Industry, string? CompanySize, string? ActiveProjects, string[]? Modules, string? Requirements,
     string? ContactTime, string? PreferredDate, bool Consent, string? ConsentVersion, string? Locale, string? SourcePage,
     string? Website, long ElapsedMs,
-    string? Package, string? LegalEntities, string? LeadSource,
+    string? Package, string? LegalEntities, string? LeadSource, string? Resource,
     string? UtmSource, string? UtmMedium, string? UtmCampaign, string? UtmTerm, string? UtmContent, string? Referrer, string? LandingPage);
 
 public static partial class LeadRules
 {
-    public static readonly string[] Types = ["CONSULTATION", "DEMO", "QUOTE"];
+    public static readonly string[] Types = ["CONSULTATION", "DEMO", "QUOTE", "CALLBACK", "RESOURCE"];
+    /// <summary>Full forms ask for company, industry, size and modules; CALLBACK (name + phone) and RESOURCE (name + email + company) are short.</summary>
+    public static bool IsFullForm(string? type) => type is "CONSULTATION" or "DEMO" or "QUOTE";
+    public static readonly string[] Resources = ["cost-control-checklist", "erp-readiness-checklist"];
     public static readonly string[] Packages = ["STANDARD", "PROFESSIONAL", "ENTERPRISE", "CORPORATE", "UNSURE"];
     public static readonly string[] LegalEntityCounts = ["1", "2-3", "4-10", "10+"];
     public static readonly string[] LeadSources = ["WEBSITE", "PRICING_PAGE"];
@@ -51,21 +54,26 @@ public static partial class LeadRules
         }
 
         OneOf("type", r.Type, Types, true);
+        var full = IsFullForm(r.Type);
+        var callback = r.Type == "CALLBACK";
+        var resource = r.Type == "RESOURCE";
         Req("fullName", r.FullName); Max("fullName", r.FullName, 120);
-        Req("companyName", r.CompanyName); Max("companyName", r.CompanyName, 200);
+        if (!callback) Req("companyName", r.CompanyName);
+        Max("companyName", r.CompanyName, 200);
         Max("jobTitle", r.JobTitle, 120);
-        Req("phone", r.Phone);
+        if (!resource) Req("phone", r.Phone);
         if (!string.IsNullOrWhiteSpace(r.Phone) && (r.Phone.Length > 30 || !PhoneDigits().IsMatch(PhoneStrip().Replace(r.Phone, "")))) e["phone"] = "invalid";
-        Req("email", r.Email);
+        if (!callback) Req("email", r.Email);
         if (!string.IsNullOrWhiteSpace(r.Email) && (r.Email.Trim().Length > 200 || !EmailRx().IsMatch(r.Email.Trim()))) e["email"] = "invalid";
-        OneOf("industry", r.Industry, Industries, true);
-        OneOf("companySize", r.CompanySize, Sizes, true);
+        OneOf("industry", r.Industry, Industries, full);
+        OneOf("companySize", r.CompanySize, Sizes, full);
         OneOf("activeProjects", r.ActiveProjects, ProjectCounts, false);
         OneOf("contactTime", r.ContactTime, ContactTimes, false);
         OneOf("package", r.Package, Packages, r.Type == "QUOTE");
         OneOf("legalEntities", r.LegalEntities, LegalEntityCounts, false);
         OneOf("leadSource", r.LeadSource, LeadSources, false);
-        if (r.Modules is null || r.Modules.Length == 0) e["modules"] = "required";
+        OneOf("resource", r.Resource, Resources, resource);
+        if (r.Modules is null || r.Modules.Length == 0) { if (full) e["modules"] = "required"; }
         else if (r.Modules.Length > Modules.Length || r.Modules.Any(m => !Modules.Contains(m))) e["modules"] = "invalid";
         Max("requirements", r.Requirements, 2000);
         if (!string.IsNullOrWhiteSpace(r.PreferredDate) && !DateOnly.TryParseExact(r.PreferredDate, "yyyy-MM-dd", out _)) e["preferredDate"] = "invalid";

@@ -2,7 +2,7 @@
 
 Trạng thái kiểm tra: tự động bằng `web/e2e/run-all.mjs` (bộ `pages`, `links`, `seo`) và Lighthouse SEO = 100 trên 4 trang mẫu (xem WEBSITE_TEST_REPORT.md).
 
-## 1. Danh sách URL (264 URL được lập chỉ mục + 2 trang cảm ơn noindex)
+## 1. Danh sách URL (268 URL được lập chỉ mục + 2 trang cảm ơn noindex)
 
 | Nhóm | Tiếng Việt | English |
 |---|---|---|
@@ -14,6 +14,8 @@ Trạng thái kiểm tra: tự động bằng `web/e2e/run-all.mjs` (bộ `pages
 | Nền tảng | `/vi/nen-tang` | `/en/platform` |
 | Bảng giá | `/vi/bang-gia` | `/en/pricing` |
 | Nhận báo giá | `/vi/bang-gia/nhan-bao-gia` | `/en/pricing/request-a-quote` |
+| So sánh ConBase vs Excel | `/vi/so-sanh/conbase-va-excel` | `/en/compare/conbase-vs-spreadsheets` |
+| Tài liệu miễn phí | `/vi/tai-lieu` | `/en/resources` |
 | Giới thiệu | `/vi/gioi-thieu` | `/en/about` |
 | Đăng ký tư vấn | `/vi/dang-ky-tu-van` | `/en/request-consultation` |
 | Đặt lịch demo | `/vi/dat-lich-demo` | `/en/book-a-demo` |
@@ -41,7 +43,7 @@ Không khai báo `aggregateRating`, `review` hay `offers` vì không có số li
 
 ## 3. Sitemap & robots
 
-- `sitemap.xml` sinh tự động khi build (`scripts/prerender.mjs`): 264 URL, mỗi URL kèm `xhtml:link` hreflang vi/en/x-default và `lastmod`.
+- `sitemap.xml` sinh tự động khi build (`scripts/prerender.mjs`): 268 URL, mỗi URL kèm `xhtml:link` hreflang vi/en/x-default và `lastmod`.
 - `robots.txt`: cho phép toàn bộ, chặn `/admin`, `/api/`, trang cảm ơn; trỏ tới sitemap. API còn gửi `X-Robots-Tag: noindex`; trang `/admin` có `meta robots noindex, nofollow`.
 - Domain trong sitemap/canonical lấy từ `VITE_SITE_URL` (mặc định `https://www.conbase.vn`).
 
@@ -86,3 +88,12 @@ Không khai báo `aggregateRating`, `review` hay `offers` vì không có số li
   CTA Nhận báo giá / Đăng ký tư vấn / Đặt lịch Demo / Trao đổi với chuyên gia. Không hiển thị giá cố định (có kiểm thử E2E).
 - Phạm vi gói đối chiếu `CONBASE_FEATURE_INVENTORY.md`: “Quản lý công việc dự án” ghi **Lộ trình** (chưa có API/UI); tích hợp API, hợp nhất dữ liệu,
   dashboard tập đoàn, tích hợp ERP/HRM/CRM, tùy chỉnh, SLA ghi **Theo dự án**. Không cam kết miễn phí nâng cấp, khảo sát tại chỗ hay chuyển giao mã nguồn.
+
+## Bổ sung 12/2026
+
+- **Ảnh Open Graph riêng cho mỗi bài viết** (206 ảnh 1200×630, VI + EN): tiêu đề + nhóm chủ đề + ảnh giao diện thật làm bìa; `og:image:width/height` = 1200/630. Các trang khác giữ ảnh giao diện thật 1600×1000.
+- **Trang so sánh** “Quản lý dự án xây dựng bằng Excel hay phần mềm?” nhắm nhóm từ khóa chuyển đổi (Excel vs phần mềm quản lý xây dựng), có `FAQPage` JSON-LD, không nêu tên đối thủ.
+- **Trang Tài liệu** (checklist kiểm soát chi phí WBS–CBS, checklist chuẩn bị triển khai ERP): nội dung trang được lập chỉ mục; tệp PDF nằm sau form.
+- **Liên kết nội bộ**: chân trang thêm “Tài liệu miễn phí”, “ConBase vs Excel”; mỗi bài viết có khối CTA trỏ tới phân hệ liên quan.
+- **Hẹn giờ xuất bản**: bài chưa đến ngày không xuất hiện trong sitemap / HTML – tránh lộ bài nháp.
+- Việc cần tài khoản doanh nghiệp (Google Business Profile, Search Console, backlink): xem `docs/GOOGLE_BUSINESS_PROFILE_AND_BACKLINKS.md`.

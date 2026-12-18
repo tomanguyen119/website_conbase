@@ -29,7 +29,7 @@ Hoàn toàn tách biệt với ứng dụng ConBase ERP: repo riêng, cơ sở d
 |---|---|
 | Framework | React 18 + TypeScript (strict) + Tailwind CSS 3, Vite 5 |
 | Router | react-router-dom 6, URL không có dấu `/` cuối |
-| Render | **Prerender toàn bộ** (SSR lúc build): `vite build --ssr src/entry-server.tsx` → `scripts/prerender.mjs` sinh `dist/<path>/index.html` cho 269 trang, sau đó React hydrate (`hydrateRoot`). Trình thu thập dữ liệu nhận HTML đầy đủ, không cần chạy JS |
+| Render | **Prerender toàn bộ** (SSR lúc build): `vite build --ssr src/entry-server.tsx` → `scripts/prerender.mjs` sinh `dist/<path>/index.html` cho 273 trang, sau đó React hydrate (`hydrateRoot`). Trình thu thập dữ liệu nhận HTML đầy đủ, không cần chạy JS |
 | Font | Inter + Manrope (variable, tự host qua `@fontsource-variable`, `font-display: swap`) |
 | Icon | lucide-react (tree-shaken) |
 | Ảnh | WebP, ảnh chụp thật từ ConBase, 1600px + 800px (`srcset`), `width/height` cố định (CLS = 0), `loading="lazy"` trừ ảnh hero |
@@ -84,7 +84,9 @@ Phần "Phạm vi & lưu ý" trên mỗi trang giải pháp ghi rõ giới hạn
 | Nền tảng | ASP.NET Core 8 minimal API (cùng công nghệ với ERP), Dapper + Microsoft.Data.SqlClient |
 | CSDL | SQL Server, schema `web`, migration SQL nhúng (`Migrations/*.sql`) chạy khi khởi động, **chỉ thêm** (không DROP/ghi đè dữ liệu), ghi lại trong `web.SchemaVersion` |
 | Mã lead | `LD-<năm>-<6 số>` từ `SEQUENCE web.LeadCodeSeq` |
-| Loại lead | `CONSULTATION`, `DEMO`, `QUOTE` (form Nhận báo giá trên trang Bảng giá). Migration `0003_pricing_quote.sql` thêm `Package` (STANDARD / PROFESSIONAL / ENTERPRISE / CORPORATE / UNSURE, bắt buộc với QUOTE), `LegalEntities`, `LeadSource` (`WEBSITE` / `PRICING_PAGE`) – chỉ thêm cột và nới ràng buộc loại |
+| Loại lead | `CONSULTATION`, `DEMO`, `QUOTE` (form Nhận báo giá trên trang Bảng giá). Migration `0003_pricing_quote.sql` thêm `Package` (STANDARD / PROFESSIONAL / ENTERPRISE / CORPORATE / UNSURE, bắt buộc với QUOTE), `LegalEntities`, `LeadSource` (`WEBSITE` / `PRICING_PAGE`) – chỉ thêm cột và nới ràng buộc loại. Migration `0004_callback_resource.sql` thêm `CALLBACK` (chỉ tên + điện thoại) và `RESOURCE` (tên, email, công ty + cột `Resource`), cho phép NULL các cột chỉ bắt buộc với form đầy đủ, thêm chỉ mục `IX_Lead_Type_CreatedAt` |
+| Ưu tiên lead | Điểm 0–100 tính trong SQL (loại yêu cầu, gói, quy mô, số pháp nhân, số dự án): HIGH ≥ 50, MEDIUM ≥ 25, LOW; cờ “quá 24h” cho lead `NEW` tạo hơn 24 giờ. Lọc theo loại / gói / ưu tiên / quá hạn |
+| Xuất CSV | `GET /api/admin/leads/export` – **chỉ ADMIN**, theo bộ lọc hiện tại, tối đa 5.000 dòng, UTF-8 BOM, vô hiệu hóa công thức (ô bắt đầu bằng `= + - @` được thêm `'`), ghi nhật ký người xuất + số dòng |
 | Email | Ghi vào `web.EmailOutbox` trong cùng transaction với lead; `EmailOutboxWorker` (BackgroundService) gửi qua SMTP hoặc thư mục pickup, thử lại có backoff (30 s × n²), tối đa 5 lần |
 | Xác thực quản trị | Cookie `cbw_admin` (HttpOnly, Secure, SameSite=Strict, Path=/api/admin, 8 giờ trượt), mật khẩu PBKDF2-SHA256 210.000 vòng, khóa 15 phút sau 5 lần sai |
 
@@ -130,3 +132,12 @@ Sự kiện: `page_view`, `view_solution`, `click_consultation`, `click_demo`, `
 - Không gọi, không ghi vào CSDL hay API của ConBase ERP. Ảnh chụp được tạo một lần bằng script trên môi trường demo cục bộ.
 - Không có số điện thoại / email / Zalo / địa chỉ / mã tracking giả: mọi giá trị đến từ biến môi trường, thiếu thì ẩn.
 - Không công bố khách hàng, logo khách hàng, số liệu kinh doanh hay chứng nhận pháp lý.
+
+## Bổ sung 12/2026 – chuyển đổi & hiệu năng
+
+- **Tách nội dung theo ngôn ngữ**: văn bản VI và EN là hai chunk riêng (`content/vi/index.ts`, `content/en/index.ts`) nạp động; `prerender.mjs` chèn `modulepreload` cho chunk của ngôn ngữ trang. Danh sách bài viết chỉ chứa meta (virtual module `virtual:article-meta-*`), thân bài nạp theo từng bài. JS mỗi trang ≈ 470 KB (trước 624 KB).
+- **Hẹn giờ xuất bản**: bài có `published` sau `PUBLISH_DATE` (mặc định ngày build) không được build, không vào sitemap, không vào SQL seed – xem `docs/CONTENT_CALENDAR.md`.
+- **Trang mới**: So sánh ConBase vs Excel (`/vi/so-sanh/conbase-va-excel`, có product tour bằng ảnh giao diện thật), Tài liệu miễn phí (`/vi/tai-lieu`, form → link PDF).
+- **Thành phần mới**: `CallbackForm` (trong CtaBand mọi trang + cuối Bảng giá), `PackageQuiz` (chạy hoàn toàn trên trình duyệt, không gửi dữ liệu, không hiện giá), CTA theo ngữ cảnh cuối bài viết.
+- **Tài sản sinh bằng script**: `npm run articles:og` (ảnh OG 1200×630 mỗi bài × ngôn ngữ, `public/images/og/`), `npm run resources:pdf` (checklist PDF, `public/resources/`). `articles:check` báo lỗi nếu thiếu ảnh OG.
+- **CI**: `.github/workflows/ci.yml` – job `api` (dotnet test với SQL Server service), `web` (build + toàn bộ E2E Chromium với API thật), `browsers` (smoke Firefox + WebKit, `e2e/smoke-browsers.mjs`).

@@ -15,7 +15,7 @@ public sealed class LeadApiTests(ApiFactory f)
         ["type"] = "CONSULTATION", ["fullName"] = marker ?? "Nguyễn Văn Kiểm Thử", ["companyName"] = "Công ty Demo Xây dựng", ["jobTitle"] = "Giám đốc",
         ["phone"] = "0901 234 567", ["email"] = "Test.User@Example.test", ["industry"] = "GENERAL_CONTRACTOR", ["companySize"] = "51-200",
         ["activeProjects"] = "6-20", ["modules"] = new[] { "COST", "ESTIMATION" }, ["requirements"] = "Cần kiểm soát chi phí theo WBS.",
-        ["contactTime"] = "MORNING", ["consent"] = true, ["consentVersion"] = "2026-12-v1", ["locale"] = "vi", ["sourcePage"] = "/vi/dang-ky-tu-van",
+        ["contactTime"] = "MORNING", ["consent"] = true, ["consentVersion"] = "2026-12-v2", ["locale"] = "vi", ["sourcePage"] = "/vi/dang-ky-tu-van",
         ["website"] = "", ["elapsedMs"] = 15000, ["utmSource"] = "google", ["utmCampaign"] = "erp-q4", ["landingPage"] = "/vi/giai-phap/du-toan",
     };
 
@@ -37,7 +37,7 @@ public sealed class LeadApiTests(ApiFactory f)
         Assert.Equal("COST,ESTIMATION", (string)lead.Modules);
         Assert.Equal("google", (string)lead.UtmSource);
         Assert.Equal("/vi/giai-phap/du-toan", (string)lead.LandingPage);
-        Assert.Equal("2026-12-v1", (string)lead.ConsentVersion);
+        Assert.Equal("2026-12-v2", (string)lead.ConsentVersion);
         Assert.NotNull(lead.ConsentAt);
         Assert.Equal(64, ((string)lead.IpHash).Length); // hashed, never the raw IP
         var kinds = (await c.QueryAsync<string>("SELECT Kind FROM web.EmailOutbox WHERE LeadId = @Id ORDER BY Kind", new { lead.Id })).ToList();

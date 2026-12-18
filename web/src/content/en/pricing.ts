@@ -148,6 +148,22 @@ export const pricing: PricingContent = {
   finalCta: 'Request a Free Consultation',
   finalNote: 'The initial consultation call is free of charge. Detailed on-site assessment and implementation follow the agreed proposal.',
 
+  quiz: {
+    eyebrow: 'Quick guide',
+    title: 'Which package fits your company?',
+    lead: 'Answer 4 questions for an indicative suggestion. The final package is agreed after a ConBase specialist reviews your actual processes.',
+    questions: [
+      { id: 'size', q: 'Headcount', options: [['s', 'Under 50 people'], ['m', '50 – 200 people'], ['l', '201 – 1,000 people'], ['xl', 'Over 1,000 people']] },
+      { id: 'projects', q: 'Projects running at the same time', options: [['s', '1 – 5'], ['m', '6 – 20'], ['l', '21 – 50'], ['xl', 'Over 50']] },
+      { id: 'entities', q: 'Legal entities / member companies to manage', options: [['s', '1'], ['m', '2 – 3'], ['l', '4 – 10'], ['xl', 'Over 10']] },
+      { id: 'scope', q: 'Main need today', options: [['s', 'Estimating, projects, basic purchasing'], ['m', 'End-to-end cost, contract and stock control'], ['l', 'Plus finance, multi-level approvals, executive reporting'], ['xl', 'Group consolidation, integration with other systems']] },
+    ] as { id: string; q: string; options: [string, string][] }[],
+    result: 'Indicative suggestion:',
+    resultNote: 'This is only a suggestion based on your answers, not a quote or a scope commitment.',
+    cta: 'Request a quote for this package',
+    reset: 'Start over',
+    pending: 'Answer all 4 questions to see a suggestion.',
+  },
   quote: {
     metaTitle: 'Request a Quote – ConBase On-Premise Construction ERP',
     metaDescription: 'Request a quote for ConBase construction ERP: choose Standard, Professional, Enterprise or Corporate and a ConBase expert will contact you to assess your needs.',

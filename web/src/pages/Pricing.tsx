@@ -4,9 +4,11 @@ import type { PageDef } from '../i18n/routes';
 import { useLocale } from '../i18n/context';
 import { trailFor } from '../seo/head';
 import { track } from '../lib/analytics';
-import { packageKeys, type PackageKey, type ScopeNote } from '../content/vi/pricing';
+import { packageKeys, type PackageKey, type ScopeNote } from '../content/pricing-keys';
 import { PageHero } from '../components/PageHero';
 import { Container, LinkButton, Section, SectionHead } from '../components/ui';
+import { PackageQuiz } from '../components/PackageQuiz';
+import { CallbackForm } from '../components/CallbackForm';
 
 const modelIcons = [Server, InfinityIcon, Ban, Database, Wrench, LifeBuoy];
 const costIcons = [InfinityIcon, Server, Wrench, GraduationCap, LifeBuoy];
@@ -81,7 +83,12 @@ export function Pricing({ page }: { page: PageDef }) {
         </div>
       </Section>
 
-      <Section labelledBy="h-compare">
+      <Section labelledBy="h-quiz" id="quiz">
+        <SectionHead eyebrow={p.quiz.eyebrow} title={p.quiz.title} lead={p.quiz.lead} id="h-quiz" />
+        <PackageQuiz />
+      </Section>
+
+      <Section tone="canvas" labelledBy="h-compare">
         <SectionHead eyebrow={p.compareEyebrow} title={p.compareTitle} id="h-compare" />
         <div className="overflow-x-auto rounded-2xl ring-1 ring-slate-200">
           <table className="w-full min-w-[720px] border-collapse text-left text-[14.5px]">
@@ -113,13 +120,13 @@ export function Pricing({ page }: { page: PageDef }) {
         </div>
       </Section>
 
-      <Section tone="canvas" labelledBy="h-model">
+      <Section labelledBy="h-model">
         <SectionHead eyebrow={p.modelEyebrow} title={p.modelTitle} lead={p.modelLead} id="h-model" />
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {p.model.map((m, i) => {
             const Icon = modelIcons[i] ?? Check;
             return (
-              <li key={m.title} className="rounded-2xl bg-white p-6 ring-1 ring-slate-200">
+              <li key={m.title} className="rounded-2xl bg-canvas p-6 ring-1 ring-slate-200">
                 <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50"><Icon className="h-6 w-6 text-brand" aria-hidden="true" /></span>
                 <h3 className="mt-4 font-display text-[17px] font-bold text-ink">{m.title}</h3>
                 <p className="mt-2 text-[14.5px] leading-relaxed text-ink-muted">{m.text}</p>
@@ -127,10 +134,10 @@ export function Pricing({ page }: { page: PageDef }) {
             );
           })}
         </ul>
-        <p className="mt-6 rounded-xl bg-white p-4 text-[14.5px] leading-relaxed text-ink ring-1 ring-slate-200">{p.modelNote}</p>
+        <p className="mt-6 rounded-xl bg-canvas p-4 text-[14.5px] leading-relaxed text-ink ring-1 ring-slate-200">{p.modelNote}</p>
       </Section>
 
-      <Section labelledBy="h-cost">
+      <Section tone="canvas" labelledBy="h-cost">
         <SectionHead eyebrow={p.costEyebrow} title={p.costTitle} lead={p.costLead} id="h-cost" />
         <ol className="grid gap-5 md:grid-cols-2 lg:grid-cols-5">
           {p.cost.map((g, i) => {
@@ -155,11 +162,11 @@ export function Pricing({ page }: { page: PageDef }) {
         </ul>
       </Section>
 
-      <Section tone="canvas" labelledBy="h-pricing-faq">
+      <Section labelledBy="h-pricing-faq">
         <SectionHead title={p.faqTitle} id="h-pricing-faq" />
         <dl className="grid gap-4 lg:grid-cols-2">
           {p.faq.map(f => (
-            <div key={f.q} className="rounded-2xl bg-white p-6 ring-1 ring-slate-200">
+            <div key={f.q} className="rounded-2xl bg-canvas p-6 ring-1 ring-slate-200">
               <dt className="font-display text-[17px] font-bold text-ink">{f.q}</dt>
               <dd className="mt-2 text-[15px] leading-relaxed text-ink-muted">{f.a}</dd>
             </div>
@@ -178,6 +185,7 @@ export function Pricing({ page }: { page: PageDef }) {
             <LinkButton to={demoUrl} variant="white" size="lg" event="click_demo">{p.ctaDemo}</LinkButton>
           </div>
           <p className="mx-auto mt-6 max-w-2xl text-[14px] text-white/75">{p.finalNote}</p>
+          <div className="mx-auto mt-10 max-w-3xl text-left"><CallbackForm placement="pricing" /></div>
         </Container>
       </section>
     </>

@@ -9,15 +9,19 @@ export const legal = {
   sections: [
     { title: '1. Bên kiểm soát và xử lý dữ liệu', paragraphs: ['xFlow AI, đơn vị phát triển và cung cấp ConBase, là bên kiểm soát và xử lý dữ liệu cá nhân thu thập qua website này.'] },
     { title: '2. Dữ liệu chúng tôi thu thập', items: [
-      'Dữ liệu bạn chủ động nhập vào biểu mẫu đăng ký tư vấn / đặt lịch demo: họ tên, tên doanh nghiệp, chức vụ, số điện thoại, email, ngành nghề, quy mô, số dự án, phân hệ quan tâm, nhu cầu, thời gian mong muốn liên hệ.',
+      'Dữ liệu bạn chủ động nhập vào biểu mẫu đăng ký tư vấn / đặt lịch demo / nhận báo giá: họ tên, tên doanh nghiệp, chức vụ, số điện thoại, email, ngành nghề, quy mô, số dự án, số pháp nhân, gói quan tâm, phân hệ quan tâm, nhu cầu, thời gian mong muốn liên hệ.',
+      'Biểu mẫu “Gọi lại cho tôi”: chỉ họ tên và số điện thoại.',
+      'Biểu mẫu tải tài liệu: họ tên, email công việc, tên doanh nghiệp và tài liệu bạn chọn tải.',
+      'Câu trả lời trong công cụ gợi ý gói (bảng giá) chỉ được xử lý trên trình duyệt của bạn, không gửi về máy chủ, trừ khi bạn tiếp tục gửi biểu mẫu nhận báo giá.',
       'Dữ liệu kỹ thuật kèm theo yêu cầu: thời điểm gửi, trang gửi biểu mẫu, nguồn truy cập và tham số chiến dịch (UTM), ngôn ngữ, trình duyệt. Địa chỉ IP chỉ được lưu dưới dạng mã băm một chiều để chống spam, không lưu IP gốc.',
       'Bằng chứng đồng ý: phiên bản chính sách bạn đã đồng ý và thời điểm đồng ý.',
       'Nếu doanh nghiệp bật công cụ phân tích (Google Analytics, Google Tag Manager, Meta Pixel), các công cụ này có thể dùng cookie để thống kê lượt truy cập theo chính sách của nhà cung cấp tương ứng.',
     ] },
     { title: '3. Mục đích xử lý', items: [
       'Liên hệ tư vấn, sắp xếp buổi demo và trả lời yêu cầu của bạn.',
-      'Gửi email xác nhận đã nhận yêu cầu.',
-      'Quản lý quá trình tư vấn nội bộ (trạng thái, người phụ trách, lịch sử liên hệ).',
+      'Gửi email xác nhận đã nhận yêu cầu (khi bạn cung cấp email) và cung cấp tài liệu bạn yêu cầu tải.',
+      'Gọi lại theo yêu cầu “Gọi lại cho tôi”.',
+      'Quản lý quá trình tư vấn nội bộ (trạng thái, người phụ trách, lịch sử liên hệ, mức ưu tiên được tính tự động từ loại yêu cầu, gói, quy mô, số pháp nhân và số dự án bạn khai báo – không dùng để ra quyết định có hệ quả pháp lý đối với bạn).',
       'Thống kê hiệu quả kênh tiếp thị ở dạng tổng hợp.',
       'Chống spam và lạm dụng biểu mẫu.',
     ], paragraphs: ['Chúng tôi không bán, cho thuê hay chia sẻ dữ liệu cá nhân của bạn cho bên thứ ba vì mục đích tiếp thị.'] },
@@ -27,6 +31,7 @@ export const legal = {
       'Truyền dữ liệu qua kết nối mã hóa HTTPS.',
       'Dữ liệu lưu trong cơ sở dữ liệu nội bộ; chỉ nhân sự được cấp quyền mới truy cập qua trang quản trị có xác thực.',
       'Không lưu thông tin nhạy cảm trên trình duyệt; mọi thao tác quản trị được ghi nhật ký.',
+      'Chỉ tài khoản quản trị viên (ADMIN) được xuất danh sách yêu cầu ra tệp CSV phục vụ công việc nội bộ; mỗi lần xuất được ghi nhật ký. Tệp xuất phải được bảo quản như dữ liệu nội bộ và xóa khi hết mục đích sử dụng.',
     ] },
     { title: '7. Quyền của bạn', items: [
       'Được biết về việc xử lý dữ liệu; truy cập, chỉnh sửa dữ liệu của mình.',

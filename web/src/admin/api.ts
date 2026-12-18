@@ -14,8 +14,8 @@ export async function api<T>(url: string, init: RequestInit = {}): Promise<T> {
 
 export interface Me { id: number; email: string; name: string; role: string }
 export interface LeadRow {
-  id: number; code: string; type: string; status: string; fullName: string; companyName: string; phone: string; email: string; industry: string;
-  modules: string; package?: string; leadSource?: string; locale: string; utmSource?: string; utmCampaign?: string; createdAt: string; assignedToId?: number; assignedToName?: string;
+  id: number; code: string; type: string; status: string; fullName: string; companyName?: string; phone?: string; email?: string; industry?: string;
+  modules?: string; package?: string; leadSource?: string; resource?: string; score?: number; overdue?: boolean; locale: string; utmSource?: string; utmCampaign?: string; createdAt: string; assignedToId?: number; assignedToName?: string;
 }
 export interface LeadDetail {
   lead: LeadRow & Record<string, string | number | null | undefined>;
@@ -27,3 +27,22 @@ export const STATUSES: [string, string][] = [
   ['NEGOTIATION', 'Đàm phán'], ['WON', 'Thành công'], ['LOST', 'Thất bại'],
 ];
 export const statusLabel = (s: string) => STATUSES.find(x => x[0] === s)?.[1] ?? s;
+
+export const TYPES: [string, string][] = [['CONSULTATION', 'Tư vấn'], ['DEMO', 'Demo'], ['QUOTE', 'Báo giá'], ['CALLBACK', 'Gọi lại'], ['RESOURCE', 'Tải tài liệu']];
+export const typeLabel = (t: string) => TYPES.find(x => x[0] === t)?.[1] ?? t;
+export const PACKAGES = ['STANDARD', 'PROFESSIONAL', 'ENTERPRISE', 'CORPORATE'];
+/** Same thresholds as AdminEndpoints.ScoreSql. */
+export const priorityOf = (score = 0) => (score >= 50 ? 'HIGH' : score >= 25 ? 'MEDIUM' : 'LOW');
+export const PRIORITIES: [string, string][] = [['HIGH', 'Ưu tiên cao'], ['MEDIUM', 'Trung bình'], ['LOW', 'Thấp']];
+
+/** CSV export (ADMIN only on the server). Fetched with the CSRF header, then saved as a file. */
+export async function downloadCsv(query: URLSearchParams) {
+  const res = await fetch(`/api/admin/leads/export?${query}`, { credentials: 'same-origin', headers: { 'X-Requested-With': 'conbase-admin' } });
+  if (!res.ok) throw new ApiError(res.status, null);
+  const blob = await res.blob();
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = `conbase-leads-${new Date().toISOString().slice(0, 10)}.csv`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}

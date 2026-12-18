@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import meta from 'virtual:article-meta';
+import index from 'virtual:article-index';
 import type { Locale, SolutionKey } from '../../i18n/routes';
 import type { ShotId } from '../shots';
 import type { FigureSpec } from '../../components/diagrams/types';
@@ -9,7 +9,8 @@ import type { FigureSpec } from '../../components/diagrams/types';
  * the same files feed the prerendered website and the SQL seed (scripts/export-articles-sql.mjs).
  * scripts/validate-articles.mjs checks them before every build.
  *
- * Metadata (`articleRecords`) is always available; bodies + FAQ are loaded per article:
+ * The index (`articleRecords`: key, slugs, dates) is always available; titles etc. come with each language's content chunk
+ * (content/{vi,en}/articles.ts); bodies + FAQ are loaded per article:
  * eagerly in the prerender (entry-server.tsx), lazily (one small chunk each) in the browser.
  */
 export interface ArticleBlock { type: 'p' | 'h2' | 'h3' | 'ul' | 'ol' | 'quote' | 'figure'; text?: string; items?: string[]; figure?: FigureSpec }
@@ -21,8 +22,12 @@ export interface ArticleMeta extends Base { vi: ArticleLocaleMeta; en: ArticleLo
 export interface ArticleRecord extends Base { vi: ArticleLocaleData; en: ArticleLocaleData }
 export interface ArticleBody { body: ArticleBlock[]; faq: ArticleFaq[] }
 
+/** Per-language list entry (no slug, no body) – see the article-meta plugin in vite.config.ts. */
+export type ArticleLocaleEntry = Base & Omit<ArticleLocaleMeta, 'slug'>;
+export interface ArticleIndexEntry { key: string; published: string; updated?: string; vi: string; en: string }
+
 /** Newest first; same date → alphabetical by key, so the order is stable between builds. */
-export const articleRecords: ArticleMeta[] = (meta as ArticleMeta[])
+export const articleRecords: ArticleIndexEntry[] = index
   .slice().sort((a, b) => (b.updated ?? b.published).localeCompare(a.updated ?? a.published) || a.key.localeCompare(b.key));
 
 const bodies = new Map<string, Record<Locale, ArticleBody>>();

@@ -16,6 +16,24 @@ export const ui: UiStrings = {
     consult: 'Request a Consultation', demo: 'Book a Demo', explore: 'Explore Features', details: 'View details', learnMore: 'Learn more',
     call: 'Call us', email: 'Email us', zalo: 'Chat on Zalo', readArticle: 'Read article', allArticles: 'All articles', backHome: 'Back to home',
   },
+  callback: {
+    title: 'Busy? Leave your number and a ConBase expert will call you back.',
+    name: 'Full name', phone: 'Phone number', submit: 'Call me back',
+    consent: 'I agree that ConBase / xFlow AI may use these details to call me back, under the',
+    done: 'Call-back request received. Reference:', doneNote: 'A ConBase expert will contact you on the number you left.',
+  },
+  articleCta: {
+    eyebrow: 'Apply it in ConBase', text: 'See how the {module} module supports what this article describes, on the real system.',
+    module: 'Explore the module', quote: 'Request a Quote', demo: 'Book a Demo',
+  },
+  compareNav: 'ConBase vs spreadsheets',
+  resourcesNav: 'Free resources',
+  resourceForm: {
+    title: 'Get the resource', name: 'Full name', email: 'Work email', company: 'Company name',
+    consent: 'I agree that ConBase / xFlow AI may store the details above to send the resource and may contact me about consulting under the',
+    submit: 'Download (PDF)', done: 'Thank you. Your resource is ready:', download: 'Download PDF', pages: 'PDF · English',
+  },
+  tour: { eyebrow: 'Product tour', title: 'A tour of ConBase through real screenshots', lead: 'Screenshots from the ConBase system with demo sample data. Click an image to enlarge it.' },
   ctaBand: {
     title: 'Struggling to keep project costs and schedules under control?',
     text: 'Let ConBase help you build the right management system – from bidding and estimating to execution, cost and finance.',

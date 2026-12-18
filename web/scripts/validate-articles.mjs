@@ -70,6 +70,9 @@ export function validate() {
     if (!Array.isArray(a.modules) || !a.modules.length || a.modules.some(m => !modules.has(m))) e(`invalid modules ${JSON.stringify(a.modules)}`);
     if (!Array.isArray(a.related) || !a.related.length) e('related is empty');
     for (const r of a.related ?? []) { if (r === a.key) e('related contains itself'); else if (!keys.has(r)) e(`related "${r}" does not exist`); }
+    for (const loc of ['vi', 'en']) {
+      if (!process.env.SKIP_FIGURE_IMAGES && !fs.existsSync(path.join(root, `public/images/og/${a.key}-${loc}.jpg`))) e(`${loc}: no Open Graph image – run npm run articles:og`);
+    }
     const ids = loc => (a[loc]?.body ?? []).filter(b => b.type === 'figure').map(b => b.figure?.id).join(',');
     if (ids('vi') !== ids('en')) e(`figures differ between vi (${ids('vi')}) and en (${ids('en')})`);
     if (new Set(ids('vi').split(',')).size !== ids('vi').split(',').length) e('duplicate figure id');

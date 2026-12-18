@@ -1,10 +1,7 @@
 // Bảng giá / gói thương mại. Phạm vi từng gói đối chiếu với CONBASE_FEATURE_INVENTORY.md:
 // 'live' = chức năng đã có trong mã nguồn; 'roadmap' = lộ trình phát triển; 'service' = dịch vụ / hạng mục làm theo dự án, báo giá riêng.
-export type PackageKey = 'standard' | 'professional' | 'enterprise' | 'corporate';
-export const packageKeys: PackageKey[] = ['standard', 'professional', 'enterprise', 'corporate'];
-export type ScopeNote = 'live' | 'roadmap' | 'service';
-export interface PackageItem { text: string; note?: ScopeNote }
-export interface PackageContent { name: string; tagline: string; audience: string; includesPrev?: string; items: PackageItem[]; cta: string; recommended?: boolean }
+import type { PackageContent, PackageKey, ScopeNote } from '../pricing-keys';
+export type { PackageContent, PackageKey, ScopeNote } from '../pricing-keys';
 
 export const pricing = {
   metaTitle: 'Bảng giá phần mềm ERP xây dựng On-Premise – ConBase',
@@ -154,6 +151,22 @@ export const pricing = {
   finalCta: 'Đăng ký tư vấn miễn phí',
   finalNote: 'Buổi trao đổi tư vấn ban đầu không tính phí. Khảo sát chi tiết tại doanh nghiệp và triển khai được thực hiện theo phương án đã thống nhất.',
 
+  quiz: {
+    eyebrow: 'Gợi ý nhanh',
+    title: 'Gói nào phù hợp với doanh nghiệp của bạn?',
+    lead: 'Trả lời 4 câu hỏi để nhận gợi ý tham khảo. Gói cuối cùng được chốt sau khi chuyên gia ConBase tìm hiểu quy trình thực tế.',
+    questions: [
+      { id: 'size', q: 'Quy mô nhân sự', options: [['s', 'Dưới 50 người'], ['m', '50 – 200 người'], ['l', '201 – 1.000 người'], ['xl', 'Trên 1.000 người']] },
+      { id: 'projects', q: 'Số dự án triển khai đồng thời', options: [['s', '1 – 5'], ['m', '6 – 20'], ['l', '21 – 50'], ['xl', 'Trên 50']] },
+      { id: 'entities', q: 'Số pháp nhân / công ty thành viên cần quản lý', options: [['s', '1'], ['m', '2 – 3'], ['l', '4 – 10'], ['xl', 'Trên 10']] },
+      { id: 'scope', q: 'Nhu cầu chính hiện nay', options: [['s', 'Dự toán, dự án, mua hàng cơ bản'], ['m', 'Kiểm soát chi phí, hợp đồng, kho xuyên suốt'], ['l', 'Thêm tài chính, phê duyệt nhiều cấp, báo cáo điều hành'], ['xl', 'Hợp nhất nhiều công ty, tích hợp hệ thống khác']] },
+    ] as { id: string; q: string; options: [string, string][] }[],
+    result: 'Gợi ý tham khảo:',
+    resultNote: 'Đây chỉ là gợi ý dựa trên câu trả lời của bạn, không phải báo giá hay cam kết phạm vi.',
+    cta: 'Nhận báo giá gói này',
+    reset: 'Làm lại',
+    pending: 'Trả lời đủ 4 câu để xem gợi ý.',
+  },
   quote: {
     metaTitle: 'Nhận báo giá ConBase Construction ERP On-Premise',
     metaDescription: 'Gửi yêu cầu báo giá phần mềm ERP xây dựng ConBase: chọn gói Standard, Professional, Enterprise hoặc Corporate; chuyên gia ConBase sẽ liên hệ khảo sát nhu cầu.',

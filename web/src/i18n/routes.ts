@@ -13,7 +13,7 @@ export const articleKeys: ArticleKey[] = articleRecords.map(a => a.key);
 export const featuredArticleKeys: ArticleKey[] = ['construction-erp-guide', 'cost-control-wbs-cbs', 'estimating-library'];
 
 export type PageKind = 'home' | 'solutions' | 'solution' | 'industries' | 'industry' | 'platform' | 'about' | 'consultation' | 'demo'
-  | 'thanks' | 'insights' | 'article' | 'privacy' | 'pricing' | 'quote';
+  | 'thanks' | 'insights' | 'article' | 'privacy' | 'pricing' | 'quote' | 'compare' | 'resources';
 
 export interface PageDef { id: string; kind: PageKind; param?: string; paths: Record<Locale, string>; noindex?: boolean }
 
@@ -28,7 +28,7 @@ const industrySlugs: Record<IndustryKey, [string, string]> = {
   building: ['xay-dung-dan-dung', 'building-construction'], industrial: ['xay-dung-cong-nghiep', 'industrial-construction'],
   infrastructure: ['ha-tang', 'infrastructure'], mep: ['co-dien-me', 'mep-contractors'], consulting: ['tu-van-quan-ly-du-an', 'consulting-project-management'],
 };
-const articleSlugs = new Map(articleRecords.map(a => [a.key, [a.vi.slug, a.en.slug] as const]));
+const articleSlugs = new Map(articleRecords.map(a => [a.key, [a.vi, a.en] as const]));
 
 export const pages: PageDef[] = [
   { id: 'home', kind: 'home', paths: { vi: '/vi', en: '/en' } },
@@ -39,6 +39,8 @@ export const pages: PageDef[] = [
   { id: 'platform', kind: 'platform', paths: { vi: '/vi/nen-tang', en: '/en/platform' } },
   { id: 'pricing', kind: 'pricing', paths: { vi: '/vi/bang-gia', en: '/en/pricing' } },
   { id: 'quote', kind: 'quote', paths: { vi: '/vi/bang-gia/nhan-bao-gia', en: '/en/pricing/request-a-quote' } },
+  { id: 'compare', kind: 'compare', paths: { vi: '/vi/so-sanh/conbase-va-excel', en: '/en/compare/conbase-vs-spreadsheets' } },
+  { id: 'resources', kind: 'resources', paths: { vi: '/vi/tai-lieu', en: '/en/resources' } },
   { id: 'about', kind: 'about', paths: { vi: '/vi/gioi-thieu', en: '/en/about' } },
   { id: 'consultation', kind: 'consultation', paths: { vi: '/vi/dang-ky-tu-van', en: '/en/request-consultation' } },
   { id: 'demo', kind: 'demo', paths: { vi: '/vi/dat-lich-demo', en: '/en/book-a-demo' } },

@@ -17,6 +17,7 @@
 | `VITE_GTM_ID` | (trống) | Google Tag Manager `GTM-XXXX` |
 | `VITE_GA4_ID` | (trống) | GA4 `G-XXXX` |
 | `VITE_META_PIXEL_ID` | (trống) | Meta Pixel ID |
+| `PUBLISH_DATE` | ngày build | `YYYY-MM-DD`; bài viết có `published` sau ngày này không được build / xuất SQL (hẹn giờ xuất bản, xem `docs/CONTENT_CALENDAR.md`) |
 
 Không có giá trị nào được điền sẵn: website **không bao giờ** hiển thị số điện thoại, email, Zalo hay mã tracking giả. Khi chưa có
 hotline/email, footer hiển thị "Gửi yêu cầu qua biểu mẫu đăng ký tư vấn".
@@ -113,7 +114,9 @@ Cùng một nguồn này dùng cho website (prerender, sitemap, JSON-LD `Article
 |---|---|
 | Kiểm tra bài viết (cấu trúc, slug/tiêu đề trùng, danh mục, ảnh, liên kết `related`, không chứa URL/email/số điện thoại) | `npm run articles:check` – cũng tự chạy đầu `npm run build` |
 | Vẽ ảnh minh họa (sơ đồ) thành WebP | `npm run articles:figures` (hoặc `-- <key>` cho một bài) → `web/public/images/articles/<key>-<id>-<vi|en>.webp` (1760 px) + `-880.webp`, kích thước ghi vào `web/src/content/article-figures.json`. Cần Playwright + ImageMagick |
-| Sinh script SQL | `npm run articles:sql` → `api/database/seed/articles.sql` |
+| Sinh ảnh chia sẻ Open Graph 1200×630 | `npm run articles:og` (hoặc `-- <key>`; `--force` để vẽ lại) → `web/public/images/og/<key>-<vi|en>.jpg`. `articles:check` báo lỗi nếu thiếu |
+| Sinh script SQL | `npm run articles:sql` → `api/database/seed/articles.sql` (bỏ qua bài chưa đến ngày `published`) |
+| Checklist PDF (trang Tài liệu) | sửa `web/src/content/{vi,en}/resources.ts` → `npm run resources:pdf` → `web/public/resources/conbase-<key>-<vi|en>.pdf` |
 | Nạp vào CSDL | `sqlcmd -S <server> -d <database> -i api/database/seed/articles.sql` (sau khi API đã chạy migration `0002_articles.sql`) |
 
 - Bảng `web.Article`: một dòng cho mỗi bài × ngôn ngữ, khóa duy nhất (`ArticleKey`, `Locale`) và (`Locale`, `Slug`).

@@ -230,7 +230,7 @@ await run('form', async () => {
     await ap.getByRole('button', { name: code }).click();
     await ap.locator('aside h2', { hasText: marker }).waitFor();
     const detail = await ap.locator('aside').innerText();
-    const okAttr = detail.includes('e2e / test / website-qa') && detail.includes('2026-12-v1') && detail.includes('COST');
+    const okAttr = detail.includes('e2e / test / website-qa') && detail.includes('2026-12-v2') && detail.includes('COST');
     record('form', 'lead stored with attribution (UTM, landing page, consent)', okAttr, okAttr ? '' : detail.replace(/\s+/g, ' ').slice(0, 600));
     await ap.locator('aside select').first().selectOption('CONTACTED');
     await ap.getByText('Mới → Đã liên hệ').waitFor();
@@ -251,9 +251,110 @@ await run('form', async () => {
   await ctx.close();
 });
 
+// 3b. Conversion features: callback, package quiz, gated resources, compare page, article CTA, OG images, admin filters + CSV.
+await run('growth', async () => {
+  const ctx = await browser.newContext({ viewport: { width: 1366, height: 900 } });
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on('pageerror', e => errors.push(e.message));
+
+  // callback form (pricing page final section)
+  await page.goto(BASE + '/vi/bang-gia', { waitUntil: 'networkidle' });
+  const cb = page.getByTestId('callback-pricing');
+  await cb.getByRole('button', { name: 'Gọi lại cho tôi' }).click();
+  const cbErrors = await cb.locator('p.text-amber-200, p.text-red-700').count();
+  record('growth', 'callback: empty submit shows field errors, nothing sent', cbErrors >= 3, String(cbErrors));
+  await cb.locator('input[name=fullName]').fill('E2E Gọi lại');
+  await cb.locator('input[name=phone]').fill('0901 234 567');
+  await cb.locator('input[type=checkbox]').check();
+  await page.waitForTimeout(1600); // anti-bot minimum time on form
+  await cb.getByRole('button', { name: 'Gọi lại cho tôi' }).click();
+  const done = page.getByTestId('callback-done-pricing');
+  await done.waitFor();
+  const cbCode = (await done.innerText()).match(/LD-[\w-]+/)?.[0];
+  record('growth', 'callback: name + phone submitted → request code shown inline', !!cbCode, cbCode ?? '');
+
+  // package quiz
+  const quiz = page.getByTestId('pricing-quiz');
+  const pending = await page.getByTestId('quiz-package').count();
+  for (const [q, v] of [['size', 'l'], ['projects', 'm'], ['entities', 'm'], ['scope', 'm']]) await quiz.locator(`input[name="quiz-${q}"][value="${v}"]`).check();
+  const rec = await page.getByTestId('quiz-package').innerText();
+  record('growth', 'quiz: no suggestion before all answers; 201–1,000 staff → Enterprise', pending === 0 && rec.includes('Enterprise'), rec);
+  const quizText = await page.getByTestId('quiz-result').innerText();
+  record('growth', 'quiz: result shows no price', !/(₫|VNĐ|VND|\d{1,3}([.,]\d{3}){2,})/.test(quizText));
+  await page.getByTestId('quiz-result').getByRole('link').click();
+  await page.waitForURL(/\/vi\/bang-gia\/nhan-bao-gia\?package=enterprise$/);
+  await page.locator('#f-package').waitFor();
+  record('growth', 'quiz CTA opens the quote form with the suggested package', (await page.locator('#f-package').inputValue()) === 'ENTERPRISE');
+
+  // gated resources
+  await page.goto(BASE + '/vi/tai-lieu', { waitUntil: 'networkidle' });
+  const before = await page.getByTestId('resource-download-cost-control-checklist').count();
+  const rf = page.getByTestId('resource-form-cost-control-checklist');
+  await rf.getByRole('button').click();
+  const rfErr = await rf.locator('p.text-red-700').count();
+  await rf.locator('input[name=fullName]').fill('E2E Tài liệu');
+  await rf.locator('input[name=email]').fill('e2e-resource@example.test');
+  await rf.locator('input[name=companyName]').fill('Công ty Kiểm thử');
+  await rf.locator('input[type=checkbox]').check();
+  await page.waitForTimeout(1600);
+  await rf.getByRole('button').click();
+  const dl = page.getByTestId('resource-download-cost-control-checklist');
+  await dl.waitFor();
+  const href = await dl.getAttribute('href');
+  const pdf = await page.request.get(BASE + href);
+  const body = await pdf.body();
+  record('growth', 'resource: link hidden until the form is sent; validation on empty form', before === 0 && rfErr >= 4, String(rfErr));
+  record('growth', 'resource: after submit the PDF downloads (200, application/pdf)', pdf.status() === 200 && body.subarray(0, 4).toString() === '%PDF', `${href} ${pdf.status()}`);
+  for (const k of ['cost-control-checklist', 'erp-readiness-checklist']) for (const l of ['vi', 'en']) {
+    const r = await page.request.head(`${BASE}/resources/conbase-${k}-${l}.pdf`);
+    if (r.status() !== 200) record('growth', `resource PDF ${k}-${l} exists`, false, String(r.status()));
+  }
+
+  // compare page + product tour
+  await page.goto(BASE + '/vi/so-sanh/conbase-va-excel', { waitUntil: 'networkidle' });
+  const rows = await page.locator('[data-testid=compare-table] tbody tr').count();
+  for (const img of await page.locator('#product-tour img').all()) await img.scrollIntoViewIfNeeded();
+  await page.waitForLoadState('networkidle');
+  const tourImgs = await page.locator('#product-tour img').evaluateAll(imgs => imgs.filter(i => i.complete && i.naturalWidth > 0 && i.getAttribute('src').startsWith('/images/product/')).length);
+  const ld = await page.locator('script[type="application/ld+json"]').innerText();
+  record('growth', 'compare page: comparison table, real-screenshot tour, FAQ JSON-LD', rows >= 9 && tourImgs >= 6 && ld.includes('FAQPage'), `${rows} rows, ${tourImgs} shots`);
+  await page.goto(BASE + '/en/compare/conbase-vs-spreadsheets', { waitUntil: 'networkidle' });
+  record('growth', 'compare page EN renders', (await page.locator('h1').innerText()).length > 10);
+
+  // article CTA + per-article OG image
+  await page.goto(BASE + '/vi/kien-thuc/chuan-hoa-du-toan-dinh-muc-don-gia', { waitUntil: 'networkidle' });
+  const cta = page.getByTestId('article-cta');
+  const ctaLinks = await cta.locator('a').evaluateAll(as => as.map(a => a.getAttribute('href')));
+  record('growth', 'article: contextual CTA links to its module, demo and quote', ctaLinks.length === 3 && ctaLinks[0].startsWith('/vi/giai-phap/') && ctaLinks.some(h => h.includes('/vi/dat-lich-demo')) && ctaLinks.some(h => h.includes('/vi/bang-gia/nhan-bao-gia')), ctaLinks.join(' '));
+  const og = await page.locator('meta[property="og:image"]').getAttribute('content');
+  const ogRes = await page.request.get(BASE + og.replace(SITE, ''));
+  const ogW = await page.locator('meta[property="og:image:width"]').getAttribute('content');
+  record('growth', 'article: own 1200×630 OG image is served', /\/images\/og\/.+-vi\.jpg$/.test(og) && ogRes.status() === 200 && ogW === '1200', og);
+  record('growth', 'no page errors on the new features', errors.length === 0, errors.join(' | '));
+
+  // admin: filters, priority, overdue, CSV
+  if (process.env.ADMIN_EMAIL && process.env.ADMIN_PASSWORD) {
+    const ap = await ctx.newPage();
+    await ap.goto(BASE + '/admin');
+    await ap.fill('#a-email', process.env.ADMIN_EMAIL);
+    await ap.fill('#a-pass', process.env.ADMIN_PASSWORD);
+    await ap.getByRole('button', { name: 'Đăng nhập' }).click();
+    await ap.locator('select[aria-label="Loại yêu cầu"]').selectOption('CALLBACK');
+    await ap.getByRole('button', { name: cbCode }).waitFor();
+    const types = await ap.locator('tbody tr td:nth-child(3) span').allInnerTexts();
+    record('growth', 'admin: type filter shows the callback lead only among callbacks', types.length > 0 && types.every(t => t.startsWith('Gọi lại')), types.slice(0, 3).join(', '));
+    record('growth', 'admin: priority badge and overdue filter present', (await ap.locator('tbody tr').first().innerText()).includes('·') && (await ap.getByTestId('filter-overdue').count()) === 1);
+    const [download] = await Promise.all([ap.waitForEvent('download'), ap.getByTestId('export-csv').click()]);
+    const csv = fs.readFileSync(await download.path(), 'utf8');
+    record('growth', 'admin: CSV export (ADMIN) downloads filtered leads with BOM + header', csv.charCodeAt(0) === 0xfeff && csv.includes(cbCode) && /Code/i.test(csv.split('\n')[0]), download.suggestedFilename());
+  }
+  await ctx.close();
+});
+
 // 4. Responsive: no horizontal overflow, mobile menu & CTA bar.
 await run('responsive', async () => {
-  const pagesToCheck = ['/vi', '/en/solutions/estimation', '/vi/nganh-nghe/tong-thau-xay-dung', '/vi/dang-ky-tu-van', '/en/insights/construction-cost-control-wbs-cbs', '/vi/gioi-thieu', '/vi/bang-gia', '/en/pricing', '/vi/bang-gia/nhan-bao-gia'];
+  const pagesToCheck = ['/vi', '/en/solutions/estimation', '/vi/nganh-nghe/tong-thau-xay-dung', '/vi/dang-ky-tu-van', '/en/insights/construction-cost-control-wbs-cbs', '/vi/gioi-thieu', '/vi/bang-gia', '/en/pricing', '/vi/bang-gia/nhan-bao-gia', '/vi/so-sanh/conbase-va-excel', '/en/resources'];
   for (const [w, h] of [[360, 780], [390, 844], [768, 1024], [1024, 768], [1440, 900], [1920, 1080]]) {
     const ctx = await browser.newContext({ viewport: { width: w, height: h } });
     const page = await ctx.newPage();
@@ -282,7 +383,7 @@ await run('responsive', async () => {
 await run('a11y', async () => {
   const a11yCtx = await browser.newContext();
   const page = await a11yCtx.newPage();
-  for (const p of ['/vi', '/en', '/vi/giai-phap/quan-ly-chi-phi', '/en/industries/mep-contractors', '/vi/dang-ky-tu-van', '/en/book-a-demo', '/vi/kien-thuc/chuan-hoa-du-toan-dinh-muc-don-gia', '/en/about', '/vi/chinh-sach-bao-mat', '/en/insights', '/vi/bang-gia', '/en/pricing', '/vi/bang-gia/nhan-bao-gia']) {
+  for (const p of ['/vi', '/en', '/vi/giai-phap/quan-ly-chi-phi', '/en/industries/mep-contractors', '/vi/dang-ky-tu-van', '/en/book-a-demo', '/vi/kien-thuc/chuan-hoa-du-toan-dinh-muc-don-gia', '/en/about', '/vi/chinh-sach-bao-mat', '/en/insights', '/vi/bang-gia', '/en/pricing', '/vi/bang-gia/nhan-bao-gia', '/vi/so-sanh/conbase-va-excel', '/en/compare/conbase-vs-spreadsheets', '/vi/tai-lieu', '/en/resources']) {
     await page.goto(BASE + p, { waitUntil: 'networkidle' });
     const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
     const serious = r.violations.filter(v => v.impact === 'serious' || v.impact === 'critical');

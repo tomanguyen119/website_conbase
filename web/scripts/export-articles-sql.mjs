@@ -1,6 +1,6 @@
 // Generates api/database/seed/articles.sql from src/content/articles/*.json.
 // The script is idempotent: it upserts web.Article by (ArticleKey, Locale), only rewrites rows whose content changed,
-// and unpublishes (never deletes) rows whose article no longer exists in the code.
+// and unpublishes (never deletes) rows whose article no longer exists in the code or is scheduled for a later date.
 // Apply with: sqlcmd -S <server> -d <database> -i api/database/seed/articles.sql   (needs migration 0002 applied by the API)
 import fs from 'node:fs';
 import path from 'node:path';
@@ -18,8 +18,13 @@ const shotFiles = Object.fromEntries([...fs.readFileSync(path.join(root, 'src/co
 const q = s => (s === null || s === undefined ? 'NULL' : `N'${String(s).replace(/'/g, "''")}'`);
 const words = s => s.split(/\s+/).filter(Boolean).length;
 
+// Scheduled publishing, same rule as the website build (vite.config.ts): an article dated after today
+// (or PUBLISH_DATE=yyyy-mm-dd) is left out, so it stays unpublished in SQL until the script is regenerated on/after that date.
+const publishDate = process.env.PUBLISH_DATE || new Date().toISOString().slice(0, 10);
 const rows = [];
+let scheduled = 0;
 for (const { data: a } of loadArticles()) {
+  if (a.published > publishDate) { scheduled++; continue; }
   for (const loc of ['vi', 'en']) {
     const l = a[loc];
     const body = JSON.stringify(l.body.map(b => (b.type === 'figure' ? { ...b, image: `/images/articles/${a.key}-${b.figure.id}-${loc}.webp` } : b))), faq = JSON.stringify(l.faq ?? []);
@@ -60,4 +65,4 @@ WHEN NOT MATCHED BY TARGET THEN INSERT (${cols.join(', ')}, IsPublished)
   'GO', '',
 ].join('\n');
 fs.writeFileSync(out, sql);
-console.log(`wrote ${path.relative(path.resolve(root, '..'), out)}: ${rows.length} rows (${(sql.length / 1024).toFixed(0)} KB)`);
+console.log(`wrote ${path.relative(path.resolve(root, "..").replace(/\/$/, ""), out)}: ${rows.length} rows (${(sql.length / 1024).toFixed(0)} KB)${scheduled ? `, ${scheduled} article(s) scheduled after ${publishDate} left out` : ""}`);

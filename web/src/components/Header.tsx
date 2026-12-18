@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { ChevronDown, Globe, Menu, X } from 'lucide-react';
 import { industryKeys, solutionKeys, alternatePath } from '../i18n/routes';
 import { useLocale } from '../i18n/context';
+import { loadContent } from '../content';
 import { site } from '../config/site';
 import { track } from '../lib/analytics';
 import { Logo } from './Logo';
@@ -44,6 +45,7 @@ export function Header() {
   const langLink = (
     <Link to={alternatePath(pathname, other)} hrefLang={other} title={c.ui.switchLabel}
       onClick={() => track('switch_language', { to: other })}
+      onMouseEnter={() => void loadContent(other)} onFocus={() => void loadContent(other)} onTouchStart={() => void loadContent(other)}
       className="inline-flex items-center gap-1.5 rounded-md px-2.5 py-2 text-sm font-semibold text-ink-muted hover:text-brand">
       <Globe className="h-4 w-4" aria-hidden="true" />{other.toUpperCase()}<span className="sr-only" lang={other}> – {c.ui.switchTo}</span>
     </Link>

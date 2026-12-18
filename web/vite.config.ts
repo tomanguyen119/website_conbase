@@ -4,26 +4,37 @@ import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 
 /**
- * `virtual:article-meta`: the knowledge-centre article list WITHOUT bodies (title, description, slug, category…),
- * built from src/content/articles/*.json. Article bodies are code-split (one chunk per article) so the main bundle
- * does not grow with every new article; the prerendered HTML still contains the full text.
+ * Knowledge-centre article data from src/content/articles/*.json, split so the main bundle stays small:
+ * - `virtual:article-index`: key, slugs and dates only (needed by the router for every page);
+ * - `virtual:article-meta-vi` / `virtual:article-meta-en`: one language's list WITHOUT bodies (title, description, category…),
+ *   bundled with that language's content chunk. Bodies are code-split per article; the prerendered HTML has the full text.
+ * Scheduled publishing: an article whose `published` date is after the build date (or PUBLISH_DATE=yyyy-mm-dd) is left out.
  */
+export const publishDate = () => process.env.PUBLISH_DATE || new Date().toISOString().slice(0, 10);
 function articleMeta(): Plugin {
-  const id = 'virtual:article-meta', resolved = '\0' + id;
+  const ids = ['virtual:article-index', 'virtual:article-meta-vi', 'virtual:article-meta-en'];
   const dir = path.resolve(__dirname, 'src/content/articles');
   return {
     name: 'conbase-article-meta',
-    resolveId: s => (s === id ? resolved : undefined),
+    resolveId: s => (ids.includes(s) ? '\0' + s : undefined),
     load(s) {
-      if (s !== resolved) return;
+      const id = s.startsWith('\0') ? s.slice(1) : '';
+      if (!ids.includes(id)) return;
+      const today = publishDate();
       const list = fs.readdirSync(dir).filter(f => f.endsWith('.json')).sort().map(f => {
         const file = path.join(dir, f);
         this.addWatchFile(file);
-        const { vi, en, ...rest } = JSON.parse(fs.readFileSync(file, 'utf8'));
-        const strip = ({ body: _b, faq: _f, ...l }: Record<string, unknown>) => l;
-        return { ...rest, vi: strip(vi), en: strip(en) };
+        return JSON.parse(fs.readFileSync(file, 'utf8'));
+      }).filter(a => a.published <= today);
+      if (id === 'virtual:article-index') {
+        return `export default ${JSON.stringify(list.map(a => ({ key: a.key, published: a.published, updated: a.updated, vi: a.vi.slug, en: a.en.slug })))};`;
+      }
+      const l = id.endsWith('-vi') ? 'vi' : 'en';
+      const out = list.map(({ vi, en, ...rest }) => {
+        const { body: _b, faq: _f, slug: _s, ...m } = l === 'vi' ? vi : en;
+        return { ...rest, ...m };
       });
-      return `export default ${JSON.stringify(list)};`;
+      return `export default ${JSON.stringify(out)};`;
     },
   };
 }

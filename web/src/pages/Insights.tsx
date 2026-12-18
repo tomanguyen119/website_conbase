@@ -15,6 +15,25 @@ import { PageHero } from '../components/PageHero';
 import { ShotFrame } from '../components/Shot';
 import { CtaBand } from '../components/CtaBand';
 import { SolutionCard } from './Solutions';
+import { LinkButton } from '../components/ui';
+import type { SolutionKey } from '../i18n/routes';
+
+/** Contextual CTA after the article body: links to the article's first ConBase module. */
+function ArticleCta({ module, articleKey }: { module: SolutionKey; articleKey: string }) {
+  const { c, path } = useLocale();
+  const t = c.ui.articleCta;
+  return (
+    <aside className="mt-12 rounded-2xl bg-navy p-6 text-white sm:p-8" data-testid="article-cta" aria-label={t.eyebrow}>
+      <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-accent">{t.eyebrow}</p>
+      <p className="mt-2 font-display text-xl font-bold leading-snug">{t.text.replace('{module}', c.solutions[module].name)}</p>
+      <div className="mt-5 flex flex-wrap gap-3">
+        <LinkButton to={path(`solution:${module}`)} variant="accent" event="click_article_cta" arrow>{t.module}</LinkButton>
+        <LinkButton to={`${path('demo')}?source=article&article=${encodeURIComponent(articleKey)}`} variant="white" event="click_demo">{t.demo}</LinkButton>
+        <LinkButton to={path('quote')} variant="white" event="click_quote">{t.quote}</LinkButton>
+      </div>
+    </aside>
+  );
+}
 
 export function ArticleCard({ k }: { k: ArticleKey }) {
   const { c, locale, path } = useLocale();
@@ -111,6 +130,7 @@ export function Article({ page }: { page: PageDef }) {
           {body
             ? <div className="mt-6">{body.body.map((b, i) => <Block key={i} b={b} articleKey={a.key} locale={locale} />)}</div>
             : <div className="mt-10 space-y-4" aria-busy="true">{[0, 1, 2, 3].map(i => <div key={i} className="h-4 animate-pulse rounded bg-slate-200" />)}</div>}
+          {a.modules[0] && <ArticleCta module={a.modules[0]} articleKey={a.key} />}
           {body && body.faq.length > 0 && (
             <section aria-labelledby="h-faq" className="mt-14">
               <h2 id="h-faq" className="font-display text-2xl font-bold text-ink sm:text-[28px]">{u.faq}</h2>

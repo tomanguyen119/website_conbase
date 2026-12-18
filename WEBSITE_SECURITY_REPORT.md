@@ -22,7 +22,7 @@ Phạm vi: website tĩnh (`web/`), Lead API (`api/`), trang quản trị lead (`
 ## Bảo vệ dữ liệu cá nhân (Nghị định 13/2023/NĐ-CP)
 
 - Form có ô đồng ý bắt buộc (không đánh dấu sẵn) + liên kết tới Chính sách bảo mật (`/vi/chinh-sach-bao-mat`, `/en/privacy-policy`) + ghi chú mục đích ngay cạnh form.
-- Lưu bằng chứng đồng ý: phiên bản chính sách (`2026-12-v1`) + thời điểm.
+- Lưu bằng chứng đồng ý: phiên bản chính sách (`2026-12-v2`; v1 trước khi bổ sung biểu mẫu gọi lại / tải tài liệu) + thời điểm.
 - Tối thiểu hóa: IP chỉ lưu dạng HMAC-SHA256 có salt; không lưu cookie theo dõi khi chưa cấu hình analytics.
 - Chính sách nêu: bên xử lý, dữ liệu thu thập, mục đích, cơ sở xử lý, thời hạn lưu (tối đa 24 tháng), biện pháp bảo vệ, quyền của chủ thể dữ liệu, cách liên hệ.
 - **Cần doanh nghiệp xác nhận**: nội dung pháp lý của chính sách nên được bộ phận pháp chế của xFlow AI rà soát trước khi chạy chính thức; nếu bật GA4/Meta Pixel nên bổ sung banner đồng ý cookie.

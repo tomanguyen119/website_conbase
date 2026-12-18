@@ -7,7 +7,8 @@ import './index.css';
 import { App } from './App';
 import { initAnalytics } from './lib/analytics';
 import { captureAttribution } from './lib/attribution';
-import { matchPath } from './i18n/routes';
+import { localeOfPath, matchPath } from './i18n/routes';
+import { loadContent } from './content';
 import { loadArticleBody } from './content/articles';
 
 captureAttribution();
@@ -21,9 +22,14 @@ const app = (
     </BrowserRouter>
   </StrictMode>
 );
-// An article page needs its (code-split) body before hydration, so the client renders the same markup as the prerender.
-const current = matchPath(window.location.pathname)?.page;
-const ready = current?.kind === 'article' && current.param ? loadArticleBody(current.param) : Promise.resolve();
+// The page's language texts and, on an article page, its (code-split) body are loaded before hydration,
+// so the client renders the same markup as the prerender. The HTML is already on screen meanwhile.
+const m = matchPath(window.location.pathname);
+const current = m?.page;
+const ready = Promise.all([
+  loadContent(m?.locale ?? localeOfPath(window.location.pathname)),
+  current?.kind === 'article' && current.param ? loadArticleBody(current.param) : Promise.resolve(),
+]);
 void ready.finally(() => {
   if (root.hasChildNodes()) hydrateRoot(root, app);
   else createRoot(root).render(app);

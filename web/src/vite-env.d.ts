@@ -5,7 +5,15 @@ interface ImportMetaEnv {
   readonly VITE_GTM_ID?: string; readonly VITE_GA4_ID?: string; readonly VITE_META_PIXEL_ID?: string;
 }
 
-declare module 'virtual:article-meta' {
+declare module 'virtual:article-index' {
+  const list: { key: string; published: string; updated?: string; vi: string; en: string }[];
+  export default list;
+}
+declare module 'virtual:article-meta-vi' {
+  const list: unknown[];
+  export default list;
+}
+declare module 'virtual:article-meta-en' {
   const list: unknown[];
   export default list;
 }

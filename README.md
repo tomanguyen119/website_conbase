@@ -7,7 +7,7 @@ kèm hệ thống tiếp nhận và quản lý yêu cầu tư vấn / đặt l�
 
 | Thư mục | Nội dung |
 |---|---|
-| `web/` | Website React + TypeScript + Tailwind, prerender HTML tĩnh (269 trang, 103 bài viết song ngữ, trang Bảng giá + form Nhận báo giá), trang quản trị lead `/admin`, kiểm thử E2E |
+| `web/` | Website React + TypeScript + Tailwind, prerender HTML tĩnh (273 trang, 103 bài viết song ngữ có ảnh OG riêng, Bảng giá + công cụ gợi ý gói + form Nhận báo giá, trang So sánh ConBase vs Excel, Tài liệu miễn phí PDF, form “Gọi lại cho tôi”), trang quản trị lead `/admin`, kiểm thử E2E |
 | `api/` | Lead API ASP.NET Core 8 + Dapper + SQL Server, kiểm thử tích hợp xUnit |
 | `docs/` | Triển khai, cấu hình, bằng chứng kiểm thử |
 
@@ -15,11 +15,15 @@ kèm hệ thống tiếp nhận và quản lý yêu cầu tư vấn / đặt l�
 
 - [CONBASE_FEATURE_INVENTORY.md](CONBASE_FEATURE_INVENTORY.md) – kiểm kê chức năng ConBase từ mã nguồn (cơ sở cho mọi nội dung website) + ảnh chụp tương ứng
 - [WEBSITE_ARCHITECTURE.md](WEBSITE_ARCHITECTURE.md) – kiến trúc
-- [WEBSITE_TEST_REPORT.md](WEBSITE_TEST_REPORT.md) – kết quả kiểm thử (35/35 API, 327/327 E2E, Lighthouse)
+- [WEBSITE_TEST_REPORT.md](WEBSITE_TEST_REPORT.md) – kết quả kiểm thử (46/46 API, 350/350 E2E, Lighthouse)
 - [WEBSITE_SEO_REPORT.md](WEBSITE_SEO_REPORT.md) – SEO
 - [WEBSITE_SECURITY_REPORT.md](WEBSITE_SECURITY_REPORT.md) – bảo mật & bảo vệ dữ liệu cá nhân
 - [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) – triển khai
 - [docs/CONFIGURATION.md](docs/CONFIGURATION.md) – cấu hình (liên hệ, analytics, email, quản trị)
+- [docs/CONTENT_CALENDAR.md](docs/CONTENT_CALENDAR.md) – lịch nội dung & hẹn giờ xuất bản bài viết (`PUBLISH_DATE`)
+- [docs/GOOGLE_BUSINESS_PROFILE_AND_BACKLINKS.md](docs/GOOGLE_BUSINESS_PROFILE_AND_BACKLINKS.md) – hướng dẫn Google Business Profile & backlink
+- [docs/LEGAL_REVIEW_CHECKLIST.md](docs/LEGAL_REVIEW_CHECKLIST.md) – checklist rà soát pháp lý trước khi chạy production
+- CI: `.github/workflows/ci.yml` – API tests trên SQL Server, build + E2E (Chromium), smoke Firefox / WebKit
 
 ## Bắt đầu nhanh
 

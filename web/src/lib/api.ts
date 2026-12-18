@@ -1,10 +1,10 @@
 import type { Attribution } from './attribution';
 
 export interface LeadPayload extends Attribution {
-  type: 'CONSULTATION' | 'DEMO' | 'QUOTE';
-  fullName: string; companyName: string; jobTitle: string; phone: string; email: string;
-  industry: string; companySize: string; activeProjects: string; modules: string[];
-  requirements: string; contactTime: string; preferredDate?: string;
+  type: 'CONSULTATION' | 'DEMO' | 'QUOTE' | 'CALLBACK' | 'RESOURCE';
+  fullName: string; companyName?: string; jobTitle?: string; phone?: string; email?: string;
+  industry?: string; companySize?: string; activeProjects?: string; modules?: string[];
+  requirements?: string; contactTime?: string; preferredDate?: string; resource?: string;
   consent: boolean; consentVersion: string; locale: 'vi' | 'en'; sourcePage: string;
   website: string; // honeypot – must stay empty
   elapsedMs: number; // time spent on the form (anti-bot)

@@ -15,6 +15,24 @@ export const ui = {
     consult: 'Đăng ký tư vấn', demo: 'Đặt lịch Demo', explore: 'Khám phá tính năng', details: 'Xem chi tiết', learnMore: 'Tìm hiểu thêm',
     call: 'Gọi hotline', email: 'Gửi email', zalo: 'Chat Zalo', readArticle: 'Đọc bài viết', allArticles: 'Tất cả bài viết', backHome: 'Về trang chủ',
   },
+  callback: {
+    title: 'Bận? Để lại số điện thoại, chuyên gia ConBase sẽ gọi lại.',
+    name: 'Họ và tên', phone: 'Số điện thoại', submit: 'Gọi lại cho tôi',
+    consent: 'Tôi đồng ý để ConBase / xFlow AI dùng thông tin này để gọi lại tư vấn theo',
+    done: 'Đã nhận yêu cầu gọi lại. Mã yêu cầu:', doneNote: 'Chuyên gia ConBase sẽ liên hệ với bạn qua số điện thoại vừa để lại.',
+  },
+  articleCta: {
+    eyebrow: 'Áp dụng trên ConBase', text: 'Xem cách phân hệ {module} hỗ trợ nội dung trong bài viết này trên hệ thống thật.',
+    module: 'Xem phân hệ', quote: 'Nhận báo giá', demo: 'Đặt lịch Demo',
+  },
+  compareNav: 'ConBase vs Excel',
+  resourcesNav: 'Tài liệu miễn phí',
+  resourceForm: {
+    title: 'Nhận tài liệu', name: 'Họ và tên', email: 'Email công việc', company: 'Tên công ty',
+    consent: 'Tôi đồng ý để ConBase / xFlow AI lưu thông tin trên để gửi tài liệu và có thể liên hệ tư vấn theo',
+    submit: 'Tải tài liệu (PDF)', done: 'Cảm ơn bạn. Tài liệu đã sẵn sàng:', download: 'Tải PDF', pages: 'PDF · tiếng Việt',
+  },
+  tour: { eyebrow: 'Xem nhanh sản phẩm', title: 'Một vòng ConBase qua ảnh giao diện thật', lead: 'Ảnh chụp từ hệ thống ConBase với dữ liệu mẫu demo. Bấm vào ảnh để phóng to.' },
   ctaBand: {
     title: 'Bạn đang gặp khó khăn trong việc quản lý chi phí và tiến độ công trình?',
     text: 'Hãy để ConBase giúp doanh nghiệp xây dựng hệ thống quản trị phù hợp – từ đấu thầu, dự toán đến thi công, chi phí và tài chính.',

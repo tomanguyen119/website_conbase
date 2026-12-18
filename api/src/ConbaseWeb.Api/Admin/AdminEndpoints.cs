@@ -26,6 +26,8 @@ public static class AdminEndpoints
         var g = app.MapGroup("/api/admin").RequireAuthorization();
         g.MapGet("/users", ListUsersAsync);
         g.MapGet("/leads", ListLeadsAsync);
+        // CSV contains personal data: administrators only, never sales accounts.
+        g.MapGet("/leads/export", ExportLeadsAsync).RequireAuthorization(p => p.RequireRole("ADMIN"));
         g.MapGet("/leads/{id:long}", GetLeadAsync);
         g.MapPatch("/leads/{id:long}", PatchLeadAsync);
         g.MapPost("/leads/{id:long}/activities", AddActivityAsync);
@@ -69,33 +71,104 @@ public static class AdminEndpoints
         return Results.Ok(new { success = true, data = rows });
     }
 
-    private static async Task<IResult> ListLeadsAsync(Db db, string? status, string? q, int page = 1, int pageSize = 25)
+    /// <summary>
+    /// Priority score (0–100) from what the lead told us: request type, package, company size, legal entities, projects.
+    /// HIGH ≥ 50, MEDIUM ≥ 25, LOW otherwise. Kept in SQL so the list can be filtered and sorted by it.
+    /// </summary>
+    internal const string ScoreSql = """
+        (CASE l.Type WHEN 'QUOTE' THEN 20 WHEN 'DEMO' THEN 15 WHEN 'CONSULTATION' THEN 10 WHEN 'CALLBACK' THEN 10 ELSE 0 END
+         + CASE l.Package WHEN 'CORPORATE' THEN 30 WHEN 'ENTERPRISE' THEN 25 WHEN 'PROFESSIONAL' THEN 15 WHEN 'STANDARD' THEN 10 ELSE 0 END
+         + CASE l.CompanySize WHEN '1000+' THEN 25 WHEN '501-1000' THEN 20 WHEN '201-500' THEN 15 WHEN '51-200' THEN 8 ELSE 0 END
+         + CASE l.LegalEntities WHEN '10+' THEN 15 WHEN '4-10' THEN 15 WHEN '2-3' THEN 8 ELSE 0 END
+         + CASE l.ActiveProjects WHEN '50+' THEN 15 WHEN '21-50' THEN 12 WHEN '6-20' THEN 6 ELSE 0 END)
+        """;
+    private const string OverdueSql = "(CASE WHEN l.Status = 'NEW' AND l.CreatedAt < DATEADD(HOUR, -24, SYSUTCDATETIME()) THEN 1 ELSE 0 END)";
+    private static readonly string[] Priorities = ["HIGH", "MEDIUM", "LOW"];
+
+    private sealed record LeadFilter(string? Status, string? Like, string? Type, string? Package, string? Priority, bool Overdue);
+
+    private static (LeadFilter? Filter, IResult? Error) ParseFilter(string? status, string? q, string? type, string? package, string? priority, bool? overdue)
     {
-        if (status is not null && !LeadRules.Statuses.Contains(status)) return Results.BadRequest(new { success = false, error = "invalid_status" });
-        page = Math.Max(1, page); pageSize = Math.Clamp(pageSize, 1, 100);
+        if (status is not null && !LeadRules.Statuses.Contains(status)) return (null, Results.BadRequest(new { success = false, error = "invalid_status" }));
+        if (type is not null && !LeadRules.Types.Contains(type)) return (null, Results.BadRequest(new { success = false, error = "invalid_type" }));
+        if (package is not null && !LeadRules.Packages.Contains(package)) return (null, Results.BadRequest(new { success = false, error = "invalid_package" }));
+        if (priority is not null && !Priorities.Contains(priority)) return (null, Results.BadRequest(new { success = false, error = "invalid_priority" }));
         var like = string.IsNullOrWhiteSpace(q) ? null : "%" + q.Trim().Replace("[", "[[]").Replace("%", "[%]").Replace("_", "[_]") + "%";
+        return (new LeadFilter(status, like, type, package, priority, overdue == true), null);
+    }
+
+    private const string FilterWhere = $"""
+        WHERE (@Status IS NULL OR l.Status = @Status) AND (@Type IS NULL OR l.Type = @Type) AND (@Package IS NULL OR l.Package = @Package)
+          AND (@Overdue = 0 OR {OverdueSql} = 1)
+          AND (@Priority IS NULL OR (CASE WHEN {ScoreSql} >= 50 THEN 'HIGH' WHEN {ScoreSql} >= 25 THEN 'MEDIUM' ELSE 'LOW' END) = @Priority)
+          AND (@Like IS NULL OR l.Code LIKE @Like OR l.FullName LIKE @Like OR l.CompanyName LIKE @Like OR l.Email LIKE @Like OR l.Phone LIKE @Like)
+        """;
+
+    private static async Task<IResult> ListLeadsAsync(Db db, string? status, string? q, string? type, string? package, string? priority, bool? overdue, int page = 1, int pageSize = 25)
+    {
+        var (f, err) = ParseFilter(status, q, type, package, priority, overdue);
+        if (f is null) return err!;
+        page = Math.Max(1, page); pageSize = Math.Clamp(pageSize, 1, 100);
         await using var c = await db.OpenAsync();
-        const string where = "WHERE (@status IS NULL OR l.Status = @status) AND (@like IS NULL OR l.Code LIKE @like OR l.FullName LIKE @like OR l.CompanyName LIKE @like OR l.Email LIKE @like OR l.Phone LIKE @like)";
-        var args = new { status, like, skip = (page - 1) * pageSize, take = pageSize };
-        var total = await c.ExecuteScalarAsync<int>($"SELECT COUNT(*) FROM web.Lead l {where}", args);
+        var args = new { f.Status, f.Like, f.Type, f.Package, f.Priority, f.Overdue, skip = (page - 1) * pageSize, take = pageSize };
+        var total = await c.ExecuteScalarAsync<int>($"SELECT COUNT(*) FROM web.Lead l {FilterWhere}", args);
         var items = await c.QueryAsync($"""
             SELECT l.Id AS id, l.Code AS code, l.Type AS type, l.Status AS status, l.FullName AS fullName, l.CompanyName AS companyName, l.Phone AS phone, l.Email AS email,
-                   l.Industry AS industry, l.Modules AS modules, l.Package AS package, l.LeadSource AS leadSource, l.Locale AS locale, l.UtmSource AS utmSource, l.UtmCampaign AS utmCampaign, l.CreatedAt AS createdAt,
-                   l.AssignedToId AS assignedToId, u.DisplayName AS assignedToName
-            FROM web.Lead l LEFT JOIN web.AdminUser u ON u.Id = l.AssignedToId {where}
+                   l.Industry AS industry, l.Modules AS modules, l.Package AS package, l.LeadSource AS leadSource, l.Resource AS resource, l.Locale AS locale,
+                   l.UtmSource AS utmSource, l.UtmCampaign AS utmCampaign, l.CreatedAt AS createdAt,
+                   l.AssignedToId AS assignedToId, u.DisplayName AS assignedToName, {ScoreSql} AS score, CAST({OverdueSql} AS bit) AS overdue
+            FROM web.Lead l LEFT JOIN web.AdminUser u ON u.Id = l.AssignedToId {FilterWhere}
             ORDER BY l.CreatedAt DESC, l.Id DESC OFFSET @skip ROWS FETCH NEXT @take ROWS ONLY
             """, args);
         var counts = await c.QueryAsync("SELECT Status AS status, COUNT(*) AS count FROM web.Lead GROUP BY Status");
-        return Results.Ok(new { success = true, data = new { total, page, pageSize, items, counts } });
+        var overdueCount = await c.ExecuteScalarAsync<int>($"SELECT COUNT(*) FROM web.Lead l WHERE {OverdueSql} = 1");
+        return Results.Ok(new { success = true, data = new { total, page, pageSize, items, counts, overdue = overdueCount } });
+    }
+
+    /// <summary>CSV (UTF-8 with BOM for Excel) of the filtered leads, newest first, at most 5,000 rows. Cells are protected against formula injection.</summary>
+    private static async Task<IResult> ExportLeadsAsync(Db db, ClaimsPrincipal user, ILogger<LoginRequest> log, string? status, string? q, string? type, string? package, string? priority, bool? overdue)
+    {
+        var (f, err) = ParseFilter(status, q, type, package, priority, overdue);
+        if (f is null) return err!;
+        await using var c = await db.OpenAsync();
+        var rows = await c.QueryAsync($"""
+            SELECT TOP (5000) l.Code, l.CreatedAt, l.Type, l.Status, {ScoreSql} AS Score, l.FullName, l.CompanyName, l.JobTitle, l.Phone, l.Email, l.Industry,
+                   l.CompanySize, l.ActiveProjects, l.LegalEntities, l.Package, l.Modules, l.Resource, l.LeadSource, l.Locale, l.SourcePage,
+                   l.UtmSource, l.UtmMedium, l.UtmCampaign, u.DisplayName AS AssignedTo
+            FROM web.Lead l LEFT JOIN web.AdminUser u ON u.Id = l.AssignedToId {FilterWhere}
+            ORDER BY l.CreatedAt DESC, l.Id DESC
+            """, new { f.Status, f.Like, f.Type, f.Package, f.Priority, f.Overdue });
+        var sb = new System.Text.StringBuilder();
+        string[] cols = ["Code", "CreatedAt", "Type", "Status", "Score", "FullName", "CompanyName", "JobTitle", "Phone", "Email", "Industry", "CompanySize",
+            "ActiveProjects", "LegalEntities", "Package", "Modules", "Resource", "LeadSource", "Locale", "SourcePage", "UtmSource", "UtmMedium", "UtmCampaign", "AssignedTo"];
+        sb.AppendLine(string.Join(",", cols));
+        var n = 0;
+        foreach (IDictionary<string, object?> r in rows)
+        {
+            sb.AppendLine(string.Join(",", cols.Select(k => Csv(r[k] is DateTime d ? d.ToString("yyyy-MM-dd HH:mm") : r[k]?.ToString()))));
+            n++;
+        }
+        log.LogInformation("Lead CSV export by admin {Actor}: {Rows} rows", ActorId(user), n);
+        var bytes = System.Text.Encoding.UTF8.GetPreamble().Concat(System.Text.Encoding.UTF8.GetBytes(sb.ToString())).ToArray();
+        return Results.File(bytes, "text/csv; charset=utf-8", $"conbase-leads-{DateTime.UtcNow:yyyyMMdd-HHmm}.csv");
+    }
+
+    /// <summary>Quotes a CSV cell; a leading = + - @ (or tab/CR) is prefixed with ' so spreadsheets never evaluate it as a formula.</summary>
+    public static string Csv(string? v)
+    {
+        if (string.IsNullOrEmpty(v)) return "";
+        if ("=+-@\t\r".Contains(v[0])) v = "'" + v;
+        return "\"" + v.Replace("\"", "\"\"") + "\"";
     }
 
     private static async Task<IResult> GetLeadAsync(long id, Db db)
     {
         await using var c = await db.OpenAsync();
-        var lead = await c.QuerySingleOrDefaultAsync("""
+        var lead = await c.QuerySingleOrDefaultAsync($"""
             SELECT l.Id AS id, l.Code AS code, l.Type AS type, l.Status AS status, l.FullName AS fullName, l.CompanyName AS companyName, l.JobTitle AS jobTitle,
                    l.Phone AS phone, l.Email AS email, l.Industry AS industry, l.CompanySize AS companySize, l.ActiveProjects AS activeProjects, l.Modules AS modules,
-                   l.Package AS package, l.LegalEntities AS legalEntities, l.LeadSource AS leadSource,
+                   l.Package AS package, l.LegalEntities AS legalEntities, l.LeadSource AS leadSource, l.Resource AS resource,
+                   {ScoreSql} AS score,
                    l.Requirements AS requirements, l.ContactTime AS contactTime, l.PreferredDate AS preferredDate, l.Locale AS locale, l.SourcePage AS sourcePage,
                    l.LandingPage AS landingPage, l.Referrer AS referrer, l.UtmSource AS utmSource, l.UtmMedium AS utmMedium, l.UtmCampaign AS utmCampaign,
                    l.UtmTerm AS utmTerm, l.UtmContent AS utmContent, l.ConsentVersion AS consentVersion, l.ConsentAt AS consentAt, l.CreatedAt AS createdAt,

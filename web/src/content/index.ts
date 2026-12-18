@@ -1,22 +1,21 @@
 import type { Locale } from '../i18n/routes';
-import { ui as viUi, shotText as viShots } from './vi/ui';
-import { ui as enUi, shotText as enShots } from './en/ui';
-import { pages as viPages } from './vi/pages';
-import { pages as enPages } from './en/pages';
-import { solutions as viSolutions } from './vi/solutions';
-import { solutions as enSolutions } from './en/solutions';
-import { industries as viIndustries } from './vi/industries';
-import { industries as enIndustries } from './en/industries';
-import { articles as viArticles } from './vi/articles';
-import { articles as enArticles } from './en/articles';
-import { legal as viLegal } from './vi/legal';
-import { legal as enLegal } from './en/legal';
-import { pricing as viPricing } from './vi/pricing';
-import { pricing as enPricing } from './en/pricing';
+import type viBundle from './vi';
 
-const dict = {
-  vi: { ui: viUi, shots: viShots, pages: viPages, solutions: viSolutions, industries: viIndustries, articles: viArticles, legal: viLegal, pricing: viPricing },
-  en: { ui: enUi, shots: enShots, pages: enPages, solutions: enSolutions, industries: enIndustries, articles: enArticles, legal: enLegal, pricing: enPricing },
-};
-export type Content = (typeof dict)['vi'];
-export const content = (locale: Locale): Content => dict[locale] as Content;
+/**
+ * Site texts per language. Each language is its own chunk: a page only downloads the language it is in.
+ * The browser calls loadContent(locale) before rendering (main.tsx, App.tsx); the prerender registers both up front.
+ */
+export type Content = typeof viBundle;
+const dict: Partial<Record<Locale, Content>> = {};
+const loaders: Record<Locale, () => Promise<{ default: Content }>> = { vi: () => import('./vi'), en: () => import('./en') };
+
+export const registerContent = (locale: Locale, c: Content) => { dict[locale] = c; };
+export const isContentLoaded = (locale: Locale) => !!dict[locale];
+export async function loadContent(locale: Locale): Promise<void> {
+  if (!dict[locale]) dict[locale] = (await loaders[locale]()).default;
+}
+export function content(locale: Locale): Content {
+  const c = dict[locale];
+  if (!c) throw new Error(`Content for "${locale}" is not loaded yet`);
+  return c;
+}

@@ -1,4 +1,5 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { isContentLoaded, loadContent } from './content';
 import { useLocation } from 'react-router-dom';
 import { localeOfPath, matchPath, type PageDef } from './i18n/routes';
 import { LocaleProvider } from './i18n/context';
@@ -15,6 +16,8 @@ import { About, NotFound, Platform, Privacy } from './pages/Company';
 import { LeadForm } from './pages/LeadForm';
 import { Thanks } from './pages/Thanks';
 import { Pricing } from './pages/Pricing';
+import { Compare } from './pages/Compare';
+import { Resources } from './pages/Resources';
 
 function PageView({ page }: { page?: PageDef }) {
   if (!page) return <NotFound />;
@@ -28,6 +31,8 @@ function PageView({ page }: { page?: PageDef }) {
     case 'about': return <About page={page} />;
     case 'consultation': case 'demo': case 'quote': return <LeadForm page={page} />;
     case 'pricing': return <Pricing page={page} />;
+    case 'compare': return <Compare page={page} />;
+    case 'resources': return <Resources page={page} />;
     case 'thanks': return <Thanks />;
     case 'insights': return <InsightsIndex page={page} />;
     case 'article': return <Article page={page} />;
@@ -40,14 +45,20 @@ export function App() {
   const m = matchPath(pathname);
   const locale = m?.locale ?? localeOfPath(pathname);
   const first = useRef(true);
+  // Texts are loaded per language; a switch to a language not loaded yet waits for its chunk (normally already cached).
+  const [, setLoaded] = useState(0);
+  const ready = isContentLoaded(locale);
+  useEffect(() => { if (!ready) void loadContent(locale).then(() => setLoaded(n => n + 1)); }, [locale, ready]);
 
   useEffect(() => {
+    if (!ready) return;
     if (first.current) first.current = false;
     else { applyHead(headFor(pathname)); window.scrollTo(0, 0); document.getElementById('main')?.focus({ preventScroll: true }); }
     track('page_view', { page_path: pathname, page_location: window.location.href, page_title: document.title, language: locale });
     if (m?.page.kind === 'solution') track('view_solution', { solution: m.page.param, language: locale });
-  }, [pathname]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [pathname, ready]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  if (!ready) return null;
   const isForm = m?.page.kind === 'consultation' || m?.page.kind === 'demo' || m?.page.kind === 'quote';
   return (
     <LocaleProvider locale={locale} pathname={pathname}>

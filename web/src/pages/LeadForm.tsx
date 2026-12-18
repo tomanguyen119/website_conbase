@@ -89,7 +89,7 @@ export function LeadForm({ page }: { page: PageDef }) {
     setStatus('idle');
     if (r.ok) {
       try { sessionStorage.setItem(LEAD_CODE_KEY, r.code); sessionStorage.setItem(LEAD_TYPE_KEY, payload.type); } catch { /* ignore */ }
-      track('submit_lead', { form_type: payload.type, modules: payload.modules.join(','), package: payload.package, lead_source: payload.leadSource, locale });
+      track('submit_lead', { form_type: payload.type, modules: (payload.modules ?? []).join(','), package: payload.package, lead_source: payload.leadSource, locale });
       navigate(path('thanks'));
       return;
     }

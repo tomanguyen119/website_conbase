@@ -9,11 +9,15 @@ const { render, pages, locales } = await import(pathToFileURL(path.join(root, 'd
 // Inline the (small, ~8 KB gzip) stylesheet so the prerendered HTML paints without a render-blocking request.
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8').replace(/<link rel="stylesheet"[^>]*href="(\/assets\/[^"]+\.css)"[^>]*>/g,
   (_, href) => `<style>${fs.readFileSync(path.join(dist, href), 'utf8')}</style>`);
+const assetFiles = fs.readdirSync(path.join(dist, 'assets'));
+const localeChunks = Object.fromEntries(['vi', 'en'].map(l => [l, assetFiles.find(f => new RegExp(`^${l}-[\\w-]+\\.js$`).test(f))]));
 const siteUrl = (process.env.VITE_SITE_URL || 'https://www.conbase.vn').replace(/\/$/, '');
 
 function write(url, file) {
   const { html, head, lang } = render(url);
-  const out = template.replace('<html lang="vi">', `<html lang="${lang}">`).replace('<!--head-->', head).replace('<!--app-->', html);
+  // Preload the page's language chunk (content/{vi,en}) so hydration does not wait for an extra round trip.
+  const preload = localeChunks[lang] ? `<link rel="modulepreload" crossorigin href="/assets/${localeChunks[lang]}">` : '';
+  const out = template.replace('<html lang="vi">', `<html lang="${lang}">`).replace('<!--head-->', head + preload).replace('<!--app-->', html);
   const target = path.join(dist, file);
   fs.mkdirSync(path.dirname(target), { recursive: true });
   fs.writeFileSync(target, out);
