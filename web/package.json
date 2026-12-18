@@ -5,9 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
+    "build": "node scripts/validate-articles.mjs && tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
     "preview": "node scripts/serve.mjs",
     "typecheck": "tsc -b",
+    "articles:check": "node scripts/validate-articles.mjs",
+    "articles:sql": "node scripts/export-articles-sql.mjs",
     "test:e2e": "node e2e/run-all.mjs",
     "screenshots": "node scripts/capture-screenshots.cjs"
   },

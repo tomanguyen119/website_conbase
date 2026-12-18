@@ -1,0 +1,291 @@
+{
+  "key": "weekly-payment-plan",
+  "published": "2026-12-18",
+  "cover": "paymentPlan",
+  "modules": [
+    "finance"
+  ],
+  "related": [
+    "project-cashflow-forecast",
+    "payables-management",
+    "four-eyes-approval"
+  ],
+  "vi": {
+    "slug": "ke-hoach-chi-tuan-lenh-chi",
+    "title": "Kế hoạch thanh toán theo tuần và lệnh chi có phê duyệt",
+    "description": "Cách lập kế hoạch thanh toán theo tuần cho nhà thầu: gom đề nghị chi, so số dư khả dụng, tiêu chí ưu tiên, phê duyệt và lệnh chi theo nguyên tắc bốn mắt.",
+    "category": "Tài chính & dòng tiền",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Kế hoạch thanh toán theo tuần là công cụ đơn giản nhưng hiệu quả để doanh nghiệp xây dựng kiểm soát tiền ra. Khi mỗi công trình, mỗi phòng ban tự gửi đề nghị chi bất cứ lúc nào, kế toán và giám đốc tài chính phải xử lý dồn dập, khó ưu tiên và dễ chi vượt khả năng. Ngược lại, một chu kỳ chi tuần cố định cùng lệnh chi có phê duyệt giúp tiền được dùng đúng thứ tự, có căn cứ và có người chịu trách nhiệm."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này trình bày cách thiết lập kế hoạch chi tuần cho nhà thầu: thu thập đề nghị thanh toán, so với số dư khả dụng, sắp xếp ưu tiên, phê duyệt, phát hành lệnh chi và xác nhận đã chi, cùng những nguyên tắc kiểm soát nội bộ cần có."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao nên chi theo kế hoạch tuần"
+      },
+      {
+        "type": "p",
+        "text": "Doanh nghiệp xây dựng có rất nhiều khoản phải trả: nhà cung cấp vật tư, thầu phụ, tổ đội, thuê máy, chi phí chung tại công trường, thuế, lãi vay. Nếu chi theo kiểu “ai đề nghị trước được trả trước”, những khoản quan trọng có thể bị chậm trong khi các khoản chưa gấp lại được thanh toán."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Gom đề nghị theo chu kỳ giúp ban tài chính nhìn toàn cảnh nhu cầu chi trong tuần.",
+          "So nhu cầu với số dư khả dụng thực tế để không cam kết chi vượt khả năng.",
+          "Ưu tiên có chủ đích: khoản ảnh hưởng tiến độ, khoản có phạt chậm trả, khoản nghĩa vụ bắt buộc.",
+          "Tạo nhịp làm việc ổn định cho kế toán, nhà cung cấp và thầu phụ: họ biết khi nào được xét chi."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Quy trình kế hoạch chi tuần năm bước"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Thu thập đề nghị: các đề nghị thanh toán nhà cung cấp, thầu phụ, tạm ứng, chi phí khác được gửi trước một mốc cố định, ví dụ trưa thứ Năm, kèm hồ sơ (hóa đơn, biên bản nghiệm thu, đối chiếu công nợ).",
+          "Kiểm tra hồ sơ: kế toán công nợ kiểm tra tính hợp lệ, đối chiếu với đơn hàng, hợp đồng và khối lượng nghiệm thu; khoản thiếu hồ sơ được trả lại, không đưa vào kế hoạch.",
+          "Lập kế hoạch: tổng hợp các khoản hợp lệ, so với số dư khả dụng của tuần, đề xuất khoản chi toàn bộ, chi một phần hoặc lùi sang tuần sau.",
+          "Phê duyệt: kế hoạch được trình theo cấp thẩm quyền, thường là kế toán trưởng rồi giám đốc tài chính; khoản lớn có thể cần thêm tổng giám đốc.",
+          "Phát hành lệnh chi và xác nhận: lệnh chi được thực hiện qua ngân hàng hoặc quỹ, sau đó một người khác xác nhận đã chi kèm số tham chiếu giao dịch."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Số dư khả dụng là gì?"
+      },
+      {
+        "type": "p",
+        "text": "Số dư khả dụng không đơn giản là số dư tài khoản ngân hàng. Nên trừ đi các khoản đã cam kết chi trong tuần (lương, thuế, nợ vay đến hạn), số dư tối thiểu doanh nghiệp muốn giữ, và cộng các khoản thu đã chắc chắn sẽ về trong tuần. Dự báo dòng tiền dự án và công ty là nguồn để xác định con số này."
+      },
+      {
+        "type": "h2",
+        "text": "Nguyên tắc ưu tiên thanh toán"
+      },
+      {
+        "type": "p",
+        "text": "Khi nhu cầu chi lớn hơn số dư khả dụng, cần một bộ tiêu chí ưu tiên được ban lãnh đạo thống nhất trước, thay vì quyết định theo cảm tính mỗi tuần. Một gợi ý:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Nghĩa vụ bắt buộc: lương, bảo hiểm, thuế, nợ vay đến hạn.",
+          "Khoản ảnh hưởng trực tiếp tiến độ: vật tư chính sắp giao, thầu phụ đang ở đường găng.",
+          "Khoản quá hạn có phạt hoặc rủi ro bị dừng cung cấp.",
+          "Khoản đến hạn theo hợp đồng.",
+          "Khoản chưa đến hạn hoặc có thể đàm phán lùi."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Ví dụ giả định"
+      },
+      {
+        "type": "p",
+        "text": "Tuần này số dư khả dụng sau khi trừ lương và thuế là 5 tỷ đồng, trong khi tổng đề nghị hợp lệ là 8,3 tỷ đồng. Kế hoạch ưu tiên: 1,6 tỷ cho nhà cung cấp thép để kịp đổ bê tông sàn tầng 5, 1,9 tỷ cho thầu phụ cơ điện đã nghiệm thu đợt 3, 0,8 tỷ cho khoản thuê cẩu tháp đã quá hạn, 0,7 tỷ thanh toán một phần cho nhà cung cấp hoàn thiện. 3,3 tỷ còn lại được lùi sang tuần sau, nhà cung cấp được thông báo trước. Khi lùi chi, cần cập nhật lại dự báo dòng tiền để thấy ảnh hưởng ở các tuần tiếp theo."
+      },
+      {
+        "type": "h2",
+        "text": "Lệnh chi và nguyên tắc bốn mắt"
+      },
+      {
+        "type": "p",
+        "text": "Kế hoạch đã duyệt chỉ là quyết định chi; việc chi thực tế cần lệnh chi riêng, có kiểm soát. Các nguyên tắc nên áp dụng:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Người lập đề nghị, người duyệt và người thực hiện chi là những người khác nhau.",
+          "Lệnh chi chỉ được đánh dấu “đã chi” khi một người khác với người lập xác nhận, kèm số tham chiếu giao dịch ngân hàng.",
+          "Ngưỡng phê duyệt theo giá trị: khoản càng lớn càng cần cấp duyệt cao hơn.",
+          "Ủy quyền phê duyệt có thời hạn khi người duyệt vắng mặt, thay vì chia sẻ tài khoản.",
+          "Đối chiếu sao kê ngân hàng định kỳ để phát hiện khoản chi không có lệnh chi tương ứng."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Các nguyên tắc này không nhằm làm chậm thanh toán, mà để mỗi đồng chi ra đều có hồ sơ, có người duyệt và có thể truy vết khi kiểm toán hoặc khi quyết toán với chủ đầu tư, thầu phụ."
+      },
+      {
+        "type": "quote",
+        "text": "Kế hoạch chi tuần biến câu hỏi “trả ai trước” từ một cuộc tranh luận thành một quyết định có tiêu chí."
+      },
+      {
+        "type": "h2",
+        "text": "ERP xây dựng hỗ trợ kế hoạch thanh toán như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP có chức năng kế hoạch chi tuần dựa trên số dư khả dụng, tổng hợp từ các đề nghị thanh toán nhà cung cấp (tạm ứng, thanh toán, quyết toán, thu hồi), công nợ phải trả và các khoản chi khác. Kế hoạch và đề nghị đi qua quy trình phê duyệt cấu hình được nhiều bước, theo ngưỡng giá trị và có ủy quyền. Lệnh chi chỉ được ghi nhận đã chi khi một người dùng khác xác nhận kèm số tham chiếu ngân hàng; đối chiếu sao kê hỗ trợ tệp Excel/CSV và MT940. Trợ lý AI có thể đề xuất bản nháp kế hoạch chi tuần để người dùng xác nhận hoặc từ chối – tính năng này cần doanh nghiệp cấu hình khóa API của nhà cung cấp AI. Hệ thống không tự chuyển tiền; kết nối ngân hàng trực tiếp hiện mới triển khai một phần."
+      },
+      {
+        "type": "p",
+        "text": "Nếu doanh nghiệp muốn chuẩn hóa chu kỳ chi tuần, có thể đăng ký buổi trao đổi để xem quy trình này trên dữ liệu mẫu và điều chỉnh theo cấp thẩm quyền hiện có."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Kế hoạch chi tuần là gì?",
+        "a": "Là việc gom các đề nghị thanh toán hợp lệ theo chu kỳ tuần, so với số dư khả dụng, sắp xếp ưu tiên và trình duyệt trước khi phát hành lệnh chi."
+      },
+      {
+        "q": "Nên ưu tiên thanh toán khoản nào trước khi thiếu tiền?",
+        "a": "Thường ưu tiên nghĩa vụ bắt buộc như lương, thuế, nợ vay, sau đó đến khoản ảnh hưởng trực tiếp tiến độ và khoản quá hạn có phạt. Bộ tiêu chí nên được ban lãnh đạo thống nhất trước."
+      },
+      {
+        "q": "Lệnh chi khác đề nghị thanh toán thế nào?",
+        "a": "Đề nghị thanh toán là yêu cầu kèm hồ sơ để xin chi, còn lệnh chi là chỉ thị thực hiện chi sau khi đã được duyệt trong kế hoạch. Lệnh chi nên được người khác xác nhận đã chi kèm số tham chiếu ngân hàng."
+      },
+      {
+        "q": "Số dư khả dụng được tính thế nào?",
+        "a": "Lấy số dư tiền hiện có, trừ các khoản bắt buộc đã cam kết và số dư tối thiểu cần giữ, cộng các khoản thu chắc chắn về trong kỳ."
+      }
+    ]
+  },
+  "en": {
+    "slug": "weekly-payment-planning",
+    "title": "Weekly payment planning and approved payment orders",
+    "description": "How contractors plan payments weekly: batching requests, checking available balance, priority rules, approval and payment orders under the four-eyes rule.",
+    "category": "Finance & cash flow",
+    "author": "ConBase team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "A weekly payment plan is a simple but effective way for construction companies to control cash going out. When every site and department submits payment requests whenever it likes, accounts and the finance director are swamped, priorities blur and it is easy to pay out more than the company can afford. A fixed weekly payment cycle with approved payment orders makes sure money is spent in the right order, with evidence and clear accountability."
+      },
+      {
+        "type": "p",
+        "text": "This article explains how contractors can set up weekly payment planning: collecting payment requests, comparing them with the available balance, prioritising, approving, issuing payment orders and confirming payment, plus the internal control principles that should sit around it."
+      },
+      {
+        "type": "h2",
+        "text": "Why pay on a weekly plan"
+      },
+      {
+        "type": "p",
+        "text": "A construction company has many payables: material suppliers, subcontractors, labour crews, equipment hire, site overheads, taxes and interest. If payment is “first to ask, first paid”, important items can be delayed while less urgent ones get paid."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Batching requests gives finance a full view of the week’s payment needs.",
+          "Comparing needs with the actual available balance prevents committing beyond capacity.",
+          "Prioritisation becomes deliberate: items that affect the schedule, carry late penalties or are statutory.",
+          "Accounts, suppliers and subcontractors get a predictable rhythm: they know when requests are reviewed."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "A five-step weekly payment process"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Collect requests: supplier, subcontractor, advance and other payment requests are submitted before a fixed cut-off, for example Thursday noon, with supporting documents (invoice, acceptance record, statement of account).",
+          "Check documents: the payables accountant checks validity against the purchase order, contract and accepted quantities; incomplete requests are returned and left out of the plan.",
+          "Build the plan: total the valid items, compare them with the week’s available balance and propose paying in full, in part or deferring to next week.",
+          "Approve: the plan goes through the authority levels, typically the chief accountant then the finance director; large items may also need the CEO.",
+          "Issue payment orders and confirm: payments are made through the bank or cash fund, then a different person confirms payment with the bank transaction reference."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "What is the available balance?"
+      },
+      {
+        "type": "p",
+        "text": "The available balance is not just the bank balance. Deduct payments already committed this week (payroll, taxes, loan repayments), the minimum cash the company wants to keep, and add receipts that are certain to arrive during the week. The project and company cash flow forecast is the source for this figure."
+      },
+      {
+        "type": "h2",
+        "text": "Payment priority rules"
+      },
+      {
+        "type": "p",
+        "text": "When requests exceed the available balance, management should agree priority criteria in advance rather than deciding by gut feel each week. A suggested order:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Statutory obligations: payroll, social insurance, taxes, loan repayments due.",
+          "Items directly affecting progress: key materials about to be delivered, subcontractors on the critical path.",
+          "Overdue items with penalties or a risk of supply being stopped.",
+          "Items due under contract.",
+          "Items not yet due or that can be negotiated later."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Hypothetical example"
+      },
+      {
+        "type": "p",
+        "text": "This week the available balance after payroll and taxes is VND 5 billion, while valid requests total VND 8.3 billion. The plan prioritises VND 1.6 billion for the rebar supplier so the level 5 slab pour stays on track, VND 1.9 billion for the MEP subcontractor’s accepted stage 3, VND 0.8 billion for overdue tower crane hire and VND 0.7 billion as part payment to a finishing supplier. The remaining VND 3.3 billion is deferred to next week and the suppliers are told in advance. Whenever payments are deferred, update the cash flow forecast to see the effect on the following weeks."
+      },
+      {
+        "type": "h2",
+        "text": "Payment orders and the four-eyes principle"
+      },
+      {
+        "type": "p",
+        "text": "An approved plan is only a decision to pay; the actual payment needs its own controlled payment order. Principles to apply:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "The requester, the approver and the person who pays are different people.",
+          "A payment order is marked “paid” only when someone other than its creator confirms it with the bank transaction reference.",
+          "Approval thresholds by value: the larger the amount, the higher the approval level.",
+          "Time-limited delegation when an approver is away, instead of shared logins.",
+          "Regular bank statement reconciliation to catch payments without a matching payment order."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "These principles are not meant to slow payments down, but to ensure every payment has documents, an approver and a trail for audit or for final account with the client and subcontractors."
+      },
+      {
+        "type": "quote",
+        "text": "A weekly payment plan turns “who do we pay first?” from an argument into a decision with criteria."
+      },
+      {
+        "type": "h2",
+        "text": "How a construction ERP supports payment planning"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP provides a weekly payment plan based on the available balance, drawing on supplier payment requests (advance, payment, settlement, recovery), accounts payable and other expenses. Plans and requests run through a configurable multi-step approval workflow with value thresholds and delegation. A payment order is recorded as paid only when a different user confirms it with a bank reference, and bank statement reconciliation supports Excel/CSV files and MT940. The AI assistant can propose a draft weekly payment plan for a user to confirm or reject – this requires the company to configure its own AI provider API key. The system does not transfer money itself, and direct bank connectivity is currently only partially implemented."
+      },
+      {
+        "type": "p",
+        "text": "If you want to standardise a weekly payment cycle, you can request a session to walk through this process on sample data and adapt it to your existing approval levels."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is a weekly payment plan?",
+        "a": "It is a process of batching valid payment requests each week, comparing them with the available balance, prioritising them and getting approval before payment orders are issued."
+      },
+      {
+        "q": "Which payments should come first when cash is short?",
+        "a": "Usually statutory obligations such as payroll, taxes and loan repayments, then items that directly affect progress and overdue items with penalties. Management should agree the criteria in advance."
+      },
+      {
+        "q": "How is a payment order different from a payment request?",
+        "a": "A payment request asks for money with supporting documents, while a payment order instructs the payment after it has been approved in the plan. Payment orders should be confirmed as paid by another person with a bank reference."
+      },
+      {
+        "q": "How is the available balance calculated?",
+        "a": "Take current cash, deduct committed mandatory payments and the minimum balance to keep, and add receipts that are certain to arrive in the period."
+      }
+    ]
+  }
+}

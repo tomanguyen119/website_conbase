@@ -1,0 +1,312 @@
+{
+  "key": "digital-transformation-roadmap",
+  "published": "2026-12-18",
+  "cover": "apps",
+  "modules": [
+    "project",
+    "reporting"
+  ],
+  "related": [
+    "erp-implementation-roadmap",
+    "excel-to-erp-migration",
+    "ceo-dashboard-kpis"
+  ],
+  "vi": {
+    "slug": "chuyen-doi-so-doanh-nghiep-xay-dung",
+    "title": "Chuyển đổi số xây dựng: bắt đầu từ dữ liệu, không phải từ phần mềm",
+    "description": "Chuyển đổi số xây dựng nên bắt đầu từ dữ liệu: danh mục chuẩn, quy trình có người chịu trách nhiệm, số liệu một nguồn. Lộ trình thực tế cho nhà thầu.",
+    "category": "Chuyển đổi số",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "Chuyển đổi số xây dựng thường được hiểu là “mua phần mềm”. Nhưng nhiều doanh nghiệp đã mua phần mềm quản lý dự án, phần mềm kế toán, ứng dụng chấm công… mà ban giám đốc vẫn phải chờ cuối tháng mới có báo cáo, và mỗi phòng vẫn đưa ra một con số khác nhau cho cùng một công trình. Vấn đề không nằm ở công cụ, mà ở dữ liệu: dữ liệu không chuẩn, không liên thông và không ai chịu trách nhiệm. Bài viết này đề xuất một lộ trình chuyển đổi số cho doanh nghiệp xây dựng, đặt dữ liệu ở trung tâm."
+      },
+      {
+        "type": "h2",
+        "text": "Chuyển đổi số trong xây dựng thực chất là gì?"
+      },
+      {
+        "type": "p",
+        "text": "Có thể hiểu đơn giản: chuyển đổi số là đưa các quyết định quan trọng – nhận gói thầu nào, mua vật tư ở đâu, trả tiền cho ai trước, công trình nào đang lỗ – dựa trên dữ liệu được ghi nhận đúng lúc, đúng chỗ, thay vì dựa trên ước đoán và tổng hợp thủ công. Để đạt được điều đó, cần ba điều kiện:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Dữ liệu gốc thống nhất: một danh mục đối tác, vật tư, mã chi phí, cấu trúc công việc dùng chung cho mọi bộ phận.",
+          "Quy trình sinh ra dữ liệu: số liệu được tạo ra ngay trong công việc hằng ngày (lập dự toán, đề nghị mua, nhập kho, nghiệm thu) chứ không phải nhập lại vào cuối kỳ.",
+          "Trách nhiệm rõ ràng: mỗi loại dữ liệu có người tạo, người duyệt, người chịu trách nhiệm về chất lượng."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Những dấu hiệu doanh nghiệp đang “số hóa” nhưng chưa “chuyển đổi”"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Mỗi công trình có bộ file Excel riêng, cấu trúc khác nhau, công thức do từng người tự đặt.",
+          "Cùng một vật tư có nhiều tên gọi và mã khác nhau giữa phòng dự toán, phòng mua hàng và kho.",
+          "Báo cáo lãi lỗ công trình chỉ có sau khi kế toán tổng hợp xong, thường chậm vài tuần.",
+          "Phê duyệt qua tin nhắn và email, không truy vết được ai duyệt gì, khi nào.",
+          "Nhân sự chủ chốt nghỉ việc là mang theo “dữ liệu” trong máy tính cá nhân."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Nếu doanh nghiệp nhận ra mình ở vài dấu hiệu trên, việc thêm một phần mềm rời rạc nữa khó cải thiện tình hình. Cần bắt đầu từ nền móng dữ liệu."
+      },
+      {
+        "type": "h2",
+        "text": "Lộ trình bốn giai đoạn đặt dữ liệu ở trung tâm"
+      },
+      {
+        "type": "h3",
+        "text": "Giai đoạn 1 – Chuẩn hóa dữ liệu gốc"
+      },
+      {
+        "type": "p",
+        "text": "Xây dựng bộ danh mục dùng chung: đối tác (chủ đầu tư, nhà cung cấp, thầu phụ), vật tư và đơn vị tính, mã chi phí (CBS), mẫu cấu trúc công việc (WBS), thư viện định mức và bảng giá. Đây là việc tốn công nhất nhưng quyết định chất lượng của mọi báo cáo sau này. Nên giao cho từng danh mục một người “chủ dữ liệu” có quyền thêm, sửa và hợp nhất bản ghi trùng."
+      },
+      {
+        "type": "h3",
+        "text": "Giai đoạn 2 – Số hóa các quy trình sinh ra tiền"
+      },
+      {
+        "type": "p",
+        "text": "Ưu tiên những quy trình ảnh hưởng trực tiếp đến chi phí và dòng tiền: dự toán – ngân sách, mua hàng – kho, hợp đồng – nghiệm thu – thanh toán. Mỗi chứng từ nên gắn với dự án, hạng mục và mã chi phí ngay khi được tạo. Khi các quy trình này chạy trên cùng một hệ thống, chi phí cam kết và chi phí thực tế được cập nhật liên tục, không cần chờ cuối tháng."
+      },
+      {
+        "type": "h3",
+        "text": "Giai đoạn 3 – Đưa hiện trường vào hệ thống"
+      },
+      {
+        "type": "p",
+        "text": "Nhật ký công trường, báo cáo tiến độ theo khối lượng, vấn đề hiện trường có ảnh, kiểm tra chất lượng và an toàn. Đây là nguồn dữ liệu xác nhận “công việc đã thực sự làm được bao nhiêu”, giúp so sánh chi phí với tiến độ thật. Giao diện cần dùng được trên điện thoại và quy trình xác nhận cần có người thứ hai kiểm tra."
+      },
+      {
+        "type": "h3",
+        "text": "Giai đoạn 4 – Báo cáo, phân tích và AI hỗ trợ"
+      },
+      {
+        "type": "p",
+        "text": "Khi dữ liệu đã đủ và sạch, báo cáo quản trị, bảng điều khiển cho giám đốc, cảnh báo bất thường và các công cụ AI mới thực sự có giá trị. Đảo ngược thứ tự – làm dashboard trước khi có dữ liệu chuẩn – thường tạo ra những biểu đồ đẹp nhưng không ai tin."
+      },
+      {
+        "type": "quote",
+        "text": "Không có dữ liệu đúng thì dashboard chỉ là một cách trình bày đẹp hơn cho những con số sai."
+      },
+      {
+        "type": "h2",
+        "text": "Con người và quản trị thay đổi"
+      },
+      {
+        "type": "p",
+        "text": "Công nghệ chỉ là một phần. Chuyển đổi số thành công khi ban lãnh đạo dùng chính dữ liệu trong hệ thống để ra quyết định, và yêu cầu các cuộc họp giao ban dựa trên báo cáo từ hệ thống thay vì file riêng. Một số nguyên tắc thực tế:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Chọn một dự án thí điểm có đội ngũ sẵn sàng, chạy trọn vòng từ dự toán đến thanh toán trước khi mở rộng.",
+          "Quy định rõ “nguồn sự thật”: khi hệ thống đã vận hành, số liệu ngoài hệ thống không được dùng để báo cáo chính thức.",
+          "Đào tạo theo vai trò, ngắn và lặp lại, kèm hướng dẫn thao tác cho từng nghiệp vụ.",
+          "Đo lường bằng chỉ số đơn giản: thời gian có báo cáo chi phí, số hồ sơ thanh toán bị trả lại, số danh mục trùng lặp được xử lý.",
+          "Phân quyền theo dự án và vai trò ngay từ đầu để người dùng yên tâm về bảo mật giá vốn."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Sai lầm thường gặp cần tránh"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Triển khai tất cả phân hệ cùng lúc trên tất cả công trình.",
+          "Chuyển nguyên trạng dữ liệu cũ chưa làm sạch vào hệ thống mới.",
+          "Tùy biến phần mềm để giữ nguyên mọi thói quen cũ, kể cả những quy trình không hiệu quả.",
+          "Kỳ vọng AI giải quyết vấn đề dữ liệu thiếu và sai."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ chuyển đổi số doanh nghiệp xây dựng như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP được xây dựng quanh một nguồn dữ liệu chung: danh mục đối tác dùng chung cho chủ đầu tư, nhà cung cấp và thầu phụ; danh mục vật tư có phát hiện trùng; mã chi phí CBS, WBS, thư viện định mức và bảng giá. Các phân hệ dự toán, dự án, thi công, mua hàng, kho, hợp đồng, chi phí và tài chính ghi nhận chứng từ gắn với dự án và mã chi phí, kèm quy trình phê duyệt cấu hình được, phân quyền theo vai trò và phạm vi dữ liệu, và nhật ký thay đổi. Giao diện web dùng được trên điện thoại (chưa có ứng dụng native); vấn đề hiện trường kèm ảnh có thể ghi nhận khi mất mạng, còn nhật ký và tiến độ cần kết nối. Phần báo cáo gồm dashboard quản trị, Report Studio với lớp dữ liệu ngữ nghĩa và các bảng tổng hợp theo vai trò."
+      },
+      {
+        "type": "p",
+        "text": "Các chức năng AI đóng vai trò hỗ trợ con người, chạy theo quyền của người dùng và cần doanh nghiệp tự cấu hình khóa API của nhà cung cấp AI; một số tính năng phân tích hiện dựa trên quy tắc. Giao diện ERP hiện chỉ có tiếng Việt. Doanh nghiệp có thể đăng ký buổi tư vấn để cùng xác định điểm bắt đầu phù hợp."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Chuyển đổi số xây dựng nên bắt đầu từ đâu?",
+        "a": "Nên bắt đầu từ chuẩn hóa dữ liệu gốc – đối tác, vật tư, mã chi phí, WBS – rồi số hóa các quy trình ảnh hưởng trực tiếp đến chi phí và dòng tiền. Báo cáo và AI chỉ phát huy giá trị khi dữ liệu nền đã sạch."
+      },
+      {
+        "q": "Doanh nghiệp xây dựng nhỏ có cần chuyển đổi số không?",
+        "a": "Có, nhưng nên làm theo phạm vi nhỏ: một dự án thí điểm và vài quy trình cốt lõi. Doanh nghiệp nhỏ thường có lợi thế là dữ liệu ít và quy trình dễ thống nhất hơn."
+      },
+      {
+        "q": "Chuyển đổi số khác số hóa thế nào?",
+        "a": "Số hóa là chuyển giấy tờ sang dạng điện tử; chuyển đổi số là thay đổi cách ra quyết định và vận hành dựa trên dữ liệu liên thông, cập nhật kịp thời."
+      },
+      {
+        "q": "Mất bao lâu để chuyển đổi số một doanh nghiệp xây dựng?",
+        "a": "Tùy quy mô và mức độ sẵn sàng của dữ liệu. Thông thường nên chia thành nhiều giai đoạn, mỗi giai đoạn có kết quả đo được, thay vì đặt mục tiêu hoàn thành tất cả cùng lúc."
+      }
+    ]
+  },
+  "en": {
+    "slug": "construction-digital-transformation",
+    "title": "Construction Digital Transformation: Start With Data, Not Software",
+    "description": "Construction digital transformation should start with data: shared master data, owned processes and one source of figures. A practical roadmap for contractors.",
+    "category": "Digital transformation",
+    "author": "ConBase team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "Construction digital transformation is often understood as “buying software”. Yet many companies have bought project management tools, accounting software and attendance apps, and management still waits until month end for reports, while each department gives a different figure for the same project. The problem is not the tools but the data: it is not standardised, not connected and nobody owns it. This article proposes a digital transformation roadmap for construction companies that puts data at the centre."
+      },
+      {
+        "type": "h2",
+        "text": "What digital transformation really means in construction"
+      },
+      {
+        "type": "p",
+        "text": "Put simply, digital transformation means basing key decisions – which tenders to pursue, where to buy materials, whom to pay first, which projects are losing money – on data captured at the right time and place, instead of on guesswork and manual consolidation. That requires three conditions:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Unified master data: one list of partners, materials, cost codes and work breakdown structures shared by every department.",
+          "Processes that create data: figures are generated by day-to-day work (estimating, purchase requests, goods receipts, acceptance), not re-keyed at period end.",
+          "Clear ownership: each type of data has a creator, an approver and someone accountable for its quality."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Signs you are “digitising” but not “transforming”"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Every project has its own set of spreadsheets, each with a different structure and home-made formulas.",
+          "The same material has different names and codes in estimating, procurement and the warehouse.",
+          "Project profit reports only appear after accounting closes, often weeks late.",
+          "Approvals happen over chat and email, with no trace of who approved what and when.",
+          "When a key person leaves, the “data” leaves with their laptop."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "If several of these sound familiar, adding yet another standalone tool will not help much. Start with the data foundation."
+      },
+      {
+        "type": "h2",
+        "text": "A four-stage roadmap with data at the centre"
+      },
+      {
+        "type": "h3",
+        "text": "Stage 1 – Standardise master data"
+      },
+      {
+        "type": "p",
+        "text": "Build shared lists: partners (owners, suppliers, subcontractors), materials and units of measure, cost codes (CBS), WBS templates, norm libraries and price books. This is the most labour-intensive step, but it determines the quality of every later report. Give each list a data owner with the right to add, edit and merge duplicates."
+      },
+      {
+        "type": "h3",
+        "text": "Stage 2 – Digitise the processes that move money"
+      },
+      {
+        "type": "p",
+        "text": "Prioritise processes that directly affect cost and cash: estimate to budget, purchasing to warehouse, contract to acceptance to payment. Every document should be linked to a project, work item and cost code when it is created. When these processes run in one system, committed and actual costs are updated continuously instead of at month end."
+      },
+      {
+        "type": "h3",
+        "text": "Stage 3 – Bring the site into the system"
+      },
+      {
+        "type": "p",
+        "text": "Site diaries, quantity-based progress reports, field issues with photos, quality and safety inspections. This is the data that confirms how much work was actually done, so cost can be compared with real progress. The interface must work on a phone, and confirmation should involve a second person."
+      },
+      {
+        "type": "h3",
+        "text": "Stage 4 – Reporting, analytics and AI assistance"
+      },
+      {
+        "type": "p",
+        "text": "Once data is complete and clean, management reports, executive dashboards, anomaly warnings and AI tools start to deliver real value. Reversing the order – building dashboards before the data is standardised – usually produces attractive charts nobody trusts."
+      },
+      {
+        "type": "quote",
+        "text": "Without the right data, a dashboard is just a nicer way to present the wrong numbers."
+      },
+      {
+        "type": "h2",
+        "text": "People and change management"
+      },
+      {
+        "type": "p",
+        "text": "Technology is only part of it. Transformation succeeds when leadership uses the system’s data to make decisions and runs review meetings from system reports rather than private files. A few practical principles:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Pick a pilot project with a willing team and run the full cycle from estimate to payment before scaling.",
+          "Define the “source of truth”: once the system is live, figures from outside it are not used for official reporting.",
+          "Train by role, in short and repeated sessions, with task-level guides.",
+          "Measure with simple indicators: time to get a cost report, number of rejected payment claims, number of duplicate records cleaned up.",
+          "Set project- and role-based permissions from the start so users trust that cost data is protected."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Common mistakes to avoid"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Rolling out every module on every project at once.",
+          "Migrating old, uncleaned data as-is into the new system.",
+          "Customising the software to preserve every old habit, including inefficient processes.",
+          "Expecting AI to fix missing or wrong data."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports construction digital transformation"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP is built around one shared data source: a single partner list for owners, suppliers and subcontractors; a material catalogue with duplicate detection; CBS cost codes, WBS, norm libraries and price books. The estimating, project, site, procurement, warehouse, contract, cost and finance modules record documents linked to projects and cost codes, with configurable approval workflows, role- and data-scope-based permissions, and an audit log. The web interface works on phones (there is no native app); field issues with photos can be captured offline, while diaries and progress entries need a connection. Reporting includes a management dashboard, Report Studio with a semantic data layer, and role-based summary boards."
+      },
+      {
+        "type": "p",
+        "text": "AI features assist people, run under the user’s own permissions and require the company to configure its own AI provider API key; some analytics are rule-based. The ERP interface is currently Vietnamese only. Teams can request a consultation to identify the right starting point."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Where should construction digital transformation start?",
+        "a": "Start by standardising master data – partners, materials, cost codes, WBS – then digitise the processes that directly affect cost and cash. Reporting and AI only pay off once the underlying data is clean."
+      },
+      {
+        "q": "Do small construction companies need digital transformation?",
+        "a": "Yes, but at a smaller scope: one pilot project and a few core processes. Small companies often have the advantage of less data and processes that are easier to align."
+      },
+      {
+        "q": "What is the difference between digitisation and digital transformation?",
+        "a": "Digitisation converts paper into electronic form; digital transformation changes how decisions and operations work, based on connected, timely data."
+      },
+      {
+        "q": "How long does digital transformation take for a contractor?",
+        "a": "It depends on size and data readiness. It is usually best split into stages, each with measurable results, rather than aiming to finish everything at once."
+      }
+    ]
+  }
+}

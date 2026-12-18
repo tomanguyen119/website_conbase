@@ -1,0 +1,401 @@
+{
+  "key": "ceo-dashboard-kpis",
+  "published": "2026-12-18",
+  "cover": "dashboards",
+  "modules": ["reporting"],
+  "related": ["project-profitability", "project-360-report", "self-service-reporting"],
+  "vi": {
+    "slug": "chi-so-dashboard-giam-doc-xay-dung",
+    "title": "Dashboard quản trị xây dựng: các chỉ số giám đốc cần theo dõi",
+    "description": "Dashboard quản trị xây dựng nên có chỉ số nào? Hướng dẫn chọn KPI về lợi nhuận, chi phí, tiến độ, dòng tiền và rủi ro cho giám đốc doanh nghiệp xây dựng.",
+    "category": "Chuyển đổi số",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 7,
+    "body": [
+      {
+        "type": "p",
+        "text": "Nhiều doanh nghiệp xây dựng đã đầu tư một dashboard quản trị xây dựng với hàng chục biểu đồ, nhưng giám đốc vẫn gọi điện cho từng chỉ huy trưởng để hỏi “công trình này lời hay lỗ”. Vấn đề hiếm khi nằm ở công cụ vẽ biểu đồ; vấn đề là chọn sai chỉ số, trộn lẫn số thực tế với số kế hoạch, và không ai chịu trách nhiệm về nguồn dữ liệu đứng sau mỗi con số."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này đề xuất một bộ chỉ số gọn cho giám đốc (CEO) doanh nghiệp xây dựng, cách sắp xếp chúng trên một màn hình, và những nguyên tắc giúp dashboard được dùng thật sự trong cuộc họp giao ban thay vì chỉ để trình diễn."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao nhiều dashboard xây dựng không được dùng"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Quá nhiều chỉ số: hai mươi biểu đồ trên một trang khiến người xem không biết nhìn vào đâu trước.",
+          "Số liệu không cùng thời điểm: doanh thu lấy từ kế toán tháng trước, chi phí lấy từ file Excel của công trường tuần này.",
+          "Không phân biệt loại số: chi phí “đã ghi nhận”, “đã cam kết” và “dự báo” bị cộng chung thành một con số.",
+          "Không đi được xuống chi tiết: thấy một dự án vượt chi phí nhưng không biết vượt ở hạng mục nào, nhà cung cấp nào.",
+          "Không ai sở hữu dữ liệu: khi số sai, không biết ai phải sửa và sửa ở đâu."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Một dashboard tốt cho giám đốc phải trả lời được ba câu hỏi trong vài phút: công ty đang kiếm tiền ở đâu và mất tiền ở đâu, tiền có đủ để vận hành trong vài tháng tới không, và rủi ro nào cần quyết định ngay tuần này."
+      },
+      {
+        "type": "h2",
+        "text": "Nguyên tắc thiết kế dashboard cho giám đốc"
+      },
+      {
+        "type": "h3",
+        "text": "Mỗi con số phải có nhãn loại dữ liệu"
+      },
+      {
+        "type": "p",
+        "text": "Trong xây dựng, cùng là “chi phí” nhưng có thể là ngân sách, chi phí đã cam kết qua hợp đồng và đơn hàng, chi phí thực tế đã nghiệm thu hoặc đã có hóa đơn, hay dự báo chi phí khi hoàn thành. Dashboard nên ghi rõ con số là Thực tế, Đã xác nhận, Kế hoạch hay Dự báo. Nhãn này tưởng nhỏ nhưng ngăn được rất nhiều quyết định sai, ví dụ tưởng dự án còn dư ngân sách trong khi phần lớn đã bị cam kết."
+      },
+      {
+        "type": "h3",
+        "text": "Ít chỉ số, có ngưỡng cảnh báo"
+      },
+      {
+        "type": "p",
+        "text": "Giới hạn ở khoảng 10–15 chỉ số cấp công ty. Với mỗi chỉ số, thống nhất trước ngưỡng xanh – vàng – đỏ. Một chỉ số không có ngưỡng thường chỉ là thông tin, không dẫn đến hành động."
+      },
+      {
+        "type": "h3",
+        "text": "Đi từ tổng thể xuống chi tiết"
+      },
+      {
+        "type": "p",
+        "text": "Từ một con số cấp công ty, người xem phải bấm xuống được danh sách dự án, rồi đến hạng mục WBS, mã chi phí CBS và cuối cùng là chứng từ gốc. Nếu không truy được đến chứng từ, cuộc họp sẽ lại chuyển thành tranh luận về việc số nào đúng."
+      },
+      {
+        "type": "h2",
+        "text": "Bộ chỉ số gợi ý cho dashboard quản trị xây dựng"
+      },
+      {
+        "type": "h3",
+        "text": "Kinh doanh và đấu thầu"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Giá trị cơ hội kinh doanh theo giai đoạn, có điều chỉnh theo xác suất thắng.",
+          "Tỷ lệ trúng thầu theo kỳ và theo chủ đầu tư, kèm chênh lệch giá so với đơn vị trúng khi trượt.",
+          "Giá trị hợp đồng còn lại phải thực hiện (backlog) so với năng lực thi công."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Lợi nhuận và chi phí"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Biên lợi nhuận dự báo khi hoàn thành so với biên lợi nhuận khi ký hợp đồng, theo từng dự án.",
+          "Chênh lệch giữa dự báo chi phí hoàn thành (EAC) và ngân sách được duyệt.",
+          "Tỷ lệ chi phí đã cam kết trên ngân sách – chỉ số sớm nhất cho biết dự án sắp vượt.",
+          "Số lượng cảnh báo bất thường chi phí chưa xử lý."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Tiến độ"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Tiến độ theo khối lượng đã được xác nhận so với kế hoạch, thay vì phần trăm ước lượng.",
+          "Chỉ số hiệu quả tiến độ (SPI) và chi phí (CPI) – chỉ dùng khi dữ liệu khối lượng và chi phí đủ tin cậy."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Dòng tiền và công nợ"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Dòng tiền dự báo 8–13 tuần tới và khoảng hụt vốn nếu có.",
+          "Công nợ phải thu quá hạn từ chủ đầu tư, tách riêng tiền giữ lại bảo hành.",
+          "Giá trị hồ sơ thanh toán đã nộp nhưng chưa được xác nhận.",
+          "Công nợ phải trả đến hạn của nhà cung cấp và thầu phụ."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Rủi ro"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Bảo lãnh (dự thầu, thực hiện hợp đồng, tạm ứng) sắp hết hạn.",
+          "Danh sách dự án có điểm rủi ro cao, kèm yếu tố gây ra điểm số đó."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "Một chỉ số chỉ có giá trị khi người xem biết nó lấy từ đâu, thuộc loại số nào, và vượt ngưỡng thì ai phải hành động."
+      },
+      {
+        "type": "h2",
+        "text": "Ví dụ giả định: đọc dashboard trong cuộc họp giao ban"
+      },
+      {
+        "type": "p",
+        "text": "Giả sử một tổng thầu có 8 dự án đang thi công. Dashboard cho thấy biên lợi nhuận dự báo toàn công ty là 7,5%, thấp hơn mức 9% khi ký hợp đồng. Giám đốc bấm vào chỉ số này và thấy phần sụt giảm đến chủ yếu từ dự án C: chi phí đã cam kết đạt 82% ngân sách trong khi khối lượng xác nhận mới đạt 60%."
+      },
+      {
+        "type": "p",
+        "text": "Đi tiếp xuống hạng mục, phần lệch tập trung ở kết cấu thép, nơi đơn hàng gần nhất có đơn giá cao hơn đáng kể so với các lần mua trước. Thay vì hỏi chung chung “sao chi phí cao”, cuộc họp có thể đi thẳng vào câu hỏi cụ thể: đơn giá này có được phê duyệt đúng quy trình không, phần còn lại của hạng mục có thể đàm phán lại không, và có cơ sở để lập phát sinh với chủ đầu tư không."
+      },
+      {
+        "type": "p",
+        "text": "Cùng lúc, khối dòng tiền cảnh báo khoảng hụt vốn ở tuần thứ 6 do hồ sơ thanh toán đợt 4 của dự án A chưa được chủ đầu tư xác nhận. Hành động được giao ngay: phòng hợp đồng hoàn thiện hồ sơ, kế toán điều chỉnh kế hoạch chi tuần."
+      },
+      {
+        "type": "h2",
+        "text": "Các bước xây dựng dashboard quản trị"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Liệt kê các quyết định giám đốc phải đưa ra hằng tuần, hằng tháng, rồi mới chọn chỉ số phục vụ các quyết định đó.",
+          "Định nghĩa từng chỉ số bằng văn bản: công thức, nguồn dữ liệu, tần suất cập nhật, người chịu trách nhiệm.",
+          "Chuẩn hóa dữ liệu nền: danh mục dự án, WBS, mã chi phí, đối tác. Không có dữ liệu nền chuẩn thì không thể tổng hợp đa dự án.",
+          "Đưa nghiệp vụ phát sinh số liệu (mua hàng, nghiệm thu, thanh toán) vào hệ thống thay vì nhập tay số tổng.",
+          "Chạy thử dashboard song song với báo cáo hiện tại trong một vài kỳ, đối chiếu chênh lệch và sửa định nghĩa.",
+          "Dùng dashboard làm tài liệu chính của cuộc họp giao ban, và xem lại bộ chỉ số mỗi quý."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Bước 2 và bước 3 thường mất nhiều thời gian nhất nhưng quyết định chất lượng. Một chỉ số “biên lợi nhuận” mà mỗi phòng ban hiểu một kiểu sẽ khiến dashboard mất uy tín ngay từ tuần đầu."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ dashboard giám đốc như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP có bảng điều khiển quản trị và màn hình tổng hợp doanh nghiệp (CEO 360) với các bảng theo vai trò như giám đốc, giám đốc tài chính, giám đốc dự án, chỉ huy trưởng và kế toán; mỗi con số được gắn nhãn Thực tế, Đã xác nhận, Kế hoạch, Dự báo hoặc Suy luận. Dữ liệu đến từ chính các nghiệp vụ trong hệ thống – cơ hội kinh doanh, kết quả đấu thầu, ngân sách – cam kết – thực tế – dự báo theo WBS và CBS, hồ sơ thanh toán, công nợ, dòng tiền dự báo, bảo lãnh – nên có thể đi từ chỉ số tổng xuống dự án và chứng từ. Điểm rủi ro dự án và cảnh báo bất thường chi phí hiện dựa trên quy tắc với ngưỡng cố định, không phải mô hình học máy."
+      },
+      {
+        "type": "p",
+        "text": "Nếu cần bảng riêng, Report Studio cho phép tự dựng dashboard với bộ lọc chung, lọc chéo và đi xuống chi tiết, đồng thời tôn trọng phân quyền dữ liệu của từng người xem. Bạn có thể đăng ký buổi trao đổi để cùng rà soát bộ chỉ số phù hợp với doanh nghiệp mình."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Dashboard quản trị xây dựng nên có bao nhiêu chỉ số?",
+        "a": "Ở cấp công ty, khoảng 10–15 chỉ số là đủ, chia theo nhóm kinh doanh, lợi nhuận – chi phí, tiến độ, dòng tiền và rủi ro. Chi tiết hơn nên để ở cấp dự án và truy cập bằng thao tác đi xuống."
+      },
+      {
+        "q": "Chỉ số nào cảnh báo sớm nhất việc dự án vượt chi phí?",
+        "a": "Tỷ lệ chi phí đã cam kết trên ngân sách, so với tiến độ khối lượng đã xác nhận. Khi cam kết đi nhanh hơn tiến độ đáng kể, dự án có nguy cơ vượt chi phí trước khi hóa đơn thực tế xuất hiện."
+      },
+      {
+        "q": "Có nên dùng CPI và SPI trên dashboard giám đốc không?",
+        "a": "Có, nhưng chỉ khi khối lượng hoàn thành và chi phí thực tế được ghi nhận đầy đủ, đúng kỳ. Nếu dữ liệu chưa tin cậy, các chỉ số này dễ gây hiểu sai hơn là giúp quyết định."
+      },
+      {
+        "q": "Dashboard có thay được báo cáo tài chính không?",
+        "a": "Không. Dashboard phục vụ điều hành hằng ngày, còn báo cáo tài chính phải tuân theo chế độ kế toán và do kế toán trưởng chịu trách nhiệm. Hai loại báo cáo nên được đối chiếu định kỳ."
+      }
+    ]
+  },
+  "en": {
+    "slug": "construction-ceo-dashboard-kpis",
+    "title": "Construction management dashboard: KPIs every CEO should track",
+    "description": "Which KPIs belong on a construction management dashboard? A practical guide to profit, cost, progress, cash flow and risk metrics for construction leaders.",
+    "category": "Digital transformation",
+    "author": "ConBase team",
+    "readingMinutes": 7,
+    "body": [
+      {
+        "type": "p",
+        "text": "Many construction companies have invested in a management dashboard packed with dozens of charts, yet the director still phones each site manager to ask whether their project is making or losing money. The problem is rarely the charting tool; it is choosing the wrong KPIs, mixing actual figures with planned ones, and having no one accountable for the data behind each number."
+      },
+      {
+        "type": "p",
+        "text": "This article proposes a compact KPI set for the CEO of a construction company, how to arrange it on a single screen, and the principles that make a dashboard genuinely used in weekly meetings rather than kept for show."
+      },
+      {
+        "type": "h2",
+        "text": "Why many construction dashboards go unused"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Too many metrics: twenty charts on one page leave the reader unsure where to look first.",
+          "Figures from different points in time: revenue from last month’s accounts, cost from this week’s site spreadsheet.",
+          "No distinction between figure types: incurred, committed and forecast cost are added into one number.",
+          "No drill-down: a project is shown as over cost, but nobody can see which work package or supplier caused it.",
+          "No data ownership: when a number is wrong, nobody knows who should fix it or where."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "A good CEO dashboard answers three questions in a few minutes: where is the company making and losing money, is there enough cash to operate over the coming months, and which risks need a decision this week."
+      },
+      {
+        "type": "h2",
+        "text": "Design principles for a CEO dashboard"
+      },
+      {
+        "type": "h3",
+        "text": "Label every figure by data type"
+      },
+      {
+        "type": "p",
+        "text": "In construction, “cost” can mean the budget, cost committed through contracts and purchase orders, actual cost that has been certified or invoiced, or the forecast cost at completion. The dashboard should state clearly whether a figure is Actual, Confirmed, Plan or Forecast. This small label prevents many bad decisions, such as believing a project still has budget headroom when most of it is already committed."
+      },
+      {
+        "type": "h3",
+        "text": "Few metrics, each with thresholds"
+      },
+      {
+        "type": "p",
+        "text": "Limit company-level metrics to roughly 10–15. For each, agree green – amber – red thresholds in advance. A metric without a threshold is usually just information; it does not lead to action."
+      },
+      {
+        "type": "h3",
+        "text": "From the big picture down to the detail"
+      },
+      {
+        "type": "p",
+        "text": "From a company-level figure, the reader must be able to click down to the project list, then to the WBS item, the CBS cost code and finally the source document. If figures cannot be traced to documents, the meeting turns back into an argument about which number is right."
+      },
+      {
+        "type": "h2",
+        "text": "Suggested KPIs for a construction management dashboard"
+      },
+      {
+        "type": "h3",
+        "text": "Business development and tendering"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Opportunity pipeline value by stage, weighted by win probability.",
+          "Win rate by period and by client, with the price gap to the winner on lost bids.",
+          "Remaining contract value to be delivered (backlog) compared with delivery capacity."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Profit and cost"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Forecast margin at completion versus margin at contract award, per project.",
+          "Variance between the estimate at completion (EAC) and the approved budget.",
+          "Committed cost as a share of budget – the earliest signal that a project is heading over.",
+          "Number of unresolved cost anomaly alerts."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Progress"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Progress by verified quantities against plan, rather than estimated percentages.",
+          "Schedule (SPI) and cost (CPI) performance indices – only when quantity and cost data are reliable."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Cash flow and balances"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Cash flow forecast for the next 8–13 weeks and any funding gap.",
+          "Overdue receivables from clients, with retention shown separately.",
+          "Value of payment claims submitted but not yet certified.",
+          "Payables falling due to suppliers and subcontractors."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Risk"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Guarantees (bid, performance, advance payment) approaching expiry.",
+          "Projects with a high risk score, together with the factors driving that score."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "A KPI is only valuable when the reader knows where it comes from, what kind of figure it is, and who must act when it crosses the line."
+      },
+      {
+        "type": "h2",
+        "text": "Hypothetical example: reading the dashboard in the weekly meeting"
+      },
+      {
+        "type": "p",
+        "text": "Suppose a main contractor has eight projects under construction. The dashboard shows a company-wide forecast margin of 7.5%, below the 9% at contract award. The CEO clicks into this figure and sees that most of the drop comes from project C: committed cost has reached 82% of budget while verified progress is only 60%."
+      },
+      {
+        "type": "p",
+        "text": "Drilling further, the variance is concentrated in structural steel, where the latest purchase order carries a unit price noticeably higher than previous purchases. Instead of a vague “why is cost high?”, the meeting goes straight to specific questions: was this price approved through the proper workflow, can the remaining scope be renegotiated, and is there a basis for a variation claim to the client?"
+      },
+      {
+        "type": "p",
+        "text": "At the same time, the cash flow panel flags a funding gap in week six because the fourth payment claim on project A has not yet been certified by the client. Actions are assigned on the spot: the contracts team completes the claim file and finance adjusts the weekly payment plan."
+      },
+      {
+        "type": "h2",
+        "text": "Steps to build a management dashboard"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "List the decisions the CEO makes weekly and monthly, then choose metrics that serve those decisions.",
+          "Define each metric in writing: formula, data source, refresh frequency and owner.",
+          "Standardise master data: project list, WBS, cost codes, partners. Without consistent master data, multi-project consolidation is impossible.",
+          "Bring the transactions that generate the figures (purchasing, acceptance, payments) into the system instead of keying in totals.",
+          "Run the dashboard in parallel with current reports for a few periods, reconcile the differences and refine definitions.",
+          "Make the dashboard the main document of the weekly meeting and review the KPI set every quarter."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Steps 2 and 3 usually take the longest but determine quality. A “margin” metric that each department interprets differently will cost the dashboard its credibility in the first week."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports a CEO dashboard"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP provides a management dashboard and an enterprise summary (CEO 360) with role-based boards for the CEO, CFO, project director, site manager and accountant; each figure is labelled Actual, Confirmed, Plan, Forecast or Inferred. The data comes from transactions in the system itself – opportunities, tender results, budget – committed – actual – forecast by WBS and CBS, payment claims, receivables and payables, cash flow forecasts and guarantees – so users can move from a headline figure down to projects and documents. Project risk scores and cost anomaly alerts are currently rule-based with fixed thresholds, not machine-learning models."
+      },
+      {
+        "type": "p",
+        "text": "When a custom board is needed, Report Studio lets users build dashboards with global filters, cross-filtering and drill-down, while respecting each viewer’s data permissions. You can request a consultation to review a KPI set suited to your company."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How many KPIs should a construction management dashboard have?",
+        "a": "At company level, around 10–15 KPIs is enough, grouped into business development, profit and cost, progress, cash flow and risk. More detail belongs at project level, reached by drilling down."
+      },
+      {
+        "q": "Which KPI gives the earliest warning of a cost overrun?",
+        "a": "Committed cost as a share of budget, compared with verified progress. When commitments run well ahead of progress, the project is at risk of overrunning before actual invoices appear."
+      },
+      {
+        "q": "Should CPI and SPI appear on a CEO dashboard?",
+        "a": "Yes, but only when completed quantities and actual costs are recorded fully and on time. If the data is not yet reliable, these indices are more likely to mislead than to help."
+      },
+      {
+        "q": "Can a dashboard replace financial statements?",
+        "a": "No. A dashboard supports day-to-day management, while financial statements must follow the accounting regime and remain the chief accountant’s responsibility. The two should be reconciled regularly."
+      }
+    ]
+  }
+}

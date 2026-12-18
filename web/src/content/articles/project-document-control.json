@@ -1,0 +1,370 @@
+{
+  "key": "project-document-control",
+  "published": "2026-12-18",
+  "cover": "projectOverview",
+  "modules": [
+    "project",
+    "contracts"
+  ],
+  "related": [
+    "digital-site-diary",
+    "project-based-access",
+    "payment-claims-receivables"
+  ],
+  "vi": {
+    "slug": "quan-ly-ho-so-tai-lieu-du-an",
+    "title": "Quản lý hồ sơ dự án xây dựng: phiên bản, phân quyền và truy vết",
+    "description": "Quản lý hồ sơ dự án xây dựng bài bản: phân loại tài liệu, đặt mã, kiểm soát phiên bản, phân quyền và truy vết để không ai thi công theo bản vẽ đã bị thay thế.",
+    "category": "Quản lý dự án",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 7,
+    "body": [
+      {
+        "type": "p",
+        "text": "Quản lý hồ sơ dự án xây dựng là việc doanh nghiệp nào cũng làm, nhưng không nhiều nơi làm có hệ thống. Bản vẽ được gửi qua ứng dụng nhắn tin, biên bản nghiệm thu nằm trong máy tính cá nhân của kỹ sư, hợp đồng bản ký lưu ở phòng kế toán còn bản nháp lại nằm trong hộp thư của phòng kinh doanh. Đến khi có tranh chấp khối lượng, khi chủ đầu tư yêu cầu bổ sung hồ sơ thanh toán hay khi bắt đầu quyết toán, cả đội phải lục lại hàng nghìn tệp để tìm đúng phiên bản có hiệu lực."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này trình bày cách tổ chức kiểm soát tài liệu (document control) cho dự án xây dựng dựa trên ba nguyên tắc: mỗi tài liệu có một mã duy nhất, mỗi lần thay đổi tạo ra một phiên bản mới có thể truy vết, và mỗi người chỉ thấy những gì mình cần thấy."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao hồ sơ dự án dễ thất lạc và sai phiên bản"
+      },
+      {
+        "type": "p",
+        "text": "Một dự án xây dựng có rất nhiều bên cùng phát hành tài liệu: chủ đầu tư, tư vấn thiết kế, tư vấn giám sát, tổng thầu, thầu phụ, nhà cung cấp. Mỗi bên có cách đặt tên riêng, nhịp gửi riêng và kênh gửi riêng. Khi không có một quy tắc chung, hậu quả thường rất cụ thể và tốn tiền:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Tổ đội thi công theo bản vẽ đã bị thay thế, dẫn đến phải phá dỡ và làm lại.",
+          "Hồ sơ thanh toán bị chủ đầu tư trả về vì thiếu biên bản nghiệm thu hoặc biên bản không khớp với bảng khối lượng.",
+          "Phát sinh không được công nhận vì không chứng minh được thời điểm nhận chỉ thị thay đổi hay bản vẽ điều chỉnh.",
+          "Quyết toán kéo dài vì hồ sơ hoàn công phải dựng lại từ các nguồn rời rạc.",
+          "Thông tin nhạy cảm như giá vốn, đơn giá giao khoán thầu phụ bị lan truyền ngoài ý muốn khi tài liệu được chia sẻ tràn lan."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Vấn đề không nằm ở chỗ lưu trữ mà ở việc thiếu quy tắc: ai được tạo, ai được sửa, bản nào đang có hiệu lực, ai đã nhận."
+      },
+      {
+        "type": "h2",
+        "text": "Phân loại hồ sơ theo vòng đời dự án"
+      },
+      {
+        "type": "p",
+        "text": "Bước đầu tiên là thống nhất một khung phân loại dùng chung, bám theo vòng đời dự án:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Hồ sơ pháp lý và chuẩn bị: các quyết định, giấy phép, hồ sơ khảo sát, thiết kế được phê duyệt.",
+          "Hồ sơ thầu và hợp đồng: hồ sơ mời thầu, hồ sơ dự thầu, hợp đồng, phụ lục, bảo lãnh, thư từ giao dịch.",
+          "Hồ sơ thiết kế và kỹ thuật: bản vẽ thi công, chỉ dẫn kỹ thuật, biện pháp thi công, bản vẽ triển khai chi tiết.",
+          "Hồ sơ thi công và chất lượng: nhật ký công trường, biên bản kiểm tra, nghiệm thu vật liệu đầu vào, nghiệm thu công việc, phiếu xử lý không phù hợp.",
+          "Hồ sơ thanh toán: bảng xác nhận khối lượng, đề nghị thanh toán, hóa đơn, chứng từ tạm ứng.",
+          "Hồ sơ hoàn công và quyết toán: bản vẽ hoàn công, hồ sơ quyết toán, biên bản thanh lý."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Danh mục hồ sơ bắt buộc phụ thuộc loại công trình, nguồn vốn và quy định hiện hành về quản lý chất lượng, hợp đồng và lưu trữ. Các quy định này thay đổi theo thời gian, vì vậy doanh nghiệp nên đối chiếu với văn bản đang có hiệu lực và tham khảo ý kiến chuyên gia pháp lý khi xây dựng danh mục chuẩn."
+      },
+      {
+        "type": "h2",
+        "text": "Mã tài liệu và quy tắc đặt tên"
+      },
+      {
+        "type": "p",
+        "text": "Một mã tài liệu tốt cần ổn định trong suốt vòng đời dự án và đọc được bằng mắt. Cấu trúc phổ biến là: mã dự án – bên phát hành – bộ môn – loại tài liệu – số thứ tự. Ví dụ giả định: DA01-TK-KC-BV-0125 là bản vẽ kết cấu số 125 của dự án DA01 do tư vấn thiết kế phát hành. Phiên bản không nằm trong mã mà là một thuộc tính riêng, chẳng hạn A, B, C cho các bản lấy ý kiến và 0, 1, 2 cho các bản phát hành thi công."
+      },
+      {
+        "type": "p",
+        "text": "Khi mã ổn định, biên bản nghiệm thu có thể ghi chính xác “thi công theo bản vẽ DA01-TK-KC-BV-0125, phiên bản 2” – bằng chứng khi cần đối chiếu."
+      },
+      {
+        "type": "h3",
+        "text": "Trạng thái của một tài liệu"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Nháp: đang soạn, chỉ người soạn và nhóm nội bộ thấy.",
+          "Trình duyệt: đã gửi cho người có thẩm quyền xem xét.",
+          "Đã phát hành: có hiệu lực, được dùng để thi công hoặc giao dịch.",
+          "Bị thay thế: đã có phiên bản mới hơn, vẫn được giữ lại để truy vết.",
+          "Hủy: không còn giá trị, ghi rõ lý do."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Trạng thái quan trọng nhất là “Bị thay thế”. Bản cũ không bị xóa, vì có thể cần chứng minh phần việc đã thi công theo bản nào, nhưng phải được đánh dấu rõ để không ai vô tình dùng lại."
+      },
+      {
+        "type": "h2",
+        "text": "Kiểm soát phiên bản: một nguồn dữ liệu duy nhất"
+      },
+      {
+        "type": "p",
+        "text": "Nguyên tắc cốt lõi là chỉ có một nơi lưu bản chính. Email, tin nhắn hay bản in chỉ là kênh thông báo kèm mã và số phiên bản, không phải nơi lưu trữ."
+      },
+      {
+        "type": "p",
+        "text": "Ví dụ giả định: bản vẽ dầm tầng 3 phát hành phiên bản 1 ngày 5/3, đến 20/3 được điều chỉnh tiết diện thành phiên bản 2. Nếu tổ đội vẫn cầm bản in cũ và đổ bê tông ngày 22/3, chi phí sửa chữa sẽ rất lớn. Quy trình đúng là: khi phát hành phiên bản mới, ghi lý do thay đổi và danh sách người nhận, thu hồi bản in cũ ở hiện trường, ghi nhận vào nhật ký công trường. Nếu thay đổi làm tăng khối lượng hoặc chi phí, đây cũng là căn cứ để mở hồ sơ phát sinh với chủ đầu tư."
+      },
+      {
+        "type": "h2",
+        "text": "Phân quyền và bảo mật hồ sơ"
+      },
+      {
+        "type": "p",
+        "text": "Không phải ai cũng cần thấy mọi tài liệu. Kỹ sư hiện trường dự án A không cần đọc hợp đồng thầu phụ của dự án B; chủ đầu tư chỉ nên thấy những tài liệu được chủ động công bố; giá vốn và đơn giá giao khoán là thông tin cần hạn chế. Một mô hình phân quyền hợp lý thường gồm:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Phân quyền theo dự án: người dùng chỉ truy cập dữ liệu của dự án mình tham gia.",
+          "Phân quyền theo vai trò: tách quyền xem, tải về, chỉnh sửa và phê duyệt.",
+          "Chia sẻ ra bên ngoài có kiểm soát: công bố chủ động cho chủ đầu tư hoặc đối tác thay vì gửi tệp tự do.",
+          "Nhật ký thao tác: ghi lại ai tạo, sửa, công bố tài liệu và vào thời điểm nào."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Truy vết: gắn tài liệu với nghiệp vụ"
+      },
+      {
+        "type": "p",
+        "text": "Tài liệu có giá trị nhất khi nó gắn với nghiệp vụ mà nó chứng minh. Biên bản nghiệm thu gắn với đợt nghiệm thu và khối lượng được xác nhận; hóa đơn gắn với hồ sơ thanh toán; phụ lục gắn với hợp đồng gốc; ảnh hiện trường gắn với vấn đề đã ghi nhận. Khi tài liệu “sống” cùng nghiệp vụ, việc chuẩn bị hồ sơ thanh toán hay quyết toán chỉ còn là tổng hợp, không phải đi tìm."
+      },
+      {
+        "type": "quote",
+        "text": "Hồ sơ tốt không phải là hồ sơ nhiều, mà là hồ sơ tìm được đúng bản, đúng lúc, và chứng minh được nguồn gốc."
+      },
+      {
+        "type": "h2",
+        "text": "Lộ trình triển khai thực tế"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Thống nhất khung phân loại, quy tắc mã và trạng thái tài liệu cho toàn công ty.",
+          "Chọn một kho lưu trữ chính và quy định không lưu bản chính ở nơi khác.",
+          "Phân công người kiểm soát tài liệu cho mỗi dự án, chịu trách nhiệm phát hành và thu hồi phiên bản.",
+          "Số hóa hồ sơ của các dự án đang thi công trước, hồ sơ dự án cũ làm sau.",
+          "Rà soát định kỳ hằng tháng: tài liệu còn thiếu, tài liệu treo ở trạng thái trình duyệt quá lâu, quyền truy cập không còn phù hợp."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ quản lý hồ sơ dự án như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trong ConBase Construction ERP, tài liệu được quản lý ngay trong từng dự án, có phiên bản và có thể chọn công bố lên cổng thông tin dành cho chủ đầu tư. Quyền truy cập được kiểm tra phía máy chủ theo vai trò và phạm vi dữ liệu theo dự án, và hệ thống có nhật ký kiểm toán ghi lại thao tác. Nhiều hồ sơ được quản lý gắn với nghiệp vụ gốc: hồ sơ thanh toán có danh mục tài liệu kèm theo, nhật ký công trường có quy trình gửi – xác nhận – trả lại, phát sinh được chuyển thành phụ lục gắn với hợp đồng, vấn đề hiện trường có ảnh trước và sau."
+      },
+      {
+        "type": "p",
+        "text": "Cũng cần nói rõ giới hạn: ConBase hiện chưa có nhận dạng ký tự (OCR) cho bản scan, chưa có chữ ký số, và trợ lý AI không đọc nội dung tệp đính kèm. Nếu doanh nghiệp cần quy trình duyệt bản vẽ nhiều vòng như một nền tảng môi trường dữ liệu chung chuyên biệt, nên trao đổi kỹ nhu cầu trong buổi tư vấn. Bạn có thể đăng ký demo để xem trực tiếp cách tài liệu dự án được tổ chức."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Quản lý hồ sơ dự án xây dựng gồm những việc gì?",
+        "a": "Gồm phân loại tài liệu, đặt mã, kiểm soát phiên bản và trạng thái, phân quyền truy cập, lưu vết thao tác và gắn tài liệu với nghiệp vụ như nghiệm thu, thanh toán, hợp đồng."
+      },
+      {
+        "q": "Làm sao tránh việc thi công theo bản vẽ cũ?",
+        "a": "Chỉ lưu bản chính ở một nơi, đánh dấu rõ bản bị thay thế, ghi danh sách người nhận khi phát hành phiên bản mới và thu hồi bản in cũ ở hiện trường."
+      },
+      {
+        "q": "Có cần người kiểm soát tài liệu riêng cho mỗi dự án không?",
+        "a": "Với dự án vừa và lớn thì nên có. Người này không cần làm toàn thời gian nhưng phải chịu trách nhiệm phát hành, thu hồi phiên bản và rà soát hồ sơ còn thiếu."
+      },
+      {
+        "q": "Hồ sơ công trình phải lưu trữ trong bao lâu?",
+        "a": "Thời hạn lưu trữ phụ thuộc loại hồ sơ, loại công trình và quy định hiện hành về lưu trữ. Doanh nghiệp nên kiểm tra văn bản đang có hiệu lực hoặc hỏi ý kiến chuyên gia pháp lý."
+      }
+    ]
+  },
+  "en": {
+    "slug": "construction-document-control",
+    "title": "Construction document control: versions, access and audit trail",
+    "description": "A practical guide to construction document control: classify project records, code documents, control revisions, restrict access and keep an audit trail.",
+    "category": "Project management",
+    "author": "ConBase team",
+    "readingMinutes": 7,
+    "body": [
+      {
+        "type": "p",
+        "text": "Construction document control is something every contractor does, yet few do systematically. Drawings travel through chat apps, inspection records sit on an engineer’s laptop, the signed contract lives in accounting while the drafts stay in the sales team’s inbox. When a quantity dispute arises, when the client asks for missing payment documents or when the final account begins, the whole team ends up digging through thousands of files to find the revision that was actually in force."
+      },
+      {
+        "type": "p",
+        "text": "This article explains how to organise document control on a construction project around three principles: every document has one unique code, every change creates a new, traceable revision, and every person sees only what they need to see."
+      },
+      {
+        "type": "h2",
+        "text": "Why project records get lost and revisions get mixed up"
+      },
+      {
+        "type": "p",
+        "text": "Many parties issue documents on a construction project: the client, the design consultant, the supervising consultant, the main contractor, subcontractors and suppliers. Each has its own naming habits, issuing rhythm and channel. Without a shared rule set, the consequences are concrete and expensive:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Crews build to a superseded drawing and the work has to be demolished and redone.",
+          "Payment claims are returned because an inspection record is missing or does not match the measured quantities.",
+          "Variations are rejected because the contractor cannot prove when the change instruction or revised drawing was received.",
+          "The final account drags on because as-built records must be rebuilt from scattered sources.",
+          "Sensitive information such as cost prices or subcontract rates spreads unintentionally when files are shared freely."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Most of these problems are not about storage space – storage is cheap today – but about missing rules: who may create a document, who may edit it, which revision is current, and who has seen and received it."
+      },
+      {
+        "type": "h2",
+        "text": "Classify records along the project life cycle"
+      },
+      {
+        "type": "p",
+        "text": "The first step is a classification scheme used on every project. Following the project life cycle makes it intuitive, even for newcomers:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Legal and preparation records: decisions, permits, survey reports, approved designs.",
+          "Tender and contract records: invitation to bid, bid submission, contract, appendices, guarantees, correspondence.",
+          "Design and technical records: construction drawings, specifications, method statements, shop drawings.",
+          "Construction and quality records: site diary, inspection records, material approvals, work acceptance, non-conformance reports.",
+          "Payment records: quantity certificates, payment applications, invoices, advance documents.",
+          "As-built and final account records: as-built drawings, final account, contract close-out."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Which records are mandatory depends on the type of works, the funding source and current regulations on quality, contracts and archiving. These rules change over time, so check the regulations in force and seek professional advice when defining your standard list."
+      },
+      {
+        "type": "h2",
+        "text": "Document codes and naming rules"
+      },
+      {
+        "type": "p",
+        "text": "A good document code stays stable for the whole project and can be read by a human. A common structure is: project code – originator – discipline – document type – sequence number. Hypothetical example: DA01-TK-KC-BV-0125 is structural drawing number 125 of project DA01 issued by the design consultant. The revision is not part of the code but a separate attribute – for instance A, B, C for review issues and 0, 1, 2 for construction issues."
+      },
+      {
+        "type": "p",
+        "text": "With stable codes, every other record can reference documents precisely: an acceptance record states “built to DA01-TK-KC-BV-0125, revision 2”, the site diary records the day the new revision arrived. That is your evidence when something has to be reconciled later."
+      },
+      {
+        "type": "h3",
+        "text": "Document status"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Draft: being prepared, visible only to the author and internal team.",
+          "For review: submitted to the responsible approver.",
+          "Issued: in force and used for construction or transactions.",
+          "Superseded: replaced by a newer revision but kept for traceability.",
+          "Cancelled: no longer valid, with a recorded reason."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "The most important status is “Superseded”. The old revision is not deleted, because you may need to prove which revision a piece of work was built to, but it must be clearly marked so nobody reuses it by accident."
+      },
+      {
+        "type": "h2",
+        "text": "Revision control: a single source of truth"
+      },
+      {
+        "type": "p",
+        "text": "The core rule is that the master copy lives in exactly one place. Email, chat messages and printouts are notification channels carrying the code and revision number, not storage. If everyone keeps their own copy, the company will always have several conflicting “truths”."
+      },
+      {
+        "type": "p",
+        "text": "Hypothetical example: the level-3 beam drawing is issued as revision 1 on 5 March. On 20 March the designer changes the section and issues revision 2. If the crew still holds a printed revision 1 and pours concrete on 22 March, the repair can cost far more than the effort of controlling documents. The correct process is: when issuing a new revision, record the reason and the distribution list, withdraw old printouts from site and note the change in the site diary. If the change increases quantities or cost, it is also the basis for a variation claim with the client."
+      },
+      {
+        "type": "h2",
+        "text": "Access control and confidentiality"
+      },
+      {
+        "type": "p",
+        "text": "Not everyone needs every document. A site engineer on project A does not need project B’s subcontracts; the client should see only what is deliberately published; cost prices and subcontract rates should be restricted. A sensible access model usually includes:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Project-based access: users reach only the data of projects they belong to.",
+          "Role-based rights: separate permissions to view, download, edit and approve.",
+          "Controlled external sharing: publish deliberately to the client or partners instead of sending files around.",
+          "Activity log: who created, changed or published a document, and when."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Traceability: link documents to transactions"
+      },
+      {
+        "type": "p",
+        "text": "Documents are most valuable when attached to the transaction they prove. An acceptance record belongs to the acceptance round and its certified quantities; an invoice belongs to a payment claim; an appendix belongs to the original contract; a site photo belongs to the issue it documents. When documents live with transactions, preparing a payment claim or final account becomes a matter of compiling, not searching."
+      },
+      {
+        "type": "quote",
+        "text": "Good records are not many records – they are the right revision, found at the right time, with a provable origin."
+      },
+      {
+        "type": "h2",
+        "text": "A practical rollout plan"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Agree on one classification scheme, coding rule and status model for the whole company.",
+          "Choose one primary repository and forbid keeping master copies elsewhere.",
+          "Assign a document controller for each project, responsible for issuing and withdrawing revisions.",
+          "Digitise records of live projects first and archive older projects later.",
+          "Review monthly: missing documents, items stuck in review, access rights that are no longer appropriate."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports project document control"
+      },
+      {
+        "type": "p",
+        "text": "In ConBase Construction ERP, documents are managed within each project, with versions, and can be selectively published to the client (investor) portal. Access is checked server-side by role and project data scope, and the system keeps an audit log of user actions. Many records are tied to their source transactions: payment claims carry a document checklist, site diaries follow a submit – confirm – return flow, variations are turned into contract appendices, and field issues carry before and after photos."
+      },
+      {
+        "type": "p",
+        "text": "To be clear about the limits: ConBase currently has no OCR for scanned documents, no digital signature, and its AI assistant does not read attachments. If you need multi-round drawing review workflows like a dedicated common data environment, discuss those requirements during a consultation. You can request a demo to see how project documents are organised."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What does construction document control include?",
+        "a": "Classifying and coding documents, controlling revisions and status, restricting access, logging activity and linking documents to transactions such as acceptance, payment and contracts."
+      },
+      {
+        "q": "How do we stop crews from building to old drawings?",
+        "a": "Keep the master copy in one place, clearly mark superseded revisions, record the distribution list for each new revision and withdraw old printouts from site."
+      },
+      {
+        "q": "Does every project need a dedicated document controller?",
+        "a": "Medium and large projects should have one. It need not be a full-time role, but someone must own issuing, withdrawing revisions and chasing missing records."
+      },
+      {
+        "q": "How long must construction records be kept?",
+        "a": "Retention periods depend on the record type, the type of works and current archiving regulations. Check the rules in force or seek legal advice."
+      }
+    ]
+  }
+}

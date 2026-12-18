@@ -209,7 +209,7 @@ export const pages = {
     eyebrow: 'Kiến thức',
     title: 'Kiến thức quản trị xây dựng',
     lead: 'Chia sẻ kinh nghiệm thực tế về quản trị dự án, chi phí, dự toán và chuyển đổi số trong doanh nghiệp xây dựng.',
-    categories: ['Quản trị doanh nghiệp xây dựng', 'Quản lý dự án', 'Dự toán xây dựng', 'Quản lý chi phí', 'Quản lý thi công', 'Quản lý mua hàng', 'Chuyển đổi số', 'AI trong ngành xây dựng'],
+    categories: ['Quản trị doanh nghiệp xây dựng', 'Quản lý dự án', 'Dự toán xây dựng', 'Quản lý chi phí', 'Quản lý thi công', 'Quản lý mua hàng', 'Tài chính & dòng tiền', 'Chuyển đổi số', 'AI trong ngành xây dựng'],
   },
 };
 export type PagesContent = typeof pages;

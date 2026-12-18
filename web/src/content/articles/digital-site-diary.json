@@ -1,0 +1,323 @@
+{
+  "key": "digital-site-diary",
+  "published": "2026-12-18",
+  "cover": "siteDiary",
+  "modules": [
+    "construction"
+  ],
+  "related": [
+    "progress-by-verified-quantity",
+    "mobile-site-reporting",
+    "quality-inspection-acceptance"
+  ],
+  "vi": {
+    "slug": "nhat-ky-cong-truong-dien-tu",
+    "title": "Nhật ký thi công điện tử: ghi chép công trường đúng, đủ, kịp thời",
+    "description": "Nhật ký thi công điện tử ghi thời tiết, nhân lực, công việc, sự cố và chỉ đạo mỗi ngày, có xác nhận rõ ràng – nền tảng cho nghiệm thu, thanh toán, giải trình.",
+    "category": "Quản lý thi công",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "Nhật ký thi công là tài liệu gốc ghi lại những gì thực sự xảy ra trên công trường mỗi ngày. Thế nhưng ở nhiều doanh nghiệp, nhật ký thi công vẫn là cuốn sổ viết tay được “bổ sung cho đủ” vào cuối tuần, hoặc vài dòng tin nhắn rải rác trong nhóm chat. Đến khi cần giải trình chậm tiến độ, đối chiếu khối lượng với thầu phụ hay chuẩn bị hồ sơ nghiệm thu, đội dự án mới phát hiện thông tin thiếu, mâu thuẫn hoặc không ai xác nhận. Bài viết này trình bày cách tổ chức nhật ký công trường điện tử để dữ liệu hiện trường trở thành bằng chứng đáng tin cậy, chứ không chỉ là thủ tục."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao nhật ký thi công quan trọng hơn ta thường nghĩ"
+      },
+      {
+        "type": "p",
+        "text": "Nhật ký công trường là một trong những hồ sơ quản lý chất lượng mà chủ đầu tư, tư vấn giám sát và cơ quan quản lý có thể yêu cầu xem. Ngoài yêu cầu pháp lý, nó còn phục vụ trực tiếp cho quản trị nội bộ:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Giải trình tiến độ: những ngày mưa lớn, mất điện, chờ bản vẽ hay chờ mặt bằng chỉ được chấp nhận khi có ghi chép đương thời, có xác nhận.",
+          "Đối chiếu khối lượng: khối lượng thầu phụ đề nghị nghiệm thu có thể so với công việc đã ghi nhận theo ngày.",
+          "Kiểm soát nhân lực: số người theo tổ đội, theo thầu phụ cho thấy năng suất thực tế so với kế hoạch.",
+          "Bằng chứng khi tranh chấp: chỉ đạo của giám sát, yêu cầu thay đổi bằng lời, sự cố an toàn – tất cả cần được ghi lại đúng ngày.",
+          "Bài học cho dự án sau: dữ liệu thời tiết, năng suất, sự cố lặp lại giúp lập kế hoạch và dự toán sát hơn."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Vấn đề không nằm ở chỗ doanh nghiệp không biết nhật ký quan trọng, mà ở cách ghi chép khiến nó khó dùng: chữ viết tay khó tra cứu, mỗi chỉ huy trưởng ghi một kiểu, không có dấu vết ai đã sửa gì, và không gắn với dữ liệu tiến độ hay chi phí."
+      },
+      {
+        "type": "h2",
+        "text": "Một trang nhật ký công trường chuẩn nên có gì"
+      },
+      {
+        "type": "p",
+        "text": "Nội dung chi tiết nên tham chiếu quy định hiện hành và yêu cầu trong hợp đồng của từng dự án. Về mặt quản trị, một trang nhật ký hằng ngày tối thiểu nên có các nhóm thông tin sau:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Điều kiện thi công: thời tiết buổi sáng, buổi chiều, nhiệt độ, các yếu tố ảnh hưởng như mưa, ngập, mất điện.",
+          "Nhân lực: số người theo từng nghề, từng tổ đội hoặc thầu phụ có mặt trên công trường.",
+          "Công việc đã thực hiện: hạng mục, vị trí, mô tả ngắn và khối lượng sơ bộ nếu có.",
+          "Vật tư, thiết bị chính: vật tư về công trường, máy móc hoạt động hoặc hỏng hóc.",
+          "Vấn đề phát sinh: sai khác thiết kế, thiếu mặt bằng, chậm cung ứng, sự cố chất lượng hoặc an toàn.",
+          "Chỉ đạo, yêu cầu: ý kiến của giám sát, chủ đầu tư, ban chỉ huy và người chịu trách nhiệm xử lý."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Điều quan trọng là thống nhất một mẫu chung cho toàn doanh nghiệp. Khi mọi công trường ghi theo cùng cấu trúc, ban giám đốc có thể so sánh, tổng hợp và tìm kiếm thay vì phải đọc từng cuốn sổ."
+      },
+      {
+        "type": "h2",
+        "text": "Từ sổ giấy sang nhật ký điện tử: những thay đổi thực chất"
+      },
+      {
+        "type": "p",
+        "text": "Chuyển nhật ký thi công lên hệ thống không chỉ là “đánh máy lại cuốn sổ”. Giá trị thực sự đến từ ba thay đổi."
+      },
+      {
+        "type": "h3",
+        "text": "Dữ liệu có cấu trúc thay vì văn bản tự do"
+      },
+      {
+        "type": "p",
+        "text": "Thời tiết, nhiệt độ, nhân lực theo nghề hay theo thầu phụ được nhập thành trường dữ liệu riêng. Nhờ đó có thể trả lời nhanh những câu hỏi như: tháng này có bao nhiêu ngày mưa làm ngừng đổ bê tông, thầu phụ A trung bình huy động bao nhiêu người mỗi ngày."
+      },
+      {
+        "type": "h3",
+        "text": "Quy trình xác nhận rõ ràng"
+      },
+      {
+        "type": "p",
+        "text": "Nhật ký điện tử nên có trạng thái: người lập gửi, người có thẩm quyền xác nhận hoặc trả lại để bổ sung. Một trang nhật ký đã xác nhận có giá trị khác hẳn một ghi chú cá nhân. Đây cũng là cách áp dụng nguyên tắc “bốn mắt” ngay tại hiện trường."
+      },
+      {
+        "type": "h3",
+        "text": "Liên kết với dữ liệu khác của dự án"
+      },
+      {
+        "type": "p",
+        "text": "Nhật ký nằm cùng hệ thống với WBS, báo cáo tiến độ, hồ sơ chất lượng và nghiệm thu, nên người quản lý có thể đặt các thông tin cạnh nhau: ngày đổ bê tông sàn tầng 5 có ghi chép nhật ký, có báo cáo tiến độ đã được kiểm tra, có biên bản kiểm tra chất lượng hay chưa."
+      },
+      {
+        "type": "h2",
+        "text": "Ví dụ giả định: ba ngày mưa và một yêu cầu gia hạn"
+      },
+      {
+        "type": "p",
+        "text": "Ví dụ giả định: một công trình nhà xưởng có hợp đồng thi công phần kết cấu 120 ngày. Trong tháng thứ hai có ba ngày mưa lớn liên tiếp, công việc đổ bê tông móng phải dừng. Nếu chỉ huy trưởng ghi nhật ký đầy đủ – thời tiết từng buổi, số công nhân có mặt nhưng không thi công được, ý kiến của giám sát cho phép tạm dừng – nhà thầu có cơ sở để đề xuất điều chỉnh tiến độ theo điều khoản hợp đồng."
+      },
+      {
+        "type": "p",
+        "text": "Ngược lại, nếu nhật ký chỉ ghi “trời mưa, nghỉ” và được bổ sung sau một tuần, chủ đầu tư hoàn toàn có thể nghi ngờ. Khác biệt giữa hai tình huống không phải ở công nghệ, mà ở việc ghi đúng ngày, đủ thông tin và có người xác nhận. Công cụ điện tử chỉ làm cho kỷ luật này dễ duy trì hơn."
+      },
+      {
+        "type": "h2",
+        "text": "Những sai lầm thường gặp khi triển khai nhật ký điện tử"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Thiết kế mẫu quá dài: nếu mỗi ngày phải điền ba mươi trường, chỉ huy trưởng sẽ bỏ qua. Hãy bắt đầu với các trường thiết yếu và mở rộng dần.",
+          "Không phân công người chịu trách nhiệm: cần chỉ rõ ai lập, ai xác nhận, hạn chót trong ngày là khi nào.",
+          "Nhập dồn cuối tuần: mất giá trị đương thời của nhật ký. Nên theo dõi số ngày chưa có nhật ký như một chỉ số quản lý.",
+          "Tách rời khỏi tiến độ và chất lượng: nhật ký ghi “đã đổ bê tông” nhưng không có báo cáo tiến độ hay biên bản kiểm tra tương ứng là dấu hiệu cần xem lại.",
+          "Bỏ quên ảnh hiện trường: ảnh trước – sau của sự cố hoặc công việc khuất lấp là bằng chứng rất có giá trị."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "Nhật ký thi công có giá trị khi được ghi đúng ngày, đủ thông tin và có người xác nhận – công nghệ chỉ giúp giữ kỷ luật đó."
+      },
+      {
+        "type": "p",
+        "text": "Lưu ý rằng yêu cầu về hình thức, nội dung và việc ký nhật ký thi công có thể khác nhau tùy loại công trình và hợp đồng. Doanh nghiệp nên đối chiếu với quy định hiện hành và thống nhất với chủ đầu tư, tư vấn giám sát ngay từ đầu dự án về việc dùng nhật ký điện tử song song hay thay thế sổ giấy."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ nhật ký công trường như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trong ConBase Construction ERP, mỗi dự án có tab “Nhật ký” để ghi nhật ký công trường theo ngày gồm thời tiết, nhiệt độ, tóm tắt công việc, vấn đề phát sinh và chỉ đạo. Nhật ký có quy trình gửi – xác nhận – trả lại. Nhân lực được ghi theo nghề và theo đối tác hoặc thầu phụ ngay trong nhật ký; ConBase không làm chấm công, phần tiền lương nằm ở hệ thống nhân sự HrOnline. Báo cáo tiến độ được gửi và kiểm tra theo nguyên tắc hai người, còn hồ sơ chất lượng, an toàn và sự cố có tab riêng trong cùng dự án. Mọi thay đổi được lưu trong nhật ký hệ thống."
+      },
+      {
+        "type": "p",
+        "text": "Vấn đề hiện trường có thể chụp ảnh trước – sau và được lưu tạm khi mất sóng để đồng bộ lại sau; tuy nhiên tính năng làm việc ngoại tuyến hiện chỉ áp dụng cho vấn đề hiện trường và ảnh, còn nhật ký và báo cáo tiến độ cần có kết nối mạng. Giao diện chạy trên trình duyệt điện thoại, chưa có ứng dụng di động riêng. Nếu doanh nghiệp muốn xem cách tổ chức nhật ký phù hợp với quy trình của mình, có thể đăng ký buổi demo hoặc tư vấn với đội ngũ ConBase."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Nhật ký thi công điện tử có thay thế được sổ nhật ký giấy không?",
+        "a": "Điều này phụ thuộc quy định hiện hành và thỏa thuận với chủ đầu tư, tư vấn giám sát. Nhiều dự án dùng song song trong giai đoạn đầu, vì vậy nên thống nhất cách làm ngay khi khởi công."
+      },
+      {
+        "q": "Ai nên lập và ai xác nhận nhật ký công trường?",
+        "a": "Thông thường cán bộ kỹ thuật hoặc chỉ huy trưởng lập nhật ký hằng ngày, người có thẩm quyền của nhà thầu xác nhận, và giám sát ghi ý kiến theo yêu cầu hợp đồng. Quan trọng là phân công rõ và có hạn chót trong ngày."
+      },
+      {
+        "q": "Nhật ký thi công cần ghi những nội dung gì?",
+        "a": "Tối thiểu gồm thời tiết, nhân lực, công việc đã làm, vật tư và thiết bị chính, vấn đề phát sinh, chỉ đạo của các bên. Nội dung chi tiết nên đối chiếu quy định và hợp đồng cụ thể."
+      },
+      {
+        "q": "Làm sao để nhật ký điện tử có giá trị làm bằng chứng?",
+        "a": "Ghi đúng ngày, có trạng thái xác nhận, lưu lịch sử chỉnh sửa và kèm ảnh hiện trường khi cần. Nhật ký được bổ sung muộn hoặc không có người xác nhận sẽ khó được chấp nhận khi giải trình."
+      }
+    ]
+  },
+  "en": {
+    "slug": "digital-site-diary",
+    "title": "Digital Site Diary: Recording Construction Sites Accurately and on Time",
+    "description": "A digital site diary records weather, manpower, work, issues and instructions daily with clear sign-off – the evidence base for acceptance, payment and claims.",
+    "category": "Site management",
+    "author": "ConBase team",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "The site diary is the primary record of what actually happened on a construction site each day. Yet in many companies the site diary is still a handwritten book “filled in” at the end of the week, or a few scattered messages in a chat group. When the team needs to explain a delay, reconcile quantities with a subcontractor or prepare acceptance documents, they discover that information is missing, contradictory or never confirmed. This article explains how to organise a digital site diary so that field data becomes reliable evidence rather than a formality."
+      },
+      {
+        "type": "h2",
+        "text": "Why the site diary matters more than we think"
+      },
+      {
+        "type": "p",
+        "text": "The site diary is one of the quality-management records that the owner, the supervision consultant and the authorities may ask to see. Beyond legal requirements, it directly serves internal management:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Explaining delays: heavy rain, power cuts, waiting for drawings or site access are only accepted when there are contemporaneous, confirmed records.",
+          "Reconciling quantities: the quantities a subcontractor submits for acceptance can be compared with work recorded day by day.",
+          "Controlling manpower: headcount by trade and by subcontractor shows real productivity against plan.",
+          "Evidence in disputes: supervisor instructions, verbal change requests and safety incidents all need to be recorded on the day.",
+          "Lessons for the next project: weather, productivity and recurring issues help produce more realistic plans and estimates."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "The problem is not that companies don’t know the diary matters, but that the way it is kept makes it hard to use: handwriting is hard to search, each site manager writes differently, there is no trace of who changed what, and it is not connected to progress or cost data."
+      },
+      {
+        "type": "h2",
+        "text": "What a good daily diary page should contain"
+      },
+      {
+        "type": "p",
+        "text": "Detailed content should follow current regulations and the requirements of each contract. From a management point of view, a daily page should at minimum cover:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Working conditions: morning and afternoon weather, temperature, and factors such as rain, flooding or power cuts.",
+          "Manpower: number of workers by trade, crew or subcontractor present on site.",
+          "Work performed: item, location, short description and preliminary quantity where available.",
+          "Key materials and equipment: deliveries to site, machines working or broken down.",
+          "Issues: design discrepancies, lack of work front, late supply, quality or safety events.",
+          "Instructions and requests: comments from the supervisor, owner and site management, and who is responsible for follow-up."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "The key is one common template across the company. When every site records the same structure, management can compare, consolidate and search instead of reading each book."
+      },
+      {
+        "type": "h2",
+        "text": "From paper to digital: the real changes"
+      },
+      {
+        "type": "p",
+        "text": "Moving the site diary into a system is not just “typing up the book”. The value comes from three changes."
+      },
+      {
+        "type": "h3",
+        "text": "Structured data instead of free text"
+      },
+      {
+        "type": "p",
+        "text": "Weather, temperature and manpower by trade or subcontractor are entered as separate fields. You can then quickly answer questions such as how many rain days stopped concrete pours this month, or how many people subcontractor A mobilises on average per day."
+      },
+      {
+        "type": "h3",
+        "text": "A clear confirmation workflow"
+      },
+      {
+        "type": "p",
+        "text": "A digital diary should carry a status: the author submits, an authorised person confirms or returns it for completion. A confirmed diary page carries far more weight than a personal note. This is also how the “four-eyes” principle is applied on site."
+      },
+      {
+        "type": "h3",
+        "text": "Links to the rest of the project data"
+      },
+      {
+        "type": "p",
+        "text": "Because the diary sits in the same system as the WBS, progress reports, quality records and acceptances, a manager can put them side by side: on the day the level-5 slab was poured, is there a diary entry, a verified progress report and an inspection record?"
+      },
+      {
+        "type": "h2",
+        "text": "Hypothetical example: three rain days and an extension request"
+      },
+      {
+        "type": "p",
+        "text": "Hypothetical example: a factory project has a 120-day structural works contract. In the second month there are three consecutive days of heavy rain and foundation concrete work has to stop. If the site manager records the diary fully – weather for each shift, workers present but unable to work, the supervisor’s agreement to pause – the contractor has a basis to propose a schedule adjustment under the contract terms."
+      },
+      {
+        "type": "p",
+        "text": "If, on the other hand, the diary only says “rain, stopped” and was completed a week later, the owner may reasonably doubt it. The difference between the two cases is not technology but recording on the day, with enough detail and a confirmation. Digital tools simply make that discipline easier to sustain."
+      },
+      {
+        "type": "h2",
+        "text": "Common mistakes when introducing a digital diary"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Templates that are too long: if thirty fields must be filled every day, site managers will skip them. Start with the essentials and expand gradually.",
+          "No assigned responsibility: define who writes, who confirms and the daily deadline.",
+          "Weekend catch-up entries: they destroy the contemporaneous value of the diary. Track the number of days without a diary as a management indicator.",
+          "Disconnected from progress and quality: a diary saying “concrete poured” without a matching progress report or inspection record is a signal to review.",
+          "Forgetting site photos: before-and-after photos of an issue or of work that will be covered up are valuable evidence."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "A site diary has value when it is written on the day, complete and confirmed – technology only helps keep that discipline."
+      },
+      {
+        "type": "p",
+        "text": "Note that requirements on the form, content and signing of site diaries may differ by project type and contract. Companies should check current regulations and agree with the owner and supervision consultant at the start of the project whether a digital diary runs alongside or replaces the paper book."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports the site diary"
+      },
+      {
+        "type": "p",
+        "text": "In ConBase Construction ERP, each project has a “Diary” tab for daily site diary entries covering weather, temperature, work summary, issues and instructions. Entries follow a submit – confirm – return workflow. Manpower is recorded by trade and by partner or subcontractor within the diary; ConBase does not do timesheets, and payroll stays in the HrOnline HR system. Progress entries are submitted and verified by a second person, while quality, safety and incident records have their own tabs in the same project. Changes are kept in the system audit log."
+      },
+      {
+        "type": "p",
+        "text": "Field issues can be captured with before-and-after photos and queued while offline for later sync; however, offline working currently applies only to field issues and photos, while the diary and progress entries need a network connection. The interface runs in a mobile browser; there is no dedicated native app yet. If you would like to see how a diary process could fit your own workflow, you can request a demo or consultation with the ConBase team."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Can a digital site diary replace the paper diary?",
+        "a": "That depends on current regulations and the agreement with the owner and supervision consultant. Many projects run both in parallel at first, so agree the approach at project start."
+      },
+      {
+        "q": "Who should write and who should confirm the site diary?",
+        "a": "Usually a site engineer or the site manager writes the daily entry, an authorised contractor representative confirms it, and the supervisor comments as the contract requires. What matters is clear assignment and a daily deadline."
+      },
+      {
+        "q": "What should a construction site diary include?",
+        "a": "At minimum weather, manpower, work performed, key materials and equipment, issues and instructions from the parties. Detailed content should be checked against regulations and the specific contract."
+      },
+      {
+        "q": "How can a digital diary serve as evidence?",
+        "a": "Record on the day, keep a confirmation status and an edit history, and attach site photos where relevant. Entries added late or never confirmed are hard to rely on in a claim."
+      }
+    ]
+  }
+}

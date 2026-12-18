@@ -28,6 +28,7 @@ public sealed class ApiFactory : WebApplicationFactory<Program>
             IF OBJECT_ID('web.LeadActivity','U') IS NOT NULL DELETE FROM web.LeadActivity;
             IF OBJECT_ID('web.Lead','U') IS NOT NULL DELETE FROM web.Lead;
             IF OBJECT_ID('web.AdminUser','U') IS NOT NULL DELETE FROM web.AdminUser;
+            IF OBJECT_ID('web.Article','U') IS NOT NULL DELETE FROM web.Article;
             """);
     }
 

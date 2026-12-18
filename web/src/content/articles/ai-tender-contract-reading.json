@@ -1,0 +1,269 @@
+{
+  "key": "ai-tender-contract-reading",
+  "published": "2026-12-18",
+  "cover": "aiAssistant",
+  "modules": ["ai", "bidding", "contracts"],
+  "related": ["bid-no-bid-decision", "change-order-management", "ai-in-construction-management"],
+  "vi": {
+    "slug": "ai-doc-ho-so-thau-hop-dong",
+    "title": "AI đọc hồ sơ thầu và hợp đồng xây dựng có trích dẫn nguồn",
+    "description": "AI đọc hồ sơ thầu và hợp đồng xây dựng: cách dùng AI trích xuất yêu cầu, điều khoản, nghĩa vụ kèm số trang, trích dẫn nguyên văn và người kiểm tra.",
+    "category": "AI trong ngành xây dựng",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 7,
+    "body": [
+      {
+        "type": "p",
+        "text": "Một bộ hồ sơ mời thầu cho công trình quy mô vừa có thể dài vài trăm trang: chỉ dẫn nhà thầu, bảng dữ liệu, tiêu chuẩn đánh giá, yêu cầu kỹ thuật, dự thảo hợp đồng. Dùng AI đọc hồ sơ thầu hứa hẹn rút ngắn đáng kể thời gian chuẩn bị, nhưng chỉ khi AI trả lời được câu hỏi quan trọng nhất của chuyên viên dự thầu: “thông tin này nằm ở trang nào, câu chữ gốc ra sao?”."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết trình bày cách ứng dụng AI vào việc đọc hồ sơ mời thầu và hợp đồng xây dựng một cách an toàn: AI đề xuất, có trích dẫn, con người xác nhận – và chỉ những gì đã được xác nhận mới đi vào checklist, kế hoạch và quyết định."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao đọc hồ sơ thầu và hợp đồng dễ bỏ sót"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Thời gian chuẩn bị hồ sơ dự thầu ngắn, trong khi khối lượng tài liệu lớn và nằm rải rác ở nhiều tệp.",
+          "Yêu cầu quan trọng thường không nằm ở chỗ dễ thấy: một điều kiện về kinh nghiệm, nhân sự chủ chốt hay thiết bị có thể nằm trong phụ lục.",
+          "Hợp đồng có các thời hạn thông báo (phát sinh, kéo dài thời gian, khiếu nại) mà nếu bỏ lỡ, nhà thầu có thể mất quyền yêu cầu.",
+          "Điều khoản mâu thuẫn giữa điều kiện chung, điều kiện riêng và phụ lục không phải lúc nào cũng được phát hiện.",
+          "Kiến thức nằm trong đầu một vài chuyên viên, khó bàn giao khi người đó nghỉ hoặc chuyển dự án."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "AI hỗ trợ đọc hồ sơ mời thầu như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Quy trình hợp lý gồm bốn bước. Đầu tiên, hệ thống tách văn bản từ các tệp PDF, Word, Excel theo từng trang. Tiếp theo, AI đọc và đề xuất danh sách yêu cầu: năng lực tài chính, kinh nghiệm hợp đồng tương tự, nhân sự chủ chốt, thiết bị, tiến độ, bảo lãnh dự thầu, tiêu chuẩn kỹ thuật. Mỗi đề xuất phải kèm tên tệp, số trang, đoạn trích nguyên văn và mức độ tin cậy."
+      },
+      {
+        "type": "p",
+        "text": "Bước thứ ba là kiểm tra tự động: nếu đoạn trích AI đưa ra không tồn tại trong văn bản gốc, đề xuất đó bị loại. Đây là hàng rào quan trọng chống lại việc AI “bịa” nội dung. Cuối cùng, chuyên viên dự thầu xem từng đề xuất, đối chiếu với trang gốc, rồi xác nhận hoặc bác bỏ."
+      },
+      {
+        "type": "p",
+        "text": "Từ các yêu cầu đã xác nhận, nhóm dự thầu lập checklist hồ sơ và đánh giá mức đáp ứng: yêu cầu nào đã có tài liệu chứng minh, yêu cầu nào cần bổ sung, yêu cầu nào không đáp ứng được – thông tin đầu vào quan trọng cho quyết định Bid/No-Bid."
+      },
+      {
+        "type": "h2",
+        "text": "AI hỗ trợ rà soát hợp đồng xây dựng"
+      },
+      {
+        "type": "p",
+        "text": "Với hợp đồng, mục tiêu không chỉ là tóm tắt mà là biến văn bản thành dữ liệu quản lý được. Các nhóm thông tin nên trích xuất gồm:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Điều khoản thanh toán: tạm ứng, thu hồi tạm ứng, tỷ lệ giữ lại, điều kiện thanh toán từng đợt.",
+          "Bảo lãnh: loại bảo lãnh, giá trị, thời hạn hiệu lực.",
+          "Phạt và bồi thường: phạt chậm tiến độ, mức trần.",
+          "Nghĩa vụ của các bên: việc nhà thầu phải làm, việc chủ đầu tư phải cung cấp.",
+          "Sự kiện và thời hạn thông báo: phát sinh, điều chỉnh giá, kéo dài thời gian, khiếu nại.",
+          "Điểm mâu thuẫn: cùng một nội dung nhưng quy định khác nhau ở các phần của hợp đồng."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Giống như với hồ sơ mời thầu, mỗi điều khoản trích xuất cần có trang và đoạn nguyên văn; chỉ điều khoản đã được người phụ trách hợp đồng xác nhận mới được dùng để nhắc hạn, theo dõi nghĩa vụ hay làm căn cứ khi chuẩn bị khiếu nại. Quy định pháp luật về hợp đồng xây dựng thay đổi theo thời gian, vì vậy kết quả rà soát không thay thế ý kiến của bộ phận pháp chế hoặc luật sư."
+      },
+      {
+        "type": "quote",
+        "text": "Một trích xuất không có số trang và câu chữ gốc thì chỉ là ý kiến, không phải căn cứ."
+      },
+      {
+        "type": "h2",
+        "text": "Ví dụ giả định"
+      },
+      {
+        "type": "p",
+        "text": "Một nhà thầu nhận hồ sơ mời thầu khoảng 250 trang cho gói thầu xây dựng nhà xưởng. AI đề xuất 46 yêu cầu. Bước kiểm tra tự động loại 2 đề xuất vì đoạn trích không khớp văn bản gốc. Chuyên viên dự thầu rà soát 44 đề xuất còn lại: xác nhận 39, bác bỏ 5 vì trùng lặp hoặc diễn giải sai. Trong quá trình đối chiếu, chị phát hiện yêu cầu về một loại thiết bị nâng hạ cụ thể ở phụ lục mà nhóm trước đây thường bỏ qua."
+      },
+      {
+        "type": "p",
+        "text": "Checklist 39 yêu cầu được giao cho các phòng chuẩn bị tài liệu. Khi trúng thầu, nhóm hợp đồng tiếp tục dùng cách tương tự với dự thảo hợp đồng và phát hiện thời hạn thông báo phát sinh ở điều kiện riêng ngắn hơn ở điều kiện chung – thông tin được đưa vào lịch nhắc của dự án."
+      },
+      {
+        "type": "h2",
+        "text": "Những giới hạn cần biết"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Bản scan: nếu tệp chỉ là ảnh chụp và hệ thống không có OCR, văn bản không thể tách để AI đọc; cần nhập tay hoặc chuyển đổi trước.",
+          "Bảng biểu phức tạp: bảng nhiều cấp, ô gộp có thể bị tách sai thứ tự.",
+          "Giới hạn dung lượng: tài liệu rất dài thường phải chia thành nhiều lần phân tích.",
+          "Độ phủ: AI có thể bỏ sót; checklist nên được bổ sung bằng kinh nghiệm của chuyên viên, không chỉ dựa vào đề xuất của AI.",
+          "Bảo mật: hồ sơ thầu và hợp đồng là tài liệu nhạy cảm; cần chọn nhà cung cấp AI phù hợp chính sách doanh nghiệp."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ đọc hồ sơ thầu và hợp đồng như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trong ConBase Construction ERP, phân tích hồ sơ mời thầu đọc tệp PDF, Word, Excel theo trang; AI đề xuất yêu cầu kèm tệp, trang, đoạn trích nguyên văn và độ tin cậy, hệ thống tự loại trích dẫn không có trong văn bản, và chỉ yêu cầu đã được người xác nhận mới dùng để lập checklist hồ sơ dự thầu và đánh giá đáp ứng. Với hợp đồng, Contract Intelligence trích điều khoản có trích dẫn, phát hiện mâu thuẫn, nghĩa vụ và các sự kiện có thời hạn thông báo; mỗi lần phân tích tối đa 300 trang. Khiếu nại được soạn, duyệt nội bộ và người dùng tự ghi nhận đã gửi – hệ thống không tự gửi đi."
+      },
+      {
+        "type": "p",
+        "text": "Phần trích xuất bằng AI cần doanh nghiệp cấu hình khóa API của nhà cung cấp AI; khi chưa có, văn bản vẫn được lưu và người dùng nhập yêu cầu thủ công. Hệ thống chưa hỗ trợ OCR cho bản scan – đây là hạng mục trong lộ trình. Bạn có thể đăng ký buổi trao đổi để thử quy trình này trên một bộ hồ sơ mẫu."
+      }
+    ],
+    "faq": [
+      {
+        "q": "AI có đọc được hồ sơ mời thầu dạng scan không?",
+        "a": "Chỉ khi hệ thống có nhận dạng ký tự (OCR). Nếu không, văn bản trong ảnh scan không thể tách ra để AI đọc và cần nhập tay hoặc chuyển đổi trước."
+      },
+      {
+        "q": "Làm sao biết AI không bịa nội dung hồ sơ thầu?",
+        "a": "Yêu cầu mỗi đề xuất có số trang và đoạn trích nguyên văn, hệ thống tự đối chiếu đoạn trích với văn bản gốc, và chuyên viên xác nhận từng mục trước khi sử dụng."
+      },
+      {
+        "q": "Có thể dùng kết quả AI rà soát hợp đồng thay cho ý kiến pháp lý không?",
+        "a": "Không. AI giúp tìm và sắp xếp điều khoản nhanh hơn, nhưng đánh giá pháp lý vẫn cần bộ phận pháp chế hoặc luật sư, đặc biệt khi quy định có thay đổi."
+      },
+      {
+        "q": "AI đọc hồ sơ thầu giúp gì cho quyết định Bid/No-Bid?",
+        "a": "Danh sách yêu cầu đã xác nhận cho thấy nhanh doanh nghiệp đáp ứng được đến đâu, những điểm thiếu hụt và rủi ro, làm đầu vào cho cuộc họp quyết định tham gia thầu."
+      }
+    ]
+  },
+  "en": {
+    "slug": "ai-for-tender-and-contract-review",
+    "title": "AI for tender and contract review in construction, with citations",
+    "description": "How AI can review construction tender documents and contracts: extracting requirements, clauses and obligations with page numbers and verbatim quotes.",
+    "category": "AI in construction",
+    "author": "ConBase team",
+    "readingMinutes": 7,
+    "body": [
+      {
+        "type": "p",
+        "text": "A tender package for a mid-sized building project can run to several hundred pages: instructions to bidders, data sheets, evaluation criteria, technical specifications and a draft contract. Using AI for tender review promises to cut preparation time significantly, but only if the AI can answer the bid specialist’s most important question: “which page is this on, and what exactly does it say?”."
+      },
+      {
+        "type": "p",
+        "text": "This article explains how to apply AI to reading tender documents and construction contracts safely: the AI proposes with citations, a person confirms – and only confirmed items flow into checklists, plans and decisions."
+      },
+      {
+        "type": "h2",
+        "text": "Why tender documents and contracts are easy to misread"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Bid preparation windows are short, while documents are long and spread across many files.",
+          "Critical requirements are often hidden: a condition on experience, key personnel or equipment may sit in an appendix.",
+          "Contracts contain notice periods (variations, extensions of time, claims) that, if missed, can cost the contractor its entitlement.",
+          "Conflicts between general conditions, particular conditions and appendices are not always spotted.",
+          "Know-how sits in the heads of a few specialists and is hard to hand over when they leave or move projects."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How AI helps review tender documents"
+      },
+      {
+        "type": "p",
+        "text": "A sound process has four steps. First, the system extracts text from PDF, Word and Excel files page by page. Next, the AI reads and proposes a list of requirements: financial capacity, similar contract experience, key personnel, equipment, schedule, bid security and technical standards. Each proposal must come with the file name, page number, a verbatim quote and a confidence level."
+      },
+      {
+        "type": "p",
+        "text": "The third step is an automatic check: if the quote the AI provides does not exist in the source text, the proposal is dropped. This is an important barrier against AI inventing content. Finally, the bid specialist reviews each proposal against the source page and confirms or rejects it."
+      },
+      {
+        "type": "p",
+        "text": "From the confirmed requirements, the bid team builds a submission checklist and assesses compliance: which requirements already have supporting documents, which need more work, and which cannot be met – key input for the bid/no-bid decision."
+      },
+      {
+        "type": "h2",
+        "text": "How AI helps review construction contracts"
+      },
+      {
+        "type": "p",
+        "text": "For contracts, the goal is not just a summary but turning text into manageable data. Useful categories to extract include:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Payment terms: advance payment, advance recovery, retention rate, conditions for each payment.",
+          "Guarantees: type, value and validity period.",
+          "Penalties and damages: delay penalties and caps.",
+          "Obligations of each party: what the contractor must do and what the client must provide.",
+          "Events and notice periods: variations, price adjustment, extensions of time, claims.",
+          "Conflicts: the same subject governed differently in different parts of the contract."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "As with tender documents, every extracted clause needs a page and verbatim passage, and only clauses confirmed by the contract owner should be used for deadline reminders, obligation tracking or as a basis for preparing claims. Construction contract law changes over time, so the output does not replace advice from your legal team or a lawyer."
+      },
+      {
+        "type": "quote",
+        "text": "An extraction without a page number and the original wording is an opinion, not evidence."
+      },
+      {
+        "type": "h2",
+        "text": "Hypothetical example"
+      },
+      {
+        "type": "p",
+        "text": "A contractor receives a tender package of about 250 pages for a factory building. The AI proposes 46 requirements. The automatic check drops 2 because their quotes do not match the source. The bid specialist reviews the remaining 44: she confirms 39 and rejects 5 as duplicates or misinterpretations. While checking, she spots a requirement for a specific type of lifting equipment in an appendix that the team had often overlooked in the past."
+      },
+      {
+        "type": "p",
+        "text": "The 39-item checklist is assigned to departments to prepare documents. After winning, the contracts team applies the same approach to the draft contract and finds that the variation notice period in the particular conditions is shorter than in the general conditions – a fact added to the project’s reminder calendar."
+      },
+      {
+        "type": "h2",
+        "text": "Limits to be aware of"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Scanned files: if a file is only an image and the system has no OCR, the text cannot be extracted for the AI; manual entry or prior conversion is needed.",
+          "Complex tables: multi-level tables and merged cells may be extracted in the wrong order.",
+          "Size limits: very long documents often have to be analysed in several runs.",
+          "Coverage: AI can miss things; checklists should be supplemented by specialist experience, not rely solely on AI proposals.",
+          "Confidentiality: tender documents and contracts are sensitive; choose an AI provider that fits company policy."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports tender and contract review"
+      },
+      {
+        "type": "p",
+        "text": "In ConBase Construction ERP, tender document analysis reads PDF, Word and Excel files by page; the AI proposes requirements with file, page, verbatim quote and confidence, the system drops quotes not found in the text, and only human-confirmed requirements are used to build the bid checklist and compliance assessment. For contracts, Contract Intelligence extracts clauses with citations, detects conflicts, obligations and events with notice deadlines; each run covers up to 300 pages. Claims are drafted, approved internally and then recorded as sent by a user – the system never sends them itself."
+      },
+      {
+        "type": "p",
+        "text": "AI extraction requires the company to configure its own AI provider API key; without one, the text is still stored and users enter requirements manually. OCR for scanned documents is not yet supported and is on the roadmap. You can request a session to try this workflow on a sample document set."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Can AI read scanned tender documents?",
+        "a": "Only if the system has optical character recognition (OCR). Otherwise, text in scanned images cannot be extracted for the AI and must be entered manually or converted first."
+      },
+      {
+        "q": "How do we know the AI is not inventing tender content?",
+        "a": "Require every proposal to carry a page number and verbatim quote, have the system check the quote against the source text, and have a specialist confirm each item before use."
+      },
+      {
+        "q": "Can AI contract review replace legal advice?",
+        "a": "No. AI finds and organises clauses faster, but legal assessment still needs your legal team or a lawyer, especially as regulations change."
+      },
+      {
+        "q": "How does AI tender review help the bid/no-bid decision?",
+        "a": "A confirmed requirement list quickly shows how far the company can comply, where the gaps and risks are, and feeds directly into the bid/no-bid meeting."
+      }
+    ]
+  }
+}

@@ -1,0 +1,340 @@
+{
+  "key": "material-coding",
+  "published": "2026-12-18",
+  "cover": "materials",
+  "modules": [
+    "materials",
+    "procurement"
+  ],
+  "related": [
+    "site-warehouse-management",
+    "price-book-management",
+    "excel-to-erp-migration"
+  ],
+  "vi": {
+    "slug": "ma-hoa-danh-muc-vat-tu",
+    "title": "Danh mục vật tư xây dựng: cách mã hóa và quản trị dữ liệu gốc",
+    "description": "Hướng dẫn xây dựng danh mục vật tư xây dựng chuẩn: phân nhóm, quy tắc đặt mã và tên, đơn vị quy đổi, mã nhà cung cấp, mã quốc tế và quy trình chống trùng mã.",
+    "category": "Quản lý mua hàng",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "Danh mục vật tư xây dựng là dữ liệu gốc mà hầu hết các nghiệp vụ khác đều dựa vào: dự toán, đề nghị mua, chào giá, đơn hàng, nhập – xuất kho, kiểm kê và báo cáo chi phí. Khi cùng một loại thép được ghi thành “Thép D16”, “thép phi 16 CB400” và “Sắt 16 cây 11,7m” ở ba công trình, mọi so sánh giá, tổng hợp tiêu hao hay đối chiếu tồn kho đều trở nên thiếu tin cậy."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này hướng dẫn cách thiết kế hệ thống mã hóa danh mục vật tư cho doanh nghiệp xây dựng: cấu trúc nhóm, quy tắc đặt mã và tên, đơn vị tính và quy đổi, liên kết với mã của nhà sản xuất, nhà cung cấp và các hệ mã quốc tế, cùng quy trình duy trì để danh mục không “phình” theo thời gian."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao danh mục vật tư thường bị lộn xộn"
+      },
+      {
+        "type": "p",
+        "text": "Trong nhiều doanh nghiệp, danh mục vật tư hình thành tự phát: mỗi kỹ sư dự toán, mỗi nhân viên mua hàng và mỗi thủ kho tự tạo mã khi cần. Sau vài năm, danh mục có hàng nghìn dòng, trong đó không ít mã trùng lặp hoặc gần trùng."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Không có quy tắc đặt tên thống nhất, nên cùng vật tư có nhiều cách viết.",
+          "Đơn vị tính không nhất quán: thép lúc tính theo kg, lúc theo cây, lúc theo tấn.",
+          "Thông số kỹ thuật quan trọng (mác, cấp bền, tiêu chuẩn) nằm trong ghi chú thay vì thuộc tính.",
+          "Không ai chịu trách nhiệm phê duyệt mã mới, mã cũ không bao giờ được ngừng sử dụng."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Hậu quả là báo cáo mua hàng không so sánh được giá giữa các nhà cung cấp, kho không tổng hợp được tồn theo chủng loại, và định mức dự toán không đối chiếu được với lượng xuất thực tế."
+      },
+      {
+        "type": "h2",
+        "text": "Thiết kế cấu trúc phân nhóm"
+      },
+      {
+        "type": "p",
+        "text": "Cấu trúc nhóm nên đủ sâu để phân tích nhưng không quá phức tạp để người dùng chọn nhầm. Với đa số nhà thầu, ba cấp là hợp lý:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Nhóm lớn: ví dụ vật liệu kết cấu, vật liệu hoàn thiện, vật tư điện, vật tư cấp thoát nước, vật tư phụ, nhiên liệu.",
+          "Nhóm: trong vật liệu kết cấu có thép, xi măng, cốt liệu, bê tông thương phẩm, phụ gia.",
+          "Loại: trong thép có thép thanh vằn, thép cuộn, thép hình, thép tấm."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Bên cạnh nhóm, nên tách riêng các thuộc tính độc lập như thương hiệu, nhà sản xuất, tiêu chuẩn, xuất xứ. Đừng đưa thương hiệu vào cấu trúc nhóm, vì cùng một loại thép có thể mua của nhiều nhà sản xuất khác nhau tùy công trình."
+      },
+      {
+        "type": "h2",
+        "text": "Quy tắc đặt mã và đặt tên vật tư"
+      },
+      {
+        "type": "h3",
+        "text": "Mã vật tư: ngắn, ổn định, không mang quá nhiều ý nghĩa"
+      },
+      {
+        "type": "p",
+        "text": "Một sai lầm phổ biến là cố nhồi toàn bộ thông số vào mã, ví dụ “TH-VAN-D16-CB400-01”. Khi có thay đổi nhỏ, mã trở nên sai nghĩa nhưng không thể sửa vì đã được dùng trong hàng trăm chứng từ. Cách bền vững hơn là dùng tiền tố nhóm cộng số thứ tự (ví dụ KC-TH-00125), còn thông số kỹ thuật lưu trong các trường thuộc tính."
+      },
+      {
+        "type": "h3",
+        "text": "Tên vật tư: theo mẫu cố định"
+      },
+      {
+        "type": "p",
+        "text": "Tên nên theo một mẫu thống nhất, ví dụ: Loại vật tư + quy cách + mác/cấp + tiêu chuẩn. Ví dụ giả định: “Thép thanh vằn D16, CB400-V, TCVN 1651-2”. Viết hoa, dấu phẩy, ký hiệu đường kính cần được quy ước trong một tài liệu ngắn để mọi người tuân theo."
+      },
+      {
+        "type": "h3",
+        "text": "Đơn vị tính và quy đổi"
+      },
+      {
+        "type": "p",
+        "text": "Mỗi vật tư có một đơn vị tính cơ sở dùng cho tồn kho, và các đơn vị quy đổi cho mua hàng hoặc thi công. Ví dụ thép có thể tồn kho theo kg nhưng mua theo tấn và xuất theo cây; xi măng tồn theo tấn nhưng giao theo bao. Hệ số quy đổi phải được khai báo một lần trong danh mục, không để mỗi người tự quy đổi trên phiếu."
+      },
+      {
+        "type": "h2",
+        "text": "Liên kết nhiều hệ mã cho cùng một vật tư"
+      },
+      {
+        "type": "p",
+        "text": "Một vật tư trong thực tế mang nhiều mã: mã nội bộ của công ty, mã của nhà sản xuất, mã hàng trên báo giá của từng nhà cung cấp. Thay vì tạo nhiều dòng vật tư, nên giữ một mã nội bộ duy nhất và gắn các mã còn lại như mã tham chiếu. Khi đó, báo giá từ nhà cung cấp có thể được đối chiếu về đúng vật tư nội bộ."
+      },
+      {
+        "type": "p",
+        "text": "Với doanh nghiệp làm việc với chủ đầu tư nước ngoài hoặc hồ sơ thiết kế theo chuẩn quốc tế, có thể gắn thêm mã theo các hệ phân loại như MasterFormat, Uniclass, OmniClass hoặc UNSPSC. Việc này không bắt buộc, nhưng hữu ích khi cần đối chiếu đặc tả kỹ thuật hoặc trao đổi dữ liệu."
+      },
+      {
+        "type": "h3",
+        "text": "Liên kết với định mức và bộ đơn giá"
+      },
+      {
+        "type": "p",
+        "text": "Danh mục vật tư cũng nên là “ngôn ngữ chung” giữa dự toán và mua hàng. Khi vật tư trong định mức dự toán dùng cùng mã với vật tư trên đơn hàng và phiếu xuất kho, doanh nghiệp mới so sánh được khối lượng dự toán với khối lượng thực mua, thực xuất, và đơn giá dự toán với giá mua thực tế. Nếu dự toán dùng một bộ mã riêng, cần có bảng ánh xạ được duy trì song song."
+      },
+      {
+        "type": "h2",
+        "text": "Quy trình quản trị dữ liệu gốc vật tư"
+      },
+      {
+        "type": "p",
+        "text": "Danh mục tốt không chỉ nhờ thiết kế ban đầu mà nhờ quy trình duy trì. Một quy trình gọn gồm:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Đề nghị mã mới: người dùng tạo vật tư ở trạng thái nháp với thông tin tối thiểu.",
+          "Kiểm tra trùng: so sánh với các vật tư đã có về tên, quy cách, mã nhà sản xuất trước khi duyệt.",
+          "Phê duyệt: một người hoặc nhóm phụ trách dữ liệu gốc (thường thuộc phòng vật tư hoặc mua hàng) kích hoạt mã.",
+          "Ngừng sử dụng: vật tư không còn mua thì chuyển sang ngừng hoạt động thay vì xóa, để giữ lịch sử chứng từ.",
+          "Rà soát định kỳ: mỗi quý xem lại các mã ít dùng, mã nghi trùng và hợp nhất khi cần."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Ví dụ giả định: một nhà thầu rà soát danh mục 4.000 mã và phát hiện khoảng vài trăm cặp nghi trùng chỉ khác nhau về cách viết. Sau khi hợp nhất và khóa các mã cũ, báo cáo so sánh giá thép giữa các nhà cung cấp mới phản ánh đúng chênh lệch thực."
+      },
+      {
+        "type": "quote",
+        "text": "Danh mục vật tư sạch là điều kiện để mọi báo cáo chi phí, mua hàng và kho phía sau có ý nghĩa."
+      },
+      {
+        "type": "h2",
+        "text": "ERP xây dựng hỗ trợ mã hóa danh mục vật tư như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trong ConBase Construction ERP, danh mục vật tư có trạng thái nháp, đang hoạt động và ngừng hoạt động, kèm cơ chế phát hiện vật tư trùng lặp. Mỗi vật tư có thể mang mã nội bộ và các mã tham chiếu của nhà sản xuất, nhà cung cấp và mã quốc tế (UNSPSC, MasterFormat, OmniClass, Uniclass) với kiểm tra định dạng. Hệ thống quản lý nhóm, loại, thương hiệu, nhà sản xuất, đơn vị tính và hệ số quy đổi; cùng một mã vật tư được dùng xuyên suốt đề nghị mua, chào giá, đơn hàng, chứng từ kho và kiểm kê. Lưu ý hiện tại chưa có chức năng nhập danh mục vật tư từ Excel, nên việc chuyển dữ liệu ban đầu cần được lên kế hoạch cùng đội triển khai."
+      },
+      {
+        "type": "p",
+        "text": "Nếu doanh nghiệp đang chuẩn bị làm sạch danh mục vật tư, có thể đăng ký buổi trao đổi để cùng xem cấu trúc dữ liệu gốc này và cách áp dụng vào danh mục hiện có."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Nên đặt mã vật tư xây dựng theo nguyên tắc nào?",
+        "a": "Mã nên ngắn, ổn định, gồm tiền tố nhóm và số thứ tự; thông số kỹ thuật như quy cách, mác, tiêu chuẩn nên lưu ở trường thuộc tính thay vì nhồi vào mã."
+      },
+      {
+        "q": "Làm sao tránh tạo trùng mã vật tư?",
+        "a": "Tạo mã mới ở trạng thái nháp, kiểm tra trùng theo tên, quy cách và mã nhà sản xuất, sau đó mới để người phụ trách dữ liệu gốc phê duyệt kích hoạt."
+      },
+      {
+        "q": "Có nên xóa vật tư không còn sử dụng?",
+        "a": "Không nên xóa vật tư đã phát sinh chứng từ. Hãy chuyển sang trạng thái ngừng hoạt động để giữ lịch sử và tránh dùng tiếp."
+      },
+      {
+        "q": "Có cần dùng mã quốc tế như MasterFormat hay UNSPSC không?",
+        "a": "Không bắt buộc. Mã quốc tế hữu ích khi làm việc với chủ đầu tư nước ngoài hoặc cần đối chiếu đặc tả, và nên được gắn như mã tham chiếu bên cạnh mã nội bộ."
+      }
+    ]
+  },
+  "en": {
+    "slug": "material-master-data-coding",
+    "title": "Material master data coding for construction companies",
+    "description": "How to build a clean construction material catalogue: groups, coding and naming rules, unit conversions, supplier and international codes, duplicate control.",
+    "category": "Procurement",
+    "author": "ConBase team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "The construction material catalogue is master data that almost every other process depends on: estimates, purchase requests, quotations, purchase orders, receipts and issues, stock counts and cost reports. When the same rebar is recorded as “D16 bar”, “16mm CB400 rebar” and “Bar 16 x 11.7m” on three projects, every price comparison, consumption total and stock reconciliation becomes unreliable."
+      },
+      {
+        "type": "p",
+        "text": "This article explains how to design material master data coding for a construction company: group structure, coding and naming rules, units of measure and conversions, links to manufacturer, supplier and international codes, and a maintenance process that keeps the catalogue from bloating over time."
+      },
+      {
+        "type": "h2",
+        "text": "Why material catalogues get messy"
+      },
+      {
+        "type": "p",
+        "text": "In many companies the catalogue grows organically: every estimator, buyer and storekeeper creates codes as needed. After a few years there are thousands of lines, many of them duplicates or near-duplicates."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "There is no naming convention, so the same item is written many ways.",
+          "Units are inconsistent: rebar sometimes in kg, sometimes per bar, sometimes per tonne.",
+          "Key specifications (grade, strength class, standard) sit in free-text notes instead of attributes.",
+          "Nobody owns approval of new codes, and old codes are never retired."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "As a result, procurement cannot compare prices across suppliers, warehouses cannot total stock by type, and estimate norms cannot be compared with actual issues."
+      },
+      {
+        "type": "h2",
+        "text": "Designing the group structure"
+      },
+      {
+        "type": "p",
+        "text": "The structure should be deep enough for analysis but simple enough that users do not pick the wrong branch. For most contractors, three levels work well:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Class: for example structural materials, finishing materials, electrical, plumbing and drainage, consumables, fuel.",
+          "Group: within structural materials – steel, cement, aggregates, ready-mix concrete, admixtures.",
+          "Category: within steel – deformed bar, wire rod, sections, plate."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Alongside groups, keep independent attributes separate: brand, manufacturer, standard, origin. Do not put brand into the group tree, because the same steel type may be bought from different manufacturers on different projects."
+      },
+      {
+        "type": "h2",
+        "text": "Coding and naming rules"
+      },
+      {
+        "type": "h3",
+        "text": "Material codes: short, stable, not overloaded"
+      },
+      {
+        "type": "p",
+        "text": "A common mistake is cramming every specification into the code, such as “ST-DEF-D16-CB400-01”. When something minor changes, the code becomes misleading but cannot be changed because hundreds of documents use it. A more durable approach is a group prefix plus a sequence number (for example ST-RB-00125), with specifications stored in attribute fields."
+      },
+      {
+        "type": "h3",
+        "text": "Material names: a fixed pattern"
+      },
+      {
+        "type": "p",
+        "text": "Names should follow one pattern, for example: type + size + grade + standard. Hypothetical example: “Deformed bar D16, CB400-V, TCVN 1651-2”. Capitalisation, commas and diameter symbols should be defined in a short convention document that everyone follows."
+      },
+      {
+        "type": "h3",
+        "text": "Units of measure and conversions"
+      },
+      {
+        "type": "p",
+        "text": "Each material has a base unit for stock and conversion units for purchasing or site use. Rebar might be stocked in kg, bought in tonnes and issued per bar; cement stocked in tonnes but delivered in bags. Conversion factors should be defined once in the catalogue rather than worked out by each person on each document."
+      },
+      {
+        "type": "h2",
+        "text": "Linking several code systems to one material"
+      },
+      {
+        "type": "p",
+        "text": "In practice one material carries several codes: the company’s internal code, the manufacturer’s part number and each supplier’s item code on their quotes. Rather than creating several material lines, keep one internal code and attach the others as reference codes. Supplier quotations can then be matched to the right internal item."
+      },
+      {
+        "type": "p",
+        "text": "Companies working with foreign clients or international-standard design documents can also attach classification codes such as MasterFormat, Uniclass, OmniClass or UNSPSC. This is optional, but helpful when cross-checking specifications or exchanging data."
+      },
+      {
+        "type": "h3",
+        "text": "Linking to norms and price books"
+      },
+      {
+        "type": "p",
+        "text": "The material catalogue should also be the common language between estimating and procurement. Only when materials in estimate norms share codes with materials on purchase orders and issue notes can a company compare estimated quantities with what was actually bought and issued, and estimated unit rates with real purchase prices. If estimating uses its own code set, a mapping table must be maintained alongside it."
+      },
+      {
+        "type": "h2",
+        "text": "Governing material master data"
+      },
+      {
+        "type": "p",
+        "text": "A good catalogue depends less on its initial design than on how it is maintained. A lean process looks like this:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Request: users create a new material in draft status with minimum information.",
+          "Duplicate check: compare name, specification and manufacturer code with existing items before approval.",
+          "Approval: a master data owner (usually in materials or procurement) activates the code.",
+          "Retirement: items no longer bought are set to inactive rather than deleted, preserving document history.",
+          "Periodic review: every quarter, review rarely used and suspected duplicate codes and merge where needed."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Hypothetical example: a contractor reviewing a 4,000-line catalogue finds a few hundred suspected duplicate pairs that differ only in spelling. After merging and locking the old codes, its supplier price comparison for rebar finally shows the real differences."
+      },
+      {
+        "type": "quote",
+        "text": "A clean material catalogue is what makes every downstream cost, procurement and inventory report meaningful."
+      },
+      {
+        "type": "h2",
+        "text": "How a construction ERP supports material coding"
+      },
+      {
+        "type": "p",
+        "text": "In ConBase Construction ERP, the material catalogue uses draft, active and inactive statuses with duplicate detection. Each material can carry an internal code plus manufacturer, supplier and international reference codes (UNSPSC, MasterFormat, OmniClass, Uniclass) with format checks. The system manages classes, categories, brands, manufacturers, units of measure and conversion factors, and the same material code runs through purchase requests, RFQs, purchase orders, stock documents and counts. Note that importing the material catalogue from Excel is not currently available, so the initial data load should be planned with the implementation team."
+      },
+      {
+        "type": "p",
+        "text": "If you are preparing to clean up your material catalogue, you can request a session to review this master data structure and how it would apply to your existing list."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What rules should construction material codes follow?",
+        "a": "Codes should be short and stable, made of a group prefix and a sequence number; specifications such as size, grade and standard belong in attribute fields rather than in the code."
+      },
+      {
+        "q": "How do you avoid duplicate material codes?",
+        "a": "Create new items in draft, check for duplicates by name, specification and manufacturer code, and let a master data owner approve activation."
+      },
+      {
+        "q": "Should unused materials be deleted?",
+        "a": "Materials that already appear on documents should not be deleted. Set them to inactive to keep history and prevent further use."
+      },
+      {
+        "q": "Do contractors need international codes like MasterFormat or UNSPSC?",
+        "a": "Not necessarily. They are useful with foreign clients or when cross-checking specifications, and should be attached as reference codes alongside the internal code."
+      }
+    ]
+  }
+}

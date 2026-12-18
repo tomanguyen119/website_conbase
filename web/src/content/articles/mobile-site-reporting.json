@@ -1,0 +1,338 @@
+{
+  "key": "mobile-site-reporting",
+  "published": "2026-12-18",
+  "cover": "mobileField",
+  "modules": [
+    "construction",
+    "project"
+  ],
+  "related": [
+    "digital-site-diary",
+    "progress-by-verified-quantity",
+    "quality-inspection-acceptance"
+  ],
+  "vi": {
+    "slug": "bao-cao-hien-truong-tren-di-dong",
+    "title": "Báo cáo hiện trường trên điện thoại: quy trình cho chỉ huy trưởng",
+    "description": "Báo cáo hiện trường trên điện thoại giúp chỉ huy trưởng ghi nhật ký, ảnh trước – sau, sự cố và khối lượng tại chỗ. Dữ liệu cần thu thập và quy trình xác nhận.",
+    "category": "Quản lý thi công",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "Báo cáo hiện trường là nguồn dữ liệu gốc của mọi con số quản trị trong doanh nghiệp xây dựng: tiến độ, khối lượng, chất lượng, an toàn và cả chi phí. Thế nhưng ở nhiều công trình, báo cáo hiện trường vẫn đi theo con đường cũ: chỉ huy trưởng ghi sổ tay, chụp ảnh gửi nhóm chat, cuối ngày gõ lại vào Excel rồi gửi email về văn phòng. Mỗi lần chép lại là một lần thông tin bị trễ, bị tóm lược hoặc bị sai."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này phân tích vì sao nên chuyển báo cáo hiện trường lên điện thoại, cần thu thập những dữ liệu gì, quy trình xác nhận nên thiết kế ra sao, và những giới hạn thực tế cần lường trước như sóng yếu hay người dùng ngại công nghệ."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao báo cáo hiện trường qua nhóm chat và Excel không đủ"
+      },
+      {
+        "type": "p",
+        "text": "Nhóm chat rất tiện để trao đổi nhanh, nhưng không phải là nơi lưu hồ sơ. Ảnh một vết nứt sàn gửi lúc 9 giờ sáng sẽ bị trôi sau vài chục tin nhắn; ba tháng sau, khi cần làm rõ trách nhiệm với thầu phụ hay giải trình với tư vấn giám sát, không ai tìm lại được ảnh đó thuộc hạng mục nào, ai chụp và đã được xử lý chưa."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Thông tin không có cấu trúc: không gắn với dự án, hạng mục WBS, vị trí hay người chịu trách nhiệm.",
+          "Không có trạng thái: một vấn đề đã được khắc phục hay còn mở chỉ được biết qua trí nhớ của người trong cuộc.",
+          "Trễ dữ liệu: văn phòng nhận báo cáo tổng hợp vào cuối ngày hoặc cuối tuần, khi quyết định điều chỉnh đã muộn.",
+          "Khó kiểm chứng: số liệu gõ lại từ sổ tay không có dấu vết ai nhập, lúc nào và đã được ai xác nhận.",
+          "Rủi ro mất dữ liệu khi nhân sự nghỉ việc hoặc đổi điện thoại."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Một báo cáo hiện trường tốt cần những dữ liệu gì"
+      },
+      {
+        "type": "p",
+        "text": "Không phải mọi thứ đều nên nhập trên điện thoại. Nguyên tắc là: ghi tại hiện trường những gì chỉ hiện trường mới biết và chỉ đúng tại thời điểm đó; phần tổng hợp, tính toán để văn phòng và hệ thống xử lý."
+      },
+      {
+        "type": "h3",
+        "text": "Nhật ký công trường hằng ngày"
+      },
+      {
+        "type": "p",
+        "text": "Thời tiết, nhiệt độ, các công việc đã thực hiện, số nhân lực theo tổ đội hoặc thầu phụ, các vấn đề phát sinh và chỉ đạo của chủ đầu tư, tư vấn giám sát. Đây là căn cứ quan trọng khi giải trình chậm tiến độ do mưa bão, hoặc khi đối chiếu năng suất nhân công."
+      },
+      {
+        "type": "h3",
+        "text": "Vấn đề hiện trường có ảnh trước – sau"
+      },
+      {
+        "type": "p",
+        "text": "Mỗi vấn đề (rò rỉ, nứt, sai kích thước, vật tư lỗi, mất an toàn) nên là một bản ghi riêng có ảnh hiện trạng, người phụ trách, hạn xử lý và ảnh sau khi khắc phục. Cặp ảnh trước – sau là bằng chứng mạnh hơn mọi dòng mô tả."
+      },
+      {
+        "type": "h3",
+        "text": "Khối lượng thực hiện"
+      },
+      {
+        "type": "p",
+        "text": "Khối lượng thực hiện trong ngày hoặc trong tuần theo từng hạng mục WBS là đầu vào để đo tiến độ thực, không phải phần trăm ước lượng cảm tính. Khối lượng này nên đi qua bước xác nhận trước khi được dùng cho báo cáo tiến độ và chi phí."
+      },
+      {
+        "type": "h3",
+        "text": "An toàn, chất lượng, sự cố"
+      },
+      {
+        "type": "p",
+        "text": "Biên bản kiểm tra an toàn, phiếu kiểm tra chất lượng, báo cáo không phù hợp (NCR) và sự cố nên được ghi nhận ngay khi xảy ra, kèm ảnh và vị trí, để có thể theo dõi đến khi đóng."
+      },
+      {
+        "type": "h2",
+        "text": "Thiết kế quy trình: người nhập không tự duyệt"
+      },
+      {
+        "type": "p",
+        "text": "Báo cáo hiện trường chỉ đáng tin khi có người thứ hai xác nhận. Đây là nguyên tắc bốn mắt áp dụng cho dữ liệu thi công: kỹ sư hiện trường lập, chỉ huy trưởng hoặc giám đốc dự án xác nhận; nếu sai thì trả lại kèm lý do. Một quy trình gợi ý:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Kỹ sư hoặc giám sát lập nhật ký, khối lượng, vấn đề ngay tại công trường trên điện thoại.",
+          "Gửi xác nhận: bản ghi chuyển sang trạng thái chờ duyệt, không còn sửa tự do.",
+          "Người có thẩm quyền xem, đối chiếu ảnh và xác nhận, hoặc trả lại để bổ sung.",
+          "Chỉ dữ liệu đã xác nhận mới được cộng vào tiến độ dự án và báo cáo quản trị.",
+          "Vấn đề hiện trường được theo dõi đến khi có ảnh sau khắc phục và được đóng."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Ví dụ giả định: kỹ sư khai báo đã đổ 45 m³ bê tông sàn tầng 3. Chỉ huy trưởng đối chiếu phiếu giao bê tông và ảnh hiện trường, thấy thực tế chỉ hoàn thành một phần sàn và điều chỉnh xuống 38 m³ trước khi xác nhận. Nếu không có bước này, tiến độ trên báo cáo sẽ “đẹp” hơn thực tế và chi phí dở dang bị đánh giá sai."
+      },
+      {
+        "type": "h2",
+        "text": "Thực tế hiện trường: sóng yếu, găng tay và thời gian"
+      },
+      {
+        "type": "p",
+        "text": "Một giải pháp báo cáo hiện trường chỉ thành công nếu nó phù hợp với điều kiện làm việc thực tế. Tầng hầm, lõi thang máy hay công trình ở vùng xa thường mất sóng; người dùng đang đeo găng tay, đứng ngoài nắng; thời gian dành cho báo cáo chỉ vài phút giữa các đầu việc."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Ưu tiên chụp ảnh và chọn từ danh sách thay vì gõ nhiều chữ.",
+          "Màn hình đơn giản, nút lớn, hiển thị tốt trên điện thoại phổ thông.",
+          "Với những dữ liệu cần ghi khi mất sóng, phải có cơ chế lưu tạm và đồng bộ lại mà không tạo bản ghi trùng.",
+          "Làm rõ với đội ngũ loại dữ liệu nào ghi được khi ngoại tuyến, loại nào cần kết nối mạng.",
+          "Đăng nhập nhanh và an toàn, tránh chia sẻ chung một tài khoản cho cả đội."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Triển khai báo cáo hiện trường trên di động từng bước"
+      },
+      {
+        "type": "p",
+        "text": "Đừng bắt đầu bằng việc yêu cầu đội thi công nhập mọi thứ. Hãy chọn một công trình thí điểm và một hoặc hai loại báo cáo có giá trị rõ nhất, thường là nhật ký hằng ngày và vấn đề hiện trường có ảnh. Sau 3–4 tuần, khi đội ngũ đã quen và ban giám đốc thấy dữ liệu được dùng thật trong giao ban, mới mở rộng sang khối lượng, an toàn và chất lượng."
+      },
+      {
+        "type": "p",
+        "text": "Điều quan trọng nhất là văn phòng phải dùng dữ liệu hiện trường: họp giao ban mở báo cáo trên hệ thống thay vì đọc lại file Excel, phản hồi vấn đề ngay trên bản ghi. Khi người ở công trường thấy báo cáo của mình được đọc và xử lý, họ sẽ nhập đầy đủ hơn."
+      },
+      {
+        "type": "quote",
+        "text": "Báo cáo hiện trường có giá trị khi được ghi một lần, tại chỗ, có ảnh làm bằng chứng và có người thứ hai xác nhận."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ báo cáo hiện trường như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP là ứng dụng web có giao diện tương thích điện thoại và thanh điều hướng di động; hiện chưa có ứng dụng cài đặt riêng (native app). Tại hiện trường, người dùng có thể lập nhật ký công trường (thời tiết, nhiệt độ, công việc, nhân lực theo tổ đội/thầu phụ, vấn đề, chỉ đạo) với luồng gửi – xác nhận – trả lại; ghi nhận khối lượng tiến độ theo WBS và chỉ tính vào tiến độ sau khi được người khác xác nhận; tạo vấn đề hiện trường có ảnh trước – sau chụp từ camera; ghi nhận kiểm tra chất lượng, NCR, an toàn và sự cố. Đăng nhập có thể dùng mã QR duyệt từ điện thoại."
+      },
+      {
+        "type": "p",
+        "text": "Về ngoại tuyến, cần nói rõ phạm vi: hàng đợi offline hiện chỉ áp dụng cho vấn đề hiện trường và ảnh (đồng bộ lại không tạo bản trùng); nhật ký và khối lượng tiến độ vẫn cần kết nối mạng khi gửi. Nếu doanh nghiệp muốn xem quy trình này trên dữ liệu mẫu, có thể đăng ký buổi demo hoặc tư vấn với đội ngũ ConBase."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Báo cáo hiện trường hằng ngày gồm những nội dung gì?",
+        "a": "Thường gồm thời tiết, công việc đã thực hiện, nhân lực theo tổ đội hoặc thầu phụ, khối lượng hoàn thành, vấn đề phát sinh, chỉ đạo của chủ đầu tư hoặc tư vấn giám sát, kèm ảnh minh chứng."
+      },
+      {
+        "q": "Có cần ứng dụng riêng để báo cáo hiện trường trên điện thoại không?",
+        "a": "Không bắt buộc. Một ứng dụng web hiển thị tốt trên điện thoại có thể đáp ứng phần lớn nhu cầu; điều cần kiểm tra là trải nghiệm trên màn hình nhỏ, khả năng chụp ảnh và cách xử lý khi mất sóng."
+      },
+      {
+        "q": "Làm sao để báo cáo khối lượng hiện trường đáng tin cậy?",
+        "a": "Áp dụng nguyên tắc người lập khác người xác nhận, yêu cầu ảnh hoặc chứng từ đi kèm, và chỉ dùng khối lượng đã xác nhận để tính tiến độ và chi phí."
+      },
+      {
+        "q": "Mất sóng ở công trường thì báo cáo thế nào?",
+        "a": "Cần chọn giải pháp có cơ chế lưu tạm và đồng bộ lại cho những dữ liệu quan trọng như ảnh và vấn đề hiện trường, đồng thời thống nhất với đội thi công loại báo cáo nào cần gửi khi có mạng."
+      }
+    ]
+  },
+  "en": {
+    "slug": "mobile-site-reporting",
+    "title": "Mobile site reporting: a practical workflow for site managers",
+    "description": "Mobile site reporting lets site managers log diaries, before/after photos, issues and quantities on the spot. What to capture and how to verify it.",
+    "category": "Site management",
+    "author": "ConBase team",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "Site reporting is the raw source behind almost every management figure in a construction company: progress, quantities, quality, safety and, ultimately, cost. Yet on many projects, site reporting still follows the old path: the site manager writes in a notebook, posts photos to a chat group, retypes everything into Excel at the end of the day and emails it to head office. Every retyping step delays, compresses or distorts the information."
+      },
+      {
+        "type": "p",
+        "text": "This article explains why site reporting should move onto the phone, which data is worth capturing, how to design the verification flow, and which practical limits – weak signal, busy users – you need to plan for."
+      },
+      {
+        "type": "h2",
+        "text": "Why chat groups and Excel are not enough"
+      },
+      {
+        "type": "p",
+        "text": "Chat groups are great for quick conversations, but they are not a record. A photo of a slab crack sent at 9 a.m. is buried under dozens of messages by noon; three months later, when you need to settle responsibility with a subcontractor or explain an issue to the supervising consultant, nobody can tell which work item it belonged to, who took it or whether it was fixed."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "No structure: information is not linked to a project, WBS item, location or owner.",
+          "No status: whether an issue is open or closed lives only in people’s memory.",
+          "Delayed data: head office sees a summary at the end of the day or week, when it is too late to adjust.",
+          "Hard to verify: figures retyped from a notebook carry no trace of who entered them, when, or who approved them.",
+          "Data loss when staff leave or change phones."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "What a good site report should capture"
+      },
+      {
+        "type": "p",
+        "text": "Not everything belongs on the phone. The rule of thumb: capture on site what only the site knows and what is only true at that moment; leave consolidation and calculation to the office and the system."
+      },
+      {
+        "type": "h3",
+        "text": "Daily site diary"
+      },
+      {
+        "type": "p",
+        "text": "Weather, temperature, work performed, headcount by crew or subcontractor, issues, and instructions from the client or supervising consultant. This is key evidence when explaining weather delays or comparing labour productivity."
+      },
+      {
+        "type": "h3",
+        "text": "Field issues with before/after photos"
+      },
+      {
+        "type": "p",
+        "text": "Each issue – a leak, a crack, a dimensional error, defective material, a safety hazard – should be its own record with a photo of the current state, an owner, a due date and a photo after the fix. A before/after pair is stronger evidence than any description."
+      },
+      {
+        "type": "h3",
+        "text": "Quantities performed"
+      },
+      {
+        "type": "p",
+        "text": "Daily or weekly quantities per WBS item are the input for measuring real progress instead of gut-feel percentages. These quantities should pass a verification step before they feed progress and cost reports."
+      },
+      {
+        "type": "h3",
+        "text": "Safety, quality and incidents"
+      },
+      {
+        "type": "p",
+        "text": "Safety checks, quality inspections, non-conformance reports (NCRs) and incidents should be logged as they happen, with photos and location, so they can be tracked until closed."
+      },
+      {
+        "type": "h2",
+        "text": "Workflow design: the person who enters does not approve"
+      },
+      {
+        "type": "p",
+        "text": "A site report is only trustworthy when a second person confirms it. This is the four-eyes principle applied to site data: the field engineer prepares, the site manager or project director verifies, and anything wrong is returned with a reason. A suggested flow:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "The engineer or supervisor records the diary, quantities and issues on site from a phone.",
+          "Submit for verification: the record becomes pending and can no longer be freely edited.",
+          "An authorised person reviews, checks the photos and verifies – or returns it for more information.",
+          "Only verified data rolls up into project progress and management reports.",
+          "Field issues stay open until an after-fix photo is attached and the issue is closed."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Hypothetical example: an engineer reports 45 m³ of concrete poured for the level 3 slab. The site manager checks the delivery tickets and photos, sees that only part of the slab is complete and corrects the figure to 38 m³ before verifying. Without this step, reported progress would look better than reality and work-in-progress cost would be misjudged."
+      },
+      {
+        "type": "h2",
+        "text": "Site reality: weak signal, gloves and time"
+      },
+      {
+        "type": "p",
+        "text": "Mobile site reporting only works if it fits real working conditions. Basements, lift cores and remote sites often lose signal; users wear gloves and stand in the sun; they have a few minutes between tasks to report."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Favour photos and pick-lists over long typing.",
+          "Keep screens simple, with large buttons that work on ordinary phones.",
+          "For data that must be captured without signal, provide local queuing and resynchronisation without duplicates.",
+          "Tell the team clearly which records can be captured offline and which need a connection.",
+          "Offer fast, secure login so the crew does not share one account."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Rolling out mobile site reporting step by step"
+      },
+      {
+        "type": "p",
+        "text": "Do not start by asking site teams to enter everything. Pick a pilot project and one or two report types with the clearest value – usually the daily diary and field issues with photos. After three or four weeks, once the team is comfortable and management is visibly using the data in site meetings, extend to quantities, safety and quality."
+      },
+      {
+        "type": "p",
+        "text": "Most importantly, the office must use the site data: open the reports in the system during weekly meetings instead of reading a spreadsheet, and respond to issues on the record itself. When site staff see their reports being read and acted on, they report more completely."
+      },
+      {
+        "type": "quote",
+        "text": "A site report is valuable when it is captured once, on the spot, backed by photos and confirmed by a second person."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports site reporting"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP is a web application with a mobile-responsive interface and mobile navigation; there is no separate native app at this time. On site, users can record the site diary (weather, temperature, work summary, headcount by crew or subcontractor, issues, instructions) with a submit – confirm – return flow; log progress quantities against the WBS, which count towards progress only after another user verifies them; create field issues with before/after camera photos; and record quality inspections, NCRs, safety records and incidents. Login can be approved from a phone via QR code."
+      },
+      {
+        "type": "p",
+        "text": "On offline use, the scope is specific: the offline queue currently covers field issues and photos only (resynchronised without duplicates); diary and progress entries still need a connection when submitted. If you would like to see this flow on sample data, you can request a demo or consultation with the ConBase team."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What should a daily site report include?",
+        "a": "Typically weather, work performed, headcount by crew or subcontractor, quantities completed, issues, instructions from the client or supervising consultant, and supporting photos."
+      },
+      {
+        "q": "Do I need a dedicated app for mobile site reporting?",
+        "a": "Not necessarily. A web application that works well on phones can cover most needs; what matters is the small-screen experience, photo capture and how the tool behaves without signal."
+      },
+      {
+        "q": "How can site-reported quantities be made reliable?",
+        "a": "Separate the person who enters from the person who verifies, require photos or documents as evidence, and use only verified quantities for progress and cost."
+      },
+      {
+        "q": "How do you report when there is no signal on site?",
+        "a": "Choose a tool that queues key data such as photos and field issues locally and resynchronises later, and agree with the site team which reports must be submitted once online."
+      }
+    ]
+  }
+}

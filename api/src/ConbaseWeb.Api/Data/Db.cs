@@ -48,5 +48,8 @@ public static partial class Migrator
             await tx.CommitAsync(ct);
             logger.LogInformation("Applied migration {Name}", name);
         }
+        // SqlClient keeps a session's isolation level when the connection goes back to the pool: reset it so the
+        // SERIALIZABLE level used above cannot leak into later work (READPAST in the outbox fails under SERIALIZABLE).
+        await c.ExecuteAsync("SET TRANSACTION ISOLATION LEVEL READ COMMITTED");
     }
 }

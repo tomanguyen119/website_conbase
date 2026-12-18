@@ -1,0 +1,196 @@
+{
+  "key": "cost-control-wbs-cbs",
+  "published": "2026-12-18",
+  "cover": "costControl",
+  "modules": [
+    "cost",
+    "procurement",
+    "reporting"
+  ],
+  "related": [
+    "construction-erp-guide",
+    "estimating-library"
+  ],
+  "vi": {
+    "slug": "kiem-soat-chi-phi-cong-trinh-wbs-cbs",
+    "title": "Kiểm soát chi phí công trình theo WBS và CBS: từ ngân sách đến quyết toán",
+    "description": "Hướng dẫn tổ chức kiểm soát chi phí công trình theo ba trục: cấu trúc công việc (WBS), cấu trúc chi phí (CBS) và giai đoạn kiểm soát Ngân sách – Cam kết – Thực tế – Dự báo – Quyết toán.",
+    "category": "Quản lý chi phí",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 8,
+    "body": [
+      {
+        "type": "p",
+        "text": "Câu hỏi quan trọng nhất của một giám đốc dự án không phải “đã chi bao nhiêu” mà là “sẽ tốn bao nhiêu khi hoàn thành, và đang lệch ở đâu”. Để trả lời, mỗi khoản chi phí phải được đặt đúng vị trí trên ba trục."
+      },
+      {
+        "type": "h2",
+        "text": "Trục 1 – WBS: chi phí cho công việc nào?"
+      },
+      {
+        "type": "p",
+        "text": "Cấu trúc phân chia công việc (Work Breakdown Structure) chia dự án thành giai đoạn, hạng mục, công việc. Mỗi nút lá là một đơn vị có thể giao việc, đo khối lượng và gắn chi phí. Nếu chi phí không gắn với WBS, doanh nghiệp chỉ biết tổng chi phí dự án mà không biết hạng mục nào đang vượt."
+      },
+      {
+        "type": "h2",
+        "text": "Trục 2 – CBS: chi phí loại gì?"
+      },
+      {
+        "type": "p",
+        "text": "Cấu trúc chi phí (Cost Breakdown Structure) phân loại chi phí: vật tư, nhân công, máy, thầu phụ, chi phí chung, khác. Cùng một hạng mục bê tông móng có thể vượt vì giá vật tư tăng hoặc vì năng suất nhân công thấp – CBS giúp tách bạch hai nguyên nhân đó."
+      },
+      {
+        "type": "h2",
+        "text": "Trục 3 – Giai đoạn kiểm soát"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Ngân sách (Budget): lập từ dự toán đã duyệt, có phiên bản gốc và điều chỉnh.",
+          "Cam kết (Commitment): giá trị đơn hàng, hợp đồng, phát sinh đã ký – tiền chưa chi nhưng đã “bị giữ”.",
+          "Thực tế (Actual): vật tư xuất kho, khối lượng nghiệm thu, hóa đơn chi phí, chi phí máy, nhân công.",
+          "Dự báo (Forecast): chi phí còn lại để hoàn thành (ETC) và dự báo tổng khi hoàn thành (EAC).",
+          "Quyết toán (Settlement): khóa chi phí khi hạng mục hoặc dự án được quyết toán."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao chi phí cam kết quan trọng"
+      },
+      {
+        "type": "p",
+        "text": "Nếu chỉ theo dõi chi phí thực tế, doanh nghiệp phát hiện vượt ngân sách khi hóa đơn về – lúc đó hợp đồng đã ký, không còn đường lùi. Theo dõi chi phí cam kết cho phép cảnh báo, thậm chí chặn, ngay tại thời điểm ký đơn hàng hay hợp đồng."
+      },
+      {
+        "type": "h2",
+        "text": "Nguyên tắc “một chứng từ – một lần ghi chi phí thực tế”"
+      },
+      {
+        "type": "p",
+        "text": "Sai sót phổ biến là tính trùng: vật tư ghi chi phí khi nhận hóa đơn và lại ghi khi xuất kho; thầu phụ ghi khi nghiệm thu và lại ghi khi nhận hóa đơn. Cần một ma trận quy định rõ chứng từ nào ghi chi phí thực tế, chứng từ nào chỉ để đối chiếu. Ví dụ: vật tư mua về kho ghi chi phí thực tế khi xuất cho công trình; hóa đơn theo đơn hàng chỉ dùng để đối chiếu."
+      },
+      {
+        "type": "h2",
+        "text": "EAC: dự báo trung thực"
+      },
+      {
+        "type": "p",
+        "text": "Có nhiều cách tính chi phí dự báo khi hoàn thành: giữ nguyên ngân sách phần còn lại, dựa trên hiệu suất chi phí hiện tại, hoặc ước tính lại phần còn lại. Điều quan trọng là luôn ghi rõ phương pháp và gắn nhãn “dự báo” – không bao giờ trình bày dự báo như số thực tế, và khi dữ liệu tiến độ chưa đáng tin thì không tính các chỉ số như CPI, SPI."
+      },
+      {
+        "type": "h2",
+        "text": "Phát hiện bất thường"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Giá mua cao bất thường so với lịch sử cùng vật tư.",
+          "Hóa đơn nghi trùng.",
+          "Vật tư xuất vượt khối lượng dự toán.",
+          "Chi phí đi trước tiến độ.",
+          "Công nợ vượt giá trị hợp đồng."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Mỗi phát hiện nên kèm bằng chứng và người chịu trách nhiệm xem xét; hệ thống không nên tự sửa ngân sách hay giá hợp đồng."
+      },
+      {
+        "type": "quote",
+        "text": "Kiểm soát chi phí hiệu quả là kiểm soát trước khi tiền được chi – tại thời điểm cam kết."
+      }
+    ],
+    "faq": []
+  },
+  "en": {
+    "slug": "construction-cost-control-wbs-cbs",
+    "title": "Construction cost control by WBS and CBS: from budget to final account",
+    "description": "How to organise construction cost control along three axes: work breakdown (WBS), cost breakdown (CBS) and the control stages Budget – Commitment – Actual – Forecast – Settlement.",
+    "category": "Cost management",
+    "author": "ConBase team",
+    "readingMinutes": 8,
+    "body": [
+      {
+        "type": "p",
+        "text": "The most important question for a project director is not “how much have we spent” but “what will it cost at completion, and where are we drifting”. To answer it, every cost item has to sit in the right place on three axes."
+      },
+      {
+        "type": "h2",
+        "text": "Axis 1 – WBS: which work is the cost for?"
+      },
+      {
+        "type": "p",
+        "text": "The Work Breakdown Structure splits a project into phases, packages and activities. Every leaf node is a unit that can be assigned, measured and costed. If costs are not linked to the WBS, the company only knows the project total, not which package is overrunning."
+      },
+      {
+        "type": "h2",
+        "text": "Axis 2 – CBS: what kind of cost?"
+      },
+      {
+        "type": "p",
+        "text": "The Cost Breakdown Structure classifies costs: materials, labour, equipment, subcontract, overheads, other. The same foundation-concrete package can overrun because material prices went up or because labour productivity was low – the CBS separates those two causes."
+      },
+      {
+        "type": "h2",
+        "text": "Axis 3 – Control stages"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Budget: built from the approved estimate, with an original and revised versions.",
+          "Commitment: value of signed orders, contracts and variations – money not yet paid but already “locked”.",
+          "Actual: materials issued, accepted quantities, cost invoices, equipment and labour costs.",
+          "Forecast: estimate to complete (ETC) and estimate at completion (EAC).",
+          "Settlement: costs are locked when a package or the project is settled."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Why committed cost matters"
+      },
+      {
+        "type": "p",
+        "text": "If you track only actual cost, you discover an overrun when the invoice arrives – by then the contract is signed and there is no way back. Tracking committed cost makes it possible to warn, or even block, at the moment an order or contract is signed."
+      },
+      {
+        "type": "h2",
+        "text": "The “one document – one actual cost posting” rule"
+      },
+      {
+        "type": "p",
+        "text": "A common mistake is double counting: materials are costed when the invoice arrives and again when issued from the warehouse; a subcontractor is costed at acceptance and again on invoice. You need a matrix stating which document posts actual cost and which is for reconciliation only. For example, materials bought into stock become actual cost when issued to the project; the invoice against the order is only reconciled."
+      },
+      {
+        "type": "h2",
+        "text": "EAC: an honest forecast"
+      },
+      {
+        "type": "p",
+        "text": "There are several ways to forecast cost at completion: keep the remaining budget, extrapolate current cost performance, or re-estimate the remaining work. What matters is always stating the method and labelling it “forecast” – never present a forecast as an actual, and when progress data is not reliable, do not compute indices such as CPI or SPI."
+      },
+      {
+        "type": "h2",
+        "text": "Detecting anomalies"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Purchase prices unusually high versus history for the same item.",
+          "Possible duplicate invoices.",
+          "Materials issued beyond estimated quantities.",
+          "Cost running ahead of progress.",
+          "Payables exceeding contract value."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Each finding should come with evidence and a person responsible for reviewing it; the system should never silently change the budget or contract prices."
+      },
+      {
+        "type": "quote",
+        "text": "Effective cost control happens before the money is spent – at the moment of commitment."
+      }
+    ],
+    "faq": []
+  }
+}

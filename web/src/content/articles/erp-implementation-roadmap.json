@@ -1,0 +1,105 @@
+{
+  "key": "erp-implementation-roadmap",
+  "published": "2026-12-18",
+  "cover": "executive360",
+  "modules": ["project", "estimation", "cost"],
+  "related": ["excel-to-erp-migration", "erp-selection-checklist", "digital-transformation-roadmap"],
+  "vi": {
+    "slug": "lo-trinh-trien-khai-erp-xay-dung",
+    "title": "Triển khai ERP xây dựng: lộ trình 5 giai đoạn cho doanh nghiệp vừa và nhỏ",
+    "description": "Lộ trình triển khai ERP xây dựng theo giai đoạn cho doanh nghiệp vừa và nhỏ: danh mục, dự toán – ngân sách, mua hàng – kho, hợp đồng – thanh toán, báo cáo.",
+    "category": "Quản trị doanh nghiệp xây dựng",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 5,
+    "body": [
+      { "type": "p", "text": "Triển khai ERP xây dựng một lần cho toàn bộ phòng ban nghe hấp dẫn nhưng hiếm khi thành công ở doanh nghiệp vừa và nhỏ: nhân sự vẫn phải chạy công trình, dữ liệu cũ nằm rải rác trong hàng trăm tệp Excel, và mỗi phòng có thói quen riêng. Cách an toàn hơn là triển khai theo giai đoạn, mỗi giai đoạn giải quyết một vấn đề rõ ràng và tạo nền dữ liệu cho giai đoạn sau." },
+      { "type": "p", "text": "Lộ trình dưới đây là khung tham khảo. Thời lượng mỗi giai đoạn phụ thuộc quy mô, số công trình đang chạy và mức độ sẵn sàng của dữ liệu; điều quan trọng là thứ tự và tiêu chí hoàn thành." },
+      { "type": "h2", "text": "Giai đoạn 0 – Chuẩn bị: mục tiêu, đội dự án và nguyên tắc" },
+      { "type": "p", "text": "Ban giám đốc chỉ định một người chịu trách nhiệm chính (thường là phó giám đốc phụ trách vận hành hoặc tài chính), cùng đại diện của dự toán, dự án, mua hàng, kế toán. Mục tiêu phải đo được, ví dụ: “báo cáo lãi lỗ từng công trình có trước ngày 10 hằng tháng” hoặc “mọi đơn hàng đều gắn hạng mục và mã chi phí”." },
+      { "type": "p", "text": "Ở giai đoạn này cũng nên chọn một hoặc hai công trình thí điểm: đủ đại diện nhưng không quá phức tạp, chỉ huy trưởng sẵn sàng thử cách làm mới. Không nên chọn công trình đang trễ tiến độ nghiêm trọng." },
+      { "type": "h2", "text": "Giai đoạn 1 – Chuẩn hóa danh mục và phân quyền" },
+      { "type": "p", "text": "Dữ liệu gốc là móng nhà. Trước khi nhập bất kỳ chứng từ nào, doanh nghiệp cần thống nhất:" },
+      { "type": "ul", "items": [
+        "Cơ cấu tổ chức: công ty, chi nhánh, phòng ban; vai trò người dùng và phạm vi dữ liệu theo dự án.",
+        "Danh mục đối tác: chủ đầu tư, nhà cung cấp, thầu phụ – một mã duy nhất cho mỗi đối tác, loại bỏ trùng lặp.",
+        "Hệ thống mã chi phí (CBS): nhóm vật tư, nhân công, máy, thầu phụ, chi phí chung… dùng chung cho mọi công trình.",
+        "Danh mục vật tư: mã, đơn vị tính, quy đổi đơn vị; ưu tiên nhóm vật tư dùng nhiều trước.",
+        "Mẫu WBS cho các loại công trình chính để không phải dựng lại từ đầu."
+      ] },
+      { "type": "p", "text": "Tiêu chí hoàn thành: danh mục được duyệt, có người chịu trách nhiệm cập nhật, và quy định ai được tạo mã mới." },
+      { "type": "h2", "text": "Giai đoạn 2 – Dự toán và ngân sách" },
+      { "type": "p", "text": "Đây là giai đoạn tạo ra giá trị sớm nhất cho ban giám đốc, vì ngân sách là mốc để so mọi chi phí về sau. Phòng dự toán nhập các bộ định mức đã công bố mà doanh nghiệp sử dụng, bảng giá theo khu vực và thời điểm, sau đó lập dự toán cho công trình thí điểm trên hệ thống. Dự toán được duyệt sẽ chuyển thành ngân sách gốc theo WBS và mã chi phí." },
+      { "type": "p", "text": "Với công trình đang thi công dở, không cần nhập lại toàn bộ lịch sử. Ví dụ giả định: một công trình 30 tỷ đồng đã thi công được 40%. Doanh nghiệp có thể nhập ngân sách còn lại theo hạng mục, cộng một dòng số dư đầu kỳ cho chi phí đã phát sinh đến ngày chuyển đổi, và đối chiếu với sổ kế toán tại ngày đó. Từ ngày chuyển đổi, mọi chi phí mới đều đi qua hệ thống." },
+      { "type": "h2", "text": "Giai đoạn 3 – Mua hàng, kho và chi phí cam kết" },
+      { "type": "p", "text": "Khi đã có ngân sách, bật luồng phiếu yêu cầu – chào giá – đơn hàng – nhận hàng – xuất kho cho công trình. Mỗi đơn hàng gắn với hạng mục và mã chi phí, nhờ đó chi phí cam kết được ghi nhận ngay khi ký, và có thể cấu hình cảnh báo hoặc chặn khi vượt ngân sách. Kho công trình cần kiểm kê đầu kỳ để số tồn trên hệ thống khớp với thực tế." },
+      { "type": "p", "text": "Giai đoạn này thường gặp kháng cự nhiều nhất, vì thay đổi thói quen của mua hàng và công trường. Nên bắt đầu với mức cảnh báo, chưa chặn, trong một hai tháng đầu để mọi người làm quen." },
+      { "type": "p", "text": "Một điểm hay bị bỏ qua là ngày chuyển đổi cho kho: nên chọn cuối tháng, khóa nhập – xuất trong một buổi để kiểm kê, ghi nhận chênh lệch có biên bản rồi mới mở luồng mới. Nhà cung cấp chính cũng nên được thông báo trước về mẫu đơn hàng và cách đối chiếu hóa đơn mới." },
+      { "type": "h2", "text": "Giai đoạn 4 – Hợp đồng, nghiệm thu, thanh toán và mở rộng" },
+      { "type": "p", "text": "Tiếp theo là hợp đồng với chủ đầu tư và thầu phụ, nghiệm thu khối lượng, hồ sơ thanh toán, công nợ, kế hoạch chi và dòng tiền. Khi chi phí và doanh thu đều đi qua hệ thống, báo cáo lãi lỗ theo công trình và dashboard điều hành mới thực sự đáng tin. Sau khi công trình thí điểm chạy ổn định ít nhất một kỳ báo cáo, mở rộng sang các công trình còn lại theo từng đợt." },
+      { "type": "ol", "items": [
+        "Tuần đầu mỗi đợt: đào tạo theo vai trò, không đào tạo đại trà.",
+        "Tháng đầu: chạy song song báo cáo cũ và báo cáo trên hệ thống, giải thích từng chênh lệch.",
+        "Sau đó: dừng hẳn bảng tính song song cho các nghiệp vụ đã chuyển, tránh “hai nguồn sự thật”."
+      ] },
+      { "type": "quote", "text": "Mỗi giai đoạn triển khai phải kết thúc bằng một con số mà ban giám đốc dùng được, không chỉ bằng một biên bản nghiệm thu phần mềm." },
+      { "type": "h2", "text": "ConBase hỗ trợ việc này như thế nào" },
+      { "type": "p", "text": "ConBase Construction ERP cho phép triển khai theo từng phân hệ. Ở giai đoạn danh mục, hệ thống có cơ cấu tổ chức, phân quyền theo vai trò và phạm vi dự án, danh mục đối tác dùng chung, bộ mã chi phí mặc định 11 nhóm có thể tải và điều chỉnh, danh mục vật tư có phát hiện trùng; lưu ý danh mục vật tư hiện chưa nhập được từ Excel. Ở giai đoạn dự toán, định mức và bảng giá nhập được từ Excel với bước xem trước lỗi; hệ thống không cài sẵn định mức Nhà nước nên doanh nghiệp cần tự nhập các bộ đã công bố. WBS có mẫu và nhập/xuất Excel, ngân sách được lập trực tiếp từ dự toán đã duyệt và cũng nhập được từ Excel." },
+      { "type": "p", "text": "Các giai đoạn sau dùng luồng mua hàng có quy tắc cảnh báo hoặc chặn vượt ngân sách (mặc định tắt), kho công trình có kiểm kê, hợp đồng – nghiệm thu – hồ sơ thanh toán, và báo cáo điều hành ghi rõ nhãn thực tế, kế hoạch, dự báo. Bộ dữ liệu mẫu có thể dùng để đào tạo trước khi nhập dữ liệu thật. Nếu doanh nghiệp muốn trao đổi lộ trình cụ thể, có thể đăng ký tư vấn." }
+    ],
+    "faq": [
+      { "q": "Triển khai ERP xây dựng mất bao lâu?", "a": "Tùy quy mô, số công trình và mức độ sẵn sàng của dữ liệu. Với cách làm theo giai đoạn, doanh nghiệp có thể dùng được dự toán và ngân sách trên hệ thống trước, rồi mở rộng dần sang mua hàng, hợp đồng và thanh toán." },
+      { "q": "Nên bắt đầu triển khai ERP từ phân hệ nào?", "a": "Thường nên bắt đầu từ danh mục dùng chung và phân quyền, sau đó là dự toán – ngân sách, vì ngân sách là mốc để kiểm soát mọi chi phí phát sinh sau này." },
+      { "q": "Công trình đang thi công dở có đưa vào ERP được không?", "a": "Được. Có thể nhập ngân sách còn lại và số dư chi phí tại ngày chuyển đổi, đối chiếu với sổ kế toán, rồi ghi nhận mọi chi phí mới trên hệ thống từ ngày đó." },
+      { "q": "Có nên chạy song song Excel và ERP không?", "a": "Nên chạy song song trong thời gian ngắn, thường một kỳ báo cáo, để giải thích chênh lệch. Sau đó cần dừng bảng tính cho các nghiệp vụ đã chuyển để tránh hai nguồn số liệu." }
+    ]
+  },
+  "en": {
+    "slug": "construction-erp-implementation-roadmap",
+    "title": "Construction ERP implementation: a 5-phase roadmap for SMEs",
+    "description": "A phased construction ERP implementation roadmap for small and mid-sized contractors: master data, estimates and budgets, procurement, contracts and reporting.",
+    "category": "Construction business management",
+    "author": "ConBase team",
+    "readingMinutes": 4,
+    "body": [
+      { "type": "p", "text": "Implementing a construction ERP across every department at once sounds attractive but rarely works for small and mid-sized contractors: people still have projects to run, legacy data is scattered across hundreds of Excel files, and each department has its own habits. A safer approach is a phased construction ERP implementation, where each phase solves one clear problem and lays the data foundation for the next." },
+      { "type": "p", "text": "The roadmap below is a reference framework. The duration of each phase depends on size, number of live projects and data readiness; what matters is the sequence and the completion criteria." },
+      { "type": "h2", "text": "Phase 0 – Preparation: goals, team and ground rules" },
+      { "type": "p", "text": "Management appoints one accountable lead (often the operations or finance deputy director), with representatives from estimating, projects, procurement and accounting. Goals must be measurable, for example “project P&L available by the 10th of every month” or “every purchase order linked to a work item and cost code”." },
+      { "type": "p", "text": "This is also the time to choose one or two pilot projects: representative but not overly complex, with a site manager willing to try a new way of working. Avoid projects that are seriously behind schedule." },
+      { "type": "h2", "text": "Phase 1 – Master data and permissions" },
+      { "type": "p", "text": "Master data is the foundation. Before entering any transactions, agree on:" },
+      { "type": "ul", "items": [
+        "Organisation structure: company, branches, departments; user roles and project data scope.",
+        "Partner list: clients, suppliers, subcontractors – one code per partner, duplicates removed.",
+        "Cost code structure (CBS): materials, labour, equipment, subcontract, overheads and so on, shared by all projects.",
+        "Material catalogue: codes, units and unit conversions; start with the most-used groups.",
+        "WBS templates for the main project types so you do not rebuild from scratch."
+      ] },
+      { "type": "p", "text": "Completion criteria: lists approved, an owner responsible for maintaining them, and a rule on who may create new codes." },
+      { "type": "h2", "text": "Phase 2 – Estimates and budgets" },
+      { "type": "p", "text": "This phase delivers value to management soonest, because the budget is the baseline for every later cost. The estimating team imports the published norm sets the company uses and price lists by region and period, then prepares the pilot project estimate in the system. The approved estimate becomes the original budget by WBS and cost code." },
+      { "type": "p", "text": "For projects already under way, there is no need to re-enter the full history. Hypothetical example: a VND 30 billion project is 40% complete. The company can enter the remaining budget by work item, add an opening balance line for cost incurred up to the cut-over date, and reconcile it with the books on that date. From cut-over onward, every new cost goes through the system." },
+      { "type": "h2", "text": "Phase 3 – Procurement, warehouses and committed cost" },
+      { "type": "p", "text": "With budgets in place, switch on the purchase request – quotation – purchase order – receipt – site issue flow. Each order is linked to a work item and cost code, so committed cost is recorded at signing, and warnings or blocks on budget overruns can be configured. Site warehouses need an opening stock count so system balances match reality." },
+      { "type": "p", "text": "This phase usually meets the most resistance, because it changes procurement and site habits. Start with warnings rather than blocks for the first month or two so people can adjust." },
+      { "type": "p", "text": "One step that is often overlooked is the warehouse cut-over: pick a month-end, freeze receipts and issues for a stock count, record differences with signed minutes, and only then open the new flow. Key suppliers should also be told in advance about the new purchase order format and invoice matching." },
+      { "type": "h2", "text": "Phase 4 – Contracts, acceptance, payments and roll-out" },
+      { "type": "p", "text": "Next come client and subcontract contracts, quantity acceptance, payment claims, receivables and payables, payment plans and cash flow. Once both cost and revenue flow through the system, project P&L and executive dashboards become genuinely reliable. After the pilot has run stably for at least one reporting period, roll out to remaining projects in waves." },
+      { "type": "ol", "items": [
+        "First week of each wave: role-based training, not mass training.",
+        "First month: run old and new reports in parallel and explain every difference.",
+        "Then: retire parallel spreadsheets for the processes that have moved, to avoid “two sources of truth”."
+      ] },
+      { "type": "quote", "text": "Every implementation phase should end with a number management can use, not just a software sign-off." },
+      { "type": "h2", "text": "How ConBase supports this" },
+      { "type": "p", "text": "ConBase Construction ERP can be rolled out module by module. For master data, it provides organisation structure, role- and project-scoped permissions, a shared partner list, a default 11-group cost code set you can load and adjust, and a material catalogue with duplicate detection; note that the material catalogue cannot yet be imported from Excel. For estimating, norms and price lists can be imported from Excel with an error preview; no state norm data is preloaded, so companies import the published sets themselves. WBS supports templates and Excel import/export, and budgets are created directly from the approved estimate or imported from Excel." },
+      { "type": "p", "text": "Later phases use a procurement flow with configurable over-budget warning or blocking (off by default), site warehouses with stock counts, contracts – acceptance – payment claims, and executive reports that label figures as actual, plan or forecast. The demo data set can be used for training before real data is loaded. If you would like to discuss a specific roadmap, you can request a consultation." }
+    ],
+    "faq": [
+      { "q": "How long does a construction ERP implementation take?", "a": "It depends on size, number of projects and data readiness. With a phased approach, a company can use estimates and budgets in the system first, then extend to procurement, contracts and payments." },
+      { "q": "Which module should an ERP implementation start with?", "a": "Usually shared master data and permissions, then estimates and budgets, because the budget is the baseline for controlling every later cost." },
+      { "q": "Can projects already under construction be moved into the ERP?", "a": "Yes. Enter the remaining budget and the cost balance at the cut-over date, reconcile with the books, and record all new costs in the system from then on." },
+      { "q": "Should Excel and the ERP run in parallel?", "a": "Briefly, usually for one reporting period, to explain differences. After that, retire the spreadsheets for processes that have moved to avoid two sources of figures." }
+    ]
+  }
+}

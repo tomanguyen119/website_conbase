@@ -1,0 +1,158 @@
+{
+  "key": "estimating-library",
+  "published": "2026-12-18",
+  "cover": "estimate",
+  "modules": [
+    "estimation",
+    "cost",
+    "bidding"
+  ],
+  "related": [
+    "cost-control-wbs-cbs",
+    "construction-erp-guide"
+  ],
+  "vi": {
+    "slug": "chuan-hoa-du-toan-dinh-muc-don-gia",
+    "title": "Chuẩn hóa công tác dự toán: thư viện định mức, đơn giá và phiên bản",
+    "description": "Cách tổ chức thư viện định mức, bộ giá, phân tích đơn giá và quy trình phê duyệt phiên bản để dự toán chính xác, truy vết được và trở thành cơ sở cho ngân sách.",
+    "category": "Dự toán xây dựng",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 7,
+    "body": [
+      {
+        "type": "p",
+        "text": "Dự toán là điểm khởi đầu của mọi con số trong dự án: giá dự thầu, ngân sách, kế hoạch mua hàng, gói thầu phụ. Một sai sót nhỏ trong dự toán có thể lan sang toàn bộ chuỗi quyết định phía sau. Chuẩn hóa công tác dự toán vì vậy là chuẩn hóa nền móng dữ liệu của doanh nghiệp."
+      },
+      {
+        "type": "h2",
+        "text": "Thư viện định mức: nguồn là trên hết"
+      },
+      {
+        "type": "p",
+        "text": "Định mức có thể đến từ văn bản Nhà nước, địa phương, hoặc do doanh nghiệp tự xây dựng từ kinh nghiệm thi công. Điều quan trọng là mỗi bộ định mức phải gắn với nguồn, văn bản pháp lý, phiên bản và hiệu lực. Bộ định mức đã công bố nên ở chế độ chỉ đọc; muốn điều chỉnh thì tạo bộ định mức doanh nghiệp từ bộ gốc, giữ liên kết nguồn."
+      },
+      {
+        "type": "h2",
+        "text": "Bộ giá: cùng một tài nguyên, nhiều nguồn giá"
+      },
+      {
+        "type": "p",
+        "text": "Giá vật liệu, nhân công, ca máy có thể lấy từ giá công bố, khảo sát thị trường, báo giá nhà cung cấp hoặc giá kế hoạch nội bộ. Khi lập dự toán, nên xác định thứ tự ưu tiên các bộ giá để hệ thống tự chọn giá phù hợp và ghi lại nguồn của từng đơn giá."
+      },
+      {
+        "type": "h2",
+        "text": "Phân tích đơn giá: minh bạch từng thành phần"
+      },
+      {
+        "type": "p",
+        "text": "Đơn giá công tác = tổng (hao phí × đơn giá tài nguyên) của vật liệu, nhân công, máy, có thể nhân hệ số điều chỉnh. Khi người lập sửa hao phí khác định mức, cần ghi lý do. Ô đơn giá được tính từ phân tích nên được khóa để tránh sửa tay làm mất tính nhất quán."
+      },
+      {
+        "type": "h2",
+        "text": "Mẫu tổng hợp kinh phí có phiên bản"
+      },
+      {
+        "type": "p",
+        "text": "Các khoản chi phí gián tiếp, thu nhập chịu thuế tính trước, thuế… nên được cấu hình thành mẫu tính có phiên bản và gắn với văn bản áp dụng, thay vì một công thức cố định. Khi quy định thay đổi, tạo phiên bản mẫu mới; dự toán cũ vẫn tái lập được với mẫu cũ."
+      },
+      {
+        "type": "h2",
+        "text": "Phiên bản và phê duyệt"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Mỗi lần điều chỉnh lớn tạo phiên bản mới thay vì ghi đè.",
+          "So sánh phiên bản theo dòng, hạng mục, yếu tố chi phí để thấy rõ thay đổi.",
+          "Người lập không tự duyệt; phiên bản đã duyệt bị khóa.",
+          "Lưu dấu vân tay nội dung lúc duyệt để phát hiện sửa đổi về sau."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Từ dự toán đến ngân sách"
+      },
+      {
+        "type": "p",
+        "text": "Giá trị lớn nhất của một dự toán chuẩn hóa xuất hiện sau khi duyệt: dự toán trở thành ngân sách theo WBS và mã chi phí, cơ sở để giao gói thầu phụ, lập kế hoạch mua hàng và so sánh với chi phí thực tế. Khi đó, dự toán không còn là một file nộp xong rồi cất đi, mà là xương sống của kiểm soát chi phí."
+      },
+      {
+        "type": "quote",
+        "text": "Một dự toán tốt là dự toán giải thích được: mỗi đơn giá đều trả lời được câu hỏi “lấy từ đâu, khi nào, ai duyệt”."
+      }
+    ],
+    "faq": []
+  },
+  "en": {
+    "slug": "standardising-construction-estimating",
+    "title": "Standardising construction estimating: norm libraries, unit prices and versions",
+    "description": "How to organise norm libraries, price sets, unit-rate analysis and version approval so that estimates are accurate, traceable and become the basis of the budget.",
+    "category": "Construction estimating",
+    "author": "ConBase team",
+    "readingMinutes": 7,
+    "body": [
+      {
+        "type": "p",
+        "text": "The estimate is the starting point of every number in a project: bid price, budget, purchasing plan and subcontract packages. A small error in the estimate can ripple through the whole chain of decisions that follow. Standardising estimating therefore means standardising the data foundation of the business."
+      },
+      {
+        "type": "h2",
+        "text": "Norm libraries: the source comes first"
+      },
+      {
+        "type": "p",
+        "text": "Norms may come from national or provincial publications, or be built by the company from its own site experience. What matters is that every norm set is tied to its source, legal reference, version and validity. Published norm sets should be read-only; to adjust them, create an enterprise norm set from the original and keep the link to the source."
+      },
+      {
+        "type": "h2",
+        "text": "Price sets: one resource, many price sources"
+      },
+      {
+        "type": "p",
+        "text": "Prices for materials, labour and equipment shifts may come from published prices, market surveys, supplier quotations or internal planning prices. When estimating, define a priority order for price sets so the system picks the right price and records the source of every unit price."
+      },
+      {
+        "type": "h2",
+        "text": "Unit-rate analysis: every component visible"
+      },
+      {
+        "type": "p",
+        "text": "Item unit rate = sum of (consumption × resource price) for materials, labour and equipment, optionally multiplied by adjustment factors. When the estimator changes a consumption that differs from the norm, the reason should be recorded. A unit-rate cell calculated from the analysis should be locked so manual edits cannot break consistency."
+      },
+      {
+        "type": "h2",
+        "text": "Versioned cost-summary templates"
+      },
+      {
+        "type": "p",
+        "text": "Indirect costs, pre-calculated taxable income, taxes and similar items should be configured as versioned calculation templates tied to the applicable regulation, rather than a fixed formula. When regulations change, create a new template version; older estimates can still be reproduced with the old template."
+      },
+      {
+        "type": "h2",
+        "text": "Versions and approval"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Each major revision creates a new version instead of overwriting.",
+          "Compare versions by line, package and cost element to see exactly what changed.",
+          "The preparer cannot approve their own work; approved versions are locked.",
+          "Store a content fingerprint at approval to detect later changes."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "From estimate to budget"
+      },
+      {
+        "type": "p",
+        "text": "The biggest value of a standardised estimate appears after approval: the estimate becomes the budget by WBS and cost code, the basis for subcontract packages, purchasing plans and comparison with actual costs. The estimate is no longer a file submitted and archived, but the backbone of cost control."
+      },
+      {
+        "type": "quote",
+        "text": "A good estimate is one that can explain itself: every unit price answers “where did it come from, when, and who approved it”."
+      }
+    ],
+    "faq": []
+  }
+}

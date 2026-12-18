@@ -1,0 +1,361 @@
+{
+  "key": "estimate-version-comparison",
+  "published": "2026-12-18",
+  "cover": "estimateCompare",
+  "modules": ["estimation"],
+  "related": ["estimating-library", "estimate-cost-summary", "change-order-management"],
+  "vi": {
+    "slug": "so-sanh-phien-ban-du-toan",
+    "title": "Phiên bản dự toán: cách quản lý và so sánh để không lạc số liệu",
+    "description": "Quản lý phiên bản dự toán xây dựng: đặt tên, khóa bản đã duyệt, so sánh chênh lệch theo hạng mục và thành phần chi phí để giải thích vì sao tổng giá thay đổi.",
+    "category": "Dự toán xây dựng",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 7,
+    "body": [
+      {
+        "type": "p",
+        "text": "Một dự toán xây dựng hiếm khi chỉ có một bản. Từ dự toán thiết kế, dự toán dự thầu đến dự toán hợp đồng và dự toán thi công nội bộ, mỗi lần thay đổi bản vẽ, đơn giá hay phạm vi lại sinh ra một phiên bản dự toán mới. Nếu không quản lý phiên bản dự toán một cách có hệ thống, doanh nghiệp sẽ sớm gặp cảnh quen thuộc: hàng chục file “DuToan_final_v3_sua_lan2.xlsx”, không ai chắc bản nào đã được duyệt và vì sao tổng giá tăng thêm vài trăm triệu."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này trình bày cách tổ chức phiên bản và phương án dự toán, những nguyên tắc khóa bản đã duyệt, và cách so sánh hai phiên bản để giải thích chênh lệch theo hạng mục và theo thành phần chi phí – thay vì chỉ nhìn vào con số tổng."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao phiên bản dự toán là vấn đề quản trị, không chỉ là vấn đề file"
+      },
+      {
+        "type": "p",
+        "text": "Dự toán là căn cứ cho nhiều quyết định nối tiếp nhau: chào giá dự thầu, đàm phán hợp đồng với chủ đầu tư, lập ngân sách thi công, giao khoán thầu phụ và sau cùng là quyết toán. Mỗi quyết định gắn với một phiên bản cụ thể. Khi phiên bản bị ghi đè hoặc lẫn lộn, doanh nghiệp mất khả năng trả lời những câu hỏi rất thực tế."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Giá dự thầu đã nộp được tính từ bộ đơn giá nào, tại thời điểm nào?",
+          "Phần chênh lệch giữa dự toán hợp đồng và dự toán thi công nội bộ nằm ở hạng mục nào?",
+          "Khối lượng phát sinh mà chủ đầu tư yêu cầu bổ sung đã được đưa vào phiên bản nào, ai duyệt?",
+          "Khi quyết toán, giá trị nào là giá trị gốc để so sánh?"
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Đây là lý do phiên bản dự toán cần được xem như một tài liệu có vòng đời: được tạo, được rà soát, được duyệt, được khóa và chỉ được thay đổi bằng cách sinh ra phiên bản mới có ghi lý do."
+      },
+      {
+        "type": "h2",
+        "text": "Phân biệt loại dự toán, phương án và phiên bản"
+      },
+      {
+        "type": "p",
+        "text": "Nhiều đơn vị dùng lẫn ba khái niệm này, dẫn tới cấu trúc thư mục rối. Một cách tổ chức rõ ràng là tách theo ba tầng."
+      },
+      {
+        "type": "h3",
+        "text": "Loại dự toán – mục đích sử dụng"
+      },
+      {
+        "type": "p",
+        "text": "Loại dự toán trả lời câu hỏi “dự toán này dùng để làm gì”: dự toán thiết kế, dự toán dự thầu, dự toán hợp đồng, dự toán thi công nội bộ, dự toán điều chỉnh, dự toán quyết toán. Mỗi loại có người dùng và mức độ chi tiết khác nhau, nên không nên trộn chung trong một file."
+      },
+      {
+        "type": "h3",
+        "text": "Phương án – các lựa chọn song song"
+      },
+      {
+        "type": "p",
+        "text": "Phương án là các cách tiếp cận khác nhau cho cùng một mục đích, chẳng hạn phương án móng cọc khoan nhồi và phương án móng cọc ép, hoặc phương án dùng thép nhà cung cấp A và nhà cung cấp B. Các phương án tồn tại song song để so sánh rồi chọn một."
+      },
+      {
+        "type": "h3",
+        "text": "Phiên bản – các lần sửa theo thời gian"
+      },
+      {
+        "type": "p",
+        "text": "Phiên bản là các lần cập nhật nối tiếp nhau của cùng một phương án: V1 lập ban đầu, V2 cập nhật sau khi có bản vẽ sửa đổi, V3 sau khi chủ đầu tư điều chỉnh phạm vi. Mỗi phiên bản nên có ngày, người lập, lý do thay đổi và trạng thái."
+      },
+      {
+        "type": "h2",
+        "text": "Nguyên tắc quản lý phiên bản dự toán"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Không sửa bản đã duyệt: khi cần thay đổi, sao chép thành phiên bản mới và ghi lý do.",
+          "Quy trình trạng thái rõ ràng: Nháp → Đang rà soát → Đã duyệt → Đã khóa; người lập không tự duyệt bản của mình.",
+          "Ghi nhận căn cứ: mỗi phiên bản ghi bộ định mức, bộ đơn giá, mẫu tổng hợp kinh phí và văn bản áp dụng.",
+          "Có “dấu vân tay” cho bản đã duyệt: một mã kiểm tra nội dung giúp phát hiện nếu số liệu bị chỉnh sửa sau khi duyệt.",
+          "Lưu lịch sử thay đổi theo dòng: ai sửa khối lượng, đơn giá, hệ số nào, vào lúc nào.",
+          "Báo cáo xuất ra phải đọc từ bản đã lưu, không tính lại từ dữ liệu đang thay đổi."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "Một phiên bản dự toán đã duyệt nên giống như một biên bản đã ký: muốn thay đổi thì lập bản mới, không tẩy xóa bản cũ."
+      },
+      {
+        "type": "h2",
+        "text": "So sánh phiên bản: nhìn chênh lệch theo hai chiều"
+      },
+      {
+        "type": "p",
+        "text": "Nhìn tổng giá V2 cao hơn V1 bao nhiêu không đủ để ra quyết định. Một phép so sánh hữu ích cần trả lời được chênh lệch nằm ở đâu và do nguyên nhân gì. Có hai chiều cần xem đồng thời."
+      },
+      {
+        "type": "h3",
+        "text": "Chiều thứ nhất: theo hạng mục"
+      },
+      {
+        "type": "p",
+        "text": "So sánh từng hạng mục và công việc trong cây dự toán: phần móng, thân, hoàn thiện, cơ điện. Mỗi dòng được phân loại theo kiểu thay đổi: dòng mới thêm, dòng bị xóa, dòng thay đổi khối lượng, dòng thay đổi đơn giá, hoặc thay đổi cả hai. Bộ lọc theo kiểu thay đổi giúp người kiểm tra tập trung vào những dòng thực sự có biến động thay vì đọc lại hàng nghìn dòng."
+      },
+      {
+        "type": "h3",
+        "text": "Chiều thứ hai: theo thành phần chi phí"
+      },
+      {
+        "type": "p",
+        "text": "Cùng một mức tăng có thể đến từ vật liệu, nhân công hay máy thi công. Tách chênh lệch theo thành phần chi phí giúp phân biệt nguyên nhân: giá vật liệu thị trường tăng, áp dụng hệ số điều chỉnh nhân công mới, hay thay đổi biện pháp thi công kéo theo ca máy."
+      },
+      {
+        "type": "h3",
+        "text": "Ví dụ giả định"
+      },
+      {
+        "type": "p",
+        "text": "Một công trình nhà xưởng có dự toán V1 khoảng 42,0 tỷ đồng. Sau khi chủ đầu tư bổ sung sàn lửng và cập nhật bảng giá vật liệu quý mới, V2 là 44,6 tỷ đồng, tăng 2,6 tỷ. Khi so sánh theo hạng mục, 1,7 tỷ đến từ các dòng mới của sàn lửng; 0,9 tỷ còn lại nằm rải rác ở phần kết cấu thép. Tách theo thành phần chi phí, gần như toàn bộ 0,9 tỷ này là vật liệu – tức do cập nhật đơn giá thép chứ không phải do khối lượng. Với phân tích đó, bộ phận kinh doanh biết phần nào là phát sinh phạm vi có thể đề nghị chủ đầu tư xem xét, phần nào là biến động giá cần xử lý theo điều khoản hợp đồng."
+      },
+      {
+        "type": "h2",
+        "text": "Những tình huống cần so sánh phiên bản thường xuyên"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Dự toán dự thầu so với dự toán hợp đồng sau đàm phán: phần nào bị cắt giảm, phần nào được bổ sung.",
+          "Dự toán hợp đồng so với dự toán thi công nội bộ: lãi kế hoạch nằm ở hạng mục nào, hạng mục nào có nguy cơ lỗ.",
+          "Hai phương án kỹ thuật: chênh lệch chi phí trực tiếp để hỗ trợ chọn phương án.",
+          "Dự toán gốc so với dự toán điều chỉnh: làm căn cứ cho hồ sơ phát sinh và quyết toán."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Ở mỗi tình huống, kết quả so sánh nên được lưu lại hoặc xuất ra kèm theo hồ sơ, để những người không tham gia lập dự toán vẫn hiểu được logic thay đổi. Điều này đặc biệt hữu ích khi nhân sự dự toán thay đổi giữa chừng dự án."
+      },
+      {
+        "type": "h2",
+        "text": "Sai lầm thường gặp khi quản lý phiên bản bằng Excel"
+      },
+      {
+        "type": "p",
+        "text": "Excel linh hoạt nhưng không được thiết kế để quản lý vòng đời tài liệu. Các lỗi phổ biến gồm: ghi đè file đã gửi chủ đầu tư; công thức liên kết sang file đơn giá khác bị đổi đường dẫn; chèn dòng làm lệch phép so sánh; và đặc biệt là không có cách đáng tin cậy để biết ai đã sửa con số nào. So sánh hai file Excel bằng mắt cũng dễ bỏ sót khi cấu trúc hạng mục đã thay đổi. Doanh nghiệp vẫn có thể dùng Excel để nhập và trao đổi dữ liệu, nhưng nên có một nơi duy nhất lưu phiên bản chính thức."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ quản lý phiên bản dự toán như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trong phân hệ Dự toán của ConBase Construction ERP, mỗi hồ sơ dự toán có loại (thiết kế, dự thầu, hợp đồng, thi công nội bộ, điều chỉnh, quyết toán…), phương án và phiên bản. Bảng tính dự toán dạng cây cho phép sao chép – dán với Excel, nhập và xuất Excel. Phiên bản đi qua quy trình Nháp → Rà soát → Đã duyệt → Khóa; người trình không thể tự duyệt, và nội dung bản đã duyệt được ghi dấu vân tay SHA-256 để phát hiện sửa đổi. Báo cáo dự toán được đọc từ bản đã lưu, và lịch sử thay đổi được ghi trong nhật ký kiểm toán."
+      },
+      {
+        "type": "p",
+        "text": "Chức năng so sánh cho phép đặt hai phiên bản hoặc hai phương án cạnh nhau, xem chênh lệch theo hạng mục và theo thành phần chi phí, lọc theo kiểu thay đổi. Kết quả giúp đội dự toán và ban giám đốc trao đổi trên cùng một số liệu. Nếu bạn muốn xem cách tổ chức này trên dữ liệu của mình, có thể đăng ký buổi trình diễn với đội ngũ ConBase."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Phiên bản dự toán và phương án dự toán khác nhau thế nào?",
+        "a": "Phương án là các lựa chọn song song cho cùng một mục đích (ví dụ hai giải pháp móng), còn phiên bản là các lần cập nhật nối tiếp nhau của cùng một phương án theo thời gian."
+      },
+      {
+        "q": "Có nên sửa trực tiếp dự toán đã được duyệt không?",
+        "a": "Không nên. Bản đã duyệt nên được khóa; mọi thay đổi được thực hiện trên một phiên bản mới có ghi lý do để giữ lại căn cứ cho hợp đồng và quyết toán."
+      },
+      {
+        "q": "So sánh hai phiên bản dự toán nên xem những gì?",
+        "a": "Nên xem chênh lệch theo hạng mục (dòng thêm, xóa, đổi khối lượng, đổi đơn giá) và theo thành phần chi phí vật liệu, nhân công, máy để xác định nguyên nhân thay đổi."
+      },
+      {
+        "q": "Làm sao biết dự toán đã duyệt có bị chỉnh sửa sau đó?",
+        "a": "Cách đáng tin cậy là lưu mã kiểm tra (dấu vân tay) của nội dung tại thời điểm duyệt và nhật ký thay đổi theo dòng; mọi khác biệt so với mã này đều cho thấy dữ liệu đã bị thay đổi."
+      }
+    ]
+  },
+  "en": {
+    "slug": "estimate-version-comparison",
+    "title": "Estimate versions: how to manage and compare them without losing track",
+    "description": "Manage construction estimate versions: naming, locking approved versions and comparing differences by section and cost element to explain why the total changed.",
+    "category": "Construction estimating",
+    "author": "ConBase team",
+    "readingMinutes": 7,
+    "body": [
+      {
+        "type": "p",
+        "text": "A construction estimate rarely exists in a single copy. From the design estimate and tender estimate to the contract estimate and the internal construction estimate, every change to drawings, unit prices or scope creates a new estimate version. Without a systematic way to manage estimate versions, a company soon faces a familiar scene: dozens of files called “Estimate_final_v3_revised2.xlsx”, nobody sure which one was approved, and nobody able to explain why the total grew by a few hundred million dong."
+      },
+      {
+        "type": "p",
+        "text": "This article explains how to organise estimate versions and variants, the rules for locking approved versions, and how to compare two versions so that differences are explained by section and by cost element – rather than by staring at the grand total."
+      },
+      {
+        "type": "h2",
+        "text": "Why estimate versions are a management issue, not just a file issue"
+      },
+      {
+        "type": "p",
+        "text": "An estimate underpins a chain of decisions: the tender price, contract negotiation with the investor, the construction budget, subcontract packages and finally the final account. Each decision is tied to a specific version. When versions are overwritten or mixed up, the company loses the ability to answer very practical questions."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Which price set, at which date, was the submitted tender price built from?",
+          "Which sections account for the gap between the contract estimate and the internal construction estimate?",
+          "Which version includes the extra quantities the investor requested, and who approved it?",
+          "At the final account, which figure is the baseline for comparison?"
+        ]
+      },
+      {
+        "type": "p",
+        "text": "That is why an estimate version should be treated as a document with a lifecycle: created, reviewed, approved, locked, and changed only by producing a new version with a stated reason."
+      },
+      {
+        "type": "h2",
+        "text": "Estimate type, variant and version"
+      },
+      {
+        "type": "p",
+        "text": "Many teams use these three ideas interchangeably, which leads to messy folder structures. A clear approach separates them into three levels."
+      },
+      {
+        "type": "h3",
+        "text": "Estimate type – the purpose"
+      },
+      {
+        "type": "p",
+        "text": "The type answers “what is this estimate for”: design, tender, contract, internal construction, adjustment or settlement. Each type has different users and a different level of detail, so they should not be mixed in one file."
+      },
+      {
+        "type": "h3",
+        "text": "Variant – parallel options"
+      },
+      {
+        "type": "p",
+        "text": "Variants are alternative approaches for the same purpose, such as bored piles versus driven piles, or steel from supplier A versus supplier B. Variants live side by side so they can be compared and one can be chosen."
+      },
+      {
+        "type": "h3",
+        "text": "Version – successive revisions over time"
+      },
+      {
+        "type": "p",
+        "text": "Versions are successive updates of the same variant: V1 as first prepared, V2 after revised drawings, V3 after the investor adjusts the scope. Each version should carry a date, an author, a reason for change and a status."
+      },
+      {
+        "type": "h2",
+        "text": "Rules for managing estimate versions"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Never edit an approved version: copy it to a new version and record the reason.",
+          "A clear status flow: Draft → Under review → Approved → Locked; the author cannot approve their own version.",
+          "Record the basis: each version notes its norm set, price set, cost summary template and applicable documents.",
+          "Fingerprint approved versions: a content checksum reveals any change made after approval.",
+          "Keep line-level change history: who changed which quantity, unit price or coefficient, and when.",
+          "Exported reports must read from the saved version, not recalculate from live data."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "An approved estimate version should be treated like signed minutes: to change it, issue a new one – do not erase the old."
+      },
+      {
+        "type": "h2",
+        "text": "Comparing versions: look at differences in two dimensions"
+      },
+      {
+        "type": "p",
+        "text": "Knowing that V2 is higher than V1 is not enough to make a decision. A useful comparison shows where the difference sits and what caused it. Two dimensions should be read together."
+      },
+      {
+        "type": "h3",
+        "text": "Dimension one: by section"
+      },
+      {
+        "type": "p",
+        "text": "Compare each section and work item in the estimate tree: substructure, superstructure, finishes, MEP. Each line is classified by change type: added, removed, quantity changed, unit price changed, or both. Filtering by change type lets reviewers focus on lines that actually moved instead of rereading thousands of rows."
+      },
+      {
+        "type": "h3",
+        "text": "Dimension two: by cost element"
+      },
+      {
+        "type": "p",
+        "text": "The same increase may come from materials, labour or equipment. Splitting the difference by cost element separates the causes: higher market material prices, a new labour adjustment factor, or a change in construction method that adds equipment shifts."
+      },
+      {
+        "type": "h3",
+        "text": "A hypothetical example"
+      },
+      {
+        "type": "p",
+        "text": "A factory project has a V1 estimate of about VND 42.0 billion. After the investor adds a mezzanine floor and the material price list is updated for the new quarter, V2 comes to VND 44.6 billion – up 2.6 billion. By section, 1.7 billion comes from new mezzanine lines; the remaining 0.9 billion is spread across the steel structure. By cost element, almost all of that 0.9 billion is materials – a steel price update rather than a quantity change. With that analysis, the commercial team knows which part is a scope change to raise with the investor and which part is price movement to be handled under the contract terms."
+      },
+      {
+        "type": "h2",
+        "text": "When version comparison is needed most"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Tender estimate versus negotiated contract estimate: what was cut and what was added.",
+          "Contract estimate versus internal construction estimate: where the planned margin sits and which sections risk a loss.",
+          "Two technical variants: the difference in direct cost to support the choice.",
+          "Original versus adjusted estimate: the basis for variation claims and the final account."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "In each case the comparison result should be saved or exported with the file, so that people who did not prepare the estimate can still follow the logic of the change. This is especially valuable when estimating staff change mid-project."
+      },
+      {
+        "type": "h2",
+        "text": "Common mistakes when managing versions in Excel"
+      },
+      {
+        "type": "p",
+        "text": "Excel is flexible but was not designed to manage a document lifecycle. Typical errors include overwriting a file already sent to the investor, links to another price file breaking when paths change, inserted rows throwing comparisons out of line, and above all no reliable way to know who changed which figure. Comparing two spreadsheets by eye also misses changes once the section structure has shifted. Excel remains useful for importing and exchanging data, but there should be one place that holds the official versions."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports estimate versioning"
+      },
+      {
+        "type": "p",
+        "text": "In the Estimation module of ConBase Construction ERP, each estimate dossier has a type (design, tender, contract, internal construction, adjustment, settlement…), variants and versions. The tree-structured estimate sheet supports copy and paste with Excel as well as Excel import and export. Versions move through Draft → Review → Approved → Locked; the submitter cannot approve their own work, and approved content is fingerprinted with SHA-256 so later changes can be detected. Estimate reports read from the saved snapshot, and change history is kept in the audit log."
+      },
+      {
+        "type": "p",
+        "text": "The comparison function places two versions or two variants side by side, shows differences by section and by cost element, and filters by change type. The estimating team and management can then discuss the same numbers. If you would like to see this structure on your own data, you can request a demo with the ConBase team."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is the difference between an estimate version and an estimate variant?",
+        "a": "Variants are parallel options for the same purpose (for example two foundation solutions), while versions are successive updates of one variant over time."
+      },
+      {
+        "q": "Should an approved estimate be edited directly?",
+        "a": "No. The approved version should be locked, and any change made in a new version with a recorded reason, so the basis for the contract and final account is preserved."
+      },
+      {
+        "q": "What should I look at when comparing two estimate versions?",
+        "a": "Look at differences by section (lines added, removed, quantity or unit price changed) and by cost element – materials, labour and equipment – to identify the cause."
+      },
+      {
+        "q": "How can I tell whether an approved estimate was changed afterwards?",
+        "a": "Store a checksum (fingerprint) of the content at approval and keep line-level change history; any difference from that checksum shows the data was altered."
+      }
+    ]
+  }
+}

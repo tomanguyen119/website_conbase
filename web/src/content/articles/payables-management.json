@@ -1,0 +1,290 @@
+{
+  "key": "payables-management",
+  "published": "2026-12-18",
+  "cover": "payables",
+  "modules": [
+    "finance",
+    "procurement"
+  ],
+  "related": [
+    "three-way-matching",
+    "weekly-payment-plan",
+    "subcontractor-progress-payment"
+  ],
+  "vi": {
+    "slug": "quan-ly-cong-no-phai-tra",
+    "title": "Quản lý công nợ phải trả nhà cung cấp và thầu phụ trong xây dựng",
+    "description": "Hướng dẫn quản lý công nợ phải trả nhà cung cấp, thầu phụ theo hợp đồng và công trình: đối chiếu chứng từ, tạm ứng, lịch thanh toán và phê duyệt chi.",
+    "category": "Tài chính & dòng tiền",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "Một doanh nghiệp xây dựng cỡ vừa có thể cùng lúc làm việc với hàng trăm nhà cung cấp vật tư, đơn vị cho thuê máy và thầu phụ trên nhiều công trình. Nếu công nợ phải trả chỉ được theo dõi trên sổ kế toán tổng hợp, ban giám đốc sẽ khó biết công trình nào đang nợ ai, khoản nào đến hạn tuần này và khoản nào đang bị trả trùng hoặc trả vượt hợp đồng. Bài viết này trình bày cách tổ chức quản lý công nợ phải trả sao cho vừa giữ uy tín với đối tác, vừa bảo vệ dòng tiền và lợi nhuận công trình."
+      },
+      {
+        "type": "h2",
+        "text": "Công nợ phải trả trong xây dựng có gì đặc thù?"
+      },
+      {
+        "type": "p",
+        "text": "Khác với doanh nghiệp thương mại, công nợ phải trả của nhà thầu gắn với từng công trình, từng hợp đồng và từng đợt nghiệm thu. Một nhà cung cấp thép có thể giao hàng cho ba công trình theo cùng một hợp đồng nguyên tắc; một thầu phụ có thể được tạm ứng, thanh toán theo đợt, bị giữ lại bảo hành và quyết toán sau cùng. Do đó, cần theo dõi công nợ theo ít nhất bốn chiều:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Đối tác: nhà cung cấp, thầu phụ, đơn vị dịch vụ, cho thuê thiết bị.",
+          "Hợp đồng hoặc đơn hàng: giá trị cam kết, đã nhận hàng hoặc đã nghiệm thu, đã thanh toán, còn phải trả.",
+          "Công trình và hạng mục chi phí: để biết công nợ thuộc dự án nào, mã chi phí nào.",
+          "Thời hạn: khoản nào đến hạn, quá hạn, hay mới chỉ là cam kết chưa phát sinh nghĩa vụ trả."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Chỉ ghi nhận công nợ khi đủ căn cứ"
+      },
+      {
+        "type": "p",
+        "text": "Sai lầm phổ biến là ghi nhận công nợ ngay khi nhận hóa đơn, mà chưa kiểm tra hàng đã thực nhận hay khối lượng đã được nghiệm thu. Nguyên tắc an toàn hơn là đối chiếu trước khi ghi nhận và trước khi trả:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Với vật tư: đối chiếu đơn hàng – phiếu nhập kho hoặc biên bản giao nhận – hóa đơn (đối chiếu 3 chiều). Sai lệch số lượng, quy cách hoặc đơn giá phải được xử lý bằng biên bản trước khi thanh toán.",
+          "Với thầu phụ: đối chiếu hợp đồng thầu phụ – biên bản nghiệm thu khối lượng – đề nghị thanh toán. Khối lượng thanh toán không vượt khối lượng đã nghiệm thu.",
+          "Với dịch vụ, thuê máy: đối chiếu hợp đồng – xác nhận ca máy hoặc dịch vụ đã cung cấp – hóa đơn."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Ví dụ giả định: đơn hàng 50 tấn thép đơn giá 15,5 triệu đồng/tấn, kho công trình chỉ nhập 48 tấn, nhưng hóa đơn ghi 50 tấn. Nếu thanh toán theo hóa đơn, doanh nghiệp trả thừa 31 triệu đồng và rất khó đòi lại sau vài tháng. Đối chiếu 3 chiều phát hiện chênh lệch ngay khi hóa đơn được nhập."
+      },
+      {
+        "type": "h2",
+        "text": "Tạm ứng, giữ lại và thu hồi: đừng để “trôi” qua nhiều đợt"
+      },
+      {
+        "type": "p",
+        "text": "Với nhà cung cấp và thầu phụ, nhà thầu chính thường tạm ứng để đối tác chuẩn bị vật tư, nhân lực. Mỗi khoản tạm ứng cần có kế hoạch thu hồi rõ ràng: thu hồi theo tỷ lệ mỗi đợt thanh toán hay thu hồi hết ở đợt cuối. Tương tự, tiền giữ lại bảo hành của thầu phụ phải được theo dõi đến khi hết thời hạn bảo hành."
+      },
+      {
+        "type": "p",
+        "text": "Rủi ro điển hình là đợt cuối mới phát hiện tạm ứng chưa thu hồi hết, trong khi thầu phụ đã rút khỏi công trường. Khi số liệu tạm ứng, đã trả, giữ lại được lưu cùng hợp đồng và tự động lũy kế, người duyệt luôn nhìn thấy “còn phải trả thực tế” chứ không chỉ con số trên đề nghị thanh toán."
+      },
+      {
+        "type": "h3",
+        "text": "Cảnh báo công nợ vượt giá trị hợp đồng"
+      },
+      {
+        "type": "p",
+        "text": "Một chỉ báo đơn giản nhưng hữu ích: tổng đã trả cộng khoản đang đề nghị có vượt giá trị hợp đồng (kể cả phụ lục đã ký) hay không. Nếu vượt, hoặc là có phát sinh chưa được ký phụ lục, hoặc là có sai sót – cả hai đều cần được làm rõ trước khi chi tiền."
+      },
+      {
+        "type": "h2",
+        "text": "Lập lịch thanh toán theo dòng tiền, không theo áp lực"
+      },
+      {
+        "type": "p",
+        "text": "Trong thực tế, khoản nào được trả trước thường phụ thuộc vào người gọi điện nhiều nhất. Cách làm bền vững hơn là lập kế hoạch chi tuần dựa trên số dư khả dụng, tiền dự kiến thu từ chủ đầu tư và mức ưu tiên của từng khoản:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Khoản ảnh hưởng trực tiếp đến tiến độ: vật tư cho hạng mục đang thi công, thầu phụ trên đường găng.",
+          "Khoản có cam kết pháp lý hoặc phạt chậm trả theo hợp đồng.",
+          "Khoản đến hạn nhưng có thể đàm phán giãn tiến độ trả.",
+          "Khoản đang có tranh chấp hoặc thiếu chứng từ: tạm giữ cho đến khi làm rõ."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Kế hoạch chi được duyệt sẽ chuyển thành lệnh chi. Nguyên tắc bốn mắt nên được áp dụng: người lập lệnh chi không đồng thời là người xác nhận đã chi, và việc xác nhận nên kèm số tham chiếu giao dịch ngân hàng."
+      },
+      {
+        "type": "quote",
+        "text": "Trả đúng người, đúng số, đúng hạn – và chỉ trả cho những gì đã thực nhận hoặc đã nghiệm thu."
+      },
+      {
+        "type": "h2",
+        "text": "Đối chiếu công nợ định kỳ với đối tác"
+      },
+      {
+        "type": "p",
+        "text": "Định kỳ hằng quý hoặc khi kết thúc hợp đồng, doanh nghiệp nên gửi biên bản đối chiếu công nợ cho nhà cung cấp và thầu phụ. Việc này giúp phát hiện sớm hóa đơn bị thiếu, khoản trả chưa được đối tác ghi nhận, hoặc chênh lệch do giảm giá, trả hàng. Đối chiếu càng muộn, chênh lệch càng khó giải thích và dễ dẫn đến tranh chấp khi quyết toán."
+      },
+      {
+        "type": "p",
+        "text": "Một vài chỉ số nên theo dõi trên báo cáo quản trị: tổng công nợ phải trả theo công trình, công nợ quá hạn, số ngày trả tiền bình quân, tỷ trọng công nợ thầu phụ so với giá trị đã nghiệm thu, và danh sách hóa đơn chờ đối chiếu."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ quản lý công nợ phải trả như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP theo dõi công nợ phải trả theo đối tác, hợp đồng và dự án, liên kết với đơn hàng, hợp đồng cung cấp, hợp đồng thầu phụ và biên bản nghiệm thu. Hệ thống có đề nghị thanh toán nhà cung cấp (tạm ứng, thanh toán, quyết toán, thu hồi), đối chiếu đơn hàng – nhận hàng – hóa đơn, biên bản sai lệch giao nhận, cùng kế hoạch chi tuần dựa trên số dư khả dụng và lệnh chi chỉ được đánh dấu đã chi khi một người dùng khác xác nhận kèm số tham chiếu ngân hàng. Trong nhóm quy tắc phát hiện bất thường chi phí có cảnh báo hóa đơn nghi trùng và công nợ vượt giá trị hợp đồng; các cảnh báo này chỉ để con người xem xét, hệ thống không tự sửa số liệu."
+      },
+      {
+        "type": "p",
+        "text": "Kết nối ngân hàng hiện mới triển khai một phần và hệ thống không thực hiện chuyển tiền; việc thanh toán vẫn được thực hiện trên kênh ngân hàng của doanh nghiệp. Doanh nghiệp quan tâm có thể đăng ký demo để xem luồng công nợ phải trả trên dữ liệu mẫu."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Công nợ phải trả trong doanh nghiệp xây dựng nên theo dõi theo những chiều nào?",
+        "a": "Nên theo dõi theo đối tác, hợp đồng hoặc đơn hàng, công trình và mã chi phí, cùng thời hạn thanh toán. Như vậy mới biết công trình nào nợ ai, khoản nào đến hạn và khoản nào có nguy cơ trả vượt."
+      },
+      {
+        "q": "Đối chiếu 3 chiều là gì?",
+        "a": "Là việc so khớp đơn hàng, chứng từ nhận hàng và hóa đơn của nhà cung cấp trước khi thanh toán. Chênh lệch về số lượng, quy cách hoặc đơn giá phải được xử lý trước khi chi tiền."
+      },
+      {
+        "q": "Làm sao tránh trả trùng hoặc trả vượt cho thầu phụ?",
+        "a": "Chỉ thanh toán theo khối lượng đã nghiệm thu, lũy kế tạm ứng, đã trả và giữ lại ngay trên hợp đồng, và kiểm tra tổng đã trả so với giá trị hợp đồng kèm phụ lục trước mỗi lần duyệt."
+      },
+      {
+        "q": "Bao lâu nên đối chiếu công nợ với nhà cung cấp một lần?",
+        "a": "Nhiều doanh nghiệp đối chiếu hằng quý và bắt buộc đối chiếu khi kết thúc hợp đồng. Với đối tác giao dịch lớn, có thể đối chiếu hằng tháng."
+      }
+    ]
+  },
+  "en": {
+    "slug": "construction-payables-management",
+    "title": "Construction Payables Management for Suppliers and Subcontractors",
+    "description": "How contractors manage accounts payable to suppliers and subcontractors by contract and project: document matching, advances, payment schedules and approvals.",
+    "category": "Finance & cash flow",
+    "author": "ConBase team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "A mid-sized construction company may deal with hundreds of material suppliers, equipment rental firms and subcontractors across many sites at the same time. If accounts payable are only tracked in the general ledger, management struggles to see which project owes whom, what falls due this week, and which amounts are being paid twice or above the contract value. This article explains how to organise construction payables management so you keep partners’ trust while protecting cash flow and project margins."
+      },
+      {
+        "type": "h2",
+        "text": "What makes construction payables different?"
+      },
+      {
+        "type": "p",
+        "text": "Unlike a trading company, a contractor’s payables are tied to individual projects, contracts and acceptance periods. A steel supplier may deliver to three sites under one framework contract; a subcontractor may receive an advance, be paid in stages, have retention withheld and be settled at the end. Payables therefore need to be tracked along at least four dimensions:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Partner: supplier, subcontractor, service provider, equipment rental company.",
+          "Contract or purchase order: committed value, received or accepted, paid, outstanding.",
+          "Project and cost code: so you know which project and which cost category the liability belongs to.",
+          "Timing: due, overdue, or only a commitment with no payment obligation yet."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Recognise a liability only with proper evidence"
+      },
+      {
+        "type": "p",
+        "text": "A common mistake is to record a liability as soon as an invoice arrives, without checking that goods were actually received or work was accepted. A safer rule is to match before recording and before paying:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Materials: match purchase order – goods receipt or delivery record – invoice (three-way matching). Differences in quantity, specification or price are resolved with a discrepancy record before payment.",
+          "Subcontractors: match the subcontract – the quantity acceptance record – the payment request. Payment never exceeds accepted quantities.",
+          "Services and equipment hire: match the contract – confirmation of machine shifts or services delivered – the invoice."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Hypothetical example: a purchase order for 50 tonnes of rebar at VND 15.5 million per tonne; the site store receives only 48 tonnes, but the invoice says 50. Paying by the invoice means overpaying VND 31 million, which is hard to recover months later. Three-way matching flags the difference as soon as the invoice is entered."
+      },
+      {
+        "type": "h2",
+        "text": "Advances, retention and recovery: do not let them drift"
+      },
+      {
+        "type": "p",
+        "text": "Main contractors often pay advances to suppliers and subcontractors so they can mobilise materials and labour. Every advance needs a clear recovery plan: a percentage recovered from each payment, or full recovery at the final payment. Likewise, retention withheld from subcontractors must be tracked until the warranty period ends."
+      },
+      {
+        "type": "p",
+        "text": "A typical risk is discovering at the final payment that the advance has not been fully recovered, after the subcontractor has already left site. When advances, payments and retention are stored with the contract and accumulated automatically, the approver always sees the real “amount still payable”, not just the figure on the request."
+      },
+      {
+        "type": "h3",
+        "text": "Warn when payables exceed the contract value"
+      },
+      {
+        "type": "p",
+        "text": "A simple but useful check: do total payments plus the current request exceed the contract value (including signed appendices)? If so, either there is a variation without a signed appendix, or there is an error – both must be clarified before money leaves the account."
+      },
+      {
+        "type": "h2",
+        "text": "Schedule payments by cash flow, not by pressure"
+      },
+      {
+        "type": "p",
+        "text": "In practice, which invoice gets paid first often depends on who calls most often. A more sustainable approach is a weekly payment plan based on the available balance, expected receipts from owners and the priority of each item:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Items that directly affect progress: materials for active work, subcontractors on the critical path.",
+          "Items with legal commitments or late-payment penalties in the contract.",
+          "Items that are due but where payment terms can be renegotiated.",
+          "Items under dispute or missing documents: held until resolved."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "The approved plan becomes payment orders. Apply the four-eyes principle: the person who prepares a payment order should not be the one who confirms it was paid, and the confirmation should carry the bank transaction reference."
+      },
+      {
+        "type": "quote",
+        "text": "Pay the right party, the right amount, on time – and only for what was actually received or accepted."
+      },
+      {
+        "type": "h2",
+        "text": "Reconcile balances with partners regularly"
+      },
+      {
+        "type": "p",
+        "text": "Every quarter, or when a contract ends, send balance confirmations to suppliers and subcontractors. This surfaces missing invoices, payments the partner has not recorded, or differences caused by discounts and returns. The later you reconcile, the harder differences are to explain and the more likely they become disputes at final account."
+      },
+      {
+        "type": "p",
+        "text": "Useful management indicators include total payables by project, overdue payables, average days to pay, subcontractor payables relative to accepted value, and the list of invoices awaiting matching."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports payables management"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP tracks payables by partner, contract and project, linked to purchase orders, supply contracts, subcontracts and acceptance records. It includes supplier payment requests (advance, payment, settlement, recovery), PO – receipt – invoice matching, receipt discrepancy records, a weekly payment plan based on available balance, and payment orders that are only marked as paid when a different user confirms them with a bank reference. Among the cost anomaly rules are warnings for suspected duplicate invoices and payables exceeding the contract value; these warnings are for people to review, and the system does not change figures by itself."
+      },
+      {
+        "type": "p",
+        "text": "Bank connectivity is currently only partially available and the system does not transfer money; payments are still made through the company’s own banking channels. Interested teams can request a demo to see the payables flow on sample data."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Along which dimensions should a contractor track payables?",
+        "a": "By partner, contract or purchase order, project and cost code, plus due date. That shows which project owes whom, what is due and where there is a risk of overpayment."
+      },
+      {
+        "q": "What is three-way matching?",
+        "a": "It is matching the purchase order, the goods receipt and the supplier invoice before payment. Differences in quantity, specification or price are resolved before any money is paid."
+      },
+      {
+        "q": "How do we avoid paying subcontractors twice or too much?",
+        "a": "Pay only for accepted quantities, accumulate advances, payments and retention on the contract itself, and check total payments against the contract value including appendices before each approval."
+      },
+      {
+        "q": "How often should we reconcile balances with suppliers?",
+        "a": "Many companies reconcile quarterly and always at contract close. For high-volume partners, monthly reconciliation is worthwhile."
+      }
+    ]
+  }
+}

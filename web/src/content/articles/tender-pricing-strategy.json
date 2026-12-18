@@ -1,0 +1,299 @@
+{
+  "key": "tender-pricing-strategy",
+  "published": "2026-12-18",
+  "cover": "bidResults",
+  "modules": ["bidding", "estimation"],
+  "related": ["bid-no-bid-decision", "unit-price-analysis", "boq-quantity-takeoff"],
+  "vi": {
+    "slug": "chien-luoc-gia-du-thau",
+    "title": "Giá dự thầu: từ dự toán đến chiến lược giá và phân tích kết quả",
+    "description": "Cách xây dựng giá dự thầu có kỷ luật: tách giá vốn và lợi nhuận, lập kịch bản giá, đặt giá sàn nội bộ, phê duyệt trước khi nộp và học từ kết quả đấu thầu.",
+    "category": "Dự toán xây dựng",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 7,
+    "body": [
+      {
+        "type": "p",
+        "text": "Giá dự thầu là con số quyết định nhà thầu có trúng thầu hay không, và nếu trúng thì có lãi hay không. Trong nhiều doanh nghiệp xây dựng, giá dự thầu vẫn được chốt vào đêm trước hạn nộp bằng cách lấy tổng dự toán rồi “giảm vài phần trăm cho chắc”, mà không ai ghi lại giá vốn thực sự là bao nhiêu và mức giảm đó lấy đi bao nhiêu lợi nhuận."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này đề xuất một quy trình lập giá dự thầu có kỷ luật: bắt đầu từ dự toán giá vốn đáng tin cậy, xây dựng các kịch bản giá, đặt giá sàn nội bộ, phê duyệt trước khi nộp, và sau cùng là phân tích kết quả để các lần chào giá sau tốt hơn."
+      },
+      {
+        "type": "h2",
+        "text": "Tách bạch ba con số: giá vốn, giá dự thầu và lợi nhuận"
+      },
+      {
+        "type": "p",
+        "text": "Sai lầm phổ biến nhất là dùng một bảng dự toán duy nhất vừa làm hồ sơ chào giá vừa làm cơ sở tính lãi lỗ. Bảng dự toán trong hồ sơ dự thầu được trình bày theo yêu cầu của hồ sơ mời thầu và các quy định hiện hành về xác định chi phí; còn giá vốn nội bộ phản ánh chi phí thực tế doanh nghiệp dự kiến bỏ ra – giá mua vật tư đã đàm phán, đơn giá giao khoán thầu phụ, năng suất đội thi công của chính mình."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Giá vốn dự kiến: chi phí trực tiếp và gián tiếp nội bộ để hoàn thành gói thầu.",
+          "Giá dự thầu: con số nộp cho bên mời thầu, sau khi cân nhắc chiến lược và chiết khấu thương mại.",
+          "Lợi nhuận kỳ vọng: chênh lệch giữa hai con số trên, cần được nhìn thấy rõ trước khi quyết định giảm giá."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Khi ba con số này được tách bạch, mỗi quyết định giảm giá trở thành một quyết định có ý thức về việc chấp nhận giảm bao nhiêu lợi nhuận, chứ không còn là một thao tác chỉnh số cảm tính."
+      },
+      {
+        "type": "h2",
+        "text": "Bước 1 – Dự toán giá vốn đáng tin cậy"
+      },
+      {
+        "type": "p",
+        "text": "Chất lượng giá dự thầu không thể tốt hơn chất lượng dự toán phía sau. Trước khi bàn chiến lược, cần chắc chắn rằng bảng khối lượng đã được kiểm tra (đơn vị tính, dòng thiếu khối lượng hoặc đơn giá, dòng trùng lặp), đơn giá vật liệu được lấy từ nguồn rõ ràng và còn hiệu lực, và các hạng mục rủi ro cao như đào đất, xử lý nền, cơ điện đã được phân tích riêng. Những hạng mục có khối lượng lớn hoặc biến động giá mạnh nên được rà soát bởi người thứ hai."
+      },
+      {
+        "type": "h2",
+        "text": "Bước 2 – Xây dựng các kịch bản giá"
+      },
+      {
+        "type": "p",
+        "text": "Thay vì một con số duy nhất, hãy lập vài kịch bản để ban giám đốc so sánh. Bốn kịch bản thường dùng:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Kịch bản cạnh tranh: giá thấp nhằm tăng khả năng trúng, chấp nhận lợi nhuận mỏng.",
+          "Kịch bản mục tiêu: giá đảm bảo lợi nhuận mục tiêu của doanh nghiệp cho loại công trình này.",
+          "Kịch bản an toàn: giá có dự phòng cho các rủi ro đã nhận diện như biến động giá thép, mặt bằng chậm bàn giao.",
+          "Kịch bản rủi ro: giá được tính với giả định bất lợi để biết ngưỡng chịu đựng của doanh nghiệp."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Với mỗi kịch bản, cần thấy được giá vốn, giá dự thầu, biên lợi nhuận, điểm hòa vốn và độ nhạy – ví dụ nếu giá thép tăng 10% hoặc năng suất nhân công giảm 5% thì lợi nhuận còn lại bao nhiêu. Phân tích độ nhạy thường cho thấy một vài hạng mục chiếm phần lớn rủi ro, giúp tập trung đàm phán với nhà cung cấp hoặc thầu phụ trước khi nộp giá."
+      },
+      {
+        "type": "h3",
+        "text": "Ví dụ giả định"
+      },
+      {
+        "type": "p",
+        "text": "Một gói thầu xây dựng nhà văn phòng có giá vốn dự kiến 58 tỷ đồng. Kịch bản mục tiêu với biên lợi nhuận 8% cho giá dự thầu khoảng 63 tỷ. Kịch bản cạnh tranh ở mức 60,5 tỷ, biên lợi nhuận chỉ còn khoảng 4%. Phân tích độ nhạy cho thấy nếu giá thép tăng 10% thì chi phí tăng khoảng 1,6 tỷ – đủ để xóa gần hết lợi nhuận của kịch bản cạnh tranh. Ban giám đốc khi đó có thể quyết định chỉ chọn kịch bản cạnh tranh nếu chốt được báo giá thép trước, hoặc chọn mức giữa hai kịch bản."
+      },
+      {
+        "type": "h2",
+        "text": "Bước 3 – Giá sàn nội bộ và nguyên tắc bốn mắt"
+      },
+      {
+        "type": "p",
+        "text": "Áp lực trúng thầu có thể khiến giá bị giảm dần qua từng vòng thảo luận. Giá sàn nội bộ là mức giá thấp nhất doanh nghiệp chấp nhận cho một gói thầu, được đề xuất và phê duyệt bởi hai người khác nhau. Mọi đề xuất nộp giá dưới mức sàn phải đi qua một ngoại lệ có phê duyệt riêng, với lý do rõ ràng – chẳng hạn chấp nhận lợi nhuận thấp để vào thị trường mới hoặc giữ quan hệ với chủ đầu tư chiến lược."
+      },
+      {
+        "type": "quote",
+        "text": "Giảm giá để trúng thầu không sai; sai là giảm giá mà không ai biết mình vừa cho đi bao nhiêu lợi nhuận."
+      },
+      {
+        "type": "h2",
+        "text": "Bước 4 – Phê duyệt giá trước khi nộp"
+      },
+      {
+        "type": "p",
+        "text": "Giá dự thầu nên đi qua quy trình phê duyệt giống như một hợp đồng: người lập đề xuất kịch bản và mức giá, người có thẩm quyền xem xét giá vốn, biên lợi nhuận, rủi ro và quyết định. Mỗi lần điều chỉnh giá cần được ghi lại thành một lần sửa đổi có lý do. Khi xem lại sau này, doanh nghiệp biết chính xác giá nộp được tính thế nào và ai đã quyết định. Việc nộp hồ sơ ra bên ngoài – qua hệ thống mạng đấu thầu hay hồ sơ giấy – vẫn do con người thực hiện theo quy định hiện hành của từng gói thầu."
+      },
+      {
+        "type": "h2",
+        "text": "Bước 5 – Phân tích kết quả đấu thầu để học hỏi"
+      },
+      {
+        "type": "p",
+        "text": "Kết quả đấu thầu là nguồn dữ liệu quý nhưng thường bị bỏ qua. Sau mỗi gói, nên ghi lại kết quả trúng hay trượt, giá trúng thầu được công bố, và khoảng cách giữa giá của mình với giá trúng. Theo thời gian, doanh nghiệp có thể trả lời những câu hỏi như:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Tỷ lệ trúng thầu theo quý, theo loại công trình, theo chủ đầu tư là bao nhiêu?",
+          "Khi trượt, giá của mình thường cao hơn giá trúng khoảng bao nhiêu phần trăm?",
+          "Với nhóm chủ đầu tư nào doanh nghiệp có lợi thế, với nhóm nào gần như không có cơ hội?",
+          "Đối thủ nào thường xuất hiện trong cùng loại gói thầu?"
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Thông tin về đối thủ chỉ nên dựa trên kết quả công khai và dữ liệu doanh nghiệp được phép nắm giữ hợp pháp. Phân tích này không dự đoán chính xác ai sẽ thắng, nhưng giúp hiệu chỉnh kịch bản giá và quyết định nên dồn nguồn lực vào gói thầu nào."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ lập giá dự thầu như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trong ConBase Construction ERP, gói thầu được liên kết với dự toán dự thầu trong phân hệ Dự toán. Màn hình kịch bản giá cho phép lập các kịch bản cạnh tranh, mục tiêu, an toàn và rủi ro, xem giá vốn, giá dự thầu, biên lợi nhuận, điểm hòa vốn, độ nhạy và chiết khấu thương mại. Hệ thống không mô phỏng xác suất trúng thầu. Giá sàn nội bộ được phê duyệt theo nguyên tắc bốn mắt và chặn việc trình giá thấp hơn sàn trừ khi ngoại lệ được duyệt; mỗi lần trình giá đi qua quy trình phê duyệt sẵn có, và hệ thống không tự nộp hồ sơ ra bên ngoài."
+      },
+      {
+        "type": "p",
+        "text": "Sau khi có kết quả, người dùng ghi nhận kết quả đấu thầu và thông tin đối thủ từ nguồn công khai; màn hình kết quả thầu tổng hợp tỷ lệ trúng thầu, giá trị trúng, khoảng cách trung bình so với giá trúng khi trượt và theo từng chủ đầu tư. Bạn có thể liên hệ đội ngũ ConBase để được tư vấn cách áp dụng quy trình này cho bộ phận dự thầu của mình."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Giá dự thầu khác giá dự toán như thế nào?",
+        "a": "Dự toán phản ánh chi phí xác định theo phương pháp và căn cứ đã chọn, còn giá dự thầu là con số nhà thầu quyết định nộp sau khi cân nhắc giá vốn nội bộ, lợi nhuận mong muốn và chiến lược cạnh tranh."
+      },
+      {
+        "q": "Giá sàn nội bộ trong đấu thầu là gì?",
+        "a": "Đó là mức giá thấp nhất doanh nghiệp chấp nhận cho một gói thầu, được phê duyệt trước; mọi đề xuất nộp giá dưới mức này phải có ngoại lệ được duyệt riêng."
+      },
+      {
+        "q": "Làm sao biết mức giảm giá dự thầu có còn lãi?",
+        "a": "Cần có giá vốn nội bộ đáng tin cậy và tính biên lợi nhuận, điểm hòa vốn cùng độ nhạy với các rủi ro chính như giá vật liệu, năng suất nhân công cho từng kịch bản giá."
+      },
+      {
+        "q": "Có nên phân tích các gói thầu đã trượt không?",
+        "a": "Nên. Ghi lại giá trúng công bố và khoảng cách với giá của mình giúp hiệu chỉnh chiến lược giá và chọn gói thầu phù hợp hơn ở các lần sau."
+      }
+    ]
+  },
+  "en": {
+    "slug": "tender-pricing-strategy",
+    "title": "Tender pricing: from cost estimate to pricing strategy and bid analysis",
+    "description": "How to build a disciplined tender price: separate cost and margin, model scenarios, set an internal bid floor, approve before submission, learn from results.",
+    "category": "Construction estimating",
+    "author": "ConBase team",
+    "readingMinutes": 7,
+    "body": [
+      {
+        "type": "p",
+        "text": "The tender price decides whether a contractor wins the job – and, if it does, whether the job makes money. In many construction firms the tender price is still settled the night before the deadline by taking the estimate total and “knocking off a few percent to be safe”, with nobody recording the real cost or how much margin that discount gave away."
+      },
+      {
+        "type": "p",
+        "text": "This article proposes a disciplined tender pricing process: start from a reliable cost estimate, build pricing scenarios, set an internal bid floor, approve the price before submission, and analyse results so the next bid is better."
+      },
+      {
+        "type": "h2",
+        "text": "Separate three numbers: cost, tender price and margin"
+      },
+      {
+        "type": "p",
+        "text": "The most common mistake is using one estimate both as the priced bill in the tender and as the basis for profit. The priced bill follows the format required by the tender documents and current rules on determining construction costs; the internal cost reflects what the company actually expects to spend – negotiated material prices, subcontract rates, the productivity of its own crews."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Expected cost: internal direct and indirect cost to complete the package.",
+          "Tender price: the figure submitted to the employer, after strategy and commercial discount.",
+          "Expected margin: the difference between the two, which must be visible before any discount is agreed."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Once these three numbers are separated, each price cut becomes a conscious decision about how much margin to give up, not an intuitive adjustment."
+      },
+      {
+        "type": "h2",
+        "text": "Step 1 – A reliable cost estimate"
+      },
+      {
+        "type": "p",
+        "text": "A tender price can never be better than the estimate behind it. Before discussing strategy, make sure the bill of quantities has been checked (units, missing quantities or rates, duplicate lines), material prices come from clear and current sources, and high-risk items such as excavation, ground improvement and MEP have been analysed separately. Items with large quantities or volatile prices deserve a second reviewer."
+      },
+      {
+        "type": "h2",
+        "text": "Step 2 – Build pricing scenarios"
+      },
+      {
+        "type": "p",
+        "text": "Instead of a single number, prepare several scenarios for management to compare. Four are commonly used:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Competitive: a low price to improve the chance of winning, accepting a thin margin.",
+          "Target: a price that secures the company’s target margin for this type of project.",
+          "Safe: a price with contingency for identified risks such as steel price swings or late site handover.",
+          "Risk: a price calculated under adverse assumptions to show the company’s tolerance limit."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "For each scenario you need to see cost, tender price, margin, break-even and sensitivity – for example, how much margin remains if steel rises 10% or labour productivity drops 5%. Sensitivity analysis usually shows that a few items carry most of the risk, which tells you where to negotiate with suppliers or subcontractors before pricing."
+      },
+      {
+        "type": "h3",
+        "text": "A hypothetical example"
+      },
+      {
+        "type": "p",
+        "text": "An office building package has an expected cost of VND 58 billion. The target scenario at an 8% margin gives a tender price of about 63 billion. The competitive scenario sits at 60.5 billion, leaving a margin of around 4%. Sensitivity shows that a 10% steel price rise adds about 1.6 billion of cost – enough to wipe out most of the competitive scenario’s margin. Management might then choose the competitive price only if a steel quotation can be locked in first, or settle on a price between the two scenarios."
+      },
+      {
+        "type": "h2",
+        "text": "Step 3 – An internal bid floor and the four-eyes principle"
+      },
+      {
+        "type": "p",
+        "text": "Pressure to win can erode the price round after round. An internal bid floor is the lowest price the company will accept for a package, proposed and approved by two different people. Any proposal to submit below the floor must go through a separately approved exception with a clear reason – for example accepting a low margin to enter a new market or to keep a strategic client."
+      },
+      {
+        "type": "quote",
+        "text": "Cutting price to win is not wrong; cutting price without knowing how much margin you just gave away is."
+      },
+      {
+        "type": "h2",
+        "text": "Step 4 – Approve the price before submission"
+      },
+      {
+        "type": "p",
+        "text": "The tender price should go through approval just like a contract: the preparer proposes a scenario and price, an authorised person reviews cost, margin and risk, and decides. Every price change should be recorded as a revision with a reason. Later, the company knows exactly how the submitted price was built and who decided it. The submission itself – through the e-procurement system or on paper – is still done by people under the rules of each tender."
+      },
+      {
+        "type": "h2",
+        "text": "Step 5 – Learn from bid results"
+      },
+      {
+        "type": "p",
+        "text": "Bid results are valuable data that is often ignored. After every tender, record whether you won or lost, the published winning price and the gap between your price and the winner’s. Over time the company can answer questions such as:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "What is our win rate by quarter, project type and investor?",
+          "When we lose, how far above the winning price are we on average?",
+          "With which investors do we have an edge, and with which do we have almost no chance?",
+          "Which competitors appear most often in the same type of package?"
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Competitor information should rely only on public results and data the company lawfully holds. This analysis will not predict exactly who wins, but it helps calibrate pricing scenarios and decide where to focus bidding effort."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports tender pricing"
+      },
+      {
+        "type": "p",
+        "text": "In ConBase Construction ERP, a tender package links to the tender estimate in the Estimation module. The pricing scenario screen supports competitive, target, safe and risk scenarios, showing cost, tender price, margin, break-even, sensitivity and commercial discount. The system does not simulate win probability. The internal bid floor is approved under the four-eyes principle and blocks price submissions below it unless an exception is approved; each price submission goes through the existing approval workflow, and the system never submits bids externally."
+      },
+      {
+        "type": "p",
+        "text": "Once results are known, users record the outcome and competitor information from public sources; the bid results screen summarises win rate, won value, the average gap to the winning price on lost bids and results per investor. You can contact the ConBase team for advice on applying this process to your bidding department."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How is a tender price different from the cost estimate?",
+        "a": "The estimate reflects cost determined by a chosen method and basis, while the tender price is the figure the contractor decides to submit after weighing internal cost, desired margin and competitive strategy."
+      },
+      {
+        "q": "What is an internal bid floor?",
+        "a": "It is the lowest price the company will accept for a package, approved in advance; any proposal to submit below it needs a separately approved exception."
+      },
+      {
+        "q": "How do I know a discounted tender price is still profitable?",
+        "a": "You need a reliable internal cost and, for each pricing scenario, the margin, break-even point and sensitivity to key risks such as material prices and labour productivity."
+      },
+      {
+        "q": "Is it worth analysing tenders we lost?",
+        "a": "Yes. Recording the published winning price and your gap to it helps calibrate pricing strategy and choose better-suited tenders next time."
+      }
+    ]
+  }
+}

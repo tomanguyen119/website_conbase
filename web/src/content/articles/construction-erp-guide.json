@@ -1,0 +1,220 @@
+{
+  "key": "construction-erp-guide",
+  "published": "2026-12-18",
+  "cover": "dashboard",
+  "modules": [
+    "project",
+    "cost",
+    "estimation"
+  ],
+  "related": [
+    "cost-control-wbs-cbs",
+    "estimating-library"
+  ],
+  "vi": {
+    "slug": "erp-xay-dung-la-gi",
+    "title": "ERP xây dựng là gì? Doanh nghiệp xây dựng cần gì ở một hệ thống ERP",
+    "description": "ERP ngành xây dựng khác ERP thông thường ở chỗ lấy dự án làm trung tâm. Bài viết giải thích các thành phần cốt lõi và tiêu chí lựa chọn hệ thống ERP cho doanh nghiệp xây dựng.",
+    "category": "Quản trị doanh nghiệp xây dựng",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 7,
+    "body": [
+      {
+        "type": "p",
+        "text": "Phần lớn hệ thống ERP được thiết kế cho doanh nghiệp sản xuất hoặc thương mại: dòng chảy chính là đơn hàng, kho và kế toán. Doanh nghiệp xây dựng vận hành khác. Mỗi công trình là một “doanh nghiệp tạm thời” có ngân sách, hợp đồng, nhân lực, vật tư và dòng tiền riêng, kéo dài nhiều tháng hoặc nhiều năm. Vì vậy, một ERP xây dựng phải lấy dự án làm trung tâm dữ liệu."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao bảng tính không còn đủ"
+      },
+      {
+        "type": "p",
+        "text": "Excel linh hoạt, nhưng khi doanh nghiệp có nhiều công trình chạy song song, dữ liệu bắt đầu phân tán: dự toán ở một file, hợp đồng ở một thư mục, đơn hàng ở phần mềm mua hàng, chi phí ở phần mềm kế toán. Mỗi lần ban giám đốc hỏi “công trình này đang lãi hay lỗ?”, nhiều bộ phận phải đối chiếu thủ công và con số thường đến muộn."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Dữ liệu nhập lại nhiều lần giữa các bộ phận",
+          "Không có một phiên bản “đúng” của dự toán, ngân sách",
+          "Chi phí chỉ được biết khi có hóa đơn – quá muộn để điều chỉnh",
+          "Khó truy vết ai đã thay đổi gì, khi nào"
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Các thành phần cốt lõi của một ERP xây dựng"
+      },
+      {
+        "type": "h3",
+        "text": "1. Kinh doanh & đấu thầu"
+      },
+      {
+        "type": "p",
+        "text": "Quản lý cơ hội, gói thầu, quyết định Bid / No-Bid và giá dự thầu. Dữ liệu này là đầu vào của hợp đồng và dự toán khi trúng thầu."
+      },
+      {
+        "type": "h3",
+        "text": "2. Dự toán"
+      },
+      {
+        "type": "p",
+        "text": "Thư viện định mức, đơn giá, phân tích đơn giá và tổng hợp kinh phí. Điều quan trọng không chỉ là “tính đúng” mà là dự toán đã duyệt phải trở thành ngân sách và cơ sở cho mua hàng, giao thầu phụ."
+      },
+      {
+        "type": "h3",
+        "text": "3. Dự án, thi công"
+      },
+      {
+        "type": "p",
+        "text": "Cấu trúc công việc (WBS), tiến độ, nhật ký công trường, chất lượng, an toàn, nghiệm thu. Đây là nơi phát sinh dữ liệu khối lượng thực hiện."
+      },
+      {
+        "type": "h3",
+        "text": "4. Mua hàng, vật tư, hợp đồng"
+      },
+      {
+        "type": "p",
+        "text": "Từ phiếu yêu cầu đến báo giá, đơn hàng, giao nhận, kho, hợp đồng thầu phụ và nhà cung cấp. Mỗi chứng từ phát sinh chi phí cam kết hoặc chi phí thực tế cho dự án."
+      },
+      {
+        "type": "h3",
+        "text": "5. Chi phí, tài chính, báo cáo"
+      },
+      {
+        "type": "p",
+        "text": "Sổ chi phí dự án theo WBS và mã chi phí, công nợ, kế hoạch chi, dòng tiền và báo cáo quản trị. Đây là nơi các con số hội tụ để ra quyết định."
+      },
+      {
+        "type": "h2",
+        "text": "Tiêu chí lựa chọn ERP cho doanh nghiệp xây dựng"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Một cơ sở dữ liệu duy nhất, dự án là trung tâm: chứng từ ở phân hệ này là đầu vào của phân hệ kia.",
+          "Ghi nhận chi phí theo giai đoạn: cam kết (đơn hàng, hợp đồng), thực tế (xuất kho, nghiệm thu, hóa đơn), đã chi.",
+          "Kiểm soát bốn mắt: người lập không tự duyệt tiến độ, lệnh chi, phiên bản dự toán.",
+          "Phân quyền theo dự án: chỉ huy trưởng chỉ thấy công trình của mình, giá vốn không lộ ra ngoài.",
+          "Báo cáo có nhãn: phân biệt rõ số thực tế, kế hoạch và dự báo.",
+          "Khả năng mở rộng: triển khai từng phân hệ mà không phải chuyển đổi dữ liệu."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Bắt đầu từ đâu?"
+      },
+      {
+        "type": "p",
+        "text": "Không cần triển khai tất cả cùng lúc. Nhiều doanh nghiệp bắt đầu từ nơi đau nhất – thường là dự toán và kiểm soát chi phí – rồi mở rộng sang mua hàng, kho và tài chính. Điều quan trọng là chọn một nền tảng có mô hình dữ liệu thống nhất ngay từ đầu, để mỗi bước mở rộng không tạo ra một “hòn đảo dữ liệu” mới."
+      },
+      {
+        "type": "quote",
+        "text": "Một ERP xây dựng tốt không chỉ ghi lại những gì đã xảy ra, mà giúp doanh nghiệp thấy trước điều sắp xảy ra với chi phí và dòng tiền của từng công trình."
+      }
+    ],
+    "faq": []
+  },
+  "en": {
+    "slug": "what-is-construction-erp",
+    "title": "What is construction ERP? What a construction company needs from an ERP system",
+    "description": "Construction ERP differs from generic ERP because the project is the centre of the data. This article explains the core building blocks and the criteria for choosing an ERP for a construction business.",
+    "category": "Construction business management",
+    "author": "ConBase team",
+    "readingMinutes": 7,
+    "body": [
+      {
+        "type": "p",
+        "text": "Most ERP systems are designed for manufacturing or trading companies, where the main flow is orders, inventory and accounting. Construction companies work differently. Every project is a “temporary company” with its own budget, contracts, workforce, materials and cash flow, running for months or years. A construction ERP therefore has to put the project at the centre of its data."
+      },
+      {
+        "type": "h2",
+        "text": "Why spreadsheets stop being enough"
+      },
+      {
+        "type": "p",
+        "text": "Spreadsheets are flexible, but once several projects run in parallel the data scatters: the estimate lives in one file, contracts in a folder, orders in a purchasing tool, costs in the accounting software. Every time management asks “is this project making or losing money?”, several departments reconcile by hand and the answer arrives late."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "The same data is re-entered by several departments",
+          "There is no single “true” version of the estimate or budget",
+          "Costs are only known when invoices arrive – too late to react",
+          "It is hard to trace who changed what, and when"
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "The core building blocks of a construction ERP"
+      },
+      {
+        "type": "h3",
+        "text": "1. Business development and bidding"
+      },
+      {
+        "type": "p",
+        "text": "Opportunities, tender packages, Bid / No-Bid decisions and bid prices. This data becomes the input for the contract and the estimate once the tender is won."
+      },
+      {
+        "type": "h3",
+        "text": "2. Estimating"
+      },
+      {
+        "type": "p",
+        "text": "Norm libraries, unit prices, unit-rate analysis and cost summaries. What matters is not only calculating correctly, but that the approved estimate becomes the budget and the basis for purchasing and subcontracting."
+      },
+      {
+        "type": "h3",
+        "text": "3. Projects and site execution"
+      },
+      {
+        "type": "p",
+        "text": "Work breakdown structure (WBS), schedule, site diary, quality, safety and acceptance. This is where executed quantities originate."
+      },
+      {
+        "type": "h3",
+        "text": "4. Procurement, materials and contracts"
+      },
+      {
+        "type": "p",
+        "text": "From purchase requests to quotations, orders, deliveries, warehouses, subcontracts and suppliers. Each document creates committed or actual cost for the project."
+      },
+      {
+        "type": "h3",
+        "text": "5. Cost, finance and reporting"
+      },
+      {
+        "type": "p",
+        "text": "The project cost ledger by WBS and cost code, payables, payment plans, cash flow and management reports. This is where the numbers converge for decisions."
+      },
+      {
+        "type": "h2",
+        "text": "Criteria for choosing a construction ERP"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "One database with the project at the centre: documents in one module feed the next.",
+          "Costs recorded by stage: committed (orders, contracts), actual (issues, acceptance, invoices), paid.",
+          "Four-eyes control: whoever prepares progress, payments or estimate versions cannot approve them.",
+          "Project-level permissions: a site manager sees only their projects, and cost prices stay internal.",
+          "Labelled reports: actual, planned and forecast figures are clearly distinguished.",
+          "Room to grow: modules can be rolled out one at a time without migrating data."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Where to start?"
+      },
+      {
+        "type": "p",
+        "text": "There is no need to roll out everything at once. Many companies start where it hurts most – usually estimating and cost control – and then extend to procurement, warehouses and finance. What matters is choosing a platform with a unified data model from day one, so that each step does not create another “data island”."
+      },
+      {
+        "type": "quote",
+        "text": "A good construction ERP does not just record what happened – it helps the business see what is about to happen to the cost and cash flow of every project."
+      }
+    ],
+    "faq": []
+  }
+}

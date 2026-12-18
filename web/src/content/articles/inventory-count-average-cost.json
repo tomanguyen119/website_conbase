@@ -1,0 +1,344 @@
+{
+  "key": "inventory-count-average-cost",
+  "published": "2026-12-18",
+  "cover": "stockCount",
+  "modules": [
+    "materials",
+    "cost"
+  ],
+  "related": [
+    "site-warehouse-management",
+    "project-cost-ledger",
+    "material-coding"
+  ],
+  "vi": {
+    "slug": "kiem-ke-vat-tu-gia-binh-quan",
+    "title": "Kiểm kê vật tư và giá bình quân: hướng dẫn cho nhà thầu",
+    "description": "Kiểm kê vật tư tại kho tổng và kho công trường: quy trình 5 bước, cách tính giá bình quân di động qua ví dụ và cách xử lý chênh lệch minh bạch.",
+    "category": "Quản lý mua hàng",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "Kiểm kê vật tư là thời điểm doanh nghiệp xây dựng đối diện với sự thật: số liệu trên sổ sách có khớp với những gì đang nằm trong kho công trình hay không. Đi kèm với kiểm kê là câu hỏi về giá trị – một tấn thép tồn kho đang được tính theo giá nào, và chênh lệch phát hiện khi kiểm kê sẽ ảnh hưởng đến chi phí công trình bao nhiêu."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này hướng dẫn cách tổ chức kiểm kê vật tư tại kho tổng và kho công trường, cách hiểu phương pháp giá bình quân trong bối cảnh xây dựng, và cách xử lý chênh lệch sao cho minh bạch, có dấu vết và không làm sai lệch chi phí dự án."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao kiểm kê vật tư quan trọng với nhà thầu"
+      },
+      {
+        "type": "p",
+        "text": "Khác với doanh nghiệp thương mại, vật tư xây dựng thường cồng kềnh, dễ hao hụt tự nhiên (cát, đá, xi măng), dễ bị lấy nhầm giữa các mũi thi công và đôi khi được tạm mượn qua lại giữa các công trình mà không có chứng từ. Nếu không kiểm kê định kỳ, những sai lệch nhỏ cộng dồn lại thành khoản chênh lệch lớn khi quyết toán."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Kiểm kê giúp phát hiện sớm thất thoát, xuất sai hạng mục hoặc nhập thiếu.",
+          "Số tồn chính xác là cơ sở để lập đề nghị mua hợp lý, tránh mua thừa.",
+          "Giá trị tồn kho đúng giúp báo cáo chi phí và lãi lỗ công trình đáng tin cậy hơn.",
+          "Khi đóng kho công trình, biên bản kiểm kê là căn cứ hoàn trả hoặc chuyển vật tư thừa."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Các hình thức kiểm kê vật tư thường dùng"
+      },
+      {
+        "type": "h3",
+        "text": "Kiểm kê định kỳ"
+      },
+      {
+        "type": "p",
+        "text": "Thực hiện theo chu kỳ cố định, ví dụ cuối tháng với kho công trình và cuối quý hoặc cuối năm với kho tổng. Kiểm kê định kỳ thường gắn với kỳ khóa sổ để số liệu tồn kho cuối kỳ được xác nhận."
+      },
+      {
+        "type": "h3",
+        "text": "Kiểm kê luân phiên và đột xuất"
+      },
+      {
+        "type": "p",
+        "text": "Thay vì đếm toàn bộ kho cùng lúc, doanh nghiệp có thể chia vật tư theo nhóm và đếm luân phiên, tập trung nhiều hơn vào vật tư giá trị cao như thép, cáp điện, thiết bị lắp đặt. Kiểm kê đột xuất dùng khi nghi ngờ thất thoát hoặc khi thay thủ kho."
+      },
+      {
+        "type": "h3",
+        "text": "Kiểm kê khi đóng kho công trình"
+      },
+      {
+        "type": "p",
+        "text": "Khi công trình kết thúc, kiểm kê toàn bộ để xác định vật tư còn dùng được, vật tư hỏng, và hướng xử lý: chuyển về kho tổng, chuyển sang công trình khác hoặc trả nhà cung cấp."
+      },
+      {
+        "type": "h2",
+        "text": "Quy trình kiểm kê vật tư năm bước"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Lập kế hoạch: xác định kho, nhóm vật tư, thời điểm chốt số liệu và thành phần tổ kiểm kê (nên có người độc lập với thủ kho).",
+          "Chốt số liệu: tạm dừng nhập – xuất hoặc ghi nhận rõ các chứng từ phát sinh sau thời điểm chốt để không lẫn số.",
+          "Đếm thực tế: đếm, cân, đo theo đơn vị tính chuẩn; ghi nhận tình trạng (còn tốt, hư hỏng, kém phẩm chất).",
+          "Đối chiếu: so sánh số đếm với số tồn sổ sách, xác định chênh lệch thừa hoặc thiếu theo từng vật tư.",
+          "Xử lý: tìm nguyên nhân, lập chứng từ điều chỉnh có lý do, trình duyệt; không sửa trực tiếp số tồn."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Một lỗi phổ biến là thủ kho tự kiểm kê kho của mình rồi tự điều chỉnh. Nguyên tắc tách bạch người đếm, người đối chiếu và người phê duyệt điều chỉnh giúp kết quả kiểm kê có giá trị kiểm soát thực sự."
+      },
+      {
+        "type": "h2",
+        "text": "Giá bình quân: tính giá trị vật tư tồn kho và xuất dùng"
+      },
+      {
+        "type": "p",
+        "text": "Cùng một loại thép có thể được mua nhiều lần với giá khác nhau. Khi xuất kho cho công trình, doanh nghiệp phải chọn một phương pháp tính giá xuất. Các phương pháp phổ biến gồm bình quân gia quyền cuối kỳ, bình quân di động (tính lại sau mỗi lần nhập) và nhập trước – xuất trước. Việc chọn phương pháp nào thuộc chính sách kế toán của doanh nghiệp, cần áp dụng nhất quán và nên được kế toán trưởng xác nhận theo quy định hiện hành."
+      },
+      {
+        "type": "p",
+        "text": "Với quản trị chi phí công trình, bình quân di động có ưu điểm là giá xuất được biết ngay tại thời điểm xuất, nên chi phí vật tư của hạng mục được cập nhật liên tục thay vì phải chờ cuối kỳ."
+      },
+      {
+        "type": "h3",
+        "text": "Ví dụ giả định về giá bình quân di động"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Tồn đầu: 10 tấn thép, đơn giá 15.000.000 đồng/tấn, giá trị 150 triệu đồng.",
+          "Nhập 20 tấn, đơn giá 16.200.000 đồng/tấn, giá trị 324 triệu đồng. Giá bình quân mới = 474 triệu / 30 tấn = 15.800.000 đồng/tấn.",
+          "Xuất 12 tấn cho hạng mục móng: chi phí ghi nhận = 12 × 15,8 triệu = 189,6 triệu đồng. Tồn còn 18 tấn, giá trị 284,4 triệu.",
+          "Nhập tiếp 10 tấn, đơn giá 16.500.000 đồng/tấn: tổng giá trị 449,4 triệu / 28 tấn = 16.050.000 đồng/tấn."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Kiểm kê cuối tháng đếm được 27,4 tấn so với 28 tấn trên sổ, tức thiếu 0,6 tấn. Giá trị chênh lệch theo giá bình quân hiện hành khoảng 9,63 triệu đồng. Khoản này không nên được “giấu” vào hạng mục đang thi công; cần xác định nguyên nhân (hao hụt cắt nối, xuất thiếu chứng từ, thất thoát) rồi mới quyết định ghi nhận vào đâu."
+      },
+      {
+        "type": "h3",
+        "text": "Tính giá theo kho hay theo toàn công ty?"
+      },
+      {
+        "type": "p",
+        "text": "Trong xây dựng, giá vật tư thường khác nhau giữa các khu vực do chi phí vận chuyển. Tính giá bình quân riêng theo từng kho (và theo lô nếu cần) phản ánh sát hơn chi phí thực tế của từng công trình so với một giá bình quân chung toàn công ty. Khi chuyển kho, giá trị đi theo giá của kho xuất để không làm méo giá ở kho nhận."
+      },
+      {
+        "type": "h2",
+        "text": "Xử lý chênh lệch kiểm kê"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Thiếu trong định mức hao hụt cho phép: điều chỉnh và ghi nhận vào chi phí, có phê duyệt.",
+          "Thiếu vượt định mức: lập biên bản, xác định trách nhiệm cá nhân hoặc đơn vị trước khi điều chỉnh.",
+          "Thừa: kiểm tra chứng từ nhập bị bỏ sót, hàng trả lại chưa ghi nhận hoặc nhầm mã vật tư.",
+          "Sai mã: xử lý bằng cặp điều chỉnh giảm mã sai, tăng mã đúng thay vì sửa chứng từ gốc."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "Kiểm kê không nhằm làm cho sổ khớp với kho, mà để hiểu vì sao chúng không khớp."
+      },
+      {
+        "type": "h2",
+        "text": "ERP xây dựng hỗ trợ kiểm kê và tính giá như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP có chức năng kiểm kê vật tư theo kho, cùng các chứng từ điều chỉnh để xử lý chênh lệch thay vì sửa trực tiếp số tồn; chứng từ được ghi sổ hoặc hủy và lưu nhật ký thay đổi. Hệ thống tính giá bình quân di động theo kho, vật tư và lô, cung cấp báo cáo tồn kho, nhập – xuất – tồn, thẻ kho và đối chiếu tồn kho. Vật tư xuất cho dự án và hạng mục WBS được ghi nhận vào sổ chi phí dự án, nên giá trị chênh lệch và tiêu hao có thể được theo dõi theo công trình. Phương pháp tính giá và cách hạch toán chênh lệch vẫn cần kế toán trưởng của doanh nghiệp xem xét theo chính sách kế toán áp dụng."
+      },
+      {
+        "type": "p",
+        "text": "Doanh nghiệp có thể đăng ký buổi tư vấn để xem quy trình kiểm kê và tính giá này trên dữ liệu mẫu trước khi quyết định cách triển khai."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Bao lâu nên kiểm kê vật tư công trình một lần?",
+        "a": "Thông thường kho công trình nên kiểm kê hàng tháng và kho tổng theo quý hoặc năm, kết hợp kiểm kê luân phiên với vật tư giá trị cao. Tần suất cụ thể tùy quy mô và mức rủi ro của từng kho."
+      },
+      {
+        "q": "Giá bình quân di động là gì?",
+        "a": "Là phương pháp tính lại đơn giá bình quân của vật tư sau mỗi lần nhập kho, lấy tổng giá trị tồn chia cho tổng số lượng tồn. Giá này được dùng làm giá xuất cho các lần xuất tiếp theo."
+      },
+      {
+        "q": "Chênh lệch kiểm kê được xử lý thế nào?",
+        "a": "Cần lập biên bản, xác định nguyên nhân, rồi điều chỉnh bằng chứng từ có lý do và người phê duyệt. Không nên sửa trực tiếp số tồn trên sổ."
+      },
+      {
+        "q": "Doanh nghiệp xây dựng nên chọn phương pháp tính giá xuất kho nào?",
+        "a": "Đây là quyết định thuộc chính sách kế toán, cần áp dụng nhất quán và nên được kế toán trưởng xác nhận theo quy định hiện hành. Bình quân di động thường thuận tiện cho quản trị chi phí công trình vì giá xuất được biết ngay."
+      }
+    ]
+  },
+  "en": {
+    "slug": "inventory-count-and-average-cost",
+    "title": "Inventory counts and average cost: a guide for contractors",
+    "description": "Inventory counts for contractors: a five-step process for central and site stores, moving average cost with a worked example, and fair handling of differences.",
+    "category": "Procurement",
+    "author": "ConBase team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "An inventory count is the moment a construction company faces the truth: do the books match what is actually sitting in the site warehouse? Hand in hand with the count comes a valuation question – at what price is a tonne of rebar in stock being carried, and how much will any count difference change project cost?"
+      },
+      {
+        "type": "p",
+        "text": "This article explains how to organise material counts in central and site warehouses, how average costing works in a construction context, and how to treat count differences transparently, with an audit trail and without distorting project cost."
+      },
+      {
+        "type": "h2",
+        "text": "Why material counts matter for contractors"
+      },
+      {
+        "type": "p",
+        "text": "Unlike trading businesses, construction materials are bulky, prone to natural wastage (sand, aggregate, cement), easily taken by the wrong work front and sometimes lent between projects without paperwork. Without regular counts, small differences add up to a large gap at final account."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Counts reveal losses, mis-allocated issues or short deliveries early.",
+          "Accurate balances are the basis for sensible purchase requests and avoid overbuying.",
+          "Correct inventory value makes project cost and profit reports more reliable.",
+          "When a site store closes, the count record is the basis for returning or transferring surplus."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Common types of stock count"
+      },
+      {
+        "type": "h3",
+        "text": "Periodic counts"
+      },
+      {
+        "type": "p",
+        "text": "Done on a fixed cycle – for example monthly for site stores and quarterly or yearly for the central warehouse. Periodic counts are usually tied to period close so that closing balances are confirmed."
+      },
+      {
+        "type": "h3",
+        "text": "Cycle counts and spot checks"
+      },
+      {
+        "type": "p",
+        "text": "Instead of counting everything at once, materials can be grouped and counted in rotation, with more attention on high-value items such as rebar, power cable and installed equipment. Spot checks are used when loss is suspected or when a storekeeper changes."
+      },
+      {
+        "type": "h3",
+        "text": "Counts at site warehouse close-out"
+      },
+      {
+        "type": "p",
+        "text": "When a project ends, a full count determines what is still usable, what is damaged and what to do with it: transfer back to the central store, to another project, or return to the supplier."
+      },
+      {
+        "type": "h2",
+        "text": "A five-step counting process"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Plan: define the warehouse, material groups, cut-off time and count team (ideally including someone independent of the storekeeper).",
+          "Cut off: pause receipts and issues, or clearly record documents posted after cut-off so figures do not mix.",
+          "Count: count, weigh or measure in standard units; record condition (good, damaged, substandard).",
+          "Compare: match counted quantities with book balances and identify surpluses or shortages per item.",
+          "Resolve: find causes, raise adjustment documents with reasons and route them for approval; never edit balances directly."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "A common mistake is letting the storekeeper count their own store and adjust it themselves. Separating the counter, the reconciler and the approver gives the count real control value."
+      },
+      {
+        "type": "h2",
+        "text": "Average cost: valuing stock and issues"
+      },
+      {
+        "type": "p",
+        "text": "The same rebar grade may be bought several times at different prices. When it is issued to a project, the company needs a costing method. Common methods include periodic weighted average, moving average (recalculated after every receipt) and first-in, first-out. The choice belongs to the company’s accounting policy, must be applied consistently and should be confirmed by the chief accountant against current regulations."
+      },
+      {
+        "type": "p",
+        "text": "For project cost management, moving average has the advantage that the issue price is known at the moment of issue, so work package material cost updates continuously instead of waiting for period end."
+      },
+      {
+        "type": "h3",
+        "text": "A hypothetical moving average example"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Opening stock: 10 tonnes of rebar at VND 15,000,000/t, value VND 150 million.",
+          "Receipt of 20 tonnes at VND 16,200,000/t, value VND 324 million. New average = 474 million / 30 t = VND 15,800,000/t.",
+          "Issue of 12 tonnes to footings: cost recorded = 12 × 15.8 million = VND 189.6 million. Remaining 18 t, value VND 284.4 million.",
+          "Receipt of 10 more tonnes at VND 16,500,000/t: total 449.4 million / 28 t = VND 16,050,000/t."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "The month-end count finds 27.4 tonnes against 28 on the books – a 0.6 t shortage worth roughly VND 9.63 million at the current average. This should not be quietly buried in the work package under way; find the cause first (cutting waste, undocumented issues, loss) and then decide where to book it."
+      },
+      {
+        "type": "h3",
+        "text": "Average per warehouse or company-wide?"
+      },
+      {
+        "type": "p",
+        "text": "In construction, material prices often differ by region because of transport cost. An average calculated per warehouse (and per lot where needed) reflects each project’s real cost better than a single company-wide average. On transfers, value moves at the sending warehouse’s cost so the receiving store’s price is not distorted."
+      },
+      {
+        "type": "h2",
+        "text": "Handling count differences"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Shortage within allowed wastage: adjust and expense it, with approval.",
+          "Shortage beyond allowance: record it and establish accountability before adjusting.",
+          "Surplus: look for missed receipts, unrecorded returns or wrong material codes.",
+          "Wrong code: correct with a pair of adjustments (decrease the wrong code, increase the right one) rather than editing the original document."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "A count is not about making the books match the store; it is about understanding why they did not."
+      },
+      {
+        "type": "h2",
+        "text": "How a construction ERP supports counts and costing"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP includes stock counts per warehouse and adjustment documents for resolving differences instead of editing balances directly; documents are posted or cancelled and changes are logged. The system calculates moving average cost per warehouse, material and lot, and provides inventory balances, movement summaries, stock cards and inventory reconciliation. Materials issued to a project and WBS item are posted to the project cost ledger, so differences and consumption can be followed by project. The costing method and how differences are booked should still be reviewed by your chief accountant under your accounting policy."
+      },
+      {
+        "type": "p",
+        "text": "You can request a consultation to see this counting and costing flow on sample data before deciding how to roll it out."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How often should site materials be counted?",
+        "a": "Site stores are typically counted monthly and the central warehouse quarterly or yearly, combined with cycle counts for high-value items. The right frequency depends on the size and risk of each store."
+      },
+      {
+        "q": "What is moving average cost?",
+        "a": "It is a method that recalculates a material’s average unit cost after every receipt by dividing total stock value by total stock quantity. That price is then used for subsequent issues."
+      },
+      {
+        "q": "How should stock count differences be handled?",
+        "a": "Record them, find the cause, then adjust through a document with a reason and an approver. Book balances should not be edited directly."
+      },
+      {
+        "q": "Which inventory costing method should a contractor use?",
+        "a": "That is an accounting policy decision, applied consistently and confirmed by the chief accountant under current regulations. Moving average is often convenient for project cost management because the issue price is known immediately."
+      }
+    ]
+  }
+}

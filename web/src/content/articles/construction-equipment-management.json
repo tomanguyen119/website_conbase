@@ -1,0 +1,286 @@
+{
+  "key": "construction-equipment-management",
+  "published": "2026-12-18",
+  "cover": "equipment",
+  "modules": [
+    "construction",
+    "cost"
+  ],
+  "related": [
+    "project-cost-ledger",
+    "cost-code-structure",
+    "digital-site-diary"
+  ],
+  "vi": {
+    "slug": "quan-ly-may-thi-cong",
+    "title": "Quản lý thiết bị thi công: điều động, ca máy và chi phí máy",
+    "description": "Quản lý thiết bị thi công hiệu quả: điều động máy giữa công trường, ghi nhật ký ca máy, bảo dưỡng định kỳ và tính đúng chi phí máy vào từng công trình, hạng mục.",
+    "category": "Quản lý thi công",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "Quản lý thiết bị thi công là bài toán mà doanh nghiệp xây dựng nào sở hữu hoặc thuê máy cũng phải giải: máy đang ở công trường nào, chạy bao nhiêu ca, khi nào đến hạn bảo dưỡng, và chi phí máy của mỗi công trình thực sự là bao nhiêu. Khi thông tin này nằm rải rác trong sổ tay của đội xe máy, bảng tính của phòng vật tư và chứng từ của kế toán, doanh nghiệp vừa khó tối ưu sử dụng máy, vừa không biết lãi lỗ thật của từng dự án. Bài viết này trình bày cách tổ chức quản lý máy thi công từ điều động, nhật ký ca máy, bảo dưỡng đến tập hợp chi phí."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao chi phí máy thường bị tính sai"
+      },
+      {
+        "type": "p",
+        "text": "Trong dự toán, chi phí máy thi công được tính từ định mức hao phí ca máy và giá ca máy. Nhưng trong thực tế, chi phí máy của một công trình thường bị sai lệch vì những lý do sau:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Máy của công ty điều động qua lại giữa nhiều công trường nhưng không ghi nhận thời gian ở từng nơi.",
+          "Nhiên liệu được cấp theo phiếu chung, không gắn với máy và công trình cụ thể.",
+          "Khấu hao chỉ được tính ở cấp công ty, không phân bổ về dự án sử dụng máy.",
+          "Chi phí sửa chữa lớn được ghi một lần vào công trình đang dùng máy, dù hư hỏng tích lũy từ nhiều dự án trước.",
+          "Máy thuê ngoài được thanh toán theo hóa đơn mà không đối chiếu với số ca thực tế hoạt động."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Hậu quả là có công trình gánh chi phí máy quá lớn, có công trình dường như “dùng máy miễn phí”. Báo cáo lãi lỗ theo công trình vì thế không đáng tin, và quyết định mua hay thuê máy cũng thiếu cơ sở."
+      },
+      {
+        "type": "h2",
+        "text": "Lập danh mục và hồ sơ thiết bị"
+      },
+      {
+        "type": "p",
+        "text": "Bước đầu tiên là có một danh mục thiết bị thống nhất. Mỗi máy nên có mã riêng, chủng loại, công suất, năm sản xuất, nguyên giá, phương pháp khấu hao, tình trạng và vị trí hiện tại. Với máy thuê, cần gắn với hợp đồng thuê, đơn giá thuê và điều kiện tính ca (ca tối thiểu, ca chờ, chi phí vận chuyển, người vận hành)."
+      },
+      {
+        "type": "p",
+        "text": "Thiết bị là tài sản, nên được quản lý riêng chứ không lẫn vào vật tư trong kho. Việc nhập – xuất kho vật tư và việc điều động thiết bị có logic khác nhau: vật tư tiêu hao, còn thiết bị được giao, sử dụng và thu hồi."
+      },
+      {
+        "type": "h2",
+        "text": "Điều động máy và nhật ký ca máy"
+      },
+      {
+        "type": "p",
+        "text": "Mỗi lần máy được giao cho công trường, cần một phiếu điều động ghi rõ ngày giao, công trình nhận, người chịu trách nhiệm; khi trả về hoặc chuyển sang công trường khác cũng phải ghi nhận tương tự. Trong thời gian ở công trường, nhật ký máy hằng ngày nên có:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Số giờ hoặc số ca hoạt động, số giờ chờ việc, giờ hỏng.",
+          "Công việc và hạng mục máy phục vụ, để sau này phân bổ chi phí đúng hạng mục.",
+          "Nhiên liệu tiêu thụ, số đọc đồng hồ giờ máy hoặc công-tơ-mét.",
+          "Người vận hành và tình trạng máy cuối ca.",
+          "Sự cố, hư hỏng cần báo cáo."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Nhật ký ca máy nên được đối chiếu với nhật ký công trường cùng ngày. Nếu nhật ký công trường ghi đào đất hố móng nhưng nhật ký máy không có ca máy đào nào, một trong hai đang thiếu thông tin."
+      },
+      {
+        "type": "h2",
+        "text": "Bảo dưỡng: chi phí nhỏ để tránh chi phí lớn"
+      },
+      {
+        "type": "p",
+        "text": "Kế hoạch bảo dưỡng định kỳ theo giờ máy hoặc theo thời gian giúp giảm hỏng hóc đột xuất – loại sự cố vừa tốn tiền sửa, vừa làm dừng cả dây chuyền thi công. Hồ sơ bảo dưỡng của từng máy (ngày, nội dung, chi phí, đơn vị thực hiện) cũng là dữ liệu quan trọng khi quyết định sửa tiếp hay thanh lý."
+      },
+      {
+        "type": "h3",
+        "text": "Khi nào nên thanh lý hoặc thay thế"
+      },
+      {
+        "type": "p",
+        "text": "Nếu chi phí sửa chữa trong năm của một máy tiến gần đến chi phí thuê ngoài tương đương, hoặc tỷ lệ giờ hỏng ngày càng cao, đó là lúc cân nhắc thanh lý. Quyết định này chỉ có cơ sở khi chi phí và thời gian hoạt động của từng máy được ghi nhận liên tục."
+      },
+      {
+        "type": "h2",
+        "text": "Tập hợp chi phí máy vào công trình"
+      },
+      {
+        "type": "p",
+        "text": "Chi phí máy của một công trình thường gồm: khấu hao hoặc tiền thuê, nhiên liệu, lương thợ vận hành, sửa chữa – bảo dưỡng, vận chuyển máy đến và đi. Mỗi khoản nên được gắn với mã chi phí máy trong hệ thống CBS và, khi có thể, với hạng mục trong WBS."
+      },
+      {
+        "type": "p",
+        "text": "Ví dụ giả định: một máy đào thuộc sở hữu công ty có khấu hao theo đường thẳng tương đương 25 triệu đồng/tháng. Trong tháng, máy làm 18 ngày ở công trình A và 8 ngày ở công trình B, nghỉ 4 ngày bảo dưỡng tại bãi. Nếu phân bổ theo số ngày ở công trường, công trình A chịu khoảng 17,3 triệu đồng và công trình B khoảng 7,7 triệu đồng khấu hao; nhiên liệu và sửa chữa phát sinh tại công trường nào thì ghi trực tiếp cho công trường đó. Với máy thuê, chi phí là tiền thuê theo hợp đồng – cần đối chiếu số ca tính tiền với nhật ký máy trước khi chấp nhận hóa đơn."
+      },
+      {
+        "type": "quote",
+        "text": "Biết máy đang ở đâu và chạy bao nhiêu ca là điều kiện để biết chi phí máy thật của mỗi công trình."
+      },
+      {
+        "type": "p",
+        "text": "Phương pháp khấu hao và cách hạch toán chi phí máy trong sổ sách kế toán cần tuân theo chế độ kế toán hiện hành; phần phân bổ quản trị theo công trình nên được thống nhất với kế toán trưởng để hai bên dùng cùng một số liệu."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ quản lý thiết bị thi công"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP có phân hệ thiết bị cho phép điều động máy đến công trình, thu hồi, chuyển giữa công trình, ghi nhật ký sử dụng, ghi nhận bảo dưỡng và các khoản chi phí theo máy, cũng như thanh lý và kiểm kê tài sản. Khấu hao hiện hỗ trợ phương pháp đường thẳng. Máy thuê ngoài được quản lý qua loại hợp đồng thuê thiết bị. Thiết bị được quản lý tách biệt với chứng từ kho vật tư."
+      },
+      {
+        "type": "p",
+        "text": "Cần lưu ý: đơn giá ngày của máy hiện chưa được tự động ghi thành chi phí dự án, vì vậy chi phí máy đưa vào công trình được ghi nhận qua chứng từ chi phí và có thể phân bổ theo WBS và mã chi phí CBS, theo từng chứng từ hoặc từng dòng. Nếu doanh nghiệp muốn trao đổi cách áp dụng cho đội máy của mình, có thể đăng ký demo hoặc tư vấn với đội ngũ ConBase."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Chi phí máy thi công của công trình gồm những khoản nào?",
+        "a": "Thường gồm khấu hao hoặc tiền thuê máy, nhiên liệu, lương thợ vận hành, sửa chữa – bảo dưỡng và chi phí vận chuyển máy. Mỗi khoản nên gắn với mã chi phí máy và hạng mục sử dụng."
+      },
+      {
+        "q": "Nhật ký ca máy cần ghi những gì?",
+        "a": "Số giờ hoặc ca hoạt động, giờ chờ và giờ hỏng, công việc phục vụ, nhiên liệu tiêu thụ, người vận hành và tình trạng máy. Nên đối chiếu với nhật ký công trường cùng ngày."
+      },
+      {
+        "q": "Nên mua hay thuê máy thi công?",
+        "a": "Phụ thuộc mức độ sử dụng thực tế. Khi có dữ liệu số ca hoạt động và chi phí sở hữu của từng máy, doanh nghiệp có thể so sánh với chi phí thuê ngoài tương đương để quyết định."
+      },
+      {
+        "q": "Phân bổ khấu hao máy cho nhiều công trình thế nào?",
+        "a": "Cách phổ biến là phân bổ theo số ngày hoặc số ca máy ở từng công trình trong kỳ. Phương pháp cụ thể nên thống nhất với kế toán trưởng và chế độ kế toán áp dụng."
+      }
+    ]
+  },
+  "en": {
+    "slug": "construction-equipment-management",
+    "title": "Construction Equipment Management: Deployment, Usage and Plant Cost",
+    "description": "Manage construction equipment well: deploy machines across sites, log daily usage, plan maintenance and charge plant cost correctly to each project and work item.",
+    "category": "Site management",
+    "author": "ConBase team",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "Construction equipment management is a problem every contractor that owns or rents plant has to solve: which site is each machine on, how many shifts has it worked, when is maintenance due, and what does equipment really cost each project? When this information is scattered across the plant team’s notebooks, the materials team’s spreadsheets and accounting vouchers, the company can neither optimise machine use nor know the true profit of each project. This article explains how to organise equipment management from deployment and usage logs to maintenance and cost collection."
+      },
+      {
+        "type": "h2",
+        "text": "Why plant cost is often wrong"
+      },
+      {
+        "type": "p",
+        "text": "In estimates, plant cost comes from machine-shift norms and machine-shift rates. In reality, a project’s plant cost is often distorted for several reasons:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Company-owned machines move between sites but time spent at each site is not recorded.",
+          "Fuel is issued on general slips, not linked to a specific machine and project.",
+          "Depreciation is calculated only at company level and never allocated to the projects using the machine.",
+          "Major repairs are charged in full to the current project, even though wear built up on previous ones.",
+          "Rented machines are paid by invoice without checking against actual shifts worked."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "The result: some projects carry far too much plant cost, while others seem to “use machines for free”. Project profit reports become unreliable, and buy-or-rent decisions lack a basis."
+      },
+      {
+        "type": "h2",
+        "text": "Build an equipment register"
+      },
+      {
+        "type": "p",
+        "text": "The first step is a single equipment register. Each machine should have its own code, type, capacity, year of manufacture, original cost, depreciation method, condition and current location. Rented machines should be linked to the rental contract, rental rate and charging conditions (minimum shifts, standby, transport, operator)."
+      },
+      {
+        "type": "p",
+        "text": "Equipment is an asset and should be managed separately rather than mixed with materials in the warehouse. Stock receipts and issues follow different logic from equipment deployment: materials are consumed, while equipment is assigned, used and returned."
+      },
+      {
+        "type": "h2",
+        "text": "Deployment and daily machine logs"
+      },
+      {
+        "type": "p",
+        "text": "Each time a machine is assigned to a site, record the date, receiving project and responsible person; returns and transfers to another site should be recorded the same way. While on site, the daily machine log should include:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Operating hours or shifts, idle hours and breakdown hours.",
+          "The work and item the machine served, so cost can later be allocated to the right item.",
+          "Fuel consumed and hour-meter or odometer readings.",
+          "Operator and machine condition at end of shift.",
+          "Incidents and damage to report."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Machine logs should be checked against the site diary for the same day. If the diary records foundation excavation but the machine log shows no excavator shifts, one of them is missing information."
+      },
+      {
+        "type": "h2",
+        "text": "Maintenance: small costs that prevent big ones"
+      },
+      {
+        "type": "p",
+        "text": "Planned maintenance by operating hours or calendar time reduces unexpected breakdowns – the kind that cost money to repair and stop a whole work sequence. Each machine’s maintenance history (date, work done, cost, provider) is also key data when deciding whether to keep repairing or dispose."
+      },
+      {
+        "type": "h3",
+        "text": "When to dispose or replace"
+      },
+      {
+        "type": "p",
+        "text": "If a machine’s annual repair cost approaches the cost of renting an equivalent, or its breakdown hours keep rising, it is time to consider disposal. That decision only has a basis when each machine’s cost and operating time are recorded continuously."
+      },
+      {
+        "type": "h2",
+        "text": "Collecting plant cost into projects"
+      },
+      {
+        "type": "p",
+        "text": "A project’s plant cost usually includes depreciation or rental, fuel, operator wages, repairs and maintenance, and mobilisation and demobilisation. Each item should be tagged with a plant cost code in the CBS and, where possible, a WBS item."
+      },
+      {
+        "type": "p",
+        "text": "Hypothetical example: a company-owned excavator has straight-line depreciation of about VND 25 million per month. During the month it works 18 days on project A and 8 days on project B, with 4 days of maintenance at the yard. Allocating by days on site, project A bears about VND 17.3 million and project B about VND 7.7 million of depreciation; fuel and repairs incurred on a site are charged directly to that site. For rented machines, the cost is the contract rental – check the billed shifts against the machine log before accepting the invoice."
+      },
+      {
+        "type": "quote",
+        "text": "Knowing where each machine is and how many shifts it worked is the precondition for knowing the true plant cost of every project."
+      },
+      {
+        "type": "p",
+        "text": "Depreciation methods and the accounting treatment of plant cost must follow the applicable accounting regime; management allocation by project should be agreed with the chief accountant so both sides use the same figures."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports equipment management"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP has an equipment module for assigning machines to projects, returning and transferring them between projects, logging usage, recording maintenance and machine-level costs, as well as disposal and asset counts. Depreciation currently supports the straight-line method. Rented plant is managed through the equipment-rental contract type. Equipment is managed separately from warehouse stock documents."
+      },
+      {
+        "type": "p",
+        "text": "Please note: a machine’s daily rate is not yet posted automatically as project cost, so plant cost reaches a project through cost documents and can be allocated by WBS and CBS cost code, per document or per line. If you would like to discuss how this could apply to your own fleet, you can request a demo or consultation with the ConBase team."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What does a project’s plant cost include?",
+        "a": "Usually depreciation or rental, fuel, operator wages, repairs and maintenance, and transport of machines. Each item should be tagged with a plant cost code and the work item served."
+      },
+      {
+        "q": "What should a daily machine log record?",
+        "a": "Operating hours or shifts, idle and breakdown hours, work served, fuel consumed, operator and machine condition. Check it against the site diary for the same day."
+      },
+      {
+        "q": "Should a contractor buy or rent construction equipment?",
+        "a": "It depends on actual utilisation. With data on shifts worked and ownership cost per machine, a company can compare against equivalent rental cost and decide."
+      },
+      {
+        "q": "How is equipment depreciation allocated across projects?",
+        "a": "A common approach is by days or shifts on each project in the period. The exact method should be agreed with the chief accountant and the applicable accounting regime."
+      }
+    ]
+  }
+}

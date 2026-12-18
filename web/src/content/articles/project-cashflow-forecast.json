@@ -1,0 +1,332 @@
+{
+  "key": "project-cashflow-forecast",
+  "published": "2026-12-18",
+  "cover": "projectCashflow",
+  "modules": [
+    "finance",
+    "cost"
+  ],
+  "related": [
+    "weekly-payment-plan",
+    "payment-claims-receivables",
+    "project-profitability"
+  ],
+  "vi": {
+    "slug": "du-bao-dong-tien-du-an",
+    "title": "Dòng tiền dự án xây dựng: cách dự báo và tìm khoảng thiếu vốn",
+    "description": "Hướng dẫn dự báo dòng tiền dự án xây dựng: dữ liệu đầu vào, phân loại thực tế – xác nhận – dự báo, ví dụ tìm khoảng thiếu vốn và dùng kịch bản để chuẩn bị.",
+    "category": "Tài chính & dòng tiền",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Dòng tiền dự án xây dựng là nguyên nhân âm thầm khiến nhiều nhà thầu gặp khó khăn dù công trình vẫn có lãi trên giấy. Chi phí vật tư, nhân công, thầu phụ phải trả trước, trong khi tiền từ chủ đầu tư chỉ về sau khi nghiệm thu, lập hồ sơ thanh toán và qua nhiều vòng xác nhận. Khoảng trống thời gian đó, nếu không được dự báo, sẽ biến thành áp lực vay ngắn hạn, chậm trả nhà cung cấp và rủi ro gián đoạn thi công."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này trình bày cách lập dự báo dòng tiền cho từng dự án: các nguồn dữ liệu cần có, cách chuyển chi phí và doanh thu thành dòng tiền theo thời gian, cách đọc khoảng thiếu hụt vốn, và cách dùng kịch bản để chuẩn bị trước thay vì xử lý khi đã thiếu tiền."
+      },
+      {
+        "type": "h2",
+        "text": "Lợi nhuận khác dòng tiền: vì sao công trình có lãi vẫn thiếu tiền"
+      },
+      {
+        "type": "p",
+        "text": "Báo cáo lãi lỗ ghi nhận doanh thu và chi phí theo khối lượng đã thực hiện, còn dòng tiền phản ánh thời điểm tiền thực sự ra và vào. Trong xây dựng, hai thời điểm này thường lệch nhau đáng kể do:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Chủ đầu tư thanh toán theo đợt, sau nghiệm thu và xét duyệt hồ sơ thanh toán, thường kéo dài vài tuần đến vài tháng.",
+          "Một phần giá trị bị giữ lại để bảo hành hoặc bảo đảm thực hiện, chỉ được trả khi hết thời hạn hoặc khi quyết toán.",
+          "Tiền tạm ứng được thu hồi dần qua từng đợt thanh toán, làm giảm số tiền thực nhận ở các đợt sau.",
+          "Chi phí nhân công, máy và một phần vật tư phải chi ngay, trong khi điều khoản công nợ với nhà cung cấp và thầu phụ mỗi nơi một khác."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Dữ liệu đầu vào cho dự báo dòng tiền dự án"
+      },
+      {
+        "type": "h3",
+        "text": "Dòng tiền vào"
+      },
+      {
+        "type": "p",
+        "text": "Bắt đầu từ hợp đồng với chủ đầu tư: giá trị hợp đồng, tỷ lệ tạm ứng và cách thu hồi, chu kỳ thanh toán, tỷ lệ giữ lại, thời gian xét duyệt hồ sơ trên thực tế (không chỉ theo hợp đồng). Kết hợp với kế hoạch tiến độ để ước tính giá trị khối lượng sẽ được nghiệm thu mỗi tháng."
+      },
+      {
+        "type": "h3",
+        "text": "Dòng tiền ra"
+      },
+      {
+        "type": "p",
+        "text": "Lấy ngân sách đã phân bổ theo tháng, sau đó điều chỉnh theo điều khoản thanh toán của từng loại chi phí: đơn hàng vật tư đã ký có lịch giao hàng và hạn thanh toán, hợp đồng thầu phụ có đợt nghiệm thu, nhân công và chi phí chung trả theo tháng. Các khoản đã cam kết (đơn hàng, hợp đồng đã ký) nên được ưu tiên dùng làm cơ sở vì độ tin cậy cao hơn ngân sách ước tính."
+      },
+      {
+        "type": "h3",
+        "text": "Số liệu thực tế"
+      },
+      {
+        "type": "p",
+        "text": "Các khoản đã thu, đã chi lấy từ sổ quỹ, sổ ngân hàng và công nợ. Dự báo tốt luôn bắt đầu bằng số dư thực tế và chỉ dự báo phần tương lai."
+      },
+      {
+        "type": "h2",
+        "text": "Phân loại mức độ chắc chắn của từng dòng tiền"
+      },
+      {
+        "type": "p",
+        "text": "Một lỗi phổ biến là trộn mọi con số vào một bảng mà không phân biệt độ tin cậy. Nên gắn nhãn rõ ràng cho từng dòng:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Thực tế: tiền đã thu hoặc đã chi, có chứng từ.",
+          "Đã xác nhận: có căn cứ chắc chắn như hồ sơ thanh toán đã được chủ đầu tư xác nhận, hóa đơn nhà cung cấp đến hạn.",
+          "Dự báo: ước tính từ tiến độ, ngân sách và điều khoản hợp đồng.",
+          "Kịch bản: giả định “nếu – thì” để kiểm tra mức chịu đựng, không trộn vào số dự báo chính."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Cách phân loại này giúp giám đốc tài chính biết bao nhiêu phần trăm dòng tiền tháng tới thực sự chắc chắn, và tránh ra quyết định dựa trên những khoản tiền “hy vọng sẽ về”."
+      },
+      {
+        "type": "h2",
+        "text": "Ví dụ giả định: tìm khoảng thiếu hụt vốn"
+      },
+      {
+        "type": "p",
+        "text": "Giả sử một hợp đồng thi công trị giá 60 tỷ đồng, tạm ứng 10%, thu hồi tạm ứng 10% mỗi đợt thanh toán, giữ lại 5%, chủ đầu tư thanh toán khoảng 45 ngày sau khi nộp hồ sơ (bỏ qua thuế GTGT để đơn giản)."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Tháng 1: nhận tạm ứng 6 tỷ, chi 4 tỷ. Lũy kế: +2 tỷ.",
+          "Tháng 2: chưa có tiền về vì hồ sơ đợt 1 đang xét duyệt, chi 7 tỷ. Lũy kế: −5 tỷ.",
+          "Tháng 3: nhận thanh toán đợt 1 cho khối lượng 4,5 tỷ, trừ thu hồi tạm ứng 0,45 tỷ và giữ lại 0,225 tỷ, thực nhận 3,825 tỷ; chi 8 tỷ. Lũy kế: khoảng −9,2 tỷ."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Dù công trình có thể đạt lợi nhuận tốt khi hoàn thành, doanh nghiệp cần chuẩn bị khoảng 9 tỷ đồng vốn lưu động vào tháng thứ ba. Biết trước con số này, ban tài chính có thể đàm phán thời hạn thanh toán với nhà cung cấp, đẩy nhanh hồ sơ nghiệm thu hoặc sắp xếp hạn mức tín dụng từ sớm."
+      },
+      {
+        "type": "h2",
+        "text": "Dùng kịch bản để chuẩn bị trước"
+      },
+      {
+        "type": "p",
+        "text": "Dự báo chính trả lời “điều gì có khả năng xảy ra”, còn kịch bản trả lời “nếu xấu đi thì sao”. Một số kịch bản đáng thử với dự án xây dựng:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Chủ đầu tư thanh toán chậm thêm 30 hoặc 60 ngày.",
+          "Tiến độ chậm khiến khối lượng nghiệm thu giảm trong khi chi phí cố định vẫn phát sinh.",
+          "Giá vật tư chính tăng so với ngân sách.",
+          "Một khoản phát sinh lớn chưa được chủ đầu tư phê duyệt."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Kết quả kịch bản cho thấy mức thiếu hụt tối đa và thời điểm thiếu hụt, từ đó doanh nghiệp quyết định thứ tự ưu tiên thanh toán và các biện pháp tài chính. Dự báo nên được cập nhật ít nhất hàng tháng, hoặc ngay khi có thay đổi lớn về tiến độ, hợp đồng hay công nợ."
+      },
+      {
+        "type": "quote",
+        "text": "Thiếu tiền hiếm khi đến bất ngờ – nó chỉ bất ngờ với doanh nghiệp không dự báo."
+      },
+      {
+        "type": "h2",
+        "text": "ERP xây dựng hỗ trợ dự báo dòng tiền như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP có chức năng dự báo dòng tiền theo dự án và toàn công ty, trong đó mỗi con số được gắn nhãn Thực tế, Đã xác nhận, Dự báo hoặc Kịch bản; hệ thống chỉ ra khoảng thiếu hụt vốn, hỗ trợ năm loại kịch bản, so sánh, phân tích vốn lưu động và gợi ý thứ tự ưu tiên thanh toán. Dữ liệu được lấy từ các phân hệ liên quan như ngân sách phân bổ theo tháng, hồ sơ thanh toán với chủ đầu tư (có tạm ứng, giữ lại), công nợ phải thu, phải trả và sổ quỹ, ngân hàng. Hệ thống chỉ hỗ trợ phân tích và lập kế hoạch: nó không tự vay vốn hay chuyển tiền, quyết định tài chính vẫn do con người đưa ra."
+      },
+      {
+        "type": "p",
+        "text": "Doanh nghiệp có thể đăng ký buổi tư vấn để xem cách dự báo dòng tiền dự án được dựng từ dữ liệu mẫu và thảo luận áp dụng cho danh mục công trình hiện tại."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Dòng tiền dự án xây dựng khác lợi nhuận như thế nào?",
+        "a": "Lợi nhuận ghi nhận theo khối lượng thực hiện, còn dòng tiền phản ánh thời điểm tiền thực sự thu và chi. Do thanh toán theo đợt, tiền giữ lại và thu hồi tạm ứng, công trình có lãi vẫn có thể thiếu tiền trong nhiều tháng."
+      },
+      {
+        "q": "Cần dữ liệu gì để dự báo dòng tiền dự án?",
+        "a": "Cần điều khoản hợp đồng với chủ đầu tư, kế hoạch tiến độ, ngân sách theo tháng, các cam kết với nhà cung cấp và thầu phụ, cùng số dư thực tế từ sổ quỹ và ngân hàng."
+      },
+      {
+        "q": "Bao lâu nên cập nhật dự báo dòng tiền?",
+        "a": "Ít nhất mỗi tháng, và ngay khi có thay đổi lớn về tiến độ, hợp đồng, phát sinh hoặc công nợ."
+      },
+      {
+        "q": "Khoảng thiếu hụt vốn của dự án là gì?",
+        "a": "Là mức lũy kế âm lớn nhất của dòng tiền dự án, cho biết doanh nghiệp cần chuẩn bị bao nhiêu vốn lưu động và vào thời điểm nào."
+      }
+    ]
+  },
+  "en": {
+    "slug": "project-cash-flow-forecasting",
+    "title": "Construction project cash flow forecasting: find the funding gap",
+    "description": "How to forecast construction project cash flow: inputs, actual vs confirmed vs forecast labels, a worked funding gap example and scenarios to prepare early.",
+    "category": "Finance & cash flow",
+    "author": "ConBase team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "Project cash flow is the quiet reason many contractors struggle even when their projects are profitable on paper. Materials, labour and subcontractors must be paid up front, while money from the client arrives only after acceptance, payment claim preparation and several rounds of certification. If that gap is not forecast, it turns into short-term borrowing pressure, late supplier payments and the risk of work stopping."
+      },
+      {
+        "type": "p",
+        "text": "This article explains how to forecast cash flow for each construction project: the data you need, how to turn costs and revenue into cash over time, how to read the funding gap, and how to use scenarios to prepare in advance rather than react once cash has run short."
+      },
+      {
+        "type": "h2",
+        "text": "Profit is not cash: why profitable projects run short"
+      },
+      {
+        "type": "p",
+        "text": "The profit and loss view recognises revenue and cost as work is performed, while cash flow reflects when money actually moves. In construction the two are often far apart because:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Clients pay in stages, after acceptance and review of payment claims, which can take weeks or months.",
+          "Part of each payment is retained for defects liability or performance security and released only at the end of the period or at final account.",
+          "Advance payments are recovered gradually through each payment, reducing later receipts.",
+          "Labour, equipment and some materials must be paid immediately, while payment terms with suppliers and subcontractors vary."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Inputs for a project cash flow forecast"
+      },
+      {
+        "type": "h3",
+        "text": "Cash in"
+      },
+      {
+        "type": "p",
+        "text": "Start from the client contract: contract value, advance rate and recovery method, payment cycle, retention rate and the actual (not just contractual) time to certify claims. Combine this with the schedule to estimate the value of work to be accepted each month."
+      },
+      {
+        "type": "h3",
+        "text": "Cash out"
+      },
+      {
+        "type": "p",
+        "text": "Take the budget phased by month and adjust it for the payment terms of each cost type: signed material orders have delivery dates and due dates, subcontracts have acceptance stages, and labour and overheads are paid monthly. Committed amounts (signed orders and contracts) should be used as the basis where possible because they are more reliable than budget estimates."
+      },
+      {
+        "type": "h3",
+        "text": "Actuals"
+      },
+      {
+        "type": "p",
+        "text": "Cash already received and paid comes from cash books, bank books and receivables and payables. A good forecast always starts from the actual balance and forecasts only the future."
+      },
+      {
+        "type": "h2",
+        "text": "Label how certain each figure is"
+      },
+      {
+        "type": "p",
+        "text": "A common mistake is to put every number into one table without distinguishing reliability. Each line should carry a clear label:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Actual: money already received or paid, with documents.",
+          "Confirmed: backed by firm evidence, such as a payment claim certified by the client or a supplier invoice falling due.",
+          "Forecast: estimated from the schedule, budget and contract terms.",
+          "Scenario: a “what if” assumption to test resilience, kept separate from the main forecast."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "This lets the finance director see how much of next month’s cash is genuinely certain and avoid decisions based on money that is merely hoped for."
+      },
+      {
+        "type": "h2",
+        "text": "Hypothetical example: finding the funding gap"
+      },
+      {
+        "type": "p",
+        "text": "Assume a VND 60 billion construction contract with a 10% advance, recovered at 10% of each payment, 5% retention and the client paying about 45 days after a claim is submitted (VAT ignored for simplicity)."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Month 1: advance of VND 6 billion received, VND 4 billion spent. Cumulative: +2 billion.",
+          "Month 2: nothing received as the first claim is under review, VND 7 billion spent. Cumulative: −5 billion.",
+          "Month 3: first payment for VND 4.5 billion of work, less 0.45 billion advance recovery and 0.225 billion retention, so 3.825 billion received; VND 8 billion spent. Cumulative: about −9.2 billion."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Even if the project ends with a healthy margin, the company needs around VND 9 billion of working capital by month three. Knowing this in advance, finance can negotiate supplier terms, speed up acceptance paperwork or arrange credit lines early."
+      },
+      {
+        "type": "h2",
+        "text": "Use scenarios to prepare"
+      },
+      {
+        "type": "p",
+        "text": "The main forecast answers “what is likely to happen”; scenarios answer “what if things get worse”. Scenarios worth testing on construction projects include:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "The client pays 30 or 60 days later than expected.",
+          "Schedule delays reduce accepted work while fixed costs continue.",
+          "Key material prices rise above budget.",
+          "A large variation remains unapproved by the client."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Scenario results show the maximum shortfall and when it occurs, which guides payment priorities and financing actions. Forecasts should be refreshed at least monthly, or immediately after major changes in schedule, contracts or receivables and payables."
+      },
+      {
+        "type": "quote",
+        "text": "Running out of cash is rarely a surprise – except to companies that do not forecast."
+      },
+      {
+        "type": "h2",
+        "text": "How a construction ERP supports cash flow forecasting"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP provides cash flow forecasting by project and for the whole company, with each figure labelled Actual, Confirmed, Forecast or Scenario. It highlights the funding gap, supports five scenario types, comparisons, working capital analysis and payment priority suggestions. Data comes from related modules such as budgets phased by month, client payment claims (with advances and retention), receivables, payables and cash and bank books. The system supports analysis and planning only: it never borrows or transfers money, and financial decisions remain with people."
+      },
+      {
+        "type": "p",
+        "text": "You can request a consultation to see how a project cash flow forecast is built from sample data and discuss how it would apply to your current project portfolio."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How is construction project cash flow different from profit?",
+        "a": "Profit is recognised as work is performed, while cash flow reflects when money is actually received and paid. Because of staged payments, retention and advance recovery, a profitable project can be cash-negative for months."
+      },
+      {
+        "q": "What data do you need to forecast project cash flow?",
+        "a": "Client contract terms, the schedule, the monthly budget, commitments with suppliers and subcontractors, and actual balances from cash and bank books."
+      },
+      {
+        "q": "How often should a cash flow forecast be updated?",
+        "a": "At least monthly, and immediately after major changes to the schedule, contracts, variations or receivables and payables."
+      },
+      {
+        "q": "What is a project funding gap?",
+        "a": "It is the largest negative cumulative cash position of the project, showing how much working capital the company must prepare and when."
+      }
+    ]
+  }
+}

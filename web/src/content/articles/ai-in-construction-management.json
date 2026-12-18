@@ -1,0 +1,305 @@
+{
+  "key": "ai-in-construction-management",
+  "published": "2026-12-18",
+  "cover": "aiOs",
+  "modules": ["ai", "reporting"],
+  "related": ["ai-tender-contract-reading", "ai-cost-anomaly-detection", "digital-transformation-roadmap"],
+  "vi": {
+    "slug": "ung-dung-ai-quan-ly-xay-dung",
+    "title": "AI trong xây dựng: ứng dụng thực tế và giới hạn trong quản lý",
+    "description": "AI trong xây dựng làm được gì và chưa làm được gì? Ứng dụng thực tế trong quản lý hồ sơ, chi phí, mua hàng và nguyên tắc kiểm soát AI an toàn.",
+    "category": "AI trong ngành xây dựng",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 7,
+    "body": [
+      {
+        "type": "p",
+        "text": "AI trong xây dựng đang được nhắc đến rất nhiều, từ trợ lý trò chuyện đến “công trường tự vận hành”. Với một giám đốc doanh nghiệp xây dựng, câu hỏi thực tế hơn là: hôm nay AI giúp được gì cho công việc quản lý – đọc hồ sơ, kiểm soát chi phí, mua hàng, báo cáo – và đâu là những việc vẫn bắt buộc phải do con người quyết định?"
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này nhìn AI từ góc độ quản lý doanh nghiệp xây dựng: những ứng dụng có thể triển khai ngay, những giới hạn cần hiểu rõ, và các nguyên tắc kiểm soát để AI là công cụ hỗ trợ đáng tin thay vì một rủi ro mới."
+      },
+      {
+        "type": "h2",
+        "text": "Phân biệt AI tạo sinh và quy tắc nghiệp vụ"
+      },
+      {
+        "type": "p",
+        "text": "Không phải mọi thứ được gọi là “thông minh” đều là AI tạo sinh. Trong phần mềm quản lý xây dựng, có hai nhóm công nghệ thường bị gộp chung:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Quy tắc nghiệp vụ (rule-based): kiểm tra theo ngưỡng và logic định sẵn, ví dụ đơn giá cao hơn lịch sử mua quá một mức nhất định, hóa đơn có dấu hiệu trùng, vật tư xuất vượt định mức. Kết quả nhất quán, dễ giải thích.",
+          "Mô hình ngôn ngữ lớn (LLM): đọc và tóm tắt văn bản, trích xuất điều khoản, trả lời câu hỏi bằng ngôn ngữ tự nhiên, soạn nháp. Linh hoạt nhưng có thể sai, nên cần trích dẫn nguồn và người kiểm tra."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Một hệ thống tốt thường kết hợp cả hai: quy tắc để phát hiện, LLM để giải thích và hỗ trợ đọc tài liệu. Doanh nghiệp nên hỏi nhà cung cấp phần mềm rõ ràng tính năng nào thuộc nhóm nào."
+      },
+      {
+        "type": "h2",
+        "text": "Những ứng dụng AI thực tế trong quản lý xây dựng"
+      },
+      {
+        "type": "h3",
+        "text": "Đọc hồ sơ mời thầu và hợp đồng"
+      },
+      {
+        "type": "p",
+        "text": "Hồ sơ mời thầu và hợp đồng thường dài hàng trăm trang. AI có thể đề xuất danh sách yêu cầu kỹ thuật, điều kiện thanh toán, mức phạt, thời hạn thông báo – kèm số trang và đoạn trích nguyên văn để người phụ trách kiểm tra. Đây là ứng dụng tiết kiệm thời gian rõ rệt nhất, với điều kiện mọi đề xuất đều được con người xác nhận."
+      },
+      {
+        "type": "h3",
+        "text": "Hỏi đáp trên dữ liệu doanh nghiệp"
+      },
+      {
+        "type": "p",
+        "text": "Thay vì mở nhiều màn hình, người dùng có thể hỏi “dự án nào có chi phí cam kết vượt 80% ngân sách” hoặc “công nợ phải thu quá hạn của chủ đầu tư X”. Điều kiện quan trọng: trợ lý AI chỉ được truy cập dữ liệu theo đúng quyền của người hỏi."
+      },
+      {
+        "type": "h3",
+        "text": "Phát hiện bất thường và cảnh báo sớm"
+      },
+      {
+        "type": "p",
+        "text": "Đơn giá mua tăng bất thường, hóa đơn trùng, chi phí đi trước tiến độ, công nợ phải trả vượt giá trị hợp đồng – đây là những tín hiệu mà hệ thống có thể quét liên tục, điều con người khó làm được thủ công trên hàng nghìn chứng từ."
+      },
+      {
+        "type": "h3",
+        "text": "Soạn nháp và tạo báo cáo"
+      },
+      {
+        "type": "p",
+        "text": "AI có thể soạn nháp phiếu đề nghị mua khi tồn kho dưới mức, nháp kế hoạch chi tuần, hoặc dựng cấu hình báo cáo từ mô tả bằng tiếng Việt. Bản nháp giúp tiết kiệm thời gian, nhưng vẫn đi qua quy trình phê duyệt như mọi chứng từ khác."
+      },
+      {
+        "type": "h2",
+        "text": "Giới hạn cần hiểu rõ"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "AI có thể “bịa”: mô hình ngôn ngữ đôi khi tạo ra câu trả lời nghe hợp lý nhưng sai. Vì vậy mọi trích xuất phải kèm nguồn và được đối chiếu.",
+          "Chất lượng phụ thuộc dữ liệu: nếu chi phí không được gắn đúng dự án, WBS, mã chi phí, thì phân tích nào cũng sai.",
+          "Tài liệu scan là thách thức: nhiều hệ thống chưa nhận dạng ký tự (OCR) tốt với bản scan chất lượng thấp, cần nhập tay hoặc xử lý riêng.",
+          "Trách nhiệm pháp lý không chuyển giao được: quyết định ký hợp đồng, duyệt giá dự thầu, phê duyệt thanh toán vẫn thuộc về người có thẩm quyền.",
+          "Chi phí sử dụng: các dịch vụ AI tính phí theo lượng sử dụng, cần giới hạn ngân sách và theo dõi.",
+          "Bảo mật: dữ liệu gửi đến nhà cung cấp AI cần được cân nhắc theo chính sách của doanh nghiệp."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "AI nên giúp con người nhìn thấy nhiều hơn và nhanh hơn, không nên thay con người ký tên."
+      },
+      {
+        "type": "h2",
+        "text": "Nguyên tắc quản trị AI trong doanh nghiệp xây dựng"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Con người xác nhận: AI chỉ đề xuất; không tự phê duyệt, không tự thay đổi ngân sách, hợp đồng hay giá dự thầu.",
+          "Trích dẫn nguồn: mọi kết luận từ tài liệu phải chỉ ra tệp, trang, đoạn văn gốc.",
+          "Tôn trọng phân quyền: AI không được thấy nhiều hơn người dùng đang hỏi.",
+          "Mức tự chủ tăng dần: bắt đầu ở mức quan sát, rồi khuyến nghị, rồi đề xuất nháp; luôn có cơ chế dừng khẩn cấp.",
+          "Ghi nhật ký: lưu lại câu hỏi, công cụ AI đã gọi, đề xuất và người xác nhận để kiểm tra sau.",
+          "Kiểm soát chi phí: đặt hạn mức sử dụng theo tháng và theo dõi."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Bắt đầu từ đâu: ví dụ giả định"
+      },
+      {
+        "type": "p",
+        "text": "Một nhà thầu quy mô vừa tham gia khoảng 3–4 gói thầu mỗi tháng. Thay vì đặt mục tiêu “ứng dụng AI toàn diện”, doanh nghiệp chọn một bài toán cụ thể: rút ngắn thời gian đọc hồ sơ mời thầu. Trong ba tháng đầu, AI đề xuất danh sách yêu cầu kèm trích dẫn; chuyên viên dự thầu xác nhận hoặc bác bỏ từng mục. Sau mỗi gói thầu, nhóm ghi lại số đề xuất đúng, sai, bị bỏ sót để đánh giá. Chỉ khi kết quả ổn định mới mở rộng sang đọc hợp đồng hoặc hỏi đáp trên dữ liệu chi phí."
+      },
+      {
+        "type": "p",
+        "text": "Cách tiếp cận này giúp đo được giá trị thực tế, xây dựng niềm tin của người dùng, và phát hiện sớm vấn đề về dữ liệu trước khi mở rộng."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase tiếp cận AI như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP có cổng AI kết nối nhiều nhà cung cấp, với khóa API được mã hóa, hạn mức chi phí hằng tháng và nhật ký sử dụng; doanh nghiệp tự cung cấp khóa API, hệ thống không kèm sẵn. Trợ lý AI dùng công cụ để tra cứu dữ liệu và chạy theo đúng quyền của người hỏi; hiện chỉ tạo hai loại đề xuất – phiếu đề nghị mua nháp và kế hoạch chi tuần nháp – và mọi đề xuất đều cần người xác nhận. Phân tích hồ sơ mời thầu và hợp đồng trích dẫn trang và đoạn nguyên văn, tự loại các trích dẫn không tìm thấy trong văn bản; chưa hỗ trợ OCR cho bản scan. Lớp AI OS quản lý agent theo các mức tự chủ, có nút dừng khẩn cấp; hầu hết agent mẫu chỉ ở chế độ quan sát, riêng agent thí điểm mua hàng được đề xuất nháp."
+      },
+      {
+        "type": "p",
+        "text": "Một số chức năng “thông minh” khác như phát hiện bất thường chi phí, chấm điểm rủi ro dự án, kiểm tra QS và lệnh “Hỏi Conbase” hiện dựa trên quy tắc, không dùng mô hình ngôn ngữ. Tìm kiếm ngữ nghĩa (vector search), OCR và hỏi đáp tự do trong “Hỏi Conbase” nằm trong lộ trình phát triển. Bạn có thể đăng ký trao đổi để xác định bài toán AI đầu tiên phù hợp với doanh nghiệp."
+      }
+    ],
+    "faq": [
+      {
+        "q": "AI có thay thế được kỹ sư dự toán hay chỉ huy trưởng không?",
+        "a": "Không. AI hiện hữu ích nhất ở việc đọc tài liệu, tra cứu dữ liệu và cảnh báo, giúp kỹ sư làm nhanh hơn. Quyết định chuyên môn và trách nhiệm vẫn thuộc về con người."
+      },
+      {
+        "q": "Dữ liệu công ty có bị lộ khi dùng AI không?",
+        "a": "Phụ thuộc vào cách triển khai. Doanh nghiệp nên chọn nhà cung cấp AI phù hợp chính sách của mình, đảm bảo AI chỉ truy cập dữ liệu theo quyền người dùng và có nhật ký sử dụng."
+      },
+      {
+        "q": "Nên bắt đầu ứng dụng AI trong xây dựng từ việc gì?",
+        "a": "Nên chọn một bài toán cụ thể, dễ đo lường như đọc hồ sơ mời thầu hoặc rà soát hợp đồng, chạy thử vài tháng có người kiểm tra rồi mới mở rộng."
+      },
+      {
+        "q": "Cảnh báo bất thường chi phí có phải là AI không?",
+        "a": "Thường là kết hợp. Nhiều cảnh báo hiệu quả nhất là quy tắc nghiệp vụ với ngưỡng rõ ràng; AI tạo sinh có thể hỗ trợ giải thích nhưng không bắt buộc."
+      }
+    ]
+  },
+  "en": {
+    "slug": "ai-in-construction-management",
+    "title": "AI in construction management: practical uses and real limits",
+    "description": "What can AI in construction actually do today? Practical uses in document review, cost, procurement and reporting, plus controls that keep AI safe.",
+    "category": "AI in construction",
+    "author": "ConBase team",
+    "readingMinutes": 7,
+    "body": [
+      {
+        "type": "p",
+        "text": "AI in construction is talked about everywhere, from chat assistants to “self-running sites”. For the head of a construction company, the more practical question is: what can AI do today for management work – reading documents, controlling cost, purchasing, reporting – and which decisions must still be made by people?"
+      },
+      {
+        "type": "p",
+        "text": "This article looks at AI from a construction management perspective: applications that can be deployed now, limits that need to be understood, and governance principles that make AI a trustworthy assistant rather than a new risk."
+      },
+      {
+        "type": "h2",
+        "text": "Generative AI versus business rules"
+      },
+      {
+        "type": "p",
+        "text": "Not everything labelled “smart” is generative AI. In construction management software, two families of technology are often lumped together:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Business rules (rule-based): checks against predefined thresholds and logic, such as a unit price well above purchase history, a likely duplicate invoice, or material issued above the norm. Results are consistent and easy to explain.",
+          "Large language models (LLMs): reading and summarising text, extracting clauses, answering questions in natural language, drafting. Flexible but fallible, so they need source citations and a human reviewer."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Good systems usually combine both: rules to detect, LLMs to explain and to help read documents. Companies should ask their software vendor clearly which feature belongs to which family."
+      },
+      {
+        "type": "h2",
+        "text": "Practical AI applications in construction management"
+      },
+      {
+        "type": "h3",
+        "text": "Reading tender documents and contracts"
+      },
+      {
+        "type": "p",
+        "text": "Tender documents and contracts often run to hundreds of pages. AI can propose a list of technical requirements, payment conditions, penalties and notice periods – with page numbers and verbatim quotes for the responsible person to check. This is the clearest time-saver, provided every proposal is confirmed by a human."
+      },
+      {
+        "type": "h3",
+        "text": "Questions over company data"
+      },
+      {
+        "type": "p",
+        "text": "Instead of opening several screens, users can ask “which projects have committed cost above 80% of budget?” or “what are client X’s overdue receivables?”. The essential condition: the AI assistant may only access data within the asker’s permissions."
+      },
+      {
+        "type": "h3",
+        "text": "Anomaly detection and early warnings"
+      },
+      {
+        "type": "p",
+        "text": "Unusual purchase price increases, duplicate invoices, cost running ahead of progress, payables exceeding contract value – these are signals a system can scan continuously, which people struggle to do manually across thousands of documents."
+      },
+      {
+        "type": "h3",
+        "text": "Drafting and report generation"
+      },
+      {
+        "type": "p",
+        "text": "AI can draft a purchase request when stock falls below a minimum, draft a weekly payment plan, or build a report configuration from a description. Drafts save time, but they still go through the same approval workflow as any other document."
+      },
+      {
+        "type": "h2",
+        "text": "Limits to understand"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "AI can make things up: language models sometimes produce plausible but wrong answers, so every extraction needs a source and a check.",
+          "Quality depends on data: if costs are not assigned to the right project, WBS item and cost code, any analysis will be wrong.",
+          "Scanned documents are a challenge: many systems do not yet handle optical character recognition (OCR) well on low-quality scans, so manual entry or separate processing is needed.",
+          "Legal responsibility cannot be delegated: signing contracts, approving bid prices and authorising payments remain with authorised people.",
+          "Usage cost: AI services charge by usage, so budgets and monitoring are needed.",
+          "Security: data sent to an AI provider must be considered against company policy."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "AI should help people see more and see sooner; it should not sign on their behalf."
+      },
+      {
+        "type": "h2",
+        "text": "AI governance principles for construction companies"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Human confirmation: AI only proposes; it does not approve, and it does not change budgets, contracts or bid prices.",
+          "Cite sources: every conclusion drawn from a document must point to the file, page and original passage.",
+          "Respect permissions: the AI must never see more than the user who is asking.",
+          "Step up autonomy gradually: start at observe, then recommend, then propose drafts; always keep an emergency stop.",
+          "Keep a log: record the question, the tools the AI called, the proposal and who confirmed it.",
+          "Control cost: set monthly usage limits and monitor them."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Where to start: a hypothetical example"
+      },
+      {
+        "type": "p",
+        "text": "A mid-sized contractor bids on three or four packages a month. Rather than aiming for “AI everywhere”, it picks one concrete problem: cutting the time spent reading tender documents. For the first three months, AI proposes requirement lists with citations and the bid specialist confirms or rejects each item. After each tender, the team records correct, wrong and missed proposals. Only once results are stable does it expand to contract review or questions over cost data."
+      },
+      {
+        "type": "p",
+        "text": "This approach makes real value measurable, builds user trust and surfaces data problems early, before scaling up."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase approaches AI"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP has a multi-provider AI gateway with encrypted API keys, a monthly cost budget and a usage log; the company supplies its own API key, none is bundled. The AI assistant uses tools to look up data and runs with the asker’s permissions; it currently creates only two proposal types – a draft purchase request and a draft weekly payment plan – and every proposal requires human confirmation. Tender and contract analysis cites the page and verbatim passage and automatically drops quotes that cannot be found in the text; OCR for scanned documents is not yet supported. The AI OS layer manages agents by autonomy level with an emergency stop; most agent templates run in observe-only mode, and only the procurement pilot proposes drafts."
+      },
+      {
+        "type": "p",
+        "text": "Several other “smart” features – cost anomaly detection, project risk scoring, the QS check and the “Ask Conbase” command – are currently rule-based and do not use a language model. Semantic (vector) search, OCR and free-form questions in “Ask Conbase” are on the roadmap. You can request a consultation to identify a suitable first AI use case for your company."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Can AI replace estimators or site managers?",
+        "a": "No. AI is currently most useful for reading documents, looking up data and raising alerts, helping professionals work faster. Professional judgement and responsibility remain with people."
+      },
+      {
+        "q": "Is company data exposed when using AI?",
+        "a": "It depends on the implementation. Companies should choose an AI provider that fits their policy, ensure the AI only accesses data within user permissions, and keep a usage log."
+      },
+      {
+        "q": "Where should a construction company start with AI?",
+        "a": "Pick one concrete, measurable problem such as reading tender documents or reviewing contracts, run it for a few months with human review, then expand."
+      },
+      {
+        "q": "Are cost anomaly alerts actually AI?",
+        "a": "Often they are a mix. Many of the most effective alerts are business rules with clear thresholds; generative AI can help explain them but is not required."
+      }
+    ]
+  }
+}

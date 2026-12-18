@@ -1,0 +1,344 @@
+{
+  "key": "payment-claims-receivables",
+  "published": "2026-12-18",
+  "cover": "paymentClaims",
+  "modules": [
+    "finance",
+    "contracts"
+  ],
+  "related": [
+    "subcontractor-progress-payment",
+    "project-cashflow-forecast",
+    "final-account-settlement"
+  ],
+  "vi": {
+    "slug": "ho-so-thanh-toan-cong-no-phai-thu",
+    "title": "Hồ sơ thanh toán công trình và công nợ phải thu: thu tiền đúng hạn",
+    "description": "Cách lập hồ sơ thanh toán công trình đầy đủ, theo dõi công nợ phải thu chủ đầu tư, tạm ứng, giữ lại bảo hành và bảo lãnh để nhà thầu thu tiền đúng hạn.",
+    "category": "Tài chính & dòng tiền",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 7,
+    "body": [
+      {
+        "type": "p",
+        "text": "Với nhà thầu, công trình chỉ thực sự có lãi khi tiền về tài khoản. Hồ sơ thanh toán công trình chậm, thiếu chứng từ hoặc sai số liệu là lý do phổ biến khiến khoản phải thu bị treo nhiều tuần, thậm chí nhiều tháng, trong khi nhà thầu vẫn phải trả nhà cung cấp, thầu phụ và lương công nhân đúng hẹn. Bài viết này đi qua toàn bộ chu trình: từ nghiệm thu khối lượng, lập hồ sơ thanh toán, theo dõi công nợ phải thu đến quản lý tạm ứng, tiền giữ lại và bảo lãnh."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao hồ sơ thanh toán hay bị chậm?"
+      },
+      {
+        "type": "p",
+        "text": "Phần lớn các đợt thanh toán bị trễ không phải vì chủ đầu tư thiếu tiền, mà vì hồ sơ không “đi qua” được bước kiểm tra của tư vấn giám sát, ban quản lý dự án hoặc bộ phận tài chính phía chủ đầu tư. Các nguyên nhân thường gặp:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Khối lượng đề nghị thanh toán chưa khớp với biên bản nghiệm thu đã ký, hoặc vượt khối lượng hợp đồng mà chưa có phụ lục phát sinh.",
+          "Thiếu chứng từ đi kèm: biên bản nghiệm thu, bảng tính giá trị, nhật ký, kết quả thí nghiệm, hóa đơn, bảo lãnh còn hiệu lực.",
+          "Tính sai khoản thu hồi tạm ứng hoặc tiền giữ lại theo điều khoản hợp đồng.",
+          "Áp đơn giá không đúng phụ lục giá hiện hành, hoặc lẫn giữa đơn giá hợp đồng và đơn giá điều chỉnh.",
+          "Không ai theo dõi hồ sơ sau khi đã gửi, nên khi bị trả lại thì nhà thầu biết muộn."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Mỗi lần hồ sơ bị trả về, chu kỳ thu tiền kéo dài thêm. Vì vậy, kiểm soát hồ sơ thanh toán là việc của cả bộ phận kỹ thuật, QS và kế toán, không chỉ của riêng phòng tài chính."
+      },
+      {
+        "type": "h2",
+        "text": "Bộ hồ sơ thanh toán công trình gồm những gì?"
+      },
+      {
+        "type": "p",
+        "text": "Thành phần hồ sơ phụ thuộc vào loại hợp đồng (đơn giá cố định, đơn giá điều chỉnh, trọn gói…), nguồn vốn và yêu cầu riêng của từng chủ đầu tư. Doanh nghiệp nên đối chiếu với hợp đồng và quy định hiện hành, hoặc tham khảo ý kiến chuyên gia. Về mặt nguyên tắc, một bộ hồ sơ thường xoay quanh các nhóm sau:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Biên bản nghiệm thu khối lượng hoàn thành trong kỳ, có xác nhận của các bên liên quan.",
+          "Bảng xác định giá trị khối lượng hoàn thành theo hợp đồng, tách phần trong hợp đồng và phần phát sinh.",
+          "Bảng tính khấu trừ: thu hồi tạm ứng, tiền giữ lại, các khoản đã thanh toán kỳ trước.",
+          "Đề nghị thanh toán của nhà thầu và hóa đơn theo thỏa thuận.",
+          "Tài liệu bổ trợ theo yêu cầu: phụ lục phát sinh đã ký, bảo lãnh tạm ứng hoặc bảo lãnh thực hiện hợp đồng còn hiệu lực, hồ sơ chất lượng."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Cách làm hiệu quả là lập một danh mục kiểm tra (checklist) chứng từ cho từng hợp đồng ngay từ khi ký. Mỗi đợt thanh toán chỉ cần đánh dấu tài liệu nào đã đủ, tài liệu nào còn thiếu, thay vì mỗi lần lại hỏi “chủ đầu tư này cần những gì?”."
+      },
+      {
+        "type": "h2",
+        "text": "Tính giá trị thanh toán: tạm ứng, giữ lại và thuế"
+      },
+      {
+        "type": "p",
+        "text": "Giá trị đề nghị thanh toán hiếm khi bằng giá trị khối lượng nghiệm thu. Ví dụ giả định: hợp đồng thi công có giá trị 20 tỷ đồng (chưa VAT), chủ đầu tư đã tạm ứng 15%, hợp đồng quy định thu hồi tạm ứng dần qua các đợt thanh toán và giữ lại 5% giá trị mỗi đợt cho đến khi hoàn thành nghĩa vụ bảo hành hoặc có bảo lãnh thay thế."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Giá trị khối lượng nghiệm thu kỳ này: 4 tỷ đồng.",
+          "Thu hồi tạm ứng theo tỷ lệ thỏa thuận, giả sử 15% giá trị kỳ: 600 triệu đồng.",
+          "Tiền giữ lại 5%: 200 triệu đồng.",
+          "Giá trị đề nghị thanh toán trước thuế: 3,2 tỷ đồng; thuế GTGT tính theo hợp đồng và quy định áp dụng."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Nếu theo dõi bằng nhiều file Excel rời rạc, chỉ một công thức sai ở bảng lũy kế là đủ khiến số tạm ứng còn phải thu hồi lệch qua nhiều kỳ, và chỉ được phát hiện lúc quyết toán. Vì vậy, số lũy kế (đã nghiệm thu, đã thanh toán, đã thu hồi tạm ứng, đã giữ lại) cần được tính từ một nguồn dữ liệu duy nhất gắn với hợp đồng."
+      },
+      {
+        "type": "h2",
+        "text": "Theo dõi công nợ phải thu theo hợp đồng và theo tuổi nợ"
+      },
+      {
+        "type": "p",
+        "text": "Khi hồ sơ đã được chủ đầu tư xác nhận, khoản tiền trở thành công nợ phải thu. Ở bước này, câu hỏi quan trọng là: khoản nào đã đến hạn, khoản nào quá hạn, và quá hạn bao lâu. Một báo cáo công nợ phải thu hữu ích nên cho phép xem theo nhiều chiều:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Theo chủ đầu tư và theo hợp đồng: tổng giá trị hợp đồng, đã nghiệm thu, đã đề nghị, đã được xác nhận, đã thu, còn phải thu.",
+          "Theo trạng thái hồ sơ: đang lập, đã gửi, đã được xác nhận, bị trả lại kèm lý do.",
+          "Theo tuổi nợ: trong hạn, quá hạn dưới 30 ngày, 30–60 ngày, trên 60 ngày.",
+          "Theo khoản đặc biệt: tiền giữ lại chờ hết thời hạn bảo hành, khoản tranh chấp đang khiếu nại."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Khi tiền về, phiếu thu cần được phân bổ đúng vào từng khoản công nợ. Một lần chuyển khoản của chủ đầu tư có thể trả cho nhiều đợt hoặc nhiều hợp đồng; nếu chỉ ghi “đã thu 3 tỷ” mà không phân bổ, báo cáo tuổi nợ sẽ mất ý nghĩa."
+      },
+      {
+        "type": "h3",
+        "text": "Đừng quên tiền giữ lại"
+      },
+      {
+        "type": "p",
+        "text": "Tiền giữ lại thường bị “bỏ quên” vì nó chỉ đến hạn sau khi hết thời gian bảo hành, có thể vài năm sau khi bàn giao. Doanh nghiệp nên có danh sách riêng các khoản giữ lại theo hợp đồng, kèm ngày dự kiến đủ điều kiện thu hồi, để chủ động làm thủ tục thay vì chờ chủ đầu tư nhắc."
+      },
+      {
+        "type": "h2",
+        "text": "Quản lý bảo lãnh song song với thanh toán"
+      },
+      {
+        "type": "p",
+        "text": "Bảo lãnh tạm ứng, bảo lãnh thực hiện hợp đồng và bảo lãnh bảo hành gắn chặt với dòng tiền. Bảo lãnh hết hạn mà chưa gia hạn có thể khiến chủ đầu tư tạm dừng thanh toán; ngược lại, bảo lãnh tạm ứng không được giải tỏa kịp khi đã thu hồi hết tạm ứng thì doanh nghiệp vẫn chịu phí và hạn mức tín dụng bị chiếm dụng. Một sổ bảo lãnh tập trung, có nhắc trước ngày hết hạn, giúp tránh cả hai tình huống."
+      },
+      {
+        "type": "quote",
+        "text": "Thu tiền nhanh bắt đầu từ hồ sơ đúng ngay lần đầu – không phải từ những cuộc gọi đòi nợ."
+      },
+      {
+        "type": "h2",
+        "text": "Quy trình gợi ý cho từng đợt thanh toán"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Chốt khối lượng: khối lượng nghiệm thu trong kỳ được xác nhận và đối chiếu với khối lượng hợp đồng, phụ lục.",
+          "Lập hồ sơ: hệ thống tính giá trị, thu hồi tạm ứng, giữ lại, thuế; người lập kiểm tra checklist chứng từ.",
+          "Duyệt nội bộ: người khác người lập kiểm tra trước khi gửi chủ đầu tư.",
+          "Gửi và theo dõi: ghi nhận ngày gửi, người nhận, hạn xử lý dự kiến.",
+          "Ghi nhận kết quả: chủ đầu tư xác nhận giá trị hoặc trả lại kèm lý do; điều chỉnh và gửi lại nếu cần.",
+          "Thu tiền và phân bổ: phiếu thu được gắn với đúng khoản công nợ, cập nhật dự báo dòng tiền."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ hồ sơ thanh toán và công nợ phải thu như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trong ConBase Construction ERP, hồ sơ thanh toán được lập từ hợp đồng và biên bản nghiệm thu, có tính tiền giữ lại, thuế GTGT và thu hồi tạm ứng, kèm danh mục chứng từ cần nộp, bước xác nhận và ghi nhận trường hợp chủ đầu tư trả lại hồ sơ. Hợp đồng có điều khoản thanh toán, tạm ứng, phụ lục giá và phát sinh, cùng màn hình đối chiếu tiến độ thanh toán; sổ bảo lãnh tập trung có nhắc trước ngày hết hạn. Công nợ phải thu được theo dõi theo đối tác và hợp đồng, phiếu thu có thể phân bổ cho nhiều khoản nợ, và số liệu này đi vào dự báo dòng tiền dự án."
+      },
+      {
+        "type": "p",
+        "text": "Hệ thống có ghi nhận hóa đơn bán ra đã phát hành ở nơi khác, nhưng hiện chưa kết nối phát hành hóa đơn điện tử qua nhà cung cấp; kế toán trưởng vẫn là người chịu trách nhiệm về chứng từ và nghiệp vụ kế toán. Nếu doanh nghiệp muốn xem quy trình này trên dữ liệu mẫu, có thể đăng ký buổi demo hoặc tư vấn với đội ngũ ConBase."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Hồ sơ thanh toán công trình gồm những tài liệu gì?",
+        "a": "Thông thường gồm biên bản nghiệm thu khối lượng, bảng xác định giá trị hoàn thành, bảng tính khấu trừ tạm ứng và tiền giữ lại, đề nghị thanh toán và hóa đơn. Thành phần cụ thể phụ thuộc hợp đồng, nguồn vốn và quy định hiện hành, nên cần đối chiếu từng trường hợp."
+      },
+      {
+        "q": "Tiền giữ lại bảo hành được thu hồi khi nào?",
+        "a": "Thường sau khi nhà thầu hoàn thành nghĩa vụ bảo hành hoặc nộp bảo lãnh bảo hành thay thế, tùy điều khoản hợp đồng. Nên theo dõi riêng từng khoản giữ lại kèm ngày dự kiến đủ điều kiện để chủ động làm thủ tục."
+      },
+      {
+        "q": "Làm sao giảm số lần hồ sơ thanh toán bị trả lại?",
+        "a": "Dùng checklist chứng từ theo từng hợp đồng, đối chiếu khối lượng với biên bản nghiệm thu và phụ lục trước khi gửi, và có một người khác người lập kiểm tra nội bộ. Ghi lại lý do mỗi lần bị trả để cải thiện các đợt sau."
+      },
+      {
+        "q": "Công nợ phải thu nên theo dõi theo tiêu chí nào?",
+        "a": "Tối thiểu theo chủ đầu tư, hợp đồng, trạng thái hồ sơ và tuổi nợ. Tiền giữ lại và các khoản đang tranh chấp nên được tách riêng để không làm sai lệch đánh giá khả năng thu tiền."
+      }
+    ]
+  },
+  "en": {
+    "slug": "payment-claims-and-receivables",
+    "title": "Construction Payment Claims and Receivables: Getting Paid on Time",
+    "description": "How contractors prepare complete construction payment claims and track receivables, advances, retention and guarantees so that cash comes in on time.",
+    "category": "Finance & cash flow",
+    "author": "ConBase team",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "For a contractor, a project only becomes profitable when the money reaches the bank. Late, incomplete or inaccurate construction payment claims are one of the most common reasons receivables sit unpaid for weeks or even months, while the contractor still has to pay suppliers, subcontractors and site workers on time. This article walks through the whole cycle: quantity acceptance, preparing the payment claim, tracking receivables, and managing advances, retention and guarantees."
+      },
+      {
+        "type": "h2",
+        "text": "Why do payment claims get delayed?"
+      },
+      {
+        "type": "p",
+        "text": "Most late payments are not caused by an owner who lacks money, but by a claim that cannot get past the checks of the supervising consultant, the project management unit or the owner’s finance team. Typical causes:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Claimed quantities do not match the signed acceptance records, or exceed contract quantities without an approved variation appendix.",
+          "Missing supporting documents: acceptance records, valuation sheets, site diaries, test results, invoices, guarantees that are still valid.",
+          "Advance recovery or retention calculated incorrectly against the contract terms.",
+          "Wrong unit prices applied – for example mixing original contract rates with adjusted rates from a price appendix.",
+          "Nobody follows the claim after submission, so the contractor learns late that it was returned."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Every rejection extends the collection cycle. Controlling payment claims is therefore a shared job of the technical team, the quantity surveyors and accounting – not of finance alone."
+      },
+      {
+        "type": "h2",
+        "text": "What goes into a construction payment claim?"
+      },
+      {
+        "type": "p",
+        "text": "The required documents depend on the contract type (fixed unit price, adjustable unit price, lump sum…), the funding source and each owner’s own requirements. Contractors should check the contract and current regulations, or seek professional advice. In principle, a claim usually revolves around these groups:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Acceptance records for work completed in the period, confirmed by the relevant parties.",
+          "A valuation of completed work under the contract, separating contract scope from variations.",
+          "A deductions schedule: advance recovery, retention, amounts already paid in previous periods.",
+          "The contractor’s payment request and invoice as agreed.",
+          "Supporting documents as required: signed variation appendices, valid advance or performance guarantees, quality records."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "A practical approach is to create a document checklist for each contract when it is signed. Each payment period then only needs to tick which documents are complete and which are missing, instead of asking every time “what does this owner need?”."
+      },
+      {
+        "type": "h2",
+        "text": "Calculating the claim: advances, retention and tax"
+      },
+      {
+        "type": "p",
+        "text": "The amount claimed is rarely equal to the value of accepted work. Hypothetical example: a construction contract worth VND 20 billion (excluding VAT); the owner paid a 15% advance, the contract requires the advance to be recovered progressively through payments, and 5% of each payment is retained until the warranty obligation is met or replaced by a guarantee."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Value of work accepted this period: VND 4 billion.",
+          "Advance recovery at the agreed rate, say 15% of the period value: VND 600 million.",
+          "Retention at 5%: VND 200 million.",
+          "Amount claimed before tax: VND 3.2 billion; VAT applied according to the contract and applicable rules."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "When this is tracked in scattered spreadsheets, one wrong formula in the cumulative sheet is enough to throw the outstanding advance off for several periods – and it is only discovered at final account. Cumulative figures (accepted, paid, advance recovered, retained) should therefore be calculated from a single data source tied to the contract."
+      },
+      {
+        "type": "h2",
+        "text": "Tracking receivables by contract and by age"
+      },
+      {
+        "type": "p",
+        "text": "Once the owner certifies the claim, the amount becomes a receivable. The key questions now are: which amounts are due, which are overdue, and by how long. A useful receivables report should be viewable along several dimensions:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "By owner and by contract: contract value, accepted, claimed, certified, received, outstanding.",
+          "By claim status: in preparation, submitted, certified, returned with reasons.",
+          "By age: not yet due, up to 30 days overdue, 30–60 days, over 60 days.",
+          "Special items: retention awaiting the end of the warranty period, amounts under dispute."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "When money arrives, the receipt must be allocated to the right receivables. One bank transfer from an owner may cover several periods or several contracts; if it is only recorded as “received VND 3 billion” without allocation, the aging report loses its meaning."
+      },
+      {
+        "type": "h3",
+        "text": "Do not forget retention"
+      },
+      {
+        "type": "p",
+        "text": "Retention is often forgotten because it only falls due after the warranty period, sometimes years after handover. Keep a separate list of retained amounts per contract, with the expected date they become recoverable, so the team can start the paperwork proactively instead of waiting for the owner."
+      },
+      {
+        "type": "h2",
+        "text": "Managing guarantees alongside payments"
+      },
+      {
+        "type": "p",
+        "text": "Advance guarantees, performance guarantees and warranty guarantees are closely tied to cash flow. A guarantee that expires without extension can lead the owner to hold payments; conversely, an advance guarantee that is not released after the advance has been fully recovered keeps costing fees and ties up credit lines. A central guarantee register with reminders before expiry helps avoid both situations."
+      },
+      {
+        "type": "quote",
+        "text": "Fast collection starts with a claim that is right the first time – not with chasing calls."
+      },
+      {
+        "type": "h2",
+        "text": "A suggested process for each payment period"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Lock quantities: accepted quantities for the period are confirmed and checked against contract quantities and appendices.",
+          "Prepare the claim: the system calculates value, advance recovery, retention and tax; the preparer checks the document checklist.",
+          "Internal review: someone other than the preparer checks the claim before it goes to the owner.",
+          "Submit and follow up: record the submission date, recipient and expected response time.",
+          "Record the outcome: the owner certifies the value or returns the claim with reasons; correct and resubmit if needed.",
+          "Collect and allocate: receipts are matched to the right receivables and the cash flow forecast is updated."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports payment claims and receivables"
+      },
+      {
+        "type": "p",
+        "text": "In ConBase Construction ERP, payment claims are prepared from the contract and acceptance records, with retention, VAT and advance recovery calculated, a checklist of required documents, a certification step and a record of claims returned by the owner. Contracts carry payment terms, advances, price appendices and variations, together with a payment-progress reconciliation view; a central guarantee register sends reminders before expiry. Receivables are tracked by partner and contract, receipts can be allocated across multiple receivables, and these figures feed the project cash flow forecast."
+      },
+      {
+        "type": "p",
+        "text": "The system records sales invoices issued elsewhere, but it does not currently connect to an e-invoice provider for issuing invoices; the chief accountant remains responsible for accounting documents and entries. Teams that want to see this flow on sample data can request a demo or consultation with the ConBase team."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What documents make up a construction payment claim?",
+        "a": "Usually acceptance records, a valuation of completed work, a deductions schedule for advance recovery and retention, the payment request and the invoice. The exact set depends on the contract, the funding source and current regulations, so check each case."
+      },
+      {
+        "q": "When is retention released?",
+        "a": "Typically after the contractor completes the warranty obligation or provides a replacement warranty guarantee, depending on the contract. Track each retained amount with its expected release date so you can start the process proactively."
+      },
+      {
+        "q": "How can we reduce rejected payment claims?",
+        "a": "Use a document checklist per contract, check quantities against acceptance records and appendices before submitting, and have someone other than the preparer review the claim. Record the reason for each rejection to improve later periods."
+      },
+      {
+        "q": "How should receivables be tracked?",
+        "a": "At minimum by owner, contract, claim status and age. Retention and disputed amounts should be separated so they do not distort the view of collectable cash."
+      }
+    ]
+  }
+}

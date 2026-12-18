@@ -1,0 +1,321 @@
+{
+  "key": "unit-price-analysis",
+  "published": "2026-12-18",
+  "cover": "unitPriceAnalysis",
+  "modules": [
+    "estimation"
+  ],
+  "related": [
+    "estimating-library",
+    "price-book-management",
+    "boq-quantity-takeoff"
+  ],
+  "vi": {
+    "slug": "phan-tich-don-gia-chi-tiet",
+    "title": "Phân tích đơn giá chi tiết: vật liệu, nhân công, máy thi công",
+    "description": "Phân tích đơn giá chi tiết cho dự toán xây dựng: cách ghép định mức hao phí với bảng giá vật liệu, nhân công, máy, kèm ví dụ tính và các lỗi thường gặp.",
+    "category": "Dự toán xây dựng",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "Phân tích đơn giá là nền móng của mọi bảng dự toán: một sai lệch nhỏ trong đơn giá của công tác bê tông hay cốt thép, nhân với hàng nghìn mét khối, có thể làm lệch giá dự thầu hàng trăm triệu đồng. Thế nhưng trong nhiều doanh nghiệp, đơn giá vẫn được sao chép từ dự án cũ, sửa tay trong Excel mà không ai biết giá vật liệu lấy ở đâu, áp dụng từ thời điểm nào và ai đã điều chỉnh hệ số."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này trình bày cấu trúc của một bảng phân tích đơn giá chi tiết, ví dụ tính toán cụ thể và những nguyên tắc giúp đơn giá có thể giải trình được trước chủ đầu tư, kiểm toán hay chính ban giám đốc."
+      },
+      {
+        "type": "h2",
+        "text": "Đơn giá chi tiết gồm những gì"
+      },
+      {
+        "type": "p",
+        "text": "Đơn giá chi tiết của một công tác xây dựng là chi phí trực tiếp để hoàn thành một đơn vị khối lượng công tác đó (1 m³ bê tông, 1 tấn cốt thép, 1 m² trát…). Nó được tạo thành từ hai thành phần:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Định mức hao phí: lượng vật liệu, số công nhân công theo cấp bậc và số ca máy cần thiết cho một đơn vị khối lượng.",
+          "Giá tài nguyên: giá vật liệu đến hiện trường, đơn giá ngày công nhân công, giá ca máy tại khu vực và thời điểm lập dự toán."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Đơn giá = Σ (hao phí vật liệu × giá vật liệu) + Σ (hao phí nhân công × đơn giá nhân công) + Σ (hao phí máy × giá ca máy), có thể nhân thêm các hệ số điều chỉnh theo điều kiện thi công. Các chi phí gián tiếp như chi phí chung, thu nhập chịu thuế tính trước và thuế thường không nằm trong đơn giá chi tiết mà được tính ở bước tổng hợp kinh phí."
+      },
+      {
+        "type": "h2",
+        "text": "Nguồn định mức: Nhà nước, địa phương hay doanh nghiệp"
+      },
+      {
+        "type": "p",
+        "text": "Định mức công bố của cơ quan nhà nước và địa phương thường là căn cứ cho dự toán của chủ đầu tư, đặc biệt với dự án sử dụng vốn nhà nước. Tuy nhiên, khi lập giá dự thầu hay dự toán thi công nội bộ, nhà thầu nên có thêm định mức doanh nghiệp phản ánh năng suất thực tế của tổ đội và biện pháp thi công của mình. Hai bộ định mức phục vụ hai mục đích khác nhau và không nên trộn lẫn."
+      },
+      {
+        "type": "p",
+        "text": "Văn bản công bố định mức và giá được cập nhật, thay thế theo thời gian. Người lập dự toán cần kiểm tra văn bản nào đang có hiệu lực tại thời điểm lập và ghi rõ căn cứ trong hồ sơ, thay vì dựa vào bộ dữ liệu cũ trong máy."
+      },
+      {
+        "type": "h2",
+        "text": "Ví dụ giả định: phân tích đơn giá 1 m³ bê tông lót"
+      },
+      {
+        "type": "p",
+        "text": "Các con số dưới đây hoàn toàn mang tính minh họa, không trích từ bất kỳ bộ định mức hay bảng giá công bố nào. Giả sử định mức hao phí cho 1 m³ bê tông lót gồm: xi măng 230 kg, cát vàng 0,50 m³, đá 0,90 m³, nước 0,17 m³; nhân công 1,2 công; máy trộn 0,095 ca."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Xi măng: 230 kg × 1.700 đ = 391.000 đ.",
+          "Cát vàng: 0,50 m³ × 350.000 đ = 175.000 đ.",
+          "Đá: 0,90 m³ × 420.000 đ = 378.000 đ.",
+          "Nước: 0,17 m³ × 15.000 đ = 2.550 đ.",
+          "Cộng vật liệu: 946.550 đ.",
+          "Nhân công: 1,2 công × 400.000 đ = 480.000 đ.",
+          "Máy trộn: 0,095 ca × 300.000 đ = 28.500 đ.",
+          "Đơn giá chi phí trực tiếp: 1.455.050 đ/m³."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Nếu công trình nằm ở khu vực có giá cát cao hơn 30%, chỉ riêng dòng cát đã làm đơn giá tăng khoảng 52.500 đ/m³. Với 800 m³ bê tông các loại dùng cùng loại cát, chênh lệch đã lên tới 42 triệu đồng. Đó là lý do giá tài nguyên phải gắn với khu vực và thời điểm, không thể dùng một bảng giá cho mọi công trình."
+      },
+      {
+        "type": "h3",
+        "text": "Hệ số điều chỉnh: dùng đúng chỗ và ghi rõ lý do"
+      },
+      {
+        "type": "p",
+        "text": "Trong thực tế, đơn giá thường được nhân thêm hệ số cho điều kiện thi công khác với điều kiện chuẩn của định mức: thi công trên cao, mặt bằng chật hẹp, vận chuyển vật liệu bằng thủ công, làm việc ban đêm. Hệ số nên được áp ở cấp thành phần (vật liệu, nhân công hoặc máy) chứ không nhân cả đơn giá, và mỗi hệ số cần đi kèm căn cứ. Khi người khác mở lại bảng tính sau sáu tháng, họ phải hiểu vì sao nhân công của công tác này được nhân 1,1 mà không cần hỏi người lập."
+      },
+      {
+        "type": "h2",
+        "text": "Bảng giá tài nguyên: nguồn và thứ tự ưu tiên"
+      },
+      {
+        "type": "p",
+        "text": "Một vật liệu có thể có nhiều giá: giá công bố của địa phương, giá khảo sát thị trường, báo giá nhà cung cấp, giá kế hoạch của doanh nghiệp, giá mua thực tế của dự án trước. Thay vì để mỗi người tự chọn, doanh nghiệp nên quy định thứ tự ưu tiên cho từng loại dự toán:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Dự toán trình chủ đầu tư: ưu tiên giá công bố còn hiệu lực tại địa phương, bổ sung báo giá khi vật liệu không có trong công bố.",
+          "Giá dự thầu: ưu tiên báo giá nhà cung cấp còn hiệu lực và giá mua gần nhất, đối chiếu với giá công bố để đánh giá rủi ro.",
+          "Dự toán thi công nội bộ: ưu tiên giá kế hoạch của doanh nghiệp và giá mua thực tế, để làm căn cứ giao khoán và kiểm soát mua hàng."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Những lỗi thường gặp khi phân tích đơn giá"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Sai đơn vị tính: định mức tính theo tấn, giá vật liệu nhập theo kg hoặc ngược lại.",
+          "Dùng giá hết hiệu lực hoặc giá của khu vực khác.",
+          "Áp hệ số điều chỉnh hai lần, hoặc quên áp hệ số cho điều kiện thi công đặc thù.",
+          "Sửa tay hao phí mà không ghi lý do, khiến không ai giải thích được khi bị chất vấn.",
+          "Không tách vật liệu chính và vật liệu phụ, gây khó khăn khi tổng hợp tài nguyên để lập kế hoạch mua hàng."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "Một đơn giá tốt không chỉ đúng con số, mà còn trả lời được: định mức nào, giá nguồn nào, thời điểm nào, ai sửa và vì sao."
+      },
+      {
+        "type": "h2",
+        "text": "Từ đơn giá đến quản trị"
+      },
+      {
+        "type": "p",
+        "text": "Bảng phân tích đơn giá không chỉ phục vụ việc lập dự toán. Khi đã có hao phí chi tiết, doanh nghiệp có thể tổng hợp nhu cầu vật liệu, nhân công, máy cho cả dự án để lập kế hoạch mua hàng; so sánh hao phí định mức với lượng xuất kho thực tế để phát hiện thất thoát; và lưu những đơn giá đã được kiểm chứng ở dự án này thành định mức doanh nghiệp cho dự án sau."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ phân tích đơn giá như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trong ConBase Construction ERP, mỗi dòng dự toán có bảng phân tích đơn giá lấy hao phí từ thư viện định mức (nguồn Nhà nước, địa phương, doanh nghiệp, dự án) và giá từ thư viện giá theo thứ tự ưu tiên của bộ giá, được tính phía máy chủ. Thư viện giá phân biệt giá công bố, khảo sát thị trường, báo giá nhà cung cấp, giá kế hoạch và giá nội bộ dự án, theo tỉnh/vùng và kỳ hiệu lực, và có thể dựng từ lịch sử mua hàng. Người dùng có thể áp hệ số, tính lại giá, lưu phân tích thành định mức doanh nghiệp; mọi chỉnh sửa hao phí đều bắt buộc ghi lý do. Bộ định mức công bố đã phát hành ở chế độ chỉ đọc, doanh nghiệp kế thừa để điều chỉnh."
+      },
+      {
+        "type": "p",
+        "text": "Cần lưu ý: ConBase không cài sẵn dữ liệu định mức hay giá của Nhà nước – doanh nghiệp nhập các tệp công bố chính thức (có công cụ nhập từ Excel kèm xem trước lỗi), và văn bản pháp lý làm căn cứ phải được người có thẩm quyền nhập và xác minh. Bước kiểm tra QS dựa trên quy tắc xác định, không dùng mô hình ngôn ngữ. Bạn có thể đăng ký demo để xem màn hình phân tích đơn giá."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Phân tích đơn giá là gì?",
+        "a": "Là việc xác định chi phí trực tiếp cho một đơn vị khối lượng công tác bằng cách nhân định mức hao phí vật liệu, nhân công, máy với giá tài nguyên tương ứng."
+      },
+      {
+        "q": "Đơn giá chi tiết khác đơn giá tổng hợp thế nào?",
+        "a": "Đơn giá chi tiết thường chỉ gồm chi phí trực tiếp của một công tác; đơn giá tổng hợp có thể gộp nhiều công tác hoặc bao gồm thêm chi phí gián tiếp, tùy cách lập hồ sơ."
+      },
+      {
+        "q": "Nên dùng định mức Nhà nước hay định mức doanh nghiệp?",
+        "a": "Dự toán trình chủ đầu tư thường dựa trên định mức công bố; dự toán thi công nội bộ và giá dự thầu nên tham chiếu thêm định mức doanh nghiệp phản ánh năng suất thực tế."
+      },
+      {
+        "q": "Bao lâu nên cập nhật bảng giá vật liệu?",
+        "a": "Ít nhất mỗi khi có công bố giá mới tại địa phương và trước mỗi lần lập giá dự thầu; với vật liệu biến động mạnh như thép, cần cập nhật thường xuyên hơn."
+      }
+    ]
+  },
+  "en": {
+    "slug": "unit-price-analysis-construction",
+    "title": "Unit price analysis in construction: materials, labour, equipment",
+    "description": "Unit price analysis for construction estimates: combine consumption norms with material, labour and equipment prices, with a worked example and common errors.",
+    "category": "Construction estimating",
+    "author": "ConBase team",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "Unit price analysis is the foundation of every construction estimate: a small error in the rate for concrete or reinforcement, multiplied by thousands of cubic metres, can shift a bid by hundreds of millions of dong. Yet in many companies rates are still copied from old projects and edited by hand in Excel, with nobody able to say where the material price came from, which date it applies to or who changed the coefficient."
+      },
+      {
+        "type": "p",
+        "text": "This article sets out the structure of a detailed unit price analysis, a worked example and the principles that make rates defensible in front of the client, auditors or your own board."
+      },
+      {
+        "type": "h2",
+        "text": "What a detailed unit rate contains"
+      },
+      {
+        "type": "p",
+        "text": "The detailed unit rate of a work item is the direct cost of completing one unit of that work (1 m³ of concrete, 1 tonne of rebar, 1 m² of plaster…). It has two components:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Consumption norms: the quantity of materials, labour days by skill grade and equipment shifts needed per unit of work.",
+          "Resource prices: delivered material prices, daily labour rates and equipment shift rates for the region and date of the estimate."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Unit rate = Σ (material consumption × material price) + Σ (labour consumption × labour rate) + Σ (equipment consumption × shift rate), optionally multiplied by adjustment coefficients for site conditions. Indirect costs such as general overheads, pre-calculated taxable income and taxes are usually not part of the detailed rate but are added at the cost summary stage."
+      },
+      {
+        "type": "h2",
+        "text": "Norm sources: government, local or company"
+      },
+      {
+        "type": "p",
+        "text": "Norms published by government and local authorities are typically the basis for the client’s estimate, especially on publicly funded projects. For tender pricing or internal construction budgets, however, contractors should also maintain company norms reflecting their own crews’ productivity and methods. The two sets serve different purposes and should not be mixed."
+      },
+      {
+        "type": "p",
+        "text": "Published norms and price notices are updated and replaced over time. Estimators should check which documents are in force at the estimate date and record the basis in the file, rather than relying on an old dataset on their laptop."
+      },
+      {
+        "type": "h2",
+        "text": "Hypothetical example: 1 m³ of blinding concrete"
+      },
+      {
+        "type": "p",
+        "text": "The figures below are purely illustrative and are not taken from any published norm or price list. Assume the consumption for 1 m³ of blinding concrete is: cement 230 kg, sand 0.50 m³, aggregate 0.90 m³, water 0.17 m³; labour 1.2 days; mixer 0.095 shifts."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Cement: 230 kg × VND 1,700 = VND 391,000.",
+          "Sand: 0.50 m³ × VND 350,000 = VND 175,000.",
+          "Aggregate: 0.90 m³ × VND 420,000 = VND 378,000.",
+          "Water: 0.17 m³ × VND 15,000 = VND 2,550.",
+          "Materials subtotal: VND 946,550.",
+          "Labour: 1.2 days × VND 400,000 = VND 480,000.",
+          "Mixer: 0.095 shifts × VND 300,000 = VND 28,500.",
+          "Direct unit rate: VND 1,455,050 per m³."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "If the site is in an area where sand costs 30% more, the sand line alone raises the rate by about VND 52,500/m³. Across 800 m³ of concrete using the same sand, the difference reaches VND 42 million. That is why resource prices must be tied to region and date; one price list cannot serve every project."
+      },
+      {
+        "type": "h3",
+        "text": "Adjustment coefficients: use them deliberately and record why"
+      },
+      {
+        "type": "p",
+        "text": "In practice, rates are often multiplied by coefficients for conditions that differ from the norm’s standard assumptions: work at height, congested sites, manual material handling, night work. Apply coefficients at component level – materials, labour or equipment – rather than to the whole rate, and attach a justification to each one. When someone reopens the analysis six months later, they should understand why labour on this item was multiplied by 1.1 without having to ask the original estimator."
+      },
+      {
+        "type": "h2",
+        "text": "Resource price books: sources and priority"
+      },
+      {
+        "type": "p",
+        "text": "One material can have many prices: the local published price, a market survey, a supplier quote, the company’s planned price, the actual purchase price on a previous project. Instead of letting each estimator choose, define a priority order per estimate type:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Estimates submitted to the client: published local prices in force first, supplemented by quotes for items not covered.",
+          "Tender prices: valid supplier quotes and recent purchase prices first, compared against published prices to assess risk.",
+          "Internal construction estimates: company planned prices and actual purchase prices first, as the basis for subcontract packages and purchase control."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Common unit price analysis errors"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Unit mismatches: norms in tonnes, prices entered per kilogram, or vice versa.",
+          "Expired prices or prices from another region.",
+          "Applying an adjustment coefficient twice, or forgetting one for special site conditions.",
+          "Editing consumption by hand without a reason, so nobody can explain it when challenged.",
+          "Not separating main and auxiliary materials, which complicates resource summaries for procurement planning."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "A good unit rate is not just the right number – it answers which norm, which price source, which date, who changed it and why."
+      },
+      {
+        "type": "h2",
+        "text": "From unit rates to management"
+      },
+      {
+        "type": "p",
+        "text": "Unit price analysis is not only for estimating. With detailed consumption you can summarise material, labour and equipment demand for the whole project to plan procurement, compare norm consumption with actual stock issues to detect losses, and save rates proven on one project as company norms for the next."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports unit price analysis"
+      },
+      {
+        "type": "p",
+        "text": "In ConBase Construction ERP, each estimate line has a unit price analysis that takes consumption from the norm library (government, local, enterprise and project sources) and prices from the price library according to the price-set priority, resolved server-side. The price library distinguishes published prices, market surveys, supplier quotes, planned and project-internal prices, by province or region and validity period, and can be built from purchase history. Users can apply coefficients, reprice and save an analysis as a company norm; every consumption edit requires a reason. Published government and local norm sets are read-only, and companies inherit them to adjust."
+      },
+      {
+        "type": "p",
+        "text": "Note that ConBase does not ship preloaded government norm or price data – companies import the official published files (an Excel import with error preview is provided), and legal basis documents must be entered and verified by an authorised user. The QS check uses deterministic rules, not a language model. You can request a demo to see the unit price analysis screen."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is unit price analysis?",
+        "a": "It determines the direct cost of one unit of a work item by multiplying material, labour and equipment consumption norms by the corresponding resource prices."
+      },
+      {
+        "q": "How does a detailed unit rate differ from a composite rate?",
+        "a": "A detailed rate usually covers only the direct cost of one work item; a composite rate may combine several items or include indirect costs, depending on how the estimate is structured."
+      },
+      {
+        "q": "Should we use government norms or company norms?",
+        "a": "Estimates for the client are usually based on published norms; internal budgets and tender prices should also reference company norms that reflect real productivity."
+      },
+      {
+        "q": "How often should material prices be updated?",
+        "a": "At least whenever new local price notices are published and before each tender; volatile materials such as steel need more frequent updates."
+      }
+    ]
+  }
+}

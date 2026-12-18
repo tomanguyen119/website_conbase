@@ -1,0 +1,292 @@
+{
+  "key": "three-way-matching",
+  "published": "2026-12-18",
+  "cover": "purchaseOrder",
+  "modules": [
+    "procurement",
+    "finance"
+  ],
+  "related": [
+    "purchase-request-to-po",
+    "payables-management",
+    "ai-cost-anomaly-detection"
+  ],
+  "vi": {
+    "slug": "doi-chieu-3-chieu-don-hang-hoa-don",
+    "title": "Đối chiếu hóa đơn mua hàng 3 chiều: đơn hàng – nhận hàng – hóa đơn",
+    "description": "Đối chiếu hóa đơn mua hàng 3 chiều giữa đơn hàng, phiếu nhận hàng và hóa đơn giúp doanh nghiệp xây dựng chỉ thanh toán đúng khối lượng, đúng giá, tránh trả trùng.",
+    "category": "Quản lý mua hàng",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Đối chiếu hóa đơn mua hàng là chốt chặn cuối cùng trước khi tiền rời khỏi tài khoản doanh nghiệp. Trong xây dựng, nơi vật tư được giao rải rác nhiều đợt đến nhiều công trường, hóa đơn có thể về trước hoặc sau hàng, đơn giá có thể khác đơn hàng, và một lô hàng có thể bị lập hóa đơn hai lần. Nếu kế toán chỉ nhìn hóa đơn để thanh toán, doanh nghiệp đang trả tiền dựa trên lời nói của nhà cung cấp."
+      },
+      {
+        "type": "p",
+        "text": "Đối chiếu 3 chiều (three-way matching) là phương pháp kiểm tra chéo ba chứng từ độc lập: đơn đặt hàng, phiếu nhận hàng và hóa đơn. Bài viết giải thích cách làm, cách xử lý chênh lệch và những tình huống đặc thù của công trường."
+      },
+      {
+        "type": "h2",
+        "text": "Đối chiếu 3 chiều là gì"
+      },
+      {
+        "type": "p",
+        "text": "Mỗi chứng từ do một bộ phận khác nhau tạo ra và trả lời một câu hỏi khác nhau:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Đơn đặt hàng (PO) – do bộ phận mua hàng lập và được phê duyệt: chúng ta đã đồng ý mua gì, bao nhiêu, giá nào?",
+          "Phiếu nhận hàng – do kho hoặc công trường lập khi nhận: chúng ta thực sự đã nhận gì, bao nhiêu, đạt yêu cầu không?",
+          "Hóa đơn – do nhà cung cấp phát hành: nhà cung cấp đề nghị chúng ta trả bao nhiêu?"
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Hóa đơn chỉ được chấp nhận thanh toán khi số lượng trên hóa đơn không vượt số lượng đã nhận, và đơn giá không vượt đơn giá trên đơn hàng (trong một mức dung sai cho phép). Đối chiếu 2 chiều (chỉ đơn hàng và hóa đơn) bỏ qua bước nhận hàng nên không phát hiện được trường hợp lập hóa đơn cho hàng chưa giao."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao doanh nghiệp xây dựng cần đối chiếu 3 chiều"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Giao hàng nhiều đợt: một đơn hàng thép có thể giao 6–8 chuyến trong hai tháng, hóa đơn gom theo tháng hoặc theo đợt.",
+          "Nhận hàng tại công trường, chứng từ giấy dễ thất lạc trước khi về đến phòng kế toán.",
+          "Hàng thiếu, sai quy cách, hư hỏng là chuyện thường gặp nhưng không phải lúc nào cũng được phản ánh vào hóa đơn.",
+          "Đơn giá trên hóa đơn có thể khác đơn hàng do nhà cung cấp tự điều chỉnh theo giá thị trường.",
+          "Nguy cơ thanh toán trùng khi cùng một hóa đơn được nộp lại hoặc ghi nhận ở hai dự án."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Quy trình đối chiếu từng bước"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Đơn hàng được duyệt và gửi nhà cung cấp, ghi rõ mã vật tư, số lượng, đơn giá, điều kiện giao.",
+          "Khi hàng đến, thủ kho hoặc cán bộ vật tư công trường lập phiếu nhận theo đơn hàng, ghi số lượng thực nhận và tình trạng hàng.",
+          "Nếu có sai lệch (thiếu, thừa, sai quy cách, hư hỏng), lập biên bản sai lệch giao nhận có xác nhận của nhà cung cấp.",
+          "Khi nhận hóa đơn, kế toán ghép hóa đơn với đơn hàng và các phiếu nhận liên quan, theo từng dòng.",
+          "Hệ thống hoặc kế toán so sánh số lượng và đơn giá; dòng khớp được chấp nhận, dòng lệch được chuyển xử lý.",
+          "Chỉ hóa đơn đã đối chiếu mới được đưa vào đề nghị thanh toán và kế hoạch chi."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Xử lý chênh lệch: ví dụ thực tế"
+      },
+      {
+        "type": "p",
+        "text": "Ví dụ giả định: đơn hàng 20 tấn thép D20 với đơn giá 15,2 triệu đồng/tấn. Công trường nhận ba đợt: 8 tấn, 7 tấn và 4,8 tấn (đợt cuối thiếu 0,2 tấn, đã lập biên bản). Nhà cung cấp gửi hóa đơn 20 tấn với đơn giá 15,5 triệu đồng/tấn."
+      },
+      {
+        "type": "p",
+        "text": "Đối chiếu cho thấy hai chênh lệch: số lượng hóa đơn (20 tấn) vượt số lượng nhận (19,8 tấn), và đơn giá hóa đơn cao hơn đơn hàng 0,3 triệu đồng/tấn. Tổng chênh lệch khoảng 9 triệu đồng. Kế toán không thanh toán toàn bộ mà chuyển lại bộ phận mua hàng; bộ phận mua hàng làm việc với nhà cung cấp để điều chỉnh hóa đơn, hoặc nếu giá tăng là có cơ sở thì phải có phụ lục hoặc phê duyệt điều chỉnh đơn hàng trước."
+      },
+      {
+        "type": "h3",
+        "text": "Dung sai và quyền xử lý"
+      },
+      {
+        "type": "p",
+        "text": "Doanh nghiệp nên quy định mức dung sai chấp nhận (ví dụ chênh lệch làm tròn nhỏ) và ai có quyền chấp nhận chênh lệch vượt dung sai. Người chấp nhận chênh lệch không nên là người đã đặt hàng. Mọi quyết định chấp nhận cần ghi lại lý do."
+      },
+      {
+        "type": "h2",
+        "text": "Những tình huống đặc thù cần lưu ý"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Hóa đơn về trước hàng: ghi nhận hóa đơn ở trạng thái chờ, chưa thanh toán cho đến khi có phiếu nhận.",
+          "Một hóa đơn cho nhiều đơn hàng hoặc nhiều hóa đơn cho một đơn hàng: đối chiếu theo dòng, không theo tổng tiền.",
+          "Tạm ứng trước cho nhà cung cấp: khi đối chiếu cần trừ phần tạm ứng đã chi để không trả thừa.",
+          "Hàng trả lại nhà cung cấp: phiếu trả hàng phải giảm số lượng đã nhận được dùng để đối chiếu.",
+          "Dịch vụ và thầu phụ: “phiếu nhận hàng” được thay bằng biên bản nghiệm thu khối lượng."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Về hóa đơn điện tử, các quy định về lập, nhận và lưu trữ hóa đơn có thể thay đổi; doanh nghiệp nên tham khảo quy định hiện hành và ý kiến kế toán trưởng hoặc chuyên gia thuế khi thiết kế quy trình."
+      },
+      {
+        "type": "quote",
+        "text": "Không có phiếu nhận hàng thì không có thanh toán – đó là nguyên tắc đơn giản nhất để không trả tiền cho hàng chưa về."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ đối chiếu 3 chiều như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP có chức năng đối chiếu đơn hàng – nhận hàng – hóa đơn: hóa đơn mua vào được ghép với đơn hàng và phiếu nhập kho tạo từ đơn hàng. Hệ thống theo dõi giao hàng từng đợt, danh sách hàng chờ nhận, biên bản sai lệch giao nhận, đề nghị thanh toán nhà cung cấp (tạm ứng, thanh toán, quyết toán, thu hồi tạm ứng) và công nợ phải trả. Lệnh chi chỉ được đánh dấu đã chi khi một người dùng khác xác nhận kèm số tham chiếu ngân hàng."
+      },
+      {
+        "type": "p",
+        "text": "Ngoài ra, quy tắc phát hiện bất thường chi phí có thể cảnh báo hóa đơn nghi trùng trong khoảng 7 ngày và công nợ vượt giá trị hợp đồng; các ngưỡng hiện cố định và quyết định luôn do con người đưa ra. ConBase ghi nhận hóa đơn đã phát hành từ hệ thống khác, không phải phần mềm được chứng nhận về hóa đơn điện tử. Doanh nghiệp có thể đăng ký demo để xem luồng đối chiếu trên dữ liệu mẫu."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Đối chiếu 3 chiều trong mua hàng là gì?",
+        "a": "Là việc so sánh đơn đặt hàng, phiếu nhận hàng và hóa đơn nhà cung cấp trước khi thanh toán, để đảm bảo chỉ trả cho đúng số lượng đã nhận và đúng đơn giá đã thỏa thuận."
+      },
+      {
+        "q": "Đối chiếu 2 chiều và 3 chiều khác nhau thế nào?",
+        "a": "Đối chiếu 2 chiều chỉ so đơn hàng với hóa đơn; đối chiếu 3 chiều thêm phiếu nhận hàng nên phát hiện được trường hợp lập hóa đơn cho hàng chưa giao hoặc giao thiếu."
+      },
+      {
+        "q": "Hóa đơn có đơn giá cao hơn đơn hàng thì xử lý ra sao?",
+        "a": "Tạm dừng thanh toán phần chênh lệch, chuyển bộ phận mua hàng làm việc với nhà cung cấp; chỉ chấp nhận khi có phụ lục hoặc phê duyệt điều chỉnh đơn hàng hợp lệ."
+      },
+      {
+        "q": "Với thầu phụ thì đối chiếu thế nào?",
+        "a": "Thay phiếu nhận hàng bằng biên bản nghiệm thu khối lượng: giá trị thanh toán dựa trên hợp đồng, khối lượng nghiệm thu, tạm ứng cần thu hồi và các khoản giữ lại."
+      }
+    ]
+  },
+  "en": {
+    "slug": "three-way-matching",
+    "title": "Three-way matching for purchase invoices: PO, receipt and invoice",
+    "description": "Three-way matching of purchase order, goods receipt and supplier invoice helps contractors pay only for what was received, at the agreed price, without duplicates.",
+    "category": "Procurement",
+    "author": "ConBase team",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Purchase invoice matching is the last checkpoint before money leaves the company. In construction, where materials are delivered in batches to many sites, invoices can arrive before or after the goods, prices can differ from the order, and one batch can be invoiced twice. If accounts pays from the invoice alone, the company is paying on the supplier’s word."
+      },
+      {
+        "type": "p",
+        "text": "Three-way matching cross-checks three independent documents: the purchase order, the goods receipt and the invoice. This article explains how it works, how to handle discrepancies and which site-specific situations to watch for."
+      },
+      {
+        "type": "h2",
+        "text": "What three-way matching is"
+      },
+      {
+        "type": "p",
+        "text": "Each document is created by a different function and answers a different question:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Purchase order (PO) – created and approved by procurement: what did we agree to buy, how much, at what price?",
+          "Goods receipt – created by the warehouse or site on delivery: what did we actually receive, how much, in acceptable condition?",
+          "Invoice – issued by the supplier: how much is the supplier asking us to pay?"
+        ]
+      },
+      {
+        "type": "p",
+        "text": "An invoice is approved for payment only when invoiced quantities do not exceed received quantities and the unit price does not exceed the PO price (within an agreed tolerance). Two-way matching (PO and invoice only) skips receiving, so it cannot catch invoices for goods never delivered."
+      },
+      {
+        "type": "h2",
+        "text": "Why contractors need three-way matching"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Multiple deliveries: a rebar order may arrive in six to eight loads over two months, invoiced monthly or by batch.",
+          "Goods are received on site, and paper delivery notes are easily lost before reaching accounts.",
+          "Short, wrong or damaged deliveries are common but not always reflected on the invoice.",
+          "Invoice prices may differ from the PO when suppliers adjust to market prices on their own.",
+          "Risk of duplicate payment when the same invoice is resubmitted or booked to two projects."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "The matching process step by step"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "The PO is approved and sent, stating material codes, quantities, unit prices and delivery terms.",
+          "On delivery, the storekeeper or site materials officer records a receipt against the PO, with quantity received and condition.",
+          "Any discrepancy (short, over, wrong specification, damaged) is recorded in a receipt discrepancy report acknowledged by the supplier.",
+          "When the invoice arrives, accounts links it to the PO and related receipts, line by line.",
+          "The system or accountant compares quantity and price; matched lines are accepted, mismatches are routed for resolution.",
+          "Only matched invoices go into payment requests and the payment plan."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Handling discrepancies: a worked example"
+      },
+      {
+        "type": "p",
+        "text": "Hypothetical example: a PO for 20 tonnes of D20 rebar at VND 15.2 million per tonne. The site receives three loads: 8, 7 and 4.8 tonnes (the last load 0.2 tonnes short, with a discrepancy report). The supplier invoices 20 tonnes at VND 15.5 million per tonne."
+      },
+      {
+        "type": "p",
+        "text": "Matching shows two discrepancies: the invoiced quantity (20 t) exceeds the received quantity (19.8 t), and the invoice price is VND 0.3 million per tonne above the PO. The total difference is about VND 9 million. Accounts does not pay in full but returns it to procurement, who works with the supplier to correct the invoice – or, if the price increase is justified, obtains an appendix or approved PO amendment first."
+      },
+      {
+        "type": "h3",
+        "text": "Tolerances and authority"
+      },
+      {
+        "type": "p",
+        "text": "Define an acceptable tolerance (for example small rounding differences) and who may accept differences beyond it. The person accepting a discrepancy should not be the person who placed the order, and every acceptance should record a reason."
+      },
+      {
+        "type": "h2",
+        "text": "Special situations to watch for"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Invoice before goods: record the invoice as pending and do not pay until there is a receipt.",
+          "One invoice for several POs, or several invoices for one PO: match by line, not by total.",
+          "Supplier advances: deduct advances already paid so you do not overpay.",
+          "Returns to supplier: return notes must reduce the received quantity used for matching.",
+          "Services and subcontractors: the “goods receipt” is replaced by a measured quantity acceptance."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Rules on issuing, receiving and storing e-invoices can change; consult current regulations and your chief accountant or tax adviser when designing the process."
+      },
+      {
+        "type": "quote",
+        "text": "No receipt, no payment – the simplest rule for never paying for goods that have not arrived."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports three-way matching"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP provides PO – receipt – invoice matching: purchase invoices are matched against the PO and the stock receipts created from it. The system tracks batch deliveries, pending receipts, receipt discrepancy reports, supplier payment requests (advance, payment, settlement, advance recovery) and accounts payable. A payment order is marked as paid only when a different user confirms it with a bank reference."
+      },
+      {
+        "type": "p",
+        "text": "In addition, cost anomaly rules can flag suspected duplicate invoices within about seven days and payables exceeding the contract value; thresholds are currently fixed and decisions always rest with people. ConBase records invoices issued by other systems and is not certified e-invoicing software. You can request a demo to see the matching flow on sample data."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is three-way matching in procurement?",
+        "a": "It compares the purchase order, goods receipt and supplier invoice before payment, so you pay only for quantities received at the agreed price."
+      },
+      {
+        "q": "What is the difference between two-way and three-way matching?",
+        "a": "Two-way matching compares only the PO and invoice; three-way matching adds the goods receipt, so it catches invoices for goods not delivered or delivered short."
+      },
+      {
+        "q": "What if the invoice price is higher than the PO?",
+        "a": "Hold payment of the difference and route it to procurement to resolve with the supplier; accept it only with a valid appendix or approved PO amendment."
+      },
+      {
+        "q": "How does matching work for subcontractors?",
+        "a": "The goods receipt is replaced by a measured quantity acceptance: payment is based on the contract, accepted quantities, advances to recover and retentions."
+      }
+    ]
+  }
+}

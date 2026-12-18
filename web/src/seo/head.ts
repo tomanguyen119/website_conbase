@@ -2,6 +2,7 @@ import { site } from '../config/site';
 import { content } from '../content';
 import type { ShotId } from '../content/shots';
 import { shotSrc } from '../content/shots';
+import { getArticleBody } from '../content/articles';
 import { locales, matchPath, localeOfPath, pathOf, type Locale, type PageDef, type SolutionKey, type IndustryKey, type ArticleKey } from '../i18n/routes';
 
 export interface Crumb { name: string; path: string }
@@ -99,11 +100,16 @@ export function headFor(pathname: string): HeadData {
   }
   if (page.kind === 'article') {
     const a = c.articles[page.param as ArticleKey];
+    const body = getArticleBody(a.key, locale);
     jsonLd.push({
       '@type': 'Article', headline: a.title, description: a.description, inLanguage: locale, datePublished: a.published, dateModified: a.updated ?? a.published,
       author: { '@type': 'Organization', name: a.author }, publisher: { '@id': `${site.url}/#organization` }, image: abs(shotSrc(a.cover)),
       mainEntityOfPage: canonical, articleSection: a.category,
+      ...(body && { wordCount: body.body.reduce((n, b) => n + (b.text ?? b.items?.join(' ') ?? '').split(/\s+/).filter(Boolean).length, 0) }),
     });
+    if (body?.faq.length) {
+      jsonLd.push({ '@type': 'FAQPage', mainEntity: body.faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
+    }
   }
   return {
     lang: locale, title, description, canonical: page.noindex ? undefined : canonical,

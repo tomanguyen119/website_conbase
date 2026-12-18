@@ -1,0 +1,363 @@
+{
+  "key": "earned-value-management",
+  "published": "2026-12-18",
+  "cover": "costControl",
+  "modules": [
+    "cost",
+    "project",
+    "reporting"
+  ],
+  "related": [
+    "progress-by-verified-quantity",
+    "cost-control-wbs-cbs",
+    "project-profitability"
+  ],
+  "vi": {
+    "slug": "earned-value-evm-xay-dung",
+    "title": "Earned value trong xây dựng: hiểu đúng PV, EV, AC, CPI, SPI, EAC",
+    "description": "Earned value trong xây dựng dễ hiểu: PV, EV, AC, CPI, SPI, EAC kèm ví dụ tính toán, các bẫy dữ liệu thường gặp và cách nhà thầu bắt đầu áp dụng EVM.",
+    "category": "Quản lý dự án",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 7,
+    "body": [
+      {
+        "type": "p",
+        "text": "Earned value trong xây dựng (quản lý giá trị thu được – EVM) trả lời một câu hỏi mà báo cáo chi phí thông thường không trả lời được: với số tiền đã chi, dự án đã làm được bao nhiêu việc, và nếu cứ tiếp tục như vậy thì khi hoàn thành sẽ tốn bao nhiêu? Nhiều báo cáo hiện nay chỉ so sánh “đã chi” với “ngân sách”, nên một dự án chi ít hơn kế hoạch dễ bị hiểu nhầm là tiết kiệm, trong khi thực chất là đang chậm tiến độ."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết giải thích các chỉ số cốt lõi của EVM bằng một ví dụ giả định, chỉ ra những bẫy dữ liệu thường gặp ở công trường Việt Nam và điều kiện để các chỉ số này thực sự đáng tin."
+      },
+      {
+        "type": "h2",
+        "text": "Ba đại lượng nền tảng: PV, EV, AC"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "PV (Planned Value – giá trị kế hoạch): phần ngân sách của khối lượng công việc theo kế hoạch phải hoàn thành tính đến ngày báo cáo.",
+          "EV (Earned Value – giá trị thu được): phần ngân sách tương ứng với khối lượng công việc thực tế đã hoàn thành đến ngày báo cáo, tính theo đơn giá ngân sách.",
+          "AC (Actual Cost – chi phí thực tế): chi phí thực tế đã phát sinh để làm ra khối lượng đó."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Điểm mấu chốt là cả ba đại lượng phải đo trên cùng một cơ sở: cùng ngân sách (BAC – Budget at Completion), cùng cấu trúc WBS và cùng ngày cắt số liệu. EV không phải là số tiền đã nghiệm thu với chủ đầu tư, cũng không phải doanh thu; nó là ngân sách “được kiếm về” nhờ khối lượng đã làm."
+      },
+      {
+        "type": "h2",
+        "text": "Các chỉ số chênh lệch và hiệu suất"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "CV = EV − AC (chênh lệch chi phí): âm nghĩa là làm cùng khối lượng nhưng tốn hơn ngân sách.",
+          "SV = EV − PV (chênh lệch tiến độ, tính bằng tiền): âm nghĩa là làm được ít hơn kế hoạch.",
+          "CPI = EV / AC (chỉ số hiệu suất chi phí): nhỏ hơn 1 là đang vượt chi phí.",
+          "SPI = EV / PV (chỉ số hiệu suất tiến độ): nhỏ hơn 1 là đang chậm.",
+          "EAC (dự báo tổng chi phí khi hoàn thành), ETC = EAC − AC (chi phí còn lại), VAC = BAC − EAC (chênh lệch dự kiến khi hoàn thành).",
+          "TCPI = (BAC − EV) / (BAC − AC): hiệu suất chi phí cần đạt cho phần còn lại để không vượt ngân sách."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Ví dụ giả định: một dự án sau 5 tháng"
+      },
+      {
+        "type": "p",
+        "text": "Một công trình có ngân sách thi công BAC = 10 tỷ đồng, thời gian 12 tháng. Cuối tháng 5, theo kế hoạch phải hoàn thành khối lượng tương ứng PV = 4,0 tỷ. Khối lượng thực tế đã được kỹ sư giám sát xác nhận, nhân với đơn giá ngân sách, cho EV = 3,5 tỷ. Sổ chi phí dự án ghi nhận AC = 3,8 tỷ."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "CV = 3,5 − 3,8 = −0,3 tỷ; CPI = 3,5 / 3,8 ≈ 0,92.",
+          "SV = 3,5 − 4,0 = −0,5 tỷ; SPI = 3,5 / 4,0 = 0,875.",
+          "EAC theo CPI = BAC / CPI ≈ 10,86 tỷ; ETC ≈ 7,06 tỷ; VAC ≈ −0,86 tỷ.",
+          "TCPI = (10 − 3,5) / (10 − 3,8) ≈ 1,05 – phần còn lại phải làm hiệu quả hơn ngân sách khoảng 5% mới giữ được BAC."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Nếu chỉ nhìn báo cáo truyền thống, dự án “mới chi 3,8 trên 4,0 tỷ kế hoạch” và có vẻ ổn. EVM cho thấy dự án vừa chậm vừa tốn: làm ít hơn kế hoạch 12,5% và mỗi đồng chi ra chỉ tạo ra khoảng 0,92 đồng giá trị theo ngân sách."
+      },
+      {
+        "type": "h3",
+        "text": "Chọn phương pháp tính EAC phù hợp"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "EAC = AC + (BAC − EV): giả định phần còn lại sẽ đúng ngân sách – khi sai lệch là do sự cố một lần. Ví dụ trên: 10,3 tỷ.",
+          "EAC = BAC / CPI: giả định hiệu suất chi phí hiện tại tiếp diễn. Ví dụ trên: khoảng 10,86 tỷ.",
+          "EAC = AC + (BAC − EV) / (CPI × SPI): khi chậm tiến độ cũng kéo theo chi phí, như phải tăng ca, thuê thêm máy. Ví dụ trên: khoảng 11,87 tỷ.",
+          "EAC từ dự toán lại phần còn lại (bottom-up): khi điều kiện đã thay đổi căn bản, như giá vật liệu biến động mạnh hay thiết kế thay đổi."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Khoảng cách giữa các phương pháp – từ 10,3 đến gần 11,9 tỷ trong ví dụ – chính là thông tin quản trị: giám đốc dự án cần giải thích vì sao chọn giả định nào, thay vì chỉ báo một con số."
+      },
+      {
+        "type": "h2",
+        "text": "Đọc CPI và SPI cùng nhau"
+      },
+      {
+        "type": "p",
+        "text": "Mỗi chỉ số riêng lẻ dễ gây hiểu nhầm; đặt hai chỉ số cạnh nhau sẽ cho bức tranh rõ hơn:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "CPI ≥ 1 và SPI ≥ 1: dự án đang tốt, nhưng cần kiểm tra xem chi phí có bị ghi nhận thiếu hay không.",
+          "CPI ≥ 1 và SPI < 1: chi tiêu hiệu quả nhưng chậm – thường do thiếu nhân lực, vật tư về trễ hoặc mặt bằng chưa sẵn sàng.",
+          "CPI < 1 và SPI ≥ 1: đang đẩy nhanh bằng cách tốn thêm tiền, như tăng ca, thuê máy bổ sung.",
+          "CPI < 1 và SPI < 1: vừa chậm vừa tốn – cần xem lại biện pháp thi công, năng suất tổ đội và giá mua ngay."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Xu hướng qua ba, bốn kỳ báo cáo hữu ích hơn một lát cắt đơn lẻ: CPI giảm dần từ 0,98 xuống 0,92 đáng lo hơn một CPI ổn định ở mức 0,95."
+      },
+      {
+        "type": "h2",
+        "text": "Những bẫy dữ liệu khiến EVM sai lệch"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "EV tính từ phần trăm cảm tính: “móng xong khoảng 70%” không phải là dữ liệu. EV nên tính từ khối lượng đã được xác nhận theo từng công việc WBS.",
+          "AC thiếu hoặc trễ: hóa đơn về chậm, vật tư xuất kho chưa phân bổ, chi phí thầu phụ chưa nghiệm thu – AC thấp giả tạo làm CPI đẹp giả tạo.",
+          "Lệch thời điểm: PV cắt ngày 30, EV cập nhật ngày 25, AC lấy theo tháng kế toán.",
+          "Ngân sách không có phân bổ theo thời gian: thiếu kế hoạch theo tháng thì không tính được PV.",
+          "Phát sinh chưa cập nhật vào ngân sách: EV tăng theo khối lượng phát sinh nhưng BAC vẫn là ngân sách gốc."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Cũng cần lưu ý SPI tính bằng tiền sẽ tự tiến về 1 khi dự án gần hoàn thành, kể cả khi dự án trễ hạn. Ở giai đoạn cuối, nên kết hợp với phân tích tiến độ theo mốc và đường găng thay vì chỉ nhìn SPI."
+      },
+      {
+        "type": "quote",
+        "text": "EVM chỉ đáng tin bằng dữ liệu khối lượng đã xác nhận và chi phí được ghi nhận đúng kỳ."
+      },
+      {
+        "type": "h2",
+        "text": "Áp dụng EVM từng bước cho nhà thầu"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Chuẩn hóa WBS và mã chi phí, gắn ngân sách vào từng nút WBS.",
+          "Phân bổ ngân sách theo tháng để có đường PV.",
+          "Báo cáo khối lượng hoàn thành theo công việc WBS, có người xác nhận.",
+          "Ghi nhận chi phí thực tế đúng kỳ, phân bổ về WBS và mã chi phí.",
+          "Bắt đầu với CPI, SPI và một phương pháp EAC ở cấp dự án; mở rộng xuống hạng mục khi dữ liệu đã ổn định."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ earned value như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP tổ chức chi phí theo ma trận WBS × mã chi phí với các giai đoạn ngân sách – cam kết – thực tế – dự báo – quyết toán, ngân sách có phiên bản gốc và điều chỉnh cùng phân bổ theo tháng. Tiến độ được tổng hợp từ các báo cáo khối lượng đã qua xác nhận bốn mắt, không dựa trên phần trăm tự khai. Dự báo hỗ trợ nhiều phương pháp EAC (theo cam kết, theo ngân sách còn lại, theo CPI) và dự báo theo khối lượng còn lại hoặc nhập tay; có kịch bản ước tính ảnh hưởng chậm tiến độ."
+      },
+      {
+        "type": "p",
+        "text": "Một nguyên tắc thiết kế đáng lưu ý: trong phân tích lợi nhuận dự án, ConBase tách riêng số thực tế, kế hoạch và dự báo, và chỉ hiển thị EV, CPI, SPI khi dữ liệu đủ tin cậy – thay vì đưa ra một chỉ số đẹp nhưng sai. Bạn có thể đăng ký demo để xem các chỉ số này trên dữ liệu mẫu."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Earned value (EV) trong xây dựng là gì?",
+        "a": "EV là phần ngân sách tương ứng với khối lượng công việc thực tế đã hoàn thành tại ngày báo cáo, tính theo đơn giá ngân sách. Nó cho biết dự án đã “kiếm được” bao nhiêu giá trị so với số tiền đã chi."
+      },
+      {
+        "q": "CPI và SPI bao nhiêu là tốt?",
+        "a": "Bằng hoặc lớn hơn 1 nghĩa là đúng hoặc tốt hơn kế hoạch. Quan trọng hơn con số tuyệt đối là xu hướng qua các kỳ và nguyên nhân phía sau."
+      },
+      {
+        "q": "EV có giống giá trị nghiệm thu thanh toán với chủ đầu tư không?",
+        "a": "Không. EV tính theo ngân sách nội bộ của nhà thầu, còn giá trị nghiệm thu tính theo đơn giá hợp đồng; hai con số thường khác nhau."
+      },
+      {
+        "q": "Doanh nghiệp nhỏ có cần áp dụng EVM không?",
+        "a": "Có thể bắt đầu đơn giản với CPI, SPI và EAC ở cấp dự án, miễn là có khối lượng được xác nhận và chi phí ghi nhận đúng kỳ."
+      }
+    ]
+  },
+  "en": {
+    "slug": "earned-value-management-construction",
+    "title": "Earned value management in construction: PV, EV, AC, CPI, SPI, EAC",
+    "description": "Earned value management in construction explained: PV, EV, AC, CPI, SPI and EAC with a worked example, common data traps and a practical way to start.",
+    "category": "Project management",
+    "author": "ConBase team",
+    "readingMinutes": 7,
+    "body": [
+      {
+        "type": "p",
+        "text": "Earned value management in construction (EVM) answers a question that ordinary cost reports cannot: for the money spent, how much work has actually been done – and if things continue this way, what will the project cost at completion? Many reports only compare “spent” with “budget”, so a project spending less than planned looks like it is saving money when it is actually running late."
+      },
+      {
+        "type": "p",
+        "text": "This article explains the core EVM indicators with a hypothetical example, highlights the data traps common on construction sites and sets out the conditions under which these figures can be trusted."
+      },
+      {
+        "type": "h2",
+        "text": "Three base measures: PV, EV, AC"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "PV (Planned Value): the budgeted cost of the work scheduled to be complete by the reporting date.",
+          "EV (Earned Value): the budgeted cost of the work actually completed by the reporting date, valued at budget rates.",
+          "AC (Actual Cost): the actual cost incurred to complete that work."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "All three must be measured on the same basis: the same budget (BAC – Budget at Completion), the same WBS and the same cut-off date. EV is not the amount certified by the client, nor revenue; it is the budget “earned” by the work done."
+      },
+      {
+        "type": "h2",
+        "text": "Variance and performance indicators"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "CV = EV − AC (cost variance): negative means the same work cost more than budgeted.",
+          "SV = EV − PV (schedule variance in money): negative means less work done than planned.",
+          "CPI = EV / AC (cost performance index): below 1 means overrunning cost.",
+          "SPI = EV / PV (schedule performance index): below 1 means behind schedule.",
+          "EAC (estimate at completion), ETC = EAC − AC (estimate to complete), VAC = BAC − EAC (variance at completion).",
+          "TCPI = (BAC − EV) / (BAC − AC): the cost efficiency required on the remaining work to stay within budget."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Hypothetical example: a project after five months"
+      },
+      {
+        "type": "p",
+        "text": "A project has a construction budget BAC of VND 10 billion over 12 months. At the end of month 5, the plan calls for work worth PV = 4.0 billion. Quantities verified by the site supervisor, multiplied by budget rates, give EV = 3.5 billion. The project cost ledger shows AC = 3.8 billion."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "CV = 3.5 − 3.8 = −0.3 billion; CPI = 3.5 / 3.8 ≈ 0.92.",
+          "SV = 3.5 − 4.0 = −0.5 billion; SPI = 3.5 / 4.0 = 0.875.",
+          "EAC using CPI = BAC / CPI ≈ 10.86 billion; ETC ≈ 7.06 billion; VAC ≈ −0.86 billion.",
+          "TCPI = (10 − 3.5) / (10 − 3.8) ≈ 1.05 – the remaining work must be about 5% more efficient than budget to hold BAC."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "A traditional report would say the project has “spent only 3.8 of a planned 4.0 billion” and looks fine. EVM shows it is both late and expensive: 12.5% less work than planned, and each dong spent produces only about 0.92 dong of budgeted value."
+      },
+      {
+        "type": "h3",
+        "text": "Choosing an EAC method"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "EAC = AC + (BAC − EV): assumes the remaining work runs to budget – for one-off problems. Example: 10.3 billion.",
+          "EAC = BAC / CPI: assumes current cost performance continues. Example: about 10.86 billion.",
+          "EAC = AC + (BAC − EV) / (CPI × SPI): when delay also drives cost, such as overtime or extra equipment. Example: about 11.87 billion.",
+          "Bottom-up re-estimate of remaining work: when conditions have changed fundamentally, such as sharp material price moves or design changes."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "The spread between methods – from 10.3 to almost 11.9 billion in the example – is itself management information: the project manager should explain which assumption applies rather than report a single number."
+      },
+      {
+        "type": "h2",
+        "text": "Read CPI and SPI together"
+      },
+      {
+        "type": "p",
+        "text": "Each index alone can mislead; side by side they tell a clearer story:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "CPI ≥ 1 and SPI ≥ 1: the project is healthy – but check that costs are not under-recorded.",
+          "CPI ≥ 1 and SPI < 1: spending efficiently but late – often due to labour shortages, late materials or site access not being ready.",
+          "CPI < 1 and SPI ≥ 1: buying speed with money, such as overtime or extra equipment hire.",
+          "CPI < 1 and SPI < 1: late and over cost – review the construction method, crew productivity and purchase prices immediately."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Looking at the trend over three or four reporting periods is more useful than a single snapshot: a CPI that slides from 0.98 to 0.92 deserves more attention than a stable 0.95."
+      },
+      {
+        "type": "h2",
+        "text": "Data traps that distort EVM"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "EV from gut-feel percentages: “foundations about 70% done” is not data. EV should come from verified quantities per WBS activity.",
+          "Missing or late AC: late invoices, unallocated material issues and uncertified subcontract work make AC artificially low and CPI artificially good.",
+          "Mismatched cut-offs: PV at day 30, EV updated on day 25, AC on the accounting month.",
+          "No time-phased budget: without a monthly plan, there is no PV.",
+          "Variations not reflected in the budget: EV grows with variation quantities while BAC remains the original budget."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Note also that a money-based SPI drifts back to 1 as the project nears completion, even if it finishes late. In the final stages, combine it with milestone and critical-path analysis rather than relying on SPI alone."
+      },
+      {
+        "type": "quote",
+        "text": "EVM is only as reliable as your verified quantities and your on-time cost records."
+      },
+      {
+        "type": "h2",
+        "text": "Introducing EVM step by step"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Standardise the WBS and cost codes and attach budget to each WBS node.",
+          "Phase the budget by month to obtain the PV curve.",
+          "Report completed quantities per WBS activity, with a verifier.",
+          "Record actual costs in the right period and allocate them to WBS and cost codes.",
+          "Start with CPI, SPI and one EAC method at project level; go down to work-package level once data is stable."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports earned value"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP organises cost in a WBS × cost code matrix across budget, committed, incurred, forecast and settled stages, with original and revised budget versions and monthly phasing. Progress is rolled up from quantity entries that have passed four-eyes verification, not self-declared percentages. Forecasting supports several EAC methods (committed-based, budget-remaining and CPI-based) and forecasts by remaining quantity or manual entry; a delay scenario provides an estimated impact of schedule slippage."
+      },
+      {
+        "type": "p",
+        "text": "One design principle is worth noting: in project profitability analysis, ConBase separates actual, plan and forecast figures and shows EV, CPI and SPI only when the underlying data is reliable – rather than presenting an attractive but wrong number. You can request a demo to see these indicators on sample data."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is earned value in construction?",
+        "a": "EV is the budgeted cost of the work actually completed at the reporting date. It shows how much value the project has “earned” relative to the money spent."
+      },
+      {
+        "q": "What are good CPI and SPI values?",
+        "a": "1 or above means on or better than plan. The trend over several periods and the causes behind it matter more than a single value."
+      },
+      {
+        "q": "Is EV the same as the value certified by the client?",
+        "a": "No. EV uses the contractor’s internal budget rates, while certified value uses contract rates; the two usually differ."
+      },
+      {
+        "q": "Should small contractors use EVM?",
+        "a": "They can start simply with CPI, SPI and EAC at project level, provided quantities are verified and costs are recorded in the right period."
+      }
+    ]
+  }
+}

@@ -29,7 +29,7 @@ export const ui: UiStrings = {
   industry: { context: 'Industry characteristics', challenges: 'Common challenges', solution: 'How ConBase helps', modules: 'Recommended modules', process: 'Recommended management process', benefits: 'Benefits' },
   breadcrumbHome: 'Home',
   gallery: { open: 'Enlarge image', close: 'Close', prev: 'Previous image', next: 'Next image', of: 'of', viewer: 'Screenshot viewer' },
-  article: { by: 'Author', published: 'Published', updated: 'Updated', minutes: 'min read', related: 'Related articles', modules: 'Related ConBase modules', categories: 'Topics' },
+  article: { by: 'Author', published: 'Published', updated: 'Updated', minutes: 'min read', related: 'Related articles', modules: 'Related ConBase modules', categories: 'Topics', faq: 'Frequently asked questions' },
   footer: {
     tagline: 'The complete construction business management platform.',
     slogan: 'Total Control. Cost Optimization. Operational Excellence.',

@@ -1,0 +1,291 @@
+{
+  "key": "rfq-sealed-quotation",
+  "published": "2026-12-18",
+  "cover": "rfq",
+  "modules": [
+    "procurement"
+  ],
+  "related": [
+    "purchase-request-to-po",
+    "price-book-management",
+    "ai-cost-anomaly-detection"
+  ],
+  "vi": {
+    "slug": "chao-gia-canh-tranh-rfq",
+    "title": "Chào giá cạnh tranh (RFQ) và niêm phong báo giá trong mua hàng",
+    "description": "Chào giá cạnh tranh RFQ minh bạch: cách lập yêu cầu báo giá, niêm phong báo giá đến giờ mở, so sánh và chấm điểm nhà cung cấp để mua đúng giá cho công trình.",
+    "category": "Quản lý mua hàng",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Chào giá cạnh tranh là cách đơn giản nhất để doanh nghiệp xây dựng mua đúng giá thị trường, nhưng cũng là khâu dễ bị “làm cho có” nhất. Ở nhiều công ty, yêu cầu báo giá (RFQ – Request for Quotation) được gửi qua tin nhắn, báo giá về rải rác qua email, và người mua có thể biết giá của nhà cung cấp này trước khi nhà cung cấp kia nộp. Khi đó, chào giá cạnh tranh chỉ còn là thủ tục hợp thức hóa một lựa chọn đã có sẵn."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết trình bày cách tổ chức một đợt chào giá cạnh tranh minh bạch: chuẩn bị hồ sơ yêu cầu, nguyên tắc niêm phong báo giá, mở và so sánh, chấm điểm, ra quyết định và lưu hồ sơ."
+      },
+      {
+        "type": "h2",
+        "text": "Chào giá cạnh tranh là gì và khi nào cần dùng"
+      },
+      {
+        "type": "p",
+        "text": "Chào giá cạnh tranh là việc gửi cùng một yêu cầu – cùng danh mục, khối lượng, quy cách, thời hạn giao – đến nhiều nhà cung cấp hoặc thầu phụ, nhận báo giá trong một khoảng thời gian xác định, rồi so sánh theo tiêu chí công bố trước. Trong doanh nghiệp tư nhân, đây là quy định nội bộ chứ không nhất thiết là thủ tục pháp lý; với dự án dùng vốn nhà nước, việc lựa chọn nhà thầu tuân theo pháp luật về đấu thầu và cần tham khảo quy định hiện hành."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Đơn hàng vật tư, thiết bị vượt một ngưỡng giá trị do công ty quy định.",
+          "Mặt hàng mới, chưa có hợp đồng nguyên tắc hoặc giá tham chiếu.",
+          "Gói thầu phụ nhân công hoặc khoán trọn gói một hạng mục.",
+          "Dịch vụ như vận chuyển, thuê máy, thí nghiệm vật liệu.",
+          "Khi giá thị trường biến động mạnh, cần cập nhật lại giá tham chiếu."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Chuẩn bị yêu cầu báo giá rõ ràng"
+      },
+      {
+        "type": "p",
+        "text": "Báo giá chỉ so sánh được khi các nhà cung cấp chào trên cùng một cơ sở. Hồ sơ RFQ nên có:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Danh mục hàng hóa theo mã vật tư chuẩn, quy cách kỹ thuật, tiêu chuẩn áp dụng, mác hoặc thương hiệu chấp nhận.",
+          "Khối lượng, đơn vị tính và kế hoạch giao theo đợt nếu có.",
+          "Địa điểm giao (tại chân công trình hay tại kho nhà cung cấp) và ai chịu chi phí vận chuyển, bốc dỡ.",
+          "Điều kiện thanh toán dự kiến, tạm ứng, bảo hành.",
+          "Hạn nộp báo giá và thời gian hiệu lực của báo giá.",
+          "Tiêu chí đánh giá và trọng số, công bố trước cho tất cả nhà cung cấp."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Một lỗi phổ biến là để nhà cung cấp tự chọn quy cách, dẫn đến báo giá rẻ nhất lại là hàng chất lượng thấp hơn. Lỗi khác là không ghi rõ giá đã gồm VAT và vận chuyển hay chưa, khiến bảng so sánh sai ngay từ đầu."
+      },
+      {
+        "type": "h2",
+        "text": "Niêm phong báo giá: vì sao quan trọng"
+      },
+      {
+        "type": "p",
+        "text": "Niêm phong báo giá nghĩa là không ai – kể cả người mua, trưởng phòng hay giám đốc – xem được giá chào trước thời điểm mở chung. Với hồ sơ giấy, đó là phong bì dán kín, ký giáp lai. Với hệ thống số, đó là cơ chế ẩn giá đến khi đợt chào giá được đóng và mở chính thức."
+      },
+      {
+        "type": "p",
+        "text": "Lợi ích của niêm phong không chỉ là chống gian lận. Nó bảo vệ chính nhân viên mua hàng khỏi áp lực và nghi ngờ; nó khiến nhà cung cấp tin rằng cuộc chơi công bằng nên chào giá tốt nhất ngay từ đầu, thay vì giữ dư địa để “ép giá vòng sau”. Doanh nghiệp nên quy định rõ: báo giá nộp sau hạn không được nhận, hoặc chỉ được nhận khi có phê duyệt ngoại lệ ghi lại lý do."
+      },
+      {
+        "type": "h2",
+        "text": "Mở, so sánh và chấm điểm báo giá"
+      },
+      {
+        "type": "p",
+        "text": "Sau khi mở, bảng so sánh nên đặt các báo giá cạnh nhau theo từng dòng hàng, quy về cùng điều kiện (cùng đơn vị tính, cùng điều kiện giao, cùng trạng thái thuế). Ngoài tổng giá, hãy xem đơn giá từng dòng: một nhà cung cấp có thể rẻ ở tổng nhưng đắt bất thường ở một vài mặt hàng chủ lực."
+      },
+      {
+        "type": "p",
+        "text": "Ví dụ giả định về chấm điểm: giá chiếm 60%, thời gian giao 20%, điều kiện thanh toán 10%, năng lực và kinh nghiệm cung ứng 10%. Nhà cung cấp X chào thấp hơn Y khoảng 2%, nhưng giao chậm hơn hai tuần so với tiến độ thi công cần. Với trọng số trên, Y có thể đạt tổng điểm cao hơn – và quan trọng hơn, quyết định được giải thích bằng tiêu chí đã công bố, không phải cảm tính."
+      },
+      {
+        "type": "h3",
+        "text": "Dấu hiệu cần xem xét kỹ"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Các báo giá gần như giống hệt nhau về con số hoặc định dạng.",
+          "Một nhà cung cấp luôn thắng với chênh lệch rất nhỏ so với người thứ hai.",
+          "Giá thắng cao rõ rệt so với lịch sử mua cùng mặt hàng.",
+          "Số nhà cung cấp tham gia ít hơn mức quy định nhưng vẫn tiến hành chọn.",
+          "Báo giá sửa đổi sau thời điểm mở."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Ra quyết định và lưu hồ sơ"
+      },
+      {
+        "type": "p",
+        "text": "Quyết định chọn nhà cung cấp nên được phê duyệt bởi người không trực tiếp chấm, và lưu kèm: danh sách nhà cung cấp được mời, báo giá gốc, bảng so sánh, điểm đánh giá, lý do chọn. Bộ hồ sơ này cần cho kiểm toán nội bộ, cho đối chiếu khi quyết toán và cho lần mua sau. Từ kết quả chọn, đơn đặt hàng hoặc hợp đồng được lập với đúng đơn giá đã chào, tránh việc “điều chỉnh giá” sau khi đã chọn."
+      },
+      {
+        "type": "quote",
+        "text": "Chào giá cạnh tranh chỉ thật sự cạnh tranh khi không ai nhìn thấy giá trước giờ mở và mọi quyết định được giải thích bằng tiêu chí đã công bố."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ chào giá cạnh tranh như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP có chức năng RFQ niêm phong: đợt chào giá đi qua các bước phát hành – đóng – mở – chọn, và giá chào được ẩn với tất cả người dùng cho đến khi đợt chào giá được mở. Sau khi mở, hệ thống cung cấp bảng so sánh báo giá, ghi nhận đánh giá và kết quả chọn; đơn đặt hàng có thể được tạo trực tiếp từ kết quả chọn. RFQ có thể được tạo từ phiếu yêu cầu vật tư hoặc từ gói thầu phụ. Nhà cung cấp tự đăng ký, nộp báo giá và xem đơn hàng qua cổng nhà cung cấp."
+      },
+      {
+        "type": "p",
+        "text": "Sau khi mua, quy tắc phát hiện bất thường chi phí có thể đánh dấu giá mua cao hơn khoảng 15% so với trung vị lịch sử cùng vật tư để người phụ trách xem xét; ngưỡng này hiện cố định, và hệ thống chỉ cảnh báo, không tự thay đổi đơn hàng hay ngân sách. Lưu ý ConBase hiện chưa có mô-đun xếp hạng nhà cung cấp riêng. Doanh nghiệp có thể đăng ký demo để xem quy trình RFQ trên dữ liệu mẫu."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Chào giá cạnh tranh cần tối thiểu bao nhiêu nhà cung cấp?",
+        "a": "Với mua sắm nội bộ, nhiều doanh nghiệp quy định tối thiểu ba báo giá cho đơn hàng vượt một ngưỡng giá trị. Với dự án dùng vốn nhà nước, cần áp dụng quy định hiện hành về lựa chọn nhà thầu."
+      },
+      {
+        "q": "Niêm phong báo giá là gì?",
+        "a": "Là nguyên tắc không ai được xem giá chào trước thời điểm mở chung, nhằm đảm bảo công bằng giữa các nhà cung cấp và bảo vệ người mua khỏi nghi ngờ."
+      },
+      {
+        "q": "Có nên luôn chọn nhà cung cấp giá thấp nhất?",
+        "a": "Không nhất thiết. Nên chấm điểm theo tiêu chí công bố trước như giá, thời gian giao, điều kiện thanh toán và năng lực cung ứng, sau khi đã quy các báo giá về cùng điều kiện."
+      },
+      {
+        "q": "RFQ khác hợp đồng nguyên tắc thế nào?",
+        "a": "RFQ là một đợt chào giá cho nhu cầu cụ thể; hợp đồng nguyên tắc cố định đơn giá hoặc cơ chế giá trong một khoảng thời gian để các đơn hàng sau áp dụng mà không cần chào giá lại."
+      }
+    ]
+  },
+  "en": {
+    "slug": "competitive-rfq-sealed-quotations",
+    "title": "Competitive RFQs and sealed quotations in construction procurement",
+    "description": "Run fair competitive RFQs: prepare clear requests, keep quotations sealed until opening, then compare and score suppliers to buy at the right price.",
+    "category": "Procurement",
+    "author": "ConBase team",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Competitive quotation is the simplest way for a contractor to buy at market price, yet it is also the step most often done “for the record”. In many companies, the request for quotation (RFQ) goes out by chat, quotes arrive scattered across email, and the buyer can see one supplier’s price before another has submitted. At that point, the competitive RFQ is just paperwork justifying a choice already made."
+      },
+      {
+        "type": "p",
+        "text": "This article explains how to run a transparent competitive RFQ: preparing the request, sealing quotations, opening and comparing, scoring, deciding and keeping the record."
+      },
+      {
+        "type": "h2",
+        "text": "What a competitive RFQ is and when to use it"
+      },
+      {
+        "type": "p",
+        "text": "A competitive RFQ sends the same request – same items, quantities, specifications and delivery window – to several suppliers or subcontractors, collects quotes within a fixed period and compares them against criteria published in advance. In private companies this is an internal rule, not necessarily a legal procedure; for publicly funded projects, contractor selection follows procurement law, and current regulations should be checked."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Material or equipment orders above a value threshold set by the company.",
+          "New items with no framework agreement or reference price.",
+          "Labour-only or lump-sum subcontract packages.",
+          "Services such as transport, plant hire and material testing.",
+          "Periods of volatile market prices, when reference prices need refreshing."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Preparing a clear request for quotation"
+      },
+      {
+        "type": "p",
+        "text": "Quotes can only be compared if every supplier prices the same thing. An RFQ pack should include:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Items by standard material code, technical specification, applicable standards and acceptable brands.",
+          "Quantities, units and a delivery schedule by batch if relevant.",
+          "Delivery point (on site or ex-warehouse) and who bears transport and unloading.",
+          "Expected payment terms, advance and warranty.",
+          "Submission deadline and quote validity period.",
+          "Evaluation criteria and weights, published to all suppliers in advance."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "A common mistake is letting suppliers choose the specification, so the cheapest quote turns out to be a lower grade. Another is not stating whether prices include VAT and transport, which corrupts the comparison from the start."
+      },
+      {
+        "type": "h2",
+        "text": "Sealed quotations: why they matter"
+      },
+      {
+        "type": "p",
+        "text": "Sealing means nobody – not the buyer, the procurement manager or the director – can see quoted prices before the common opening. On paper, that is a signed, sealed envelope. In a digital system, it is a mechanism that hides prices until the RFQ is closed and formally opened."
+      },
+      {
+        "type": "p",
+        "text": "Sealing does more than prevent fraud. It protects buyers from pressure and suspicion, and it convinces suppliers the process is fair, so they quote their best price first time instead of holding back margin for a “second round”. Make the rule explicit: late quotes are rejected, or accepted only with a recorded exception approval."
+      },
+      {
+        "type": "h2",
+        "text": "Opening, comparing and scoring quotes"
+      },
+      {
+        "type": "p",
+        "text": "After opening, the comparison should place quotes side by side, line by line, normalised to the same unit, delivery terms and tax basis. Look beyond the total at line prices: a supplier may be cheapest overall but unusually expensive on a few key items."
+      },
+      {
+        "type": "p",
+        "text": "Hypothetical scoring example: price 60%, delivery time 20%, payment terms 10%, capability and track record 10%. Supplier X quotes about 2% below Y but delivers two weeks later than the schedule requires. With these weights Y may score higher – and, more importantly, the decision is explained by published criteria rather than instinct."
+      },
+      {
+        "type": "h3",
+        "text": "Red flags worth a closer look"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Quotes that are almost identical in figures or format.",
+          "One supplier that always wins by a tiny margin over the runner-up.",
+          "A winning price clearly above purchase history for the same item.",
+          "Fewer suppliers than required, yet the award goes ahead.",
+          "Quotes amended after opening."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Deciding and keeping the record"
+      },
+      {
+        "type": "p",
+        "text": "The award should be approved by someone who did not score the quotes, and filed with the invited supplier list, original quotes, comparison sheet, scores and reasons. This file supports internal audit, final account reconciliation and the next purchase. The PO or contract is then issued at exactly the quoted price, avoiding “price adjustments” after selection."
+      },
+      {
+        "type": "quote",
+        "text": "A competitive RFQ is only truly competitive when nobody sees prices before opening and every decision is explained by published criteria."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports competitive RFQs"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP provides sealed RFQs: each RFQ moves through issue – close – open – award, and quoted prices are hidden from all users until the RFQ is opened. After opening, the system provides a quotation comparison, records evaluations and the award, and a purchase order can be created directly from the award. RFQs can be raised from a purchase request or from a subcontract work package. Suppliers self-register, submit quotes and view orders through the supplier portal."
+      },
+      {
+        "type": "p",
+        "text": "After purchase, a cost anomaly rule can flag prices roughly 15% above the historical median for the same material for review; the threshold is currently fixed, and the system only flags – it does not change orders or budgets. Note that ConBase does not currently have a dedicated supplier rating module. You can request a demo to see the RFQ flow on sample data."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How many suppliers should a competitive RFQ include?",
+        "a": "For internal purchasing, many companies require at least three quotes above a value threshold. For publicly funded projects, apply the current contractor selection regulations."
+      },
+      {
+        "q": "What is a sealed quotation?",
+        "a": "It means nobody can see quoted prices before the common opening, keeping the process fair for suppliers and protecting buyers from suspicion."
+      },
+      {
+        "q": "Should we always pick the lowest price?",
+        "a": "Not necessarily. Score quotes against published criteria such as price, delivery time, payment terms and capability, after normalising them to the same conditions."
+      },
+      {
+        "q": "How does an RFQ differ from a framework agreement?",
+        "a": "An RFQ is a one-off quotation round for a specific need; a framework agreement fixes prices or a pricing mechanism for a period so later orders can use it without re-quoting."
+      }
+    ]
+  }
+}

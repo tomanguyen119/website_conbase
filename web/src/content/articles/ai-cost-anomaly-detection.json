@@ -1,0 +1,269 @@
+{
+  "key": "ai-cost-anomaly-detection",
+  "published": "2026-12-18",
+  "cover": "aiOs",
+  "modules": ["ai", "cost", "procurement"],
+  "related": ["three-way-matching", "cost-overrun-causes", "ai-in-construction-management"],
+  "vi": {
+    "slug": "ai-phat-hien-bat-thuong-chi-phi",
+    "title": "Phát hiện bất thường chi phí công trình: giá mua, hóa đơn trùng",
+    "description": "Phát hiện bất thường chi phí công trình bằng quy tắc và AI: giá mua cao bất thường, hóa đơn trùng, vật tư vượt định mức, chi phí đi trước tiến độ.",
+    "category": "AI trong ngành xây dựng",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 7,
+    "body": [
+      {
+        "type": "p",
+        "text": "Một dự án xây dựng có thể phát sinh hàng nghìn chứng từ: đơn hàng, phiếu nhập – xuất kho, hóa đơn nhà cung cấp, biên bản nghiệm thu thầu phụ, đề nghị thanh toán. Phát hiện bất thường chi phí trên khối lượng chứng từ đó bằng mắt thường gần như không khả thi, và thường chỉ được làm khi quyết toán – lúc đã quá muộn để sửa."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này giới thiệu các loại bất thường chi phí phổ biến trong doanh nghiệp xây dựng, cách hệ thống có thể quét chúng liên tục bằng quy tắc nghiệp vụ, vai trò thực sự của AI, và – quan trọng nhất – quy trình xử lý cảnh báo để chúng dẫn đến hành động thay vì bị bỏ qua."
+      },
+      {
+        "type": "h2",
+        "text": "Bất thường chi phí là gì và vì sao khó phát hiện"
+      },
+      {
+        "type": "p",
+        "text": "Bất thường không đồng nghĩa với sai phạm. Đó là một chứng từ hoặc một xu hướng lệch khỏi mức thông thường đủ để cần người xem lại. Một đơn giá thép cao hơn các lần mua trước có thể do giá thị trường tăng thật, do mua gấp số lượng nhỏ, hoặc do sai sót nhập liệu. Mục tiêu của hệ thống cảnh báo là đưa những trường hợp này lên đúng người, đúng lúc, kèm bằng chứng."
+      },
+      {
+        "type": "p",
+        "text": "Bất thường khó phát hiện vì dữ liệu nằm ở nhiều nơi: giá mua ở phòng mua hàng, định mức ở phòng dự toán, khối lượng ở công trường, hóa đơn ở kế toán. Chỉ khi các nguồn này nằm chung một hệ thống, có cùng mã dự án, WBS, mã chi phí và mã vật tư, việc đối chiếu tự động mới khả thi."
+      },
+      {
+        "type": "h2",
+        "text": "Bảy loại bất thường chi phí cần theo dõi"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Giá mua cao hơn lịch sử: đơn giá trên đơn hàng hoặc hóa đơn cao hơn đáng kể so với mức trung vị các lần mua trước của cùng vật tư.",
+          "Hóa đơn có dấu hiệu trùng: cùng nhà cung cấp, cùng giá trị hoặc số hóa đơn, ghi nhận trong khoảng thời gian ngắn.",
+          "Vượt ngân sách: chi phí cam kết hoặc thực tế của một hạng mục, mã chi phí vượt ngân sách được duyệt.",
+          "Chi phí chưa phân bổ: chi phí đã ghi nhận nhưng chưa gắn vào WBS hoặc mã chi phí, khiến báo cáo dự án thiếu.",
+          "Vật tư vượt định mức: lượng vật tư xuất dùng cho một công việc vượt định mức tính theo khối lượng thực hiện.",
+          "Chi phí đi trước tiến độ: tỷ lệ chi phí đã ghi nhận cao hơn rõ rệt so với tỷ lệ khối lượng hoàn thành.",
+          "Công nợ phải trả vượt giá trị hợp đồng: tổng giá trị đã thanh toán và phải trả cho nhà cung cấp, thầu phụ vượt giá trị hợp đồng và phụ lục."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Bảy loại này bao phủ phần lớn những chỗ chi phí “rò rỉ” thường gặp: mua đắt, trả hai lần, dùng phí vật tư, ghi chi phí sai chỗ và thanh toán vượt cam kết."
+      },
+      {
+        "type": "h2",
+        "text": "Quy tắc nghiệp vụ hay AI?"
+      },
+      {
+        "type": "p",
+        "text": "Phần lớn bảy loại trên có thể phát hiện hiệu quả bằng quy tắc với ngưỡng rõ ràng, ví dụ đơn giá cao hơn trung vị lịch sử quá một tỷ lệ phần trăm nhất định, hoặc tiến độ chi phí đi trước tiến độ khối lượng quá một số điểm phần trăm. Quy tắc có ưu điểm lớn: kết quả nhất quán, giải thích được và dễ kiểm toán. Khi một kế toán hỏi “vì sao hóa đơn này bị gắn cờ”, câu trả lời rất cụ thể."
+      },
+      {
+        "type": "p",
+        "text": "Mô hình học máy và AI tạo sinh có thể bổ sung ở các bước sau: giải thích cảnh báo bằng ngôn ngữ tự nhiên, gom nhóm các cảnh báo liên quan, hoặc tìm mẫu bất thường phức tạp hơn. Tuy nhiên, với doanh nghiệp đang bắt đầu, một bộ quy tắc tốt trên dữ liệu sạch thường mang lại giá trị nhanh và đáng tin hơn một mô hình phức tạp."
+      },
+      {
+        "type": "quote",
+        "text": "Hệ thống tìm ra điểm bất thường; con người quyết định đó là sai sót, rủi ro hay chuyện bình thường."
+      },
+      {
+        "type": "h2",
+        "text": "Ví dụ giả định: một tuần cảnh báo"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Đơn hàng xi măng ở dự án B có đơn giá cao hơn khoảng 20% so với trung vị sáu lần mua gần nhất. Người mua giải thích đây là đơn gấp từ nhà cung cấp gần công trường; giám đốc dự án chấp nhận và ghi chú lý do.",
+          "Hai hóa đơn cùng nhà cung cấp, cùng giá trị 186 triệu đồng được nhập cách nhau 3 ngày. Kế toán kiểm tra và phát hiện một hóa đơn bị nhập hai lần từ hai bản scan khác nhau; bản trùng được hủy trước khi thanh toán.",
+          "Hạng mục xây tường ở dự án C xuất gạch vượt định mức khoảng 12% so với khối lượng nghiệm thu. Chỉ huy trưởng kiểm tra và phát hiện một phần gạch được chuyển sang hạng mục khác nhưng chưa làm phiếu điều chuyển.",
+          "Chi phí thầu phụ cơ điện đã ghi nhận ở mức 70% giá trị hợp đồng trong khi khối lượng nghiệm thu mới khoảng 50%. Phòng hợp đồng rà soát và tạm dừng đề nghị thanh toán tiếp theo cho đến khi có biên bản nghiệm thu bổ sung."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Không phải cảnh báo nào cũng là sai phạm, nhưng mỗi cảnh báo đều được xử lý có người chịu trách nhiệm, có ghi chú lý do, và có thể xem lại khi quyết toán."
+      },
+      {
+        "type": "h2",
+        "text": "Quy trình xử lý cảnh báo hiệu quả"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Phân loại người nhận: cảnh báo giá mua đến trưởng phòng mua hàng, hóa đơn trùng đến kế toán công nợ, vượt định mức đến chỉ huy trưởng, vượt ngân sách đến giám đốc dự án.",
+          "Đặt thời hạn xử lý, ví dụ trong 2–3 ngày làm việc, và theo dõi số cảnh báo tồn đọng trên dashboard.",
+          "Bắt buộc ghi kết luận: chấp nhận có lý do, điều chỉnh chứng từ, hoặc chuyển xử lý tiếp.",
+          "Rà soát định kỳ các cảnh báo bị chấp nhận nhiều lần để xem ngưỡng có phù hợp hay quy trình có vấn đề.",
+          "Kết hợp với kiểm soát phòng ngừa: phê duyệt đơn hàng theo hạn mức, đối chiếu ba chiều đơn hàng – nhận hàng – hóa đơn trước khi thanh toán."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Cảnh báo chỉ có ý nghĩa nếu số lượng vừa phải. Nếu mỗi ngày có hàng trăm cảnh báo, người dùng sẽ bỏ qua tất cả. Vì vậy, làm sạch dữ liệu nền – danh mục vật tư, đơn vị tính, mã chi phí – là bước không thể bỏ qua trước khi bật cảnh báo trên diện rộng."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ phát hiện bất thường chi phí như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP có bảy quy tắc bất thường chi phí tương ứng với các loại nêu trên: giá mua cao hơn lịch sử, hóa đơn trùng, vượt ngân sách, chi phí chưa phân bổ, vật tư vượt định mức, chi phí đi trước tiến độ và công nợ phải trả vượt hợp đồng. Đây là quy tắc nghiệp vụ với ngưỡng cố định – ví dụ giá cao hơn trung vị lịch sử 15%, hóa đơn trùng trong 7 ngày, vật tư vượt định mức 10%, chi phí đi trước tiến độ 15 điểm phần trăm – hiện chưa cho phép từng doanh nghiệp tự điều chỉnh ngưỡng. Hệ thống chỉ cảnh báo; con người quyết định, và hệ thống không tự sửa ngân sách."
+      },
+      {
+        "type": "p",
+        "text": "Bên cạnh đó, doanh nghiệp có thể cấu hình chính sách vượt ngân sách ở mức không kiểm soát, cảnh báo hoặc chặn khi tạo cam kết (mặc định là không kiểm soát), dùng đối chiếu đơn hàng – hóa đơn trước khi thanh toán, và xem phân tích bất thường trong Report Studio. Bạn có thể đăng ký trao đổi để xem các cảnh báo này hoạt động trên bộ dữ liệu demo."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Phát hiện bất thường chi phí có cần AI không?",
+        "a": "Không bắt buộc. Phần lớn bất thường phổ biến như giá mua cao, hóa đơn trùng, vượt định mức có thể phát hiện hiệu quả bằng quy tắc có ngưỡng rõ ràng; AI có thể hỗ trợ giải thích hoặc gom nhóm cảnh báo."
+      },
+      {
+        "q": "Làm sao phát hiện hóa đơn mua hàng bị nhập trùng?",
+        "a": "So khớp các hóa đơn cùng nhà cung cấp có cùng số hóa đơn hoặc cùng giá trị trong một khoảng thời gian ngắn, kết hợp đối chiếu ba chiều với đơn hàng và phiếu nhận hàng trước khi thanh toán."
+      },
+      {
+        "q": "Cảnh báo bất thường có tự chặn thanh toán không?",
+        "a": "Thường không nên tự chặn mọi thứ; cảnh báo đưa đến người có trách nhiệm quyết định. Việc chặn nên áp dụng có chủ đích ở các điểm kiểm soát như cam kết vượt ngân sách."
+      },
+      {
+        "q": "Bao nhiêu cảnh báo là hợp lý?",
+        "a": "Đủ ít để mỗi cảnh báo đều được xem và xử lý. Nếu quá nhiều, cần làm sạch dữ liệu nền và rà soát lại ngưỡng trước khi mở rộng."
+      }
+    ]
+  },
+  "en": {
+    "slug": "ai-cost-anomaly-detection",
+    "title": "Construction cost anomaly detection: prices and duplicate invoices",
+    "description": "Detect construction cost anomalies with rules and AI: unusual purchase prices, duplicate invoices, material over norm, cost ahead of progress.",
+    "category": "AI in construction",
+    "author": "ConBase team",
+    "readingMinutes": 7,
+    "body": [
+      {
+        "type": "p",
+        "text": "A construction project can generate thousands of documents: purchase orders, stock receipts and issues, supplier invoices, subcontractor acceptance records and payment requests. Cost anomaly detection across that volume by eye is practically impossible, and it usually happens only at final account – too late to fix anything."
+      },
+      {
+        "type": "p",
+        "text": "This article covers the common types of cost anomaly in construction companies, how a system can scan for them continuously with business rules, the real role of AI, and – most importantly – an alert-handling process that turns warnings into action instead of noise."
+      },
+      {
+        "type": "h2",
+        "text": "What is a cost anomaly and why is it hard to spot?"
+      },
+      {
+        "type": "p",
+        "text": "An anomaly is not the same as wrongdoing. It is a document or trend that deviates from the norm enough to warrant a second look. A steel unit price above previous purchases may reflect a genuine market rise, an urgent small-quantity order, or a data-entry error. The purpose of an alert system is to bring these cases to the right person at the right time, with evidence."
+      },
+      {
+        "type": "p",
+        "text": "Anomalies are hard to spot because data lives in many places: purchase prices with procurement, norms with estimating, quantities on site and invoices in accounting. Automatic cross-checking only becomes possible when these sources share one system with common project, WBS, cost code and material codes."
+      },
+      {
+        "type": "h2",
+        "text": "Seven types of cost anomaly to monitor"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Price above history: the unit price on an order or invoice is significantly higher than the median of previous purchases of the same material.",
+          "Possible duplicate invoice: same supplier, same amount or invoice number, recorded within a short time window.",
+          "Over budget: committed or actual cost for a work item or cost code exceeds the approved budget.",
+          "Unallocated cost: cost recorded but not assigned to a WBS item or cost code, leaving project reports incomplete.",
+          "Material over norm: material issued for a task exceeds the norm based on quantities actually completed.",
+          "Cost ahead of progress: the share of cost incurred is clearly higher than the share of work completed.",
+          "Payables exceed contract value: total paid and payable to a supplier or subcontractor exceeds the contract and appendix value."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "These seven cover most common cost “leaks”: overpaying, paying twice, wasting material, booking cost to the wrong place and paying beyond commitments."
+      },
+      {
+        "type": "h2",
+        "text": "Business rules or AI?"
+      },
+      {
+        "type": "p",
+        "text": "Most of the seven can be detected effectively with rules and clear thresholds – for instance a unit price above the historical median by more than a set percentage, or cost progress ahead of physical progress by more than a set number of points. Rules have a big advantage: results are consistent, explainable and easy to audit. When an accountant asks “why was this invoice flagged?”, the answer is concrete."
+      },
+      {
+        "type": "p",
+        "text": "Machine learning and generative AI can add value later: explaining alerts in natural language, grouping related alerts, or finding more complex patterns. For a company just starting out, however, a good rule set on clean data usually delivers faster and more trustworthy value than a complex model."
+      },
+      {
+        "type": "quote",
+        "text": "The system finds what looks unusual; people decide whether it is an error, a risk or perfectly normal."
+      },
+      {
+        "type": "h2",
+        "text": "Hypothetical example: one week of alerts"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "A cement order on project B is about 20% above the median of the last six purchases. The buyer explains it was an urgent order from a supplier near the site; the project director accepts it and records the reason.",
+          "Two invoices from the same supplier, each for VND 186 million, are entered three days apart. Accounting finds one invoice was keyed in twice from two different scans; the duplicate is cancelled before payment.",
+          "Bricks issued for blockwork on project C are about 12% above the norm for certified quantities. The site manager finds some bricks were moved to another work item without a transfer note.",
+          "MEP subcontract cost recorded stands at 70% of contract value while certified quantities are only about 50%. The contracts team reviews and holds the next payment request until a supplementary acceptance record is issued."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Not every alert is wrongdoing, but each is handled by an accountable person, with a recorded reason, and can be reviewed at final account."
+      },
+      {
+        "type": "h2",
+        "text": "An effective alert-handling process"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Route alerts: price alerts to the procurement manager, duplicate invoices to payables accounting, norm overruns to the site manager, budget overruns to the project director.",
+          "Set a handling deadline, for example two to three working days, and track the backlog of open alerts on a dashboard.",
+          "Require a conclusion: accepted with reason, document corrected, or escalated.",
+          "Periodically review alerts that are repeatedly accepted to see whether thresholds fit or a process is broken.",
+          "Combine with preventive controls: approval limits on purchase orders and three-way matching of order, receipt and invoice before payment."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Alerts only work when their volume is manageable. If there are hundreds a day, users will ignore them all. Cleaning master data – material catalogue, units of measure, cost codes – is therefore essential before switching alerts on widely."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports cost anomaly detection"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP has seven cost anomaly rules matching the types above: price above history, duplicate invoice, over budget, unallocated cost, material over norm, cost ahead of progress and payables exceeding contract. These are business rules with fixed thresholds – for example price 15% above the historical median, duplicate invoices within 7 days, material 10% over norm, cost 15 percentage points ahead of progress – and thresholds cannot yet be adjusted per company. The system only alerts; people decide, and the system never edits the budget."
+      },
+      {
+        "type": "p",
+        "text": "In addition, companies can set a budget overrun policy of none, warn or block when commitments are created (the default is none), use purchase order – invoice matching before payment, and review anomaly insights in Report Studio. You can request a session to see these alerts running on the demo dataset."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Does cost anomaly detection require AI?",
+        "a": "Not necessarily. Most common anomalies – high purchase prices, duplicate invoices, norm overruns – can be detected effectively with clear threshold rules; AI can help explain or group alerts."
+      },
+      {
+        "q": "How can duplicate purchase invoices be detected?",
+        "a": "Match invoices from the same supplier with the same invoice number or amount within a short window, and combine this with three-way matching against the order and goods receipt before payment."
+      },
+      {
+        "q": "Should anomaly alerts automatically block payments?",
+        "a": "Generally not everything should be blocked; alerts go to an accountable person to decide. Blocking is best applied deliberately at control points such as commitments that exceed budget."
+      },
+      {
+        "q": "How many alerts are reasonable?",
+        "a": "Few enough that every alert is reviewed and resolved. If there are too many, clean master data and review thresholds before expanding."
+      }
+    ]
+  }
+}

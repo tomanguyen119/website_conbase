@@ -1,0 +1,330 @@
+{
+  "key": "subcontractor-management",
+  "published": "2026-12-18",
+  "cover": "subcontract",
+  "modules": [
+    "construction",
+    "contracts"
+  ],
+  "related": [
+    "subcontractor-progress-payment",
+    "rfq-sealed-quotation",
+    "commitment-cost"
+  ],
+  "vi": {
+    "slug": "quan-ly-thau-phu",
+    "title": "Quản lý thầu phụ: lựa chọn, giao khoán và theo dõi hiệu quả",
+    "description": "Quản lý thầu phụ hiệu quả từ chia gói thầu, chào giá, ký hợp đồng đến theo dõi tiến độ, chất lượng và phát sinh – giúp tổng thầu kiểm soát chi phí và rủi ro.",
+    "category": "Quản lý thi công",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "Với phần lớn tổng thầu và nhà thầu chính, một tỷ trọng đáng kể giá trị công trình được thực hiện bởi thầu phụ và tổ đội giao khoán. Vì vậy quản lý thầu phụ không phải việc phụ: nó quyết định trực tiếp lợi nhuận, tiến độ và chất lượng của dự án. Những vấn đề quen thuộc – chọn thầu phụ theo quen biết, phạm vi giao khoán mơ hồ, khối lượng đề nghị thanh toán vượt thực tế, phát sinh thỏa thuận miệng – đều bắt nguồn từ việc thiếu một quy trình xuyên suốt. Bài viết này đi qua từng bước: chia gói, lựa chọn, ký hợp đồng và theo dõi thầu phụ trong suốt quá trình thi công."
+      },
+      {
+        "type": "h2",
+        "text": "Bước 1: Chia gói thầu phụ từ cấu trúc công việc"
+      },
+      {
+        "type": "p",
+        "text": "Gói thầu phụ nên được xác định từ WBS và bảng khối lượng của dự án, không phải từ danh sách thầu phụ sẵn có. Mỗi gói cần trả lời rõ: gồm những công việc nào, khối lượng bao nhiêu, ranh giới với gói khác ở đâu, ai cung cấp vật tư chính, ai chịu trách nhiệm máy móc, giàn giáo, điện nước thi công."
+      },
+      {
+        "type": "p",
+        "text": "Ranh giới phạm vi là nguồn tranh chấp phổ biến nhất. Ví dụ, gói “trát tường” có bao gồm bả, sửa chữa sau khi lắp đặt điện nước hay không? Câu trả lời cần nằm trong hồ sơ mời chào giá, không phải trong cuộc cãi nhau ba tháng sau."
+      },
+      {
+        "type": "h2",
+        "text": "Bước 2: Lựa chọn thầu phụ minh bạch"
+      },
+      {
+        "type": "p",
+        "text": "Một quy trình lựa chọn tốt cân bằng giữa tốc độ và tính minh bạch. Các yếu tố nên có:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Danh sách thầu phụ đã được thẩm định: hồ sơ pháp lý, năng lực, lĩnh vực chuyên môn, và theo dõi giấy tờ sắp hết hạn.",
+          "Mời chào giá ít nhất vài đơn vị cho cùng một phạm vi, cùng bảng khối lượng và điều kiện.",
+          "Niêm phong báo giá đến thời điểm mở để tránh rò rỉ giá giữa các nhà thầu.",
+          "So sánh trên cùng mặt bằng: đơn giá, điều kiện thanh toán, tiến độ cam kết, nhân lực dự kiến, yêu cầu tạm ứng.",
+          "Phê duyệt kết quả lựa chọn theo ngưỡng giá trị, có người đề xuất và người phê duyệt khác nhau."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Giá thấp nhất không phải lúc nào cũng tốt nhất. Một thầu phụ chào giá thấp hơn mặt bằng nhiều nhưng thiếu nhân lực có thể khiến tổng thầu trả giá đắt hơn bằng chậm tiến độ và chi phí sửa lỗi."
+      },
+      {
+        "type": "h2",
+        "text": "Bước 3: Hợp đồng thầu phụ – chi tiết quyết định kết quả"
+      },
+      {
+        "type": "p",
+        "text": "Hợp đồng thầu phụ nên phản ánh tương ứng các nghĩa vụ mà tổng thầu đã cam kết với chủ đầu tư. Những điều khoản cần đặc biệt chú ý:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Hình thức giá: đơn giá cố định theo khối lượng thực tế hay trọn gói theo giai đoạn.",
+          "Phạm vi và bảng khối lượng đính kèm, gắn với mã công việc của dự án.",
+          "Tạm ứng, cách thu hồi tạm ứng qua các đợt thanh toán.",
+          "Tỷ lệ giữ lại bảo hành và bảo lãnh (thực hiện hợp đồng, tạm ứng, bảo hành).",
+          "Điều kiện thanh toán: nghiệm thu khối lượng, hồ sơ chất lượng, hóa đơn.",
+          "Cơ chế phát sinh: ai được yêu cầu, cách xác nhận, lập phụ lục trước khi thi công.",
+          "Phạt chậm tiến độ, vi phạm an toàn, và điều kiện chấm dứt hợp đồng."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Nội dung hợp đồng xây dựng chịu sự điều chỉnh của pháp luật hiện hành; doanh nghiệp nên dùng mẫu được bộ phận pháp chế hoặc luật sư rà soát, và cập nhật khi quy định thay đổi."
+      },
+      {
+        "type": "h2",
+        "text": "Bước 4: Theo dõi thầu phụ trong quá trình thi công"
+      },
+      {
+        "type": "p",
+        "text": "Ký hợp đồng mới là bắt đầu. Tổng thầu cần nhìn thấy, cho từng thầu phụ, bốn nhóm thông tin:"
+      },
+      {
+        "type": "h3",
+        "text": "Tiến độ và nhân lực"
+      },
+      {
+        "type": "p",
+        "text": "Số người thầu phụ huy động mỗi ngày (ghi trong nhật ký công trường) và khối lượng hoàn thành đã được kiểm tra. Nhân lực thấp kéo dài là tín hiệu sớm của chậm tiến độ."
+      },
+      {
+        "type": "h3",
+        "text": "Chất lượng và an toàn"
+      },
+      {
+        "type": "p",
+        "text": "Số phiếu NCR, sự cố an toàn, thời gian khắc phục. Đây là dữ liệu khách quan khi đánh giá có tiếp tục hợp tác hay không."
+      },
+      {
+        "type": "h3",
+        "text": "Giá trị cam kết và phát sinh"
+      },
+      {
+        "type": "p",
+        "text": "Giá trị hợp đồng cộng phụ lục đã ký là chi phí cam kết của dự án. Mọi phát sinh nên đi qua quy trình xác nhận và phụ lục, không chấp nhận “làm trước, tính sau”."
+      },
+      {
+        "type": "h3",
+        "text": "Thanh toán và công nợ"
+      },
+      {
+        "type": "p",
+        "text": "Đã nghiệm thu bao nhiêu, đã thanh toán bao nhiêu, còn giữ lại bao nhiêu, tạm ứng còn phải thu hồi bao nhiêu. Khi các con số này lệch nhau, đó là lúc cần đối chiếu ngay."
+      },
+      {
+        "type": "h2",
+        "text": "Ví dụ giả định: phát sinh ngoài phụ lục"
+      },
+      {
+        "type": "p",
+        "text": "Ví dụ giả định: gói thầu phụ hoàn thiện có giá trị hợp đồng 3,2 tỷ đồng. Trong quá trình thi công, chỉ huy trưởng đồng ý miệng cho thầu phụ làm thêm vách thạch cao ở khu kỹ thuật, ước khoảng 180 triệu đồng. Đến đợt thanh toán cuối, thầu phụ đề nghị 3,45 tỷ đồng. Không có phụ lục, không có biên bản xác nhận khối lượng phát sinh, phòng dự toán không biết phần chênh lệch đến từ đâu, và tổng thầu cũng chưa đưa phần này vào hồ sơ phát sinh với chủ đầu tư."
+      },
+      {
+        "type": "p",
+        "text": "Nếu phát sinh được ghi nhận từ đầu – đề xuất, xác nhận khối lượng, phụ lục được duyệt – tổng thầu vừa kiểm soát được chi phí thầu phụ, vừa có căn cứ để đề nghị chủ đầu tư thanh toán phần tương ứng nếu đó là yêu cầu của chủ đầu tư."
+      },
+      {
+        "type": "quote",
+        "text": "Quản lý thầu phụ tốt là biến mọi thỏa thuận thành dữ liệu: phạm vi, giá, phát sinh và khối lượng đều phải có chỗ ghi và người xác nhận."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ quản lý thầu phụ như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP quản lý thầu phụ theo gói thầu phụ (work package): từ gói có thể mời chào giá với báo giá được niêm phong đến khi mở, so sánh và chấm báo giá, rồi lập hợp đồng thầu phụ. Thầu phụ, nhà cung cấp và chủ đầu tư dùng chung một danh mục đối tác; thầu phụ có thể đăng ký, cập nhật hồ sơ pháp lý và lĩnh vực qua cổng dành cho nhà cung cấp và thầu phụ, hệ thống theo dõi giấy tờ sắp hết hạn. Phê duyệt đi qua quy trình nhiều bước có thể cấu hình."
+      },
+      {
+        "type": "p",
+        "text": "Trong thi công, nhân lực theo thầu phụ được ghi trong nhật ký công trường, phát sinh được lập thành phụ lục hợp đồng, nghiệm thu và hồ sơ thanh toán thầu phụ gắn với hợp đồng. Giá trị hợp đồng được ghi nhận là chi phí cam kết, và doanh nghiệp có thể bật cảnh báo hoặc chặn khi cam kết vượt ngân sách (mặc định tắt). ConBase hiện chưa có mô-đun chấm điểm, xếp hạng thầu phụ riêng. Doanh nghiệp có thể đăng ký demo để xem quy trình này trên dữ liệu mẫu."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Làm thế nào để lựa chọn thầu phụ phù hợp?",
+        "a": "Thẩm định năng lực và hồ sơ pháp lý trước, mời nhiều đơn vị chào giá trên cùng phạm vi và bảng khối lượng, so sánh cả giá, tiến độ, nhân lực và điều kiện thanh toán, rồi phê duyệt theo ngưỡng giá trị."
+      },
+      {
+        "q": "Hợp đồng thầu phụ cần lưu ý những điều khoản gì?",
+        "a": "Hình thức giá, phạm vi và khối lượng, tạm ứng và thu hồi, giữ lại bảo hành, bảo lãnh, điều kiện thanh toán, cơ chế phát sinh và phạt vi phạm. Nên dùng mẫu được pháp chế rà soát theo quy định hiện hành."
+      },
+      {
+        "q": "Làm sao kiểm soát phát sinh của thầu phụ?",
+        "a": "Yêu cầu mọi phát sinh có đề xuất, xác nhận khối lượng và phụ lục được duyệt trước khi thi công, đồng thời đối chiếu xem phát sinh đó có thể đề nghị chủ đầu tư thanh toán hay không."
+      },
+      {
+        "q": "Nên theo dõi những chỉ số nào với thầu phụ?",
+        "a": "Nhân lực huy động, khối lượng hoàn thành đã kiểm tra, số NCR và sự cố an toàn, giá trị cam kết và phát sinh, giá trị đã nghiệm thu, đã thanh toán và còn giữ lại."
+      }
+    ]
+  },
+  "en": {
+    "slug": "subcontractor-management",
+    "title": "Subcontractor Management: Selection, Award and Effective Monitoring",
+    "description": "Effective subcontractor management, from work packages, quotations and contracts to tracking progress, quality and variations to keep cost and risk in check.",
+    "category": "Site management",
+    "author": "ConBase team",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "For most general and main contractors, a significant share of project value is delivered by subcontractors and labour crews. Subcontractor management is therefore not a side task: it directly determines a project’s profit, schedule and quality. Familiar problems – choosing subcontractors through personal connections, vague scopes, payment claims above actual work, variations agreed verbally – all stem from the lack of an end-to-end process. This article walks through each step: defining packages, selecting, contracting and monitoring subcontractors throughout construction."
+      },
+      {
+        "type": "h2",
+        "text": "Step 1: Define subcontract packages from the work breakdown"
+      },
+      {
+        "type": "p",
+        "text": "Subcontract packages should be defined from the project’s WBS and bill of quantities, not from the list of subcontractors you happen to have. Each package must state clearly which work it includes, what quantities, where its boundaries with other packages lie, who supplies the main materials, and who is responsible for equipment, scaffolding and temporary power and water."
+      },
+      {
+        "type": "p",
+        "text": "Scope boundaries are the most common source of disputes. For example, does the “plastering” package include skim coating and repairs after MEP installation? The answer belongs in the request for quotation, not in an argument three months later."
+      },
+      {
+        "type": "h2",
+        "text": "Step 2: Select subcontractors transparently"
+      },
+      {
+        "type": "p",
+        "text": "A good selection process balances speed and transparency. It should include:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "A list of pre-qualified subcontractors: legal documents, capability, trades, and tracking of documents about to expire.",
+          "Requests for quotation to several firms for the same scope, the same bill of quantities and the same conditions.",
+          "Sealed quotations until the opening time to prevent price leaks between bidders.",
+          "Like-for-like comparison: unit rates, payment terms, committed schedule, proposed manpower, advance requirements.",
+          "Approval of the selection by value thresholds, with the proposer and approver being different people."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "The lowest price is not always the best. A subcontractor far below the market but short of manpower can cost the main contractor more through delays and rework."
+      },
+      {
+        "type": "h2",
+        "text": "Step 3: The subcontract – details decide the outcome"
+      },
+      {
+        "type": "p",
+        "text": "A subcontract should mirror the obligations the main contractor has accepted towards the owner. Clauses that deserve particular attention:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Pricing basis: fixed unit rates on measured quantities, or lump sum by stage.",
+          "Scope and attached bill of quantities, linked to the project’s work codes.",
+          "Advance payment and how it is recovered through payment rounds.",
+          "Retention and guarantees (performance, advance, warranty).",
+          "Payment conditions: quantity acceptance, quality records, invoices.",
+          "Variation mechanism: who may instruct, how it is confirmed, appendix before work starts.",
+          "Delay penalties, safety breaches and termination conditions."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Construction contracts are governed by current law; companies should use templates reviewed by their legal team or a lawyer and update them when regulations change."
+      },
+      {
+        "type": "h2",
+        "text": "Step 4: Monitor subcontractors during construction"
+      },
+      {
+        "type": "p",
+        "text": "Signing the contract is only the beginning. For each subcontractor, the main contractor needs four groups of information:"
+      },
+      {
+        "type": "h3",
+        "text": "Progress and manpower"
+      },
+      {
+        "type": "p",
+        "text": "Daily headcount mobilised (recorded in the site diary) and verified completed quantities. Persistently low manpower is an early signal of delay."
+      },
+      {
+        "type": "h3",
+        "text": "Quality and safety"
+      },
+      {
+        "type": "p",
+        "text": "Number of NCRs, safety incidents and time to rectify. This is objective data when deciding whether to keep working with a subcontractor."
+      },
+      {
+        "type": "h3",
+        "text": "Committed value and variations"
+      },
+      {
+        "type": "p",
+        "text": "Contract value plus signed appendices is the project’s committed cost. Every variation should go through confirmation and an appendix – no “do it now, price it later”."
+      },
+      {
+        "type": "h3",
+        "text": "Payments and balances"
+      },
+      {
+        "type": "p",
+        "text": "How much has been accepted, paid and retained, and how much advance remains to be recovered. When these figures diverge, reconcile immediately."
+      },
+      {
+        "type": "h2",
+        "text": "Hypothetical example: a variation without an appendix"
+      },
+      {
+        "type": "p",
+        "text": "Hypothetical example: a finishing subcontract is worth VND 3.2 billion. During construction, the site manager verbally agrees that the subcontractor will add drywall partitions in the plant room, roughly VND 180 million. At the final payment round, the subcontractor claims VND 3.45 billion. There is no appendix and no record confirming the variation quantities, the estimating team cannot explain the difference, and the main contractor has not included this work in its own variation claim to the owner."
+      },
+      {
+        "type": "p",
+        "text": "If the variation had been recorded from the start – proposal, quantity confirmation, approved appendix – the main contractor would both control the subcontract cost and have a basis to claim the corresponding amount from the owner if the owner requested the change."
+      },
+      {
+        "type": "quote",
+        "text": "Good subcontractor management turns every agreement into data: scope, price, variations and quantities all need a place to be recorded and someone to confirm them."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports subcontractor management"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP manages subcontracting through subcontract work packages: from a package you can issue a request for quotation with quotations sealed until opening, compare and evaluate quotes, then create the subcontract. Subcontractors, suppliers and owners share one partner master; subcontractors can register and update legal documents and trades through the supplier and subcontractor portal, and the system tracks expiring documents. Approvals follow a configurable multi-step workflow."
+      },
+      {
+        "type": "p",
+        "text": "During construction, manpower by subcontractor is recorded in the site diary, variations become contract appendices, and subcontract acceptances and payment claims are linked to the contract. Contract value is recorded as committed cost, and companies can switch on a warning or a block when commitments exceed budget (off by default). ConBase does not currently have a dedicated subcontractor scoring or rating module. You can request a demo to see this workflow on sample data."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How do you choose the right subcontractor?",
+        "a": "Pre-qualify capability and legal documents, invite several firms to quote on the same scope and bill of quantities, compare price, schedule, manpower and payment terms, then approve by value threshold."
+      },
+      {
+        "q": "Which clauses matter most in a subcontract?",
+        "a": "Pricing basis, scope and quantities, advance and recovery, retention, guarantees, payment conditions, variation mechanism and penalties. Use templates reviewed by your legal team under current regulations."
+      },
+      {
+        "q": "How can subcontractor variations be controlled?",
+        "a": "Require a proposal, quantity confirmation and an approved appendix before the work is done, and check whether the variation can be claimed from the owner."
+      },
+      {
+        "q": "Which indicators should be tracked for subcontractors?",
+        "a": "Manpower mobilised, verified completed quantities, NCRs and safety incidents, committed value and variations, and amounts accepted, paid and retained."
+      }
+    ]
+  }
+}

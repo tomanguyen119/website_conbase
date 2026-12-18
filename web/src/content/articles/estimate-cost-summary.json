@@ -1,0 +1,325 @@
+{
+  "key": "estimate-cost-summary",
+  "published": "2026-12-18",
+  "cover": "estimateDossier",
+  "modules": ["estimation"],
+  "related": ["unit-price-analysis", "estimate-version-comparison", "budget-revision-control"],
+  "vi": {
+    "slug": "tong-hop-kinh-phi-du-toan",
+    "title": "Tổng hợp dự toán: cấu trúc bảng kinh phí và bộ hồ sơ dự toán",
+    "description": "Hướng dẫn lập bảng tổng hợp dự toán: chi phí trực tiếp, gián tiếp, thu nhập chịu thuế tính trước, thuế, dự phòng; mẫu tổng hợp có phiên bản và hồ sơ dự toán.",
+    "category": "Dự toán xây dựng",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "Bảng tổng hợp dự toán là trang mà chủ đầu tư, ban giám đốc và đơn vị thẩm tra đọc đầu tiên – và thường là trang duy nhất được đọc kỹ. Từ hàng nghìn dòng khối lượng và đơn giá, bảng tổng hợp kinh phí chuyển thành vài chục dòng: chi phí trực tiếp, chi phí gián tiếp, thu nhập chịu thuế tính trước, thuế giá trị gia tăng và dự phòng. Nếu cách tổng hợp không nhất quán, mọi công sức bóc khối lượng và phân tích đơn giá phía trước đều có thể bị nghi ngờ."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này trình bày cấu trúc thường gặp của bảng tổng hợp dự toán xây dựng, cách chuẩn hóa thành mẫu tổng hợp dùng chung trong doanh nghiệp, và những thành phần cần có của một bộ hồ sơ dự toán hoàn chỉnh. Các tỷ lệ và cách tính cụ thể phải tuân theo hướng dẫn hiện hành của cơ quan quản lý về xác định chi phí xây dựng; doanh nghiệp nên kiểm tra văn bản đang có hiệu lực cho từng dự án."
+      },
+      {
+        "type": "h2",
+        "text": "Cấu trúc thường gặp của bảng tổng hợp dự toán"
+      },
+      {
+        "type": "p",
+        "text": "Dù mỗi loại công trình và nguồn vốn có yêu cầu riêng, bảng tổng hợp chi phí xây dựng thường được tổ chức theo các nhóm sau."
+      },
+      {
+        "type": "h3",
+        "text": "Chi phí trực tiếp"
+      },
+      {
+        "type": "p",
+        "text": "Gồm chi phí vật liệu, nhân công và máy thi công, được cộng từ bảng dự toán chi tiết – tức từ khối lượng nhân đơn giá của từng công việc. Đây là phần có căn cứ rõ ràng nhất và cũng là phần chiếm tỷ trọng lớn nhất."
+      },
+      {
+        "type": "h3",
+        "text": "Chi phí gián tiếp"
+      },
+      {
+        "type": "p",
+        "text": "Gồm chi phí chung, chi phí nhà tạm để ở và điều hành thi công, chi phí một số công việc không xác định được khối lượng từ thiết kế, và các chi phí gián tiếp khác. Phần lớn các khoản này được tính bằng tỷ lệ phần trăm trên một cơ sở nhất định (ví dụ trên chi phí trực tiếp hoặc chi phí nhân công), theo loại và quy mô công trình."
+      },
+      {
+        "type": "h3",
+        "text": "Thu nhập chịu thuế tính trước, thuế và dự phòng"
+      },
+      {
+        "type": "p",
+        "text": "Thu nhập chịu thuế tính trước được tính theo tỷ lệ trên tổng chi phí trực tiếp và gián tiếp. Sau đó là thuế giá trị gia tăng theo thuế suất áp dụng, và chi phí dự phòng cho khối lượng phát sinh và trượt giá khi loại dự toán yêu cầu."
+      },
+      {
+        "type": "p",
+        "text": "Điểm mấu chốt: mỗi dòng trong bảng tổng hợp nên được định nghĩa bằng một công thức rõ ràng – “bằng tỷ lệ X% nhân với dòng nào” – thay vì nhập tay một con số. Khi đó người thẩm tra có thể kiểm tra lại toàn bộ bảng chỉ bằng cách đọc công thức."
+      },
+      {
+        "type": "h2",
+        "text": "Ví dụ giả định về cách tổng hợp"
+      },
+      {
+        "type": "p",
+        "text": "Giả sử một hạng mục có chi phí vật liệu 8,0 tỷ, nhân công 2,0 tỷ, máy thi công 1,0 tỷ – chi phí trực tiếp 11,0 tỷ đồng. Nếu (giả định) tỷ lệ chi phí chung là 6% trên chi phí trực tiếp, nhà tạm 1%, công việc không xác định được khối lượng 2%, thì chi phí gián tiếp là 0,99 tỷ. Thu nhập chịu thuế tính trước giả định 5,5% trên tổng 11,99 tỷ, tương đương khoảng 0,66 tỷ. Giá trị trước thuế khoảng 12,65 tỷ; cộng thuế giá trị gia tăng theo thuế suất áp dụng sẽ ra giá trị sau thuế. Các tỷ lệ trên chỉ để minh họa cách tính, không phải tỷ lệ áp dụng cho dự án thực tế."
+      },
+      {
+        "type": "h2",
+        "text": "Chuẩn hóa bằng mẫu tổng hợp kinh phí"
+      },
+      {
+        "type": "p",
+        "text": "Khi mỗi người dự toán tự dựng bảng tổng hợp trong file của mình, rủi ro sai sót rất lớn: quên một khoản gián tiếp, nhân tỷ lệ trên sai cơ sở, làm tròn khác nhau, hoặc dùng tỷ lệ của văn bản đã hết hiệu lực. Giải pháp là xây dựng mẫu tổng hợp kinh phí dùng chung."
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Định nghĩa danh sách dòng chi phí, ký hiệu và công thức của từng dòng.",
+          "Tách tỷ lệ thành tham số, có thể điền theo loại công trình và văn bản áp dụng, thay vì gắn cứng trong công thức.",
+          "Ghi căn cứ: mỗi mẫu gắn với văn bản hướng dẫn đang áp dụng và ngày hiệu lực.",
+          "Quản lý phiên bản mẫu: khi quy định thay đổi, tạo phiên bản mẫu mới; dự toán đã lập vẫn giữ mẫu cũ.",
+          "Phân quyền: chỉ người được giao mới được sửa mẫu dùng chung."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "Một bảng tổng hợp đáng tin cậy là bảng mà mỗi dòng đều đọc được thành câu: dòng này bằng bao nhiêu phần trăm của dòng nào, theo văn bản nào."
+      },
+      {
+        "type": "h2",
+        "text": "Bộ hồ sơ dự toán gồm những gì"
+      },
+      {
+        "type": "p",
+        "text": "Bảng tổng hợp chỉ là trang đầu. Để được thẩm tra, phê duyệt hoặc dùng làm căn cứ hợp đồng, một bộ hồ sơ dự toán thường cần đủ các thành phần sau:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Thuyết minh dự toán: phạm vi, căn cứ lập (bản vẽ, định mức, bộ giá, văn bản áp dụng), các giả định và loại trừ.",
+          "Bảng tổng hợp kinh phí theo mẫu đã chọn.",
+          "Bảng dự toán chi tiết theo hạng mục và công việc.",
+          "Bảng phân tích đơn giá chi tiết cho các công việc.",
+          "Bảng tổng hợp vật liệu, nhân công, máy thi công (tổng hợp tài nguyên).",
+          "Bảng giá vật liệu, nhân công, ca máy đã áp dụng kèm nguồn.",
+          "Diễn giải khối lượng cho những công việc cần chứng minh."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Điều quan trọng là tất cả các bảng phải được xuất từ cùng một phiên bản dự toán đã khóa. Nếu bảng tổng hợp được xuất từ bản V3 nhưng bảng tổng hợp vật tư lại từ bản V2, hồ sơ sẽ tự mâu thuẫn và mất thời gian giải trình khi thẩm tra."
+      },
+      {
+        "type": "h2",
+        "text": "Những lỗi tổng hợp thường gặp"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Tính tỷ lệ chi phí gián tiếp trên sai cơ sở, ví dụ trên tổng đã gồm thuế.",
+          "Làm tròn ở từng dòng chi tiết rồi làm tròn lần nữa ở tổng, gây lệch vài triệu đồng.",
+          "Bảng tổng hợp và bảng chi tiết không khớp sau khi sửa khối lượng nhưng quên cập nhật.",
+          "Dùng mẫu tổng hợp theo văn bản đã được thay thế."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Từ tổng hợp dự toán đến ngân sách"
+      },
+      {
+        "type": "p",
+        "text": "Sau khi được duyệt, dự toán không nên chỉ nằm trong tủ hồ sơ. Đối với nhà thầu, dự toán thi công nội bộ là cơ sở lập ngân sách theo hạng mục và mã chi phí, từ đó giao khoán, lập kế hoạch mua hàng và theo dõi chi phí thực tế. Một bảng tổng hợp rõ ràng giúp bước chuyển này nhanh và ít tranh cãi."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ tổng hợp dự toán như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP có chức năng mẫu tổng hợp kinh phí cho chi phí trực tiếp, gián tiếp và thuế, có quản lý phiên bản. Hệ thống chỉ cung cấp khung mẫu với tỷ lệ để trống – doanh nghiệp tự điền tỷ lệ theo văn bản mình áp dụng, và có thể quản lý văn bản pháp lý làm căn cứ với trạng thái hiệu lực cần người có quyền xác minh. Từ dự toán, hệ thống tạo bảng tổng hợp, bảng chi tiết và tổng hợp tài nguyên vật liệu, nhân công, máy theo toàn công trình hoặc từng hạng mục."
+      },
+      {
+        "type": "p",
+        "text": "Báo cáo dự toán được đọc từ bản đã lưu kèm mã kiểm tra, xuất được ra Excel và PDF dạng bảng (hiện chưa có mẫu in mang nhận diện riêng của từng công ty). Dự toán đi qua quy trình duyệt trước khi khóa, và có thể dùng để lập ngân sách dự án. Nếu bạn muốn trao đổi cách chuyển mẫu tổng hợp đang dùng trong Excel sang hệ thống, hãy liên hệ đội ngũ ConBase để được tư vấn."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Bảng tổng hợp dự toán gồm những khoản chi phí nào?",
+        "a": "Thường gồm chi phí trực tiếp (vật liệu, nhân công, máy thi công), chi phí gián tiếp, thu nhập chịu thuế tính trước, thuế giá trị gia tăng và chi phí dự phòng khi được yêu cầu; cách tính cụ thể theo hướng dẫn hiện hành."
+      },
+      {
+        "q": "Tỷ lệ chi phí chung lấy ở đâu?",
+        "a": "Tỷ lệ chi phí chung và các khoản gián tiếp khác được quy định trong hướng dẫn về xác định chi phí xây dựng đang có hiệu lực, tùy loại và quy mô công trình. Nên kiểm tra văn bản hiện hành hoặc tham khảo chuyên gia cho từng dự án."
+      },
+      {
+        "q": "Một bộ hồ sơ dự toán cần những tài liệu gì?",
+        "a": "Thường gồm thuyết minh, bảng tổng hợp kinh phí, bảng dự toán chi tiết, phân tích đơn giá, tổng hợp vật liệu – nhân công – máy, bảng giá áp dụng và diễn giải khối lượng, tất cả xuất từ cùng một phiên bản."
+      },
+      {
+        "q": "Vì sao nên dùng mẫu tổng hợp kinh phí dùng chung?",
+        "a": "Mẫu dùng chung giúp công thức nhất quán giữa các dự toán, giảm lỗi tính sai cơ sở hoặc dùng tỷ lệ cũ, và dễ cập nhật khi quy định thay đổi."
+      }
+    ]
+  },
+  "en": {
+    "slug": "estimate-cost-summary",
+    "title": "Estimate cost summary: structure of the summary sheet and estimate dossier",
+    "description": "Build an estimate cost summary: direct and indirect costs, pre-tax profit, VAT and contingency; versioned summary templates and a complete estimate dossier.",
+    "category": "Construction estimating",
+    "author": "ConBase team",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "The estimate cost summary is the page the investor, management and independent reviewers read first – and often the only page read closely. From thousands of quantity and rate lines, the summary condenses everything into a few dozen rows: direct cost, indirect cost, pre-determined taxable income (the contractor’s profit allowance), VAT and contingency. If the summary is built inconsistently, all the effort spent on takeoff and unit price analysis can be called into question."
+      },
+      {
+        "type": "p",
+        "text": "This article describes the typical structure of a Vietnamese construction estimate summary, how to standardise it into a shared company template, and what a complete estimate dossier should contain. Specific rates and calculation rules must follow the authorities’ current guidance on determining construction costs; check the documents in force for each project."
+      },
+      {
+        "type": "h2",
+        "text": "Typical structure of an estimate summary"
+      },
+      {
+        "type": "p",
+        "text": "Although requirements vary by project type and funding source, the construction cost summary is usually organised into the following groups."
+      },
+      {
+        "type": "h3",
+        "text": "Direct cost"
+      },
+      {
+        "type": "p",
+        "text": "Materials, labour and construction equipment, rolled up from the detailed estimate – quantity times unit rate for each work item. This is the best-supported part of the estimate and usually the largest."
+      },
+      {
+        "type": "h3",
+        "text": "Indirect cost"
+      },
+      {
+        "type": "p",
+        "text": "General overheads, temporary site accommodation and site management facilities, work that cannot be quantified from the design, and other indirect costs. Most of these are calculated as a percentage of a defined base (for example direct cost or labour cost), depending on project type and size."
+      },
+      {
+        "type": "h3",
+        "text": "Pre-tax profit, VAT and contingency"
+      },
+      {
+        "type": "p",
+        "text": "The pre-determined taxable income is calculated as a percentage of direct plus indirect cost. VAT is then added at the applicable rate, followed by contingency for additional quantities and price escalation where the estimate type requires it."
+      },
+      {
+        "type": "p",
+        "text": "The key point: every row of the summary should be defined by an explicit formula – “X% of which row” – rather than a typed-in number. Reviewers can then check the whole sheet simply by reading the formulas."
+      },
+      {
+        "type": "h2",
+        "text": "A hypothetical worked example"
+      },
+      {
+        "type": "p",
+        "text": "Suppose a section has materials of VND 8.0 billion, labour of 2.0 billion and equipment of 1.0 billion – a direct cost of 11.0 billion. If (hypothetically) general overheads are 6% of direct cost, temporary facilities 1% and unquantifiable work 2%, indirect cost is 0.99 billion. A hypothetical pre-tax profit of 5.5% on the 11.99 billion total adds about 0.66 billion. The pre-tax value is about 12.65 billion; adding VAT at the applicable rate gives the after-tax value. These rates only illustrate the method and are not rates for any real project."
+      },
+      {
+        "type": "h2",
+        "text": "Standardising with a cost summary template"
+      },
+      {
+        "type": "p",
+        "text": "When every estimator builds the summary in their own file, the risk of error is high: a forgotten indirect item, a percentage applied to the wrong base, inconsistent rounding, or rates from a superseded document. The solution is a shared cost summary template."
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Define the list of cost rows, their codes and the formula for each row.",
+          "Turn rates into parameters filled in by project type and applicable guidance, instead of hard-coding them into formulas.",
+          "Record the basis: each template links to the guidance it follows and its effective date.",
+          "Version the template: when rules change, create a new template version; existing estimates keep the old one.",
+          "Control permissions: only designated people may edit shared templates."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "A trustworthy summary is one where every row reads as a sentence: this row is so many percent of that row, under this document."
+      },
+      {
+        "type": "h2",
+        "text": "What an estimate dossier contains"
+      },
+      {
+        "type": "p",
+        "text": "The summary is only the cover page. To be reviewed, approved or used as a contract basis, an estimate dossier usually needs the following components:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Estimate narrative: scope, basis (drawings, norms, price sets, applicable documents), assumptions and exclusions.",
+          "The cost summary in the chosen template.",
+          "The detailed estimate by section and work item.",
+          "Detailed unit price analyses for the work items.",
+          "A resource summary of materials, labour and equipment.",
+          "The material, labour and equipment price lists applied, with sources.",
+          "Quantity takeoff notes for items that need justification."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Crucially, every sheet must be produced from the same locked estimate version. If the summary comes from V3 but the resource summary from V2, the dossier contradicts itself and wastes time during review."
+      },
+      {
+        "type": "h2",
+        "text": "Common summary errors"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Applying indirect cost percentages to the wrong base, for example a total that already includes VAT.",
+          "Rounding each detail line and then rounding again at the total, creating gaps of several million dong.",
+          "Summary and detail sheets that no longer match after quantities were edited but not refreshed.",
+          "Using a summary template based on superseded guidance."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "From estimate summary to budget"
+      },
+      {
+        "type": "p",
+        "text": "Once approved, an estimate should not just sit in a filing cabinet. For a contractor, the internal construction estimate is the basis for a budget by section and cost code, which then drives subcontract packages, procurement planning and actual cost tracking. A clear summary makes that transition faster and less contentious."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports estimate summaries"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP provides cost summary templates for direct cost, indirect cost and tax, with versioning. The system ships only a skeleton template with empty rates – each company fills in rates according to the guidance it applies, and can keep the underlying legal documents in a library whose validity must be verified by an authorised user. From an estimate, the system produces the summary, the detailed estimate and a resource summary of materials, labour and equipment for the whole project or per section."
+      },
+      {
+        "type": "p",
+        "text": "Estimate reports read from the saved snapshot with a checksum and can be exported to Excel and to PDF in a tabular layout (company-branded print templates are not yet available). Estimates go through approval before being locked and can be used to create the project budget. If you would like to discuss moving your current Excel summary templates into the system, contact the ConBase team for advice."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What does an estimate cost summary include?",
+        "a": "Typically direct cost (materials, labour, equipment), indirect cost, pre-determined taxable income, VAT and contingency where required; the exact method follows current guidance."
+      },
+      {
+        "q": "Where do overhead percentages come from?",
+        "a": "Overhead and other indirect cost rates are set out in the current guidance on determining construction costs and vary by project type and size. Check the documents in force or seek professional advice for each project."
+      },
+      {
+        "q": "What documents make up an estimate dossier?",
+        "a": "Usually a narrative, the cost summary, the detailed estimate, unit price analyses, a materials–labour–equipment summary, the price lists applied and quantity takeoff notes, all produced from the same version."
+      },
+      {
+        "q": "Why use a shared cost summary template?",
+        "a": "A shared template keeps formulas consistent across estimates, reduces errors such as wrong bases or outdated rates, and is easy to update when rules change."
+      }
+    ]
+  }
+}

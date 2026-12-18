@@ -1,3 +1,5 @@
+import { articleRecords } from '../content/articles';
+
 export type Locale = 'vi' | 'en';
 export const locales: Locale[] = ['vi', 'en'];
 
@@ -5,8 +7,10 @@ export const solutionKeys = ['bidding', 'estimation', 'project', 'construction',
 export type SolutionKey = (typeof solutionKeys)[number];
 export const industryKeys = ['general-contractor', 'contractor', 'building', 'industrial', 'infrastructure', 'mep', 'consulting'] as const;
 export type IndustryKey = (typeof industryKeys)[number];
-export const articleKeys = ['construction-erp-guide', 'cost-control-wbs-cbs', 'estimating-library'] as const;
-export type ArticleKey = (typeof articleKeys)[number];
+export type ArticleKey = string;
+export const articleKeys: ArticleKey[] = articleRecords.map(a => a.key);
+/** Pillar articles shown on the home page. */
+export const featuredArticleKeys: ArticleKey[] = ['construction-erp-guide', 'cost-control-wbs-cbs', 'estimating-library'];
 
 export type PageKind = 'home' | 'solutions' | 'solution' | 'industries' | 'industry' | 'platform' | 'about' | 'consultation' | 'demo'
   | 'thanks' | 'insights' | 'article' | 'privacy';
@@ -24,11 +28,7 @@ const industrySlugs: Record<IndustryKey, [string, string]> = {
   building: ['xay-dung-dan-dung', 'building-construction'], industrial: ['xay-dung-cong-nghiep', 'industrial-construction'],
   infrastructure: ['ha-tang', 'infrastructure'], mep: ['co-dien-me', 'mep-contractors'], consulting: ['tu-van-quan-ly-du-an', 'consulting-project-management'],
 };
-const articleSlugs: Record<ArticleKey, [string, string]> = {
-  'construction-erp-guide': ['erp-xay-dung-la-gi', 'what-is-construction-erp'],
-  'cost-control-wbs-cbs': ['kiem-soat-chi-phi-cong-trinh-wbs-cbs', 'construction-cost-control-wbs-cbs'],
-  'estimating-library': ['chuan-hoa-du-toan-dinh-muc-don-gia', 'standardising-construction-estimating'],
-};
+const articleSlugs = new Map(articleRecords.map(a => [a.key, [a.vi.slug, a.en.slug] as const]));
 
 export const pages: PageDef[] = [
   { id: 'home', kind: 'home', paths: { vi: '/vi', en: '/en' } },
@@ -42,7 +42,7 @@ export const pages: PageDef[] = [
   { id: 'demo', kind: 'demo', paths: { vi: '/vi/dat-lich-demo', en: '/en/book-a-demo' } },
   { id: 'thanks', kind: 'thanks', paths: { vi: '/vi/cam-on', en: '/en/thank-you' }, noindex: true },
   { id: 'insights', kind: 'insights', paths: { vi: '/vi/kien-thuc', en: '/en/insights' } },
-  ...articleKeys.map(k => ({ id: `article:${k}`, kind: 'article' as const, param: k, paths: { vi: `/vi/kien-thuc/${articleSlugs[k][0]}`, en: `/en/insights/${articleSlugs[k][1]}` } })),
+  ...articleKeys.map(k => ({ id: `article:${k}`, kind: 'article' as const, param: k, paths: { vi: `/vi/kien-thuc/${articleSlugs.get(k)![0]}`, en: `/en/insights/${articleSlugs.get(k)![1]}` } })),
   { id: 'privacy', kind: 'privacy', paths: { vi: '/vi/chinh-sach-bao-mat', en: '/en/privacy-policy' } },
 ];
 

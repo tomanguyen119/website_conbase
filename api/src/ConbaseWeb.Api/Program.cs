@@ -1,6 +1,7 @@
 using System.Net;
 using System.Threading.RateLimiting;
 using ConbaseWeb.Api.Admin;
+using ConbaseWeb.Api.Articles;
 using ConbaseWeb.Api.Data;
 using ConbaseWeb.Api.Email;
 using ConbaseWeb.Api.Leads;
@@ -94,6 +95,7 @@ app.MapGet("/api/health", async (Db db) =>
 });
 app.MapLeadEndpoints();
 app.MapAdminEndpoints();
+app.MapArticleEndpoints();
 app.MapFallback(() => Results.NotFound(new { success = false, error = "not_found" }));
 
 if (cfg.GetValue("Database:RunMigrations", true))

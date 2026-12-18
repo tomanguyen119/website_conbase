@@ -3,6 +3,10 @@ import { renderToString } from 'react-dom/server';
 import { StaticRouter } from 'react-router-dom/server';
 import { App } from './App';
 import { headFor, renderHeadHtml } from './seo/head';
+import { registerArticleBodies, type ArticleRecord } from './content/articles';
+
+// The prerender has every article body available synchronously (the browser loads them per article).
+registerArticleBodies(Object.values(import.meta.glob<ArticleRecord>('./content/articles/*.json', { eager: true, import: 'default' })));
 export { pages, locales } from './i18n/routes';
 
 /** Renders one URL to { html, head, lang } for the static prerender step (scripts/prerender.mjs). */

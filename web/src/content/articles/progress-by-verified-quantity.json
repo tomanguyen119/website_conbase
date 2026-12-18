@@ -1,0 +1,127 @@
+{
+  "key": "progress-by-verified-quantity",
+  "published": "2026-12-18",
+  "cover": "projectOverview",
+  "modules": ["project", "construction"],
+  "related": ["wbs-guide", "digital-site-diary", "earned-value-management"],
+  "vi": {
+    "slug": "theo-doi-tien-do-theo-khoi-luong",
+    "title": "Theo dõi tiến độ thi công theo khối lượng đã xác nhận",
+    "description": "Theo dõi tiến độ thi công bằng khối lượng đã xác nhận thay vì phần trăm cảm tính: cách đặt trọng số, quy trình báo cáo – xác nhận và đối chiếu với chi phí.",
+    "category": "Quản lý dự án",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 5,
+    "body": [
+      { "type": "p", "text": "Theo dõi tiến độ thi công là việc mà công trường nào cũng làm, nhưng câu trả lời “đã đạt bao nhiêu phần trăm” lại thường là con số cảm tính. Chỉ huy trưởng báo 70%, nhưng khi hỏi 70% của cái gì thì không ai trả lời rõ – 70% thời gian, 70% giá trị hợp đồng hay 70% khối lượng bê tông? Hệ quả quen thuộc là hiện tượng “90% mãi mãi”: dự án đạt 90% rất nhanh, rồi nằm ở đó hàng tháng trời." },
+      { "type": "p", "text": "Cách tiếp cận đáng tin cậy hơn là đo tiến độ bằng khối lượng thực hiện đã được người thứ hai xác nhận, quy về phần trăm theo trọng số của từng công việc. Bài viết trình bày phương pháp này, cách tổ chức quy trình báo cáo – xác nhận và cách đối chiếu tiến độ với chi phí." },
+      { "type": "h2", "text": "Vì sao phần trăm cảm tính gây hại" },
+      { "type": "ul", "items": [
+        "Không kiểm chứng được: hai người nhìn cùng một hạng mục có thể đưa ra hai con số khác nhau.",
+        "Dễ bị lạc quan hóa: người báo cáo có động cơ báo tốt hơn thực tế, nhất là trước kỳ thanh toán hoặc họp giao ban.",
+        "Không liên kết được với chi phí: không thể so sánh “đã làm được bao nhiêu” với “đã chi bao nhiêu” nếu tiến độ không có cơ sở khối lượng.",
+        "Không dùng được cho hồ sơ thanh toán: chủ đầu tư nghiệm thu theo khối lượng, không theo cảm nhận."
+      ] },
+      { "type": "h2", "text": "Nguyên tắc đo tiến độ theo khối lượng" },
+      { "type": "p", "text": "Phương pháp dựa trên WBS: mỗi gói công việc ở cấp lá có khối lượng kế hoạch, đơn vị đo và một trọng số thể hiện mức độ đóng góp vào toàn dự án. Tiến độ của gói công việc bằng khối lượng đã xác nhận chia cho khối lượng kế hoạch; tiến độ của nút cha và toàn dự án là bình quân có trọng số của các nút con." },
+      { "type": "h3", "text": "Chọn trọng số" },
+      { "type": "p", "text": "Trọng số phổ biến nhất là giá trị dự toán hoặc ngân sách của từng gói công việc, vì nó phản ánh tầm quan trọng kinh tế. Một số đơn vị dùng giờ công kế hoạch cho các hạng mục thâm dụng lao động. Điều quan trọng là chọn một cách nhất quán cho toàn dự án và ghi rõ trong kế hoạch." },
+      { "type": "p", "text": "Ví dụ giả định: phần thân một công trình gồm ba gói. Cốt thép có ngân sách 6 tỷ đồng, đã xác nhận 120/200 tấn (60%). Ván khuôn 3 tỷ đồng, đã xác nhận 4.000/5.000 m² (80%). Bê tông 9 tỷ đồng, đã xác nhận 900/2.000 m³ (45%). Tiến độ phần thân = (6×60% + 3×80% + 9×45%) / 18 = (3,6 + 2,4 + 4,05) / 18 ≈ 55,8%. Nếu chỉ hỏi cảm tính, rất có thể con số báo lên là 65–70% vì ván khuôn “trông như” sắp xong." },
+      { "type": "h3", "text": "Hạng mục khó đo khối lượng" },
+      { "type": "p", "text": "Một số công việc như chạy thử, hồ sơ hoàn công, công tác chuẩn bị khó đo bằng đơn vị vật lý. Có thể dùng các mốc nội bộ với tỷ lệ cố định, ví dụ bắt đầu 20%, hoàn thành phần chính 70%, được nghiệm thu 100%. Mốc phải được định nghĩa trước, không đặt ra khi báo cáo." },
+      { "type": "h2", "text": "Quy trình báo cáo – xác nhận bốn mắt" },
+      { "type": "p", "text": "Khối lượng chỉ có giá trị khi được người thứ hai kiểm tra. Quy trình gọn nhẹ nhưng hiệu quả gồm:" },
+      { "type": "ol", "items": [
+        "Kỹ sư hoặc tổ trưởng ghi nhận khối lượng thực hiện theo gói công việc, kèm ngày, vị trí và ảnh hiện trường nếu có.",
+        "Gửi báo cáo để xác nhận; báo cáo ở trạng thái chờ chưa được tính vào tiến độ.",
+        "Người xác nhận – chỉ huy trưởng hoặc kỹ sư QS, khác với người lập – đối chiếu với nhật ký công trường, biên bản nghiệm thu nội bộ, và xác nhận hoặc trả lại kèm lý do.",
+        "Chỉ khối lượng đã xác nhận mới được cộng dồn vào tiến độ WBS và dự án.",
+        "Định kỳ đối chiếu với khối lượng nghiệm thu với chủ đầu tư để phát hiện chênh lệch sớm."
+      ] },
+      { "type": "quote", "text": "Tiến độ chỉ có ý nghĩa khi có người thứ hai dám ký xác nhận vào con số đó." },
+      { "type": "h2", "text": "Đối chiếu tiến độ với chi phí và kế hoạch" },
+      { "type": "p", "text": "Khi tiến độ được đo bằng khối lượng, doanh nghiệp có thể đặt nó cạnh chi phí và kế hoạch một cách có ý nghĩa." },
+      { "type": "ul", "items": [
+        "Kế hoạch so với thực tế: so sánh tiến độ đã xác nhận với tiến độ kế hoạch theo ngày bắt đầu, kết thúc và trọng số của từng nút WBS.",
+        "Chi phí đi trước tiến độ: nếu chi phí thực tế của một hạng mục đã đạt 70% ngân sách nhưng tiến độ xác nhận mới 45%, đó là tín hiệu cần kiểm tra – có thể là lãng phí, ghi sai hạng mục, hoặc vật tư mua trước.",
+        "Giá trị thu được (EV): khi dữ liệu khối lượng và chi phí đủ tin cậy, có thể tính các chỉ số như CPI, SPI để dự báo chi phí và thời gian hoàn thành."
+      ] },
+      { "type": "p", "text": "Cần lưu ý rằng khối lượng xác nhận nội bộ và khối lượng được chủ đầu tư nghiệm thu thanh toán là hai con số khác nhau; nên theo dõi cả hai và giải thích chênh lệch." },
+      { "type": "h2", "text": "Những lỗi thường gặp khi chuyển sang đo theo khối lượng" },
+      { "type": "ul", "items": [
+        "WBS quá chi tiết khiến việc nhập khối lượng trở thành gánh nặng, công trường bỏ cập nhật.",
+        "Không chốt khối lượng kế hoạch trước, nên khi phát sinh thì mẫu số thay đổi liên tục.",
+        "Để người lập tự xác nhận báo cáo của mình.",
+        "Báo cáo dồn cuối tháng thay vì hằng ngày hoặc hằng tuần, mất khả năng cảnh báo sớm."
+      ] },
+      { "type": "h2", "text": "ConBase hỗ trợ theo dõi tiến độ theo khối lượng như thế nào" },
+      { "type": "p", "text": "Trong ConBase Construction ERP, báo cáo tiến độ đi theo quy trình gửi – xác nhận – trả lại, và người xác nhận phải khác người lập. Tiến độ dự án được cộng dồn từ các báo cáo đã xác nhận theo cây WBS, với ngày kế hoạch, ngày thực tế và trọng số của từng nút, cho phép so sánh kế hoạch với thực tế. Nhật ký công trường ghi thời tiết, nhân lực, công việc, vấn đề và chỉ đạo; vấn đề hiện trường có ảnh trước – sau và có thể lưu tạm khi mất mạng, trong khi nhật ký và báo cáo tiến độ cần kết nối mạng để gửi. Quy tắc bất thường chi phí cảnh báo khi chi phí đi trước tiến độ vượt ngưỡng cố định, và các chỉ số EV/CPI/SPI chỉ được hiển thị khi dữ liệu đủ tin cậy." },
+      { "type": "p", "text": "ConBase hiện chưa có trình lập tiến độ Gantt đầy đủ trên màn hình nội bộ; phụ thuộc công việc và đường găng được thể hiện trong mô-đun BIM 4D. Nếu bạn muốn xem quy trình xác nhận tiến độ trên dữ liệu mẫu, có thể đăng ký buổi demo hoặc tư vấn với đội ngũ ConBase." }
+    ],
+    "faq": [
+      { "q": "Theo dõi tiến độ thi công theo khối lượng là gì?", "a": "Là đo tiến độ bằng khối lượng thực hiện đã được xác nhận so với khối lượng kế hoạch của từng gói công việc, rồi tổng hợp lên dự án theo trọng số, thay vì ước lượng phần trăm cảm tính." },
+      { "q": "Nên dùng trọng số nào để tính tiến độ tổng?", "a": "Phổ biến nhất là giá trị dự toán hoặc ngân sách của từng gói công việc. Một số đơn vị dùng giờ công kế hoạch; điều quan trọng là áp dụng nhất quán cho cả dự án." },
+      { "q": "Ai nên xác nhận báo cáo khối lượng?", "a": "Một người khác với người lập báo cáo, thường là chỉ huy trưởng hoặc kỹ sư QS. Chỉ khối lượng đã xác nhận mới nên được tính vào tiến độ." },
+      { "q": "Khối lượng xác nhận nội bộ có giống khối lượng nghiệm thu với chủ đầu tư không?", "a": "Không hẳn. Khối lượng nội bộ phục vụ quản lý tiến độ, còn khối lượng nghiệm thu là cơ sở thanh toán; nên theo dõi cả hai và giải thích chênh lệch." }
+    ]
+  },
+  "en": {
+    "slug": "progress-tracking-by-verified-quantities",
+    "title": "Construction progress tracking by verified quantities",
+    "description": "Track construction progress with verified quantities, not gut-feel percentages: setting weights, a report-and-verify workflow and comparing progress with cost.",
+    "category": "Project management",
+    "author": "ConBase team",
+    "readingMinutes": 5,
+    "body": [
+      { "type": "p", "text": "Construction progress tracking happens on every site, yet the answer to “how far along are we?” is often a gut-feel number. The site manager reports 70%, but 70% of what – time elapsed, contract value, or concrete poured? The familiar result is the “forever 90%” syndrome: the project reaches 90% quickly and then stays there for months." },
+      { "type": "p", "text": "A more reliable approach is to measure progress by quantities that have been verified by a second person, converted to a percentage using the weight of each work package. This article explains the method, how to organise a report-and-verify workflow, and how to compare progress with cost." },
+      { "type": "h2", "text": "Why gut-feel percentages do harm" },
+      { "type": "ul", "items": [
+        "They cannot be checked: two people looking at the same item may give two different numbers.",
+        "They drift optimistic: reporters have reasons to look better than reality, especially before a payment period or a progress meeting.",
+        "They do not connect to cost: you cannot compare “how much is done” with “how much is spent” without a quantity basis.",
+        "They cannot support payment claims: clients accept and pay by quantity, not by impression."
+      ] },
+      { "type": "h2", "text": "Principles of quantity-based progress" },
+      { "type": "p", "text": "The method builds on the WBS: each leaf work package has a planned quantity, a unit of measure and a weight that reflects its contribution to the whole project. A package’s progress is verified quantity divided by planned quantity; the progress of a parent node and the project is the weighted average of its children." },
+      { "type": "h3", "text": "Choosing weights" },
+      { "type": "p", "text": "The most common weight is the estimate or budget value of each work package, because it reflects economic importance. Some contractors use planned labour hours for labour-intensive work. What matters is choosing one approach for the whole project and stating it in the plan." },
+      { "type": "p", "text": "Hypothetical example: the superstructure has three packages. Reinforcement has a budget of 6 billion VND, with 120 of 200 tonnes verified (60%). Formwork, 3 billion VND, 4,000 of 5,000 m² verified (80%). Concrete, 9 billion VND, 900 of 2,000 m³ verified (45%). Superstructure progress = (6×60% + 3×80% + 9×45%) / 18 = (3.6 + 2.4 + 4.05) / 18 ≈ 55.8%. Asked by feel, the answer could easily be 65–70% because the formwork “looks” nearly finished." },
+      { "type": "h3", "text": "Items that are hard to measure" },
+      { "type": "p", "text": "Some work, such as commissioning, as-built documentation or preparation, is hard to measure in physical units. Use internal milestones with fixed percentages – for example started 20%, main work complete 70%, accepted 100%. The milestones must be defined in advance, not invented at reporting time." },
+      { "type": "h2", "text": "A four-eyes report-and-verify workflow" },
+      { "type": "p", "text": "A quantity only counts once a second person has checked it. A lean but effective workflow:" },
+      { "type": "ol", "items": [
+        "The engineer or crew leader records the quantity completed per work package, with date, location and site photos where available.",
+        "The report is submitted for verification; pending reports do not count towards progress.",
+        "The verifier – the site manager or QS engineer, different from the preparer – checks against the site diary and internal inspection records, then verifies or returns it with a reason.",
+        "Only verified quantities roll up into WBS and project progress.",
+        "Periodically reconcile with quantities accepted by the client to catch differences early."
+      ] },
+      { "type": "quote", "text": "Progress only means something when a second person is willing to sign off on the number." },
+      { "type": "h2", "text": "Comparing progress with cost and plan" },
+      { "type": "p", "text": "Once progress is measured in quantities, it can be placed meaningfully next to cost and plan." },
+      { "type": "ul", "items": [
+        "Plan versus actual: compare verified progress with planned progress based on each WBS node’s planned dates and weight.",
+        "Cost ahead of progress: if an item’s actual cost has reached 70% of budget but verified progress is only 45%, it needs checking – waste, cost booked to the wrong item, or materials bought early.",
+        "Earned value (EV): when quantity and cost data are reliable enough, indicators such as CPI and SPI help forecast final cost and completion."
+      ] },
+      { "type": "p", "text": "Note that internally verified quantities and quantities accepted by the client for payment are two different figures; track both and explain the differences." },
+      { "type": "h2", "text": "Common mistakes when switching to quantity-based progress" },
+      { "type": "ul", "items": [
+        "A WBS so detailed that entering quantities becomes a burden and the site stops updating.",
+        "Not fixing planned quantities upfront, so the denominator keeps moving with every change.",
+        "Letting preparers verify their own reports.",
+        "Reporting in a batch at month-end instead of daily or weekly, losing early warning."
+      ] },
+      { "type": "h2", "text": "How ConBase supports quantity-based progress tracking" },
+      { "type": "p", "text": "In ConBase Construction ERP, progress reports follow a submit – verify – return workflow, and the verifier must be different from the preparer. Project progress rolls up from verified reports along the WBS tree, using each node’s planned dates, actual dates and weight, so plan and actual can be compared. The site diary records weather, manpower, work, issues and instructions; field issues carry before-and-after photos and can be queued offline, while diaries and progress reports need a network connection to submit. A cost anomaly rule flags cost running ahead of progress beyond a fixed threshold, and EV/CPI/SPI indicators are only shown when the data is reliable enough." },
+      { "type": "p", "text": "ConBase does not currently offer a full Gantt scheduler in its internal screens; task dependencies and the critical path are shown in the BIM 4D module. If you would like to see the progress verification workflow on sample data, you can request a demo or consultation with the ConBase team." }
+    ],
+    "faq": [
+      { "q": "What is quantity-based progress tracking?", "a": "It measures progress by verified quantities completed against planned quantities for each work package, then rolls them up to the project by weight, instead of estimating a gut-feel percentage." },
+      { "q": "Which weights should be used for overall progress?", "a": "Most commonly the estimate or budget value of each work package. Some contractors use planned labour hours; the key is to apply one approach consistently across the project." },
+      { "q": "Who should verify quantity reports?", "a": "Someone other than the preparer, usually the site manager or QS engineer. Only verified quantities should count towards progress." },
+      { "q": "Are internally verified quantities the same as quantities accepted by the client?", "a": "Not necessarily. Internal quantities serve progress management, while accepted quantities are the basis for payment; track both and explain the differences." }
+    ]
+  }
+}

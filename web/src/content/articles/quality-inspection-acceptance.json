@@ -1,0 +1,299 @@
+{
+  "key": "quality-inspection-acceptance",
+  "published": "2026-12-18",
+  "cover": "quality",
+  "modules": [
+    "construction"
+  ],
+  "related": [
+    "digital-site-diary",
+    "subcontractor-progress-payment",
+    "project-document-control"
+  ],
+  "vi": {
+    "slug": "quan-ly-chat-luong-nghiem-thu",
+    "title": "Nghiệm thu công trình: quản lý chất lượng từ kiểm tra đến biên bản",
+    "description": "Nghiệm thu công trình hiệu quả bắt đầu từ kế hoạch kiểm tra, xử lý sai lỗi (NCR) và hồ sơ đầy đủ. Hướng dẫn thực tế để chất lượng không còn chạy theo cuối kỳ.",
+    "category": "Quản lý thi công",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "Nghiệm thu công trình là thời điểm chất lượng thi công được các bên chính thức xác nhận – và cũng là điều kiện để nhà thầu được thanh toán. Thực tế ở nhiều công trường, nghiệm thu lại thường bị coi là việc “làm hồ sơ”: công việc xong rồi mới đi tìm biên bản kiểm tra vật liệu, ảnh hiện trường, kết quả thí nghiệm. Hệ quả là hồ sơ thiếu, nghiệm thu chậm, dòng tiền bị nghẽn, và lỗi chất lượng phát hiện muộn khi chi phí sửa chữa đã rất lớn. Bài viết này đề xuất cách tổ chức quản lý chất lượng sao cho nghiệm thu là kết quả tự nhiên của một quy trình kiểm tra liên tục."
+      },
+      {
+        "type": "h2",
+        "text": "Hiểu đúng các lớp kiểm tra và nghiệm thu"
+      },
+      {
+        "type": "p",
+        "text": "Trong thi công xây dựng, chất lượng được kiểm soát qua nhiều lớp, mỗi lớp có mục đích riêng. Tên gọi và thủ tục cụ thể cần đối chiếu với quy định hiện hành về quản lý chất lượng công trình và điều khoản hợp đồng, nhưng về logic quản trị có thể chia như sau:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Kiểm tra đầu vào: vật liệu, cấu kiện, thiết bị trước khi đưa vào sử dụng – chứng chỉ xuất xưởng, kết quả thí nghiệm, đối chiếu chủng loại với thiết kế.",
+          "Kiểm tra nội bộ của nhà thầu: đội QA/QC tự kiểm tra trước khi mời giám sát, tránh tình trạng “mời nghiệm thu để giám sát tìm lỗi giúp”.",
+          "Nghiệm thu công việc xây dựng: từng công việc như cốt thép, ván khuôn, bê tông, đặc biệt là công việc sẽ bị che khuất.",
+          "Nghiệm thu giai đoạn hoặc bộ phận: khi hoàn thành một phần công trình như phần móng, phần thân.",
+          "Nghiệm thu hoàn thành hạng mục hoặc công trình để đưa vào sử dụng.",
+          "Nghiệm thu khối lượng phục vụ thanh toán: xác nhận khối lượng hoàn thành theo hợp đồng – có liên quan nhưng không đồng nhất với nghiệm thu chất lượng."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Việc tách bạch nghiệm thu chất lượng và nghiệm thu khối lượng rất quan trọng. Một công việc có thể đạt khối lượng nhưng chưa đạt chất lượng; nếu gộp chung, doanh nghiệp dễ thanh toán cho công việc còn tồn tại lỗi."
+      },
+      {
+        "type": "h2",
+        "text": "Kế hoạch kiểm tra: biết trước phải kiểm tra gì, khi nào"
+      },
+      {
+        "type": "p",
+        "text": "Cách hiệu quả nhất để nghiệm thu không bị động là lập kế hoạch kiểm tra ngay từ đầu, gắn với cấu trúc công việc (WBS) của dự án. Với mỗi hạng mục, ban chỉ huy xác định:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Các điểm kiểm tra bắt buộc và điểm dừng – nơi không được thi công tiếp khi chưa có xác nhận.",
+          "Tiêu chí chấp nhận: tiêu chuẩn kỹ thuật, dung sai, chỉ dẫn kỹ thuật của dự án.",
+          "Hồ sơ cần có: phiếu kiểm tra, kết quả thí nghiệm, ảnh, bản vẽ hoàn công.",
+          "Người thực hiện và người xác nhận ở từng bước: QA/QC nhà thầu, thầu phụ, tư vấn giám sát.",
+          "Thời điểm dự kiến, để kế hoạch kiểm tra đi cùng tiến độ thi công."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Khi kế hoạch đã gắn với WBS, chỉ huy trưởng có thể nhìn thấy trước tuần tới cần mời nghiệm thu những gì, và hồ sơ nào còn thiếu."
+      },
+      {
+        "type": "h2",
+        "text": "Xử lý sai lỗi: vai trò của phiếu NCR"
+      },
+      {
+        "type": "p",
+        "text": "Phiếu báo cáo không phù hợp (NCR – Non-Conformance Report) ghi nhận một sai lỗi chất lượng một cách chính thức, thay vì nhắc miệng rồi quên. Một NCR tốt cần mô tả sai lỗi, vị trí, ảnh hiện trường, nguyên nhân, biện pháp khắc phục, người chịu trách nhiệm, hạn xử lý và kết quả kiểm tra lại."
+      },
+      {
+        "type": "p",
+        "text": "Giá trị của NCR nằm ở việc đóng vòng: sai lỗi chỉ được coi là xử lý xong khi có người kiểm tra lại và xác nhận. Tổng hợp NCR theo hạng mục, theo thầu phụ hay theo loại lỗi giúp doanh nghiệp nhận ra vấn đề hệ thống, ví dụ một thầu phụ liên tục có lỗi về lớp bê tông bảo vệ cốt thép."
+      },
+      {
+        "type": "h3",
+        "text": "Ví dụ giả định: chi phí của lỗi phát hiện muộn"
+      },
+      {
+        "type": "p",
+        "text": "Ví dụ giả định: khi kiểm tra cốt thép sàn trước khi đổ bê tông, QA/QC phát hiện thiếu con kê ở một khu vực khoảng 40 m². Sửa ngay mất vài giờ công. Nếu lỗi này bị bỏ qua và chỉ phát hiện sau khi đổ bê tông, chi phí khảo sát, gia cố hoặc phá dỡ có thể lớn hơn nhiều lần, chưa kể ảnh hưởng tiến độ và uy tín với chủ đầu tư. Kiểm tra tại điểm dừng chính là cách rẻ nhất để quản lý chất lượng."
+      },
+      {
+        "type": "h2",
+        "text": "Hồ sơ nghiệm thu: chuẩn bị song song, không dồn cuối kỳ"
+      },
+      {
+        "type": "p",
+        "text": "Hồ sơ chất lượng nên được hình thành cùng lúc với công việc. Một số nguyên tắc thực tế:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Lưu hồ sơ theo cấu trúc dự án – hạng mục – công việc, thống nhất cách đặt tên và phiên bản.",
+          "Chụp ảnh công việc khuất lấp ngay tại thời điểm kiểm tra, có thông tin vị trí và ngày.",
+          "Liên kết biên bản kiểm tra với nhật ký thi công cùng ngày để tăng tính xác thực.",
+          "Theo dõi danh mục hồ sơ cần có cho mỗi đợt nghiệm thu và thanh toán, thấy ngay mục nào còn thiếu.",
+          "Phân quyền truy cập: thầu phụ, giám sát, chủ đầu tư chỉ xem phần hồ sơ liên quan."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "Nghiệm thu nhanh không đến từ việc làm hồ sơ nhanh, mà từ việc kiểm tra đúng lúc và lưu bằng chứng ngay khi công việc diễn ra."
+      },
+      {
+        "type": "h2",
+        "text": "Chỉ số giúp ban giám đốc theo dõi chất lượng"
+      },
+      {
+        "type": "p",
+        "text": "Chất lượng khó đo bằng một con số duy nhất, nhưng một vài chỉ số đơn giản có thể cảnh báo sớm: số NCR mở và quá hạn theo dự án, thời gian trung bình để đóng NCR, tỷ lệ lần mời nghiệm thu bị yêu cầu làm lại, số hạng mục đã thi công nhưng chưa nghiệm thu, và giá trị khối lượng hoàn thành nhưng chưa đủ hồ sơ để đưa vào thanh toán. Chỉ số cuối cùng cho thấy rõ mối liên hệ giữa chất lượng và dòng tiền."
+      },
+      {
+        "type": "p",
+        "text": "Các quy định về quản lý chất lượng, nghiệm thu và hồ sơ hoàn thành công trình được cập nhật theo thời gian. Doanh nghiệp nên thường xuyên rà soát văn bản hiện hành và tham khảo ý kiến chuyên môn khi xây dựng quy trình nội bộ."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ quản lý chất lượng và nghiệm thu ra sao"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP có tab “Chất lượng” trong mỗi dự án để ghi nhận các lần kiểm tra QA/QC và phiếu NCR, cùng các tab an toàn và sự cố. Vấn đề hiện trường có thể kèm ảnh trước – sau. Tài liệu dự án được quản lý có phiên bản và có thể công bố lên cổng thông tin dành cho chủ đầu tư. Nhật ký công trường và báo cáo tiến độ đã kiểm tra nằm cùng hệ thống, giúp đặt bằng chứng chất lượng cạnh dữ liệu tiến độ."
+      },
+      {
+        "type": "p",
+        "text": "Về nghiệm thu khối lượng, ConBase hỗ trợ nghiệm thu với chủ đầu tư và với thầu phụ theo đơn giá hợp đồng, hoặc theo giai đoạn với hợp đồng trọn gói; hồ sơ thanh toán có danh mục tài liệu cần kèm. ConBase là công cụ quản lý nội bộ, không thay thế trách nhiệm pháp lý của các bên trong nghiệm thu. Nếu muốn xem quy trình này trên dữ liệu mẫu, doanh nghiệp có thể đăng ký demo với đội ngũ ConBase."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Nghiệm thu chất lượng và nghiệm thu khối lượng khác nhau thế nào?",
+        "a": "Nghiệm thu chất lượng xác nhận công việc đạt yêu cầu kỹ thuật; nghiệm thu khối lượng xác nhận lượng công việc hoàn thành để thanh toán theo hợp đồng. Nên tách bạch để không thanh toán cho công việc còn lỗi."
+      },
+      {
+        "q": "NCR là gì trong quản lý chất lượng công trình?",
+        "a": "NCR (Non-Conformance Report) là phiếu ghi nhận sai lỗi so với thiết kế hoặc tiêu chuẩn, kèm biện pháp khắc phục, người chịu trách nhiệm và hạn xử lý. Phiếu chỉ được đóng khi đã kiểm tra lại."
+      },
+      {
+        "q": "Hồ sơ nghiệm thu công trình gồm những gì?",
+        "a": "Thường gồm biên bản kiểm tra, kết quả thí nghiệm, chứng chỉ vật liệu, ảnh hiện trường, nhật ký thi công và bản vẽ hoàn công. Danh mục cụ thể cần đối chiếu quy định hiện hành và hợp đồng."
+      },
+      {
+        "q": "Làm sao để nghiệm thu không bị chậm?",
+        "a": "Lập kế hoạch kiểm tra gắn với tiến độ, để QA/QC nội bộ kiểm tra trước khi mời giám sát và chuẩn bị hồ sơ song song với thi công thay vì dồn cuối kỳ."
+      }
+    ]
+  },
+  "en": {
+    "slug": "quality-inspection-and-acceptance",
+    "title": "Construction Quality Inspection and Acceptance: From Checks to Sign-off",
+    "description": "Effective construction acceptance starts with an inspection plan, NCR follow-up and complete records. A practical guide to stop quality being a last-minute chase.",
+    "category": "Site management",
+    "author": "ConBase team",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "Construction acceptance is the moment when work quality is formally confirmed by the parties – and often the condition for the contractor to be paid. On many sites, however, acceptance is treated as “paperwork”: the work is finished first, and only then does the team hunt for material inspection records, site photos and test results. The result is incomplete files, delayed acceptance, blocked cash flow, and quality defects discovered late when repair is expensive. This article proposes a way to organise quality inspection and acceptance so that sign-off becomes the natural outcome of continuous checking."
+      },
+      {
+        "type": "h2",
+        "text": "Understanding the layers of inspection and acceptance"
+      },
+      {
+        "type": "p",
+        "text": "Quality on a construction project is controlled through several layers, each with its own purpose. Exact names and procedures must be checked against current regulations on construction quality management and the contract, but the management logic can be split as follows:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Incoming inspection: materials, components and equipment before use – mill certificates, test results, checking type against the design.",
+          "Contractor internal inspection: the QA/QC team checks first before inviting the supervisor, instead of “calling an inspection so the supervisor finds the defects for us”.",
+          "Acceptance of individual work items: reinforcement, formwork, concrete, especially work that will be covered up.",
+          "Stage or component acceptance: when a part of the works, such as foundations or superstructure, is complete.",
+          "Completion acceptance of an item or the whole works for handover.",
+          "Quantity acceptance for payment: confirming completed quantities under the contract – related to, but not the same as, quality acceptance."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Separating quality acceptance from quantity acceptance matters. Work can be complete in quantity but not yet acceptable in quality; if the two are merged, companies easily pay for work that still has defects."
+      },
+      {
+        "type": "h2",
+        "text": "Inspection plan: knowing in advance what to check and when"
+      },
+      {
+        "type": "p",
+        "text": "The most effective way to avoid reactive acceptance is to plan inspections from the start, linked to the project’s work breakdown structure (WBS). For each item, site management defines:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Mandatory inspection points and hold points – where work cannot continue without confirmation.",
+          "Acceptance criteria: technical standards, tolerances and project specifications.",
+          "Required records: checklists, test results, photos, as-built drawings.",
+          "Who performs and who confirms each step: contractor QA/QC, subcontractor, supervision consultant.",
+          "Expected timing, so the inspection plan moves with the construction schedule."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Once the plan is linked to the WBS, the site manager can see ahead which inspections must be called next week and which records are still missing."
+      },
+      {
+        "type": "h2",
+        "text": "Handling defects: the role of the NCR"
+      },
+      {
+        "type": "p",
+        "text": "A Non-Conformance Report (NCR) records a quality defect formally instead of a verbal reminder that gets forgotten. A good NCR describes the defect, location, site photos, cause, corrective action, responsible person, deadline and re-inspection result."
+      },
+      {
+        "type": "p",
+        "text": "The value of an NCR lies in closing the loop: a defect only counts as resolved when someone re-inspects and confirms it. Summarising NCRs by item, by subcontractor or by defect type helps a company spot systemic problems, such as one subcontractor repeatedly failing on concrete cover to reinforcement."
+      },
+      {
+        "type": "h3",
+        "text": "Hypothetical example: the cost of late detection"
+      },
+      {
+        "type": "p",
+        "text": "Hypothetical example: while inspecting slab reinforcement before a pour, QA/QC finds missing spacers over roughly 40 m². Fixing it immediately takes a few labour hours. If the defect is missed and only found after concreting, investigation, strengthening or demolition could cost many times more, not counting the schedule impact and the owner’s confidence. Inspecting at hold points is the cheapest form of quality management."
+      },
+      {
+        "type": "h2",
+        "text": "Acceptance records: build them in parallel, not at period end"
+      },
+      {
+        "type": "p",
+        "text": "Quality records should be created as the work happens. Some practical principles:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "File records by project – item – work activity, with consistent naming and versioning.",
+          "Photograph work that will be covered up at the moment of inspection, with location and date.",
+          "Link inspection records to the site diary of the same day to strengthen their credibility.",
+          "Track the list of documents required for each acceptance and payment round and see immediately what is missing.",
+          "Control access: subcontractors, supervisors and owners see only the records relevant to them."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "Fast acceptance does not come from fast paperwork, but from inspecting at the right time and capturing evidence as the work happens."
+      },
+      {
+        "type": "h2",
+        "text": "Indicators that help management track quality"
+      },
+      {
+        "type": "p",
+        "text": "Quality is hard to capture in a single number, but a few simple indicators give early warning: open and overdue NCRs by project, average time to close an NCR, the share of inspection requests sent back for rework, items built but not yet accepted, and the value of completed work that lacks the records needed for a payment claim. The last one shows clearly how quality and cash flow are connected."
+      },
+      {
+        "type": "p",
+        "text": "Regulations on quality management, acceptance and completion records change over time. Companies should regularly review the current rules and seek professional advice when designing internal procedures."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports quality and acceptance"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP has a “Quality” tab in each project to record QA/QC inspections and NCRs, alongside safety and incident tabs. Field issues can include before-and-after photos. Project documents are versioned and can be published to the owner (client) portal. The site diary and verified progress reports sit in the same system, so quality evidence can be viewed next to progress data."
+      },
+      {
+        "type": "p",
+        "text": "For quantity acceptance, ConBase supports acceptances with the owner and with subcontractors by contract unit price, or by stage for lump-sum contracts; payment claims include a checklist of supporting documents. ConBase is an internal management tool and does not replace the legal responsibilities of the parties in acceptance. If you would like to see this workflow on sample data, you can request a demo from the ConBase team."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is the difference between quality acceptance and quantity acceptance?",
+        "a": "Quality acceptance confirms the work meets technical requirements; quantity acceptance confirms how much work is complete for payment under the contract. Keep them separate so you don’t pay for defective work."
+      },
+      {
+        "q": "What is an NCR in construction quality management?",
+        "a": "An NCR (Non-Conformance Report) records a deviation from design or standards, with corrective action, a responsible person and a deadline. It should only be closed after re-inspection."
+      },
+      {
+        "q": "What documents are typically needed for construction acceptance?",
+        "a": "Usually inspection records, test results, material certificates, site photos, the site diary and as-built drawings. The exact list should be checked against current regulations and the contract."
+      },
+      {
+        "q": "How can acceptance avoid delays?",
+        "a": "Plan inspections alongside the schedule, have internal QA/QC check before inviting the supervisor, and build records in parallel with the work rather than at period end."
+      }
+    ]
+  }
+}

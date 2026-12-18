@@ -1,0 +1,354 @@
+{
+  "key": "change-order-management",
+  "published": "2026-12-18",
+  "cover": "contractDetail",
+  "modules": [
+    "contracts",
+    "cost"
+  ],
+  "related": [
+    "commitment-cost",
+    "budget-revision-control",
+    "final-account-settlement"
+  ],
+  "vi": {
+    "slug": "quan-ly-phat-sinh-hop-dong-xay-dung",
+    "title": "Quản lý phát sinh xây dựng: từ chỉ thị thay đổi đến phụ lục hợp đồng",
+    "description": "Quản lý phát sinh xây dựng chặt chẽ: ghi nhận sớm, định giá có căn cứ, khớp phát sinh với chủ đầu tư và thầu phụ, cập nhật ngân sách trước quyết toán.",
+    "category": "Quản lý dự án",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 7,
+    "body": [
+      {
+        "type": "p",
+        "text": "Quản lý phát sinh xây dựng là một trong những nguyên nhân lớn nhất khiến nhà thầu “làm có lãi trên giấy nhưng lỗ khi quyết toán”. Chủ đầu tư yêu cầu đổi vật liệu, tư vấn điều chỉnh bản vẽ, hiện trường gặp địa chất khác hồ sơ khảo sát – công việc vẫn phải làm ngay, còn thủ tục thì để “tính sau”. Đến cuối dự án, nhiều khoản phát sinh không đủ căn cứ để được thanh toán, trong khi chi phí đã chi thật."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này đi qua vòng đời của một phát sinh, từ lúc nhận chỉ thị đến khi trở thành phụ lục hợp đồng, và cách để mỗi phát sinh được phản ánh đúng vào chi phí, doanh thu và dòng tiền của dự án."
+      },
+      {
+        "type": "h2",
+        "text": "Phát sinh là gì và có những loại nào"
+      },
+      {
+        "type": "p",
+        "text": "Phát sinh (variation, change order) là mọi thay đổi về phạm vi, khối lượng, chất lượng, tiến độ hoặc điều kiện thi công so với hợp đồng đã ký. Trong thực tế có thể chia thành:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Phát sinh tăng khối lượng: hạng mục có trong hợp đồng nhưng khối lượng thực tế vượt khối lượng hợp đồng.",
+          "Phát sinh hạng mục mới: công việc không có trong hợp đồng, cần thỏa thuận đơn giá mới.",
+          "Phát sinh giảm: chủ đầu tư bỏ bớt hạng mục hoặc giảm quy mô.",
+          "Thay đổi chủng loại vật liệu, quy cách kỹ thuật theo yêu cầu.",
+          "Phát sinh do điều kiện hiện trường hoặc do chậm trễ của bên khác, thường dẫn đến yêu cầu bồi hoàn chi phí hoặc gia hạn thời gian."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Việc một phát sinh có được điều chỉnh giá hay không phụ thuộc vào loại hợp đồng (trọn gói, đơn giá cố định, đơn giá điều chỉnh…), điều khoản thay đổi trong hợp đồng và quy định pháp luật hiện hành. Doanh nghiệp nên đọc kỹ điều khoản ngay từ khi ký và tham khảo ý kiến chuyên gia khi có tranh chấp, thay vì dựa vào thói quen."
+      },
+      {
+        "type": "h2",
+        "text": "Vòng đời của một phát sinh"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Ghi nhận: lập phiếu phát sinh ngay khi có chỉ thị, bản vẽ điều chỉnh hoặc phát hiện tại hiện trường, kèm bằng chứng.",
+          "Đánh giá: xác định phạm vi, khối lượng, ảnh hưởng tiến độ và căn cứ hợp đồng.",
+          "Định giá: lập dự toán phát sinh dựa trên đơn giá hợp đồng hoặc phân tích đơn giá mới.",
+          "Phê duyệt nội bộ: giám đốc dự án, bộ phận dự toán và người có thẩm quyền thương mại xem xét.",
+          "Trình chủ đầu tư và đàm phán: thống nhất giá trị và thời gian.",
+          "Chính thức hóa: ký phụ lục hợp đồng, cập nhật giá trị hợp đồng và ngân sách.",
+          "Đẩy xuống thầu phụ và nhà cung cấp: điều chỉnh hợp đồng giao khoán, đơn hàng liên quan.",
+          "Thanh toán và quyết toán: phát sinh được đưa vào hồ sơ nghiệm thu, thanh toán như phần việc trong hợp đồng."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Điểm yếu thường gặp nhất nằm ở bước 1. Nếu phiếu phát sinh chỉ được lập sau khi việc đã làm xong vài tháng, bằng chứng đã mờ, người chứng kiến đã chuyển dự án và chủ đầu tư dễ dàng từ chối. Nhiều hợp đồng còn có thời hạn thông báo; bỏ lỡ thời hạn này có thể làm mất quyền yêu cầu."
+      },
+      {
+        "type": "h3",
+        "text": "Bộ bằng chứng tối thiểu cho mỗi phát sinh"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Văn bản chỉ thị, biên bản họp hoặc bản vẽ điều chỉnh có ngày phát hành và phiên bản.",
+          "Ảnh hiện trường trước và sau khi thay đổi, có ngày giờ.",
+          "Ghi chép trong nhật ký công trường xác nhận thời điểm và phạm vi công việc.",
+          "Bảng tính khối lượng có diễn giải, đối chiếu với khối lượng hợp đồng."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Thu thập bộ hồ sơ này ngay khi đang thi công tốn rất ít công sức; dựng lại sau một năm, khi đại diện chủ đầu tư đã thay đổi, thường là không thể."
+      },
+      {
+        "type": "h2",
+        "text": "Định giá phát sinh có căn cứ"
+      },
+      {
+        "type": "p",
+        "text": "Một phát sinh được chấp thuận nhanh khi bảng giá minh bạch. Với công việc đã có đơn giá trong hợp đồng, áp dụng đơn giá đó cho phần khối lượng tăng thêm, trừ khi hợp đồng quy định khác cho phần vượt quá một ngưỡng. Với công việc mới, cần phân tích đơn giá từ định mức hao phí vật liệu, nhân công, máy và bảng giá tại thời điểm thực hiện."
+      },
+      {
+        "type": "p",
+        "text": "Ví dụ giả định: hợp đồng có hạng mục bê tông sàn 420 m³ với đơn giá 2.100.000 đồng/m³. Bản vẽ điều chỉnh làm tăng chiều dày sàn, khối lượng mới là 465 m³. Phần tăng 45 m³ tương ứng 94,5 triệu đồng theo đơn giá hợp đồng. Đồng thời, chủ đầu tư yêu cầu thêm phụ gia chống thấm – hạng mục không có trong hợp đồng – nên cần phân tích đơn giá mới và trình duyệt riêng. Tách hai phần này giúp phần không gây tranh cãi được duyệt nhanh."
+      },
+      {
+        "type": "h3",
+        "text": "Đừng quên chi phí gián tiếp và thời gian"
+      },
+      {
+        "type": "p",
+        "text": "Phát sinh không chỉ là khối lượng. Nếu thay đổi kéo dài tiến độ, nhà thầu còn chịu thêm chi phí quản lý công trường, thuê máy, lán trại, bảo lãnh. Những chi phí này cần được nêu cùng lúc với yêu cầu phát sinh, kèm phân tích ảnh hưởng tiến độ, thay vì gộp vào một yêu cầu bồi hoàn chung chung lúc cuối dự án."
+      },
+      {
+        "type": "h2",
+        "text": "Phát sinh hai chiều: với chủ đầu tư và với thầu phụ"
+      },
+      {
+        "type": "p",
+        "text": "Tổng thầu luôn đứng giữa hai dòng phát sinh. Phát sinh với chủ đầu tư làm tăng doanh thu; phát sinh với thầu phụ và nhà cung cấp làm tăng chi phí. Rủi ro lớn nhất là chấp thuận phát sinh cho thầu phụ trước khi chủ đầu tư công nhận phần tương ứng, hoặc ngược lại, được chủ đầu tư duyệt nhưng quên điều chỉnh hợp đồng giao khoán, dẫn đến tranh chấp với thầu phụ lúc quyết toán."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Gắn mỗi phát sinh phía chi phí với phát sinh tương ứng phía doanh thu, nếu có.",
+          "Theo dõi riêng trạng thái: đang đề xuất, đã duyệt nội bộ, đã được chủ đầu tư chấp thuận, đã ký phụ lục.",
+          "Không đưa phát sinh chưa duyệt vào doanh thu đã xác nhận; có thể theo dõi như doanh thu dự kiến có rủi ro.",
+          "Ghi nhận phát sinh đã ký với thầu phụ vào chi phí cam kết ngay khi ký, để ngân sách phản ánh đúng."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Cập nhật ngân sách và dự báo"
+      },
+      {
+        "type": "p",
+        "text": "Mỗi phát sinh được chấp thuận phải được phản ánh vào ngân sách theo cách có thể truy vết: giữ ngân sách gốc, tạo phiên bản điều chỉnh, ghi rõ phát sinh nào làm thay đổi dòng ngân sách nào theo WBS và mã chi phí. Nếu sửa thẳng vào ngân sách gốc, doanh nghiệp sẽ mất khả năng trả lời câu hỏi “dự án vượt chi phí vì quản lý kém hay vì phạm vi thay đổi”."
+      },
+      {
+        "type": "quote",
+        "text": "Một phát sinh chưa được ghi nhận là một khoản lỗ đang chờ xảy ra."
+      },
+      {
+        "type": "h2",
+        "text": "Các chỉ số nên theo dõi"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Tổng giá trị phát sinh theo trạng thái: đề xuất, chờ chủ đầu tư, đã chấp thuận, bị từ chối.",
+          "Thời gian trung bình từ ghi nhận đến khi được chấp thuận.",
+          "Tỷ lệ giá trị được chấp thuận so với giá trị đề xuất.",
+          "Phát sinh đã chi phí nhưng chưa có phụ lục – đây là vùng rủi ro cần ưu tiên xử lý."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ quản lý phát sinh như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trong ConBase Construction ERP, phát sinh được ghi nhận theo hợp đồng và theo dự án, và phát sinh được chấp thuận có thể chuyển thành phụ lục hợp đồng để cập nhật giá trị hợp đồng. Hợp đồng được quản lý theo nhiều loại – với chủ đầu tư, thầu phụ, nhà cung cấp, dịch vụ, thuê thiết bị – nên cả hai chiều doanh thu và chi phí được theo dõi trên cùng hệ thống. Ngân sách có phiên bản gốc và điều chỉnh theo ma trận WBS × mã chi phí, chi phí cam kết được ghi nhận khi ký, và doanh nghiệp có thể cấu hình cảnh báo hoặc chặn khi cam kết vượt ngân sách. Quy trình phê duyệt nhiều bước được thiết lập trong bộ thiết kế quy trình."
+      },
+      {
+        "type": "p",
+        "text": "Với các yêu cầu bồi hoàn, ConBase có chức năng khiếu nại hợp đồng theo luồng nháp – duyệt nội bộ – người dùng ghi nhận đã gửi; hệ thống không tự gửi gì cho đối tác. Phần AI đọc hợp đồng để gợi ý điều khoản và thời hạn thông báo chỉ hoạt động khi đã cấu hình nhà cung cấp AI, và chỉ các điều khoản được con người xác nhận mới được sử dụng. Bạn có thể đăng ký demo để xem luồng phát sinh trên dữ liệu mẫu."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Phát sinh trong hợp đồng xây dựng là gì?",
+        "a": "Là mọi thay đổi về phạm vi, khối lượng, chất lượng, tiến độ hoặc điều kiện thi công so với hợp đồng đã ký, có thể làm tăng hoặc giảm giá trị hợp đồng."
+      },
+      {
+        "q": "Hợp đồng trọn gói có được tính phát sinh không?",
+        "a": "Tùy điều khoản hợp đồng và quy định hiện hành; thông thường thay đổi phạm vi do chủ đầu tư yêu cầu có thể được xem xét. Nên đối chiếu điều khoản cụ thể và tham khảo ý kiến chuyên gia."
+      },
+      {
+        "q": "Khi nào nên lập hồ sơ phát sinh?",
+        "a": "Ngay khi nhận chỉ thị hoặc phát hiện thay đổi, trước khi thi công nếu có thể. Hồ sơ lập muộn thường thiếu bằng chứng và có thể vượt thời hạn thông báo trong hợp đồng."
+      },
+      {
+        "q": "Phát sinh có cần cập nhật vào ngân sách dự án không?",
+        "a": "Có. Nên tạo phiên bản ngân sách điều chỉnh và giữ ngân sách gốc, để phân biệt chênh lệch do thay đổi phạm vi với chênh lệch do hiệu quả thi công."
+      }
+    ]
+  },
+  "en": {
+    "slug": "construction-change-order-management",
+    "title": "Construction change order management: from instruction to appendix",
+    "description": "Manage construction change orders: record early, price with evidence, align client and subcontract variations and update the budget before the final account.",
+    "category": "Project management",
+    "author": "ConBase team",
+    "readingMinutes": 7,
+    "body": [
+      {
+        "type": "p",
+        "text": "Construction change order management is one of the main reasons contractors look profitable on paper and lose money at the final account. The client asks for a different material, the designer revises a drawing, the ground differs from the survey – the work must happen now and the paperwork is left “for later”. By project end, many variations lack the evidence needed to get paid, while the costs have already been incurred."
+      },
+      {
+        "type": "p",
+        "text": "This article follows the life cycle of a variation, from the instruction to a signed contract appendix, and shows how each variation should flow correctly into the project’s cost, revenue and cash flow."
+      },
+      {
+        "type": "h2",
+        "text": "What a variation is and the common types"
+      },
+      {
+        "type": "p",
+        "text": "A variation (change order) is any change in scope, quantity, quality, schedule or site conditions compared with the signed contract. In practice they fall into:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Quantity increases: an item exists in the contract but the actual quantity exceeds the contract quantity.",
+          "New items: work not in the contract that needs a newly agreed rate.",
+          "Omissions: the client removes items or reduces scope.",
+          "Changes in material type or specification at the client’s request.",
+          "Changes caused by site conditions or by another party’s delay, often leading to a claim for cost or time."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Whether a variation can be priced depends on the contract type (lump sum, fixed unit price, adjustable unit price…), the change clauses and current law. Read the clauses carefully at signing and seek professional advice in a dispute rather than relying on habit."
+      },
+      {
+        "type": "h2",
+        "text": "The life cycle of a variation"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Record: open a variation record as soon as an instruction, revised drawing or site finding appears, with evidence.",
+          "Assess: define scope, quantities, schedule impact and contractual basis.",
+          "Price: estimate the variation from contract rates or a new unit price analysis.",
+          "Internal approval: project manager, estimating and commercial authority review.",
+          "Submit to the client and negotiate value and time.",
+          "Formalise: sign a contract appendix and update contract value and budget.",
+          "Flow down: adjust related subcontracts and purchase orders.",
+          "Pay and settle: include the variation in acceptance and payment claims like contract work."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "The weakest step is usually the first. If the record is raised months after the work, the evidence has faded, witnesses have moved on and the client can easily reject it. Many contracts also set notice periods; missing them can forfeit the right to claim."
+      },
+      {
+        "type": "h3",
+        "text": "A minimum evidence pack for each variation"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "The written instruction, meeting minutes or revised drawing, with issue date and revision.",
+          "Dated site photos before and after the change.",
+          "Site diary entries confirming when the work happened and its scope.",
+          "A quantity calculation with breakdown, reconciled against the contract quantity."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Assembling this pack while the work is happening costs little. Reconstructing it a year later, when the client’s representative has changed and memories differ, is often impossible."
+      },
+      {
+        "type": "h2",
+        "text": "Pricing variations with evidence"
+      },
+      {
+        "type": "p",
+        "text": "A variation is approved faster when its pricing is transparent. For work that already has a contract rate, apply that rate to the extra quantity unless the contract says otherwise beyond a threshold. For new work, build a unit price analysis from material, labour and equipment consumption norms and prices current at the time of execution."
+      },
+      {
+        "type": "p",
+        "text": "Hypothetical example: the contract includes 420 m³ of slab concrete at VND 2,100,000/m³. A revised drawing thickens the slab and the new quantity is 465 m³. The extra 45 m³ is worth VND 94.5 million at the contract rate. The client also asks for a waterproofing admixture that is not in the contract, so it needs a new unit price analysis and a separate submission. Splitting the two lets the uncontroversial part be approved quickly."
+      },
+      {
+        "type": "h3",
+        "text": "Do not forget indirect cost and time"
+      },
+      {
+        "type": "p",
+        "text": "Variations are not just quantities. If a change extends the schedule, the contractor also bears extra site overhead, equipment hire, temporary facilities and guarantee costs. Raise these together with the variation and a schedule impact analysis, instead of bundling them into a vague claim at the end."
+      },
+      {
+        "type": "h2",
+        "text": "Two-way variations: client and subcontractors"
+      },
+      {
+        "type": "p",
+        "text": "A main contractor always sits between two variation streams. Client variations increase revenue; subcontract and supplier variations increase cost. The biggest risk is approving a subcontractor’s variation before the client accepts the matching change – or the reverse, getting client approval but forgetting to adjust the subcontract, which ends in a dispute at settlement."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Link each cost-side variation to its matching revenue-side variation, where one exists.",
+          "Track status separately: proposed, internally approved, accepted by the client, appendix signed.",
+          "Do not count unapproved variations as certified revenue; track them as at-risk expected revenue.",
+          "Record signed subcontract variations as committed cost immediately so the budget stays accurate."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Updating budget and forecast"
+      },
+      {
+        "type": "p",
+        "text": "Every approved variation should reach the budget traceably: keep the original budget, create a revised version and record which variation changed which budget line by WBS and cost code. Editing the original budget directly destroys your ability to answer “did we overrun because of poor control or because the scope changed?”"
+      },
+      {
+        "type": "quote",
+        "text": "An unrecorded variation is a loss waiting to happen."
+      },
+      {
+        "type": "h2",
+        "text": "Indicators worth tracking"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Total variation value by status: proposed, awaiting client, accepted, rejected.",
+          "Average time from record to acceptance.",
+          "Accepted value as a share of proposed value.",
+          "Variations with cost already incurred but no signed appendix – the risk zone to tackle first."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports change order management"
+      },
+      {
+        "type": "p",
+        "text": "In ConBase Construction ERP, variations are recorded per contract and per project, and approved variations can be turned into contract appendices that update the contract value. Contracts are managed by kind – client, subcontract, supply, service and equipment rental – so both the revenue and cost sides are tracked in one system. Budgets keep original and revised versions in a WBS × cost code matrix, committed cost is recorded at signing, and companies can configure a warning or a block when commitments exceed budget. Multi-step approvals are set up in the workflow designer."
+      },
+      {
+        "type": "p",
+        "text": "For compensation claims, ConBase has a contract claims feature with a draft – internal approval – user records “sent” flow; the system never sends anything to the counterparty itself. AI reading of contracts to suggest clauses and notice deadlines works only when an AI provider is configured, and only clauses confirmed by a person are used. You can request a demo to see the variation flow on sample data."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is a variation in a construction contract?",
+        "a": "Any change in scope, quantity, quality, schedule or site conditions compared with the signed contract, which may increase or decrease the contract value."
+      },
+      {
+        "q": "Can a lump-sum contract have variations?",
+        "a": "It depends on the contract clauses and current law; client-requested scope changes are commonly considered. Check the specific clauses and seek professional advice."
+      },
+      {
+        "q": "When should a variation be raised?",
+        "a": "As soon as the instruction or change is identified, ideally before the work is done. Late records often lack evidence and may miss contractual notice periods."
+      },
+      {
+        "q": "Should variations update the project budget?",
+        "a": "Yes. Create a revised budget version and keep the original, so you can separate variances caused by scope change from variances caused by site performance."
+      }
+    ]
+  }
+}

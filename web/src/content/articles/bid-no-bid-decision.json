@@ -1,0 +1,321 @@
+{
+  "key": "bid-no-bid-decision",
+  "published": "2026-12-18",
+  "cover": "tenderDetail",
+  "modules": ["bidding"],
+  "related": ["tender-pricing-strategy", "crm-pipeline-contractors", "ai-tender-contract-reading"],
+  "vi": {
+    "slug": "quyet-dinh-bid-no-bid",
+    "title": "Đánh giá gói thầu: ra quyết định Bid/No-Bid có tiêu chí rõ ràng",
+    "description": "Hướng dẫn đánh giá gói thầu trước khi tham dự: bộ tiêu chí có trọng số, ba mức quyết định Bid – Bid có điều kiện – No-Bid và cách ghi lại lý do để học hỏi.",
+    "category": "Dự toán xây dựng",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "Mỗi bộ hồ sơ dự thầu tiêu tốn hàng trăm giờ công của bộ phận dự toán, kỹ thuật, kế hoạch, cùng chi phí bảo lãnh dự thầu và cơ hội bỏ lỡ ở những gói khác. Vì vậy, đánh giá gói thầu một cách nghiêm túc trước khi quyết định tham gia – quyết định Bid/No-Bid – là một trong những việc mang lại hiệu quả cao nhất cho nhà thầu, dù ít được đầu tư bài bản."
+      },
+      {
+        "type": "p",
+        "text": "Thực tế ở nhiều doanh nghiệp, quyết định tham dự được đưa ra theo cảm tính của một người hoặc theo thói quen “gói nào cũng nộp cho có mặt”. Hệ quả là đội dự thầu quá tải, chất lượng hồ sơ giảm, và tỷ lệ trúng thầu thấp. Bài viết này đề xuất một khung đánh giá có tiêu chí, có trọng số và có người chịu trách nhiệm quyết định."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao cần một quy trình Bid/No-Bid"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Tập trung nguồn lực: đội dự thầu có hạn, dồn sức cho gói thầu có cơ hội thực sự sẽ cho hồ sơ tốt hơn.",
+          "Kiểm soát rủi ro: những gói vượt năng lực tài chính, kỹ thuật hoặc có điều khoản bất lợi nên bị loại sớm.",
+          "Minh bạch: lý do tham gia hoặc từ chối được ghi lại, không phụ thuộc vào trí nhớ của một cá nhân.",
+          "Học hỏi: so sánh điểm đánh giá ban đầu với kết quả thầu giúp hiệu chỉnh tiêu chí theo thời gian."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Bộ tiêu chí đánh giá gói thầu"
+      },
+      {
+        "type": "p",
+        "text": "Không có bộ tiêu chí chung cho mọi nhà thầu – một công ty chuyên nhà xưởng sẽ đánh giá khác một công ty chuyên hạ tầng. Tuy nhiên, phần lớn bộ tiêu chí đều xoay quanh các nhóm sau."
+      },
+      {
+        "type": "h3",
+        "text": "Phù hợp chiến lược"
+      },
+      {
+        "type": "p",
+        "text": "Loại công trình, quy mô và địa bàn có nằm trong định hướng phát triển của doanh nghiệp không? Gói thầu có mở ra thị trường hoặc chủ đầu tư mới mà doanh nghiệp đang muốn tiếp cận?"
+      },
+      {
+        "type": "h3",
+        "text": "Năng lực đáp ứng"
+      },
+      {
+        "type": "p",
+        "text": "Doanh nghiệp có đủ hợp đồng tương tự, nhân sự chủ chốt, máy thi công và năng lực tài chính theo yêu cầu của hồ sơ mời thầu không? Nếu phải liên danh hoặc thuê thầu phụ cho phần lớn khối lượng, rủi ro sẽ tăng đáng kể."
+      },
+      {
+        "type": "h3",
+        "text": "Chủ đầu tư và điều kiện hợp đồng"
+      },
+      {
+        "type": "p",
+        "text": "Lịch sử thanh toán của chủ đầu tư, nguồn vốn của dự án, hình thức hợp đồng (trọn gói, theo đơn giá cố định, theo đơn giá điều chỉnh), tỷ lệ tạm ứng, bảo lãnh, giữ lại bảo hành và điều khoản phạt chậm tiến độ đều ảnh hưởng trực tiếp đến dòng tiền và lợi nhuận."
+      },
+      {
+        "type": "h3",
+        "text": "Khả năng cạnh tranh và lợi nhuận"
+      },
+      {
+        "type": "p",
+        "text": "Doanh nghiệp có lợi thế về giá, công nghệ hoặc quan hệ không? Số lượng đối thủ dự kiến, kết quả các gói tương tự trước đó, và biên lợi nhuận ước tính sơ bộ có đủ hấp dẫn không?"
+      },
+      {
+        "type": "h3",
+        "text": "Nguồn lực và thời gian"
+      },
+      {
+        "type": "p",
+        "text": "Thời gian chuẩn bị hồ sơ có đủ không, đội dự toán đang làm song song bao nhiêu gói, và nếu trúng thì đội thi công có sẵn sàng vào thời điểm khởi công?"
+      },
+      {
+        "type": "h2",
+        "text": "Chấm điểm có trọng số và ba mức quyết định"
+      },
+      {
+        "type": "p",
+        "text": "Mỗi tiêu chí được chấm trên một thang thống nhất (ví dụ 1–5) và nhân với trọng số phản ánh mức độ quan trọng với doanh nghiệp. Tổng điểm có trọng số giúp so sánh các gói với nhau, nhưng không nên là công thức tự động quyết định. Thay vào đó, kết quả nên dẫn đến một trong ba mức:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Bid – tham dự: gói thầu phù hợp, rủi ro chấp nhận được.",
+          "Bid có điều kiện: chỉ tham dự nếu đáp ứng một số điều kiện, ví dụ tìm được liên danh có hợp đồng tương tự, hoặc chốt được báo giá vật liệu chính.",
+          "No-Bid – không tham dự: ghi rõ lý do, chẳng hạn vượt năng lực tài chính hoặc điều khoản thanh toán quá bất lợi."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Ngoài điểm số, cần có những “điều kiện loại trực tiếp” không thể bù bằng điểm cao ở tiêu chí khác: thiếu giấy phép hoặc chứng chỉ năng lực bắt buộc, không đáp ứng yêu cầu về hợp đồng tương tự, hoặc thời gian chuẩn bị quá ngắn."
+      },
+      {
+        "type": "h3",
+        "text": "Ví dụ giả định"
+      },
+      {
+        "type": "p",
+        "text": "Một nhà thầu đặt năm tiêu chí với trọng số: phù hợp chiến lược 20%, năng lực đáp ứng 25%, chủ đầu tư và hợp đồng 25%, cạnh tranh và lợi nhuận 20%, nguồn lực 10%. Gói thầu A đạt 4,1/5 nhưng yêu cầu bảo lãnh thực hiện lớn hơn hạn mức tín dụng còn lại; quyết định là Bid có điều kiện – chỉ tham dự nếu ngân hàng xác nhận nâng hạn mức. Gói thầu B đạt 2,6/5 do chủ đầu tư có lịch sử chậm thanh toán và biên lợi nhuận ước tính thấp; quyết định No-Bid, lý do được lưu lại."
+      },
+      {
+        "type": "quote",
+        "text": "Một quyết định No-Bid đúng lúc cũng có giá trị như một hồ sơ trúng thầu: nó giữ nguồn lực cho cơ hội tốt hơn."
+      },
+      {
+        "type": "h2",
+        "text": "Ai quyết định và khi nào"
+      },
+      {
+        "type": "p",
+        "text": "Điểm đánh giá nên do bộ phận kinh doanh hoặc dự thầu lập, có ý kiến của kỹ thuật, tài chính và thi công. Quyết định cuối cùng thuộc về người có thẩm quyền – thường là giám đốc hoặc phó giám đốc phụ trách kinh doanh – và được ghi lại cùng lý do. Thời điểm hợp lý là ngay sau khi đọc nhanh hồ sơ mời thầu, trước khi đội dự toán bắt đầu bóc khối lượng chi tiết. Nếu trong quá trình chuẩn bị xuất hiện thông tin mới quan trọng, có thể đánh giá lại."
+      },
+      {
+        "type": "h2",
+        "text": "Ghi lại quyết định để học hỏi"
+      },
+      {
+        "type": "p",
+        "text": "Giá trị của quy trình Bid/No-Bid tăng dần theo thời gian nếu mỗi quyết định được lưu cùng điểm số, lý do và kết quả cuối cùng. Sau một năm, doanh nghiệp có thể xem lại: những gói được chấm cao có thực sự trúng nhiều hơn không, tiêu chí nào dự báo tốt, tiêu chí nào cần điều chỉnh trọng số. Đó là cách biến kinh nghiệm cá nhân thành tri thức của tổ chức."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ đánh giá gói thầu như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trong phân hệ Kinh doanh & Đấu thầu của ConBase Construction ERP, doanh nghiệp tự cấu hình bộ tiêu chí đánh giá có trọng số. Mỗi gói thầu được chấm điểm và đưa ra một trong ba mức Bid, Bid có điều kiện hoặc No-Bid kèm lý do; quyết định do người có thẩm quyền thực hiện, các dữ kiện hệ thống hiển thị chỉ là tín hiệu nội bộ để tham khảo. Gói thầu gắn với cơ hội kinh doanh trong pipeline, có danh sách việc chuẩn bị hồ sơ với nhắc hạn, sổ bảo lãnh dự thầu và lịch sử thay đổi."
+      },
+      {
+        "type": "p",
+        "text": "Khi đã cấu hình nhà cung cấp AI bằng khóa API của doanh nghiệp, ConBase có thể hỗ trợ đọc hồ sơ mời thầu dạng PDF, Word, Excel và đề xuất các yêu cầu kèm trích dẫn trang; chỉ những yêu cầu được con người xác nhận mới được dùng để lập checklist đáp ứng. Hệ thống chưa hỗ trợ OCR cho tài liệu scan, và khi chưa cấu hình AI thì người dùng nhập yêu cầu thủ công. Nếu muốn xem quy trình này vận hành, bạn có thể đăng ký buổi trình diễn với đội ngũ ConBase."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Bid/No-Bid là gì?",
+        "a": "Đó là quyết định có tham gia một gói thầu hay không, đưa ra sau khi đánh giá gói thầu theo các tiêu chí như phù hợp chiến lược, năng lực, điều kiện hợp đồng, khả năng cạnh tranh và nguồn lực."
+      },
+      {
+        "q": "Nên đánh giá gói thầu theo những tiêu chí nào?",
+        "a": "Các nhóm tiêu chí phổ biến gồm phù hợp chiến lược, năng lực đáp ứng yêu cầu hồ sơ mời thầu, uy tín chủ đầu tư và điều kiện hợp đồng, khả năng cạnh tranh, lợi nhuận và nguồn lực sẵn có; trọng số tùy theo chiến lược từng doanh nghiệp."
+      },
+      {
+        "q": "Bid có điều kiện nghĩa là gì?",
+        "a": "Là quyết định chỉ tham dự khi một số điều kiện được đáp ứng, ví dụ tìm được đối tác liên danh phù hợp hoặc ngân hàng xác nhận hạn mức bảo lãnh."
+      },
+      {
+        "q": "Phần mềm có tự quyết định tham dự thầu thay con người không?",
+        "a": "Không nên. Điểm đánh giá chỉ hỗ trợ; quyết định cuối cùng cần do người có thẩm quyền đưa ra và ghi lại lý do."
+      }
+    ]
+  },
+  "en": {
+    "slug": "bid-no-bid-decision",
+    "title": "Tender evaluation: making Bid/No-Bid decisions with clear criteria",
+    "description": "How to evaluate a tender before bidding: weighted criteria, three decision levels – Bid, Conditional Bid, No-Bid – and recording the reasons so you can learn.",
+    "category": "Construction estimating",
+    "author": "ConBase team",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "Every tender submission consumes hundreds of hours from estimating, engineering and planning, plus the cost of a bid bond and the opportunities missed elsewhere. That is why evaluating a tender seriously before committing – the Bid/No-Bid decision – is one of the highest-return activities for a contractor, even though it rarely gets structured attention."
+      },
+      {
+        "type": "p",
+        "text": "In many companies the decision is made on one person’s instinct, or out of a habit of “bidding everything to stay visible”. The result is an overloaded bid team, weaker submissions and a low win rate. This article proposes an evaluation framework with criteria, weights and a named decision-maker."
+      },
+      {
+        "type": "h2",
+        "text": "Why you need a Bid/No-Bid process"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Focus resources: the bid team is limited, and concentrating on tenders with a real chance produces better submissions.",
+          "Control risk: packages beyond your financial or technical capacity, or with unfavourable terms, should be dropped early.",
+          "Transparency: the reasons to bid or decline are recorded rather than living in one person’s memory.",
+          "Learning: comparing initial scores with tender outcomes lets you calibrate criteria over time."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Tender evaluation criteria"
+      },
+      {
+        "type": "p",
+        "text": "There is no universal set of criteria – a factory builder will weigh things differently from an infrastructure contractor. Most frameworks, however, revolve around the following groups."
+      },
+      {
+        "type": "h3",
+        "text": "Strategic fit"
+      },
+      {
+        "type": "p",
+        "text": "Does the project type, size and location match the company’s direction? Does the package open a market or an investor the company wants to reach?"
+      },
+      {
+        "type": "h3",
+        "text": "Capability to comply"
+      },
+      {
+        "type": "p",
+        "text": "Does the company have the similar contracts, key personnel, equipment and financial capacity the tender documents require? If most of the scope must be delivered through a joint venture or subcontractors, the risk rises considerably."
+      },
+      {
+        "type": "h3",
+        "text": "Investor and contract terms"
+      },
+      {
+        "type": "p",
+        "text": "The investor’s payment record, the project’s funding source, the contract type (lump sum, fixed unit price, adjustable unit price), advance payment, guarantees, retention and delay penalties all directly affect cash flow and margin."
+      },
+      {
+        "type": "h3",
+        "text": "Competitiveness and margin"
+      },
+      {
+        "type": "p",
+        "text": "Does the company have an edge in price, technology or relationships? How many competitors are expected, what happened on similar past tenders, and is the preliminary margin attractive enough?"
+      },
+      {
+        "type": "h3",
+        "text": "Resources and timing"
+      },
+      {
+        "type": "p",
+        "text": "Is there enough time to prepare the bid, how many tenders is the estimating team already handling, and if you win, will the site team be ready at the start date?"
+      },
+      {
+        "type": "h2",
+        "text": "Weighted scoring and three decision levels"
+      },
+      {
+        "type": "p",
+        "text": "Each criterion is scored on a common scale (for example 1–5) and multiplied by a weight reflecting its importance to the company. The weighted total helps compare tenders, but it should not be an automatic decision formula. Instead, the outcome should lead to one of three levels:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Bid: the package fits and the risk is acceptable.",
+          "Conditional Bid: bid only if certain conditions are met, such as finding a JV partner with similar contracts or locking in key material quotes.",
+          "No-Bid: decline, with the reason recorded – for example exceeding financial capacity or unacceptable payment terms."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Beyond the score, define “knock-out conditions” that a high score elsewhere cannot offset: missing a mandatory licence or capability certificate, failing the similar-contract requirement, or a preparation window that is simply too short."
+      },
+      {
+        "type": "h3",
+        "text": "A hypothetical example"
+      },
+      {
+        "type": "p",
+        "text": "A contractor uses five weighted criteria: strategic fit 20%, capability 25%, investor and contract 25%, competitiveness and margin 20%, resources 10%. Tender A scores 4.1/5 but requires a performance bond larger than the remaining credit line; the decision is Conditional Bid – proceed only if the bank confirms a higher limit. Tender B scores 2.6/5 because the investor has a record of late payment and the estimated margin is low; the decision is No-Bid, and the reason is saved."
+      },
+      {
+        "type": "quote",
+        "text": "A timely No-Bid is worth as much as a winning bid: it keeps resources for a better opportunity."
+      },
+      {
+        "type": "h2",
+        "text": "Who decides, and when"
+      },
+      {
+        "type": "p",
+        "text": "The evaluation is usually prepared by the business development or bid team, with input from engineering, finance and construction. The final decision belongs to an authorised person – typically the director or deputy director for business – and is recorded with its reasons. The right moment is right after a quick read of the tender documents, before estimators start detailed takeoff. If significant new information emerges during preparation, the decision can be revisited."
+      },
+      {
+        "type": "h2",
+        "text": "Record decisions to learn from them"
+      },
+      {
+        "type": "p",
+        "text": "The value of a Bid/No-Bid process grows over time if every decision is stored with its score, reasons and final outcome. After a year, the company can check whether high-scoring tenders really won more often, which criteria predicted well and which weights need adjusting. That is how individual experience becomes organisational knowledge."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports tender evaluation"
+      },
+      {
+        "type": "p",
+        "text": "In the Business & Bidding module of ConBase Construction ERP, each company configures its own weighted evaluation criteria. Every tender is scored and given one of three outcomes – Bid, Conditional Bid or No-Bid – with reasons; the decision is made by an authorised person, and the facts the system displays are internal signals for reference only. Tenders link to opportunities in the sales pipeline, with preparation tasks and deadline reminders, a bid bond register and change history."
+      },
+      {
+        "type": "p",
+        "text": "Once the company has configured an AI provider with its own API key, ConBase can help read tender documents in PDF, Word and Excel and propose requirements with page-level citations; only requirements confirmed by a person are used to build the compliance checklist. Scanned documents are not supported because there is no OCR yet, and without AI configured, users enter requirements manually. If you would like to see this process in action, you can request a demo with the ConBase team."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is a Bid/No-Bid decision?",
+        "a": "It is the decision whether to pursue a tender, made after evaluating it against criteria such as strategic fit, capability, contract terms, competitiveness and available resources."
+      },
+      {
+        "q": "Which criteria should be used to evaluate a tender?",
+        "a": "Common groups are strategic fit, capability to meet tender requirements, investor reliability and contract terms, competitiveness and margin, and resources; weights depend on each company’s strategy."
+      },
+      {
+        "q": "What does Conditional Bid mean?",
+        "a": "It means you bid only if specific conditions are met, such as securing a suitable joint venture partner or confirmation of a guarantee limit from the bank."
+      },
+      {
+        "q": "Should software make the bid decision automatically?",
+        "a": "No. The score supports the decision, but an authorised person should make the final call and record the reasons."
+      }
+    ]
+  }
+}

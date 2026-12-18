@@ -1,0 +1,328 @@
+{
+  "key": "boq-quantity-takeoff",
+  "published": "2026-12-18",
+  "cover": "estimateBoq",
+  "modules": [
+    "estimation",
+    "bidding"
+  ],
+  "related": [
+    "unit-price-analysis",
+    "estimate-version-comparison",
+    "tender-pricing-strategy"
+  ],
+  "vi": {
+    "slug": "lap-bang-khoi-luong-boq",
+    "title": "Bảng tiên lượng khối lượng (BOQ): cách lập và kiểm soát sai sót",
+    "description": "Hướng dẫn lập bảng tiên lượng khối lượng (BOQ): cấu trúc hạng mục, diễn giải khối lượng kiểm tra được, lỗi thường gặp và quy trình rà soát trước khi chốt giá.",
+    "category": "Dự toán xây dựng",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "Bảng tiên lượng khối lượng (BOQ – Bill of Quantities) là nơi mọi sai sót của dự toán bắt đầu. Đơn giá có thể chuẩn đến từng đồng, nhưng nếu khối lượng bê tông bị đo thiếu một tầng hay cốt thép bị tính trùng ở hai hạng mục, giá dự thầu và ngân sách thi công đều sai từ gốc. Vấn đề là BOQ thường được lập dưới áp lực thời gian, bởi nhiều người, trên nhiều tệp Excel khác nhau, và rất ít khi có người thứ hai kiểm tra lại cách đo."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này hướng dẫn cách tổ chức một bảng tiên lượng có cấu trúc rõ ràng, diễn giải khối lượng để người khác kiểm tra được, và quy trình kiểm soát sai sót trước khi BOQ được dùng để chốt giá."
+      },
+      {
+        "type": "h2",
+        "text": "BOQ dùng để làm gì trong vòng đời dự án"
+      },
+      {
+        "type": "p",
+        "text": "Cùng một công trình có thể có nhiều bảng khối lượng phục vụ những mục đích khác nhau, và nhầm lẫn giữa chúng là nguồn gốc của nhiều tranh cãi:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "BOQ trong hồ sơ mời thầu: do bên mời thầu lập, là cơ sở để các nhà thầu chào giá trên cùng một mặt bằng.",
+          "BOQ dự thầu của nhà thầu: nhà thầu kiểm tra lại khối lượng mời thầu, ghi nhận chênh lệch và rủi ro để phản ánh vào chiến lược giá.",
+          "BOQ hợp đồng: khối lượng và đơn giá đã thống nhất, là căn cứ nghiệm thu, thanh toán và xác định phát sinh.",
+          "BOQ thi công nội bộ: chia nhỏ theo cách tổ chức thi công, giao khoán và mua hàng – thường khác cấu trúc BOQ hợp đồng."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Doanh nghiệp làm tốt thường giữ liên kết giữa BOQ hợp đồng (thương mại) và BOQ thi công nội bộ, để biết mỗi đồng doanh thu tương ứng với những phần việc nào và chi phí nào."
+      },
+      {
+        "type": "h2",
+        "text": "Cấu trúc một bảng tiên lượng tốt"
+      },
+      {
+        "type": "p",
+        "text": "Một BOQ dễ kiểm soát thường có dạng cây: dự án – hạng mục công trình – nhóm công tác – công tác. Mỗi dòng công tác cần tối thiểu các thông tin sau:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Mã công tác và mô tả rõ ràng, đủ để phân biệt (ví dụ ghi rõ mác bê tông, vị trí, chiều cao thi công).",
+          "Đơn vị tính thống nhất với định mức và đơn giá sẽ áp dụng.",
+          "Khối lượng kèm diễn giải chi tiết, không chỉ một con số.",
+          "Tham chiếu bản vẽ và phiên bản bản vẽ dùng để đo.",
+          "Liên kết tới WBS và mã chi phí, để khối lượng có thể chảy sang ngân sách và tiến độ."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Diễn giải khối lượng: con số phải kiểm tra được"
+      },
+      {
+        "type": "p",
+        "text": "Một ô Excel ghi 14,97 m³ không cho người kiểm tra biết con số đó đến từ đâu. Diễn giải khối lượng là cách ghi lại phép đo theo kích thước, số lượng cấu kiện và phần trừ, gắn với vị trí cụ thể."
+      },
+      {
+        "type": "p",
+        "text": "Ví dụ giả định – tường xây gạch dày 220 mm tầng 2, trục A–D: chiều dài 24 m × chiều cao 3,3 m × dày 0,22 m = 17,424 m³. Trừ 4 cửa sổ 1,2 × 1,5 × 0,22 = 1,584 m³ và 2 cửa đi 0,9 × 2,2 × 0,22 = 0,871 m³. Khối lượng tường còn lại khoảng 14,97 m³. Khi được ghi thành các dòng diễn giải có vị trí và bản vẽ, người kiểm tra chỉ cần đối chiếu từng kích thước, và khi bản vẽ thay đổi, chỉ cần sửa đúng dòng bị ảnh hưởng."
+      },
+      {
+        "type": "h3",
+        "text": "Nguyên tắc diễn giải"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Đo theo một thứ tự cố định: theo tầng, theo trục, theo cấu kiện, để không sót và không trùng.",
+          "Ghi rõ phần trừ (lỗ mở, giao cắt dầm – cột) thay vì gộp vào một con số ròng.",
+          "Ghi bản vẽ và phiên bản cho từng nhóm diễn giải.",
+          "Tránh công thức phức tạp lồng nhau và tham chiếu chéo giữa nhiều sheet – rất khó kiểm tra và dễ vỡ khi chèn dòng."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Những sai sót thường gặp trong BOQ"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Thiếu hạng mục: công tác có trên bản vẽ nhưng không có trong bảng, thường gặp ở chi tiết hoàn thiện và công tác tạm.",
+          "Trùng lặp: cùng một khối lượng được đo ở hai hạng mục, ví dụ bê tông nút giao dầm – cột.",
+          "Sai đơn vị: m² và m³, kg và tấn, cái và bộ – dẫn đến sai hàng chục, hàng nghìn lần.",
+          "Dòng có khối lượng nhưng không có đơn giá, hoặc ngược lại.",
+          "Đo theo bản vẽ đã bị thay thế.",
+          "Sao chép BOQ của dự án tương tự mà không đo lại."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "Một BOQ đáng tin không phải là BOQ không có sai sót, mà là BOQ mà sai sót có thể được tìm ra trước khi ký."
+      },
+      {
+        "type": "h2",
+        "text": "Khi bản vẽ thay đổi: cập nhật BOQ theo phiên bản"
+      },
+      {
+        "type": "p",
+        "text": "Bản vẽ gần như chắc chắn sẽ thay đổi trong quá trình đấu thầu và thi công. Nếu BOQ chỉ có một tệp được ghi đè liên tục, doanh nghiệp sẽ không trả lời được câu hỏi “khối lượng tăng bao nhiêu so với lần trước, ở hạng mục nào, vì sao”. Cách làm bền vững là mỗi lần cập nhật theo bộ bản vẽ mới thì tạo một phiên bản BOQ mới, ghi rõ bản vẽ căn cứ, rồi so sánh với phiên bản trước theo từng hạng mục. Bảng so sánh này vừa là công cụ kiểm tra nội bộ, vừa là căn cứ trực tiếp cho hồ sơ phát sinh với chủ đầu tư."
+      },
+      {
+        "type": "h2",
+        "text": "Quy trình kiểm soát trước khi chốt giá"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Tự kiểm tra bằng quy tắc: đơn vị, dòng thiếu khối lượng hoặc đơn giá, dòng trùng, đơn giá lệch xa so với lịch sử.",
+          "Kiểm tra chéo bởi người thứ hai trên các hạng mục giá trị lớn – thường một số ít công tác chiếm phần lớn giá trị.",
+          "So sánh với phiên bản trước hoặc dự án tương tự theo chỉ tiêu, như khối lượng bê tông hay cốt thép trên mỗi m² sàn.",
+          "Trình duyệt: người lập không tự duyệt; sau khi duyệt, khóa phiên bản để mọi thay đổi tiếp theo tạo phiên bản mới.",
+          "Lưu lại danh sách giả định và các điểm chênh lệch với BOQ mời thầu để dùng khi đàm phán hoặc phát sinh."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Với hồ sơ dự thầu, các chênh lệch khối lượng phát hiện được là thông tin chiến lược: chúng có thể là rủi ro cần dự phòng hoặc là cơ sở để đề xuất làm rõ với bên mời thầu, tùy quy định của gói thầu."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ lập BOQ như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP tổ chức BOQ dạng cây dự án – hạng mục – công tác trên lưới nhập liệu giống Excel: sao chép, dán qua lại với Excel, hoàn tác tới 100 bước, tự động lưu, đã được kiểm thử với bảng 10.000 dòng. Mỗi dòng có diễn giải khối lượng theo kích thước D1–D3, số lượng, phần trừ, kèm tầng, khu vực, cấu kiện, bản vẽ, tính bằng bộ công thức an toàn. Dòng BOQ gắn được với WBS và mã chi phí; BOQ thương mại có thể liên kết với BOQ thi công. Khi nhập BOQ từ tệp ngoài, hệ thống có bước xem trước và kiểm tra theo quy tắc (đơn vị, thiếu khối lượng hoặc đơn giá, trùng lặp, so sánh giá lịch sử) và không tự đoán đơn vị."
+      },
+      {
+        "type": "p",
+        "text": "Dự toán đi qua quy trình Nháp – Xem xét – Đã duyệt – Khóa, người trình không thể tự duyệt, và nội dung đã duyệt được lưu dấu vân tay SHA-256; các phiên bản và phương án có thể so sánh theo hạng mục và yếu tố chi phí, xuất Excel hoặc PDF. Bước kiểm tra QS là kiểm tra theo quy tắc, không phải AI tạo sinh, và không thay thế người kiểm tra. Bạn có thể đăng ký demo để thử lưới BOQ trên dữ liệu mẫu."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Bảng tiên lượng khối lượng (BOQ) là gì?",
+        "a": "Là bảng liệt kê các công tác xây dựng cùng đơn vị tính và khối lượng, đo bóc từ bản vẽ, làm cơ sở để áp đơn giá, chào giá, ký hợp đồng và nghiệm thu thanh toán."
+      },
+      {
+        "q": "Diễn giải khối lượng có bắt buộc không?",
+        "a": "Yêu cầu cụ thể tùy hồ sơ và hợp đồng, nhưng diễn giải là cách duy nhất để người khác kiểm tra và để cập nhật nhanh khi bản vẽ thay đổi, nên được xem là thực hành bắt buộc."
+      },
+      {
+        "q": "Phát hiện khối lượng mời thầu sai thì nhà thầu nên làm gì?",
+        "a": "Ghi nhận chênh lệch và đánh giá rủi ro, sau đó xử lý theo quy định của hồ sơ mời thầu, như gửi đề nghị làm rõ trong thời hạn cho phép. Nên tham khảo chỉ dẫn của gói thầu cụ thể."
+      },
+      {
+        "q": "Làm sao giảm sai sót khi lập BOQ trên Excel?",
+        "a": "Đo theo thứ tự cố định, ghi diễn giải và bản vẽ cho từng dòng, kiểm tra tự động đơn vị và dòng trùng, và luôn có người thứ hai kiểm tra các hạng mục giá trị lớn."
+      }
+    ]
+  },
+  "en": {
+    "slug": "bill-of-quantities-takeoff",
+    "title": "Bill of quantities (BOQ) takeoff: how to build it and catch errors",
+    "description": "How to prepare a bill of quantities: item structure, verifiable quantity takeoff, the most common BOQ errors and a review process before you commit to a price.",
+    "category": "Construction estimating",
+    "author": "ConBase team",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "The bill of quantities (BOQ) is where most estimating errors begin. Unit rates may be accurate to the last dong, but if concrete is measured one floor short or rebar is counted twice in two sections, both the bid price and the construction budget are wrong at the root. The problem is that BOQs are usually prepared under time pressure, by several people, across several Excel files, and rarely does a second person check how the quantities were measured."
+      },
+      {
+        "type": "p",
+        "text": "This article shows how to organise a clearly structured BOQ, document quantity takeoff so others can verify it, and run an error-control process before the BOQ is used to fix a price."
+      },
+      {
+        "type": "h2",
+        "text": "What the BOQ is used for across the project"
+      },
+      {
+        "type": "p",
+        "text": "The same project can have several bills of quantities with different purposes, and confusing them causes many disputes:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "The tender BOQ: prepared by the employer so all bidders price on the same basis.",
+          "The contractor’s bid BOQ: the contractor re-checks tender quantities and notes differences and risks to reflect in the pricing strategy.",
+          "The contract BOQ: agreed quantities and rates, the basis for acceptance, payment and variations.",
+          "The internal construction BOQ: broken down by how the work will be organised, subcontracted and procured – often structured differently from the contract BOQ."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Well-run contractors keep a link between the commercial (contract) BOQ and the internal construction BOQ, so they know which work and which costs sit behind each dong of revenue."
+      },
+      {
+        "type": "h2",
+        "text": "Structure of a good BOQ"
+      },
+      {
+        "type": "p",
+        "text": "A controllable BOQ is usually a tree: project – section – work group – work item. Each item line needs at least:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "An item code and a precise description (for example concrete grade, location and working height).",
+          "A unit of measure consistent with the norm and rate to be applied.",
+          "A quantity with a detailed takeoff, not just a number.",
+          "A reference to the drawing and drawing revision used for measurement.",
+          "A link to the WBS and cost code, so quantities can flow into budget and progress."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Quantity takeoff: numbers must be checkable"
+      },
+      {
+        "type": "p",
+        "text": "An Excel cell reading 14.97 m³ tells a checker nothing about where it came from. A quantity takeoff records the measurement by dimensions, number of elements and deductions, tied to a specific location."
+      },
+      {
+        "type": "p",
+        "text": "Hypothetical example – 220 mm brick wall, level 2, grid A–D: length 24 m × height 3.3 m × thickness 0.22 m = 17.424 m³. Deduct 4 windows 1.2 × 1.5 × 0.22 = 1.584 m³ and 2 doors 0.9 × 2.2 × 0.22 = 0.871 m³. The net wall quantity is about 14.97 m³. Written as takeoff lines with location and drawing, a checker only needs to verify each dimension, and when the drawing changes only the affected line needs updating."
+      },
+      {
+        "type": "h3",
+        "text": "Takeoff principles"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Measure in a fixed order – by floor, gridline, element – so nothing is missed or doubled.",
+          "Show deductions (openings, beam–column intersections) explicitly instead of a single net figure.",
+          "Record the drawing and revision for each takeoff group.",
+          "Avoid deeply nested formulas and cross-sheet references – they are hard to check and break when rows are inserted."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Common BOQ errors"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Missing items: work on the drawings but not in the bill, often finishing details and temporary works.",
+          "Duplication: the same quantity measured in two sections, such as concrete at beam–column joints.",
+          "Wrong units: m² versus m³, kg versus tonnes, pieces versus sets – errors of ten or a thousand times.",
+          "Lines with a quantity but no rate, or vice versa.",
+          "Measuring from a superseded drawing.",
+          "Copying the BOQ of a similar project without re-measuring."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "A reliable BOQ is not one without errors – it is one where errors can be found before signing."
+      },
+      {
+        "type": "h2",
+        "text": "When drawings change: version the BOQ"
+      },
+      {
+        "type": "p",
+        "text": "Drawings will almost certainly change during tendering and construction. If the BOQ is a single file that keeps being overwritten, the company cannot answer “how much did quantities change since last time, in which sections, and why?” A sustainable approach is to create a new BOQ version for each new drawing set, record the drawings it is based on, and compare it with the previous version section by section. That comparison is both an internal check and direct evidence for a variation claim with the client."
+      },
+      {
+        "type": "h2",
+        "text": "Review process before fixing the price"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Rule-based self-check: units, lines missing quantity or rate, duplicates, rates far from history.",
+          "Cross-check by a second person on high-value items – a small number of items usually carry most of the value.",
+          "Compare with the previous version or similar projects using ratios such as concrete or rebar per m² of floor.",
+          "Submit for approval: the preparer does not approve their own work; once approved, lock the version so later changes create a new version.",
+          "Keep a list of assumptions and differences from the tender BOQ for negotiation or variations."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "In a bid, quantity differences you discover are strategic information: they may be risks requiring contingency or grounds for a clarification request to the employer, depending on the tender rules."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports BOQ preparation"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP organises the BOQ as a project – section – item tree on an Excel-like grid: copy and paste to and from Excel, up to 100 undo steps, autosave, tested with 10,000-row bills. Each line has a quantity takeoff with D1–D3 dimensions, count and deductions, plus floor, zone, element and drawing, calculated by a safe formula engine. BOQ lines link to the WBS and cost codes, and the commercial BOQ can be mapped to the construction BOQ. When importing a BOQ from an external file, there is a preview and rule-based checks (units, missing quantity or rate, duplicates, historical price comparison), and units are never guessed."
+      },
+      {
+        "type": "p",
+        "text": "Estimates follow a Draft – Review – Approved – Locked workflow, the submitter cannot approve, and the approved content is stored with a SHA-256 fingerprint; versions and variants can be compared by section and cost element and exported to Excel or PDF. The QS check is rule-based, not generative AI, and does not replace a human reviewer. You can request a demo to try the BOQ grid on sample data."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is a bill of quantities (BOQ)?",
+        "a": "A list of work items with units and quantities measured from the drawings, used to apply rates, price bids, sign contracts and certify payments."
+      },
+      {
+        "q": "Is a detailed quantity takeoff required?",
+        "a": "Specific requirements depend on the tender and contract, but a takeoff is the only way for others to verify quantities and to update them quickly when drawings change, so treat it as mandatory practice."
+      },
+      {
+        "q": "What should a contractor do if tender quantities are wrong?",
+        "a": "Record the differences and assess the risk, then follow the tender’s rules, such as submitting a clarification request within the allowed period. Check the instructions of the specific tender."
+      },
+      {
+        "q": "How can we reduce errors when preparing a BOQ in Excel?",
+        "a": "Measure in a fixed order, record the takeoff and drawing for each line, run automatic checks for units and duplicates, and have a second person review high-value items."
+      }
+    ]
+  }
+}

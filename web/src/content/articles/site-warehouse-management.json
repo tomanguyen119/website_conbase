@@ -1,0 +1,321 @@
+{
+  "key": "site-warehouse-management",
+  "published": "2026-12-18",
+  "cover": "warehouses",
+  "modules": [
+    "materials"
+  ],
+  "related": [
+    "purchase-request-to-po",
+    "inventory-count-average-cost",
+    "material-coding"
+  ],
+  "vi": {
+    "slug": "quan-ly-kho-cong-trinh",
+    "title": "Quản lý kho công trình: tổ chức kho tổng, kho công trường hiệu quả",
+    "description": "Quản lý kho công trình bài bản: phân biệt kho tổng và kho công trường, chuẩn hóa nhập – xuất – chuyển – trả, gắn vật tư với WBS và chặn thất thoát vật tư.",
+    "category": "Quản lý mua hàng",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 7,
+    "body": [
+      {
+        "type": "p",
+        "text": "Quản lý kho công trình là một trong những khâu dễ “rò rỉ” chi phí nhất của doanh nghiệp xây dựng: vật tư nằm rải rác ở kho tổng, kho tạm tại từng công trường, trên xe đang giao và cả ở bãi tập kết của thầu phụ. Khi số liệu nhập – xuất – tồn chỉ nằm trong sổ tay của thủ kho hoặc vài file Excel rời rạc, ban chỉ huy không biết chính xác công trình còn bao nhiêu thép, bao nhiêu xi măng, và chi phí vật tư thực tế của từng hạng mục là bao nhiêu."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này trình bày cách tổ chức hệ thống kho cho doanh nghiệp xây dựng: phân biệt kho tổng và kho công trình, chuẩn hóa các loại chứng từ nhập – xuất – chuyển – trả, gắn vật tư xuất dùng với dự án và hạng mục WBS, và những điểm kiểm soát giúp hạn chế thất thoát."
+      },
+      {
+        "type": "h2",
+        "text": "Kho tổng và kho công trình: hai vai trò khác nhau"
+      },
+      {
+        "type": "p",
+        "text": "Phần lớn nhà thầu vừa và lớn vận hành song song hai loại kho. Kho tổng (kho trung tâm) đặt tại văn phòng hoặc xưởng, giữ vật tư dùng chung, vật tư mua số lượng lớn để hưởng giá tốt, dụng cụ nhỏ và vật tư thu hồi. Kho công trình là kho tạm dựng tại công trường, tồn tại trong suốt thời gian thi công và đóng lại khi bàn giao."
+      },
+      {
+        "type": "p",
+        "text": "Sự khác biệt quan trọng nằm ở mục đích quản lý. Kho tổng cần tối ưu tồn kho và vòng quay vốn. Kho công trình cần bảo đảm đủ vật tư đúng tiến độ, đồng thời mọi lượng xuất ra phải được ghi nhận vào chi phí của đúng công trình, đúng hạng mục. Nếu gộp chung hai loại kho trong một sổ, doanh nghiệp sẽ khó trả lời câu hỏi “công trình A đã tiêu hao bao nhiêu thép so với dự toán”."
+      },
+      {
+        "type": "h3",
+        "text": "Nên mở bao nhiêu kho cho một công trình?"
+      },
+      {
+        "type": "p",
+        "text": "Không có con số cố định. Với công trình nhà cao tầng, một kho công trình là đủ. Với công trình hạ tầng trải dài nhiều km, có thể cần nhiều điểm kho theo mũi thi công. Nguyên tắc là mỗi kho phải có một thủ kho chịu trách nhiệm, có ranh giới vật lý rõ ràng và có thể kiểm kê độc lập."
+      },
+      {
+        "type": "h2",
+        "text": "Chuẩn hóa chứng từ kho: sáu nghiệp vụ cơ bản"
+      },
+      {
+        "type": "p",
+        "text": "Mọi biến động vật tư nên đi qua chứng từ, không có ngoại lệ “xuất trước, ghi sau”. Một hệ thống kho xây dựng thường cần ít nhất các nghiệp vụ sau:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Nhập kho từ đơn mua hàng: hàng do nhà cung cấp giao, đối chiếu với đơn hàng và biên bản giao nhận. Phần chênh lệch số lượng hoặc chất lượng nên lập biên bản sai lệch riêng thay vì sửa tay số nhập.",
+          "Xuất kho cho thi công: xuất cho tổ đội hoặc thầu phụ, ghi rõ công trình và hạng mục sử dụng.",
+          "Chuyển kho: từ kho tổng ra kho công trình, hoặc giữa hai công trình. Một lần chuyển gồm hai vế – xuất khỏi kho đi và nhập vào kho đến – để biết hàng đang “trên đường”.",
+          "Trả lại nhà cung cấp: hàng lỗi, sai quy cách, giao thừa.",
+          "Hoàn trả từ công trường: vật tư thừa sau khi hoàn thành hạng mục được trả về kho, giảm chi phí đã ghi nhận.",
+          "Điều chỉnh: xử lý chênh lệch sau kiểm kê, hao hụt được duyệt, có lý do và người phê duyệt."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Mỗi chứng từ nên có trạng thái rõ ràng: nháp, đã ghi sổ, đã hủy. Chứng từ đã ghi sổ không sửa trực tiếp; nếu sai thì hủy hoặc lập chứng từ điều chỉnh. Cách làm này giữ lại dấu vết kiểm toán, giúp đối chiếu khi quyết toán vật tư với chủ đầu tư hoặc với thầu phụ."
+      },
+      {
+        "type": "h2",
+        "text": "Gắn xuất kho với dự án và WBS"
+      },
+      {
+        "type": "p",
+        "text": "Điểm khác biệt lớn nhất giữa kho xây dựng và kho thương mại là vật tư xuất ra không được “bán” mà trở thành chi phí công trình. Vì vậy phiếu xuất cần trả lời được ba câu hỏi: xuất cho dự án nào, cho hạng mục WBS nào, và loại chi phí gì. Khi có đủ thông tin này, chi phí vật tư thực tế có thể được tổng hợp tự động vào sổ chi phí dự án thay vì kế toán phải phân bổ lại cuối tháng."
+      },
+      {
+        "type": "p",
+        "text": "Ví dụ giả định: công trình nhà xưởng có hạng mục “Móng M1–M12” với dự toán 48 tấn thép. Sau ba đợt xuất kho, tổng thép xuất cho hạng mục này đã là 53 tấn trong khi khối lượng móng mới hoàn thành khoảng 80%. Nếu phiếu xuất ghi đúng WBS, chỉ huy trưởng sẽ thấy cảnh báo ngay – có thể do cắt thép lãng phí, ghi sai hạng mục hoặc thất thoát – thay vì phát hiện khi quyết toán."
+      },
+      {
+        "type": "h3",
+        "text": "Định mức tiêu hao là thước đo"
+      },
+      {
+        "type": "p",
+        "text": "So sánh lượng xuất thực tế với khối lượng trong dự toán đã duyệt là cách đơn giản và hiệu quả để phát hiện tiêu hao bất thường. Doanh nghiệp nên thống nhất ngưỡng chấp nhận (ví dụ vượt 5–10% thì cần giải trình) và người chịu trách nhiệm xem xét, thay vì chờ đến cuối dự án mới tổng hợp."
+      },
+      {
+        "type": "h2",
+        "text": "Tồn kho tối thiểu và yêu cầu vật tư"
+      },
+      {
+        "type": "p",
+        "text": "Thiếu vật tư làm ngừng thi công, còn thừa vật tư thì đọng vốn và dễ hư hỏng. Hai công cụ đơn giản giúp cân bằng là mức tồn tối thiểu theo từng kho và việc kiểm tra tồn kho trước khi đề nghị mua. Khi công trường lập phiếu yêu cầu vật tư, bộ phận mua hàng nên thấy ngay kho tổng hoặc công trình lân cận còn hàng hay không – đôi khi một lệnh chuyển kho nhanh và rẻ hơn một đơn hàng mới."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Đặt mức tồn tối thiểu cho các vật tư tiêu hao đều như xi măng, cát, đá, que hàn, dây buộc.",
+          "Không đặt tồn tối thiểu cho vật tư đặc chủng mua theo đơn riêng của từng hạng mục.",
+          "Xem lại mức tồn khi tiến độ thay đổi; công trình vào giai đoạn hoàn thiện thì nhu cầu thép giảm mạnh.",
+          "Theo dõi hàng đang chờ nhận (đã đặt nhưng chưa về) để tránh đặt trùng."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Những điểm kiểm soát chống thất thoát"
+      },
+      {
+        "type": "p",
+        "text": "Thất thoát vật tư ở công trường thường không đến từ một sự việc lớn mà từ nhiều kẽ hở nhỏ. Một số biện pháp thực tế:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Tách người đề nghị xuất, người duyệt và thủ kho; không để một người tự đề nghị và tự xuất.",
+          "Nhận hàng theo số lượng thực tế cân, đếm; lập biên bản sai lệch khi giao thiếu hoặc sai quy cách.",
+          "Theo dõi lô hoặc số serial với vật tư có giá trị cao, cần truy xuất nguồn gốc.",
+          "Kiểm kê định kỳ (ví dụ hàng tháng với kho công trình) và kiểm kê đột xuất các mặt hàng giá trị lớn.",
+          "Đóng kho công trình theo quy trình: hoàn trả vật tư thừa, chuyển về kho tổng hoặc công trình khác, điều chỉnh chênh lệch có phê duyệt."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Lưu ý rằng máy móc, thiết bị thi công là tài sản, thường được quản lý theo ca máy và điều động thiết bị, không nên đưa vào luồng chứng từ nhập – xuất vật tư tiêu hao."
+      },
+      {
+        "type": "quote",
+        "text": "Vật tư chỉ thực sự được kiểm soát khi mỗi tấn thép xuất ra đều biết mình thuộc công trình nào, hạng mục nào."
+      },
+      {
+        "type": "h2",
+        "text": "ERP xây dựng hỗ trợ quản lý kho công trình như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trong ConBase Construction ERP, phân hệ Vật tư & Kho cho phép khai báo kho tổng và kho công trình, lập chứng từ nhập (kể cả nhập từ đơn mua hàng), xuất, chuyển kho hai vế, trả nhà cung cấp, hoàn trả từ công trường và điều chỉnh; chứng từ có bước ghi sổ và hủy. Hệ thống cung cấp báo cáo tồn kho, nhập – xuất – tồn, thẻ kho, kiểm kê, mức tồn tối thiểu theo kho, theo dõi lô/serial và giá bình quân di động. Phiếu xuất có thể gắn dự án và hạng mục WBS để ghi nhận chi phí thực tế vào sổ chi phí dự án; quy tắc so sánh lượng xuất với khối lượng dự toán đã duyệt sẽ gắn cờ bất thường để người phụ trách xem xét. Thiết bị thi công không đi qua chứng từ kho, và hiện chưa có chức năng nhập danh mục vật tư từ Excel."
+      },
+      {
+        "type": "p",
+        "text": "Nếu doanh nghiệp đang cân nhắc chuẩn hóa quy trình kho, có thể đăng ký buổi trao đổi để xem luồng nghiệp vụ này trên dữ liệu mẫu và đánh giá mức độ phù hợp với cách vận hành hiện tại."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Kho công trình khác kho tổng như thế nào?",
+        "a": "Kho tổng giữ vật tư dùng chung và tối ưu tồn kho cho cả doanh nghiệp, còn kho công trình là kho tạm tại công trường, phục vụ tiến độ và ghi nhận chi phí vật tư cho đúng công trình. Hai loại kho nên được theo dõi tách biệt nhưng liên thông qua chứng từ chuyển kho."
+      },
+      {
+        "q": "Phiếu xuất kho công trình cần những thông tin gì?",
+        "a": "Tối thiểu gồm kho xuất, vật tư, số lượng, người nhận, công trình và hạng mục sử dụng. Thông tin công trình và hạng mục giúp tổng hợp chi phí vật tư thực tế và so sánh với dự toán."
+      },
+      {
+        "q": "Làm sao hạn chế thất thoát vật tư tại công trường?",
+        "a": "Tách vai trò đề nghị, phê duyệt và thủ kho, nhận hàng theo số lượng thực tế, so sánh lượng xuất với định mức dự toán và kiểm kê định kỳ. Mọi chênh lệch nên được xử lý bằng chứng từ điều chỉnh có lý do và người duyệt."
+      },
+      {
+        "q": "Có nên quản lý máy thi công chung với kho vật tư không?",
+        "a": "Không nên. Máy thi công là tài sản, cần theo dõi ca máy, điều động và chi phí vận hành, khác với vật tư tiêu hao được nhập – xuất theo số lượng."
+      }
+    ]
+  },
+  "en": {
+    "slug": "site-warehouse-management",
+    "title": "Site warehouse management: running central and site stores well",
+    "description": "Site warehouse management for contractors: central vs site stores, standard receipt, issue and transfer documents, WBS-linked issues and loss control.",
+    "category": "Procurement",
+    "author": "ConBase team",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Site warehouse management is one of the places where construction companies leak money most easily: materials sit in a central store, in temporary site stores on every project, on trucks in transit and even in subcontractors’ laydown areas. When receipts, issues and balances live only in a storekeeper’s notebook or a handful of disconnected spreadsheets, the site team cannot say exactly how much rebar or cement is left, or what each work package has really consumed."
+      },
+      {
+        "type": "p",
+        "text": "This article explains how to organise warehousing for a construction business: the difference between the central warehouse and site warehouses, a standard set of stock transactions (receipt, issue, transfer, return, adjustment), linking every issue to a project and WBS item, and the control points that reduce losses."
+      },
+      {
+        "type": "h2",
+        "text": "Central warehouse vs site warehouse: two different jobs"
+      },
+      {
+        "type": "p",
+        "text": "Most mid-sized and large contractors run both. The central warehouse sits at the office or yard and holds shared materials, bulk purchases bought for a better price, small tools and recovered materials. A site warehouse is a temporary store set up on the project, kept for the duration of construction and closed at handover."
+      },
+      {
+        "type": "p",
+        "text": "The key difference is the management goal. The central warehouse is about optimising stock levels and working capital. A site warehouse must keep work supplied on schedule, and every quantity issued from it must land as cost on the right project and the right work package. If both are mixed in one ledger, it becomes very hard to answer “how much steel has Project A consumed against the estimate?”."
+      },
+      {
+        "type": "h3",
+        "text": "How many warehouses per project?"
+      },
+      {
+        "type": "p",
+        "text": "There is no fixed number. A high-rise building usually needs one site store. A linear infrastructure project stretching many kilometres may need several, one per work front. The rule is that each warehouse has one accountable storekeeper, clear physical boundaries and can be counted independently."
+      },
+      {
+        "type": "h2",
+        "text": "Standardising stock documents: six core transactions"
+      },
+      {
+        "type": "p",
+        "text": "Every stock movement should go through a document – no “issue now, record later” exceptions. A construction inventory system typically needs at least:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Receipt against a purchase order: goods delivered by a supplier, checked against the PO and the delivery note. Quantity or quality differences should be recorded in a separate discrepancy report rather than by editing the received quantity.",
+          "Issue to construction: materials issued to a crew or subcontractor, stating the project and work package.",
+          "Transfer: from the central warehouse to a site, or between two sites. A transfer has two legs – out of the sending store and into the receiving store – so you know what is in transit.",
+          "Return to supplier: defective, off-spec or over-delivered goods.",
+          "Return from site: surplus material sent back to the store after a work package is complete, reducing the recorded cost.",
+          "Adjustment: settling count differences or approved wastage, with a reason and an approver."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Each document should have a clear status: draft, posted, cancelled. Posted documents are not edited directly; mistakes are cancelled or corrected with an adjustment. This preserves the audit trail and makes it much easier to reconcile materials with the client or with subcontractors at final account."
+      },
+      {
+        "type": "h2",
+        "text": "Linking issues to projects and the WBS"
+      },
+      {
+        "type": "p",
+        "text": "The biggest difference between construction and trading inventory is that issued materials are not sold – they become project cost. An issue note therefore has to answer three questions: which project, which WBS item and which cost type. With that information, actual material cost can flow straight into the project cost ledger instead of being reallocated by accountants at month end."
+      },
+      {
+        "type": "p",
+        "text": "Hypothetical example: a factory project has a “Footings F1–F12” package estimated at 48 tonnes of rebar. After three issues, 53 tonnes have gone to this package while the footings are only about 80% complete. If issues are recorded against the WBS, the site manager sees the warning immediately – wasteful cutting, a wrong allocation or loss – instead of discovering it at final account."
+      },
+      {
+        "type": "h3",
+        "text": "Consumption norms are the yardstick"
+      },
+      {
+        "type": "p",
+        "text": "Comparing actual issues with the quantity in the approved estimate is a simple and effective way to spot abnormal consumption. Agree on a tolerance (for example, more than 5–10% over requires an explanation) and who reviews it, rather than waiting until project close-out."
+      },
+      {
+        "type": "h2",
+        "text": "Minimum stock levels and material requests"
+      },
+      {
+        "type": "p",
+        "text": "Running out stops work; overstocking ties up cash and invites damage. Two simple tools help: minimum stock levels per warehouse, and a stock check before anything is purchased. When a site raises a material request, procurement should immediately see whether the central store or a nearby site has the item – a quick transfer is often cheaper and faster than a new order."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Set minimum levels for steadily consumed items such as cement, sand, aggregate, welding rods and tie wire.",
+          "Do not set minimums for special items purchased for a specific work package.",
+          "Review levels when the schedule changes; demand for rebar drops sharply once a project enters finishing works.",
+          "Track pending receipts (ordered but not yet delivered) to avoid duplicate orders."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Control points against loss"
+      },
+      {
+        "type": "p",
+        "text": "Material losses on site rarely come from a single big event; they come from many small gaps. Practical measures include:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Separate the requester, the approver and the storekeeper; nobody should both request and issue.",
+          "Receive by actual weighed or counted quantity; raise a discrepancy report for short or off-spec deliveries.",
+          "Track lots or serial numbers for high-value items that need traceability.",
+          "Count regularly (for example monthly for site stores) and spot-check high-value items.",
+          "Close a site warehouse by procedure: return surplus, transfer it to the central store or another site, and post approved adjustments."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Note that construction equipment is an asset, usually managed through machine shifts and equipment dispatch, and should not be pushed through the consumable stock document flow."
+      },
+      {
+        "type": "quote",
+        "text": "Materials are only truly under control when every tonne issued knows which project and which work package it belongs to."
+      },
+      {
+        "type": "h2",
+        "text": "How a construction ERP supports site warehouse management"
+      },
+      {
+        "type": "p",
+        "text": "In ConBase Construction ERP, the Materials & Warehouse module lets you set up central and site warehouses and record receipts (including receipts from purchase orders), issues, two-leg transfers, returns to supplier, returns from site and adjustments, with posting and cancellation steps. It provides inventory balances, movement summaries, stock cards, stock counts, minimum levels per warehouse, lot/serial tracking and moving average cost. Issues can carry a project and WBS item so actual cost is posted to the project cost ledger, and a rule comparing issued quantities with the approved estimate flags anomalies for a person to review. Equipment is not handled by stock documents, and importing the material catalogue from Excel is not currently available."
+      },
+      {
+        "type": "p",
+        "text": "If you are looking to standardise your warehouse process, you can request a session to walk through this flow on sample data and judge how well it fits the way you operate today."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is the difference between a site warehouse and a central warehouse?",
+        "a": "The central warehouse holds shared stock and optimises inventory for the whole company, while a site warehouse is a temporary store on the project that supports the schedule and books material cost to the right project. They should be tracked separately but linked through transfer documents."
+      },
+      {
+        "q": "What should a site material issue note contain?",
+        "a": "At minimum: the issuing warehouse, material, quantity, recipient, project and work package. The project and work package make it possible to total actual material cost and compare it with the estimate."
+      },
+      {
+        "q": "How can contractors reduce material losses on site?",
+        "a": "Separate requesting, approving and storekeeping roles, receive by actual quantity, compare issues with estimate quantities and count regularly. Any difference should be settled through an adjustment document with a reason and an approver."
+      },
+      {
+        "q": "Should construction equipment be managed in the material warehouse?",
+        "a": "No. Equipment is an asset that needs machine shift, dispatch and running-cost tracking, which is different from consumables received and issued by quantity."
+      }
+    ]
+  }
+}

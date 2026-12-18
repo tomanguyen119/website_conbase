@@ -6,6 +6,7 @@ import { formatDate, useLocale } from '../i18n/context';
 import { trailFor } from '../seo/head';
 import { shotSize, shotSrc, shotSrcSet } from '../content/shots';
 import type { ArticleBlock } from '../content/types';
+import { useArticleBody } from '../content/articles';
 import { Container, Section, SectionHead } from '../components/ui';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { PageHero } from '../components/PageHero';
@@ -70,6 +71,7 @@ function Block({ b }: { b: ArticleBlock }) {
 export function Article({ page }: { page: PageDef }) {
   const { c, locale } = useLocale();
   const a = c.articles[page.param as ArticleKey];
+  const body = useArticleBody(a.key, locale);
   const u = c.ui.article;
   return (
     <>
@@ -90,7 +92,22 @@ export function Article({ page }: { page: PageDef }) {
         </header>
         <Container className="max-w-[860px] pb-16">
           <ShotFrame id={a.cover} priority caption sizes="(min-width: 860px) 800px, 100vw" />
-          <div className="mt-6">{a.body.map((b, i) => <Block key={i} b={b} />)}</div>
+          {body
+            ? <div className="mt-6">{body.body.map((b, i) => <Block key={i} b={b} />)}</div>
+            : <div className="mt-10 space-y-4" aria-busy="true">{[0, 1, 2, 3].map(i => <div key={i} className="h-4 animate-pulse rounded bg-slate-200" />)}</div>}
+          {body && body.faq.length > 0 && (
+            <section aria-labelledby="h-faq" className="mt-14">
+              <h2 id="h-faq" className="font-display text-2xl font-bold text-ink sm:text-[28px]">{u.faq}</h2>
+              <dl className="mt-6 divide-y divide-slate-200 rounded-2xl bg-canvas px-6 ring-1 ring-slate-200">
+                {body.faq.map(f => (
+                  <div key={f.q} className="py-5">
+                    <dt className="font-display text-lg font-semibold text-ink">{f.q}</dt>
+                    <dd className="mt-2 text-[16px] leading-relaxed text-ink-muted">{f.a}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          )}
         </Container>
       </article>
       <Section tone="canvas" labelledBy="h-modules">
@@ -99,7 +116,7 @@ export function Article({ page }: { page: PageDef }) {
       </Section>
       <Section labelledBy="h-related">
         <SectionHead title={u.related} id="h-related" />
-        <ul className="grid gap-6 md:grid-cols-2">{a.related.map(k => <li key={k}><ArticleCard k={k} /></li>)}</ul>
+        <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">{a.related.filter(k => k in c.articles).slice(0, 3).map(k => <li key={k}><ArticleCard k={k} /></li>)}</ul>
       </Section>
       <CtaBand />
     </>

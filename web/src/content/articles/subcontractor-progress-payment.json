@@ -1,0 +1,323 @@
+{
+  "key": "subcontractor-progress-payment",
+  "published": "2026-12-18",
+  "cover": "acceptance",
+  "modules": [
+    "construction",
+    "finance",
+    "contracts"
+  ],
+  "related": [
+    "subcontractor-management",
+    "payables-management",
+    "weekly-payment-plan"
+  ],
+  "vi": {
+    "slug": "nghiem-thu-thanh-toan-thau-phu",
+    "title": "Thanh toán thầu phụ: nghiệm thu khối lượng đúng, chi trả đúng hạn",
+    "description": "Quy trình thanh toán thầu phụ từ nghiệm thu khối lượng, giữ lại bảo hành, thu hồi tạm ứng đến lệnh chi – giúp tổng thầu tránh trả thừa, trả trùng, trả chậm.",
+    "category": "Quản lý thi công",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "Thanh toán thầu phụ là điểm giao giữa công trường, phòng dự toán và phòng tài chính – và cũng là nơi dễ thất thoát nhất. Khối lượng đề nghị vượt thực tế, quên thu hồi tạm ứng, thanh toán vượt giá trị hợp đồng, hay ngược lại, chậm thanh toán khiến thầu phụ rút người khỏi công trường: tất cả đều là chuyện thường gặp. Bài viết này mô tả một quy trình thanh toán thầu phụ rõ ràng, bắt đầu từ nghiệm thu khối lượng và kết thúc ở lệnh chi có phê duyệt, kèm ví dụ tính toán giả định."
+      },
+      {
+        "type": "h2",
+        "text": "Nguyên tắc nền tảng: thanh toán theo khối lượng đã nghiệm thu"
+      },
+      {
+        "type": "p",
+        "text": "Mọi đợt thanh toán thầu phụ nên dựa trên khối lượng đã được nghiệm thu, không dựa trên tỷ lệ phần trăm ước lượng hay đề nghị đơn phương của thầu phụ. Cách xác định giá trị phụ thuộc hình thức hợp đồng:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Hợp đồng theo đơn giá: giá trị đợt = khối lượng nghiệm thu trong kỳ × đơn giá hợp đồng của từng dòng công việc.",
+          "Hợp đồng trọn gói: thanh toán theo giai đoạn hoặc mốc đã thỏa thuận, khi giai đoạn đó được nghiệm thu hoàn thành.",
+          "Phát sinh: chỉ đưa vào thanh toán khi đã có phụ lục hoặc văn bản xác nhận theo đúng cơ chế trong hợp đồng."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Khối lượng nghiệm thu lũy kế không được vượt khối lượng hợp đồng cộng phát sinh đã duyệt. Nếu vượt, đó là dấu hiệu cần dừng lại kiểm tra: hoặc thiếu phụ lục phát sinh, hoặc khối lượng đang được đề nghị trùng."
+      },
+      {
+        "type": "h2",
+        "text": "Quy trình thanh toán thầu phụ từng bước"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Thầu phụ lập đề nghị nghiệm thu khối lượng trong kỳ, kèm bảng tính và hồ sơ chất lượng liên quan.",
+          "Cán bộ kỹ thuật kiểm tra hiện trường, đối chiếu với nhật ký thi công và báo cáo tiến độ đã xác nhận.",
+          "Phòng dự toán/QS kiểm tra đơn giá, khối lượng lũy kế so với hợp đồng và phụ lục.",
+          "Lập hồ sơ thanh toán: giá trị đợt, trừ thu hồi tạm ứng, trừ giữ lại bảo hành, các khoản khấu trừ khác, thuế GTGT.",
+          "Kiểm tra danh mục hồ sơ đi kèm: biên bản nghiệm thu, hóa đơn, hồ sơ chất lượng.",
+          "Phê duyệt theo thẩm quyền và ghi nhận công nợ phải trả.",
+          "Đưa vào kế hoạch chi, lập lệnh chi và xác nhận đã chi bằng chứng từ ngân hàng."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Điều quan trọng là mỗi bước có người chịu trách nhiệm khác nhau. Người đề xuất khối lượng không nên đồng thời là người phê duyệt thanh toán, và người lập lệnh chi không nên tự xác nhận đã chi."
+      },
+      {
+        "type": "h2",
+        "text": "Ví dụ giả định: tính giá trị một đợt thanh toán"
+      },
+      {
+        "type": "p",
+        "text": "Ví dụ giả định: hợp đồng thầu phụ kết cấu theo đơn giá, giá trị 5 tỷ đồng (chưa VAT). Thầu phụ đã nhận tạm ứng 10% (500 triệu đồng), thu hồi dần theo tỷ lệ trên giá trị nghiệm thu mỗi đợt; tỷ lệ giữ lại bảo hành 5%. Đợt 2 nghiệm thu khối lượng trị giá 1,2 tỷ đồng."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Giá trị nghiệm thu đợt 2: 1.200 triệu đồng.",
+          "Thu hồi tạm ứng 10%: trừ 120 triệu đồng.",
+          "Giữ lại bảo hành 5%: trừ 60 triệu đồng.",
+          "Giá trị đề nghị thanh toán trước thuế: 1.020 triệu đồng.",
+          "Cộng thuế GTGT theo hóa đơn và quy định hiện hành áp dụng cho hợp đồng."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Cách tính thu hồi tạm ứng và giữ lại trong thực tế có thể khác (thu hồi khi đạt một tỷ lệ giá trị nhất định, giữ lại thay bằng bảo lãnh bảo hành…). Điều cần là công thức phải theo đúng hợp đồng và được áp dụng nhất quán qua các đợt, để đến khi quyết toán, số tạm ứng đã thu hồi hết và số giữ lại khớp với cam kết."
+      },
+      {
+        "type": "h2",
+        "text": "Những rủi ro thường gặp và cách kiểm soát"
+      },
+      {
+        "type": "h3",
+        "text": "Thanh toán vượt giá trị hợp đồng"
+      },
+      {
+        "type": "p",
+        "text": "Xảy ra khi phát sinh chưa có phụ lục hoặc khi các đợt được tính riêng lẻ mà không xem lũy kế. Cách kiểm soát: mọi hồ sơ thanh toán phải hiển thị lũy kế đã nghiệm thu, đã thanh toán so với giá trị hợp đồng và phụ lục."
+      },
+      {
+        "type": "h3",
+        "text": "Quên thu hồi tạm ứng hoặc trả lại tiền giữ lại quá sớm"
+      },
+      {
+        "type": "p",
+        "text": "Khi tính tay trên bảng tính, rất dễ bỏ sót. Nên để hệ thống tự áp dụng tỷ lệ theo hợp đồng và theo dõi số dư tạm ứng còn phải thu hồi, tiền giữ lại còn đang giữ."
+      },
+      {
+        "type": "h3",
+        "text": "Thanh toán chậm làm đứt gãy thi công"
+      },
+      {
+        "type": "p",
+        "text": "Thầu phụ thiếu tiền sẽ giảm nhân lực. Tổng thầu nên lập kế hoạch chi theo tuần dựa trên số dư khả dụng, ưu tiên các khoản ảnh hưởng tiến độ, và thông báo minh bạch thời điểm thanh toán."
+      },
+      {
+        "type": "h3",
+        "text": "Hồ sơ thiếu, chứng từ trùng"
+      },
+      {
+        "type": "p",
+        "text": "Danh mục hồ sơ bắt buộc cho mỗi đợt và kiểm tra hóa đơn nghi trùng giúp tránh việc thanh toán hai lần cho cùng một khối lượng hoặc cùng một hóa đơn."
+      },
+      {
+        "type": "quote",
+        "text": "Một đợt thanh toán thầu phụ đúng là đợt mà bất kỳ ai cũng có thể lần ngược từ lệnh chi về đến khối lượng nghiệm thu và điều khoản hợp đồng."
+      },
+      {
+        "type": "h2",
+        "text": "Đến quyết toán: đối chiếu toàn bộ hợp đồng"
+      },
+      {
+        "type": "p",
+        "text": "Khi kết thúc gói thầu phụ, hai bên đối chiếu tổng giá trị nghiệm thu, phát sinh, các khoản khấu trừ, tạm ứng đã thu hồi, tiền đã thanh toán và tiền giữ lại. Nếu các đợt thanh toán trước đó được quản lý chặt, quyết toán chỉ còn là bước tổng hợp. Thủ tục quyết toán, thanh lý hợp đồng nên đối chiếu quy định hiện hành và ý kiến pháp chế."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ nghiệm thu và thanh toán thầu phụ"
+      },
+      {
+        "type": "p",
+        "text": "Trong ConBase Construction ERP, nghiệm thu thầu phụ được lập theo đơn giá hợp đồng hoặc theo giai đoạn với hợp đồng trọn gói. Hồ sơ thanh toán tính giữ lại, thuế GTGT và thu hồi tạm ứng, có danh mục tài liệu cần kèm và bước xác nhận. Hợp đồng có theo dõi tạm ứng, bảo lãnh (nhắc trước hạn), tiến độ thanh toán và đối chiếu; công nợ phải trả theo dõi theo đối tác. Quy tắc phát hiện bất thường cảnh báo khi công nợ vượt giá trị hợp đồng hoặc có hóa đơn nghi trùng – con người quyết định xử lý."
+      },
+      {
+        "type": "p",
+        "text": "Về chi tiền, kế hoạch chi tuần được lập dựa trên số dư khả dụng, và lệnh chi chỉ được đánh dấu đã chi khi một người dùng khác xác nhận kèm số tham chiếu ngân hàng; ConBase không tự chuyển tiền. Quyết toán và thanh lý hợp đồng cũng được ghi nhận trong hệ thống. Doanh nghiệp có thể đăng ký demo để xem toàn bộ luồng này trên dữ liệu mẫu."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Thanh toán thầu phụ dựa trên căn cứ nào?",
+        "a": "Dựa trên khối lượng đã nghiệm thu nhân đơn giá hợp đồng, hoặc giai đoạn hoàn thành với hợp đồng trọn gói, cộng phát sinh đã có phụ lục. Không nên dựa trên tỷ lệ ước lượng."
+      },
+      {
+        "q": "Tiền giữ lại bảo hành của thầu phụ được tính thế nào?",
+        "a": "Thường là một tỷ lệ phần trăm trên giá trị mỗi đợt thanh toán theo hợp đồng, hoàn trả sau thời gian bảo hành hoặc thay bằng bảo lãnh bảo hành. Tỷ lệ và điều kiện cụ thể do hợp đồng quy định."
+      },
+      {
+        "q": "Thu hồi tạm ứng thầu phụ như thế nào?",
+        "a": "Theo công thức trong hợp đồng, phổ biến là khấu trừ một tỷ lệ trên giá trị nghiệm thu mỗi đợt cho đến khi thu hồi hết. Cần theo dõi số dư tạm ứng còn lại sau mỗi đợt."
+      },
+      {
+        "q": "Làm sao tránh thanh toán trùng cho thầu phụ?",
+        "a": "Theo dõi lũy kế nghiệm thu và thanh toán so với giá trị hợp đồng, kiểm tra hóa đơn nghi trùng và tách người đề xuất, người phê duyệt, người xác nhận chi."
+      }
+    ]
+  },
+  "en": {
+    "slug": "subcontractor-progress-payments",
+    "title": "Subcontractor Progress Payments: Accept Quantities Right, Pay on Time",
+    "description": "Subcontractor payment process from quantity acceptance, retention and advance recovery to payment orders – so contractors avoid overpaying or paying twice.",
+    "category": "Site management",
+    "author": "ConBase team",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "Subcontractor payments sit where the site, the estimating team and finance meet – and they are where money leaks most easily. Claims above actual quantities, forgotten advance recovery, payments beyond contract value, or, on the other side, late payments that make subcontractors pull workers off site: all are common. This article describes a clear subcontractor progress payment process, starting with quantity acceptance and ending with an approved payment order, with a hypothetical worked example."
+      },
+      {
+        "type": "h2",
+        "text": "The core principle: pay on accepted quantities"
+      },
+      {
+        "type": "p",
+        "text": "Every subcontractor payment round should be based on accepted quantities, not on estimated percentages or the subcontractor’s unilateral claim. How the value is determined depends on the contract type:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Unit-rate contract: round value = quantities accepted in the period × the contract unit rate of each line item.",
+          "Lump-sum contract: payment by agreed stage or milestone, once that stage is accepted as complete.",
+          "Variations: included only once an appendix or written confirmation exists under the contract mechanism."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Cumulative accepted quantities must not exceed contract quantities plus approved variations. If they do, stop and check: either a variation appendix is missing, or quantities are being claimed twice."
+      },
+      {
+        "type": "h2",
+        "text": "The subcontractor payment process step by step"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "The subcontractor submits a quantity acceptance request for the period, with calculations and related quality records.",
+          "The site engineer inspects on site and checks against the site diary and verified progress reports.",
+          "The estimating/QS team checks unit rates and cumulative quantities against the contract and appendices.",
+          "A payment claim is prepared: round value, less advance recovery, less retention, other deductions, plus VAT.",
+          "The supporting document checklist is verified: acceptance record, invoice, quality records.",
+          "Approval by authority level and recording of the payable.",
+          "Inclusion in the payment plan, a payment order, and confirmation of payment with a bank reference."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "What matters is that each step has a different owner. The person proposing quantities should not also approve the payment, and the person creating the payment order should not confirm it as paid."
+      },
+      {
+        "type": "h2",
+        "text": "Hypothetical example: calculating one payment round"
+      },
+      {
+        "type": "p",
+        "text": "Hypothetical example: a unit-rate structural subcontract worth VND 5 billion (excluding VAT). The subcontractor received a 10% advance (VND 500 million), recovered pro rata from each accepted value; retention is 5%. In round 2, accepted work is worth VND 1.2 billion."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Accepted value for round 2: VND 1,200 million.",
+          "Advance recovery at 10%: minus VND 120 million.",
+          "Retention at 5%: minus VND 60 million.",
+          "Amount payable before tax: VND 1,020 million.",
+          "Plus VAT per the invoice and the rules currently applicable to the contract."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "In practice, advance recovery and retention may work differently (recovery starting at a certain progress level, retention replaced by a warranty bond, and so on). What matters is that the formula follows the contract and is applied consistently across rounds, so that by final account the advance has been fully recovered and retention matches the commitment."
+      },
+      {
+        "type": "h2",
+        "text": "Common risks and how to control them"
+      },
+      {
+        "type": "h3",
+        "text": "Paying beyond contract value"
+      },
+      {
+        "type": "p",
+        "text": "This happens when variations lack an appendix or when rounds are calculated in isolation without cumulative figures. Control: every payment claim should show cumulative accepted and paid amounts against contract value and appendices."
+      },
+      {
+        "type": "h3",
+        "text": "Forgetting advance recovery or releasing retention too early"
+      },
+      {
+        "type": "p",
+        "text": "Easy to miss in a spreadsheet. Let the system apply contract percentages automatically and track the advance still to be recovered and retention still held."
+      },
+      {
+        "type": "h3",
+        "text": "Late payment disrupting the work"
+      },
+      {
+        "type": "p",
+        "text": "Subcontractors short of cash reduce manpower. Main contractors should plan weekly payments from available balances, prioritise items that affect the schedule, and communicate payment dates transparently."
+      },
+      {
+        "type": "h3",
+        "text": "Missing records and duplicate documents"
+      },
+      {
+        "type": "p",
+        "text": "A mandatory document checklist for each round and checks for suspected duplicate invoices help avoid paying twice for the same quantities or the same invoice."
+      },
+      {
+        "type": "quote",
+        "text": "A correct subcontractor payment is one where anyone can trace back from the payment order to the accepted quantities and the contract terms."
+      },
+      {
+        "type": "h2",
+        "text": "At final account: reconcile the whole contract"
+      },
+      {
+        "type": "p",
+        "text": "At the end of a subcontract, both parties reconcile total accepted value, variations, deductions, advances recovered, amounts paid and retention held. If earlier rounds were tightly managed, the final account is just a consolidation. Settlement and contract liquidation procedures should be checked against current regulations and legal advice."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports subcontractor acceptance and payment"
+      },
+      {
+        "type": "p",
+        "text": "In ConBase Construction ERP, subcontractor acceptances are prepared by contract unit rate, or by stage for lump-sum contracts. Payment claims calculate retention, VAT and advance recovery, with a supporting document checklist and a certification step. Contracts track advances, guarantees (with reminders before expiry), payment progress and reconciliation; payables are tracked by partner. Anomaly rules flag payables that exceed contract value and suspected duplicate invoices – people decide what to do."
+      },
+      {
+        "type": "p",
+        "text": "For disbursement, the weekly payment plan is built on available balances, and a payment order is only marked as paid when a different user confirms it with a bank reference; ConBase does not transfer money itself. Contract settlement and liquidation are also recorded in the system. You can request a demo to see the whole flow on sample data."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What should subcontractor payments be based on?",
+        "a": "Accepted quantities multiplied by contract unit rates, or completed stages for lump-sum contracts, plus variations covered by an appendix. Avoid paying on estimated percentages."
+      },
+      {
+        "q": "How is subcontractor retention calculated?",
+        "a": "Usually as a percentage of each payment round per the contract, released after the warranty period or replaced by a warranty bond. The rate and conditions are set by the contract."
+      },
+      {
+        "q": "How is a subcontractor advance recovered?",
+        "a": "According to the contract formula, commonly by deducting a percentage of each accepted value until fully recovered. Track the remaining advance balance after every round."
+      },
+      {
+        "q": "How can double payments to subcontractors be avoided?",
+        "a": "Track cumulative acceptance and payment against contract value, check for suspected duplicate invoices, and separate who proposes, who approves and who confirms payment."
+      }
+    ]
+  }
+}

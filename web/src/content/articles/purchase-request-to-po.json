@@ -1,0 +1,301 @@
+{
+  "key": "purchase-request-to-po",
+  "published": "2026-12-18",
+  "cover": "purchaseRequests",
+  "modules": ["procurement", "materials"],
+  "related": ["rfq-sealed-quotation", "three-way-matching", "procurement-planning"],
+  "vi": {
+    "slug": "quy-trinh-mua-hang-xay-dung",
+    "title": "Quy trình mua hàng công trình: từ phiếu yêu cầu đến đơn hàng",
+    "description": "Quy trình mua hàng công trình chuẩn từ phiếu yêu cầu vật tư, kiểm tra tồn kho, phê duyệt, chào giá đến đơn hàng – giúp kiểm soát chi phí cam kết ngay từ đầu.",
+    "category": "Quản lý mua hàng",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "Quy trình mua hàng công trình quyết định phần lớn chi phí của một dự án xây dựng, vì vật tư, thiết bị và dịch vụ mua ngoài thường chiếm tỷ trọng lớn trong giá thành. Khi quy trình mua hàng lỏng lẻo – công trường gọi điện đặt hàng trực tiếp, đơn giá thỏa thuận miệng, hóa đơn về mới biết đã mua gì – doanh nghiệp mất khả năng kiểm soát chi phí trước khi tiền ra khỏi két."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết mô tả một quy trình mua hàng gồm sáu bước, từ phiếu yêu cầu vật tư đến đơn đặt hàng, kèm những điểm kiểm soát then chốt ở mỗi bước và các lỗi thường gặp tại doanh nghiệp xây dựng vừa và nhỏ."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao cần một quy trình mua hàng chuẩn cho công trình"
+      },
+      {
+        "type": "p",
+        "text": "Mua hàng trong xây dựng khác với mua hàng ở doanh nghiệp thương mại hay sản xuất. Nhu cầu phát sinh rải rác ở nhiều công trường, gắn với tiến độ thi công và với khối lượng trong dự toán; nhà cung cấp thay đổi theo vùng; giá vật liệu biến động theo thời điểm. Không có quy trình, mỗi chỉ huy trưởng sẽ mua theo cách riêng."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Mua vượt khối lượng dự toán mà không ai biết cho đến khi quyết toán.",
+          "Mua trùng: công trường đặt thêm trong khi kho tổng hoặc công trình khác còn tồn.",
+          "Giá mua không được so sánh, phụ thuộc vào mối quan hệ cá nhân.",
+          "Không có chứng từ cam kết, nên kế toán không dự báo được công nợ phải trả.",
+          "Khó truy vết trách nhiệm khi vật tư giao sai chủng loại hoặc chậm."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Sáu bước từ phiếu yêu cầu đến đơn hàng"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Lập phiếu yêu cầu vật tư (đề nghị mua) từ công trường, gắn dự án và hạng mục.",
+          "Kiểm tra tồn kho tại kho công trình, kho tổng và các kho khác trước khi mua mới.",
+          "Phê duyệt theo ngưỡng giá trị và theo đối chiếu với ngân sách.",
+          "Chào giá: gửi yêu cầu báo giá đến nhiều nhà cung cấp, hoặc áp giá từ hợp đồng nguyên tắc.",
+          "So sánh, đánh giá và chọn nhà cung cấp.",
+          "Phát hành đơn đặt hàng (PO) và ghi nhận chi phí cam kết."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Bước 1 – Phiếu yêu cầu vật tư"
+      },
+      {
+        "type": "p",
+        "text": "Phiếu yêu cầu là điểm khởi đầu và cũng là điểm dễ sai nhất. Một phiếu tốt cần: mã vật tư từ danh mục chuẩn (không gõ tên tự do), số lượng, đơn vị tính, ngày cần hàng tại công trường, dự án và hạng mục WBS sử dụng, người đề nghị. Tên vật tư gõ tự do như “thép phi 16”, “thép D16 CB400” và “sắt 16” sẽ khiến không thể tổng hợp nhu cầu hay so sánh giá."
+      },
+      {
+        "type": "h3",
+        "text": "Bước 2 – Kiểm tra tồn kho"
+      },
+      {
+        "type": "p",
+        "text": "Trước khi mua mới, bộ phận vật tư cần xem kho công trình, kho tổng và các công trình lân cận còn bao nhiêu. Ví dụ giả định: công trình A đề nghị mua 8 tấn thép D16, trong khi công trình B vừa hoàn thành phần thô và còn tồn 3 tấn cùng loại. Điều chuyển 3 tấn và chỉ mua 5 tấn sẽ giảm vốn bị chôn trong kho và giảm hao hụt."
+      },
+      {
+        "type": "h3",
+        "text": "Bước 3 – Phê duyệt"
+      },
+      {
+        "type": "p",
+        "text": "Phê duyệt nên phân tầng theo giá trị: phiếu nhỏ chỉ cần chỉ huy trưởng, phiếu lớn cần giám đốc dự án hoặc ban giám đốc. Người phê duyệt cần thấy được ngay khối lượng đã mua lũy kế so với dự toán của hạng mục đó. Nếu đã mua 95% khối lượng thép theo dự toán mà công trình mới xong 70% phần thô, đó là tín hiệu cần kiểm tra hao hụt hoặc phát sinh."
+      },
+      {
+        "type": "h3",
+        "text": "Bước 4 và 5 – Chào giá, so sánh và chọn nhà cung cấp"
+      },
+      {
+        "type": "p",
+        "text": "Với mặt hàng đã có hợp đồng nguyên tắc, đơn giá lấy từ hợp đồng. Với mặt hàng chưa có, nên chào giá ít nhất ba nhà cung cấp, so sánh không chỉ đơn giá mà cả thời gian giao, điều kiện thanh toán, chi phí vận chuyển và năng lực cung ứng. Kết quả đánh giá cần được lưu lại cùng lý do chọn."
+      },
+      {
+        "type": "h3",
+        "text": "Bước 6 – Đơn đặt hàng và chi phí cam kết"
+      },
+      {
+        "type": "p",
+        "text": "Đơn đặt hàng là cam kết pháp lý và tài chính với nhà cung cấp. Ngay khi PO được duyệt và gửi đi, giá trị của nó nên được ghi nhận là chi phí cam kết của dự án, để giám đốc dự án biết ngân sách còn lại thực sự bao nhiêu, chứ không đợi đến khi hóa đơn về."
+      },
+      {
+        "type": "h2",
+        "text": "Các lỗi thường gặp và cách khắc phục"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Đặt hàng trước, hợp thức hóa chứng từ sau: quy định rõ không thanh toán cho đơn hàng không có PO được duyệt, trừ trường hợp khẩn cấp có quy trình riêng.",
+          "Một người vừa đề nghị, vừa chọn nhà cung cấp, vừa duyệt: tách vai trò theo nguyên tắc bốn mắt.",
+          "Danh mục vật tư lộn xộn: chuẩn hóa mã vật tư trước khi số hóa quy trình.",
+          "Không theo dõi giao hàng: PO cần trạng thái giao từng phần, đã nhận đủ hay còn thiếu.",
+          "Không liên kết với dự toán: mỗi dòng mua nên gắn hạng mục và mã chi phí để so sánh với ngân sách."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Đo hiệu quả quy trình mua hàng"
+      },
+      {
+        "type": "p",
+        "text": "Một vài chỉ số đơn giản giúp ban giám đốc biết quy trình có vận hành tốt không: thời gian trung bình từ phiếu yêu cầu đến PO; tỷ lệ đơn hàng giao đúng hạn; tỷ lệ giá trị mua qua chào giá cạnh tranh hoặc hợp đồng nguyên tắc; số phiếu yêu cầu bị trả lại; và chênh lệch giữa giá mua với giá trong dự toán. Không cần quá nhiều chỉ số, nhưng cần đo đều đặn và xem xét định kỳ."
+      },
+      {
+        "type": "quote",
+        "text": "Kiểm soát mua hàng hiệu quả nhất là kiểm soát tại thời điểm cam kết – trước khi ký đơn hàng, không phải khi hóa đơn đã về."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ quy trình mua hàng như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trong ConBase Construction ERP, phiếu yêu cầu vật tư được lập theo dự án, có chức năng kiểm tra tồn kho so với các kho trước khi mua. Phiếu được gửi vào luồng phê duyệt cấu hình được nhiều bước, theo ngưỡng giá trị, có ủy quyền và nhắc quá hạn (chỉ gửi thông báo). Từ phiếu yêu cầu có thể tạo yêu cầu báo giá (RFQ) niêm phong, so sánh và chọn nhà cung cấp; đơn hàng được tạo từ kết quả chọn thầu, từ phiếu yêu cầu hoặc áp giá từ hợp đồng nguyên tắc. Nhà cung cấp có thể báo giá, xem đơn hàng và khai báo giao hàng qua cổng nhà cung cấp."
+      },
+      {
+        "type": "p",
+        "text": "Giá trị đơn hàng được ghi nhận vào sổ chi phí dự án ở giai đoạn cam kết, và doanh nghiệp có thể chọn chính sách khi vượt ngân sách: không kiểm tra, cảnh báo hoặc chặn (mặc định là không kiểm tra). Mỗi dự án có màn hình tình trạng mua hàng riêng. Doanh nghiệp có thể đăng ký demo để xem quy trình trên dữ liệu mẫu."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Quy trình mua hàng công trình gồm những bước nào?",
+        "a": "Thông thường gồm: lập phiếu yêu cầu vật tư, kiểm tra tồn kho, phê duyệt, chào giá, so sánh chọn nhà cung cấp, phát hành đơn hàng, sau đó là nhận hàng, đối chiếu hóa đơn và thanh toán."
+      },
+      {
+        "q": "Phiếu yêu cầu vật tư khác đơn đặt hàng thế nào?",
+        "a": "Phiếu yêu cầu là đề nghị nội bộ từ công trường, chưa ràng buộc với nhà cung cấp. Đơn đặt hàng là cam kết chính thức với một nhà cung cấp cụ thể về số lượng, đơn giá và thời gian giao."
+      },
+      {
+        "q": "Ai nên phê duyệt phiếu yêu cầu mua vật tư?",
+        "a": "Nên phân tầng theo giá trị: chỉ huy trưởng hoặc giám đốc dự án với giá trị nhỏ, ban giám đốc với giá trị lớn, và người phê duyệt không nên đồng thời là người đề nghị."
+      },
+      {
+        "q": "Có nên chào giá cho mọi đơn hàng không?",
+        "a": "Không nhất thiết. Mặt hàng đã có hợp đồng nguyên tắc có thể áp giá hợp đồng; các đơn hàng giá trị đáng kể hoặc mặt hàng mới nên chào giá cạnh tranh nhiều nhà cung cấp."
+      }
+    ]
+  },
+  "en": {
+    "slug": "construction-procurement-process",
+    "title": "Construction procurement process: from purchase request to PO",
+    "description": "A practical construction procurement process: purchase request, stock check, approval, quotations and purchase order – controlling committed cost from day one.",
+    "category": "Procurement",
+    "author": "ConBase team",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "The construction procurement process drives a large share of project cost, because materials, equipment and bought-in services usually make up a big part of the cost of works. When procurement is loose – sites phoning suppliers directly, prices agreed verbally, and nobody knowing what was bought until the invoice arrives – the company loses the ability to control cost before money leaves the account."
+      },
+      {
+        "type": "p",
+        "text": "This article sets out a six-step process from purchase request to purchase order, the key control points at each step, and common mistakes seen in small and mid-sized contractors."
+      },
+      {
+        "type": "h2",
+        "text": "Why construction needs a standard procurement process"
+      },
+      {
+        "type": "p",
+        "text": "Construction procurement differs from trading or manufacturing. Demand arises across many sites, tied to the schedule and to quantities in the estimate; suppliers vary by region; material prices move over time. Without a process, every site manager buys their own way."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Buying beyond estimated quantities without anyone noticing until the final account.",
+          "Duplicate buying: a site orders more while the central store or another site has stock.",
+          "Prices are not compared and depend on personal relationships.",
+          "No commitment record, so accounting cannot forecast payables.",
+          "Hard to trace accountability when wrong or late materials are delivered."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Six steps from purchase request to purchase order"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Raise a purchase request from site, linked to the project and work item.",
+          "Check stock in the site warehouse, central warehouse and other stores before buying new.",
+          "Approve according to value thresholds and against the budget.",
+          "Request quotations from several suppliers, or apply prices from a framework agreement.",
+          "Compare, evaluate and select the supplier.",
+          "Issue the purchase order (PO) and record the committed cost."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Step 1 – Purchase request"
+      },
+      {
+        "type": "p",
+        "text": "The purchase request is both the starting point and the most error-prone step. A good request contains a material code from a standard catalogue (not free text), quantity, unit, required-on-site date, the project and WBS item it is for, and the requester. Free-text names like “rebar 16”, “D16 CB400 steel” and “16 bar” make it impossible to consolidate demand or compare prices."
+      },
+      {
+        "type": "h3",
+        "text": "Step 2 – Stock check"
+      },
+      {
+        "type": "p",
+        "text": "Before buying, the materials team should see what the site store, central warehouse and nearby sites hold. Hypothetical example: site A requests 8 tonnes of D16 rebar, while site B has just finished its structure and holds 3 tonnes of the same item. Transferring 3 tonnes and buying only 5 reduces cash tied up in stock and reduces wastage."
+      },
+      {
+        "type": "h3",
+        "text": "Step 3 – Approval"
+      },
+      {
+        "type": "p",
+        "text": "Approval should be tiered by value: small requests need only the site manager, large ones need the project director or management. Approvers should see cumulative quantities bought against the estimate for that work item. If 95% of the estimated rebar has been bought while only 70% of the structure is done, that is a signal to check wastage or variations."
+      },
+      {
+        "type": "h3",
+        "text": "Steps 4 and 5 – Quotations, comparison and selection"
+      },
+      {
+        "type": "p",
+        "text": "For items covered by a framework agreement, the price comes from the agreement. For others, request quotes from at least three suppliers and compare not only unit price but delivery time, payment terms, transport cost and supply capacity. The evaluation and the reason for the choice should be recorded."
+      },
+      {
+        "type": "h3",
+        "text": "Step 6 – Purchase order and committed cost"
+      },
+      {
+        "type": "p",
+        "text": "A purchase order is a legal and financial commitment to the supplier. As soon as a PO is approved and sent, its value should be recorded as committed cost on the project, so the project director knows how much budget is really left – without waiting for the invoice."
+      },
+      {
+        "type": "h2",
+        "text": "Common mistakes and how to fix them"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Order first, paperwork later: make it a rule that orders without an approved PO are not paid, with a separate procedure for genuine emergencies.",
+          "One person requests, selects the supplier and approves: split the roles under the four-eyes principle.",
+          "A messy material catalogue: standardise material codes before digitising the process.",
+          "No delivery tracking: POs need status for partial deliveries, fully received or outstanding.",
+          "No link to the estimate: each purchase line should carry a work item and cost code to compare against budget."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Measuring procurement performance"
+      },
+      {
+        "type": "p",
+        "text": "A few simple indicators tell management whether the process works: average time from request to PO; on-time delivery rate; share of spend bought through competitive quotations or framework agreements; number of requests returned; and the gap between purchase prices and estimate prices. You do not need many metrics, but you need to measure them regularly and review them."
+      },
+      {
+        "type": "quote",
+        "text": "The most effective procurement control happens at the point of commitment – before the order is signed, not after the invoice arrives."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports the procurement process"
+      },
+      {
+        "type": "p",
+        "text": "In ConBase Construction ERP, purchase requests are raised per project, with a stock check against warehouses before buying. Requests go into a configurable multi-step approval workflow with value thresholds, delegation and overdue reminders (notification only). From a request you can create a sealed request for quotation (RFQ), compare quotes and award a supplier; purchase orders can be created from an award, from a request, or priced from a framework contract. Suppliers can quote, view POs and declare deliveries through the supplier portal."
+      },
+      {
+        "type": "p",
+        "text": "PO values are recorded in the project cost ledger at the committed stage, and the company can choose its over-budget policy: no check, warn or block (the default is no check). Each project has its own procurement status view. You can request a demo to see the process on sample data."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What are the steps of a construction procurement process?",
+        "a": "Typically: purchase request, stock check, approval, quotations, supplier selection and purchase order, followed by receiving, invoice matching and payment."
+      },
+      {
+        "q": "How is a purchase request different from a purchase order?",
+        "a": "A purchase request is an internal request from site and does not bind any supplier. A purchase order is a formal commitment to a specific supplier on quantity, price and delivery date."
+      },
+      {
+        "q": "Who should approve material purchase requests?",
+        "a": "Tier it by value: the site manager or project director for small amounts, management for large ones – and the approver should not be the requester."
+      },
+      {
+        "q": "Should every order go through competitive quotations?",
+        "a": "Not necessarily. Items under a framework agreement can use the agreed price; significant orders or new items should be quoted by several suppliers."
+      }
+    ]
+  }
+}

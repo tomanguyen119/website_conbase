@@ -7,6 +7,8 @@ import './index.css';
 import { App } from './App';
 import { initAnalytics } from './lib/analytics';
 import { captureAttribution } from './lib/attribution';
+import { matchPath } from './i18n/routes';
+import { loadArticleBody } from './content/articles';
 
 captureAttribution();
 initAnalytics();
@@ -19,5 +21,10 @@ const app = (
     </BrowserRouter>
   </StrictMode>
 );
-if (root.hasChildNodes()) hydrateRoot(root, app);
-else createRoot(root).render(app);
+// An article page needs its (code-split) body before hydration, so the client renders the same markup as the prerender.
+const current = matchPath(window.location.pathname)?.page;
+const ready = current?.kind === 'article' && current.param ? loadArticleBody(current.param) : Promise.resolve();
+void ready.finally(() => {
+  if (root.hasChildNodes()) hydrateRoot(root, app);
+  else createRoot(root).render(app);
+});

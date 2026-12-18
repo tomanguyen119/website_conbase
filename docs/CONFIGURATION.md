@@ -98,6 +98,29 @@ Khi có biểu tượng AI chính thức hoặc bản vector, đặt file vào t
 | Trang chủ, giới thiệu, nền tảng, form, cảm ơn, kiến thức | `web/src/content/{vi,en}/pages.ts` |
 | 11 giải pháp (chức năng + trạng thái) | `web/src/content/{vi,en}/solutions.ts` – trạng thái phải khớp `CONBASE_FEATURE_INVENTORY.md` |
 | 7 ngành | `web/src/content/{vi,en}/industries.ts` |
-| Bài viết | `web/src/content/{vi,en}/articles.ts` + khóa trong `web/src/i18n/routes.ts` (`articleKeys`, `articleSlugs`) |
+| Bài viết (Trung tâm kiến thức) | `web/src/content/articles/<key>.json` – xem §6 |
 | Chính sách bảo mật | `web/src/content/{vi,en}/legal.ts`; khi đổi nội dung, tăng `consentVersion` trong `web/src/config/site.ts` |
 | Ảnh sản phẩm | chạy lại `npm run screenshots` (xem script) – chỉ chụp từ ConBase thật |
+
+## 6. Bài viết – Trung tâm kiến thức
+
+Mỗi bài là **một file JSON** chứa cả hai ngôn ngữ: `web/src/content/articles/<key>.json`
+(`key`, `published`, `cover` – mã ảnh sản phẩm trong `web/src/content/shots.ts`, `modules`, `related`, và khối `vi` / `en`
+gồm `slug`, `title`, `description`, `category`, `author`, `readingMinutes`, `body`, `faq`).
+Cùng một nguồn này dùng cho website (prerender, sitemap, JSON-LD `Article` + `FAQPage`) và cho SQL.
+
+| Việc | Lệnh (trong `web/`) |
+|---|---|
+| Kiểm tra bài viết (cấu trúc, slug/tiêu đề trùng, danh mục, ảnh, liên kết `related`, không chứa URL/email/số điện thoại) | `npm run articles:check` – cũng tự chạy đầu `npm run build` |
+| Sinh script SQL | `npm run articles:sql` → `api/database/seed/articles.sql` |
+| Nạp vào CSDL | `sqlcmd -S <server> -d <database> -i api/database/seed/articles.sql` (sau khi API đã chạy migration `0002_articles.sql`) |
+
+- Bảng `web.Article`: một dòng cho mỗi bài × ngôn ngữ, khóa duy nhất (`ArticleKey`, `Locale`) và (`Locale`, `Slug`).
+  Script nạp là upsert idempotent: chạy lại nhiều lần không tạo bản trùng, chỉ cập nhật bài có nội dung đổi (`ContentHash`);
+  bài bị xóa khỏi mã nguồn được chuyển `IsPublished = 0` (không xóa dòng).
+- API công khai, chỉ đọc: `GET /api/articles?locale=vi|en&category=&page=&pageSize=` (tối đa 50/trang) và
+  `GET /api/articles/{locale}/{slug}`; chỉ trả bài `IsPublished = 1`, cache 5 phút.
+- Danh mục phải nằm trong `pages.insights.categories` của `web/src/content/{vi,en}/pages.ts`.
+- Nội dung bài phải khớp `CONBASE_FEATURE_INVENTORY.md`: không quảng bá chức năng chưa có như đã hoàn thiện,
+  không bịa khách hàng / số liệu, không khẳng định tuân thủ pháp lý kế toán.
+

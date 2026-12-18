@@ -28,6 +28,7 @@ public sealed class EmailOutboxWorker(Db db, IOptions<EmailOptions> options, ILo
         var o = options.Value;
         await using var c = await db.OpenAsync(ct);
         var rows = (await c.QueryAsync<Row>("""
+            SET TRANSACTION ISOLATION LEVEL READ COMMITTED; -- READPAST requires it; pooled sessions may carry another level
             SELECT TOP (20) Id, ToAddress, Subject, BodyHtml, Attempts FROM web.EmailOutbox WITH (READPAST, UPDLOCK)
             WHERE Status = 'PENDING' AND NextAttemptAt <= DATEADD(SECOND, 1, SYSUTCDATETIME()) ORDER BY Id -- DATETIME2(0) rounds to the nearest second
             """)).ToList();

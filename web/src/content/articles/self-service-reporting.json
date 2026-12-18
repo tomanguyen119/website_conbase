@@ -1,0 +1,291 @@
+{
+  "key": "self-service-reporting",
+  "published": "2026-12-18",
+  "cover": "studio",
+  "modules": ["reporting"],
+  "related": ["ceo-dashboard-kpis", "project-360-report", "excel-to-erp-migration"],
+  "vi": {
+    "slug": "tu-xay-bao-cao-quan-tri",
+    "title": "Báo cáo quản trị xây dựng tự phục vụ với lớp dữ liệu ngữ nghĩa",
+    "description": "Cách xây dựng báo cáo quản trị xây dựng tự phục vụ: lớp dữ liệu ngữ nghĩa, định nghĩa chỉ số thống nhất, phân quyền, lập lịch gửi báo cáo – không phụ thuộc IT.",
+    "category": "Chuyển đổi số",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 7,
+    "body": [
+      {
+        "type": "p",
+        "text": "Ở nhiều doanh nghiệp, báo cáo quản trị xây dựng vẫn được làm theo kiểu “thủ công có tổ chức”: cuối tháng, kế toán xuất dữ liệu, phòng kế hoạch gộp vào một file Excel lớn, rồi mất vài ngày để đối chiếu trước khi trình ban giám đốc. Khi lãnh đạo hỏi thêm một góc nhìn mới – chẳng hạn chi phí vật tư theo nhà cung cấp của ba dự án gần nhất – vòng lặp lại bắt đầu từ đầu."
+      },
+      {
+        "type": "p",
+        "text": "Báo cáo tự phục vụ (self-service reporting) là cách để người làm nghiệp vụ tự tạo và điều chỉnh báo cáo mà không cần chờ IT viết truy vấn. Nhưng nếu làm không cẩn thận, tự phục vụ dễ biến thành “mỗi người một con số”. Chìa khóa nằm ở lớp dữ liệu ngữ nghĩa."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao báo cáo bằng Excel khó mở rộng"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Mỗi file là một bản sao dữ liệu tại một thời điểm, nhanh chóng lỗi thời.",
+          "Công thức nằm rải rác trong ô, khó kiểm tra và dễ bị sửa nhầm.",
+          "Cùng một chỉ số như “chi phí thực tế” nhưng mỗi phòng tính theo một cách.",
+          "Phân quyền gần như không có: gửi file đi là người nhận thấy toàn bộ, kể cả giá vốn.",
+          "Không truy vết được con số về chứng từ gốc khi có tranh luận."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Những vấn đề này không do người làm báo cáo kém, mà do cấu trúc: dữ liệu, định nghĩa và trình bày bị trộn vào cùng một file."
+      },
+      {
+        "type": "h2",
+        "text": "Lớp dữ liệu ngữ nghĩa là gì"
+      },
+      {
+        "type": "p",
+        "text": "Lớp dữ liệu ngữ nghĩa (semantic layer) là tầng nằm giữa cơ sở dữ liệu và người dùng, dịch cấu trúc kỹ thuật thành ngôn ngữ nghiệp vụ. Thay vì phải biết bảng nào nối với bảng nào, người dùng chọn các khái niệm quen thuộc: dự án, hạng mục WBS, mã chi phí, nhà cung cấp, vật tư, tháng; và các chỉ số như ngân sách, chi phí cam kết, chi phí thực tế, giá trị nghiệm thu, công nợ phải thu."
+      },
+      {
+        "type": "h3",
+        "text": "Ba thành phần cốt lõi"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Nguồn dữ liệu: các tập dữ liệu nghiệp vụ đã được kiểm soát (chi phí dự án, mua hàng, kho, hợp đồng, công nợ…), chỉ đọc.",
+          "Chiều phân tích (dimension): các trục để cắt lát dữ liệu như dự án, chi nhánh, đối tác, vật tư, mã chi phí, WBS, thời gian.",
+          "Chỉ số (measure): công thức được định nghĩa một lần, có phiên bản, ai dùng cũng ra cùng một kết quả."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Khi định nghĩa “biên lợi nhuận gộp dự án” nằm ở lớp ngữ nghĩa, giám đốc tài chính và giám đốc dự án sẽ nhìn cùng một con số, dù họ dựng báo cáo theo bố cục khác nhau. Khi công thức cần sửa, ta sửa ở một nơi, có ghi phiên bản, thay vì đi tìm hàng chục file Excel."
+      },
+      {
+        "type": "h2",
+        "text": "Phân quyền và độ nhạy của dữ liệu"
+      },
+      {
+        "type": "p",
+        "text": "Trong xây dựng, giá vốn, đơn giá mua và biên lợi nhuận là dữ liệu nhạy cảm. Một hệ thống báo cáo tự phục vụ tốt phải áp dụng phân quyền ở tầng dữ liệu, không phải ở tầng trình bày. Nghĩa là chỉ huy trưởng dự án A chỉ thấy dữ liệu dự án A, dù anh ta mở cùng một báo cáo với giám đốc; trường dữ liệu được đánh dấu nhạy cảm sẽ bị ẩn với người không có quyền."
+      },
+      {
+        "type": "p",
+        "text": "Điều này đặc biệt quan trọng khi báo cáo được gửi tự động định kỳ. Mỗi người nhận nên nhận nội dung theo quyền của chính mình, và tốt nhất là nhận đường dẫn để đăng nhập xem, thay vì một tệp đính kèm chứa toàn bộ số liệu."
+      },
+      {
+        "type": "h2",
+        "text": "Quy trình triển khai báo cáo tự phục vụ"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Kiểm kê báo cáo hiện có: liệt kê các báo cáo đang làm thủ công, ai dùng, dùng để quyết định gì. Thường sẽ thấy nhiều báo cáo trùng lặp.",
+          "Thống nhất từ điển chỉ số: mỗi chỉ số có tên, công thức, nguồn, người sở hữu. Bước này cần cả kế toán, kế hoạch và quản lý dự án.",
+          "Chuẩn hóa dữ liệu nền: mã dự án, WBS, mã chi phí, danh mục vật tư, đối tác. Lớp ngữ nghĩa chỉ tốt khi dữ liệu nền sạch.",
+          "Dựng bộ báo cáo mẫu theo vai trò: giám đốc, kế toán trưởng, giám đốc dự án, trưởng phòng mua hàng.",
+          "Đào tạo “người dùng nòng cốt” ở mỗi phòng – những người sẽ tự dựng báo cáo mới và hỗ trợ đồng nghiệp.",
+          "Thiết lập lịch gửi báo cáo định kỳ và ngừng dần các file Excel song song."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Ví dụ giả định"
+      },
+      {
+        "type": "p",
+        "text": "Trưởng phòng mua hàng muốn biết đơn giá thép trung bình theo từng nhà cung cấp trong sáu tháng gần đây, tách theo dự án. Trước đây, việc này cần nhờ IT hoặc tự gom dữ liệu từ nhiều file đơn hàng. Với lớp ngữ nghĩa, anh chọn nguồn “mua hàng”, chiều “nhà cung cấp”, “dự án”, “tháng”, lọc nhóm vật tư thép và chọn chỉ số “đơn giá bình quân”. Báo cáo dạng ma trận được tạo trong vài phút, lưu lại, chia sẻ cho giám đốc dự án – người này chỉ thấy các dòng thuộc dự án mình phụ trách."
+      },
+      {
+        "type": "quote",
+        "text": "Tự phục vụ không có nghĩa là ai cũng tự định nghĩa con số; nó có nghĩa là ai cũng tự sắp xếp được những con số đã được định nghĩa chung."
+      },
+      {
+        "type": "h2",
+        "text": "Những sai lầm thường gặp"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Mở cho người dùng truy vấn thẳng vào cơ sở dữ liệu nghiệp vụ, vừa rủi ro bảo mật vừa dễ ra số sai.",
+          "Bỏ qua bước thống nhất định nghĩa chỉ số, khiến báo cáo mới lại mâu thuẫn với báo cáo cũ.",
+          "Cho phép tạo quá nhiều báo cáo không ai quản lý; nên có quy trình rà soát và lưu trữ báo cáo không còn dùng.",
+          "Kỳ vọng công cụ giải quyết vấn đề dữ liệu đầu vào: nếu nghiệp vụ không được ghi nhận đúng kỳ, báo cáo đẹp đến đâu cũng sai."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ báo cáo tự phục vụ như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP có Report Studio với lớp dữ liệu ngữ nghĩa gồm 15 nguồn dữ liệu, 10 chiều phân tích và 34 chỉ số; công thức có phiên bản, trường dữ liệu được đánh dấu độ nhạy và có truy vết nguồn gốc. Người dùng dựng báo cáo dạng KPI, bảng, ma trận, biểu đồ, văn bản có tham số và phiên bản, dựng dashboard có bộ lọc chung, lọc chéo, đi xuống chi tiết; xuất Excel, PDF, CSV hoặc Excel theo mẫu. Báo cáo có thể lập lịch gửi định kỳ: mỗi người nhận nhận tệp theo quyền của chính mình và email chỉ chứa đường dẫn. Hệ thống cũng nhận mẫu Excel hoặc ảnh để dựng lại báo cáo, không chạy macro hay công thức trong tệp."
+      },
+      {
+        "type": "p",
+        "text": "Chức năng AI tạo báo cáo cho phép mô tả yêu cầu bằng tiếng Việt để nhận cấu hình báo cáo đã được kiểm tra; AI không chạm vào dữ liệu và không tự lưu, đồng thời cần doanh nghiệp cấu hình khóa API của nhà cung cấp AI. Bạn có thể đăng ký trao đổi để rà soát bộ báo cáo hiện tại và lộ trình chuyển sang mô hình tự phục vụ."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Báo cáo tự phục vụ khác báo cáo động thông thường ở điểm nào?",
+        "a": "Báo cáo tự phục vụ dựa trên lớp dữ liệu ngữ nghĩa với chỉ số đã định nghĩa chung, nên nhiều người dựng báo cáo khác nhau vẫn ra cùng con số. Báo cáo động thông thường thường chỉ là truy vấn linh hoạt trên dữ liệu, chưa thống nhất định nghĩa."
+      },
+      {
+        "q": "Người không biết SQL có tự làm báo cáo quản trị được không?",
+        "a": "Có. Với lớp ngữ nghĩa, người dùng chọn chiều phân tích và chỉ số bằng tên nghiệp vụ, không cần viết truy vấn. Tuy vậy, nên có người dùng nòng cốt được đào tạo ở mỗi phòng."
+      },
+      {
+        "q": "Làm sao tránh lộ giá vốn khi chia sẻ báo cáo?",
+        "a": "Áp dụng phân quyền ở tầng dữ liệu và đánh dấu trường nhạy cảm, để mỗi người chỉ thấy dữ liệu theo quyền của mình. Khi gửi định kỳ, nên gửi đường dẫn yêu cầu đăng nhập thay vì tệp chứa toàn bộ số liệu."
+      },
+      {
+        "q": "Có nên bỏ hẳn Excel khi chuyển sang báo cáo tự phục vụ?",
+        "a": "Không cần bỏ hẳn; Excel vẫn hữu ích để phân tích nhanh. Điều cần tránh là dùng Excel làm nguồn dữ liệu chính thức song song với hệ thống."
+      }
+    ]
+  },
+  "en": {
+    "slug": "self-service-reporting",
+    "title": "Self-service construction management reporting with a semantic layer",
+    "description": "How to build self-service construction management reporting: a semantic layer, shared KPI definitions, data permissions and scheduled distribution.",
+    "category": "Digital transformation",
+    "author": "ConBase team",
+    "readingMinutes": 7,
+    "body": [
+      {
+        "type": "p",
+        "text": "In many companies, construction management reporting is still an “organised manual” process: at month end, accounting exports data, the planning team merges it into a large Excel file, and several days go into reconciliation before the board sees anything. When leadership asks for a new angle – say, material cost by supplier across the last three projects – the loop starts again."
+      },
+      {
+        "type": "p",
+        "text": "Self-service reporting lets business users build and adjust reports themselves without waiting for IT to write queries. Done carelessly, however, self-service quickly becomes “everyone has their own number”. The key is a semantic layer."
+      },
+      {
+        "type": "h2",
+        "text": "Why Excel-based reporting does not scale"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Each file is a snapshot copy of the data and goes stale quickly.",
+          "Formulas are scattered across cells, hard to check and easy to break.",
+          "The same KPI, such as “actual cost”, is calculated differently by each department.",
+          "There are effectively no permissions: whoever receives the file sees everything, including cost prices.",
+          "Figures cannot be traced back to source documents when disputes arise."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "These problems are not due to poor report writers; they are structural – data, definitions and presentation are mixed in one file."
+      },
+      {
+        "type": "h2",
+        "text": "What is a semantic layer?"
+      },
+      {
+        "type": "p",
+        "text": "A semantic layer sits between the database and the user and translates technical structures into business language. Instead of knowing which table joins to which, users pick familiar concepts: project, WBS item, cost code, supplier, material, month; and measures such as budget, committed cost, actual cost, certified value and receivables."
+      },
+      {
+        "type": "h3",
+        "text": "Three core components"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Data sources: controlled, read-only business datasets (project cost, purchasing, inventory, contracts, balances…).",
+          "Dimensions: the axes for slicing data, such as project, branch, partner, material, cost code, WBS and date.",
+          "Measures: formulas defined once and versioned, so everyone who uses them gets the same result."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "When the definition of “project gross margin” lives in the semantic layer, the CFO and the project director see the same number even if they lay out their reports differently. When a formula needs changing, it is changed in one place with a version record, instead of hunting through dozens of spreadsheets."
+      },
+      {
+        "type": "h2",
+        "text": "Permissions and data sensitivity"
+      },
+      {
+        "type": "p",
+        "text": "In construction, cost prices, purchase rates and margins are sensitive. A good self-service reporting system applies permissions at the data layer, not at the presentation layer. The site manager of project A sees only project A data even when opening the same report as the CEO, and fields marked as sensitive are hidden from users without access."
+      },
+      {
+        "type": "p",
+        "text": "This matters especially when reports are distributed automatically. Each recipient should receive content according to their own permissions, ideally as a link that requires sign-in rather than an attachment containing all the figures."
+      },
+      {
+        "type": "h2",
+        "text": "Rolling out self-service reporting"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Inventory existing reports: list the reports produced manually, who uses them and for which decisions. You will usually find many duplicates.",
+          "Agree a KPI dictionary: each measure has a name, formula, source and owner. This needs accounting, planning and project management at the table.",
+          "Standardise master data: project codes, WBS, cost codes, material catalogue and partners. A semantic layer is only as good as the master data beneath it.",
+          "Build a starter set of role-based reports: CEO, chief accountant, project director, procurement manager.",
+          "Train “power users” in each department who will build new reports and support colleagues.",
+          "Schedule regular report distribution and gradually retire parallel spreadsheets."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Hypothetical example"
+      },
+      {
+        "type": "p",
+        "text": "The procurement manager wants the average steel unit price by supplier over the last six months, split by project. Previously this meant asking IT or compiling data from many purchase order files. With a semantic layer, he selects the purchasing source, the supplier, project and month dimensions, filters the steel material group and picks the “average unit price” measure. A matrix report is ready in minutes, saved and shared with a project director – who sees only the rows for projects she manages."
+      },
+      {
+        "type": "quote",
+        "text": "Self-service does not mean everyone defines their own numbers; it means everyone can arrange numbers that have been defined once, together."
+      },
+      {
+        "type": "h2",
+        "text": "Common mistakes"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Letting users query the transactional database directly – a security risk and a source of wrong numbers.",
+          "Skipping KPI definition, so new reports contradict old ones.",
+          "Allowing an unmanaged sprawl of reports; there should be a process to review and archive unused ones.",
+          "Expecting a tool to fix input data: if transactions are not recorded in the right period, even the best-looking report is wrong."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports self-service reporting"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP includes Report Studio with a semantic layer of 15 data sources, 10 dimensions and 34 measures; formulas are versioned, fields carry sensitivity flags and lineage is tracked. Users build KPI, table, matrix, chart and text reports with parameters and versions, and dashboards with global filters, cross-filtering and drill-down; output can be exported to Excel, PDF, CSV or an Excel template. Reports can be scheduled: each recipient gets a file under their own permissions and the email carries only a link. The system can also take an Excel or image template to rebuild a report, without running any macros or formulas from the file."
+      },
+      {
+        "type": "p",
+        "text": "An AI report generator lets users describe a report in Vietnamese and receive a validated report configuration; the AI never touches data and never saves automatically, and it requires the company to configure its own AI provider API key. You can request a consultation to review your current reports and a path to a self-service model."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How is self-service reporting different from ordinary ad-hoc reporting?",
+        "a": "Self-service reporting is built on a semantic layer with shared measure definitions, so different people building different reports still get the same numbers. Ordinary ad-hoc reporting is often just flexible querying without agreed definitions."
+      },
+      {
+        "q": "Can people without SQL skills build management reports?",
+        "a": "Yes. With a semantic layer, users choose dimensions and measures by business name without writing queries. It still helps to have trained power users in each department."
+      },
+      {
+        "q": "How do we avoid exposing cost prices when sharing reports?",
+        "a": "Apply permissions at the data layer and flag sensitive fields, so each person sees only the data they are entitled to. For scheduled distribution, send a sign-in link rather than a file containing all figures."
+      },
+      {
+        "q": "Should we abandon Excel entirely?",
+        "a": "Not necessarily; Excel remains useful for quick analysis. What to avoid is using Excel as an official data source running in parallel with the system."
+      }
+    ]
+  }
+}

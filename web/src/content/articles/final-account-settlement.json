@@ -1,0 +1,317 @@
+{
+  "key": "final-account-settlement",
+  "published": "2026-12-18",
+  "cover": "investorContracts",
+  "modules": [
+    "contracts",
+    "cost",
+    "finance"
+  ],
+  "related": [
+    "payment-claims-receivables",
+    "change-order-management",
+    "project-cost-ledger"
+  ],
+  "vi": {
+    "slug": "quyet-toan-cong-trinh",
+    "title": "Quyết toán công trình: chuẩn bị từ ngày đầu để không bị kéo dài",
+    "description": "Quyết toán công trình thường kéo dài vì thiếu hồ sơ và số liệu lệch. Cách nhà thầu chuẩn bị từ ngày ký hợp đồng: phát sinh, nghiệm thu, lũy kế và chi phí.",
+    "category": "Tài chính & dòng tiền",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "Nhiều nhà thầu coi quyết toán công trình là việc “làm sau khi bàn giao”. Thực tế, đó là lúc mọi thiếu sót tích tụ trong suốt quá trình thi công cùng lộ ra: phát sinh chưa có phụ lục, biên bản nghiệm thu thiếu chữ ký, số lũy kế thanh toán không khớp giữa hai bên, chi phí thực tế không tách được theo hạng mục. Hệ quả là hồ sơ quyết toán kéo dài hàng năm, khoản tiền giữ lại và phần giá trị còn lại không thu được, còn lãi lỗ thật của công trình mãi không chốt được. Bài viết này đề xuất cách chuẩn bị quyết toán ngay từ ngày ký hợp đồng."
+      },
+      {
+        "type": "h2",
+        "text": "Quyết toán gồm hai câu chuyện khác nhau"
+      },
+      {
+        "type": "p",
+        "text": "Khi nói “quyết toán”, nhà thầu thường đang nói đến hai việc song song, cần được phân biệt rõ:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Quyết toán hợp đồng với chủ đầu tư (và với thầu phụ, nhà cung cấp): xác định giá trị cuối cùng các bên đã thực hiện theo hợp đồng, phụ lục và phát sinh, số đã thanh toán, số còn phải trả, sau đó làm thủ tục thanh lý hợp đồng.",
+          "Quyết toán chi phí nội bộ của công trình: tổng hợp toàn bộ chi phí thực tế mà nhà thầu đã bỏ ra, so với doanh thu được quyết toán để biết lãi lỗ thật và rút kinh nghiệm cho dự toán sau."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Trình tự, hồ sơ và thẩm quyền phê duyệt quyết toán phụ thuộc loại hợp đồng, nguồn vốn và quy định pháp luật áp dụng tại thời điểm thực hiện. Doanh nghiệp nên đối chiếu quy định hiện hành và tham khảo chuyên gia pháp lý, tư vấn quản lý chi phí cho từng dự án; bài viết này chỉ tập trung vào cách tổ chức dữ liệu để quyết toán thuận lợi."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao quyết toán thường bị kéo dài?"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Phát sinh được thi công theo chỉ đạo miệng hoặc văn bản hiện trường, nhưng chưa được lập hồ sơ, chưa có phụ lục hợp đồng.",
+          "Biên bản nghiệm thu từng giai đoạn bị thiếu, sai khối lượng hoặc không khớp với bản vẽ hoàn công.",
+          "Số liệu lũy kế (đã nghiệm thu, đã thanh toán, đã thu hồi tạm ứng, đã giữ lại) của nhà thầu và chủ đầu tư khác nhau.",
+          "Đơn giá điều chỉnh, trượt giá chưa được thống nhất nguyên tắc tính.",
+          "Nhân sự phụ trách dự án đã chuyển công tác, hồ sơ nằm rải rác trong email và máy cá nhân."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Điểm chung của các nguyên nhân trên là chúng không phát sinh vào lúc quyết toán, mà được “gieo” từ nhiều tháng trước. Vì vậy, cách hiệu quả nhất là biến quyết toán thành kết quả tự nhiên của việc quản lý hồ sơ đúng cách trong suốt dự án."
+      },
+      {
+        "type": "h2",
+        "text": "Chuẩn bị từ ngày ký hợp đồng"
+      },
+      {
+        "type": "h3",
+        "text": "1. Số hóa hợp đồng thành dữ liệu, không chỉ là file PDF"
+      },
+      {
+        "type": "p",
+        "text": "Giá trị hợp đồng, danh mục công việc và khối lượng, đơn giá, điều khoản tạm ứng, thanh toán, giữ lại, bảo lãnh nên được nhập thành dữ liệu có cấu trúc. Khi đó, mọi đợt nghiệm thu và thanh toán sau này đều được đối chiếu tự động với một “đường gốc” thống nhất."
+      },
+      {
+        "type": "h3",
+        "text": "2. Quản lý phát sinh theo vòng đời"
+      },
+      {
+        "type": "p",
+        "text": "Mỗi phát sinh cần đi qua các bước: ghi nhận yêu cầu, lập giá trị đề xuất, thống nhất với chủ đầu tư, ký phụ lục. Phát sinh nào chưa đến bước cuối phải được theo dõi riêng như một khoản “có rủi ro”, không được cộng vào doanh thu chắc chắn. Danh sách phát sinh chưa chốt là tài liệu đầu tiên cần xem trước khi bước vào đàm phán quyết toán."
+      },
+      {
+        "type": "h3",
+        "text": "3. Nghiệm thu và lũy kế từ một nguồn"
+      },
+      {
+        "type": "p",
+        "text": "Mỗi biên bản nghiệm thu nên gắn với dòng hợp đồng và hạng mục cụ thể; giá trị thanh toán từng đợt tính từ biên bản đó. Khi số lũy kế được tính từ cùng một nguồn dữ liệu, việc đối chiếu với chủ đầu tư ở cuối dự án chỉ còn là kiểm tra, không phải dựng lại từ đầu."
+      },
+      {
+        "type": "h3",
+        "text": "4. Lưu hồ sơ tập trung, có phiên bản"
+      },
+      {
+        "type": "p",
+        "text": "Biên bản, nhật ký công trường, kết quả thí nghiệm, bản vẽ hoàn công, văn bản chỉ đạo của chủ đầu tư cần được lưu theo dự án, có phiên bản và người cập nhật. Đây là bằng chứng khi hai bên có cách hiểu khác nhau về khối lượng hay phát sinh."
+      },
+      {
+        "type": "h2",
+        "text": "Ví dụ giả định: bảng đối chiếu giá trị quyết toán"
+      },
+      {
+        "type": "p",
+        "text": "Giả sử hợp đồng thi công có giá trị ban đầu 50 tỷ đồng. Trong quá trình thi công có hai phụ lục phát sinh đã ký tổng 3,5 tỷ đồng và một phát sinh 1,2 tỷ đồng chưa được chủ đầu tư chấp thuận. Bảng đối chiếu quyết toán của nhà thầu nên thể hiện rõ:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Giá trị hợp đồng và phụ lục đã ký: 53,5 tỷ đồng.",
+          "Giá trị đề nghị quyết toán theo khối lượng thực hiện: ví dụ 52,8 tỷ đồng (một số hạng mục thực hiện ít hơn dự kiến).",
+          "Phát sinh đang đàm phán: 1,2 tỷ đồng – trình bày riêng kèm hồ sơ chứng minh.",
+          "Đã thanh toán lũy kế, tạm ứng đã thu hồi, tiền giữ lại: lấy từ sổ theo dõi hợp đồng.",
+          "Giá trị còn phải thanh toán sau quyết toán và điều kiện giải tỏa tiền giữ lại, bảo lãnh."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Tách riêng phần chắc chắn và phần đang đàm phán giúp hai bên chốt nhanh phần không tranh cãi, thay vì để một khoản nhỏ làm treo toàn bộ hồ sơ."
+      },
+      {
+        "type": "quote",
+        "text": "Quyết toán nhanh không đến từ việc làm gấp ở cuối dự án, mà từ hồ sơ được làm đúng mỗi ngày."
+      },
+      {
+        "type": "h2",
+        "text": "Quyết toán chi phí nội bộ và khóa sổ công trình"
+      },
+      {
+        "type": "p",
+        "text": "Song song với quyết toán hợp đồng, nhà thầu cần chốt chi phí thực tế theo cấu trúc công việc (WBS) và mã chi phí (CBS): vật tư, nhân công, máy, thầu phụ, chi phí chung. Khi một hạng mục đã quyết toán xong, nên “khóa” phạm vi đó để không còn chi phí mới được ghi nhầm vào, sau đó so sánh với dự toán, ngân sách và doanh thu quyết toán. Kết quả này là dữ liệu quý để điều chỉnh định mức, đơn giá nội bộ cho các gói thầu tiếp theo."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ quyết toán công trình như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trong ConBase Construction ERP, hợp đồng với chủ đầu tư, thầu phụ và nhà cung cấp được quản lý dưới dạng dữ liệu: dòng hợp đồng, khối lượng, điều khoản thanh toán, tạm ứng, bảo lãnh, phụ lục giá và phát sinh (phát sinh có thể chuyển thành phụ lục). Biên bản nghiệm thu, hồ sơ thanh toán và màn hình đối chiếu tiến độ thanh toán dùng chung một nguồn số liệu; hệ thống có chức năng quyết toán hợp đồng, thanh lý hợp đồng, và hồ sơ dự toán loại “quyết toán” có thể so sánh với các phiên bản dự toán trước. Ở phía chi phí, quyết toán chi phí theo WBS sẽ khóa phạm vi đã quyết toán, không cho ghi nhận thêm chi phí mới, đồng thời báo cáo lợi nhuận dự án tách bạch số thực tế, kế hoạch và dự báo. Tài liệu dự án được lưu tập trung, có phiên bản."
+      },
+      {
+        "type": "p",
+        "text": "ConBase là công cụ tổ chức dữ liệu và quy trình; trình tự, hồ sơ pháp lý và thẩm quyền phê duyệt quyết toán vẫn cần được đối chiếu với quy định hiện hành và người có chuyên môn. Doanh nghiệp có thể đăng ký buổi tư vấn để xem luồng từ hợp đồng đến quyết toán trên dữ liệu mẫu."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Quyết toán công trình khác thanh lý hợp đồng thế nào?",
+        "a": "Quyết toán xác định giá trị cuối cùng đã thực hiện và số tiền còn phải thanh toán; thanh lý là thủ tục chấm dứt nghĩa vụ hợp đồng sau khi các bên đã hoàn tất quyết toán và thanh toán. Trình tự cụ thể cần đối chiếu với hợp đồng và quy định hiện hành."
+      },
+      {
+        "q": "Vì sao hồ sơ quyết toán công trình hay bị kéo dài?",
+        "a": "Nguyên nhân phổ biến là phát sinh chưa có phụ lục, biên bản nghiệm thu thiếu hoặc sai, số lũy kế thanh toán hai bên không khớp và hồ sơ lưu rải rác. Hầu hết các vấn đề này có thể phòng ngừa từ giai đoạn thi công."
+      },
+      {
+        "q": "Phát sinh chưa được chủ đầu tư chấp thuận có đưa vào quyết toán không?",
+        "a": "Nên trình bày tách riêng kèm hồ sơ chứng minh để đàm phán, không gộp vào phần giá trị đã thống nhất. Cách này giúp chốt nhanh phần không tranh cãi."
+      },
+      {
+        "q": "Nhà thầu nên chuẩn bị quyết toán từ khi nào?",
+        "a": "Từ ngày ký hợp đồng: nhập hợp đồng thành dữ liệu, quản lý phát sinh theo vòng đời, nghiệm thu và lũy kế từ một nguồn, lưu hồ sơ tập trung có phiên bản."
+      }
+    ]
+  },
+  "en": {
+    "slug": "construction-final-account",
+    "title": "Construction Final Account: Prepare From Day One to Avoid Delays",
+    "description": "Construction final accounts drag on because of missing records and mismatched figures. Prepare from contract signing: variations, acceptance, costs.",
+    "category": "Finance & cash flow",
+    "author": "ConBase team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "Many contractors treat the construction final account as something to “do after handover”. In reality, it is the moment when every gap accumulated during construction surfaces at once: variations without signed appendices, acceptance records missing signatures, cumulative payment figures that differ between the parties, actual costs that cannot be split by work item. The result is a final account that drags on for a year or more, retention and remaining contract value that cannot be collected, and a project whose real profit is never closed. This article proposes how to prepare for the final account from the day the contract is signed."
+      },
+      {
+        "type": "h2",
+        "text": "Two different stories under one name"
+      },
+      {
+        "type": "p",
+        "text": "When contractors talk about “settlement” they usually mean two parallel processes that should be kept apart:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Contract final account with the owner (and with subcontractors and suppliers): agreeing the final value delivered under the contract, appendices and variations, the amount paid and the amount outstanding, then formally closing out the contract.",
+          "Internal project cost close-out: consolidating every actual cost the contractor incurred, comparing it with the settled revenue to know the real margin and to improve future estimates."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "The procedure, documentation and approval authority for a final account depend on the contract type, the funding source and the regulations in force at the time. Companies should check current regulations and consult legal and cost-management professionals for each project; this article focuses only on how to organise data so the final account goes smoothly."
+      },
+      {
+        "type": "h2",
+        "text": "Why do final accounts drag on?"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Variations were built on verbal or site instructions but never documented or formalised in a contract appendix.",
+          "Stage acceptance records are missing, contain wrong quantities or do not match as-built drawings.",
+          "Cumulative figures (accepted, paid, advance recovered, retained) differ between contractor and owner.",
+          "The basis for price adjustment or escalation was never agreed.",
+          "The project team has moved on and the records are scattered across email and personal laptops."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "These causes do not arise at final account; they are planted months earlier. The most effective approach is to make the final account a natural result of managing records properly throughout the project."
+      },
+      {
+        "type": "h2",
+        "text": "Prepare from the day the contract is signed"
+      },
+      {
+        "type": "h3",
+        "text": "1. Turn the contract into data, not just a PDF"
+      },
+      {
+        "type": "p",
+        "text": "Contract value, scope items and quantities, unit rates, and the terms for advances, payments, retention and guarantees should be captured as structured data. Every later acceptance and payment is then checked automatically against a single baseline."
+      },
+      {
+        "type": "h3",
+        "text": "2. Manage variations through their life cycle"
+      },
+      {
+        "type": "p",
+        "text": "Each variation should go through the steps of recording the request, pricing it, agreeing it with the owner and signing an appendix. Any variation that has not reached the last step must be tracked separately as “at risk”, not counted as secured revenue. The list of open variations is the first document to review before final account negotiations."
+      },
+      {
+        "type": "h3",
+        "text": "3. Acceptance and cumulative figures from one source"
+      },
+      {
+        "type": "p",
+        "text": "Each acceptance record should be linked to specific contract lines and work items; each payment is calculated from those records. When cumulative figures come from the same data source, reconciling with the owner at the end is a check, not a reconstruction."
+      },
+      {
+        "type": "h3",
+        "text": "4. Keep records centrally, with versions"
+      },
+      {
+        "type": "p",
+        "text": "Acceptance records, site diaries, test results, as-built drawings and owner instructions should be stored by project, with versions and the name of whoever updated them. They are your evidence when the parties read quantities or variations differently."
+      },
+      {
+        "type": "h2",
+        "text": "Hypothetical example: a final account reconciliation"
+      },
+      {
+        "type": "p",
+        "text": "Suppose a construction contract has an original value of VND 50 billion. During construction, two signed variation appendices total VND 3.5 billion and one VND 1.2 billion variation has not been accepted by the owner. The contractor’s final account reconciliation should clearly show:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Contract value plus signed appendices: VND 53.5 billion.",
+          "Final value claimed based on work actually performed: for example VND 52.8 billion (some items came in below plan).",
+          "Variation under negotiation: VND 1.2 billion – presented separately with supporting evidence.",
+          "Cumulative payments, advance recovered and retention: taken from the contract ledger.",
+          "Amount still payable after the final account and the conditions for releasing retention and guarantees."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Separating the agreed part from the disputed part lets both sides close what is not contested, instead of letting one small item hold up the entire account."
+      },
+      {
+        "type": "quote",
+        "text": "A fast final account does not come from rushing at the end, but from records done right every day."
+      },
+      {
+        "type": "h2",
+        "text": "Internal cost close-out and locking the project"
+      },
+      {
+        "type": "p",
+        "text": "In parallel with the contract final account, the contractor should close actual costs by work breakdown structure (WBS) and cost code (CBS): materials, labour, equipment, subcontractors, overheads. Once a work item is settled, lock that scope so no new costs are posted to it by mistake, then compare it with the estimate, budget and settled revenue. This is valuable data for adjusting internal norms and rates for future bids."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports the final account"
+      },
+      {
+        "type": "p",
+        "text": "In ConBase Construction ERP, owner contracts, subcontracts and supply contracts are managed as data: contract lines, quantities, payment terms, advances, guarantees, price appendices and variations (a variation can be turned into an appendix). Acceptance records, payment claims and the payment-progress reconciliation view share one source of figures; the system includes contract settlement and contract liquidation, and an estimate dossier of type “settlement” that can be compared with earlier estimate versions. On the cost side, WBS cost settlement locks the settled scope against new costs, and the project profitability report keeps actual, plan and forecast figures separate. Project documents are stored centrally with versions."
+      },
+      {
+        "type": "p",
+        "text": "ConBase is a tool for organising data and workflow; the legal procedure, documentation and approval authority for a final account still need to be checked against current regulations and qualified professionals. Teams can request a consultation to see the flow from contract to final account on sample data."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is the difference between a final account and contract close-out?",
+        "a": "The final account agrees the final value delivered and the amount still payable; close-out (liquidation) formally ends the contract obligations once the final account and payments are complete. Check the exact sequence against the contract and current regulations."
+      },
+      {
+        "q": "Why do construction final accounts take so long?",
+        "a": "Common causes are variations without appendices, missing or wrong acceptance records, cumulative payment figures that differ between parties, and scattered records. Most of these can be prevented during construction."
+      },
+      {
+        "q": "Should unapproved variations be included in the final account?",
+        "a": "Present them separately with supporting evidence for negotiation rather than mixing them into the agreed value. This lets the uncontested part be closed quickly."
+      },
+      {
+        "q": "When should a contractor start preparing the final account?",
+        "a": "From contract signing: capture the contract as data, manage variations through their life cycle, keep acceptance and cumulative figures in one source, and store records centrally with versions."
+      }
+    ]
+  }
+}

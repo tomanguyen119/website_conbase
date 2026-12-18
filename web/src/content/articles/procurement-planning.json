@@ -1,0 +1,306 @@
+{
+  "key": "procurement-planning",
+  "published": "2026-12-18",
+  "cover": "purchasePlan",
+  "modules": [
+    "procurement",
+    "project"
+  ],
+  "related": [
+    "purchase-request-to-po",
+    "site-warehouse-management",
+    "project-cashflow-forecast"
+  ],
+  "vi": {
+    "slug": "ke-hoach-mua-hang-theo-tien-do",
+    "title": "Kế hoạch mua vật tư theo tiến độ thi công: lập và theo dõi",
+    "description": "Cách lập kế hoạch mua vật tư theo tiến độ thi công: tính thời gian đặt hàng ngược từ ngày cần, phân công người mua, theo dõi để không thiếu hàng và không ứ vốn.",
+    "category": "Quản lý mua hàng",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Kế hoạch mua vật tư theo tiến độ thi công là cầu nối giữa bản tiến độ và bộ phận mua hàng. Thiếu kế hoạch này, công trường thường rơi vào một trong hai tình huống: vật tư về trễ khiến tổ đội phải chờ, hoặc vật tư về quá sớm, chiếm mặt bằng, hao hụt và chôn vốn. Cả hai đều làm tăng chi phí, dù không xuất hiện như một dòng chi riêng trong báo cáo."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết hướng dẫn cách lập kế hoạch mua vật tư từ tiến độ và dự toán, cách tính ngày phải đặt hàng, phân loại vật tư theo mức độ ưu tiên, phân công người mua và theo dõi thực hiện."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao mua theo yêu cầu phát sinh là không đủ"
+      },
+      {
+        "type": "p",
+        "text": "Nhiều doanh nghiệp chỉ mua khi công trường gửi phiếu yêu cầu. Cách này ổn với vật tư thông dụng, sẵn hàng như xi măng, cát, đá. Nhưng với vật tư có thời gian sản xuất dài – thép hình đặt theo quy cách, cửa nhôm kính, thang máy, thiết bị điện, vật liệu hoàn thiện nhập khẩu – khi công trường gửi yêu cầu thì đã quá muộn."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Không nhìn thấy trước nhu cầu nên không gom được đơn hàng để thương lượng giá.",
+          "Đặt gấp thường phải chấp nhận giá cao hoặc nhà cung cấp kém hơn.",
+          "Bộ phận tài chính không dự báo được dòng tiền chi cho mua hàng.",
+          "Chậm một hạng mục quan trọng có thể kéo theo cả đường găng."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Dữ liệu đầu vào cho kế hoạch mua vật tư"
+      },
+      {
+        "type": "p",
+        "text": "Một kế hoạch mua vật tư tốt dựa trên ba nguồn dữ liệu đã có sẵn trong dự án, nếu chúng được tổ chức đúng:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Dự toán hoặc ngân sách được duyệt: cho biết cần những vật tư gì, khối lượng bao nhiêu, theo hạng mục nào.",
+          "Tiến độ theo WBS: cho biết mỗi hạng mục bắt đầu khi nào, tức là ngày vật tư cần có mặt tại công trường.",
+          "Thông tin cung ứng: thời gian sản xuất, thời gian giao, số lượng đặt tối thiểu, nhà cung cấp hoặc hợp đồng nguyên tắc sẵn có."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Khi khối lượng vật tư được gắn với hạng mục WBS, việc ghép với tiến độ trở nên đơn giản: hạng mục nào sắp bắt đầu thì vật tư của hạng mục đó cần được chuẩn bị."
+      },
+      {
+        "type": "h2",
+        "text": "Tính ngược ngày đặt hàng từ ngày cần hàng"
+      },
+      {
+        "type": "p",
+        "text": "Nguyên tắc cốt lõi: ngày phải bắt đầu quy trình mua = ngày cần hàng tại công trường – thời gian giao – thời gian sản xuất – thời gian chào giá và phê duyệt – thời gian dự phòng."
+      },
+      {
+        "type": "p",
+        "text": "Ví dụ giả định: hạng mục lắp cửa nhôm kính tầng 1–5 dự kiến bắt đầu ngày 15/6. Nhà cung cấp cần 5 tuần sản xuất và 1 tuần vận chuyển, lắp đặt; chào giá và phê duyệt mất khoảng 2 tuần; dự phòng 1 tuần cho việc duyệt mẫu và đo đạc lại. Như vậy quy trình mua phải bắt đầu chậm nhất khoảng 9 tuần trước, tức giữa tháng 4. Nếu chờ công trường gửi yêu cầu vào đầu tháng 6, hạng mục chắc chắn sẽ trễ."
+      },
+      {
+        "type": "h2",
+        "text": "Phân loại vật tư để ưu tiên nguồn lực"
+      },
+      {
+        "type": "p",
+        "text": "Không cần lập kế hoạch chi tiết cho mọi loại vật tư. Hãy phân nhóm để tập trung vào những gì thực sự rủi ro:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Nhóm thời gian sản xuất dài, đặt theo quy cách riêng: lập kế hoạch từng mặt hàng, theo dõi sát mốc duyệt mẫu, sản xuất, giao hàng.",
+          "Nhóm giá trị lớn, giá biến động (thép, bê tông, cáp điện): gom nhu cầu theo giai đoạn để chào giá hoặc ký hợp đồng nguyên tắc.",
+          "Nhóm thông dụng, sẵn hàng: quản lý bằng mức tồn tối thiểu tại kho và phiếu yêu cầu thông thường.",
+          "Nhóm do chủ đầu tư cấp hoặc chỉ định: theo dõi ngày bàn giao để không ảnh hưởng tiến độ."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Phân công người mua và theo dõi thực hiện"
+      },
+      {
+        "type": "p",
+        "text": "Kế hoạch chỉ có ý nghĩa khi mỗi dòng có người chịu trách nhiệm. Doanh nghiệp có thể phân công theo nhóm vật tư (một người phụ trách thép và bê tông, một người phụ trách MEP), theo dự án hoặc theo khu vực. Mỗi người mua cần một danh sách việc của mình: dòng nào sắp đến hạn phải đặt, dòng nào đang chào giá, dòng nào đã có đơn hàng nhưng chưa giao."
+      },
+      {
+        "type": "p",
+        "text": "Trong giao ban hằng tuần, thay vì hỏi chung chung “mua hàng thế nào rồi”, hãy xem danh sách các dòng kế hoạch đã quá ngày phải đặt mà chưa có đơn hàng, và các đơn hàng có nguy cơ giao trễ so với ngày cần. Đó là hai danh sách quyết định công trường có bị chờ vật tư hay không."
+      },
+      {
+        "type": "h3",
+        "text": "Cập nhật kế hoạch khi tiến độ thay đổi"
+      },
+      {
+        "type": "p",
+        "text": "Tiến độ thi công luôn thay đổi: chủ đầu tư chậm bàn giao mặt bằng, thiết kế điều chỉnh, thời tiết bất lợi. Kế hoạch mua vật tư cần được rà soát định kỳ, ít nhất hằng tháng, để dời ngày giao, giảm hoặc tăng khối lượng. Ngược lại, khi vật tư chủ lực chắc chắn về trễ, bộ phận mua hàng phải báo sớm để ban chỉ huy điều chỉnh trình tự thi công."
+      },
+      {
+        "type": "h2",
+        "text": "Liên kết với dòng tiền và kho"
+      },
+      {
+        "type": "p",
+        "text": "Kế hoạch mua vật tư cũng là đầu vào cho kế hoạch dòng tiền: biết tháng nào sẽ có đơn hàng lớn, điều kiện tạm ứng và thanh toán ra sao, bộ phận tài chính có thể chuẩn bị nguồn tiền. Đồng thời, kế hoạch giao hàng theo đợt giúp kho công trường chuẩn bị mặt bằng và nhân lực nhận hàng, tránh để vật tư ngoài trời chờ nhập."
+      },
+      {
+        "type": "quote",
+        "text": "Vật tư về đúng lúc là kết quả của việc đặt hàng đúng lúc – và ngày đặt hàng phải được tính ngược từ tiến độ, không phải từ phiếu yêu cầu."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ kế hoạch mua hàng như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP có chức năng kế hoạch mua hàng, cho phép phân công người mua theo quy tắc và cung cấp danh sách “việc của tôi” cho từng người mua. Dữ liệu nền cho việc lập kế hoạch đã có trong hệ thống: WBS với ngày kế hoạch và đường cơ sở tiến độ, dự toán và ngân sách theo hạng mục, mức tồn tối thiểu theo kho, hợp đồng nguyên tắc với nhà cung cấp. Mỗi dự án có màn hình tình trạng mua hàng, và việc theo dõi giao hàng giúp thấy đơn nào chưa nhận đủ."
+      },
+      {
+        "type": "p",
+        "text": "Về AI, có một agent thí điểm (cần doanh nghiệp tự cấu hình nhà cung cấp AI) phát hiện vật tư tồn dưới mức tối thiểu và đề xuất phiếu yêu cầu mua dạng nháp; con người phải xác nhận, hệ thống không tự đặt hàng. Doanh nghiệp có thể đăng ký tư vấn để xem cách tổ chức kế hoạch mua hàng phù hợp với quy trình hiện tại."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Kế hoạch mua vật tư được lập dựa trên những gì?",
+        "a": "Dựa trên dự toán hoặc ngân sách được duyệt (cần gì, bao nhiêu), tiến độ thi công theo WBS (cần khi nào) và thông tin cung ứng như thời gian sản xuất, giao hàng của nhà cung cấp."
+      },
+      {
+        "q": "Làm sao tính ngày cần đặt hàng vật tư?",
+        "a": "Lấy ngày cần hàng tại công trường trừ đi thời gian giao, thời gian sản xuất, thời gian chào giá và phê duyệt, cộng thêm một khoảng dự phòng."
+      },
+      {
+        "q": "Vật tư nào cần lập kế hoạch mua sớm nhất?",
+        "a": "Vật tư có thời gian sản xuất dài hoặc đặt theo quy cách riêng như kết cấu thép, cửa nhôm kính, thang máy, thiết bị cơ điện và vật liệu nhập khẩu."
+      },
+      {
+        "q": "Bao lâu nên cập nhật kế hoạch mua vật tư một lần?",
+        "a": "Nên rà soát ít nhất hằng tháng và mỗi khi tiến độ thi công có thay đổi đáng kể; các mặt hàng thời gian sản xuất dài nên được theo dõi hằng tuần."
+      }
+    ]
+  },
+  "en": {
+    "slug": "procurement-planning-by-schedule",
+    "title": "Material procurement planning driven by the construction schedule",
+    "description": "How to plan material procurement from the construction schedule: back-calculate order dates, assign buyers and track progress to avoid shortages and idle stock.",
+    "category": "Procurement",
+    "author": "ConBase team",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Material procurement planning driven by the construction schedule is the bridge between the programme and the purchasing team. Without it, sites usually end up in one of two situations: materials arrive late and crews stand idle, or they arrive too early, taking up space, suffering damage and tying up cash. Both raise cost, even though neither shows up as a separate line in the report."
+      },
+      {
+        "type": "p",
+        "text": "This article explains how to build a procurement plan from the schedule and estimate, how to calculate order dates, how to prioritise materials, assign buyers and track execution."
+      },
+      {
+        "type": "h2",
+        "text": "Why buying on request is not enough"
+      },
+      {
+        "type": "p",
+        "text": "Many companies buy only when the site sends a purchase request. That works for common, readily available items such as cement, sand and aggregate. But for long-lead items – fabricated structural steel, aluminium and glass façades, lifts, electrical equipment, imported finishes – by the time the site requests them, it is already too late."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Demand is not visible in advance, so orders cannot be bundled to negotiate price.",
+          "Rush orders often mean higher prices or weaker suppliers.",
+          "Finance cannot forecast procurement cash outflows.",
+          "A delay on a key item can push out the critical path."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Inputs to a material procurement plan"
+      },
+      {
+        "type": "p",
+        "text": "A good procurement plan builds on three data sources the project already has, if they are organised properly:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "The approved estimate or budget: which materials, what quantities, for which work items.",
+          "The WBS schedule: when each work item starts, i.e. when materials must be on site.",
+          "Supply information: manufacturing lead time, delivery time, minimum order quantities, and existing suppliers or framework agreements."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "When material quantities are linked to WBS items, matching them to the schedule becomes simple: whichever item is about to start needs its materials prepared."
+      },
+      {
+        "type": "h2",
+        "text": "Back-calculating the order date from the need date"
+      },
+      {
+        "type": "p",
+        "text": "The core rule: the date procurement must start = date needed on site – delivery time – manufacturing time – quotation and approval time – contingency."
+      },
+      {
+        "type": "p",
+        "text": "Hypothetical example: installation of aluminium windows on levels 1–5 is due to start on 15 June. The supplier needs five weeks to manufacture and one week to deliver; quotation and approval take about two weeks; allow one week contingency for sample approval and site re-measurement. Procurement must therefore start about nine weeks earlier – mid-April. If you wait for the site to raise a request in early June, the item will certainly be late."
+      },
+      {
+        "type": "h2",
+        "text": "Classifying materials to focus effort"
+      },
+      {
+        "type": "p",
+        "text": "You do not need a detailed plan for every material. Group them and focus on what is genuinely risky:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Long-lead, made-to-specification items: plan item by item and track sample approval, manufacturing and delivery milestones closely.",
+          "High-value, price-volatile items (rebar, concrete, cable): bundle demand by phase to tender or sign framework agreements.",
+          "Common, readily available items: manage through minimum stock levels and normal purchase requests.",
+          "Client-supplied or nominated items: track handover dates so they do not hold up the programme."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Assigning buyers and tracking execution"
+      },
+      {
+        "type": "p",
+        "text": "A plan only works when every line has an owner. Assign by material group (one buyer for steel and concrete, another for MEP), by project or by region. Each buyer needs their own task list: which lines are due to be ordered, which are out to quotation, which have a PO but are not yet delivered."
+      },
+      {
+        "type": "p",
+        "text": "In the weekly meeting, instead of asking “how is procurement going?”, review the plan lines past their order-by date without a PO, and the POs at risk of arriving after the need date. Those two lists decide whether the site will wait for materials."
+      },
+      {
+        "type": "h3",
+        "text": "Updating the plan when the schedule changes"
+      },
+      {
+        "type": "p",
+        "text": "Schedules always change: late site handover by the client, design revisions, bad weather. Review the procurement plan regularly – at least monthly – to move delivery dates and adjust quantities. Conversely, when a key material is certain to be late, procurement must warn early so the site team can resequence the work."
+      },
+      {
+        "type": "h2",
+        "text": "Linking to cash flow and warehousing"
+      },
+      {
+        "type": "p",
+        "text": "The procurement plan also feeds the cash flow plan: knowing which months bring large orders and what the advance and payment terms are lets finance prepare funding. Batched delivery plans also help the site store prepare space and labour to receive goods, rather than leaving materials outside waiting to be booked in."
+      },
+      {
+        "type": "quote",
+        "text": "Materials arrive on time because they were ordered on time – and the order date must be calculated back from the schedule, not from the purchase request."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports procurement planning"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP includes purchase plans, rule-based buyer assignment and a “my tasks” list for each buyer. The underlying data for planning is already in the system: WBS with planned dates and schedule baselines, estimates and budgets by work item, minimum stock levels per warehouse, and framework agreements with suppliers. Each project has a procurement status view, and delivery tracking shows which orders are not yet fully received."
+      },
+      {
+        "type": "p",
+        "text": "On AI, there is a pilot agent (which requires the company to configure its own AI provider) that detects materials below minimum stock and proposes draft purchase requests; a person must confirm, and the system does not place orders by itself. You can request a consultation to see how procurement planning could fit your current process."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is a material procurement plan based on?",
+        "a": "The approved estimate or budget (what and how much), the WBS construction schedule (when), and supply information such as supplier manufacturing and delivery lead times."
+      },
+      {
+        "q": "How do you calculate when to order materials?",
+        "a": "Take the date materials are needed on site and subtract delivery time, manufacturing time and quotation and approval time, then add a contingency."
+      },
+      {
+        "q": "Which materials should be planned earliest?",
+        "a": "Long-lead or made-to-specification items such as structural steel, façades, lifts, MEP equipment and imported materials."
+      },
+      {
+        "q": "How often should the procurement plan be updated?",
+        "a": "Review it at least monthly and whenever the schedule changes significantly; track long-lead items weekly."
+      }
+    ]
+  }
+}

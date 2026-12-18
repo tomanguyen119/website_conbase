@@ -1,0 +1,139 @@
+{
+  "key": "commitment-cost",
+  "published": "2026-12-18",
+  "cover": "costControl",
+  "modules": ["cost", "procurement", "contracts"],
+  "related": ["cost-control-wbs-cbs", "purchase-request-to-po", "budget-revision-control"],
+  "vi": {
+    "slug": "chi-phi-cam-ket-la-gi",
+    "title": "Chi phí cam kết là gì? Kiểm soát chi phí công trình ngay khi ký",
+    "description": "Chi phí cam kết là giá trị đơn hàng, hợp đồng, phát sinh đã ký nhưng chưa thực hiện. Cách ghi nhận, giải phóng và kiểm soát cam kết để không vượt ngân sách.",
+    "category": "Quản lý chi phí",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 7,
+    "body": [
+      { "type": "p", "text": "Chi phí cam kết là phần chi phí mà doanh nghiệp đã “hứa chi” thông qua đơn hàng, hợp đồng thầu phụ hay phụ lục phát sinh, dù tiền chưa ra khỏi tài khoản và hóa đơn chưa về. Rất nhiều nhà thầu chỉ theo dõi chi phí thực tế, nên khi báo cáo cho thấy hạng mục vượt ngân sách thì hợp đồng đã ký từ lâu và không còn đường lùi." },
+      { "type": "p", "text": "Bài viết này giải thích chi phí cam kết là gì, chứng từ nào tạo ra cam kết, vòng đời của một khoản cam kết từ lúc ký đến lúc quyết toán, và vì sao điểm kiểm soát hiệu quả nhất nằm ở thời điểm ký chứ không phải thời điểm thanh toán." },
+      { "type": "h2", "text": "Chi phí cam kết là gì và khác gì chi phí thực tế?" },
+      { "type": "p", "text": "Trong quản lý chi phí công trình, một khoản tiền thường đi qua nhiều trạng thái. Hiểu rõ từng trạng thái giúp ban chỉ huy và phòng kế toán nói cùng một ngôn ngữ khi đọc báo cáo:" },
+      { "type": "ul", "items": [
+        "Ngân sách: số tiền được phép chi cho một hạng mục hoặc một loại chi phí, lập từ dự toán nội bộ đã duyệt.",
+        "Cam kết: giá trị đơn hàng, hợp đồng, phụ lục đã ký với nhà cung cấp, thầu phụ, đơn vị cho thuê máy – nghĩa vụ đã phát sinh về mặt thương mại nhưng hàng chưa nhận hoặc khối lượng chưa nghiệm thu.",
+        "Chi phí thực tế (đã phát sinh): vật tư đã xuất dùng cho công trình, khối lượng thầu phụ đã nghiệm thu, dịch vụ đã nhận hóa đơn.",
+        "Đã thanh toán: phần chi phí thực tế đã được chi tiền theo lệnh chi hoặc chứng từ ngân hàng."
+      ] },
+      { "type": "p", "text": "Cam kết không phải là chi phí kế toán. Nó là một chỉ số quản trị, cho biết phần ngân sách đã “bị giữ chỗ”. Khi một khoản cam kết được thực hiện – hàng về và xuất dùng, khối lượng được nghiệm thu – phần tương ứng chuyển từ cam kết sang chi phí thực tế. Vì vậy hai con số này không được cộng trùng: tổng chi phí dự kiến của hạng mục bằng chi phí thực tế cộng với phần cam kết còn mở, không phải cộng toàn bộ giá trị hợp đồng với toàn bộ chi phí thực tế." },
+      { "type": "h2", "text": "Vì sao phải kiểm soát tại thời điểm ký" },
+      { "type": "p", "text": "Ví dụ giả định: hạng mục kết cấu phần thân có ngân sách thép 4,2 tỷ đồng. Tháng 3, công trường đặt mua đợt 1 trị giá 2,5 tỷ. Tháng 5, giá thép tăng và đợt 2 được ký 2,1 tỷ. Báo cáo chi phí thực tế tháng 5 chỉ ghi nhận 2,3 tỷ vì một phần hàng đợt 1 chưa xuất dùng, nên mọi thứ trông vẫn “an toàn”. Nhưng tổng cam kết đã là 4,6 tỷ – vượt ngân sách 400 triệu đồng ngay khi đơn hàng thứ hai được ký." },
+      { "type": "p", "text": "Nếu chỉ nhìn chi phí thực tế, khoản vượt này chỉ lộ ra vào khoảng tháng 7, khi hàng đã giao và hóa đơn đã về. Lúc đó lựa chọn duy nhất là chấp nhận. Nếu theo dõi cam kết, người phê duyệt đơn hàng thứ hai sẽ thấy ngay số dư ngân sách còn lại và có thể đàm phán lại, chia nhỏ đợt mua, tìm nhà cung cấp khác hoặc đề xuất điều chỉnh ngân sách có lý do rõ ràng trước khi ký." },
+      { "type": "quote", "text": "Thời điểm rẻ nhất để ngăn một khoản vượt chi là trước khi chữ ký được đặt lên đơn hàng." },
+      { "type": "h2", "text": "Những chứng từ nào tạo ra chi phí cam kết" },
+      { "type": "p", "text": "Mỗi doanh nghiệp cần thống nhất danh sách chứng từ làm phát sinh cam kết. Trong thực tế thi công tại Việt Nam, danh sách thường gồm:" },
+      { "type": "ul", "items": [
+        "Đơn đặt hàng vật tư (PO) gửi nhà cung cấp, kể cả đơn hàng phát hành từ hợp đồng nguyên tắc.",
+        "Hợp đồng thầu phụ, hợp đồng giao khoán nhân công theo khối lượng.",
+        "Hợp đồng dịch vụ: vận chuyển, thí nghiệm, quan trắc, vệ sinh công nghiệp.",
+        "Hợp đồng thuê máy, thuê thiết bị theo ca hoặc theo tháng.",
+        "Phụ lục phát sinh tăng hoặc giảm giá trị của các hợp đồng trên."
+      ] },
+      { "type": "h3", "text": "Hợp đồng nguyên tắc: cam kết khi nào?" },
+      { "type": "p", "text": "Hợp đồng nguyên tắc với nhà cung cấp thép hay bê tông thường chỉ chốt đơn giá và điều kiện, chưa chốt khối lượng. Nếu ghi toàn bộ giá trị ước tính của hợp đồng nguyên tắc là cam kết, ngân sách sẽ bị “khóa” quá sớm. Cách làm hợp lý hơn là chỉ ghi cam kết khi từng đơn hàng cụ thể được phát hành, còn hợp đồng nguyên tắc dùng để kiểm soát đơn giá." },
+      { "type": "h2", "text": "Vòng đời của một khoản cam kết" },
+      { "type": "ol", "items": [
+        "Đề nghị: công trường lập phiếu yêu cầu vật tư hoặc đề xuất thuê thầu phụ, gắn với hạng mục WBS và mã chi phí.",
+        "Kiểm tra ngân sách: trước khi phê duyệt, hệ thống hoặc người phụ trách so sánh giá trị sắp ký với số dư ngân sách còn lại sau khi trừ cam kết đang mở.",
+        "Ký và ghi nhận: đơn hàng hoặc hợp đồng được duyệt, giá trị được ghi vào cột cam kết của đúng hạng mục, đúng mã chi phí.",
+        "Thực hiện dần: mỗi lần xuất kho cho công trình hoặc nghiệm thu khối lượng, phần tương ứng chuyển từ cam kết sang chi phí thực tế.",
+        "Điều chỉnh: phụ lục phát sinh làm tăng hoặc giảm cam kết; đơn hàng bị hủy một phần thì phần chưa giao được giải phóng.",
+        "Đóng: khi hợp đồng được quyết toán, phần cam kết còn dư không thực hiện phải được giải phóng để trả lại ngân sách."
+      ] },
+      { "type": "p", "text": "Bước cuối hay bị bỏ quên. Một hợp đồng thầu phụ 1,8 tỷ quyết toán ở 1,65 tỷ nhưng không đóng cam kết sẽ khiến báo cáo luôn “giữ” 150 triệu không có thật, làm dự báo chi phí bị đẩy lên và che mất dư địa thực sự của hạng mục." },
+      { "type": "h2", "text": "Số dư ngân sách khả dụng và dự báo chi phí hoàn thành" },
+      { "type": "p", "text": "Khi có dữ liệu cam kết, hai chỉ số quan trọng có thể tính đơn giản. Thứ nhất, số dư ngân sách khả dụng bằng ngân sách hiện hành trừ chi phí thực tế, trừ tiếp phần cam kết còn mở. Đây là con số người phê duyệt cần thấy trước khi ký thêm. Thứ hai, dự báo chi phí khi hoàn thành (EAC) tối thiểu bằng chi phí thực tế cộng cam kết còn mở cộng phần việc dự kiến chưa ký." },
+      { "type": "p", "text": "Ví dụ giả định: hạng mục hoàn thiện có ngân sách 3 tỷ, chi phí thực tế 1,2 tỷ, cam kết còn mở 1,1 tỷ, phần việc chưa ký ước tính 900 triệu. Số dư khả dụng là 700 triệu, nhưng EAC là 3,2 tỷ – nghĩa là hạng mục đã có dấu hiệu vượt 200 triệu dù chưa có hóa đơn nào vượt. Ban chỉ huy còn thời gian để tìm phương án thay thế vật liệu hoặc đàm phán trước khi ký phần việc còn lại." },
+      { "type": "h2", "text": "Những sai lầm thường gặp khi quản lý cam kết" },
+      { "type": "ul", "items": [
+        "Không gắn đơn hàng, hợp đồng với hạng mục và mã chi phí, nên chỉ biết tổng cam kết của dự án mà không biết hạng mục nào sắp vượt.",
+        "Cộng trùng cam kết và chi phí thực tế, khiến báo cáo vượt ngân sách giả và mất niềm tin của ban giám đốc.",
+        "Ghi phát sinh với chủ đầu tư nhưng quên ghi phát sinh tương ứng với thầu phụ, hoặc ngược lại.",
+        "Không giải phóng phần cam kết dư sau quyết toán hoặc sau khi hủy đơn hàng.",
+        "Cho phép ký hợp đồng ngoài hệ thống, sau đó mới nhập bù, khiến điểm kiểm soát trước khi ký bị vô hiệu."
+      ] },
+      { "type": "h2", "text": "ConBase hỗ trợ kiểm soát chi phí cam kết như thế nào" },
+      { "type": "p", "text": "Trong ConBase Construction ERP, sổ chi phí dự án ghi nhận chi phí theo các giai đoạn cam kết, thực tế và đã quyết toán, đặt cạnh ngân sách (có phiên bản gốc và điều chỉnh) trên ma trận WBS × mã chi phí. Đơn hàng, hợp đồng thầu phụ, hợp đồng dịch vụ và thuê thiết bị, cùng phụ lục phát sinh, được quản lý trong cùng hệ thống với phê duyệt nhiều bước theo ngưỡng giá trị. Doanh nghiệp có thể chọn chính sách vượt ngân sách: không kiểm tra (mặc định), cảnh báo, hoặc chặn – khi chọn chặn, một cam kết vượt ngân sách sẽ không được ghi nhận. Dự báo chi phí hoàn thành có thể tính theo phương pháp dựa trên cam kết, và quy tắc kiểm tra bất thường sẽ gắn cờ trường hợp công nợ vượt giá trị hợp đồng để người phụ trách xem xét." },
+      { "type": "p", "text": "Hệ thống không tự sửa ngân sách hay giá hợp đồng; mọi điều chỉnh vẫn do người có thẩm quyền quyết định. Nếu doanh nghiệp muốn xem cách luồng cam kết vận hành trên dữ liệu mẫu, có thể đăng ký demo hoặc buổi tư vấn với đội ngũ ConBase." }
+    ],
+    "faq": [
+      { "q": "Chi phí cam kết có phải là chi phí kế toán không?", "a": "Không. Chi phí cam kết là chỉ số quản trị thể hiện nghĩa vụ đã ký nhưng chưa thực hiện; chi phí kế toán chỉ ghi nhận khi hàng hóa, dịch vụ đã được nhận hoặc khối lượng đã nghiệm thu theo quy định hiện hành." },
+      { "q": "Khi nào chi phí cam kết chuyển thành chi phí thực tế?", "a": "Khi vật tư được xuất dùng cho công trình, khi khối lượng thầu phụ được nghiệm thu hoặc khi dịch vụ được xác nhận hoàn thành, phần giá trị tương ứng chuyển từ cam kết sang chi phí thực tế." },
+      { "q": "Hợp đồng nguyên tắc có tính vào cam kết không?", "a": "Thường không tính toàn bộ giá trị ước tính. Nên ghi cam kết theo từng đơn hàng cụ thể phát hành từ hợp đồng nguyên tắc để tránh khóa ngân sách quá sớm." },
+      { "q": "Làm sao tránh cộng trùng cam kết và chi phí thực tế?", "a": "Theo dõi phần cam kết còn mở, tức giá trị đã ký trừ phần đã thực hiện, và dự báo tổng chi phí bằng chi phí thực tế cộng cam kết còn mở cộng phần việc chưa ký." }
+    ]
+  },
+  "en": {
+    "slug": "committed-cost-construction",
+    "title": "Committed Cost in Construction: Control Spending at Signature",
+    "description": "Committed cost is the value of signed purchase orders, subcontracts and variations not yet delivered. Learn to record, release and control it to stay on budget.",
+    "category": "Cost management",
+    "author": "ConBase team",
+    "readingMinutes": 5,
+    "body": [
+      { "type": "p", "text": "Committed cost is the money a contractor has already promised to spend through purchase orders, subcontracts or variation appendices, even though no cash has left the bank and no invoice has arrived. Many contractors track only actual cost, so by the time a report shows a work package over budget, the contracts were signed long ago and there is no way back." },
+      { "type": "p", "text": "This article explains what committed cost is, which documents create a commitment, how a commitment moves from signature to final account, and why the most effective control point is the moment of signing rather than the moment of payment." },
+      { "type": "h2", "text": "What committed cost is and how it differs from actual cost" },
+      { "type": "p", "text": "In construction cost management, a sum of money typically passes through several states. Being clear about each one lets the site team and the accounting team speak the same language when reading reports:" },
+      { "type": "ul", "items": [
+        "Budget: the amount allowed for a work package or cost type, derived from the approved internal estimate.",
+        "Committed: the value of orders, contracts and appendices signed with suppliers, subcontractors and equipment hire firms – a commercial obligation exists, but goods have not been received or quantities not yet certified.",
+        "Actual (incurred): materials issued to the site, subcontract quantities certified, services invoiced.",
+        "Paid: the portion of actual cost that has been settled by payment order or bank transfer."
+      ] },
+      { "type": "p", "text": "A commitment is not an accounting expense. It is a management indicator that shows which part of the budget is already “reserved”. When a commitment is fulfilled – goods arrive and are issued, quantities are certified – the matching portion moves from committed to actual. The two figures must therefore never be added together blindly: the expected cost of a package equals actual cost plus the open commitment, not the full contract value plus all actual cost." },
+      { "type": "h2", "text": "Why control must happen at the point of signing" },
+      { "type": "p", "text": "Hypothetical example: the superstructure package has a rebar budget of VND 4.2 billion. In March the site orders a first batch worth 2.5 billion. In May steel prices rise and a second batch is signed for 2.1 billion. The May actual cost report shows only 2.3 billion because part of the first batch has not been issued yet, so everything still looks “safe”. Yet total commitments already stand at 4.6 billion – 400 million over budget from the moment the second order was signed." },
+      { "type": "p", "text": "Looking only at actual cost, this overrun would surface around July, after delivery and invoicing, when the only option is to accept it. With commitments tracked, whoever approves the second order sees the remaining budget immediately and can renegotiate, split the delivery, look for another supplier or raise a justified budget revision before signing." },
+      { "type": "quote", "text": "The cheapest moment to prevent an overrun is before the signature goes on the order." },
+      { "type": "h2", "text": "Which documents create a commitment" },
+      { "type": "p", "text": "Every company should agree on the list of documents that create commitments. In Vietnamese site practice the list usually includes:" },
+      { "type": "ul", "items": [
+        "Purchase orders issued to suppliers, including call-off orders under framework agreements.",
+        "Subcontracts and labour-only packages priced by quantity.",
+        "Service contracts: transport, testing, monitoring, cleaning.",
+        "Equipment hire contracts by shift or by month.",
+        "Variation appendices that increase or decrease the value of any of the above."
+      ] },
+      { "type": "h3", "text": "Framework agreements: when is it a commitment?" },
+      { "type": "p", "text": "A framework agreement with a rebar or ready-mix concrete supplier usually fixes unit prices and terms, not quantities. Recording the full estimated value of the framework as a commitment locks the budget far too early. A better approach is to commit only when each specific call-off order is issued, and to use the framework agreement to control unit prices." },
+      { "type": "h2", "text": "The life cycle of a commitment" },
+      { "type": "ol", "items": [
+        "Request: the site raises a material request or a subcontract proposal, linked to a WBS item and a cost code.",
+        "Budget check: before approval, the system or the responsible person compares the value about to be signed with the remaining budget after open commitments.",
+        "Sign and record: the order or contract is approved and its value is recorded as committed against the right work package and cost code.",
+        "Gradual fulfilment: each site issue or certified quantity moves the matching amount from committed to actual.",
+        "Adjustment: variation appendices raise or lower the commitment; a partly cancelled order releases the undelivered portion.",
+        "Close-out: when the contract is settled, any unused commitment must be released back to the budget."
+      ] },
+      { "type": "p", "text": "The last step is the one most often forgotten. A 1.8 billion subcontract settled at 1.65 billion but never closed leaves 150 million of phantom commitment in the report, pushing the forecast up and hiding the package’s real headroom." },
+      { "type": "h2", "text": "Available budget and estimate at completion" },
+      { "type": "p", "text": "With commitment data in place, two key indicators are easy to compute. First, available budget equals the current budget minus actual cost minus open commitments – the figure an approver needs before signing anything else. Second, the estimate at completion (EAC) is at least actual cost plus open commitments plus the expected value of work not yet contracted." },
+      { "type": "p", "text": "Hypothetical example: the finishing package has a budget of 3 billion, actual cost of 1.2 billion, open commitments of 1.1 billion and an estimated 900 million of uncontracted work. Available budget is 700 million, but EAC is 3.2 billion – the package is already trending 200 million over even though no invoice has exceeded anything. The site team still has time to look at alternative materials or negotiate before signing the remaining work." },
+      { "type": "h2", "text": "Common mistakes in managing commitments" },
+      { "type": "ul", "items": [
+        "Orders and contracts not linked to a work package and cost code, so only the project-level total is known.",
+        "Double counting commitments and actual cost, producing false overruns and eroding management’s trust in reports.",
+        "Recording a variation with the client but not the matching variation with the subcontractor, or vice versa.",
+        "Not releasing leftover commitments after settlement or order cancellation.",
+        "Allowing contracts to be signed outside the system and keyed in afterwards, which defeats the pre-signature control point."
+      ] },
+      { "type": "h2", "text": "How ConBase supports committed cost control" },
+      { "type": "p", "text": "In ConBase Construction ERP, the project cost ledger records costs in committed, incurred and settled stages, alongside a budget with original and revised versions on a WBS × cost code matrix. Purchase orders, subcontracts, service and equipment hire contracts, and variation appendices are managed in the same system with configurable multi-step, threshold-based approval. Companies can choose an over-budget policy: no check (the default), warn, or block – with block selected, a commitment that exceeds the budget is not recorded. The estimate at completion can be calculated with a commitment-based method, and an anomaly rule flags payables that exceed contract value for a responsible person to review." },
+      { "type": "p", "text": "The system never edits budgets or contract prices by itself; adjustments remain a decision for authorised people. If you would like to see the commitment flow on sample data, you can request a demo or a consultation with the ConBase team." }
+    ],
+    "faq": [
+      { "q": "Is committed cost an accounting expense?", "a": "No. Committed cost is a management indicator for obligations signed but not yet fulfilled; an accounting expense is recognised only when goods or services are received or quantities are certified under applicable rules." },
+      { "q": "When does a commitment become actual cost?", "a": "When materials are issued to the site, subcontract quantities are certified or a service is confirmed as completed, the matching value moves from committed to actual." },
+      { "q": "Should a framework agreement count as a commitment?", "a": "Usually not at its full estimated value. Record commitments per call-off order issued under the framework to avoid locking the budget too early." },
+      { "q": "How do I avoid double counting commitments and actual cost?", "a": "Track the open commitment – signed value minus the fulfilled part – and forecast total cost as actual plus open commitments plus work not yet contracted." }
+    ]
+  }
+}

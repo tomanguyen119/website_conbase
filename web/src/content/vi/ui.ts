@@ -28,7 +28,7 @@ export const ui = {
   industry: { context: 'Đặc thù ngành', challenges: 'Những khó khăn thường gặp', solution: 'ConBase giải quyết như thế nào', modules: 'Phân hệ phù hợp', process: 'Quy trình quản trị đề xuất', benefits: 'Lợi ích' },
   breadcrumbHome: 'Trang chủ',
   gallery: { open: 'Phóng to ảnh', close: 'Đóng', prev: 'Ảnh trước', next: 'Ảnh sau', of: 'trên', viewer: 'Xem ảnh giao diện' },
-  article: { by: 'Tác giả', published: 'Ngày xuất bản', updated: 'Cập nhật', minutes: 'phút đọc', related: 'Bài viết liên quan', modules: 'Phân hệ ConBase liên quan', categories: 'Chủ đề' },
+  article: { by: 'Tác giả', published: 'Ngày xuất bản', updated: 'Cập nhật', minutes: 'phút đọc', related: 'Bài viết liên quan', modules: 'Phân hệ ConBase liên quan', categories: 'Chủ đề', faq: 'Câu hỏi thường gặp' },
   footer: {
     tagline: 'Nền tảng quản trị doanh nghiệp xây dựng toàn diện.',
     slogan: 'Quản trị toàn diện – Kiểm soát chi phí – Tối ưu hiệu quả.',

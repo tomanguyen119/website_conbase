@@ -1,0 +1,308 @@
+{
+  "key": "excel-to-erp-migration",
+  "published": "2026-12-18",
+  "cover": "normLibrary",
+  "modules": [
+    "estimation",
+    "cost"
+  ],
+  "related": [
+    "digital-transformation-roadmap",
+    "estimating-library",
+    "erp-implementation-roadmap"
+  ],
+  "vi": {
+    "slug": "chuyen-tu-excel-sang-erp",
+    "title": "Thay thế Excel bằng ERP: chuẩn bị và chuyển dữ liệu cho nhà thầu",
+    "description": "Thay thế Excel bằng ERP không có nghĩa là bỏ Excel. Cách nhà thầu chọn dữ liệu cần chuyển, làm sạch định mức, đơn giá, mã chi phí và chuyển đổi an toàn.",
+    "category": "Chuyển đổi số",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Excel là công cụ quen thuộc nhất của ngành xây dựng: từ bảng tiên lượng, phân tích đơn giá, dự toán đến theo dõi công nợ, gần như mọi việc đều có một file Excel. Khi doanh nghiệp lớn lên, câu hỏi “có nên thay thế Excel bằng ERP?” xuất hiện vì các file bắt đầu mâu thuẫn nhau, công thức bị ghi đè và không ai chắc đâu là phiên bản cuối. Bài viết này giúp nhà thầu chuẩn bị chuyển từ Excel sang ERP một cách thực tế: chuyển cái gì, làm sạch thế nào, và giữ lại Excel ở đâu."
+      },
+      {
+        "type": "h2",
+        "text": "Khi nào Excel không còn đủ?"
+      },
+      {
+        "type": "p",
+        "text": "Excel không “sai”; nó chỉ không được thiết kế để nhiều người cùng làm việc trên một bộ dữ liệu có ràng buộc và phê duyệt. Các dấu hiệu cho thấy doanh nghiệp đã vượt quá giới hạn của Excel:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Cùng một dự toán có nhiều bản “final”, “final_2”, “final_sửa” gửi qua email.",
+          "Không biết ai đã sửa đơn giá hay định mức, sửa khi nào và vì sao.",
+          "Số liệu chi phí trong file của chỉ huy trưởng, phòng mua hàng và kế toán không khớp nhau.",
+          "Tổng hợp báo cáo toàn công ty mất nhiều ngày vì phải gom file từ từng công trình.",
+          "Dữ liệu nhạy cảm như giá vốn, lãi kế hoạch được gửi đi mà không kiểm soát được người xem."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Thay thế Excel không có nghĩa là bỏ Excel"
+      },
+      {
+        "type": "p",
+        "text": "Mục tiêu đúng là chuyển “nguồn sự thật” từ file rời rạc sang một hệ thống có cấu trúc, còn Excel vẫn là công cụ nhập liệu, phân tích và trình bày. Trong thực tế, một ERP tốt cho ngành xây dựng nên:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Cho phép sao chép, dán qua lại với Excel để người lập dự toán không phải thay đổi thói quen làm việc.",
+          "Có mẫu nhập liệu từ Excel kèm bước xem trước và báo lỗi theo dòng trước khi ghi vào hệ thống.",
+          "Xuất báo cáo ra Excel để phân tích thêm hoặc gửi đối tác.",
+          "Không thực thi macro hay công thức lạ từ file nhập vào, để tránh rủi ro bảo mật và sai lệch."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Bước 1 – Kiểm kê và phân loại file Excel hiện có"
+      },
+      {
+        "type": "p",
+        "text": "Trước khi chuyển bất kỳ dữ liệu nào, hãy lập danh sách các file Excel đang được dùng và phân loại theo ba nhóm:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Dữ liệu gốc dùng lâu dài: định mức nội bộ, bảng giá vật liệu – nhân công – máy, danh mục vật tư, danh sách đối tác, mã chi phí, mẫu WBS.",
+          "Dữ liệu dự án đang thực hiện: dự toán, ngân sách, hợp đồng, khối lượng đã nghiệm thu, công nợ còn lại.",
+          "Dữ liệu lịch sử của dự án đã kết thúc: thường chỉ cần lưu trữ để tra cứu, không nhất thiết chuyển vào hệ thống mới."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Nguyên tắc chung: chuyển đầy đủ nhóm 1 sau khi làm sạch, chuyển số dư và trạng thái hiện tại của nhóm 2, còn nhóm 3 lưu trữ dạng file có tổ chức. Cố gắng đưa toàn bộ lịch sử vào ERP thường làm dự án triển khai kéo dài mà giá trị mang lại không tương xứng."
+      },
+      {
+        "type": "h2",
+        "text": "Bước 2 – Làm sạch dữ liệu gốc"
+      },
+      {
+        "type": "p",
+        "text": "Đây là bước quyết định. Dữ liệu bẩn chuyển vào ERP vẫn là dữ liệu bẩn, chỉ khó sửa hơn. Những việc cần làm:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Thống nhất đơn vị tính và quy đổi: tấn hay kg, m3 hay lít, “bao” xi măng bao nhiêu kg.",
+          "Gộp các bản ghi trùng: cùng một loại thép nhưng ba cách viết tên, cùng một nhà cung cấp nhưng hai mã số thuế viết khác nhau.",
+          "Gắn nguồn và thời điểm hiệu lực cho từng bảng giá, định mức: công bố của địa phương, khảo sát thị trường, báo giá nhà cung cấp hay định mức nội bộ.",
+          "Rà soát công thức trong file phân tích đơn giá: hệ số, hao hụt, chi phí chung đang được tính ở đâu.",
+          "Thiết kế lại mã chi phí nếu mỗi công trình đang dùng một cách mã hóa riêng."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Ví dụ giả định: một doanh nghiệp có khoảng 3.000 dòng vật tư trong các file mua hàng. Sau khi chuẩn hóa tên và đơn vị, số mã thực sự khác nhau có thể chỉ còn khoảng một nửa. Việc gộp này giúp so sánh giá mua giữa các công trình và nhà cung cấp có ý nghĩa hơn."
+      },
+      {
+        "type": "h3",
+        "text": "Về định mức và đơn giá Nhà nước"
+      },
+      {
+        "type": "p",
+        "text": "Định mức, đơn giá do cơ quan nhà nước công bố cần được lấy từ nguồn chính thức, nhập và kiểm tra bởi người có thẩm quyền trong doanh nghiệp, kèm văn bản pháp lý làm căn cứ và thời điểm hiệu lực. Không nên dùng lại các file được sao chép qua nhiều đời mà không rõ nguồn gốc."
+      },
+      {
+        "type": "h2",
+        "text": "Bước 3 – Chuyển đổi theo giai đoạn và chạy song song có kiểm soát"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Nhập dữ liệu gốc đã làm sạch, kiểm tra bằng bước xem trước và danh sách lỗi theo dòng.",
+          "Chọn một dự án thí điểm: lập dự toán, ngân sách và theo dõi chi phí trực tiếp trên hệ thống.",
+          "Chạy song song trong thời gian ngắn, đối chiếu kết quả giữa hệ thống và file cũ ở vài mốc then chốt.",
+          "Khi kết quả khớp, công bố ngày “khóa Excel”: từ đó, số liệu chính thức chỉ lấy từ hệ thống.",
+          "Mở rộng dần sang các dự án mới; dự án sắp kết thúc có thể giữ nguyên cách làm cũ đến khi quyết toán."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "Chuyển từ Excel sang ERP là chuyển nguồn sự thật, không phải chuyển thói quen gõ phím."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ chuyển từ Excel như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trong ConBase Construction ERP, bảng dự toán/BOQ là lưới dạng bảng tính, hỗ trợ sao chép – dán với Excel, hoàn tác và tự động lưu, kèm chức năng nhập BOQ có bước xem trước và kiểm tra theo quy tắc (đơn vị, thiếu khối lượng hoặc đơn giá, dòng trùng). Thư viện định mức nhận file Excel/CSV theo mẫu, có xem trước và báo lỗi theo dòng; thư viện giá cũng có chức năng nhập và có thể tạo từ lịch sử mua hàng. WBS và ngân sách dự án có nhập/xuất Excel, các báo cáo dự toán và báo cáo quản trị xuất được ra Excel; khi dùng mẫu Excel để dựng báo cáo, hệ thống không thực thi macro hay công thức trong file."
+      },
+      {
+        "type": "p",
+        "text": "Cần lưu ý: hệ thống không cài sẵn dữ liệu định mức, đơn giá Nhà nước – doanh nghiệp tự nhập từ nguồn công bố chính thức; danh mục vật tư hiện chưa có chức năng nhập từ Excel và được tạo, chuẩn hóa trực tiếp trên hệ thống (có cảnh báo trùng). Đội ngũ ConBase có thể tư vấn cách chuẩn bị dữ liệu nếu doanh nghiệp đăng ký buổi demo."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Chuyển từ Excel sang ERP có phải bỏ hẳn Excel không?",
+        "a": "Không. Excel vẫn hữu ích để nhập liệu, phân tích và trình bày; điều thay đổi là số liệu chính thức được lưu và phê duyệt trong ERP thay vì trong các file rời rạc."
+      },
+      {
+        "q": "Dữ liệu nào nên chuyển vào ERP trước?",
+        "a": "Dữ liệu gốc dùng lâu dài như định mức, bảng giá, mã chi phí, danh sách đối tác và vật tư, sau đó là số dư và trạng thái hiện tại của các dự án đang thi công. Dữ liệu dự án đã kết thúc thường chỉ cần lưu trữ."
+      },
+      {
+        "q": "Có nên chạy song song Excel và ERP không?",
+        "a": "Có, nhưng trong thời gian ngắn và có mốc đối chiếu rõ ràng. Sau khi kết quả khớp, nên công bố ngày dừng dùng Excel làm số liệu chính thức."
+      },
+      {
+        "q": "Làm sạch dữ liệu Excel trước khi chuyển gồm những việc gì?",
+        "a": "Thống nhất đơn vị tính, gộp bản ghi trùng, gắn nguồn và thời điểm hiệu lực cho giá và định mức, rà soát công thức và thiết kế lại mã chi phí nếu cần."
+      }
+    ]
+  },
+  "en": {
+    "slug": "moving-from-excel-to-erp",
+    "title": "Replacing Excel With ERP: Preparing and Migrating Contractor Data",
+    "description": "Replacing Excel with ERP does not mean dropping Excel. How contractors choose what to migrate, clean norms, rates and cost codes, and switch over in stages.",
+    "category": "Digital transformation",
+    "author": "ConBase team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "Excel is the most familiar tool in construction: quantity takeoffs, unit price analysis, estimates, even payables tracking – almost everything lives in a spreadsheet. As a company grows, the question of replacing Excel with ERP comes up because files start to contradict each other, formulas get overwritten and nobody is sure which version is final. This article helps contractors prepare a realistic move from Excel to ERP: what to migrate, how to clean it, and where Excel still belongs."
+      },
+      {
+        "type": "h2",
+        "text": "When is Excel no longer enough?"
+      },
+      {
+        "type": "p",
+        "text": "Excel is not “wrong”; it simply was not designed for many people working on one dataset with rules and approvals. Signs that you have outgrown it:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "The same estimate exists as “final”, “final_2” and “final_revised”, sent around by email.",
+          "Nobody knows who changed a unit rate or norm, when, or why.",
+          "Cost figures in the site manager’s file, procurement’s file and accounting’s file do not match.",
+          "Company-wide reporting takes days because files must be collected from every project.",
+          "Sensitive data such as cost prices and planned margins is sent around with no control over who sees it."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Replacing Excel does not mean abandoning Excel"
+      },
+      {
+        "type": "p",
+        "text": "The right goal is to move the “source of truth” from scattered files into a structured system, while Excel remains a tool for input, analysis and presentation. In practice, a good construction ERP should:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Allow copy and paste to and from Excel so estimators keep their working habits.",
+          "Provide Excel import templates with a preview step and row-level errors before anything is saved.",
+          "Export reports to Excel for further analysis or sharing with partners.",
+          "Never execute macros or unknown formulas from imported files, to avoid security and accuracy risks."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Step 1 – Inventory and classify your spreadsheets"
+      },
+      {
+        "type": "p",
+        "text": "Before migrating anything, list the spreadsheets in use and classify them into three groups:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Long-lived master data: internal norms, material, labour and equipment price books, material lists, partner lists, cost codes, WBS templates.",
+          "Live project data: estimates, budgets, contracts, accepted quantities, outstanding balances.",
+          "History of completed projects: usually only needs archiving for reference, not migration."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "As a rule, migrate group 1 fully after cleaning, migrate balances and current status for group 2, and archive group 3 as organised files. Trying to load the entire history into the ERP tends to stretch the rollout without proportional value."
+      },
+      {
+        "type": "h2",
+        "text": "Step 2 – Clean the master data"
+      },
+      {
+        "type": "p",
+        "text": "This step decides the outcome. Dirty data in an ERP is still dirty data – just harder to fix. What to do:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Standardise units and conversions: tonnes or kilograms, cubic metres or litres, how many kilograms in a “bag” of cement.",
+          "Merge duplicates: one rebar grade written three ways, one supplier with two differently written tax codes.",
+          "Tag each price book and norm with its source and validity period: local government publication, market survey, supplier quotation or internal norm.",
+          "Review formulas in unit price analysis files: where coefficients, wastage and overheads are applied.",
+          "Redesign cost codes if each project currently uses its own coding."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Hypothetical example: a company has around 3,000 material lines across its purchasing files. After standardising names and units, the number of genuinely distinct items might be roughly half that. Merging them makes price comparisons across projects and suppliers meaningful."
+      },
+      {
+        "type": "h3",
+        "text": "About government-published norms and rates"
+      },
+      {
+        "type": "p",
+        "text": "Norms and rates published by government bodies should be taken from official sources, entered and checked by an authorised person in the company, and recorded with the legal basis and validity dates. Avoid reusing files copied through many hands with no clear origin."
+      },
+      {
+        "type": "h2",
+        "text": "Step 3 – Migrate in stages and run in parallel, under control"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Import the cleaned master data, checking it with the preview and row-level error list.",
+          "Choose a pilot project: build the estimate, budget and cost tracking directly in the system.",
+          "Run in parallel for a short period, reconciling system results with the old files at a few key milestones.",
+          "Once results match, announce an “Excel lock” date: from then on, official figures come only from the system.",
+          "Extend to new projects; projects close to completion can stay on the old method until final account."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "Moving from Excel to ERP means moving the source of truth – not changing how people type."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports the move from Excel"
+      },
+      {
+        "type": "p",
+        "text": "In ConBase Construction ERP, the estimate/BOQ sheet is a spreadsheet-style grid with copy and paste to and from Excel, undo and autosave, plus BOQ import with a preview and rule-based checks (units, missing quantities or prices, duplicate lines). The norm library accepts Excel/CSV files from templates, with preview and row-level errors; the price library also supports import and can be built from purchase history. WBS and project budgets support Excel import and export, estimate and management reports can be exported to Excel, and when an Excel template is used to build a report, the system does not execute macros or formulas in the file."
+      },
+      {
+        "type": "p",
+        "text": "Note that the system does not ship with preloaded government norm or rate data – companies import it from official published sources themselves; the material catalogue currently has no Excel import and is created and standardised directly in the system (with duplicate warnings). The ConBase team can advise on data preparation if you request a demo."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Does moving to ERP mean giving up Excel entirely?",
+        "a": "No. Excel remains useful for input, analysis and presentation; what changes is that official figures are stored and approved in the ERP instead of in scattered files."
+      },
+      {
+        "q": "What data should be migrated to the ERP first?",
+        "a": "Long-lived master data such as norms, price books, cost codes, partners and materials, followed by balances and current status of live projects. Data from completed projects usually only needs archiving."
+      },
+      {
+        "q": "Should we run Excel and the ERP in parallel?",
+        "a": "Yes, but briefly and with clear reconciliation milestones. Once results match, announce the date after which Excel is no longer the official source."
+      },
+      {
+        "q": "What does cleaning Excel data before migration involve?",
+        "a": "Standardising units, merging duplicates, tagging prices and norms with source and validity dates, reviewing formulas and redesigning cost codes where needed."
+      }
+    ]
+  }
+}

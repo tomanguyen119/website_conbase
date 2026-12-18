@@ -1,0 +1,109 @@
+{
+  "key": "four-eyes-approval",
+  "published": "2026-12-18",
+  "cover": "contractDetail",
+  "modules": ["contracts", "finance", "project"],
+  "related": ["project-based-access", "weekly-payment-plan", "estimate-version-comparison"],
+  "vi": {
+    "slug": "quy-trinh-phe-duyet-bon-mat",
+    "title": "Quy trình phê duyệt doanh nghiệp xây dựng: nguyên tắc bốn mắt",
+    "description": "Thiết kế quy trình phê duyệt doanh nghiệp xây dựng theo nguyên tắc bốn mắt và phân tách nhiệm vụ cho dự toán, tiến độ, hợp đồng và lệnh chi.",
+    "category": "Quản trị doanh nghiệp xây dựng",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 5,
+    "body": [
+      { "type": "p", "text": "Trong doanh nghiệp xây dựng, một con số sai trên dự toán, một khối lượng nghiệm thu khống hay một lệnh chi nhầm tài khoản có thể gây thiệt hại hàng trăm triệu đồng. Quy trình phê duyệt doanh nghiệp xây dựng vì vậy không chỉ là thủ tục ký tên, mà là lớp kiểm soát quan trọng nhất trước khi tiền và cam kết rời khỏi công ty. Nền tảng của lớp kiểm soát đó là nguyên tắc bốn mắt và phân tách nhiệm vụ." },
+      { "type": "h2", "text": "Nguyên tắc bốn mắt và phân tách nhiệm vụ là gì" },
+      { "type": "p", "text": "Nguyên tắc bốn mắt (four-eyes principle) yêu cầu mọi nghiệp vụ trọng yếu phải được ít nhất hai người độc lập xem xét: một người lập và một người khác kiểm tra hoặc phê duyệt. Phân tách nhiệm vụ (segregation of duties) đi xa hơn: các khâu lập, duyệt, thực hiện và ghi nhận của cùng một giao dịch không nên do một người nắm hết." },
+      { "type": "p", "text": "Mục đích không phải nghi ngờ nhân viên, mà là giảm sai sót vô ý – thứ phổ biến hơn gian lận rất nhiều – và tạo dấu vết rõ ràng khi cần giải trình với ban giám đốc, kiểm toán hay chủ đầu tư." },
+      { "type": "h2", "text": "Những điểm phê duyệt trọng yếu trong doanh nghiệp xây dựng" },
+      { "type": "ul", "items": [
+        "Dự toán và giá dự thầu: người lập dự toán không tự duyệt; giá chào thầu thấp hơn giá sàn nội bộ cần phê duyệt ngoại lệ.",
+        "Ngân sách công trình: ngân sách gốc và mỗi lần điều chỉnh đều cần lý do và người duyệt khác người đề xuất.",
+        "Hợp đồng, đơn hàng, phụ lục phát sinh: phân cấp theo giá trị và theo việc có vượt ngân sách hạng mục hay không.",
+        "Báo cáo tiến độ và nghiệm thu khối lượng: người báo cáo ngoài công trường và người xác nhận là hai người khác nhau.",
+        "Đề nghị thanh toán và lệnh chi: người đề nghị, người duyệt chi và người xác nhận đã chuyển tiền tách biệt.",
+        "Thay đổi dữ liệu gốc nhạy cảm: tài khoản ngân hàng của nhà cung cấp, đơn giá giao khoán, định mức nội bộ."
+      ] },
+      { "type": "h2", "text": "Thiết kế ma trận phê duyệt theo giá trị và rủi ro" },
+      { "type": "p", "text": "Không phải chứng từ nào cũng cần giám đốc ký. Một ma trận phê duyệt tốt phân cấp theo loại chứng từ, giá trị và mức rủi ro để người có thẩm quyền tập trung vào những gì thực sự quan trọng." },
+      { "type": "p", "text": "Ví dụ giả định cho đơn hàng vật tư: dưới 50 triệu đồng và trong ngân sách – chỉ huy trưởng duyệt; từ 50 đến 500 triệu đồng – thêm giám đốc dự án; trên 500 triệu đồng hoặc vượt ngân sách hạng mục – thêm giám đốc điều hành. Ngưỡng cụ thể tùy quy mô và khẩu vị rủi ro của từng doanh nghiệp, cần rà soát định kỳ." },
+      { "type": "h3", "text": "Ủy quyền và thời hạn xử lý" },
+      { "type": "p", "text": "Công trường không thể dừng vì người duyệt đi công tác. Quy trình cần cho phép ủy quyền có thời hạn và ghi rõ ai duyệt thay ai. Mỗi bước nên có thời hạn xử lý; quá hạn thì nhắc và báo lên cấp trên, nhưng không tự động duyệt – im lặng không phải là đồng ý." },
+      { "type": "h3", "text": "Duyệt cái gì: nội dung phải được “đóng băng”" },
+      { "type": "p", "text": "Chữ ký chỉ có giá trị khi gắn với đúng nội dung đã xem. Nếu dự toán, hợp đồng hay hồ sơ thanh toán còn sửa được sau khi duyệt, người duyệt thực chất đang ký vào một tài liệu có thể thay đổi. Vì vậy, nội dung đã duyệt cần được khóa; mọi chỉnh sửa sau đó phải tạo phiên bản mới, đi lại quy trình duyệt, và cho phép so sánh với phiên bản trước để người duyệt thấy chính xác cái gì đã thay đổi. Tương tự, khối lượng báo cáo từ công trường chỉ nên được tính vào tiến độ và nghiệm thu khi đã có người thứ hai xác nhận, đối chiếu với nhật ký công trường và hình ảnh hiện trường." },
+      { "type": "h2", "text": "Lệnh chi: nơi nguyên tắc bốn mắt quan trọng nhất" },
+      { "type": "p", "text": "Dòng tiền ra là điểm rủi ro cao nhất. Một quy trình chi tiền an toàn thường có bốn khâu: bộ phận nghiệp vụ lập đề nghị thanh toán kèm hồ sơ (hợp đồng, biên bản nghiệm thu, hóa đơn); kế toán kiểm tra tính đầy đủ, đối chiếu công nợ; người có thẩm quyền duyệt lệnh chi trong kế hoạch chi tuần; thủ quỹ hoặc kế toán ngân hàng thực hiện chuyển tiền, và một người khác xác nhận đã chi dựa trên số tham chiếu giao dịch ngân hàng." },
+      { "type": "p", "text": "Đặc biệt cần cảnh giác với thay đổi số tài khoản nhận tiền của nhà cung cấp, thầu phụ: mọi thay đổi nên được xác minh qua kênh độc lập và do người khác người nhập kiểm tra." },
+      { "type": "h2", "text": "Những lỗ hổng thường gặp" },
+      { "type": "ol", "items": [
+        "Một người vừa tạo nhà cung cấp, vừa lập đơn hàng, vừa duyệt thanh toán.",
+        "Chia nhỏ đơn hàng để lọt dưới ngưỡng phê duyệt cấp cao.",
+        "Sửa nội dung dự toán hoặc hợp đồng sau khi đã duyệt mà không tạo phiên bản mới.",
+        "Duyệt trên giấy hoặc qua tin nhắn, không lưu được ai duyệt, lúc nào, duyệt nội dung gì.",
+        "Phân quyền quá rộng: nhân viên thấy và sửa được dữ liệu của mọi công trình."
+      ] },
+      { "type": "quote", "text": "Một quy trình phê duyệt tốt không làm chậm công trường; nó chỉ làm chậm những sai sót." },
+      { "type": "h2", "text": "ConBase hỗ trợ việc này như thế nào" },
+      { "type": "p", "text": "ConBase Construction ERP có bộ thiết kế quy trình duyệt cấu hình được nhiều bước, ngưỡng giá trị, ủy quyền, và nhắc – báo lên cấp trên khi quá hạn (chỉ thông báo, không tự duyệt). Nhiều điểm bốn mắt được cài sẵn trong nghiệp vụ: người trình dự toán không thể tự duyệt và nội dung dự toán đã duyệt được lưu dấu vân tay số để phát hiện thay đổi; báo cáo tiến độ phải được người khác xác nhận; giá sàn dự thầu nội bộ cần phê duyệt bốn mắt và chặn giá chào thấp hơn sàn nếu không có ngoại lệ được duyệt; lệnh chi chỉ được đánh dấu đã chi khi một người dùng khác xác nhận kèm số tham chiếu ngân hàng." },
+      { "type": "p", "text": "Phân quyền được kiểm tra phía máy chủ theo vai trò và phạm vi dự án, kèm nhật ký thay đổi; quy tắc vượt ngân sách có thể đặt ở mức cảnh báo hoặc chặn (mặc định tắt). Các đề xuất do trợ lý AI tạo, như phiếu đề nghị mua hay kế hoạch chi tuần dạng nháp, luôn cần người xác nhận. Lưu ý phê duyệt trên cổng chủ đầu tư dùng xác thực lại bằng mật khẩu, chưa phải chữ ký số. Bạn có thể đăng ký demo để xem các luồng duyệt này trên dữ liệu mẫu." }
+    ],
+    "faq": [
+      { "q": "Nguyên tắc bốn mắt trong phê duyệt là gì?", "a": "Là yêu cầu mọi nghiệp vụ trọng yếu được ít nhất hai người độc lập xem xét: một người lập và một người khác kiểm tra hoặc phê duyệt, để giảm sai sót và gian lận." },
+      { "q": "Doanh nghiệp xây dựng nhỏ có cần áp dụng phân tách nhiệm vụ không?", "a": "Có, ở mức phù hợp. Khi nhân sự ít, ít nhất nên tách người duyệt chi khỏi người thực hiện chuyển tiền và người xác nhận khối lượng khỏi người báo cáo." },
+      { "q": "Làm sao tránh việc chia nhỏ đơn hàng để né ngưỡng phê duyệt?", "a": "Theo dõi tổng giá trị theo nhà cung cấp, hạng mục và khoảng thời gian, đồng thời kiểm soát theo ngân sách hạng mục thay vì chỉ theo giá trị từng đơn hàng." },
+      { "q": "Quá hạn phê duyệt có nên tự động duyệt không?", "a": "Không nên. Quá hạn nên nhắc và báo lên cấp trên hoặc chuyển cho người được ủy quyền, nhưng quyết định vẫn phải do người có thẩm quyền đưa ra." }
+    ]
+  },
+  "en": {
+    "slug": "four-eyes-approval-construction",
+    "title": "Construction approval workflows: the four-eyes principle in practice",
+    "description": "Design construction approval workflows on the four-eyes principle and segregation of duties for estimates, progress, contracts and payment orders.",
+    "category": "Construction business management",
+    "author": "ConBase team",
+    "readingMinutes": 4,
+    "body": [
+      { "type": "p", "text": "In a construction company, a wrong figure in an estimate, an inflated certified quantity or a payment to the wrong account can cost hundreds of millions of dong. Approval workflows in a construction company are therefore not just signature formalities but the most important control layer before money and commitments leave the business. That layer rests on the four-eyes principle and segregation of duties." },
+      { "type": "h2", "text": "What the four-eyes principle and segregation of duties mean" },
+      { "type": "p", "text": "The four-eyes principle requires every material transaction to be reviewed by at least two independent people: one prepares, another checks or approves. Segregation of duties goes further: preparing, approving, executing and recording the same transaction should not all sit with one person." },
+      { "type": "p", "text": "The point is not to distrust staff but to reduce honest mistakes – far more common than fraud – and to leave a clear trail when you need to explain decisions to management, auditors or the client." },
+      { "type": "h2", "text": "Key approval points in a construction company" },
+      { "type": "ul", "items": [
+        "Estimates and bid prices: the estimator does not approve their own estimate; a bid below the internal floor needs an approved exception.",
+        "Project budgets: the original budget and every revision need a reason and an approver other than the proposer.",
+        "Contracts, purchase orders, variation appendices: tiered by value and by whether they exceed the work-item budget.",
+        "Progress reports and quantity acceptance: the person reporting from site and the person verifying are different.",
+        "Payment requests and payment orders: requester, approver and the person confirming the transfer are separate.",
+        "Changes to sensitive master data: supplier bank accounts, subcontract rates, internal norms."
+      ] },
+      { "type": "h2", "text": "Designing an approval matrix by value and risk" },
+      { "type": "p", "text": "Not every document needs the director’s signature. A good approval matrix tiers approvals by document type, value and risk so that authority holders focus on what really matters." },
+      { "type": "p", "text": "Hypothetical example for material orders: under VND 50 million and within budget – site manager approves; VND 50–500 million – add the project director; above VND 500 million or over the work-item budget – add the managing director. Thresholds depend on each company’s size and risk appetite and should be reviewed periodically." },
+      { "type": "h3", "text": "Delegation and response times" },
+      { "type": "p", "text": "A site cannot stop because an approver is travelling. The workflow should allow time-limited delegation and record who approved on whose behalf. Each step should have a response time; when overdue, remind and escalate – but never auto-approve. Silence is not consent." },
+      { "type": "h3", "text": "What is approved must be frozen" },
+      { "type": "p", "text": "A signature is only meaningful when tied to the exact content reviewed. If an estimate, contract or payment claim can still be edited after approval, the approver has effectively signed a moving document. Approved content should therefore be locked; any later change creates a new version, goes back through approval, and can be compared with the previous version so the approver sees exactly what changed. Likewise, quantities reported from site should only count toward progress and acceptance once a second person has verified them against the site diary and site photos." },
+      { "type": "h2", "text": "Payment orders: where four eyes matter most" },
+      { "type": "p", "text": "Cash going out is the highest-risk point. A safe payment process usually has four steps: the business team prepares a payment request with supporting documents (contract, acceptance minutes, invoice); accounting checks completeness and reconciles the balance; an authorised person approves the payment within the weekly payment plan; the cashier or treasury executes the transfer, and someone else confirms payment using the bank transaction reference." },
+      { "type": "p", "text": "Be especially wary of changes to a supplier’s or subcontractor’s receiving bank account: verify every change through an independent channel and have it checked by someone other than the person who entered it." },
+      { "type": "h2", "text": "Common gaps" },
+      { "type": "ol", "items": [
+        "One person creates the supplier, raises the order and approves the payment.",
+        "Orders split to stay under a senior approval threshold.",
+        "Estimates or contracts edited after approval without a new version.",
+        "Approvals on paper or by chat message, with no record of who approved what and when.",
+        "Over-broad permissions: staff can see and edit data for every project."
+      ] },
+      { "type": "quote", "text": "A good approval process does not slow down the site; it only slows down mistakes." },
+      { "type": "h2", "text": "How ConBase supports this" },
+      { "type": "p", "text": "ConBase Construction ERP has a workflow designer supporting multiple steps, value thresholds, delegation, and reminders with escalation when overdue (notification only, never auto-approval). Several four-eyes checks are built into the processes: an estimate submitter cannot approve it and approved estimate content is fingerprinted to detect changes; progress entries must be verified by someone else; the internal bid floor needs four-eyes approval and blocks bids below it unless an exception is approved; a payment order is only marked paid when a different user confirms it with a bank reference." },
+      { "type": "p", "text": "Permissions are enforced on the server by role and project scope, with an audit log; over-budget rules can be set to warn or block (off by default). Proposals drafted by the AI assistant, such as purchase requests or weekly payment plans, always require human confirmation. Note that approvals in the client portal use password re-authentication, not a digital signature. You can request a demo to see these approval flows on sample data." }
+    ],
+    "faq": [
+      { "q": "What is the four-eyes principle in approvals?", "a": "It requires every material transaction to be reviewed by at least two independent people – one prepares, another checks or approves – to reduce errors and fraud." },
+      { "q": "Does a small contractor need segregation of duties?", "a": "Yes, at a proportionate level. With few staff, at least separate the payment approver from the person executing transfers, and the quantity verifier from the person reporting." },
+      { "q": "How do you stop orders being split to avoid approval thresholds?", "a": "Monitor totals by supplier, work item and period, and control against the work-item budget rather than only the value of each order." },
+      { "q": "Should overdue approvals be approved automatically?", "a": "No. Overdue items should trigger reminders and escalation or go to a delegate, but the decision must still be made by someone with authority." }
+    ]
+  }
+}

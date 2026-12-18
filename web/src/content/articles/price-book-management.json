@@ -1,0 +1,307 @@
+{
+  "key": "price-book-management",
+  "published": "2026-12-18",
+  "cover": "priceLibrary",
+  "modules": ["estimation", "procurement"],
+  "related": ["unit-price-analysis", "estimating-library", "purchase-request-to-po"],
+  "vi": {
+    "slug": "quan-ly-bo-don-gia-vat-lieu",
+    "title": "Bảng giá vật liệu xây dựng: quản lý theo nguồn, khu vực và thời điểm",
+    "description": "Cách quản lý bảng giá vật liệu xây dựng, nhân công, máy thi công theo nguồn giá, tỉnh/khu vực và kỳ hiệu lực để dự toán nhất quán và bám sát giá mua thực tế.",
+    "category": "Dự toán xây dựng",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "Bảng giá vật liệu xây dựng là đầu vào lớn nhất của mọi dự toán: trong nhiều công trình, chi phí vật liệu chiếm phần lớn chi phí trực tiếp. Thế nhưng ở không ít doanh nghiệp, bảng giá vẫn nằm rải rác trong file Excel của từng người, mỗi dự toán dùng một nguồn khác nhau, và không ai trả lời được đơn giá thép trong hồ sơ dự thầu tháng trước được lấy từ đâu."
+      },
+      {
+        "type": "p",
+        "text": "Quản lý bộ đơn giá – vật liệu, nhân công, máy thi công – như một thư viện có nguồn, có khu vực và có kỳ hiệu lực là nền tảng để dự toán nhất quán, giải thích được, và để so sánh với giá mua thực tế sau này. Bài viết trình bày cách tổ chức thư viện giá đó."
+      },
+      {
+        "type": "h2",
+        "text": "Một đơn giá cần trả lời bốn câu hỏi"
+      },
+      {
+        "type": "p",
+        "text": "Một con số đơn giá đứng một mình gần như vô nghĩa. Để dùng được trong dự toán và kiểm tra lại sau này, mỗi đơn giá cần đi kèm bốn thông tin:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Nguồn: giá công bố của cơ quan nhà nước, khảo sát thị trường, báo giá nhà cung cấp, giá kế hoạch của doanh nghiệp, hay giá nội bộ riêng của dự án.",
+          "Khu vực: tỉnh, thành phố hoặc vùng áp dụng – cùng một loại cát, đá có thể chênh đáng kể giữa hai địa phương do chi phí vận chuyển.",
+          "Thời điểm: kỳ công bố hoặc khoảng thời gian hiệu lực, ví dụ tháng hoặc quý.",
+          "Điều kiện giá: đã gồm hay chưa gồm thuế, giá tại kho nhà cung cấp hay giao đến chân công trình."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Khi đủ bốn thông tin này, người kiểm tra dự toán có thể truy ngược bất kỳ đơn giá nào về căn cứ của nó, và người lập dự toán biết rõ mình đang dùng giá nào."
+      },
+      {
+        "type": "h2",
+        "text": "Các nguồn giá và thứ tự ưu tiên"
+      },
+      {
+        "type": "p",
+        "text": "Doanh nghiệp xây dựng thường dùng song song nhiều nguồn giá. Mỗi nguồn phục vụ một mục đích khác nhau."
+      },
+      {
+        "type": "h3",
+        "text": "Giá công bố của địa phương"
+      },
+      {
+        "type": "p",
+        "text": "Các địa phương định kỳ công bố giá vật liệu xây dựng, đơn giá nhân công và giá ca máy để làm cơ sở tham khảo xác định chi phí. Đây là nguồn quan trọng cho dự toán thiết kế và các hồ sơ cần căn cứ chính thức. Doanh nghiệp cần nhập đúng bản công bố, ghi kỳ hiệu lực và kiểm tra theo quy định hiện hành về việc áp dụng – không nên tự suy diễn hay chỉnh sửa số liệu công bố."
+      },
+      {
+        "type": "h3",
+        "text": "Khảo sát thị trường và báo giá nhà cung cấp"
+      },
+      {
+        "type": "p",
+        "text": "Với vật liệu không có trong công bố hoặc giá công bố đã lệch xa thị trường, doanh nghiệp dùng khảo sát và báo giá. Mỗi báo giá nên lưu tên nhà cung cấp, ngày báo giá và thời hạn hiệu lực."
+      },
+      {
+        "type": "h3",
+        "text": "Giá kế hoạch doanh nghiệp và giá nội bộ dự án"
+      },
+      {
+        "type": "p",
+        "text": "Giá kế hoạch phản ánh mức giá doanh nghiệp kỳ vọng mua được nhờ hợp đồng nguyên tắc hoặc khối lượng lớn; giá nội bộ dự án dùng cho dự toán thi công và ngân sách. Đây là nguồn quan trọng khi lập giá vốn cho chiến lược dự thầu."
+      },
+      {
+        "type": "p",
+        "text": "Vì có nhiều nguồn, mỗi loại dự toán cần một thứ tự ưu tiên rõ ràng. Ví dụ, dự toán dự thầu có thể ưu tiên giá công bố của tỉnh nơi có công trình, nếu không có thì dùng báo giá nhà cung cấp còn hiệu lực; còn dự toán thi công nội bộ ưu tiên giá nội bộ dự án, rồi đến giá kế hoạch doanh nghiệp. Thứ tự ưu tiên nên được thiết lập một lần và áp dụng nhất quán, thay vì để từng người tự chọn."
+      },
+      {
+        "type": "h2",
+        "text": "Cập nhật giá theo kỳ mà không phá vỡ dự toán cũ"
+      },
+      {
+        "type": "p",
+        "text": "Sai lầm thường gặp là ghi đè giá mới lên bảng giá cũ. Khi đó, mọi dự toán đã lập trước đây hoặc bị thay đổi theo, hoặc mất căn cứ. Cách làm đúng là mỗi kỳ giá là một bộ giá riêng có ngày hiệu lực; dự toán ghi nhận bộ giá nào đã được dùng. Khi cần cập nhật một dự toán sang kỳ giá mới, người dùng chủ động thực hiện thao tác tính lại giá trên một phiên bản mới, và so sánh với phiên bản cũ để thấy tác động."
+      },
+      {
+        "type": "h3",
+        "text": "Ví dụ giả định"
+      },
+      {
+        "type": "p",
+        "text": "Một dự toán nhà ở lập vào quý I dùng bộ giá quý I, trong đó thép thanh vằn khoảng 15.500 đồng/kg. Đến quý III, bộ giá mới ghi nhận 16.800 đồng/kg. Thay vì sửa thẳng, đội dự toán tạo phiên bản mới, áp dụng bộ giá quý III và so sánh: chi phí vật liệu phần kết cấu tăng khoảng 8%, các hạng mục khác gần như không đổi. Con số này là căn cứ để trao đổi với chủ đầu tư theo điều khoản điều chỉnh giá của hợp đồng, nếu có."
+      },
+      {
+        "type": "h2",
+        "text": "Kết nối bảng giá dự toán với giá mua thực tế"
+      },
+      {
+        "type": "p",
+        "text": "Bảng giá dự toán sẽ ngày càng chính xác nếu được đối chiếu thường xuyên với giá mua thực tế từ đơn hàng và hóa đơn. Dữ liệu mua hàng đã qua kiểm soát là nguồn giá đáng tin cậy nhất cho giá kế hoạch doanh nghiệp. Ngược lại, khi giá mua vượt đáng kể so với đơn giá dự toán của cùng vật tư, bộ phận mua hàng và chỉ huy trưởng cần được cảnh báo sớm để xem xét."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Dùng chung một danh mục vật tư có mã cho cả dự toán và mua hàng, tránh mỗi bên đặt tên một kiểu.",
+          "Thống nhất đơn vị tính và hệ số quy đổi (tấn – kg, m³ – tấn, bao – tấn).",
+          "Định kỳ tổng hợp giá mua bình quân theo vật tư và khu vực để cập nhật giá kế hoạch.",
+          "Đánh dấu rõ giá nào là giá đã mua thực tế, giá nào là báo giá chưa thực hiện."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "Bảng giá tốt không phải bảng giá có nhiều dòng nhất, mà là bảng giá mà mỗi con số đều truy được nguồn và thời điểm."
+      },
+      {
+        "type": "h2",
+        "text": "Phân quyền và kiểm soát thay đổi"
+      },
+      {
+        "type": "p",
+        "text": "Thư viện giá là dữ liệu dùng chung nên cần phân quyền: người nhập, người kiểm tra và người công bố bộ giá cho toàn công ty có thể là những người khác nhau. Mọi chỉnh sửa đơn giá trong dự toán so với thư viện nên yêu cầu ghi lý do, để khi rà soát, người kiểm tra biết vì sao một dòng không dùng giá chuẩn."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ quản lý bảng giá như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Thư viện giá trong phân hệ Dự toán của ConBase Construction ERP quản lý đơn giá vật liệu, nhân công và máy theo nguồn (giá nhà nước công bố, khảo sát thị trường, báo giá nhà cung cấp, giá kế hoạch doanh nghiệp, giá nội bộ dự án), theo tỉnh/vùng và kỳ hiệu lực. Người dùng có thể nhập từ Excel, cập nhật hàng loạt, so sánh giữa các bộ giá, và tạo bộ giá từ lịch sử mua hàng. Khi phân tích đơn giá, hệ thống tự lấy giá theo thứ tự ưu tiên của các bộ giá; chỉnh sửa giá phải ghi lý do."
+      },
+      {
+        "type": "p",
+        "text": "Lưu ý rằng ConBase không cài sẵn dữ liệu giá hay định mức nhà nước: doanh nghiệp tự nhập các bản công bố chính thức và chịu trách nhiệm kiểm tra tính hiệu lực. Nếu bạn muốn trao đổi cách chuyển bảng giá hiện có từ Excel vào thư viện giá, đội ngũ ConBase sẵn sàng tư vấn."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Nên lấy giá vật liệu xây dựng từ nguồn nào để lập dự toán?",
+        "a": "Tùy loại dự toán: hồ sơ cần căn cứ chính thức thường dùng giá công bố của địa phương còn hiệu lực, còn dự toán thi công nội bộ nên dùng giá kế hoạch hoặc giá mua thực tế. Nên kiểm tra quy định hiện hành về việc áp dụng giá cho từng loại hồ sơ."
+      },
+      {
+        "q": "Có nên ghi đè bảng giá cũ khi có giá mới?",
+        "a": "Không nên. Mỗi kỳ giá nên là một bộ giá riêng có ngày hiệu lực để các dự toán đã lập vẫn giữ nguyên căn cứ."
+      },
+      {
+        "q": "Làm sao cập nhật dự toán khi giá vật liệu thay đổi?",
+        "a": "Tạo phiên bản dự toán mới, áp dụng bộ giá của kỳ mới rồi so sánh với phiên bản cũ để thấy tác động theo hạng mục và thành phần chi phí."
+      },
+      {
+        "q": "Vì sao cần liên kết bảng giá dự toán với giá mua thực tế?",
+        "a": "Giá mua thực tế giúp hiệu chỉnh giá kế hoạch cho các dự toán sau và phát hiện sớm khi giá mua vượt đơn giá dự toán."
+      }
+    ]
+  },
+  "en": {
+    "slug": "construction-price-book-management",
+    "title": "Construction price book: managing prices by source, region and period",
+    "description": "Manage a construction price book by source, region and validity period, so material, labour and plant rates stay consistent and close to actual purchase costs.",
+    "category": "Construction estimating",
+    "author": "ConBase team",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "The construction material price book is the biggest input to any estimate: on many projects, materials make up most of the direct cost. Yet in many companies prices still live in individual spreadsheets, each estimate uses a different source, and nobody can say where the rebar rate in last month’s tender came from."
+      },
+      {
+        "type": "p",
+        "text": "Managing prices – materials, labour and equipment – as a library with a source, a region and a validity period is the foundation for consistent, explainable estimates that can later be compared with actual purchase prices. This article explains how to organise such a library."
+      },
+      {
+        "type": "h2",
+        "text": "Every price must answer four questions"
+      },
+      {
+        "type": "p",
+        "text": "A price on its own is almost meaningless. To be usable in an estimate and auditable later, each price needs four pieces of information:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Source: a government-published price, a market survey, a supplier quotation, a company planned price, or a project-internal price.",
+          "Region: the province, city or area it applies to – the same sand or aggregate can differ significantly between two provinces because of transport costs.",
+          "Period: the publication period or validity window, such as a month or a quarter.",
+          "Price basis: including or excluding VAT, ex-supplier warehouse or delivered to site."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "With these four pieces of information, a reviewer can trace any rate back to its basis, and the estimator knows exactly which price is being used."
+      },
+      {
+        "type": "h2",
+        "text": "Price sources and their priority"
+      },
+      {
+        "type": "p",
+        "text": "Construction companies typically use several price sources in parallel, each serving a different purpose."
+      },
+      {
+        "type": "h3",
+        "text": "Locally published prices"
+      },
+      {
+        "type": "p",
+        "text": "Provincial authorities periodically publish construction material prices, labour rates and equipment shift rates as a reference for determining costs. This is an important source for design estimates and documents that require an official basis. Companies should import the published lists as issued, record their validity period and check current rules on how they apply – never reinterpret or edit published figures."
+      },
+      {
+        "type": "h3",
+        "text": "Market surveys and supplier quotations"
+      },
+      {
+        "type": "p",
+        "text": "For materials not covered by published lists, or when published prices have drifted far from the market, companies use surveys and quotations. Each quotation should record the supplier, the quote date and its validity."
+      },
+      {
+        "type": "h3",
+        "text": "Company planned prices and project-internal prices"
+      },
+      {
+        "type": "p",
+        "text": "Planned prices reflect what the company expects to pay thanks to framework agreements or volume; project-internal prices are used for construction estimates and budgets. They matter most when building the cost base for a tender pricing strategy."
+      },
+      {
+        "type": "p",
+        "text": "With many sources, each estimate type needs a clear priority order. A tender estimate might prefer the published price for the project’s province and fall back to a valid supplier quotation; an internal construction estimate might prefer project-internal prices, then company planned prices. The priority should be set once and applied consistently rather than left to each estimator."
+      },
+      {
+        "type": "h2",
+        "text": "Updating prices by period without breaking old estimates"
+      },
+      {
+        "type": "p",
+        "text": "A common mistake is overwriting old prices with new ones. Every estimate prepared earlier then either changes silently or loses its basis. The right approach is for each price period to be its own price set with an effective date, and for each estimate to record which set it used. To move an estimate to a new period, the user deliberately reprices it in a new version and compares it with the old one to see the impact."
+      },
+      {
+        "type": "h3",
+        "text": "A hypothetical example"
+      },
+      {
+        "type": "p",
+        "text": "A housing estimate prepared in Q1 uses the Q1 price set, where deformed rebar is about VND 15,500/kg. In Q3 the new set records VND 16,800/kg. Rather than editing directly, the estimating team creates a new version, applies the Q3 set and compares: structural material cost rises by about 8%, other sections barely change. That figure becomes the basis for discussion with the investor under the contract’s price adjustment clause, if there is one."
+      },
+      {
+        "type": "h2",
+        "text": "Linking estimate prices to actual purchase prices"
+      },
+      {
+        "type": "p",
+        "text": "The price book becomes more accurate when it is regularly checked against actual prices from purchase orders and invoices. Controlled purchasing data is the most reliable source for company planned prices. Conversely, when a purchase price significantly exceeds the estimated rate for the same item, procurement and the site manager should be alerted early."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Use one coded material catalogue for both estimating and purchasing, so each side does not name items differently.",
+          "Standardise units and conversion factors (tonne – kg, m³ – tonne, bag – tonne).",
+          "Periodically summarise average purchase prices by item and region to update planned prices.",
+          "Clearly flag which prices are actual purchases and which are unexecuted quotations."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "A good price book is not the one with the most lines, but the one where every number can be traced to a source and a date."
+      },
+      {
+        "type": "h2",
+        "text": "Permissions and change control"
+      },
+      {
+        "type": "p",
+        "text": "The price library is shared data, so it needs permissions: the person who enters prices, the reviewer and the person who publishes a set company-wide may be different people. Any override of a library price inside an estimate should require a reason, so reviewers know why a line does not use the standard rate."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports price book management"
+      },
+      {
+        "type": "p",
+        "text": "The price library in the Estimation module of ConBase Construction ERP manages material, labour and equipment prices by source (government-published, market survey, supplier quotation, company planned, project-internal), by province or region and by validity period. Users can import from Excel, update in bulk, compare price sets and build a price set from purchase history. In unit price analysis, prices are resolved automatically according to price-set priority, and edits to prices require a reason."
+      },
+      {
+        "type": "p",
+        "text": "Note that ConBase does not ship any preloaded government price or norm data: companies import the official publications themselves and are responsible for checking their validity. If you would like to discuss moving your existing Excel price lists into the library, the ConBase team is happy to advise."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Which source should construction material prices for an estimate come from?",
+        "a": "It depends on the estimate type: documents needing an official basis usually use current locally published prices, while internal construction estimates should use planned or actual purchase prices. Check current rules on which prices apply to each type of document."
+      },
+      {
+        "q": "Should old price lists be overwritten when new prices arrive?",
+        "a": "No. Each price period should be a separate price set with an effective date so existing estimates keep their basis."
+      },
+      {
+        "q": "How do I update an estimate when material prices change?",
+        "a": "Create a new estimate version, apply the new period’s price set and compare it with the old version to see the impact by section and cost element."
+      },
+      {
+        "q": "Why link the estimating price book to actual purchase prices?",
+        "a": "Actual purchase prices help calibrate planned prices for future estimates and flag early when purchases exceed estimated rates."
+      }
+    ]
+  }
+}

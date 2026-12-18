@@ -46,7 +46,7 @@ export interface IndustryContent {
   shot: ShotId;
 }
 
-export interface ArticleBlock { type: 'p' | 'h2' | 'h3' | 'ul' | 'ol' | 'quote'; text?: string; items?: string[] }
+export type { ArticleBlock, ArticleFaq } from './articles';
 export interface ArticleContent {
   key: ArticleKey;
   title: string;
@@ -57,7 +57,6 @@ export interface ArticleContent {
   updated?: string;
   readingMinutes: number;
   cover: ShotId;
-  body: ArticleBlock[];
   related: ArticleKey[];
   modules: SolutionKey[];
 }

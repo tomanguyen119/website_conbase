@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AlertTriangle, ArrowRight, CheckCircle2 } from 'lucide-react';
-import { articleKeys, industryKeys, solutionKeys } from '../i18n/routes';
+import { featuredArticleKeys, industryKeys, solutionKeys } from '../i18n/routes';
 import { useLocale } from '../i18n/context';
 import type { ShotId } from '../content/shots';
 import { Container, Eyebrow, LinkButton, Section, SectionHead } from '../components/ui';
@@ -169,7 +169,7 @@ export function Home() {
           <SectionHead eyebrow={c.ui.nav.insights} title={h.insightsTitle} id="h-insights" />
           <Link to={path('insights')} className="mb-10 font-semibold text-brand hover:underline sm:mb-14">{c.ui.cta.allArticles} →</Link>
         </div>
-        <ul className="grid gap-6 md:grid-cols-3">{articleKeys.map(k => <li key={k}><ArticleCard k={k} /></li>)}</ul>
+        <ul className="grid gap-6 md:grid-cols-3">{featuredArticleKeys.map(k => <li key={k}><ArticleCard k={k} /></li>)}</ul>
       </Section>
 
       <CtaBand />

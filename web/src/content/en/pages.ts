@@ -209,6 +209,6 @@ export const pages: PagesContent = {
     eyebrow: 'Insights',
     title: 'Construction management insights',
     lead: 'Practical experience on project, cost and estimating management and digital transformation in construction companies.',
-    categories: ['Construction business management', 'Project management', 'Construction estimating', 'Cost management', 'Site management', 'Procurement', 'Digital transformation', 'AI in construction'],
+    categories: ['Construction business management', 'Project management', 'Construction estimating', 'Cost management', 'Site management', 'Procurement', 'Finance & cash flow', 'Digital transformation', 'AI in construction'],
   },
 };
