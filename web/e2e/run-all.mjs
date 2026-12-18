@@ -176,6 +176,47 @@ await run('form', async () => {
   const code2 = await page.getByTestId('lead-code').innerText();
   record('form', 'demo booking (EN) submitted', /^LD-/.test(code2), code2);
 
+  // pricing page: menu link, 4 packages, no fixed prices, card CTA preselects the package on the quote form
+  await page.goto(BASE + '/vi', { waitUntil: 'networkidle' });
+  await page.locator('header nav').getByRole('link', { name: 'Bảng giá' }).click();
+  await page.waitForURL(BASE + '/vi/bang-gia');
+  await page.getByTestId('package-corporate').waitFor();
+  const cards = await page.locator('[data-testid^=package-]').count();
+  record('pricing', 'header "Bảng giá" opens /vi/bang-gia with 4 package cards', cards === 4, `${cards} cards`);
+  const mainText = await page.locator('main').innerText();
+  const price = mainText.match(/\d[\d.,]*\s*(đ\b|₫|VNĐ|VND|USD|triệu đồng|tỷ đồng)|\$\s?\d/i);
+  record('pricing', 'no fixed price shown on the pricing page', !price, price ? price[0] : '');
+  record('pricing', 'comparison table + perpetual licence + cost structure A–E present',
+    (await page.locator('table th[scope=row]').count()) === 10 && mainText.includes('Cấp phép vĩnh viễn') && /Bảo trì & hỗ trợ/.test(mainText));
+  await page.getByTestId('package-enterprise').getByRole('link', { name: 'Tư vấn giải pháp Enterprise' }).click();
+  await page.waitForURL(BASE + '/vi/bang-gia/nhan-bao-gia?package=enterprise');
+  await page.waitForTimeout(300);
+  const pk = await page.locator('#f-package').inputValue();
+  record('pricing', 'Enterprise card CTA opens the quote form with "Gói quan tâm" = Enterprise', pk === 'ENTERPRISE', pk);
+  await page.fill('#f-fullName', marker + ' Báo giá');
+  await page.fill('#f-companyName', 'Tổng công ty Demo E2E');
+  await page.fill('#f-jobTitle', 'Giám đốc tài chính');
+  await page.fill('#f-phone', '0901 234 569');
+  await page.fill('#f-email', 'e2e-quote@example.test');
+  await page.selectOption('#f-industry', 'GENERAL_CONTRACTOR');
+  await page.selectOption('#f-companySize', '201-500');
+  await page.selectOption('#f-activeProjects', '21-50');
+  await page.selectOption('#f-legalEntities', '2-3');
+  await page.getByLabel('Quản lý chi phí').check();
+  await page.fill('#f-requirements', 'Kiểm thử tự động báo giá – vui lòng bỏ qua.');
+  await page.locator('#f-consent').check();
+  await page.waitForTimeout(2100);
+  await page.getByRole('button', { name: 'GỬI YÊU CẦU BÁO GIÁ' }).click();
+  await page.waitForURL(BASE + '/vi/cam-on', { timeout: 15000 });
+  const quoteCode = await page.getByTestId('lead-code').innerText();
+  const thanks = await page.getByTestId('thanks-text').innerText();
+  record('pricing', 'quote submitted → thank-you message for quote requests', /^LD-/.test(quoteCode) && thanks.includes('khảo sát nhu cầu'), quoteCode);
+  await page.goto(BASE + '/en/pricing', { waitUntil: 'networkidle' });
+  await page.getByTestId('package-professional').getByRole('link', { name: 'Request a Quote' }).click();
+  await page.waitForURL(BASE + '/en/pricing/request-a-quote?package=professional');
+  await page.waitForTimeout(300);
+  record('pricing', 'EN Professional card → quote form preselects Professional', (await page.locator('#f-package').inputValue()) === 'PROFESSIONAL');
+
   // data checks through the protected admin API
   const anon = await page.request.get(BASE + '/api/admin/leads');
   record('security', 'lead list without login → 401', anon.status() === 401, String(anon.status()));
@@ -197,6 +238,11 @@ await run('form', async () => {
     await ap.getByRole('button', { name: 'Lưu' }).click();
     await ap.getByText('Đã gọi điện – E2E').first().waitFor();
     record('form', 'admin: status change + contact history recorded', true);
+    await ap.getByRole('button', { name: quoteCode }).click();
+    await ap.locator('aside h2', { hasText: 'Báo giá' }).waitFor();
+    const qd = await ap.locator('aside').innerText();
+    record('pricing', 'quote lead stored with package, legal entities and source "Pricing Page"', qd.includes('QUOTE') && qd.includes('ENTERPRISE') && qd.includes('2-3') && qd.includes('Pricing Page'),
+      qd.replace(/\s+/g, ' ').slice(0, 400));
     await ap.screenshot({ path: path.join(out, 'screens', 'admin.png') });
     const robots = await ap.evaluate(() => document.querySelector('meta[name=robots]')?.getAttribute('content'));
     record('security', '/admin is noindex', robots === 'noindex, nofollow');
@@ -207,7 +253,7 @@ await run('form', async () => {
 
 // 4. Responsive: no horizontal overflow, mobile menu & CTA bar.
 await run('responsive', async () => {
-  const pagesToCheck = ['/vi', '/en/solutions/estimation', '/vi/nganh-nghe/tong-thau-xay-dung', '/vi/dang-ky-tu-van', '/en/insights/construction-cost-control-wbs-cbs', '/vi/gioi-thieu'];
+  const pagesToCheck = ['/vi', '/en/solutions/estimation', '/vi/nganh-nghe/tong-thau-xay-dung', '/vi/dang-ky-tu-van', '/en/insights/construction-cost-control-wbs-cbs', '/vi/gioi-thieu', '/vi/bang-gia', '/en/pricing', '/vi/bang-gia/nhan-bao-gia'];
   for (const [w, h] of [[360, 780], [390, 844], [768, 1024], [1024, 768], [1440, 900], [1920, 1080]]) {
     const ctx = await browser.newContext({ viewport: { width: w, height: h } });
     const page = await ctx.newPage();
@@ -236,7 +282,7 @@ await run('responsive', async () => {
 await run('a11y', async () => {
   const a11yCtx = await browser.newContext();
   const page = await a11yCtx.newPage();
-  for (const p of ['/vi', '/en', '/vi/giai-phap/quan-ly-chi-phi', '/en/industries/mep-contractors', '/vi/dang-ky-tu-van', '/en/book-a-demo', '/vi/kien-thuc/chuan-hoa-du-toan-dinh-muc-don-gia', '/en/about', '/vi/chinh-sach-bao-mat', '/en/insights']) {
+  for (const p of ['/vi', '/en', '/vi/giai-phap/quan-ly-chi-phi', '/en/industries/mep-contractors', '/vi/dang-ky-tu-van', '/en/book-a-demo', '/vi/kien-thuc/chuan-hoa-du-toan-dinh-muc-don-gia', '/en/about', '/vi/chinh-sach-bao-mat', '/en/insights', '/vi/bang-gia', '/en/pricing', '/vi/bang-gia/nhan-bao-gia']) {
     await page.goto(BASE + p, { waitUntil: 'networkidle' });
     const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
     const serious = r.violations.filter(v => v.impact === 'serious' || v.impact === 'critical');

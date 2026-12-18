@@ -7,11 +7,15 @@ public sealed record LeadRequest(
     string? Industry, string? CompanySize, string? ActiveProjects, string[]? Modules, string? Requirements,
     string? ContactTime, string? PreferredDate, bool Consent, string? ConsentVersion, string? Locale, string? SourcePage,
     string? Website, long ElapsedMs,
+    string? Package, string? LegalEntities, string? LeadSource,
     string? UtmSource, string? UtmMedium, string? UtmCampaign, string? UtmTerm, string? UtmContent, string? Referrer, string? LandingPage);
 
 public static partial class LeadRules
 {
-    public static readonly string[] Types = ["CONSULTATION", "DEMO"];
+    public static readonly string[] Types = ["CONSULTATION", "DEMO", "QUOTE"];
+    public static readonly string[] Packages = ["STANDARD", "PROFESSIONAL", "ENTERPRISE", "CORPORATE", "UNSURE"];
+    public static readonly string[] LegalEntityCounts = ["1", "2-3", "4-10", "10+"];
+    public static readonly string[] LeadSources = ["WEBSITE", "PRICING_PAGE"];
     public static readonly string[] Statuses = ["NEW", "CONTACTED", "QUALIFIED", "DEMO_SCHEDULED", "PROPOSAL_SENT", "NEGOTIATION", "WON", "LOST"];
     public static readonly string[] Industries = ["GENERAL_CONTRACTOR", "CONTRACTOR", "BUILDING", "INDUSTRIAL", "INFRASTRUCTURE", "MEP", "CONSULTING", "INVESTOR", "OTHER"];
     public static readonly string[] Sizes = ["1-50", "51-200", "201-500", "501-1000", "1000+"];
@@ -58,6 +62,9 @@ public static partial class LeadRules
         OneOf("companySize", r.CompanySize, Sizes, true);
         OneOf("activeProjects", r.ActiveProjects, ProjectCounts, false);
         OneOf("contactTime", r.ContactTime, ContactTimes, false);
+        OneOf("package", r.Package, Packages, r.Type == "QUOTE");
+        OneOf("legalEntities", r.LegalEntities, LegalEntityCounts, false);
+        OneOf("leadSource", r.LeadSource, LeadSources, false);
         if (r.Modules is null || r.Modules.Length == 0) e["modules"] = "required";
         else if (r.Modules.Length > Modules.Length || r.Modules.Any(m => !Modules.Contains(m))) e["modules"] = "invalid";
         Max("requirements", r.Requirements, 2000);

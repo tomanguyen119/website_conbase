@@ -31,13 +31,15 @@ function nameOf(page: PageDef, locale: Locale): string {
     case 'insights': return c.ui.nav.insights;
     case 'article': return c.articles[page.param as ArticleKey].title;
     case 'privacy': return c.ui.footer.privacy;
+    case 'pricing': return c.ui.nav.pricing;
+    case 'quote': return c.pricing.quote.eyebrow;
   }
 }
 
 export function trailFor(page: PageDef, locale: Locale): Crumb[] {
   const t: Crumb[] = [{ name: nameOf({ id: 'home', kind: 'home', paths: { vi: '/vi', en: '/en' } }, locale), path: pathOf('home', locale) }];
   if (page.kind === 'home') return t;
-  const parent = page.kind === 'solution' ? 'solutions' : page.kind === 'industry' ? 'industries' : page.kind === 'article' ? 'insights' : undefined;
+  const parent = page.kind === 'solution' ? 'solutions' : page.kind === 'industry' ? 'industries' : page.kind === 'article' ? 'insights' : page.kind === 'quote' ? 'pricing' : undefined;
   if (parent) t.push({ name: nameOf({ id: parent, kind: parent, paths: { vi: '', en: '' } } as PageDef, locale), path: pathOf(parent, locale) });
   t.push({ name: nameOf(page, locale), path: page.paths[locale] });
   return t;
@@ -60,6 +62,8 @@ function meta(page: PageDef, locale: Locale): { title: string; description: stri
     case 'insights': return { title: p.insights.metaTitle, description: p.insights.metaDescription, shot: 'dashboard' };
     case 'article': { const a = c.articles[page.param as ArticleKey]; return { title: `${a.title} | ConBase`, description: a.description, shot: a.cover }; }
     case 'privacy': return { title: c.legal.metaTitle, description: c.legal.metaDescription, shot: 'dashboard' };
+    case 'pricing': return { title: c.pricing.metaTitle, description: c.pricing.metaDescription, shot: 'executive360' };
+    case 'quote': return { title: c.pricing.quote.metaTitle, description: c.pricing.quote.metaDescription, shot: 'dashboard' };
   }
 }
 
@@ -98,6 +102,10 @@ export function headFor(pathname: string): HeadData {
   if (page.kind === 'solution') jsonLd.push(software(description, canonical, c.solutions[page.param as SolutionKey].product));
   if (page.kind !== 'home') {
     jsonLd.push({ '@type': 'BreadcrumbList', itemListElement: trailFor(page, locale).map((b, i) => ({ '@type': 'ListItem', position: i + 1, name: b.name, item: abs(b.path) })) });
+  }
+  if (page.kind === 'pricing') {
+    // No Offer/price markup on purpose: prices are quoted per customer, never published.
+    jsonLd.push({ '@type': 'FAQPage', mainEntity: c.pricing.faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
   }
   if (page.kind === 'article') {
     const a = c.articles[page.param as ArticleKey];

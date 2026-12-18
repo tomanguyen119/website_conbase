@@ -9,7 +9,7 @@ import { Logo } from './Logo';
 import { LinkButton } from './ui';
 import { SolutionIcon } from './icons';
 
-type Menu = 'solutions' | 'industries' | 'resources' | null;
+type Menu = 'solutions' | 'industries' | null;
 
 export function Header() {
   const { c, locale, path } = useLocale();
@@ -33,10 +33,11 @@ export function Header() {
   }, []);
   useEffect(() => { document.body.style.overflow = mobile ? 'hidden' : ''; }, [mobile]);
 
+  const navLink = 'whitespace-nowrap rounded-md px-2.5 py-2 text-[15px] font-medium text-ink hover:text-brand';
   const toggle = (m: Menu) => setOpen(o => (o === m ? null : m));
   const trigger = (m: Exclude<Menu, null>, label: string) => (
     <button type="button" aria-expanded={open === m} aria-controls={`menu-${m}`} onClick={() => toggle(m)}
-      className={`inline-flex items-center gap-1 rounded-md px-3 py-2 text-[15px] font-medium transition-colors hover:text-brand ${open === m ? 'text-brand' : 'text-ink'}`}>
+      className={`inline-flex items-center gap-1 whitespace-nowrap rounded-md px-2.5 py-2 text-[15px] font-medium transition-colors hover:text-brand ${open === m ? 'text-brand' : 'text-ink'}`}>
       {label}<ChevronDown className={`h-4 w-4 transition-transform ${open === m ? 'rotate-180' : ''}`} aria-hidden="true" />
     </button>
   );
@@ -56,13 +57,20 @@ export function Header() {
           <Logo height={42} />
         </Link>
 
-        <nav ref={navRef} aria-label={c.ui.nav.main} className="relative hidden lg:block">
+        <nav ref={navRef} aria-label={c.ui.nav.main} className="relative hidden xl:block">
           <ul className="flex items-center gap-1">
+            <li><Link to={path('home')} className={navLink}>{c.ui.nav.home}</Link></li>
+            <li><Link to={path('platform')} className={navLink}>{c.ui.nav.product}</Link></li>
             <li>{trigger('solutions', c.ui.nav.solutions)}</li>
             <li>{trigger('industries', c.ui.nav.industries)}</li>
-            <li><Link to={path('platform')} className="rounded-md px-3 py-2 text-[15px] font-medium text-ink hover:text-brand">{c.ui.nav.product}</Link></li>
-            <li>{trigger('resources', c.ui.nav.resources)}</li>
-            <li><Link to={path('about')} className="rounded-md px-3 py-2 text-[15px] font-medium text-ink hover:text-brand">{c.ui.nav.about}</Link></li>
+            <li>
+              <Link to={path('pricing')} onClick={() => track('click_pricing', { placement: 'header' })} aria-current={pathname === path('pricing') ? 'page' : undefined}
+                className="relative inline-flex items-center gap-1.5 whitespace-nowrap rounded-md px-2.5 py-2 text-[15px] font-semibold text-brand hover:text-brand-700">
+                <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />{c.ui.nav.pricing}
+              </Link>
+            </li>
+            <li><Link to={path('insights')} className={navLink}>{c.ui.nav.insights}</Link></li>
+            <li><Link to={path('about')} className={navLink}>{c.ui.nav.about}</Link></li>
           </ul>
 
           {open === 'solutions' && (
@@ -89,23 +97,18 @@ export function Header() {
               </ul>
             </div>
           )}
-          {open === 'resources' && (
-            <div id="menu-resources" className="absolute right-0 top-full mt-3 w-[340px] rounded-2xl border border-slate-200 bg-white p-3 shadow-xl">
-              <Link to={path('insights')} className="block rounded-lg p-3 hover:bg-canvas"><span className="block text-[14.5px] font-semibold text-ink">{c.ui.nav.insights}</span><span className="text-[13px] text-ink-muted">{c.ui.nav.insightsDesc}</span></Link>
-              <Link to={path('platform')} className="block rounded-lg p-3 hover:bg-canvas"><span className="block text-[14.5px] font-semibold text-ink">{c.ui.nav.platform}</span><span className="text-[13px] text-ink-muted">{c.ui.nav.platformDesc}</span></Link>
-            </div>
-          )}
         </nav>
 
-        <div className="hidden items-center gap-2 lg:flex">
+        <div className="hidden items-center gap-2 xl:flex">
           {langLink}
           {site.appUrl && <a href={site.appUrl} className="px-2 text-sm font-medium text-ink-muted hover:text-brand" rel="noopener">{c.ui.nav.signIn}</a>}
-          <LinkButton to={path('demo')} variant="outline" size="sm" event="click_demo">{c.ui.cta.demo}</LinkButton>
+          <LinkButton to={path('demo')} variant="outline" size="sm" event="click_demo" className="hidden 2xl:inline-flex">{c.ui.cta.demo}</LinkButton>
           <LinkButton to={path('consultation')} variant="accent" size="sm" event="click_consultation">{c.ui.cta.consult}</LinkButton>
         </div>
 
-        <div className="flex items-center gap-1 lg:hidden">
+        <div className="flex items-center gap-1 xl:hidden">
           {langLink}
+          <LinkButton to={path('consultation')} variant="accent" size="sm" event="click_consultation" className="ml-1 hidden md:inline-flex">{c.ui.cta.consult}</LinkButton>
           <button type="button" onClick={() => setMobile(m => !m)} aria-expanded={mobile} aria-controls="mobile-menu" aria-label={mobile ? c.ui.nav.close : c.ui.nav.menu} className="rounded-md p-2 text-ink">
             {mobile ? <X className="h-6 w-6" aria-hidden="true" /> : <Menu className="h-6 w-6" aria-hidden="true" />}
           </button>
@@ -113,19 +116,21 @@ export function Header() {
       </div>
 
       {mobile && (
-        <nav id="mobile-menu" aria-label={c.ui.nav.main} className="fixed inset-x-0 bottom-0 top-[68px] overflow-y-auto border-t border-slate-200 bg-white px-5 pb-28 pt-4 lg:hidden">
+        <nav id="mobile-menu" aria-label={c.ui.nav.main} className="fixed inset-x-0 bottom-0 top-[68px] overflow-y-auto border-t border-slate-200 bg-white px-5 pb-28 pt-4 xl:hidden">
+          <ul className="grid grid-cols-2 gap-0.5 border-b border-slate-200 pb-4">
+            <li><Link to={path('home')} className="block rounded-lg px-2 py-2.5 text-[15px] font-medium text-ink">{c.ui.nav.home}</Link></li>
+            <li><Link to={path('platform')} className="block rounded-lg px-2 py-2.5 text-[15px] font-medium text-ink">{c.ui.nav.product}</Link></li>
+            <li><Link to={path('pricing')} className="flex items-center gap-1.5 rounded-lg px-2 py-2.5 text-[15px] font-semibold text-brand"><span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />{c.ui.nav.pricing}</Link></li>
+            <li><Link to={path('insights')} className="block rounded-lg px-2 py-2.5 text-[15px] font-medium text-ink">{c.ui.nav.insights}</Link></li>
+            <li><Link to={path('about')} className="block rounded-lg px-2 py-2.5 text-[15px] font-medium text-ink">{c.ui.nav.about}</Link></li>
+          </ul>
           <p className="px-2 pb-1 pt-2 text-xs font-semibold uppercase tracking-wider text-ink-soft">{c.ui.nav.solutions}</p>
           <ul className="grid grid-cols-1 gap-0.5 sm:grid-cols-2">
             {solutionKeys.map(k => <li key={k}><Link to={path(`solution:${k}`)} className="flex items-center gap-3 rounded-lg px-2 py-2.5 text-[15px] font-medium text-ink"><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-50"><SolutionIcon k={k} className="h-6 w-6" /></span>{c.solutions[k].name}</Link></li>)}
           </ul>
           <p className="px-2 pb-1 pt-5 text-xs font-semibold uppercase tracking-wider text-ink-soft">{c.ui.nav.industries}</p>
           <ul>{industryKeys.map(k => <li key={k}><Link to={path(`industry:${k}`)} className="block rounded-lg px-2 py-2.5 text-[15px] font-medium text-ink">{c.industries[k].name}</Link></li>)}</ul>
-          <ul className="mt-4 border-t border-slate-200 pt-4">
-            <li><Link to={path('platform')} className="block rounded-lg px-2 py-2.5 text-[15px] font-medium text-ink">{c.ui.nav.platform}</Link></li>
-            <li><Link to={path('insights')} className="block rounded-lg px-2 py-2.5 text-[15px] font-medium text-ink">{c.ui.nav.insights}</Link></li>
-            <li><Link to={path('about')} className="block rounded-lg px-2 py-2.5 text-[15px] font-medium text-ink">{c.ui.nav.about}</Link></li>
-            {site.appUrl && <li><a href={site.appUrl} className="block rounded-lg px-2 py-2.5 text-[15px] font-medium text-ink">{c.ui.nav.signIn}</a></li>}
-          </ul>
+          {site.appUrl && <ul className="mt-4 border-t border-slate-200 pt-4"><li><a href={site.appUrl} className="block rounded-lg px-2 py-2.5 text-[15px] font-medium text-ink">{c.ui.nav.signIn}</a></li></ul>}
           <div className="mt-6 grid gap-3">
             <LinkButton to={path('consultation')} variant="accent" event="click_consultation">{c.ui.cta.consult}</LinkButton>
             <LinkButton to={path('demo')} variant="outline" event="click_demo">{c.ui.cta.demo}</LinkButton>

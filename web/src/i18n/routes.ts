@@ -13,7 +13,7 @@ export const articleKeys: ArticleKey[] = articleRecords.map(a => a.key);
 export const featuredArticleKeys: ArticleKey[] = ['construction-erp-guide', 'cost-control-wbs-cbs', 'estimating-library'];
 
 export type PageKind = 'home' | 'solutions' | 'solution' | 'industries' | 'industry' | 'platform' | 'about' | 'consultation' | 'demo'
-  | 'thanks' | 'insights' | 'article' | 'privacy';
+  | 'thanks' | 'insights' | 'article' | 'privacy' | 'pricing' | 'quote';
 
 export interface PageDef { id: string; kind: PageKind; param?: string; paths: Record<Locale, string>; noindex?: boolean }
 
@@ -37,6 +37,8 @@ export const pages: PageDef[] = [
   { id: 'industries', kind: 'industries', paths: { vi: '/vi/nganh-nghe', en: '/en/industries' } },
   ...industryKeys.map(k => ({ id: `industry:${k}`, kind: 'industry' as const, param: k, paths: { vi: `/vi/nganh-nghe/${industrySlugs[k][0]}`, en: `/en/industries/${industrySlugs[k][1]}` } })),
   { id: 'platform', kind: 'platform', paths: { vi: '/vi/nen-tang', en: '/en/platform' } },
+  { id: 'pricing', kind: 'pricing', paths: { vi: '/vi/bang-gia', en: '/en/pricing' } },
+  { id: 'quote', kind: 'quote', paths: { vi: '/vi/bang-gia/nhan-bao-gia', en: '/en/pricing/request-a-quote' } },
   { id: 'about', kind: 'about', paths: { vi: '/vi/gioi-thieu', en: '/en/about' } },
   { id: 'consultation', kind: 'consultation', paths: { vi: '/vi/dang-ky-tu-van', en: '/en/request-consultation' } },
   { id: 'demo', kind: 'demo', paths: { vi: '/vi/dat-lich-demo', en: '/en/book-a-demo' } },

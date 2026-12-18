@@ -167,6 +167,7 @@ export const pages: PagesContent = {
       industry: 'Industry', companySize: 'Company size', activeProjects: 'Active projects', modules: 'Interested modules',
       requirements: 'Consultation requirements', contactTime: 'Preferred contact time', preferredDate: 'Preferred demo date',
       consent: 'I agree that ConBase / xFlow AI may process the information above to contact me, as described in the', consentLink: 'Privacy policy',
+      employees: 'Number of employees', package: 'Package of interest', legalEntities: 'Number of legal entities', quoteRequirements: 'Specific requirements',
       requiredHint: 'Required field', select: 'Select…', honeypot: 'Leave this field empty',
       requirementsPlaceholder: 'For example: we need to compare actual cost with budget by work item across 8 active projects…',
     },
@@ -177,6 +178,8 @@ export const pages: PagesContent = {
       ],
       companySize: [['1-50', 'Under 50 employees'], ['51-200', '51 – 200 employees'], ['201-500', '201 – 500 employees'], ['501-1000', '501 – 1,000 employees'], ['1000+', 'Over 1,000 employees']],
       activeProjects: [['1-5', '1 – 5 projects'], ['6-20', '6 – 20 projects'], ['21-50', '21 – 50 projects'], ['50+', 'Over 50 projects']],
+      package: [['STANDARD', 'ConBase Standard'], ['PROFESSIONAL', 'ConBase Professional'], ['ENTERPRISE', 'ConBase Enterprise'], ['CORPORATE', 'ConBase Corporate'], ['UNSURE', 'Not sure yet – need advice']],
+      legalEntities: [['1', '1 legal entity'], ['2-3', '2 – 3 legal entities'], ['4-10', '4 – 10 legal entities'], ['10+', 'More than 10 legal entities']],
       contactTime: [['ANY', 'Any time during business hours'], ['MORNING', 'Morning (8:00 – 12:00)'], ['AFTERNOON', 'Afternoon (13:30 – 17:30)'], ['EVENING', 'After business hours']],
       modules: [
         ['BIDDING', 'Bidding'], ['ESTIMATION', 'Estimating'], ['PROJECT', 'Project management'], ['CONSTRUCTION', 'Construction'], ['PROCUREMENT', 'Procurement'], ['MATERIALS', 'Materials & warehouse'],

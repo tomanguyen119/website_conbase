@@ -7,7 +7,7 @@ export const ui: UiStrings = {
   switchLabel: 'Switch to Vietnamese',
   skip: 'Skip to main content',
   nav: {
-    product: 'Product', solutions: 'Solutions', industries: 'Industries', resources: 'Resources', about: 'About',
+    home: 'Home', pricing: 'Pricing', product: 'Products', solutions: 'Solutions', industries: 'Industries', resources: 'Resources', about: 'About Us',
     platform: 'The ConBase platform', platformDesc: 'Architecture, security, partner portals, mobile',
     allSolutions: 'All modules', allIndustries: 'All industries', insights: 'Insights', insightsDesc: 'Expert articles on construction management',
     menu: 'Open menu', close: 'Close menu', main: 'Main navigation', signIn: 'ERP sign-in',

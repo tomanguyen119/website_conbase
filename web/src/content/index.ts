@@ -11,10 +11,12 @@ import { articles as viArticles } from './vi/articles';
 import { articles as enArticles } from './en/articles';
 import { legal as viLegal } from './vi/legal';
 import { legal as enLegal } from './en/legal';
+import { pricing as viPricing } from './vi/pricing';
+import { pricing as enPricing } from './en/pricing';
 
 const dict = {
-  vi: { ui: viUi, shots: viShots, pages: viPages, solutions: viSolutions, industries: viIndustries, articles: viArticles, legal: viLegal },
-  en: { ui: enUi, shots: enShots, pages: enPages, solutions: enSolutions, industries: enIndustries, articles: enArticles, legal: enLegal },
+  vi: { ui: viUi, shots: viShots, pages: viPages, solutions: viSolutions, industries: viIndustries, articles: viArticles, legal: viLegal, pricing: viPricing },
+  en: { ui: enUi, shots: enShots, pages: enPages, solutions: enSolutions, industries: enIndustries, articles: enArticles, legal: enLegal, pricing: enPricing },
 };
 export type Content = (typeof dict)['vi'];
 export const content = (locale: Locale): Content => dict[locale] as Content;

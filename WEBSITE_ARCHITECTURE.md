@@ -29,7 +29,7 @@ Hoàn toàn tách biệt với ứng dụng ConBase ERP: repo riêng, cơ sở d
 |---|---|
 | Framework | React 18 + TypeScript (strict) + Tailwind CSS 3, Vite 5 |
 | Router | react-router-dom 6, URL không có dấu `/` cuối |
-| Render | **Prerender toàn bộ** (SSR lúc build): `vite build --ssr src/entry-server.tsx` → `scripts/prerender.mjs` sinh `dist/<path>/index.html` cho 265 trang, sau đó React hydrate (`hydrateRoot`). Trình thu thập dữ liệu nhận HTML đầy đủ, không cần chạy JS |
+| Render | **Prerender toàn bộ** (SSR lúc build): `vite build --ssr src/entry-server.tsx` → `scripts/prerender.mjs` sinh `dist/<path>/index.html` cho 269 trang, sau đó React hydrate (`hydrateRoot`). Trình thu thập dữ liệu nhận HTML đầy đủ, không cần chạy JS |
 | Font | Inter + Manrope (variable, tự host qua `@fontsource-variable`, `font-display: swap`) |
 | Icon | lucide-react (tree-shaken) |
 | Ảnh | WebP, ảnh chụp thật từ ConBase, 1600px + 800px (`srcset`), `width/height` cố định (CLS = 0), `loading="lazy"` trừ ảnh hero |
@@ -84,6 +84,7 @@ Phần "Phạm vi & lưu ý" trên mỗi trang giải pháp ghi rõ giới hạn
 | Nền tảng | ASP.NET Core 8 minimal API (cùng công nghệ với ERP), Dapper + Microsoft.Data.SqlClient |
 | CSDL | SQL Server, schema `web`, migration SQL nhúng (`Migrations/*.sql`) chạy khi khởi động, **chỉ thêm** (không DROP/ghi đè dữ liệu), ghi lại trong `web.SchemaVersion` |
 | Mã lead | `LD-<năm>-<6 số>` từ `SEQUENCE web.LeadCodeSeq` |
+| Loại lead | `CONSULTATION`, `DEMO`, `QUOTE` (form Nhận báo giá trên trang Bảng giá). Migration `0003_pricing_quote.sql` thêm `Package` (STANDARD / PROFESSIONAL / ENTERPRISE / CORPORATE / UNSURE, bắt buộc với QUOTE), `LegalEntities`, `LeadSource` (`WEBSITE` / `PRICING_PAGE`) – chỉ thêm cột và nới ràng buộc loại |
 | Email | Ghi vào `web.EmailOutbox` trong cùng transaction với lead; `EmailOutboxWorker` (BackgroundService) gửi qua SMTP hoặc thư mục pickup, thử lại có backoff (30 s × n²), tối đa 5 lần |
 | Xác thực quản trị | Cookie `cbw_admin` (HttpOnly, Secure, SameSite=Strict, Path=/api/admin, 8 giờ trượt), mật khẩu PBKDF2-SHA256 210.000 vòng, khóa 15 phút sau 5 lần sai |
 

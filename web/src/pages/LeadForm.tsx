@@ -14,15 +14,19 @@ import { Breadcrumbs } from '../components/Breadcrumbs';
 type Values = {
   fullName: string; companyName: string; jobTitle: string; phone: string; email: string; industry: string; companySize: string;
   activeProjects: string; modules: string[]; requirements: string; contactTime: string; preferredDate: string; consent: boolean; website: string;
+  package: string; legalEntities: string;
 };
-const empty: Values = { fullName: '', companyName: '', jobTitle: '', phone: '', email: '', industry: '', companySize: '', activeProjects: '', modules: [], requirements: '', contactTime: '', preferredDate: '', consent: false, website: '' };
+const empty: Values = { fullName: '', companyName: '', jobTitle: '', phone: '', email: '', industry: '', companySize: '', activeProjects: '', modules: [], requirements: '', contactTime: '', preferredDate: '', consent: false, website: '', package: '', legalEntities: '' };
+export const LEAD_TYPE_KEY = 'cb_lead_type';
+const PACKAGES = ['STANDARD', 'PROFESSIONAL', 'ENTERPRISE', 'CORPORATE', 'UNSURE'];
 export const LEAD_CODE_KEY = 'cb_lead_code';
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const maxLen: Partial<Record<keyof Values, number>> = { fullName: 120, companyName: 200, jobTitle: 120, email: 200, requirements: 2000 };
 
-export function validate(v: Values, e: ReturnType<typeof useLocale>['c']['pages']['form']['errors']) {
+export function validate(v: Values, e: ReturnType<typeof useLocale>['c']['pages']['form']['errors'], quote = false) {
   const err: Partial<Record<keyof Values, string>> = {};
   for (const k of ['fullName', 'companyName', 'phone', 'email', 'industry', 'companySize'] as const) if (!v[k].trim()) err[k] = e.required;
+  if (quote && !v.package) err.package = e.required;
   if (v.email.trim() && !EMAIL.test(v.email.trim())) err.email = e.email;
   const digits = v.phone.replace(/[\s().+-]/g, '');
   if (v.phone.trim() && !/^\d{9,15}$/.test(digits)) err.phone = e.phone;
@@ -34,9 +38,12 @@ export function validate(v: Values, e: ReturnType<typeof useLocale>['c']['pages'
 
 export function LeadForm({ page }: { page: PageDef }) {
   const { c, locale, path } = useLocale();
-  const kind = page.kind === 'demo' ? 'demo' : 'consultation';
+  const kind = page.kind === 'demo' ? 'demo' : page.kind === 'quote' ? 'quote' : 'consultation';
+  const quote = kind === 'quote';
   const f = c.pages.form;
-  const t = f[kind];
+  const t = kind === 'quote' ? c.pricing.quote : f[kind];
+  const aside = quote ? c.pricing.quote.aside : f.aside;
+  const [fromPricing, setFromPricing] = useState(quote);
   const navigate = useNavigate();
   const [v, setV] = useState<Values>(empty);
   const [errors, setErrors] = useState<Partial<Record<keyof Values, string>>>({});
@@ -47,9 +54,14 @@ export function LeadForm({ page }: { page: PageDef }) {
 
   useEffect(() => {
     started.current = Date.now();
-    const m = new URLSearchParams(window.location.search).get('module');
+    const q = new URLSearchParams(window.location.search);
+    const m = q.get('module');
     if (m && f.options.modules.some(([val]) => val === m)) setV(x => ({ ...x, modules: [m] }));
-  }, [f.options.modules]);
+    // Pricing-card CTAs pass ?package=enterprise: preselect it on the quote form.
+    const pk = (q.get('package') || '').toUpperCase();
+    if (quote && PACKAGES.includes(pk)) setV(x => ({ ...x, package: pk }));
+    if (q.get('source') === 'pricing') setFromPricing(true);
+  }, [f.options.modules, quote]);
 
   const set = <K extends keyof Values>(k: K, val: Values[K]) => { setV(x => ({ ...x, [k]: val })); if (errors[k]) setErrors(e => ({ ...e, [k]: undefined })); };
   const toggleModule = (m: string) => set('modules', v.modules.includes(m) ? v.modules.filter(x => x !== m) : [...v.modules, m]);
@@ -57,7 +69,7 @@ export function LeadForm({ page }: { page: PageDef }) {
   async function onSubmit(ev: FormEvent) {
     ev.preventDefault();
     setFormError(null);
-    const err = validate(v, f.errors);
+    const err = validate(v, f.errors, quote);
     setErrors(err);
     if (Object.values(err).some(Boolean)) {
       setFormError(f.errors.summary);
@@ -66,17 +78,18 @@ export function LeadForm({ page }: { page: PageDef }) {
     }
     setStatus('sending');
     const payload: LeadPayload = {
-      type: kind === 'demo' ? 'DEMO' : 'CONSULTATION',
+      type: kind === 'demo' ? 'DEMO' : quote ? 'QUOTE' : 'CONSULTATION',
       fullName: v.fullName.trim(), companyName: v.companyName.trim(), jobTitle: v.jobTitle.trim(), phone: v.phone.trim(), email: v.email.trim(),
       industry: v.industry, companySize: v.companySize, activeProjects: v.activeProjects, modules: v.modules, requirements: v.requirements.trim(),
       contactTime: v.contactTime, preferredDate: v.preferredDate || undefined, consent: v.consent, consentVersion: site.consentVersion, locale,
-      sourcePage: window.location.pathname, website: v.website, elapsedMs: Date.now() - started.current, ...readAttribution(),
+      sourcePage: window.location.pathname, website: v.website,
+      package: quote ? v.package : undefined, legalEntities: v.legalEntities || undefined, leadSource: fromPricing ? 'PRICING_PAGE' : 'WEBSITE', elapsedMs: Date.now() - started.current, ...readAttribution(),
     };
     const r = await submitLead(payload);
     setStatus('idle');
     if (r.ok) {
-      try { sessionStorage.setItem(LEAD_CODE_KEY, r.code); } catch { /* ignore */ }
-      track('submit_lead', { form_type: payload.type, modules: payload.modules.join(','), locale });
+      try { sessionStorage.setItem(LEAD_CODE_KEY, r.code); sessionStorage.setItem(LEAD_TYPE_KEY, payload.type); } catch { /* ignore */ }
+      track('submit_lead', { form_type: payload.type, modules: payload.modules.join(','), package: payload.package, lead_source: payload.leadSource, locale });
       navigate(path('thanks'));
       return;
     }
@@ -96,9 +109,9 @@ export function LeadForm({ page }: { page: PageDef }) {
   const Label = ({ k, text, req }: { k: string; text: string; req?: boolean }) => (
     <label htmlFor={`f-${k}`} className="text-[14px] font-semibold text-ink">{text}{req && <span className="text-red-600" aria-hidden="true"> *</span>}</label>
   );
-  const select = (k: 'industry' | 'companySize' | 'activeProjects' | 'contactTime', req = false) => (
+  const select = (k: 'industry' | 'companySize' | 'activeProjects' | 'contactTime' | 'package' | 'legalEntities', req = false, label: string = fld[k]) => (
     <div>
-      <Label k={k} text={fld[k]} req={req} />
+      <Label k={k} text={label} req={req} />
       <select id={`f-${k}`} name={k} value={v[k]} required={req} onChange={e => set(k, e.target.value)} className={input(k)} {...aria(k)}>
         <option value="">{fld.select}</option>
         {f.options[k].map(([val, label]) => <option key={val} value={val}>{label}</option>)}
@@ -124,7 +137,7 @@ export function LeadForm({ page }: { page: PageDef }) {
             <h1 className="font-display text-[32px] font-extrabold leading-[1.15] tracking-tight text-ink sm:text-[42px]">{t.title}</h1>
             <p className="mt-5 text-lg leading-relaxed text-ink-muted">{t.lead}</p>
             <h2 className="mt-10 font-display text-lg font-bold text-ink">{f.asideTitle}</h2>
-            <ul className="mt-4 space-y-3">{f.aside.map(a => <li key={a} className="flex gap-2.5 text-[15px] text-ink"><CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-brand" aria-hidden="true" />{a}</li>)}</ul>
+            <ul className="mt-4 space-y-3">{aside.map(a => <li key={a} className="flex gap-2.5 text-[15px] text-ink"><CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-brand" aria-hidden="true" />{a}</li>)}</ul>
             <p className="mt-8 flex gap-2.5 rounded-xl bg-white p-4 text-[14px] leading-relaxed text-ink-muted ring-1 ring-slate-200"><Lock className="mt-0.5 h-4 w-4 shrink-0 text-brand" aria-hidden="true" />{f.privacyNote}</p>
           </div>
 
@@ -141,9 +154,11 @@ export function LeadForm({ page }: { page: PageDef }) {
               {text('phone', true, 'tel', 'tel')}
               <div className="sm:col-span-2">{text('email', true, 'email', 'email')}</div>
               {select('industry', true)}
-              {select('companySize', true)}
+              {select('companySize', true, quote ? fld.employees : fld.companySize)}
               {select('activeProjects')}
-              {select('contactTime')}
+              {quote ? select('legalEntities') : select('contactTime')}
+              {quote && select('package', true)}
+              {quote && select('contactTime')}
               {kind === 'demo' && (
                 <div>
                   <Label k="preferredDate" text={fld.preferredDate} />
@@ -165,7 +180,7 @@ export function LeadForm({ page }: { page: PageDef }) {
             </fieldset>
 
             <div className="mt-6">
-              <Label k="requirements" text={fld.requirements} />
+              <Label k="requirements" text={quote ? fld.quoteRequirements : fld.requirements} />
               <textarea id="f-requirements" name="requirements" rows={4} maxLength={2000} value={v.requirements} placeholder={fld.requirementsPlaceholder} onChange={e => set('requirements', e.target.value)} className={input('requirements')} {...aria('requirements')} />
               <Err k="requirements" />
             </div>

@@ -84,6 +84,7 @@ Sau đó gửi sitemap lên Google Search Console.
 
 - Website: build lại và thay thư mục `dist` (tên asset có hash nên không lo cache).
 - API: dừng service, thay `out/`, khởi động – migration mới (nếu có) chỉ bổ sung, không xóa dữ liệu. Sao lưu CSDL trước khi cập nhật.
+- Bảng giá: migration `0003_pricing_quote.sql` tự chạy khi API khởi động (thêm cột `Package`, `LegalEntities`, `LeadSource` vào `web.Lead`, nới ràng buộc `Type` thêm `QUOTE`); không cần thao tác tay.
 - Bài viết: sau khi API đã khởi động (migration `0002_articles.sql` tạo bảng `web.Article`), nạp/cập nhật nội dung bằng
   `sqlcmd -S <server> -d <database> -i api/database/seed/articles.sql`. Script idempotent, chỉ ghi vào `web.Article`.
 

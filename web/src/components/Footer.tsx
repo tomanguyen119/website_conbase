@@ -33,6 +33,7 @@ export function Footer() {
             <h2 className={`${head} mt-8`}>{f.company}</h2>
             <ul className="space-y-2.5">
               <li><Link className={link} to={path('about')}>{c.ui.nav.about}</Link></li>
+              <li><Link className={link} to={path('pricing')}>{c.ui.nav.pricing}</Link></li>
               <li><Link className={link} to={path('platform')}>{c.ui.nav.platform}</Link></li>
               <li><Link className={link} to={path('insights')}>{c.ui.nav.insights}</Link></li>
             </ul>

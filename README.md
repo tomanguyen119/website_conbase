@@ -7,7 +7,7 @@ kèm hệ thống tiếp nhận và quản lý yêu cầu tư vấn / đặt l�
 
 | Thư mục | Nội dung |
 |---|---|
-| `web/` | Website React + TypeScript + Tailwind, prerender HTML tĩnh (265 trang, 103 bài viết song ngữ), trang quản trị lead `/admin`, kiểm thử E2E |
+| `web/` | Website React + TypeScript + Tailwind, prerender HTML tĩnh (269 trang, 103 bài viết song ngữ, trang Bảng giá + form Nhận báo giá), trang quản trị lead `/admin`, kiểm thử E2E |
 | `api/` | Lead API ASP.NET Core 8 + Dapper + SQL Server, kiểm thử tích hợp xUnit |
 | `docs/` | Triển khai, cấu hình, bằng chứng kiểm thử |
 
@@ -15,7 +15,7 @@ kèm hệ thống tiếp nhận và quản lý yêu cầu tư vấn / đặt l�
 
 - [CONBASE_FEATURE_INVENTORY.md](CONBASE_FEATURE_INVENTORY.md) – kiểm kê chức năng ConBase từ mã nguồn (cơ sở cho mọi nội dung website) + ảnh chụp tương ứng
 - [WEBSITE_ARCHITECTURE.md](WEBSITE_ARCHITECTURE.md) – kiến trúc
-- [WEBSITE_TEST_REPORT.md](WEBSITE_TEST_REPORT.md) – kết quả kiểm thử (29/29 API, 313/313 E2E, Lighthouse)
+- [WEBSITE_TEST_REPORT.md](WEBSITE_TEST_REPORT.md) – kết quả kiểm thử (35/35 API, 327/327 E2E, Lighthouse)
 - [WEBSITE_SEO_REPORT.md](WEBSITE_SEO_REPORT.md) – SEO
 - [WEBSITE_SECURITY_REPORT.md](WEBSITE_SECURITY_REPORT.md) – bảo mật & bảo vệ dữ liệu cá nhân
 - [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) – triển khai

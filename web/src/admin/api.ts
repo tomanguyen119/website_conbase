@@ -15,7 +15,7 @@ export async function api<T>(url: string, init: RequestInit = {}): Promise<T> {
 export interface Me { id: number; email: string; name: string; role: string }
 export interface LeadRow {
   id: number; code: string; type: string; status: string; fullName: string; companyName: string; phone: string; email: string; industry: string;
-  modules: string; locale: string; utmSource?: string; utmCampaign?: string; createdAt: string; assignedToId?: number; assignedToName?: string;
+  modules: string; package?: string; leadSource?: string; locale: string; utmSource?: string; utmCampaign?: string; createdAt: string; assignedToId?: number; assignedToName?: string;
 }
 export interface LeadDetail {
   lead: LeadRow & Record<string, string | number | null | undefined>;

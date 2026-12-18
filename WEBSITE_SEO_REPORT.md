@@ -2,7 +2,7 @@
 
 Trạng thái kiểm tra: tự động bằng `web/e2e/run-all.mjs` (bộ `pages`, `links`, `seo`) và Lighthouse SEO = 100 trên 4 trang mẫu (xem WEBSITE_TEST_REPORT.md).
 
-## 1. Danh sách URL (260 URL được lập chỉ mục + 2 trang cảm ơn noindex)
+## 1. Danh sách URL (264 URL được lập chỉ mục + 2 trang cảm ơn noindex)
 
 | Nhóm | Tiếng Việt | English |
 |---|---|---|
@@ -12,6 +12,8 @@ Trạng thái kiểm tra: tự động bằng `web/e2e/run-all.mjs` (bộ `pages
 | Ngành nghề (mục lục) | `/vi/nganh-nghe` | `/en/industries` |
 | 7 ngành | `/vi/nganh-nghe/{tong-thau-xay-dung, nha-thau-thi-cong, xay-dung-dan-dung, xay-dung-cong-nghiep, ha-tang, co-dien-me, tu-van-quan-ly-du-an}` | `/en/industries/{general-contractors, construction-contractors, building-construction, industrial-construction, infrastructure, mep-contractors, consulting-project-management}` |
 | Nền tảng | `/vi/nen-tang` | `/en/platform` |
+| Bảng giá | `/vi/bang-gia` | `/en/pricing` |
+| Nhận báo giá | `/vi/bang-gia/nhan-bao-gia` | `/en/pricing/request-a-quote` |
 | Giới thiệu | `/vi/gioi-thieu` | `/en/about` |
 | Đăng ký tư vấn | `/vi/dang-ky-tu-van` | `/en/request-consultation` |
 | Đặt lịch demo | `/vi/dat-lich-demo` | `/en/book-a-demo` |
@@ -39,7 +41,7 @@ Không khai báo `aggregateRating`, `review` hay `offers` vì không có số li
 
 ## 3. Sitemap & robots
 
-- `sitemap.xml` sinh tự động khi build (`scripts/prerender.mjs`): 260 URL, mỗi URL kèm `xhtml:link` hreflang vi/en/x-default và `lastmod`.
+- `sitemap.xml` sinh tự động khi build (`scripts/prerender.mjs`): 264 URL, mỗi URL kèm `xhtml:link` hreflang vi/en/x-default và `lastmod`.
 - `robots.txt`: cho phép toàn bộ, chặn `/admin`, `/api/`, trang cảm ơn; trỏ tới sitemap. API còn gửi `X-Robots-Tag: noindex`; trang `/admin` có `meta robots noindex, nofollow`.
 - Domain trong sitemap/canonical lấy từ `VITE_SITE_URL` (mặc định `https://www.conbase.vn`).
 
@@ -73,3 +75,14 @@ Không khai báo `aggregateRating`, `review` hay `offers` vì không có số li
   412 ảnh WebP (1760 px + 880 px, `srcset`, `width`/`height` cố định nên không gây CLS, `loading="lazy"`), có `alt` mô tả chứa từ khóa
   và chú thích `<figcaption>`; được đưa vào `image` của JSON-LD `Article` để Google Images lập chỉ mục. Sơ đồ không mô phỏng giao diện phần mềm.
 
+
+## Trang Bảng giá (12/2026)
+
+- `/vi/bang-gia` – title “Bảng giá phần mềm ERP xây dựng On-Premise – ConBase”; `/en/pricing` – “Construction ERP Pricing – On-Premise, Perpetual License | ConBase”.
+  Từ khóa phủ trong tiêu đề, mô tả và nội dung: bảng giá phần mềm ERP xây dựng, chi phí phần mềm quản lý xây dựng, phần mềm ERP xây dựng On-Premise,
+  báo giá / construction ERP pricing, on-premise construction ERP, construction ERP license, construction management software pricing.
+- JSON-LD: `BreadcrumbList` + `FAQPage` (5 câu hỏi). Cố ý **không** dùng `Offer`/`price` vì giá không công khai.
+- 4 gói (Standard, Professional – khuyến nghị, Enterprise, Corporate), bảng so sánh, mô hình On-Premise – cấp phép vĩnh viễn, cấu trúc chi phí A–E,
+  CTA Nhận báo giá / Đăng ký tư vấn / Đặt lịch Demo / Trao đổi với chuyên gia. Không hiển thị giá cố định (có kiểm thử E2E).
+- Phạm vi gói đối chiếu `CONBASE_FEATURE_INVENTORY.md`: “Quản lý công việc dự án” ghi **Lộ trình** (chưa có API/UI); tích hợp API, hợp nhất dữ liệu,
+  dashboard tập đoàn, tích hợp ERP/HRM/CRM, tùy chỉnh, SLA ghi **Theo dự án**. Không cam kết miễn phí nâng cấp, khảo sát tại chỗ hay chuyển giao mã nguồn.

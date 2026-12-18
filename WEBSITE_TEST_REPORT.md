@@ -9,9 +9,9 @@ Bằng chứng: `docs/test-evidence/e2e-results.json`, `docs/test-evidence/light
 | Hạng mục | Công cụ | Kết quả |
 |---|---|---|
 | Kiểm tra kiểu TypeScript (strict) | `tsc -b` | PASS – 0 lỗi |
-| Build + prerender | `npm run build` | PASS – 265 trang HTML, sitemap 260 URL; kiểm tra 103 bài viết: 0 lỗi |
-| Lead API – tích hợp trên SQL Server thật | xUnit + WebApplicationFactory (`dotnet test`) | **PASS 29/29** |
-| End-to-end website + API + CSDL | `node e2e/run-all.mjs` (Playwright, Chromium) | **PASS 313/313** |
+| Build + prerender | `npm run build` | PASS – 269 trang HTML, sitemap 264 URL; kiểm tra 103 bài viết: 0 lỗi |
+| Lead API – tích hợp trên SQL Server thật | xUnit + WebApplicationFactory (`dotnet test`) | **PASS 35/35** |
+| End-to-end website + API + CSDL | `node e2e/run-all.mjs` (Playwright, Chromium) | **PASS 327/327** |
 | Trợ năng | axe-core 4.10 (WCAG 2.0/2.1 A + AA), 10 trang | PASS – 0 vi phạm serious/critical |
 | Hiệu năng / SEO / Best practices | Lighthouse 12, mobile, throttling mô phỏng | Performance 88–95, Accessibility 100, Best Practices 100, SEO 100 |
 | Trình duyệt Chrome | Chromium (Playwright) | PASS (toàn bộ bộ E2E) |
@@ -21,7 +21,9 @@ Bằng chứng: `docs/test-evidence/e2e-results.json`, `docs/test-evidence/light
 | Gửi email qua SMTP thật | — | **NOT TESTED** – chưa có máy chủ SMTP; đã kiểm thử gửi qua thư mục pickup (.eml) |
 | HTTPS / hosting / DNS production | — | **NOT TESTED** – chưa được cấp quyền triển khai production |
 
-## 1. Lead API (xUnit, 25 test)
+## 1. Lead API (xUnit)
+
+Đợt Bảng giá (12/2026) thêm 6 test: lead `QUOTE` lưu gói / số pháp nhân / nguồn `PRICING_PAGE`; thiếu hoặc sai gói → 400; lead thường mặc định nguồn `WEBSITE`; `leadSource`, `legalEntities` sai → 400. Tổng 35/35.
 
 Chạy trên CSDL SQL Server thật `ConbaseWeb_Test` (migration chạy khi khởi động API).
 
@@ -42,13 +44,13 @@ Chạy trên CSDL SQL Server thật `ConbaseWeb_Test` (migration chạy khi kh�
 | Rate limit | Giới hạn 3 → request thứ 4, 5 nhận 429 | PASS |
 | Mật khẩu | Băm có salt, xác minh đúng/sai, chính sách độ mạnh (3 trường hợp) | PASS ×4 |
 
-## 2. End-to-end (Playwright, 313 kiểm tra)
+## 2. End-to-end (Playwright, 327 kiểm tra)
 
 Chạy trên bản build production (`scripts/serve.mjs` – clean URL, header bảo mật, gzip, proxy `/api`) + Lead API + SQL Server.
 
 | Bộ | Số kiểm tra | Nội dung | Kết quả |
 |---|---|---|---|
-| pages | 264 | 263 URL (sitemap + `/` + 2 trang cảm ơn): HTTP 200, đúng 1 `<h1>`, title, description, `lang`, canonical, hreflang vi/en/x-default, OG/Twitter, JSON-LD hợp lệ, không lỗi console, mọi ảnh có `alt`, **không lẫn ngôn ngữ** (không có nhãn giao diện tiếng Việt trên trang EN và ngược lại); URL không tồn tại → 404 + noindex | PASS |
+| pages | 268 | 267 URL (sitemap + `/` + 2 trang cảm ơn): HTTP 200, đúng 1 `<h1>`, title, description, `lang`, canonical, hreflang vi/en/x-default, OG/Twitter, JSON-LD hợp lệ, không lỗi console, mọi ảnh có `alt`, **không lẫn ngôn ngữ** (không có nhãn giao diện tiếng Việt trên trang EN và ngược lại); URL không tồn tại → 404 + noindex | PASS |
 | links | 1 | Mọi link nội bộ duy nhất → tất cả 200 (không link gãy) | PASS |
 | images | 2 | Tất cả ảnh sản phẩm khai báo trong `shots.ts` + bản 800px tồn tại, `image/webp`; 412 ảnh minh họa bài viết (+ bản 880px) tồn tại, `image/webp` | PASS |
 | i18n | 6 | Chuyển VI ⇄ EN giữ đúng trang tương đương (trang chủ, giải pháp, ngành, bài viết, form, giới thiệu) và đổi `lang` | PASS |
@@ -57,7 +59,8 @@ Chạy trên bản build production (`scripts/serve.mjs` – clean URL, header b
 | responsive | 9 | 360, 390, 768, 1024, 1440, 1920 px × 6 trang: không tràn ngang; menu di động điều hướng được; thanh CTA cố định trên di động hiển thị | PASS |
 | a11y | 12 | axe WCAG 2.1 AA trên 10 trang VI/EN: 0 vi phạm serious/critical; phím Tab đầu tiên vào "Bỏ qua, tới nội dung chính"; lightbox ảnh mở và đóng bằng Escape | PASS |
 | performance | 3 | Đo LCP/FCP/CLS trong trình duyệt với mạng ~1,6 Mbps + CPU chậm 4×: trang chủ LCP 420 ms, giải pháp 388 ms, bài viết 940 ms; CLS = 0 | PASS |
-| seo | 2 | robots.txt chặn /admin, /api, trang cảm ơn và trỏ sitemap; sitemap 260 URL kèm hreflang | PASS |
+| seo | 2 | robots.txt chặn /admin, /api, trang cảm ơn và trỏ sitemap; sitemap 264 URL kèm hreflang | PASS |
+| pricing | 8 | Menu “Bảng giá” → `/vi/bang-gia` có 4 gói; không có giá cố định trên trang; bảng so sánh 10 tiêu chí + cấp phép vĩnh viễn + cấu trúc chi phí; CTA gói Enterprise mở form Nhận báo giá với “Gói quan tâm” = Enterprise; gửi báo giá → trang cảm ơn riêng; EN Professional → Professional; lead lưu `QUOTE`, gói, số pháp nhân, nguồn “Pricing Page” (xem trong trang quản trị) | PASS |
 
 Kiểm tra bổ sung khi thêm 50 bài viết: điều hướng trong ứng dụng tới bài viết (thân bài tải theo chunk) và mở trực tiếp URL bài viết
 (hydrate sau khi tải thân bài) – nội dung + FAQ hiển thị, không lỗi/cảnh báo console. API `GET /api/articles` có 4 kiểm thử xUnit

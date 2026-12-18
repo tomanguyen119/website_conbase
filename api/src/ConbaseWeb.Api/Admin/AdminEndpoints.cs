@@ -80,7 +80,7 @@ public static class AdminEndpoints
         var total = await c.ExecuteScalarAsync<int>($"SELECT COUNT(*) FROM web.Lead l {where}", args);
         var items = await c.QueryAsync($"""
             SELECT l.Id AS id, l.Code AS code, l.Type AS type, l.Status AS status, l.FullName AS fullName, l.CompanyName AS companyName, l.Phone AS phone, l.Email AS email,
-                   l.Industry AS industry, l.Modules AS modules, l.Locale AS locale, l.UtmSource AS utmSource, l.UtmCampaign AS utmCampaign, l.CreatedAt AS createdAt,
+                   l.Industry AS industry, l.Modules AS modules, l.Package AS package, l.LeadSource AS leadSource, l.Locale AS locale, l.UtmSource AS utmSource, l.UtmCampaign AS utmCampaign, l.CreatedAt AS createdAt,
                    l.AssignedToId AS assignedToId, u.DisplayName AS assignedToName
             FROM web.Lead l LEFT JOIN web.AdminUser u ON u.Id = l.AssignedToId {where}
             ORDER BY l.CreatedAt DESC, l.Id DESC OFFSET @skip ROWS FETCH NEXT @take ROWS ONLY
@@ -95,6 +95,7 @@ public static class AdminEndpoints
         var lead = await c.QuerySingleOrDefaultAsync("""
             SELECT l.Id AS id, l.Code AS code, l.Type AS type, l.Status AS status, l.FullName AS fullName, l.CompanyName AS companyName, l.JobTitle AS jobTitle,
                    l.Phone AS phone, l.Email AS email, l.Industry AS industry, l.CompanySize AS companySize, l.ActiveProjects AS activeProjects, l.Modules AS modules,
+                   l.Package AS package, l.LegalEntities AS legalEntities, l.LeadSource AS leadSource,
                    l.Requirements AS requirements, l.ContactTime AS contactTime, l.PreferredDate AS preferredDate, l.Locale AS locale, l.SourcePage AS sourcePage,
                    l.LandingPage AS landingPage, l.Referrer AS referrer, l.UtmSource AS utmSource, l.UtmMedium AS utmMedium, l.UtmCampaign AS utmCampaign,
                    l.UtmTerm AS utmTerm, l.UtmContent AS utmContent, l.ConsentVersion AS consentVersion, l.ConsentAt AS consentAt, l.CreatedAt AS createdAt,

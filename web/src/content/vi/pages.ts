@@ -167,6 +167,7 @@ export const pages = {
       industry: 'Ngành nghề', companySize: 'Quy mô doanh nghiệp', activeProjects: 'Số lượng dự án đang triển khai', modules: 'Phân hệ quan tâm',
       requirements: 'Nhu cầu tư vấn', contactTime: 'Thời gian mong muốn được liên hệ', preferredDate: 'Ngày mong muốn demo',
       consent: 'Tôi đồng ý để ConBase / xFlow AI xử lý thông tin trên nhằm liên hệ tư vấn theo', consentLink: 'Chính sách bảo mật',
+      employees: 'Số lượng nhân viên', package: 'Gói quan tâm', legalEntities: 'Số lượng pháp nhân', quoteRequirements: 'Yêu cầu riêng',
       requiredHint: 'Trường bắt buộc', select: 'Chọn…', honeypot: 'Để trống ô này',
       requirementsPlaceholder: 'Ví dụ: cần kiểm soát chi phí thực tế so với ngân sách theo hạng mục cho 8 công trình đang thi công…',
     },
@@ -177,6 +178,8 @@ export const pages = {
       ],
       companySize: [['1-50', 'Dưới 50 nhân sự'], ['51-200', '51 – 200 nhân sự'], ['201-500', '201 – 500 nhân sự'], ['501-1000', '501 – 1.000 nhân sự'], ['1000+', 'Trên 1.000 nhân sự']],
       activeProjects: [['1-5', '1 – 5 dự án'], ['6-20', '6 – 20 dự án'], ['21-50', '21 – 50 dự án'], ['50+', 'Trên 50 dự án']],
+      package: [['STANDARD', 'ConBase Standard'], ['PROFESSIONAL', 'ConBase Professional'], ['ENTERPRISE', 'ConBase Enterprise'], ['CORPORATE', 'ConBase Corporate'], ['UNSURE', 'Chưa xác định – cần tư vấn']],
+      legalEntities: [['1', '1 pháp nhân'], ['2-3', '2 – 3 pháp nhân'], ['4-10', '4 – 10 pháp nhân'], ['10+', 'Trên 10 pháp nhân']],
       contactTime: [['ANY', 'Bất kỳ lúc nào trong giờ hành chính'], ['MORNING', 'Buổi sáng (8:00 – 12:00)'], ['AFTERNOON', 'Buổi chiều (13:30 – 17:30)'], ['EVENING', 'Sau giờ hành chính']],
       modules: [
         ['BIDDING', 'Đấu thầu'], ['ESTIMATION', 'Dự toán'], ['PROJECT', 'Quản lý dự án'], ['CONSTRUCTION', 'Thi công'], ['PROCUREMENT', 'Mua hàng'], ['MATERIALS', 'Vật tư và kho'],

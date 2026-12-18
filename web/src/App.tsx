@@ -14,6 +14,7 @@ import { Article, InsightsIndex } from './pages/Insights';
 import { About, NotFound, Platform, Privacy } from './pages/Company';
 import { LeadForm } from './pages/LeadForm';
 import { Thanks } from './pages/Thanks';
+import { Pricing } from './pages/Pricing';
 
 function PageView({ page }: { page?: PageDef }) {
   if (!page) return <NotFound />;
@@ -25,7 +26,8 @@ function PageView({ page }: { page?: PageDef }) {
     case 'industry': return <Industry page={page} />;
     case 'platform': return <Platform page={page} />;
     case 'about': return <About page={page} />;
-    case 'consultation': case 'demo': return <LeadForm page={page} />;
+    case 'consultation': case 'demo': case 'quote': return <LeadForm page={page} />;
+    case 'pricing': return <Pricing page={page} />;
     case 'thanks': return <Thanks />;
     case 'insights': return <InsightsIndex page={page} />;
     case 'article': return <Article page={page} />;
@@ -46,7 +48,7 @@ export function App() {
     if (m?.page.kind === 'solution') track('view_solution', { solution: m.page.param, language: locale });
   }, [pathname]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const isForm = m?.page.kind === 'consultation' || m?.page.kind === 'demo';
+  const isForm = m?.page.kind === 'consultation' || m?.page.kind === 'demo' || m?.page.kind === 'quote';
   return (
     <LocaleProvider locale={locale} pathname={pathname}>
       <Header />

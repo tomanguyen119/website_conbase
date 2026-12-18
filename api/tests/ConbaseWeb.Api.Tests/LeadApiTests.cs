@@ -65,12 +65,51 @@ public sealed class LeadApiTests(ApiFactory f)
         Assert.Contains(mails, m => m.Body.Contains("&lt;b&gt;Worker&lt;/b&gt;"));
     }
 
+    [Fact]
+    public async Task Quote_lead_from_pricing_page_stores_package_legal_entities_and_source()
+    {
+        var body = ValidLead("Báo giá Enterprise");
+        body["type"] = "QUOTE"; body["package"] = "ENTERPRISE"; body["legalEntities"] = "2-3"; body["leadSource"] = "PRICING_PAGE";
+        body["sourcePage"] = "/vi/bang-gia/nhan-bao-gia";
+        var res = await f.Https().PostAsJsonAsync("/api/leads", body);
+        Assert.Equal(HttpStatusCode.OK, res.StatusCode);
+        var code = (await Json(res)).GetProperty("data").GetProperty("code").GetString()!;
+        await using var c = f.Sql();
+        var lead = await c.QuerySingleAsync("SELECT Type, Package, LegalEntities, LeadSource FROM web.Lead WHERE Code = @code", new { code });
+        Assert.Equal("QUOTE", (string)lead.Type);
+        Assert.Equal("ENTERPRISE", (string)lead.Package);
+        Assert.Equal("2-3", (string)lead.LegalEntities);
+        Assert.Equal("PRICING_PAGE", (string)lead.LeadSource);
+    }
+
+    [Theory]
+    [InlineData(null, "required")]
+    [InlineData("PLATINUM", "invalid")]
+    public async Task Quote_lead_requires_a_known_package(string? package, string error)
+    {
+        var body = ValidLead(); body["type"] = "QUOTE"; body["package"] = package;
+        var res = await f.Https().PostAsJsonAsync("/api/leads", body);
+        Assert.Equal(HttpStatusCode.BadRequest, res.StatusCode);
+        Assert.Equal(error, (await Json(res)).GetProperty("errors").GetProperty("package").GetString());
+    }
+
+    [Fact]
+    public async Task Website_leads_default_to_website_source()
+    {
+        var res = await f.Https().PostAsJsonAsync("/api/leads", ValidLead("Nguồn mặc định"));
+        var code = (await Json(res)).GetProperty("data").GetProperty("code").GetString()!;
+        await using var c = f.Sql();
+        Assert.Equal("WEBSITE", await c.ExecuteScalarAsync<string>("SELECT LeadSource FROM web.Lead WHERE Code = @code", new { code }));
+    }
+
     [Theory]
     [InlineData("fullName", "", "required")]
     [InlineData("email", "not-an-email", "invalid")]
     [InlineData("phone", "12ab", "invalid")]
     [InlineData("industry", "HACKER", "invalid")]
     [InlineData("type", "OTHER", "invalid")]
+    [InlineData("leadSource", "ADS", "invalid")]
+    [InlineData("legalEntities", "many", "invalid")]
     public async Task Invalid_fields_are_rejected(string field, string value, string error)
     {
         var body = ValidLead(); body[field] = value;

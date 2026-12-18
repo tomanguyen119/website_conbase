@@ -4,19 +4,20 @@ import { solutionKeys } from '../i18n/routes';
 import { useLocale } from '../i18n/context';
 import { Container, LinkButton } from '../components/ui';
 import { Link } from 'react-router-dom';
-import { LEAD_CODE_KEY } from './LeadForm';
+import { LEAD_CODE_KEY, LEAD_TYPE_KEY } from './LeadForm';
 
 export function Thanks() {
   const { c, path } = useLocale();
   const t = c.pages.thanks;
   const [code, setCode] = useState<string | null>(null);
-  useEffect(() => { try { setCode(sessionStorage.getItem(LEAD_CODE_KEY)); } catch { /* ignore */ } }, []);
+  const [quote, setQuote] = useState(false);
+  useEffect(() => { try { setCode(sessionStorage.getItem(LEAD_CODE_KEY)); setQuote(sessionStorage.getItem(LEAD_TYPE_KEY) === 'QUOTE'); } catch { /* ignore */ } }, []);
   return (
     <section className="bg-gradient-to-b from-brand-50 to-white py-20">
       <Container className="max-w-3xl text-center">
         <CheckCircle2 className="mx-auto h-16 w-16 text-emerald-600" aria-hidden="true" />
-        <h1 className="mt-6 font-display text-3xl font-extrabold leading-tight text-ink sm:text-[40px]">{t.title}</h1>
-        <p className="mt-4 text-lg text-ink-muted">{t.text}</p>
+        <h1 className="mt-6 font-display text-3xl font-extrabold leading-tight text-ink sm:text-[40px]">{quote ? c.pricing.quote.thanksTitle : t.title}</h1>
+        <p className="mt-4 text-lg text-ink-muted" data-testid="thanks-text">{quote ? c.pricing.quote.thanksText : t.text}</p>
         {code && <p className="mt-6 inline-block rounded-xl bg-white px-5 py-3 text-[15px] text-ink ring-1 ring-slate-200">{t.code}: <strong className="font-mono text-brand" data-testid="lead-code">{code}</strong></p>}
         <p className="mt-4 text-sm text-ink-soft">{t.emailNote}</p>
         <div className="mt-10">

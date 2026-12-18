@@ -42,6 +42,7 @@ function Detail({ id, users, onChanged }: { id: number; users: { id: number; nam
     try { setD(await api<LeadDetail>(`/api/admin/leads/${id}/activities`, { method: 'POST', body: JSON.stringify({ type, note }) })); setNote(''); } catch { setErr('Không lưu được hoạt động.'); }
   };
   const rows: [string, unknown][] = [
+    ['Loại yêu cầu', L.type], ['Gói quan tâm', L.package], ['Số pháp nhân', L.legalEntities], ['Nguồn lead', L.leadSource === 'PRICING_PAGE' ? 'Pricing Page' : L.leadSource],
     ['Doanh nghiệp', L.companyName], ['Chức vụ', L.jobTitle], ['Điện thoại', L.phone], ['Email', L.email], ['Ngành', L.industry], ['Quy mô', L.companySize],
     ['Số dự án', L.activeProjects], ['Phân hệ', L.modules], ['Liên hệ lúc', L.contactTime], ['Ngày demo', L.preferredDate], ['Ngôn ngữ', L.locale],
     ['Trang gửi', L.sourcePage], ['Landing page', L.landingPage], ['Referrer', L.referrer], ['UTM', [L.utmSource, L.utmMedium, L.utmCampaign, L.utmTerm, L.utmContent].filter(Boolean).join(' / ')],
@@ -132,13 +133,13 @@ export function AdminApp() {
           </form>
           <div className="mt-4 overflow-x-auto rounded-xl bg-white ring-1 ring-slate-200">
             <table className="w-full text-left text-sm">
-              <thead className="bg-slate-50 text-xs uppercase text-ink-muted"><tr><th className="px-3 py-2">Mã</th><th className="px-3 py-2">Khách hàng</th><th className="px-3 py-2">Phân hệ</th><th className="px-3 py-2">Trạng thái</th><th className="px-3 py-2">Phụ trách</th><th className="px-3 py-2">Ngày</th></tr></thead>
+              <thead className="bg-slate-50 text-xs uppercase text-ink-muted"><tr><th className="px-3 py-2">Mã</th><th className="px-3 py-2">Khách hàng</th><th className="px-3 py-2">Yêu cầu / phân hệ</th><th className="px-3 py-2">Trạng thái</th><th className="px-3 py-2">Phụ trách</th><th className="px-3 py-2">Ngày</th></tr></thead>
               <tbody>
                 {data?.items.map(l => (
                   <tr key={l.id} onClick={() => setSel(l.id)} className={`cursor-pointer border-t border-slate-100 hover:bg-brand-50 ${sel === l.id ? 'bg-brand-50' : ''}`}>
                     <td className="px-3 py-2 font-mono text-xs"><button className="text-brand underline-offset-2 hover:underline" onClick={() => setSel(l.id)}>{l.code}</button></td>
                     <td className="px-3 py-2"><span className="font-semibold">{l.fullName}</span><span className="block text-xs text-ink-muted">{l.companyName}</span></td>
-                    <td className="px-3 py-2 text-xs">{l.modules}</td>
+                    <td className="px-3 py-2 text-xs">{l.type === 'QUOTE' && <span className="mb-0.5 block font-semibold text-accent-700">Báo giá{l.package ? ` · ${l.package}` : ''}</span>}{l.modules}</td>
                     <td className="px-3 py-2">{statusLabel(l.status)}</td>
                     <td className="px-3 py-2 text-xs">{l.assignedToName ?? '—'}</td>
                     <td className="px-3 py-2 text-xs">{fmt(l.createdAt)}</td>

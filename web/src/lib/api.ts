@@ -1,13 +1,14 @@
 import type { Attribution } from './attribution';
 
 export interface LeadPayload extends Attribution {
-  type: 'CONSULTATION' | 'DEMO';
+  type: 'CONSULTATION' | 'DEMO' | 'QUOTE';
   fullName: string; companyName: string; jobTitle: string; phone: string; email: string;
   industry: string; companySize: string; activeProjects: string; modules: string[];
   requirements: string; contactTime: string; preferredDate?: string;
   consent: boolean; consentVersion: string; locale: 'vi' | 'en'; sourcePage: string;
   website: string; // honeypot – must stay empty
   elapsedMs: number; // time spent on the form (anti-bot)
+  package?: string; legalEntities?: string; leadSource: 'WEBSITE' | 'PRICING_PAGE';
 }
 export type LeadResult = { ok: true; code: string } | { ok: false; kind: 'validation' | 'rateLimited' | 'server' | 'network'; fields?: Record<string, string> };
 
