@@ -68,7 +68,7 @@ Chạy trên bản build production (`scripts/serve.mjs` – clean URL, header b
 | security | 9 | Chuyển hướng dấu `/` cuối không bao giờ trỏ sang site khác (`/%2F%2Fevil.example/`, `/%5Cevil.example/`); URL mã hóa sai → 400 và server vẫn chạy; Danh sách lead không đăng nhập → 401; `/admin` noindex; header CSP/XFO/nosniff/Referrer-Policy; không có chuỗi kết nối / mật khẩu trong 374 file build; API từ chối payload thiếu; từ chối POST dạng form; thao tác quản trị không phiên/CSRF → 403 | PASS |
 | responsive | 9 | 360, 390, 768, 1024, 1440, 1920 px × 19 trang (thêm AI Agent, trang riêng Agent đấu thầu, Tài sản & thiết bị, Kế toán, Mô hình BIM): không tràn ngang; menu di động điều hướng được; thanh CTA cố định trên di động hiển thị | PASS |
 | a11y | 40 | axe WCAG 2.1 AA trên 38 trang VI/EN (thêm AI Agent VI/EN, 2 trang agent riêng, Tài sản & thiết bị VI/EN, Kế toán, Phê duyệt, BIM, Chất lượng & An toàn, Cổng đối tác, Carbon VI/EN, Quản lý thầu phụ, Hồ sơ & Bản vẽ): 0 vi phạm serious/critical; phím Tab đầu tiên vào "Bỏ qua, tới nội dung chính"; lightbox ảnh mở và đóng bằng Escape | PASS |
-| performance | 3 | Đo LCP/FCP/CLS trong trình duyệt với mạng ~1,6 Mbps + CPU chậm 4×: trang chủ LCP 360 ms, giải pháp 292 ms, bài viết `erp-xay-dung-la-gi` 2.136 ms (ảnh bìa lớn nhất trên mạng chậm; dưới ngưỡng 2,5 s); CLS = 0 | PASS |
+| performance | 3 | Đo LCP/FCP/CLS trong trình duyệt với mạng ~1,6 Mbps + CPU chậm 4×: trang chủ LCP 384 ms (FCP 256 ms, ~342 KB), giải pháp 344 ms, bài viết `erp-xay-dung-la-gi` 976 ms (dưới ngưỡng 2,5 s); CLS = 0 | PASS |
 | seo | 2 | robots.txt chặn /admin, /api, trang cảm ơn và trỏ sitemap; sitemap 274 URL kèm hreflang | PASS |
 | pricing | 7 | Menu “Bảng giá” → `/vi/bang-gia` có 4 gói; không có giá cố định trên trang; bảng so sánh 10 tiêu chí + cấp phép vĩnh viễn + cấu trúc chi phí; CTA gói Enterprise mở form Nhận báo giá với “Gói quan tâm” = Enterprise; gửi báo giá → trang cảm ơn riêng; EN Professional → Professional; lead lưu `QUOTE`, gói, số pháp nhân, nguồn “Pricing Page” (xem trong trang quản trị) | PASS |
 | growth | 41 | Trang Kiến thức: hiện 12 bài mỗi lần, “Xem thêm bài viết” mở thêm 12 bài và đưa focus tới bài đầu tiên vừa mở, đổi chủ đề thì quay về 12 bài đầu, mọi link bài viết vẫn có trong HTML prerender (103/103). 8 phân hệ mới (Kế toán, Quy trình phê duyệt, BIM, Chất lượng & An toàn, Cổng chủ đầu tư & nhà cung cấp, Phát triển bền vững & Carbon, Quản lý thầu phụ, Hồ sơ & Bản vẽ): ảnh chụp ERP thật tải được, nút tư vấn mang đúng mã `module=`; trang BIM ghi nguồn mô hình IFC công khai (BIM4LCA, CC BY-SA 4.0); trang Carbon nêu rõ số liệu nội bộ chưa kiểm toán, hệ số trong ảnh là minh họa; trang Agent phát thải carbon dẫn tới phân hệ Carbon; trang Hồ sơ & Bản vẽ nói rõ chưa có trình xem bản vẽ trực tuyến và bản vẽ trong ảnh là bản mẫu; trang Quản lý thầu phụ gắn nhãn lộ trình cho vi phạm / bảo hành thầu phụ. Menu Giải pháp liệt kê 13 AI Agent và mở đúng trang agent; mỗi thẻ agent dẫn tới trang riêng (giới hạn cứng, phân hệ liên quan, breadcrumb 5 cấp). Trang Tài sản & thiết bị: 4 ảnh chụp ERP thật tải được, nút tư vấn mang `module=ASSETS`; trang AI Agent: 13 thẻ agent, nhà cung cấp OpenAI/Anthropic/Gemini, breadcrumb Giải pháp › AI › AI Agent, FAQ JSON-LD; trang AI có banner dẫn tới trang AI Agent; trang Kiến trúc: sơ đồ 4 chặng + 6 điều yên tâm, không còn lát cắt kỹ thuật; trang Bảo mật: 8 phần chi tiết kỹ thuật thu gọn mặc định. Trang Quản lý công việc: 6 ảnh chụp ERP thật tải được, mục lộ trình có nhãn, nút tư vấn mang `module=WORK`; trang Quản lý dự án không còn ghi “chưa có Gantt”; trang Bảo mật: 8 lớp, FAQ JSON-LD, breadcrumb dưới Nền tảng; trang Nền tảng liên kết 2 trang mới. Form “Gọi lại cho tôi”: gửi rỗng báo lỗi, gửi tên + điện thoại → hiện mã yêu cầu; công cụ gợi ý gói: chưa đủ 4 câu không gợi ý, 201–1.000 người → Enterprise, không hiện giá, CTA mở form báo giá chọn sẵn gói; Tài liệu: link PDF ẩn tới khi gửi form, gửi xong tải được PDF (200, `%PDF`), đủ 4 PDF; trang So sánh VI/EN: bảng 10 dòng, product tour 6 ảnh giao diện thật, FAQ JSON-LD; CTA cuối bài trỏ phân hệ + demo + báo giá; ảnh OG riêng 1200×630 của bài trả 200; quản trị: lọc loại “Gọi lại”, huy hiệu ưu tiên, bộ lọc quá 24h, xuất CSV (ADMIN) có BOM + tiêu đề + lead vừa tạo; không lỗi trang | PASS |
@@ -89,16 +89,40 @@ Lỗi đã phát hiện và sửa trong quá trình kiểm thử (test chạy l�
 
 ## 3. Lighthouse 12 (mobile, throttling mô phỏng Slow 4G, server preview có gzip)
 
+Đo lại ngày 18/12/2026 sau đợt tối ưu tốc độ: font rút gọn, CSS một file, JS ưu tiên thấp.
+
 | Trang | Performance | Accessibility | Best practices | SEO | FCP | LCP | TBT | CLS |
 |---|---|---|---|---|---|---|---|---|
-| `/vi` | 88 | 100 | 100 | 100 | 3,0 s | 3,2 s | 0 ms | 0 |
-| `/en/solutions/cost-management` | 95 | 100 | 100 | 100 | 2,3 s | 2,5 s | 70 ms | 0 |
-| `/vi/dang-ky-tu-van` | 90 | 100 | 100 | 100 | 2,9 s | 2,9 s | 0 ms | 0 |
-| `/en/insights/construction-cost-control-wbs-cbs` | 93 | 100 | 100 | 100 | 2,4 s | 2,7 s | 0 ms | 0 |
+| `/vi` | 95 | 100 | 100 | 100 | 1,4 s | 2,9 s | 40 ms | 0 |
+| `/en/solutions/cost-management` | 94 | 100 | 100 | 100 | 1,4 s | 3,0 s | 60 ms | 0 |
+| `/vi/dang-ky-tu-van` | 96 | 100 | 100 | 100 | 1,4 s | 2,8 s | 20 ms | 0 |
+| `/en/insights/construction-cost-control-wbs-cbs` | 93 | 100 | 100 | 100 | 1,4 s | 3,2 s | 60 ms | 0 |
 
-Nhận xét trung thực: LCP mô phỏng của trang chủ (3,2 s) chưa đạt ngưỡng "tốt" 2,5 s của Core Web Vitals trong điều kiện Slow 4G mô phỏng;
-phần lớn là tải font (Inter/Manrope, gồm bộ ký tự tiếng Việt). Đo thực tế trong trình duyệt (mục 2) và triển khai qua HTTP/2 + CDN sẽ thấp hơn.
-Gợi ý tiếp theo: preload font Latin chính, cân nhắc chỉ dùng một họ font cho đoạn văn.
+So với bản trước khi tối ưu (commit `41db4bb`), đo trên cùng máy, cùng lúc, chỉ hạng mục Performance:
+
+| Trang | Điểm (trước → sau) | FCP (trước → sau) | LCP (trước → sau) |
+|---|---|---|---|
+| `/vi` | 83–84 → 94–95 | 3,2 s → 1,4 s | 3,5–3,6 s → 2,9 s |
+| `/en/solutions/cost-management` | 90 → 94 | 2,6 s → 1,4 s | 3,0 s → 3,0 s |
+| `/vi/dang-ky-tu-van` | 85 → 96 | 3,2 s → 1,4 s | 3,4 s → 2,8 s |
+| `/en/insights/construction-cost-control-wbs-cbs` | 89 → 93 | 2,6 s → 1,4 s | 3,2 s → 3,2 s |
+
+Đo trên Chrome thật, Playwright, màn 390 px, mạng 1,6 Mbps và độ trễ 150 ms, CPU chậm 4×, không cache, lấy trung vị 5 lần đo:
+
+| Trang | Dung lượng tải (trước → sau) | Font tải xong (trước → sau) | FCP (trước → sau) |
+|---|---|---|---|
+| `/vi` | 451 KB → 337 KB | 2,61 s → 1,90 s | 340 ms → 340 ms |
+| `/vi/giai-phap/quan-ly-chi-phi` | 458 KB → 344 KB | 2,68 s → 1,95 s | 280 ms → 348 ms |
+| `/en` | 339 KB → 340 KB | 1,74 s → 1,90 s | 368 ms → 336 ms |
+
+Trang tiếng Anh vốn chỉ tải font Latin nên gần như không đổi. Trang tiếng Việt nhẹ hơn khoảng 114 KB (−25%) và chữ hiển thị đúng font sớm hơn khoảng 0,7 s.
+
+Ghi nhận trung thực:
+- LCP mô phỏng vẫn cao hơn ngưỡng "tốt" 2,5 s. Lighthouse tính cả khoảng 190 KB JS dùng để hydrate (react-dom, router, nội dung chữ của cả site) vào chuỗi tải.
+- Trong lần đo thật, LCP quan sát được là 165 ms, và bài E2E (mạng ~1,6 Mbps, CPU 4×) đo LCP trang chủ 384 ms.
+- Muốn giảm tiếp phải tách nội dung chữ theo từng trang. Việc này đụng nhiều file nên chưa làm.
+- Đã thử preload font và bỏ, vì Chrome giữ lần vẽ đầu lâu thêm khoảng 200 ms.
+- So ảnh chụp trước và sau: trang tiếng Anh trùng khớp từng pixel. Trang tiếng Việt chỉ lệch viền khử răng cưa khoảng 1 px, vì trước đây một dòng chữ lấy glyph từ 3 file font nên kerning bị ngắt ở chỗ chuyển file. Hình dạng chữ không đổi.
 
 ## 4. Kiểm tra ảnh chụp sản phẩm
 

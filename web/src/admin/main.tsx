@@ -1,6 +1,6 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import '@fontsource-variable/inter';
+import '../assets/fonts/fonts.css';
 import '../index.css';
 import { AdminApp } from './AdminApp';
 

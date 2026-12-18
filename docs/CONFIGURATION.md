@@ -159,3 +159,18 @@ dự toán EB-D00056 (hạng mục mẫu) → gói thầu phụ GT-001…004 →
 một RFQ còn niêm phong → chọn thầu và hợp đồng HDTP-57-01/03 duyệt bằng tài khoản `gd.duyet.demo` (tài khoản demo riêng để người trình không tự duyệt)
 → nghiệm thu, hồ sơ thanh toán thầu phụ. Bản vẽ KT-101… là bản vẽ sơ đồ mẫu tạo riêng cho demo, có dòng "BẢN VẼ MẪU – DỮ LIỆU DEMO, KHÔNG DÙNG THI CÔNG";
 yêu cầu phê duyệt PDCDT-2026-00001 do tài khoản chủ đầu tư demo `cdt.demo58` yêu cầu bổ sung rồi được trình lại. Tên đối tác "… Demo NN" là tên mẫu.
+
+## Font rút gọn (Inter, Manrope)
+
+Website dùng 2 file `web/src/assets/fonts/{inter,manrope}-vi-wght.woff2`, tạo từ bản variable của Google Fonts (cùng phiên bản với `@fontsource-variable`: Inter 4.001, Manrope 4.505; giấy phép OFL đi kèm trong thư mục). Chỉ cần làm lại khi nâng phiên bản font hoặc khi website cần thêm ký tự mới (ví dụ chữ Hy Lạp). Ký tự ngoài bộ rút gọn tự hiển thị bằng font hệ thống.
+
+```bash
+pip install fonttools brotli
+curl -L -o Inter.ttf "https://raw.githubusercontent.com/google/fonts/main/ofl/inter/Inter%5Bopsz,wght%5D.ttf"
+curl -L -o Manrope.ttf "https://raw.githubusercontent.com/google/fonts/main/ofl/manrope/Manrope%5Bwght%5D.ttf"
+python3 -m fontTools.varLib.instancer Inter.ttf opsz=14 -o Inter-wght.ttf       # bỏ trục opsz như bản fontsource
+U="$(grep -o 'unicode-range: [^;]*' web/src/assets/fonts/fonts.css | head -1 | cut -d' ' -f2-)"
+python3 -m fontTools.subset Inter-wght.ttf --unicodes="$U" --layout-features+=tnum,case,ss01 --flavor=woff2 --output-file=web/src/assets/fonts/inter-vi-wght.woff2
+python3 -m fontTools.subset Manrope.ttf   --unicodes="$U" --layout-features+=tnum,case,ss01 --flavor=woff2 --output-file=web/src/assets/fonts/manrope-vi-wght.woff2
+```
+

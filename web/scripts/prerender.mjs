@@ -8,7 +8,12 @@ const dist = path.join(root, 'dist');
 const { render, pages, locales } = await import(pathToFileURL(path.join(root, 'dist-ssr', 'entry-server.js')).href);
 // Inline the (small, ~8 KB gzip) stylesheet so the prerendered HTML paints without a render-blocking request.
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8').replace(/<link rel="stylesheet"[^>]*href="(\/assets\/[^"]+\.css)"[^>]*>/g,
-  (_, href) => `<style>${fs.readFileSync(path.join(dist, href), 'utf8')}</style>`);
+  (_, href) => `<style>${fs.readFileSync(path.join(dist, href), 'utf8')}</style>`)
+  // No font preload on purpose: measured in Chrome (Slow 4G, 4× CPU) it held the first paint back ~200 ms while the
+  // subset fonts arrived no sooner. The HTML already shows the whole page; the scripts only hydrate it. Low priority lets the fonts and the hero image
+  // (the first paint) take the bandwidth first on slow connections.
+  .replace(/<script type="module" crossorigin/g, '<script type="module" fetchpriority="low" crossorigin')
+  .replace(/<link rel="modulepreload" crossorigin/g, '<link rel="modulepreload" fetchpriority="low" crossorigin');
 const assetFiles = fs.readdirSync(path.join(dist, 'assets'));
 const localeChunks = Object.fromEntries(['vi', 'en'].map(l => [l, assetFiles.find(f => new RegExp(`^${l}-[\\w-]+\\.js$`).test(f))]));
 const siteUrl = (process.env.VITE_SITE_URL || 'https://www.conbase.vn').replace(/\/$/, '');
@@ -16,7 +21,7 @@ const siteUrl = (process.env.VITE_SITE_URL || 'https://www.conbase.vn').replace(
 function write(url, file) {
   const { html, head, lang } = render(url);
   // Preload the page's language chunk (content/{vi,en}) so hydration does not wait for an extra round trip.
-  const preload = localeChunks[lang] ? `<link rel="modulepreload" crossorigin href="/assets/${localeChunks[lang]}">` : '';
+  const preload = localeChunks[lang] ? `<link rel="modulepreload" fetchpriority="low" crossorigin href="/assets/${localeChunks[lang]}">` : '';
   const out = template.replace('<html lang="vi">', `<html lang="${lang}">`).replace('<!--head-->', head + preload).replace('<!--app-->', html);
   const target = path.join(dist, file);
   fs.mkdirSync(path.dirname(target), { recursive: true });

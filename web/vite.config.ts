@@ -44,7 +44,7 @@ export default defineConfig({
   plugins: [react(), articleMeta()],
   server: { port: 5175, proxy: { '/api': 'http://localhost:5090' } },
   build: {
-    sourcemap: false, cssCodeSplit: true, assetsInlineLimit: 2048,
+    sourcemap: false, cssCodeSplit: false, // one stylesheet, inlined into every prerendered page (scripts/prerender.mjs); split CSS made the JS re-fetch it assetsInlineLimit: 2048,
     // Admin is a separate, non-indexed entry: its code is never shipped with the public pages.
     rollupOptions: { input: { main: 'index.html', admin: 'admin/index.html' } },
   },
