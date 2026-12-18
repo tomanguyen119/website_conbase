@@ -50,7 +50,7 @@ Chạy trên bản build production (`scripts/serve.mjs` – clean URL, header b
 |---|---|---|---|
 | pages | 164 | 163 URL (sitemap + `/` + 2 trang cảm ơn): HTTP 200, đúng 1 `<h1>`, title, description, `lang`, canonical, hreflang vi/en/x-default, OG/Twitter, JSON-LD hợp lệ, không lỗi console, mọi ảnh có `alt`, **không lẫn ngôn ngữ** (không có nhãn giao diện tiếng Việt trên trang EN và ngược lại); URL không tồn tại → 404 + noindex | PASS |
 | links | 1 | 206 link nội bộ duy nhất → tất cả 200 (không link gãy) | PASS |
-| images | 1 | Tất cả ảnh sản phẩm khai báo trong `shots.ts` + bản 800px tồn tại, `image/webp`; 212 ảnh minh họa bài viết (+ bản 880px) tồn tại, `image/webp` | PASS |
+| images | 2 | Tất cả ảnh sản phẩm khai báo trong `shots.ts` + bản 800px tồn tại, `image/webp`; 212 ảnh minh họa bài viết (+ bản 880px) tồn tại, `image/webp` | PASS |
 | i18n | 6 | Chuyển VI ⇄ EN giữ đúng trang tương đương (trang chủ, giải pháp, ngành, bài viết, form, giới thiệu) và đổi `lang` | PASS |
 | form | 7 | Gửi rỗng → 7 trường báo lỗi; email/điện thoại sai bị chặn; gửi form tư vấn VI → trang cảm ơn hiển thị mã lead; CTA trang giải pháp chọn sẵn phân hệ; đặt lịch demo EN; lead lưu đủ UTM/landing/consent (xem trong trang quản trị); đổi trạng thái + ghi lịch sử liên hệ trong trang quản trị | PASS |
 | security | 7 | Danh sách lead không đăng nhập → 401; `/admin` noindex; header CSP/XFO/nosniff/Referrer-Policy; không có chuỗi kết nối / mật khẩu trong 224 file build; API từ chối payload thiếu; từ chối POST dạng form; thao tác quản trị không phiên/CSRF → 403 | PASS |
