@@ -28,18 +28,18 @@ Quy trình đăng một đợt bài:
 - Mỗi bài trỏ tới ít nhất 1 phân hệ (`modules`). Khối CTA theo ngữ cảnh cuối bài tự lấy phân hệ đầu tiên.
 - Bài nào cũng phải đối chiếu với `CONBASE_FEATURE_INVENTORY.md` trước khi đăng. Chức năng chưa có thì ghi rõ "lộ trình".
 
-## 3. Phân bổ chủ đề hiện có (103 bài) và khoảng trống
+## 3. Phân bổ chủ đề hiện có (153 bài) và khoảng trống
 
 | Nhóm | Số bài | Ưu tiên đợt tới |
 |---|---|---|
-| Quản trị doanh nghiệp xây dựng | 14 | thấp |
-| Dự toán xây dựng | 14 | thấp |
-| Quản lý mua hàng | 13 | trung bình |
-| Quản lý thi công | 12 | trung bình |
-| Quản lý chi phí | 12 | **cao**: nhóm có tỉ lệ chuyển đổi tốt nhất, gắn với checklist WBS–CBS |
-| Quản lý dự án | 12 | trung bình |
-| Tài chính & dòng tiền | 11 | **cao** |
-| Chuyển đổi số | 9 | **cao**: gắn với trang so sánh Excel và checklist triển khai ERP |
+| Quản trị doanh nghiệp xây dựng | 23 | thấp |
+| Tài chính & dòng tiền | 20 | trung bình |
+| Quản lý chi phí | 19 | trung bình: đã có bài trụ cột đa dự án |
+| Quản lý dự án | 18 | thấp |
+| Quản lý thi công | 18 | thấp |
+| Chuyển đổi số | 17 | trung bình |
+| Dự toán xây dựng | 16 | **cao**: đấu thầu và dự toán ít bài mới |
+| Quản lý mua hàng | 16 | trung bình |
 | AI trong ngành xây dựng | 6 | thấp: AI phần lớn đang ở lộ trình, viết thận trọng |
 
 ## 4. Lịch mẫu 8 tuần (điền tiêu đề cụ thể khi lên kế hoạch)

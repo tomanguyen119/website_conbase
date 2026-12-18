@@ -1,0 +1,465 @@
+{
+  "key": "pending-variations-exposure",
+  "published": "2026-12-18",
+  "cover": "contractDetail",
+  "modules": [
+    "cost",
+    "contracts"
+  ],
+  "related": [
+    "change-order-management",
+    "project-profitability",
+    "cost-to-complete-review",
+    "subcontractor-progress-payment"
+  ],
+  "vi": {
+    "slug": "phat-sinh-chua-duoc-chu-dau-tu-duyet",
+    "title": "Phát sinh chưa được chủ đầu tư duyệt: kiểm soát rủi ro chi phí",
+    "description": "Phát sinh chưa được chủ đầu tư duyệt khiến nhà thầu bỏ tiền trước mà chưa chắc được trả. Cách ghi nhận, theo dõi mức rủi ro và chuẩn bị hồ sơ đàm phán.",
+    "category": "Quản lý chi phí",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 7,
+    "body": [
+      {
+        "type": "p",
+        "text": "Trên công trường, phát sinh hiếm khi chờ giấy tờ. Chủ đầu tư yêu cầu đổi vật liệu trong cuộc họp giao ban, tư vấn giám sát chỉ đạo bổ sung chi tiết qua tin nhắn, bản vẽ sửa đổi về khi đội thi công đã chuẩn bị xong. Nhà thầu thường phải làm trước để không chậm tiến độ, trong khi phụ lục hợp đồng có thể mất vài tháng mới được ký, hoặc không bao giờ được ký với giá trị như đề xuất."
+      },
+      {
+        "type": "p",
+        "text": "Khoảng thời gian giữa lúc bỏ chi phí và lúc phát sinh được duyệt là vùng rủi ro mà nhiều nhà thầu không đo được. Bài viết này giải thích phát sinh chưa duyệt gây rủi ro thế nào, cách ghi nhận thận trọng trong báo cáo quản trị, cách theo dõi mức rủi ro và chuẩn bị hồ sơ đàm phán."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao phát sinh chưa duyệt là rủi ro chi phí lớn?"
+      },
+      {
+        "type": "p",
+        "text": "Một phát sinh chưa được duyệt có hai mặt: phía chi phí đã hoặc sắp xảy ra, phía doanh thu chưa chắc chắn. Rủi ro nằm ở bốn chỗ:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Chi phí đã bỏ ra: vật tư đã mua, nhân công đã làm, thầu phụ đã thi công phần việc phát sinh.",
+          "Giá trị được duyệt có thể thấp hơn đề xuất: chủ đầu tư cắt khối lượng, áp đơn giá khác hoặc cho rằng phần việc đã nằm trong phạm vi hợp đồng.",
+          "Thời gian thu tiền kéo dài: phần việc chưa có phụ lục thì không vào được hồ sơ thanh toán, làm căng dòng tiền.",
+          "Chi phí với thầu phụ đã cam kết bằng lời: thầu phụ làm theo chỉ đạo của ban chỉ huy và sẽ đòi thanh toán dù chủ đầu tư chưa duyệt."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Khi nhiều phát sinh nhỏ cộng dồn, tổng giá trị chưa duyệt có thể lớn hơn biên lợi nhuận dự kiến của cả công trình. Nếu báo cáo lợi nhuận đã tính sẵn doanh thu từ các phát sinh này, ban giám đốc đang nhìn một con số lạc quan không có cơ sở."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "exposure-bars",
+          "kind": "bars",
+          "title": "Phát sinh chưa duyệt so với biên lợi nhuận dự kiến",
+          "caption": "Khi giá trị phát sinh chưa duyệt vượt biên lợi nhuận, kết quả cuối cùng của dự án phụ thuộc vào bàn đàm phán.",
+          "alt": "Biểu đồ cột ví dụ giả định về phát sinh chưa được chủ đầu tư duyệt: chi phí đã bỏ cho phát sinh 2,4 tỷ đồng, giá trị đề xuất 3,1 tỷ đồng, biên lợi nhuận dự kiến của dự án 2,0 tỷ đồng.",
+          "note": "Ví dụ giả định",
+          "unit": "tỷ đ",
+          "items": [
+            {
+              "label": "Chi phí đã bỏ cho phát sinh",
+              "value": 2.4,
+              "tone": "accent"
+            },
+            {
+              "label": "Giá trị phát sinh đề xuất",
+              "value": 3.1
+            },
+            {
+              "label": "Biên lợi nhuận dự kiến",
+              "value": 2.0,
+              "tone": "muted"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Ghi nhận phát sinh chưa duyệt như thế nào cho thận trọng?"
+      },
+      {
+        "type": "p",
+        "text": "Trong báo cáo quản trị, nguyên tắc an toàn là ghi nhận chi phí đầy đủ ngay khi phát sinh, còn doanh thu phát sinh chỉ tính khi đã có căn cứ chắc chắn. Cụ thể:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Chi phí: vật tư xuất dùng, khối lượng thầu phụ nghiệm thu, nhân công cho phần việc phát sinh được ghi vào chi phí thực tế của dự án như mọi chi phí khác, gắn đúng hạng mục và nên có dấu hiệu nhận biết là phần việc phát sinh.",
+          "Doanh thu: không cộng giá trị phát sinh chưa duyệt vào doanh thu hợp đồng trong báo cáo lợi nhuận chính; chỉ đưa vào khi đã có phụ lục hoặc văn bản chấp thuận.",
+          "Dự báo: có thể trình bày một kịch bản riêng “nếu phát sinh được duyệt X%” bên cạnh dự báo chính, nhưng không trộn vào."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Cách hạch toán kế toán đối với doanh thu và chi phí hợp đồng xây dựng phụ thuộc chuẩn mực và quy định hiện hành; doanh nghiệp nên thống nhất với kế toán trưởng hoặc đơn vị kiểm toán. Phần trên chỉ nói về cách trình bày trong báo cáo quản trị nội bộ."
+      },
+      {
+        "type": "quote",
+        "text": "Chi phí phát sinh là chắc chắn ngay khi bỏ ra; doanh thu phát sinh chỉ chắc chắn khi có chữ ký."
+      },
+      {
+        "type": "h2",
+        "text": "Lập sổ theo dõi phát sinh chưa duyệt"
+      },
+      {
+        "type": "p",
+        "text": "Mỗi dự án nên có một danh sách phát sinh được cập nhật ít nhất hằng tháng. Mỗi dòng cần đủ thông tin để ban giám đốc đánh giá rủi ro mà không phải hỏi lại:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "variation-register",
+          "kind": "matrix",
+          "title": "Sổ theo dõi phát sinh chưa duyệt – các cột cần có",
+          "caption": "Ba nhóm thông tin: căn cứ yêu cầu, chi phí đã bỏ và giá trị đề xuất, trạng thái đàm phán. Thiếu nhóm nào cũng khó đánh giá rủi ro.",
+          "alt": "Bảng ví dụ giả định sổ theo dõi phát sinh chưa được chủ đầu tư duyệt với các phát sinh đổi vật liệu sàn, bổ sung tường ngăn, gia cố móng; các cột căn cứ yêu cầu, chi phí đã bỏ, giá trị đề xuất, trạng thái.",
+          "note": "Ví dụ giả định",
+          "corner": "Phát sinh",
+          "columns": [
+            "Căn cứ yêu cầu",
+            "Chi phí đã bỏ",
+            "Đề xuất",
+            "Trạng thái"
+          ],
+          "rows": [
+            {
+              "label": "Đổi vật liệu sàn",
+              "cells": [
+                "Biên bản họp",
+                "0,6 tỷ",
+                "0,8 tỷ",
+                "Đang đàm phán"
+              ]
+            },
+            {
+              "label": "Bổ sung tường ngăn",
+              "cells": [
+                "Bản vẽ sửa đổi",
+                "0,9 tỷ",
+                "1,2 tỷ",
+                "Đã nộp hồ sơ"
+              ]
+            },
+            {
+              "label": "Gia cố móng",
+              "cells": [
+                "Văn bản TVGS",
+                "0,9 tỷ",
+                "1,1 tỷ",
+                "Chờ chủ đầu tư"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Số hiệu, mô tả ngắn, hạng mục liên quan.",
+          "Căn cứ yêu cầu: văn bản, biên bản họp, bản vẽ sửa đổi, chỉ thị của tư vấn giám sát; ghi ngày nhận.",
+          "Chi phí đã bỏ đến nay và chi phí dự kiến để hoàn thành phần việc.",
+          "Giá trị đề xuất với chủ đầu tư và cơ sở tính: khối lượng, đơn giá áp dụng.",
+          "Phát sinh tương ứng với thầu phụ hoặc nhà cung cấp, nếu có.",
+          "Trạng thái: mới phát hiện, đang lập hồ sơ, đã nộp, đang đàm phán, đã duyệt, bị từ chối.",
+          "Người phụ trách và ngày hành động tiếp theo."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Phân loại theo mức chắc chắn"
+      },
+      {
+        "type": "p",
+        "text": "Không phải phát sinh nào cũng rủi ro như nhau. Có thể chia ba nhóm: có văn bản yêu cầu rõ và đơn giá có sẵn trong hợp đồng (khả năng được duyệt cao); có yêu cầu nhưng đơn giá phải thỏa thuận mới (cần đàm phán); chỉ có chỉ đạo miệng hoặc tranh cãi về phạm vi (rủi ro cao). Tổng rủi ro của dự án là chi phí đã bỏ cho nhóm thứ ba cộng phần chênh lệch có thể bị cắt ở nhóm thứ hai."
+      },
+      {
+        "type": "h2",
+        "text": "Kiểm soát phía thầu phụ"
+      },
+      {
+        "type": "p",
+        "text": "Phát sinh chưa duyệt với chủ đầu tư thường kéo theo phát sinh với thầu phụ. Nếu ban chỉ huy giao việc bằng lời, thầu phụ sẽ đòi thanh toán bất kể chủ đầu tư có duyệt hay không. Nên áp dụng:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Giao phần việc phát sinh cho thầu phụ bằng văn bản, ghi rõ khối lượng tạm tính và nguyên tắc xác định đơn giá.",
+          "Ưu tiên điều khoản đơn giá phát sinh thầu phụ được chốt theo đơn giá được chủ đầu tư duyệt khi có thể thỏa thuận.",
+          "Không nghiệm thu thanh toán cho thầu phụ phần vượt hợp đồng khi chưa có phụ lục với thầu phụ.",
+          "Theo dõi song song hai chiều phát sinh: với chủ đầu tư và với thầu phụ, cho cùng một phần việc."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Chuẩn bị hồ sơ đàm phán phát sinh"
+      },
+      {
+        "type": "p",
+        "text": "Phát sinh được duyệt nhanh hay chậm phụ thuộc nhiều vào chất lượng hồ sơ. Một bộ hồ sơ tốt thường gồm: văn bản yêu cầu hoặc biên bản xác nhận chỉ đạo, bản vẽ trước và sau thay đổi, bảng tính khối lượng, phân tích đơn giá có dẫn chiếu đơn giá hợp đồng, ảnh hiện trường có ngày giờ, nhật ký công trường ghi nhận phần việc, và tác động tiến độ nếu có. Nộp sớm, khi các bên còn nhớ rõ bối cảnh, luôn dễ hơn nộp dồn vào cuối dự án."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ theo dõi phát sinh như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trong ConBase Construction ERP, phát sinh được lập trên hợp đồng đang hiệu lực – cả hợp đồng với chủ đầu tư và hợp đồng thầu phụ, nhà cung cấp – với loại tăng, giảm hoặc điều chỉnh, có thể thay đổi khối lượng dòng và gia hạn. Phát sinh đi qua quy trình phê duyệt nội bộ; chỉ khi được duyệt, hệ thống mới cập nhật giá trị hiện hành, sinh phụ lục và ghi phần chênh lệch vào sổ của dự án. Phát sinh còn ở trạng thái nháp hoặc chờ duyệt không làm thay đổi giá trị hợp đồng. Màn hình Phát sinh & thay đổi của dự án tập hợp các phát sinh doanh thu và chi phí cùng trạng thái."
+      },
+      {
+        "type": "p",
+        "text": "Khối lượng nghiệm thu lũy kế, kể cả biên bản đang chờ duyệt, không được vượt khối lượng hợp đồng cộng phát sinh đã duyệt, nên phần việc phát sinh chưa có phụ lục không thể vô tình đi vào hồ sơ thanh toán thầu phụ hoặc chủ đầu tư. Báo cáo lợi nhuận dự án lấy doanh thu từ hợp đồng và phát sinh đã duyệt. Doanh nghiệp cũng có thể lập hồ sơ khiếu nại chi phí hoặc thời gian với căn cứ điều khoản và tài liệu; kết quả khiếu nại không tự đổi giá trị hợp đồng mà phải lập phát sinh, phụ lục. Dự báo dòng tiền có kịch bản phát sinh ngoài dự toán để xem tác động lên số dư tiền."
+      },
+      {
+        "type": "p",
+        "text": "Phát sinh chưa duyệt là một phần tất yếu của thi công. Rủi ro không nằm ở việc có phát sinh, mà ở việc không biết tổng giá trị đang treo là bao nhiêu và báo cáo lợi nhuận đã ngầm tính chúng là chắc chắn."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Có nên tính phát sinh chưa duyệt vào doanh thu dự kiến không?",
+        "a": "Trong báo cáo quản trị chính, nên chỉ tính phát sinh đã có phụ lục hoặc văn bản chấp thuận. Phát sinh chưa duyệt có thể trình bày ở kịch bản riêng để ban giám đốc thấy tiềm năng mà không làm sai lệch con số chính."
+      },
+      {
+        "q": "Có nên dừng thi công phần việc phát sinh khi chưa có phụ lục?",
+        "a": "Tùy điều khoản hợp đồng và tác động tiến độ. Ít nhất cần có văn bản yêu cầu hoặc biên bản xác nhận chỉ đạo trước khi làm; với phần việc giá trị lớn, nên thống nhất nguyên tắc đơn giá trước khi triển khai."
+      },
+      {
+        "q": "Thầu phụ làm phần phát sinh thì thanh toán thế nào khi chủ đầu tư chưa duyệt?",
+        "a": "Nên ký phụ lục với thầu phụ dựa trên khối lượng và đơn giá đã thống nhất, độc lập với tiến độ duyệt của chủ đầu tư, hoặc thỏa thuận rõ nguyên tắc liên thông đơn giá từ đầu. Tránh giao việc bằng lời."
+      },
+      {
+        "q": "Bao lâu nên cập nhật sổ theo dõi phát sinh?",
+        "a": "Tối thiểu mỗi tháng, gắn với kỳ báo cáo chi phí; phát sinh mới nên được ghi vào sổ ngay khi nhận yêu cầu, không đợi có giá trị chính xác."
+      }
+    ]
+  },
+  "en": {
+    "slug": "unapproved-variations-cost-exposure",
+    "title": "Unapproved variations: managing the contractor’s cost exposure",
+    "description": "Variations not yet approved by the client mean the contractor spends before it is sure to be paid. How to record them prudently, track exposure and prepare negotiations.",
+    "category": "Cost management",
+    "author": "ConBase team",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "On site, variations rarely wait for paperwork. The client asks for a material change in a progress meeting, the supervising consultant instructs an extra detail by message, revised drawings arrive after the crew has already prepared. The contractor often has to proceed to protect the schedule, while the contract appendix may take months to be signed, or may never be signed at the value proposed."
+      },
+      {
+        "type": "p",
+        "text": "The period between spending the money and getting the variation approved is a risk zone many contractors cannot measure. This article explains why unapproved variations create risk, how to record them prudently in management reports, how to track the exposure and how to prepare for negotiation."
+      },
+      {
+        "type": "h2",
+        "text": "Why are unapproved variations a major cost risk?"
+      },
+      {
+        "type": "p",
+        "text": "An unapproved variation has two sides: the cost has happened or is about to, while the revenue is uncertain. The risk sits in four places:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Cost already spent: materials bought, labour worked, subcontractors who have built the varied work.",
+          "The approved value may be lower than proposed: the client cuts quantities, applies different rates or argues the work was already in scope.",
+          "Collection takes longer: work without an appendix cannot go into a payment claim, which strains cash flow.",
+          "Verbal commitments to subcontractors: they followed the site team’s instructions and will ask to be paid whether or not the client approves."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "When many small variations accumulate, the total unapproved value can exceed the expected margin of the whole project. If the profit report already counts revenue from these variations, management is looking at an optimistic number with no basis."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "exposure-bars",
+          "kind": "bars",
+          "title": "Unapproved variations against expected margin",
+          "caption": "When unapproved variation value exceeds the project margin, the final result depends on the negotiating table.",
+          "alt": "Hypothetical bar chart of unapproved variations: cost spent on variations VND 2.4 billion, proposed variation value VND 3.1 billion, expected project margin VND 2.0 billion.",
+          "note": "Hypothetical example",
+          "unit": "VND bn",
+          "items": [
+            {
+              "label": "Cost spent on variations",
+              "value": 2.4,
+              "tone": "accent"
+            },
+            {
+              "label": "Proposed variation value",
+              "value": 3.1
+            },
+            {
+              "label": "Expected project margin",
+              "value": 2.0,
+              "tone": "muted"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "How should unapproved variations be recorded prudently?"
+      },
+      {
+        "type": "p",
+        "text": "In management reporting, the safe principle is to record cost in full as it is incurred and to count variation revenue only when there is firm evidence. Specifically:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Cost: materials issued, subcontract quantities certified and labour for varied work are recorded as actual project cost like any other cost, on the right work item and ideally flagged as variation work.",
+          "Revenue: do not add unapproved variation value to contract revenue in the main profit report; include it only once an appendix or written acceptance exists.",
+          "Forecast: you may show a separate scenario such as “if X percent of variations are approved” next to the main forecast, but do not mix them."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "The accounting treatment of construction contract revenue and cost depends on the applicable standards and current regulations; agree it with your chief accountant or auditor. The above concerns internal management reporting only."
+      },
+      {
+        "type": "quote",
+        "text": "Variation cost is certain the moment it is spent; variation revenue is certain only once it is signed."
+      },
+      {
+        "type": "h2",
+        "text": "Keep a register of unapproved variations"
+      },
+      {
+        "type": "p",
+        "text": "Every project should keep a variation register updated at least monthly. Each line needs enough information for management to judge the risk without asking again:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "variation-register",
+          "kind": "matrix",
+          "title": "Unapproved variation register – essential columns",
+          "caption": "Three groups of information: the basis of the instruction, cost spent and value proposed, and negotiation status. Missing any of them makes the risk hard to judge.",
+          "alt": "Hypothetical register of variations not yet approved by the client: floor material change, additional partitions, foundation strengthening; columns for instruction basis, cost spent, proposed value and status.",
+          "note": "Hypothetical example",
+          "corner": "Variation",
+          "columns": [
+            "Instruction basis",
+            "Cost spent",
+            "Proposed",
+            "Status"
+          ],
+          "rows": [
+            {
+              "label": "Floor material change",
+              "cells": [
+                "Meeting minutes",
+                "VND 0.6 bn",
+                "VND 0.8 bn",
+                "Negotiating"
+              ]
+            },
+            {
+              "label": "Extra partitions",
+              "cells": [
+                "Revised drawing",
+                "VND 0.9 bn",
+                "VND 1.2 bn",
+                "Submitted"
+              ]
+            },
+            {
+              "label": "Foundation strengthening",
+              "cells": [
+                "Consultant letter",
+                "VND 0.9 bn",
+                "VND 1.1 bn",
+                "Awaiting client"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Number, short description and related work item.",
+          "Basis of the instruction: letter, meeting minutes, revised drawing or consultant instruction, with the date received.",
+          "Cost spent to date and expected cost to complete the varied work.",
+          "Value proposed to the client and how it was calculated: quantities and rates applied.",
+          "Corresponding variation with subcontractors or suppliers, if any.",
+          "Status: identified, preparing, submitted, negotiating, approved, rejected.",
+          "Owner and date of the next action."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Classify by certainty"
+      },
+      {
+        "type": "p",
+        "text": "Not every variation carries the same risk. Three groups are useful: a clear written instruction with rates already in the contract (likely approval); an instruction but with new rates to agree (needs negotiation); only a verbal instruction or a scope dispute (high risk). The project’s total exposure is the cost spent on the third group plus the amount that may be cut in the second."
+      },
+      {
+        "type": "h2",
+        "text": "Control the subcontractor side"
+      },
+      {
+        "type": "p",
+        "text": "A variation unapproved by the client often comes with a variation to a subcontractor. If the site team instructs verbally, the subcontractor will claim payment regardless of the client’s decision. Apply these rules:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Instruct varied work to subcontractors in writing, stating provisional quantities and how rates will be set.",
+          "Where it can be agreed, link the subcontract variation rate to the rate the client approves.",
+          "Do not certify payment for work beyond the subcontract until a subcontract appendix exists.",
+          "Track both directions of the same variation: with the client and with the subcontractor."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Prepare the variation negotiation file"
+      },
+      {
+        "type": "p",
+        "text": "How quickly a variation is approved depends heavily on the quality of the file. A good file usually includes the written instruction or confirmed minutes, drawings before and after the change, quantity calculations, rate analysis referenced to contract rates, dated site photos, site diary entries recording the work and any schedule impact. Submitting early, while everyone remembers the context, is always easier than submitting everything at the end of the project."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports variation tracking"
+      },
+      {
+        "type": "p",
+        "text": "In ConBase Construction ERP, variations are created on an active contract, both client contracts and subcontracts or supply contracts, as additions, omissions or adjustments, and can change line quantities and extend time. Variations go through internal approval; only when approved does the system update the current value, generate an appendix and post the difference to the project ledger. A variation still in draft or awaiting approval does not change the contract value. The project’s Variations & changes screen lists revenue and cost variations with their status."
+      },
+      {
+        "type": "p",
+        "text": "Cumulative accepted quantities, including acceptances awaiting approval, cannot exceed contract quantities plus approved variations, so varied work without an appendix cannot slip into a subcontractor or client payment claim. The project profitability report takes revenue from contracts and approved variations. Companies can also prepare cost or time claims backed by contract clauses and documents; the claim outcome does not change the contract value by itself, a variation or appendix is still required. The cash flow forecast includes an unbudgeted variation scenario to show the impact on cash balance."
+      },
+      {
+        "type": "p",
+        "text": "Unapproved variations are an inevitable part of construction. The risk is not in having them, but in not knowing how much value is outstanding and in a profit report that quietly treats it as certain."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Should unapproved variations be included in expected revenue?",
+        "a": "In the main management report, include only variations with an appendix or written acceptance. Unapproved variations can be shown in a separate scenario so management sees the potential without distorting the main figure."
+      },
+      {
+        "q": "Should work stop on a variation without an appendix?",
+        "a": "It depends on the contract and schedule impact. At least obtain a written instruction or confirmed minutes before proceeding; for large items agree the rate principle before starting."
+      },
+      {
+        "q": "How are subcontractors paid for varied work the client has not yet approved?",
+        "a": "Sign an appendix with the subcontractor based on agreed quantities and rates, independent of the client’s approval timing, or agree a rate-linking principle up front. Avoid verbal instructions."
+      },
+      {
+        "q": "How often should the variation register be updated?",
+        "a": "At least monthly, in line with the cost report; new variations should be logged as soon as the instruction is received, without waiting for an exact value."
+      }
+    ]
+  }
+}

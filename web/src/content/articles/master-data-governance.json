@@ -1,0 +1,502 @@
+{
+  "key": "master-data-governance",
+  "published": "2026-12-18",
+  "cover": "materials",
+  "modules": [
+    "reporting"
+  ],
+  "related": [
+    "material-coding",
+    "partner-master-data",
+    "cost-code-structure",
+    "phased-excel-exit"
+  ],
+  "vi": {
+    "slug": "chuan-hoa-danh-muc-truoc-khi-trien-khai-erp",
+    "title": "Chuẩn hóa danh mục trước khi lên ERP: ai sở hữu, quy tắc tạo mới",
+    "description": "Chuẩn hóa danh mục dự án, đối tác, vật tư, mã chi phí và người dùng trước khi triển khai ERP xây dựng: ai sở hữu từng danh mục, quy tắc tạo mới, chống trùng và rà soát.",
+    "category": "Chuyển đổi số",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 7,
+    "body": [
+      {
+        "type": "p",
+        "text": "Nhiều dự án triển khai ERP xây dựng gặp khó không phải vì phần mềm, mà vì danh mục. Cùng một nhà cung cấp thép xuất hiện ba lần với ba cách viết tên; cùng một loại xi măng có năm mã khác nhau ở năm công trình; mã chi phí mỗi dự án đặt một kiểu. Khi dữ liệu nền như vậy được đưa vào hệ thống, mọi báo cáo phía sau – chi phí theo vật tư, công nợ theo đối tác, so sánh giá giữa các dự án – đều sai hoặc không tổng hợp được."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này tập trung vào phần quản trị của danh mục: những danh mục nào cần chuẩn hóa trước khi lên ERP, ai sở hữu từng danh mục, quy tắc tạo mới ra sao để không phát sinh trùng lặp, và làm thế nào để danh mục vẫn sạch sau một năm vận hành."
+      },
+      {
+        "type": "h2",
+        "text": "Dữ liệu danh mục là gì và vì sao phải chuẩn hóa trước?"
+      },
+      {
+        "type": "p",
+        "text": "Dữ liệu danh mục (master data) là những dữ liệu nền ít thay đổi, được nhiều nghiệp vụ dùng lại: dự án, đối tác, vật tư, mã chi phí, cơ cấu tổ chức, người dùng. Một đơn hàng chỉ có ý nghĩa khi nó trỏ đúng tới một đối tác, một vật tư, một dự án và một mã chi phí. Nếu các danh mục này lộn xộn, mỗi chứng từ nghiệp vụ đều mang theo sự lộn xộn đó."
+      },
+      {
+        "type": "p",
+        "text": "Chuẩn hóa trước khi lên hệ thống rẻ hơn rất nhiều so với sửa sau. Khi đã có hàng nghìn đơn hàng, phiếu kho, hóa đơn trỏ vào hai mã vật tư trùng nhau, việc gộp chúng lại cần đối chiếu từng chứng từ và rất dễ làm sai số liệu lịch sử."
+      },
+      {
+        "type": "h2",
+        "text": "Những danh mục nào cần chuẩn hóa?"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Dự án: quy tắc mã dự án, tên chuẩn, chủ đầu tư, chi nhánh quản lý, trạng thái. Đây là chiều phân tích quan trọng nhất của doanh nghiệp xây dựng.",
+          "Đối tác: một danh mục chung cho chủ đầu tư, nhà cung cấp, thầu phụ, với mã số thuế là khóa nhận diện, tránh mỗi phòng tự tạo một danh sách riêng.",
+          "Vật tư: mã, tên chuẩn, quy cách, đơn vị tính cơ sở và hệ số quy đổi, nhóm vật tư.",
+          "Mã chi phí (CBS) và WBS: bộ mã chi phí dùng chung toàn doanh nghiệp, quy tắc đặt mã WBS và các mẫu WBS cho loại công trình phổ biến.",
+          "Cơ cấu tổ chức và người dùng: công ty, chi nhánh, phòng ban, vai trò, phạm vi dữ liệu theo dự án."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Ai sở hữu từng danh mục?"
+      },
+      {
+        "type": "p",
+        "text": "Nguyên tắc quan trọng nhất là mỗi danh mục có đúng một chủ sở hữu – thường là một phòng ban – chịu trách nhiệm về chất lượng dữ liệu, duyệt tạo mới và rà soát định kỳ. Người dùng ở các phòng khác có thể đề nghị tạo mới, nhưng không tự tạo tùy ý."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "data-owners",
+          "kind": "matrix",
+          "title": "Chủ sở hữu và quy tắc của từng danh mục",
+          "caption": "Gợi ý phân công tham khảo; mỗi doanh nghiệp điều chỉnh theo cơ cấu của mình, nhưng mỗi danh mục chỉ nên có một chủ sở hữu.",
+          "alt": "Bảng phân công quản trị dữ liệu danh mục khi triển khai ERP xây dựng: dự án, đối tác, vật tư, mã chi phí, người dùng với chủ sở hữu, khóa nhận diện và người duyệt tạo mới.",
+          "corner": "Danh mục",
+          "columns": [
+            "Chủ sở hữu",
+            "Khóa chống trùng",
+            "Duyệt tạo mới"
+          ],
+          "rows": [
+            {
+              "label": "Dự án",
+              "cells": [
+                "Phòng kế hoạch",
+                "Mã dự án theo quy tắc",
+                "Ban giám đốc"
+              ]
+            },
+            {
+              "label": "Đối tác",
+              "cells": [
+                "Phòng mua hàng",
+                "Mã số thuế",
+                "Trưởng phòng mua hàng"
+              ]
+            },
+            {
+              "label": "Vật tư",
+              "cells": [
+                "Phòng vật tư",
+                "Tên chuẩn + quy cách + ĐVT",
+                "Người quản lý danh mục"
+              ]
+            },
+            {
+              "label": "Mã chi phí, WBS",
+              "cells": [
+                "Phòng QS, kế toán",
+                "Cấu trúc mã cố định",
+                "Kế toán trưởng, QS trưởng"
+              ]
+            },
+            {
+              "label": "Người dùng, vai trò",
+              "cells": [
+                "Quản trị hệ thống",
+                "Tài khoản cá nhân",
+                "Trưởng phòng liên quan"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Quy tắc tạo mới để không phát sinh trùng lặp"
+      },
+      {
+        "type": "p",
+        "text": "Trùng lặp hiếm khi do cố ý; nó xảy ra vì người cần dùng không tìm thấy mã có sẵn, hoặc cho rằng tạo mới nhanh hơn tìm kiếm. Quy tắc tạo mới cần làm cho việc tìm kiếm dễ hơn việc tạo mới, và làm cho việc tạo mới có một bước kiểm tra."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "new-record-flow",
+          "kind": "flow",
+          "title": "Quy trình tạo mới một mã danh mục",
+          "caption": "Mã mới bắt đầu ở trạng thái nháp, được kiểm tra trùng và duyệt trước khi được dùng trên chứng từ; mã không dùng nữa được ngừng hoạt động thay vì xóa.",
+          "alt": "Quy trình quản trị tạo mới dữ liệu danh mục trong ERP xây dựng: tìm mã có sẵn, đề nghị tạo mới ở trạng thái nháp, kiểm tra trùng, chủ sở hữu duyệt kích hoạt, rà soát định kỳ và ngừng hoạt động mã không dùng.",
+          "steps": [
+            {
+              "label": "Tìm mã có sẵn",
+              "detail": "Tìm theo tên không dấu, mã, quy cách"
+            },
+            {
+              "label": "Đề nghị tạo mới",
+              "detail": "Trạng thái nháp, đủ thông tin bắt buộc"
+            },
+            {
+              "label": "Kiểm tra trùng",
+              "detail": "So tên chuẩn, quy cách, mã số thuế"
+            },
+            {
+              "label": "Chủ sở hữu duyệt",
+              "detail": "Kích hoạt để dùng trên chứng từ"
+            },
+            {
+              "label": "Rà soát định kỳ",
+              "detail": "Ngừng hoạt động mã không dùng, không xóa"
+            }
+          ],
+          "highlight": 2
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Quy tắc đặt tên chuẩn"
+      },
+      {
+        "type": "p",
+        "text": "Với vật tư, tên chuẩn nên theo thứ tự cố định: loại vật tư, quy cách, tiêu chuẩn hoặc mác, thương hiệu nếu cần phân biệt. Ví dụ “Thép thanh vằn D16 CB400-V” thay vì “sắt 16”, “thép phi 16” hay “D16”. Đơn vị tính cơ sở chọn một lần, các đơn vị mua bán khác khai báo bằng hệ số quy đổi. Với đối tác, dùng tên pháp nhân đầy đủ theo đăng ký kinh doanh và mã số thuế làm khóa nhận diện."
+      },
+      {
+        "type": "h3",
+        "text": "Ngừng hoạt động, không xóa"
+      },
+      {
+        "type": "p",
+        "text": "Một mã đã được dùng trên chứng từ thì không nên xóa, vì sẽ làm mất liên kết lịch sử. Khi phát hiện trùng hoặc mã không còn dùng, chuyển mã sang trạng thái ngừng hoạt động để không ai chọn được trên chứng từ mới, còn dữ liệu cũ vẫn giữ nguyên."
+      },
+      {
+        "type": "quote",
+        "text": "Danh mục sạch không phải là kết quả của một đợt dọn dẹp, mà là kết quả của một quy tắc được giữ mỗi ngày."
+      },
+      {
+        "type": "h2",
+        "text": "Kế hoạch chuẩn hóa trong 6–8 tuần trước khi lên hệ thống"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Tuần 1–2: thu thập danh sách hiện có từ các phòng và công trình; chỉ định chủ sở hữu từng danh mục.",
+          "Tuần 2–3: thống nhất quy tắc mã, quy tắc đặt tên, trường bắt buộc; chọn bộ mã chi phí dùng chung.",
+          "Tuần 3–5: làm sạch – gộp trùng, chuẩn hóa tên, bổ sung mã số thuế, đơn vị tính và hệ số quy đổi; đánh dấu mã không còn dùng.",
+          "Tuần 5–6: đưa dữ liệu lên hệ thống, kiểm tra mẫu ngẫu nhiên, sửa lỗi.",
+          "Tuần 7–8: ban hành quy trình tạo mới, đào tạo người đề nghị và người duyệt, lên lịch rà soát hằng quý."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Không cần làm sạch toàn bộ lịch sử. Với vật tư, nên ưu tiên những mã có giao dịch trong 12–24 tháng gần nhất; với đối tác, ưu tiên các đối tác còn hợp đồng hoặc còn công nợ. Phần còn lại có thể lưu trữ ngoài hệ thống để tra cứu."
+      },
+      {
+        "type": "h2",
+        "text": "Làm sao giữ danh mục sạch sau khi vận hành?"
+      },
+      {
+        "type": "p",
+        "text": "Sau go-live, áp lực tạo mã mới tăng nhanh vì mỗi công trình phát sinh vật tư, đối tác, hạng mục riêng. Nếu không có nhịp rà soát, chỉ sau vài tháng danh mục lại xuất hiện mã trùng và mã tạm. Một nhịp đơn giản là rà soát hằng quý do chủ sở hữu từng danh mục thực hiện:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Lọc các mã mới tạo trong quý, kiểm tra tên chuẩn, quy cách, đơn vị tính.",
+          "Tìm các cặp mã có tên gần giống nhau để xác định trùng.",
+          "Chuyển sang ngừng hoạt động các mã không phát sinh giao dịch trong thời gian dài.",
+          "Ghi lại các lỗi lặp lại để cập nhật quy tắc và đào tạo lại người đề nghị."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Dấu hiệu danh mục đang xuống cấp thường lộ ra trong báo cáo trước tiên: cùng một vật tư có nhiều đơn giá bình quân khác nhau, công nợ của một nhà cung cấp tách thành nhiều dòng, chi phí rơi vào mã “khác” ngày càng lớn. Khi thấy những dấu hiệu này, hãy rà soát danh mục trước khi nghi ngờ báo cáo."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ quản trị danh mục như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP dùng một danh mục đối tác chung cho chủ đầu tư, nhà cung cấp và thầu phụ, có danh bạ liên hệ và tài khoản ngân hàng. Danh mục vật tư có trạng thái nháp, đang hoạt động, ngừng hoạt động và cơ chế phát hiện trùng; mỗi vật tư có mã nội bộ và có thể gắn mã của nhà sản xuất, nhà cung cấp, mã quốc tế; nhóm, loại, thương hiệu, nhà sản xuất, đơn vị tính và hệ số quy đổi được quản lý tập trung. Danh mục vật tư hiện chưa có chức năng nhập từ Excel, nên dữ liệu ban đầu được tạo trực tiếp trên hệ thống – đây cũng là cơ hội để chuẩn hóa từng mã."
+      },
+      {
+        "type": "p",
+        "text": "Bộ mã chi phí CBS có thuộc tính trực tiếp hay gián tiếp, cố định hay biến đổi và quy tắc phân bổ, kèm bộ mặc định 11 nhóm nạp khi cần; WBS hỗ trợ mẫu, quy tắc mã và nhập, xuất Excel. Cơ cấu công ty, chi nhánh, phòng ban được quản lý dạng cây; quyền theo vai trò và phạm vi dữ liệu theo dự án được kiểm tra phía máy chủ, mọi thay đổi được ghi nhật ký. Đội ngũ ConBase có thể cùng doanh nghiệp rà soát danh mục hiện có trong giai đoạn chuẩn bị triển khai."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Cần chuẩn hóa những danh mục nào trước khi triển khai ERP xây dựng?",
+        "a": "Tối thiểu gồm dự án, đối tác, vật tư, mã chi phí và WBS, cơ cấu tổ chức và người dùng. Đây là dữ liệu nền mà mọi chứng từ nghiệp vụ đều trỏ tới."
+      },
+      {
+        "q": "Ai nên chịu trách nhiệm danh mục vật tư?",
+        "a": "Một chủ sở hữu duy nhất, thường là phòng vật tư hoặc mua hàng, chịu trách nhiệm duyệt tạo mới, chống trùng và rà soát định kỳ. Người dùng khác chỉ đề nghị tạo mới."
+      },
+      {
+        "q": "Làm sao tránh tạo trùng nhà cung cấp?",
+        "a": "Dùng mã số thuế làm khóa nhận diện, tên pháp nhân đầy đủ theo đăng ký kinh doanh, và một danh mục đối tác chung cho mọi phòng ban thay vì mỗi phòng một danh sách."
+      },
+      {
+        "q": "Mã vật tư trùng thì nên xóa hay gộp?",
+        "a": "Nếu mã đã được dùng trên chứng từ, không nên xóa. Hãy chọn một mã chuẩn để dùng tiếp và chuyển mã trùng sang trạng thái ngừng hoạt động để giữ lịch sử."
+      },
+      {
+        "q": "ConBase có nhập danh mục vật tư từ Excel không?",
+        "a": "Hiện chưa. Danh mục vật tư được tạo trực tiếp trên hệ thống, có trạng thái nháp và cảnh báo trùng. WBS, ngân sách, định mức và bảng giá thì nhập được từ Excel."
+      }
+    ]
+  },
+  "en": {
+    "slug": "master-data-governance-before-erp",
+    "title": "Master data governance before an ERP: owners and rules for new records",
+    "description": "Standardise project, partner, material, cost code and user master data before a construction ERP: catalogue owners, rules for new records, duplicate control and reviews.",
+    "category": "Digital transformation",
+    "author": "ConBase team",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Many construction ERP implementations struggle not because of the software but because of master data. The same steel supplier appears three times under three spellings; the same cement has five codes on five sites; every project names its cost codes differently. Once such data goes into a system, every downstream report – cost by material, balances by partner, price comparisons across projects – is wrong or cannot be consolidated."
+      },
+      {
+        "type": "p",
+        "text": "This article focuses on the governance side: which catalogues to standardise before going live, who owns each, what rules govern new records so duplicates do not appear, and how to keep catalogues clean after a year of use."
+      },
+      {
+        "type": "h2",
+        "text": "What is master data and why standardise it first?"
+      },
+      {
+        "type": "p",
+        "text": "Master data is slow-changing foundational data reused by many processes: projects, partners, materials, cost codes, the organisation structure and users. A purchase order only means something when it points to the right partner, material, project and cost code. If those catalogues are messy, every transaction carries the mess with it."
+      },
+      {
+        "type": "p",
+        "text": "Standardising before go-live is far cheaper than fixing afterwards. Once thousands of orders, stock documents and invoices point to two duplicate material codes, merging them means checking every document and risks corrupting historical figures."
+      },
+      {
+        "type": "h2",
+        "text": "Which catalogues need standardising?"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Projects: code rules, standard names, client, managing branch, status. This is the most important analysis dimension for a contractor.",
+          "Partners: one shared catalogue for clients, suppliers and subcontractors, with the tax code as the identifying key, instead of each department keeping its own list.",
+          "Materials: code, standard name, specification, base unit with conversion factors, material group.",
+          "Cost codes (CBS) and WBS: one company-wide cost code set, WBS coding rules and WBS templates for common project types.",
+          "Organisation and users: companies, branches, departments, roles and project-level data scope."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Who owns each catalogue?"
+      },
+      {
+        "type": "p",
+        "text": "The key principle is that each catalogue has exactly one owner – usually a department – accountable for data quality, approving new records and periodic review. Users in other departments may request new records but do not create them at will."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "data-owners",
+          "kind": "matrix",
+          "title": "Owners and rules for each catalogue",
+          "caption": "A suggested allocation; each company adapts it to its structure, but each catalogue should have only one owner.",
+          "alt": "Master data governance table for a construction ERP: projects, partners, materials, cost codes and users with their owner, duplicate-control key and approver for new records.",
+          "corner": "Catalogue",
+          "columns": [
+            "Owner",
+            "Duplicate key",
+            "Approves new records"
+          ],
+          "rows": [
+            {
+              "label": "Projects",
+              "cells": [
+                "Planning department",
+                "Project code by rule",
+                "Board of directors"
+              ]
+            },
+            {
+              "label": "Partners",
+              "cells": [
+                "Procurement",
+                "Tax code",
+                "Head of procurement"
+              ]
+            },
+            {
+              "label": "Materials",
+              "cells": [
+                "Materials department",
+                "Name + spec + unit",
+                "Catalogue manager"
+              ]
+            },
+            {
+              "label": "Cost codes, WBS",
+              "cells": [
+                "QS and accounting",
+                "Fixed code structure",
+                "Chief accountant, chief QS"
+              ]
+            },
+            {
+              "label": "Users, roles",
+              "cells": [
+                "System administrator",
+                "Personal account",
+                "Relevant department head"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Rules for new records that prevent duplicates"
+      },
+      {
+        "type": "p",
+        "text": "Duplicates are rarely deliberate; they happen because the person who needs a code cannot find the existing one, or thinks creating is faster than searching. Rules for new records must make searching easier than creating, and put a check on creation."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "new-record-flow",
+          "kind": "flow",
+          "title": "Creating a new master data record",
+          "caption": "A new code starts as a draft, is checked for duplicates and approved before use on transactions; codes no longer needed are deactivated rather than deleted.",
+          "alt": "Master data governance process in a construction ERP: search existing codes, request a new record as draft, check for duplicates, owner approves and activates, periodic review deactivates unused codes.",
+          "steps": [
+            {
+              "label": "Search existing codes",
+              "detail": "By name without accents, code, specification"
+            },
+            {
+              "label": "Request a new record",
+              "detail": "Draft status, all mandatory fields"
+            },
+            {
+              "label": "Check for duplicates",
+              "detail": "Compare standard name, spec, tax code"
+            },
+            {
+              "label": "Owner approves",
+              "detail": "Activated for use on transactions"
+            },
+            {
+              "label": "Periodic review",
+              "detail": "Deactivate unused codes, never delete"
+            }
+          ],
+          "highlight": 2
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Standard naming rules"
+      },
+      {
+        "type": "p",
+        "text": "For materials, use a fixed order: material type, size, standard or grade, and brand if needed. For example “Deformed bar D16 CB400-V” instead of “iron 16”, “steel phi 16” or “D16”. Choose the base unit once and declare other purchasing units through conversion factors. For partners, use the full legal name from the business registration and the tax code as the identifier."
+      },
+      {
+        "type": "h3",
+        "text": "Deactivate, do not delete"
+      },
+      {
+        "type": "p",
+        "text": "A code already used on transactions should not be deleted, as that breaks historical links. When a duplicate or unused code is found, set it to inactive so nobody can pick it on new documents while old data stays intact."
+      },
+      {
+        "type": "quote",
+        "text": "Clean master data is not the result of one clean-up; it is the result of a rule kept every day."
+      },
+      {
+        "type": "h2",
+        "text": "A 6–8 week standardisation plan before go-live"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Weeks 1–2: collect existing lists from departments and sites; appoint an owner for each catalogue.",
+          "Weeks 2–3: agree code rules, naming rules and mandatory fields; choose the shared cost code set.",
+          "Weeks 3–5: clean up – merge duplicates, standardise names, add tax codes, units and conversions; flag codes no longer used.",
+          "Weeks 5–6: load data into the system, spot-check random samples, fix errors.",
+          "Weeks 7–8: issue the new-record procedure, train requesters and approvers, schedule quarterly reviews."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "There is no need to clean all history. For materials, prioritise codes with transactions in the last 12–24 months; for partners, those with live contracts or open balances. The rest can be archived outside the system for reference."
+      },
+      {
+        "type": "h2",
+        "text": "How do you keep catalogues clean after go-live?"
+      },
+      {
+        "type": "p",
+        "text": "After go-live, pressure to create new codes rises quickly because every project brings its own materials, partners and items. Without a review rhythm, duplicates and temporary codes reappear within months. A simple rhythm is a quarterly review by each catalogue owner:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Filter codes created in the quarter and check standard names, specifications and units.",
+          "Look for pairs of codes with near-identical names to identify duplicates.",
+          "Deactivate codes with no transactions for a long period.",
+          "Record recurring mistakes to update the rules and retrain requesters."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Signs that a catalogue is degrading usually show up in reports first: one material with several different average prices, a supplier’s balance split across several lines, and a growing share of cost landing on an “other” code. When you see these signs, review the catalogue before doubting the report."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports master data governance"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP uses one shared partner catalogue for clients, suppliers and subcontractors, with contacts and bank accounts. The material catalogue has draft, active and inactive statuses and duplicate detection; each material has an internal code and can carry manufacturer, supplier and international codes; groups, categories, brands, manufacturers, units and conversions are managed centrally. The material catalogue cannot yet be imported from Excel, so initial data is created directly in the system – which is also a chance to standardise each code."
+      },
+      {
+        "type": "p",
+        "text": "CBS cost codes carry direct or indirect, fixed or variable attributes and allocation rules, with a default 11-group set loaded on demand; the WBS supports templates, code patterns and Excel import and export. Companies, branches and departments are managed as a tree; role-based permissions and project data scope are checked on the server, and every change is logged. The ConBase team can review your existing catalogues with you during implementation preparation."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Which catalogues should be standardised before a construction ERP?",
+        "a": "At minimum projects, partners, materials, cost codes and WBS, the organisation structure and users. Every business document points to this foundational data."
+      },
+      {
+        "q": "Who should own the material catalogue?",
+        "a": "A single owner, usually the materials or procurement department, responsible for approving new records, preventing duplicates and periodic review. Other users only request new codes."
+      },
+      {
+        "q": "How do we avoid duplicate suppliers?",
+        "a": "Use the tax code as the identifier, the full legal name from the business registration, and one shared partner catalogue for all departments instead of separate lists."
+      },
+      {
+        "q": "Should duplicate material codes be deleted or merged?",
+        "a": "If a code has been used on documents, do not delete it. Pick one standard code going forward and set the duplicate to inactive to preserve history."
+      },
+      {
+        "q": "Can ConBase import the material catalogue from Excel?",
+        "a": "Not currently. Materials are created directly in the system with draft status and duplicate warnings. WBS, budgets, norms and price lists can be imported from Excel."
+      }
+    ]
+  }
+}

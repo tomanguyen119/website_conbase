@@ -1,0 +1,548 @@
+{
+  "key": "high-risk-work-permits",
+  "published": "2026-12-18",
+  "cover": "safety",
+  "modules": [
+    "quality"
+  ],
+  "related": [
+    "toolbox-talk-safety",
+    "site-safety-records",
+    "hold-point-inspection",
+    "four-eyes-approval"
+  ],
+  "vi": {
+    "slug": "giay-phep-lam-viec-rui-ro-cao",
+    "title": "Giấy phép làm việc cho công việc rủi ro cao trên công trường",
+    "description": "Giấy phép làm việc (PTW) cho công việc nóng, làm việc trên cao, không gian hạn chế: ai cấp, kiểm tra gì trước khi làm, đóng giấy phép và lưu hồ sơ thế nào.",
+    "category": "Quản lý thi công",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 7,
+    "body": [
+      {
+        "type": "p",
+        "text": "Giấy phép làm việc (permit to work – PTW) là cơ chế kiểm soát dành cho những công việc có rủi ro cao trên công trường: hàn cắt gần vật liệu dễ cháy, làm việc trên cao không có lan can cố định, vào hố ga, bể ngầm hay không gian hạn chế, làm việc gần đường dây điện, cẩu lắp đặc biệt. Ý tưởng rất đơn giản: trước khi bắt đầu, phải có người có thẩm quyền kiểm tra điều kiện an toàn và ký cho phép; khi xong, phải đóng giấy phép và xác nhận khu vực đã an toàn. Thực tế, giấy phép làm việc dễ biến thành một tờ giấy ký sẵn. Bài viết này trình bày cách tổ chức giấy phép làm việc có thực chất: công việc nào cần, kiểm tra gì, ai ký, và lưu hồ sơ ra sao."
+      },
+      {
+        "type": "h2",
+        "text": "Công việc nào cần giấy phép làm việc?"
+      },
+      {
+        "type": "p",
+        "text": "Danh mục cụ thể nên theo kế hoạch an toàn của dự án, yêu cầu của chủ đầu tư và quy định hiện hành về an toàn, vệ sinh lao động. Các nhóm công việc thường được yêu cầu giấy phép:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Công việc nóng (hot work): hàn, cắt bằng ngọn lửa, mài phát tia lửa, đặc biệt gần vật liệu dễ cháy hoặc trong công trình đang hoàn thiện.",
+          "Làm việc trên cao: tại mép sàn chưa có lan can, trên mái, trên giàn giáo treo, sàn thao tác di động.",
+          "Không gian hạn chế: hố ga, bể nước ngầm, đường hầm kỹ thuật, bồn chứa – nơi có nguy cơ thiếu oxy hoặc khí độc.",
+          "Công việc liên quan điện: đấu nối, làm việc gần đường dây đang mang điện, cần cô lập nguồn.",
+          "Đào sâu, cẩu lắp đặc biệt: đào gần công trình lân cận, cẩu vật nặng qua khu vực có người."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "Giấy phép làm việc không làm cho công việc an toàn; nó buộc người làm và người cấp phép dừng lại kiểm tra trước khi rủi ro xảy ra."
+      },
+      {
+        "type": "h2",
+        "text": "Một giấy phép làm việc cần có những nội dung gì?"
+      },
+      {
+        "type": "p",
+        "text": "Mẫu giấy phép khác nhau giữa các doanh nghiệp, nhưng nên có tối thiểu:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Mô tả công việc, vị trí chính xác, thời gian hiệu lực (thường trong một ca).",
+          "Người đề nghị, người thực hiện và người giám sát trực tiếp.",
+          "Mối nguy và biện pháp kiểm soát: cô lập năng lượng, đo khí, thiết bị chữa cháy, dây an toàn, khoanh vùng.",
+          "Danh mục kiểm tra trước khi bắt đầu, có chữ ký xác nhận từng mục.",
+          "Chữ ký của người cấp phép – người có thẩm quyền và không phải người thực hiện.",
+          "Phần đóng giấy phép: xác nhận công việc kết thúc, khu vực đã dọn dẹp, đã an toàn (ví dụ canh lửa sau công việc nóng)."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "permit-lifecycle",
+          "kind": "flow",
+          "title": "Vòng đời một giấy phép làm việc",
+          "caption": "Giấy phép chỉ có hiệu lực trong phạm vi và thời gian ghi trên giấy; khi điều kiện thay đổi, phải dừng và cấp lại thay vì “làm nốt”.",
+          "alt": "Sơ đồ quy trình giấy phép làm việc cho công việc rủi ro cao: đề nghị cấp phép, đánh giá rủi ro và biện pháp, kiểm tra hiện trường trước khi làm, người có thẩm quyền ký cấp phép, thực hiện có giám sát, đóng giấy phép xác nhận an toàn.",
+          "highlight": 2,
+          "steps": [
+            {
+              "label": "Đề nghị cấp phép",
+              "detail": "Công việc, vị trí, thời gian"
+            },
+            {
+              "label": "Đánh giá rủi ro",
+              "detail": "Mối nguy và biện pháp kiểm soát"
+            },
+            {
+              "label": "Kiểm tra hiện trường",
+              "detail": "Đo khí, cô lập, thiết bị, khoanh vùng"
+            },
+            {
+              "label": "Ký cấp phép",
+              "detail": "Người có thẩm quyền, khác người làm"
+            },
+            {
+              "label": "Thực hiện, giám sát",
+              "detail": "Dừng khi điều kiện thay đổi"
+            },
+            {
+              "label": "Đóng giấy phép",
+              "detail": "Xác nhận khu vực đã an toàn"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Kiểm tra gì cho từng loại công việc?"
+      },
+      {
+        "type": "p",
+        "text": "Mỗi loại công việc có những kiểm tra trọng tâm khác nhau. Bảng dưới đây là gợi ý để xây dựng danh mục kiểm tra; nội dung chi tiết cần theo biện pháp thi công và quy định áp dụng của dự án."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "permit-checks",
+          "kind": "matrix",
+          "title": "Kiểm tra trọng tâm theo loại giấy phép làm việc",
+          "caption": "Gợi ý để xây dựng danh mục kiểm tra; mỗi dự án cần điều chỉnh theo biện pháp thi công và yêu cầu an toàn của mình.",
+          "alt": "Bảng kiểm tra trước khi cấp giấy phép làm việc: công việc nóng cần dọn vật liệu cháy, bình chữa cháy, canh lửa; làm việc trên cao cần dây an toàn, điểm neo, khoanh vùng; không gian hạn chế cần đo khí, thông gió, người canh cửa.",
+          "corner": "Loại công việc",
+          "columns": [
+            "Trước khi làm",
+            "Trong khi làm",
+            "Khi kết thúc"
+          ],
+          "rows": [
+            {
+              "label": "Công việc nóng",
+              "cells": [
+                "Dọn vật liệu cháy, bình CC",
+                "Người canh lửa",
+                "Canh lửa sau khi xong"
+              ]
+            },
+            {
+              "label": "Làm việc trên cao",
+              "cells": [
+                "Điểm neo, dây an toàn",
+                "Khoanh vùng bên dưới",
+                "Thu dọn dụng cụ"
+              ]
+            },
+            {
+              "label": "Không gian hạn chế",
+              "cells": [
+                "Đo khí, thông gió",
+                "Người canh ở cửa",
+                "Đếm người ra đủ"
+              ]
+            },
+            {
+              "label": "Công việc điện",
+              "cells": [
+                "Cô lập, treo biển, khóa",
+                "Kiểm tra không điện áp",
+                "Gỡ khóa có xác nhận"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Ai được cấp phép và vì sao phải tách vai trò?"
+      },
+      {
+        "type": "p",
+        "text": "Nguyên tắc quan trọng nhất: người cấp phép không nên là người thực hiện công việc. Khi đội trưởng tự cấp phép cho tổ mình, áp lực tiến độ dễ khiến các bước kiểm tra bị bỏ qua. Một cách phân vai phổ biến:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Người đề nghị: kỹ sư phụ trách hoặc đội trưởng thầu phụ.",
+          "Người cấp phép: cán bộ an toàn hoặc chỉ huy trưởng, theo phân cấp của dự án.",
+          "Người giám sát trực tiếp: có mặt trong suốt thời gian làm việc, có quyền dừng công việc."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Khi điều kiện thay đổi"
+      },
+      {
+        "type": "p",
+        "text": "Giấy phép được cấp cho điều kiện tại thời điểm kiểm tra. Nếu thời tiết thay đổi (gió mạnh khi làm việc trên cao), có người lạ vào khu vực, hoặc công việc mở rộng sang vị trí khác, giấy phép cần bị tạm dừng và đánh giá lại. Đây là điểm người lao động thường bỏ qua nhất, nên cần được nhắc trong họp an toàn đầu ca."
+      },
+      {
+        "type": "h2",
+        "text": "Lưu hồ sơ giấy phép làm việc"
+      },
+      {
+        "type": "p",
+        "text": "Hồ sơ giấy phép làm việc có giá trị khi xảy ra sự cố, khi chủ đầu tư kiểm tra hoặc khi rà soát cuối tháng. Nên lưu:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Bản giấy phép đã ký, kể cả phần đóng giấy phép.",
+          "Kết quả đo khí, biên bản cô lập năng lượng nếu có.",
+          "Sổ theo dõi các giấy phép đã cấp theo ngày, loại công việc, vị trí, thầu phụ thực hiện.",
+          "Các trường hợp dừng giấy phép và lý do."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Thống kê đơn giản như số giấy phép theo loại công việc mỗi tuần giúp ban chỉ huy biết giai đoạn nào rủi ro cao đang tập trung, để tăng cường giám sát."
+      },
+      {
+        "type": "h2",
+        "text": "Những sai lầm thường gặp"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Giấy phép ký sẵn hàng loạt từ đầu tuần.",
+          "Người thực hiện tự cấp phép cho mình.",
+          "Không đóng giấy phép, không có canh lửa sau công việc nóng.",
+          "Giấy phép không ghi vị trí cụ thể, dùng cho cả tầng hoặc cả công trình.",
+          "Không nhắc đến giấy phép trong toolbox talk, người lao động không biết điều kiện của giấy phép."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Liên kết giấy phép làm việc với các hồ sơ an toàn khác"
+      },
+      {
+        "type": "p",
+        "text": "Giấy phép làm việc không đứng một mình. Nó nên được nhắc trong họp an toàn đầu ca của tổ thực hiện, được kiểm tra trong các lần kiểm tra an toàn hiện trường, và được xem lại khi có vi phạm hoặc sự cố liên quan. Khi một cận sự cố xảy ra trong lúc làm công việc nóng, câu hỏi đầu tiên nên là: giấy phép có được cấp không, các biện pháp ghi trên giấy phép có được thực hiện không, và ai là người giám sát trực tiếp. Hồ sơ đầy đủ giúp trả lời nhanh và rút ra bài học cho cả công trường, thay vì chỉ quy trách nhiệm cho một cá nhân."
+      },
+      {
+        "type": "p",
+        "text": "Với thầu phụ, nên đưa yêu cầu tuân thủ giấy phép làm việc vào hợp đồng và nội quy công trường, kèm chế tài khi vi phạm. Vi phạm được ghi nhận với đơn vị chịu trách nhiệm cũng là dữ liệu hữu ích khi đánh giá thầu phụ cho các gói thầu sau."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ quản lý giấy phép làm việc như thế nào?"
+      },
+      {
+        "type": "p",
+        "text": "Ở thời điểm hiện tại, ConBase hỗ trợ ghi nhận giấy phép làm việc như một loại hồ sơ an toàn của dự án, bên cạnh kiểm tra an toàn, toolbox talk, vi phạm và huấn luyện. Mỗi bản ghi có ngày, mô tả công việc và điều kiện, đối tác thực hiện (ví dụ thầu phụ) và người lập, giúp có một sổ theo dõi giấy phép theo dự án."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Bản giấy phép đã ký có thể được quét và tải lên kho tài liệu của dự án, kèm phiên bản và mức bảo mật.",
+          "Vi phạm an toàn phát hiện khi kiểm tra công việc có giấy phép được ghi với mức độ và mở cho đến khi có biện pháp khắc phục.",
+          "Sự cố, cận sự cố được ghi riêng, bắt buộc nguyên nhân gốc và báo giám đốc dự án khi mức độ cao."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Quy trình đề nghị – duyệt – đóng giấy phép làm việc trên hệ thống (cấp phép điện tử, danh mục kiểm tra theo loại công việc, chữ ký của người cấp phép) hiện đang trong lộ trình phát triển. Trong thời gian này, việc cấp và đóng giấy phép vẫn thực hiện trên mẫu giấy theo quy trình của doanh nghiệp, ConBase dùng để lưu vết và tổng hợp."
+      },
+      {
+        "type": "p",
+        "text": "Giấy phép làm việc chỉ có giá trị khi được dùng như một lần dừng lại thực sự để kiểm tra. Mẫu giấy đơn giản, phân vai rõ ràng và việc đóng giấy phép nghiêm túc là ba yếu tố quan trọng hơn bất kỳ công cụ nào."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Giấy phép làm việc (PTW) là gì?",
+        "a": "Là văn bản cho phép thực hiện một công việc rủi ro cao tại vị trí và thời gian xác định, sau khi người có thẩm quyền đã kiểm tra các điều kiện an toàn. Khi kết thúc, giấy phép được đóng và xác nhận khu vực an toàn."
+      },
+      {
+        "q": "Những công việc nào thường cần giấy phép làm việc?",
+        "a": "Công việc nóng như hàn cắt, làm việc trên cao không có lan can cố định, làm việc trong không gian hạn chế, công việc điện cần cô lập nguồn, đào sâu và cẩu lắp đặc biệt. Danh mục cụ thể theo kế hoạch an toàn của dự án."
+      },
+      {
+        "q": "Ai nên ký cấp giấy phép làm việc?",
+        "a": "Người có thẩm quyền theo phân cấp của dự án, thường là cán bộ an toàn hoặc chỉ huy trưởng, và không nên là người trực tiếp thực hiện công việc."
+      },
+      {
+        "q": "Giấy phép làm việc có hiệu lực bao lâu?",
+        "a": "Thường trong một ca hoặc một ngày, cho một vị trí cụ thể. Khi điều kiện thay đổi hoặc công việc mở rộng sang vị trí khác, cần dừng và đánh giá lại."
+      },
+      {
+        "q": "ConBase có quy trình duyệt giấy phép làm việc điện tử không?",
+        "a": "Hiện chưa. ConBase ghi nhận giấy phép làm việc như một hồ sơ an toàn của dự án và lưu bản quét giấy phép; quy trình đề nghị, duyệt và đóng giấy phép trên hệ thống đang trong lộ trình phát triển."
+      }
+    ]
+  },
+  "en": {
+    "slug": "permit-to-work-high-risk-construction",
+    "title": "Permit to work for high-risk construction activities",
+    "description": "Permits to work for hot work, work at height and confined spaces: who issues them, what to check before work starts, how to close permits and keep the records.",
+    "category": "Site management",
+    "author": "ConBase team",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "A permit to work (PTW) is a control for high-risk site activities: hot work near combustible materials, work at height without permanent edge protection, entering manholes, underground tanks or confined spaces, work near live electrical lines, special lifting. The idea is simple: before starting, an authorised person checks the safety conditions and signs permission; when finished, the permit is closed and the area confirmed safe. In practice, permits easily become pre-signed paperwork. This article explains how to run permits to work that mean something: which activities need them, what to check, who signs and how to keep the records."
+      },
+      {
+        "type": "h2",
+        "text": "Which activities need a permit to work?"
+      },
+      {
+        "type": "p",
+        "text": "The exact list should follow the project safety plan, client requirements and current occupational safety regulations. Activities commonly requiring a permit:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Hot work: welding, flame cutting, grinding that produces sparks, especially near combustibles or in buildings being fitted out.",
+          "Work at height: at unprotected slab edges, on roofs, suspended scaffolds, mobile platforms.",
+          "Confined spaces: manholes, underground tanks, service tunnels, vessels – where oxygen deficiency or toxic gases are possible.",
+          "Electrical work: connections, work near live conductors, requiring isolation.",
+          "Deep excavation and special lifts: digging next to neighbouring structures, lifting heavy loads over occupied areas."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "A permit to work does not make the job safe; it forces the worker and the issuer to stop and check before the risk materialises."
+      },
+      {
+        "type": "h2",
+        "text": "What should a permit to work contain?"
+      },
+      {
+        "type": "p",
+        "text": "Forms differ between companies, but at minimum:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Description of the work, exact location and validity period (usually one shift).",
+          "Requester, people doing the work and the direct supervisor.",
+          "Hazards and controls: energy isolation, gas testing, fire extinguishers, harnesses, exclusion zones.",
+          "A pre-start checklist with each item signed off.",
+          "Signature of the issuer – an authorised person who is not doing the work.",
+          "A close-out section: work finished, area cleared and safe (for example a fire watch after hot work)."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "permit-lifecycle",
+          "kind": "flow",
+          "title": "Lifecycle of a permit to work",
+          "caption": "A permit is only valid for the scope and time written on it; when conditions change, stop and reissue rather than “just finishing off”.",
+          "alt": "Flow of a permit to work for high-risk activities: request the permit, assess risks and controls, check the site before work, authorised person signs, work under supervision, close the permit and confirm the area is safe.",
+          "highlight": 2,
+          "steps": [
+            {
+              "label": "Request permit",
+              "detail": "Work, location, time"
+            },
+            {
+              "label": "Assess risks",
+              "detail": "Hazards and controls"
+            },
+            {
+              "label": "Check the site",
+              "detail": "Gas test, isolation, equipment, zones"
+            },
+            {
+              "label": "Sign the permit",
+              "detail": "Authorised, not the worker"
+            },
+            {
+              "label": "Work, supervised",
+              "detail": "Stop if conditions change"
+            },
+            {
+              "label": "Close the permit",
+              "detail": "Confirm the area is safe"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "What to check for each type of work"
+      },
+      {
+        "type": "p",
+        "text": "Each activity type has its own key checks. The table below is a starting point for building checklists; details must follow the project's method statements and applicable rules."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "permit-checks",
+          "kind": "matrix",
+          "title": "Key checks by permit type",
+          "caption": "A starting point for checklists; each project should adapt it to its own method statements and safety requirements.",
+          "alt": "Table of checks before issuing a permit to work: hot work needs combustibles removed, extinguishers and fire watch; work at height needs harnesses, anchor points and exclusion zones; confined spaces need gas testing, ventilation and an attendant.",
+          "corner": "Work type",
+          "columns": [
+            "Before work",
+            "During work",
+            "At completion"
+          ],
+          "rows": [
+            {
+              "label": "Hot work",
+              "cells": [
+                "Clear combustibles, extinguisher",
+                "Fire watcher present",
+                "Fire watch after work"
+              ]
+            },
+            {
+              "label": "Work at height",
+              "cells": [
+                "Anchor points, harness",
+                "Exclusion zone below",
+                "Remove tools and debris"
+              ]
+            },
+            {
+              "label": "Confined space",
+              "cells": [
+                "Gas test, ventilation",
+                "Attendant at entry",
+                "Headcount all out"
+              ]
+            },
+            {
+              "label": "Electrical work",
+              "cells": [
+                "Isolate, tag, lock",
+                "Test for dead",
+                "Remove locks, confirmed"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Who issues permits, and why separate the roles?"
+      },
+      {
+        "type": "p",
+        "text": "The key principle: the issuer should not be the person doing the work. When a foreman permits their own crew, schedule pressure easily erodes the checks. A common split:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Requester: the responsible engineer or subcontractor supervisor.",
+          "Issuer: the safety officer or site manager, according to the project's delegation.",
+          "Direct supervisor: present throughout the work, with authority to stop it."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "When conditions change"
+      },
+      {
+        "type": "p",
+        "text": "A permit covers the conditions at the time of the check. If the weather changes (strong wind during work at height), unauthorised people enter the area, or the work extends to another location, the permit should be suspended and reassessed. This is the point workers most often miss, so it belongs in the toolbox talk."
+      },
+      {
+        "type": "h2",
+        "text": "Keeping permit records"
+      },
+      {
+        "type": "p",
+        "text": "Permit records matter after an incident, during client inspections and in monthly reviews. Keep:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "The signed permit, including the close-out section.",
+          "Gas test results and isolation records where relevant.",
+          "A permit log by date, work type, location and subcontractor.",
+          "Cases where permits were suspended, and why."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Simple statistics such as permits per work type per week show the site team when high-risk work is concentrated, so supervision can be stepped up."
+      },
+      {
+        "type": "h2",
+        "text": "Common mistakes"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Batches of permits signed in advance at the start of the week.",
+          "Workers issuing permits to themselves.",
+          "Permits never closed, no fire watch after hot work.",
+          "Permits with no specific location, used for a whole floor or site.",
+          "Permits not mentioned in the toolbox talk, so workers do not know their conditions."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Linking permits with other safety records"
+      },
+      {
+        "type": "p",
+        "text": "A permit does not stand alone. It should be mentioned in the crew's toolbox talk, checked during site safety inspections and reviewed after any related violation or incident. When a near miss happens during hot work, the first questions should be: was a permit issued, were the controls on it in place, and who was the direct supervisor? Complete records allow quick answers and lessons for the whole site, rather than simply blaming one person."
+      },
+      {
+        "type": "p",
+        "text": "For subcontractors, permit compliance should be written into the subcontract and site rules, with consequences for breaches. Violations recorded against the responsible party are also useful input when evaluating subcontractors for later packages."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports permits to work"
+      },
+      {
+        "type": "p",
+        "text": "Today, ConBase records permits to work as one type of project safety record, alongside safety inspections, toolbox talks, violations and training. Each entry has a date, a description of the work and conditions, the performing partner (for example a subcontractor) and the person recording it, giving the project a permit log."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "The signed permit can be scanned and uploaded to the project's documents, with versions and a security level.",
+          "Safety violations found while checking permitted work are recorded with a severity and stay open until corrective action is recorded.",
+          "Incidents and near misses are recorded separately, require a root cause and notify the project manager when severity is high."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "A request–approve–close permit workflow in the system (electronic permits, checklists by work type, issuer sign-off) is on the development roadmap. Until then, permits are issued and closed on paper forms under the company's procedure, and ConBase is used for the log and reporting."
+      },
+      {
+        "type": "p",
+        "text": "A permit to work only has value when it is used as a genuine pause to check. A simple form, clear roles and disciplined close-out matter more than any tool."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is a permit to work?",
+        "a": "A document authorising a specific high-risk activity at a set location and time, after an authorised person has checked the safety conditions. When the work ends, the permit is closed and the area confirmed safe."
+      },
+      {
+        "q": "Which activities usually need a permit to work?",
+        "a": "Hot work such as welding and cutting, work at height without permanent protection, confined space entry, electrical work requiring isolation, deep excavation and special lifts. The exact list follows the project safety plan."
+      },
+      {
+        "q": "Who should sign a permit to work?",
+        "a": "An authorised person under the project's delegation, usually the safety officer or site manager, and not the person doing the work."
+      },
+      {
+        "q": "How long is a permit valid?",
+        "a": "Usually one shift or one day, for a specific location. If conditions change or the work extends elsewhere, stop and reassess."
+      },
+      {
+        "q": "Does ConBase have an electronic permit approval workflow?",
+        "a": "Not yet. ConBase records permits as project safety records and stores scanned permits; a request, approve and close workflow in the system is on the development roadmap."
+      }
+    ]
+  }
+}

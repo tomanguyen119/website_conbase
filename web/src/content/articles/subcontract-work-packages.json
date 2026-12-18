@@ -1,0 +1,515 @@
+{
+  "key": "subcontract-work-packages",
+  "published": "2026-12-18",
+  "cover": "workPackages",
+  "modules": [
+    "subcontracts",
+    "estimation"
+  ],
+  "related": [
+    "subcontractor-management",
+    "subcontractor-bid-evaluation",
+    "boq-quantity-takeoff",
+    "commitment-cost"
+  ],
+  "vi": {
+    "slug": "chia-goi-thau-phu-tu-du-toan",
+    "title": "Chia gói thầu phụ từ dự toán: không giao trùng, rõ phần còn lại",
+    "description": "Cách chia gói thầu phụ từ dự toán đã duyệt: chọn hạng mục, khối lượng đã giao và còn lại, tránh giao trùng cho hai thầu phụ, kiểm soát ngân sách từng gói.",
+    "category": "Quản lý thi công",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 8,
+    "body": [
+      {
+        "type": "p",
+        "text": "Chia gói thầu phụ là một trong những quyết định đầu tiên và cũng quan trọng nhất sau khi trúng thầu. Ban chỉ huy cần quyết định phần nào tự làm, phần nào giao thầu phụ, mỗi gói gồm những hạng mục nào và khối lượng bao nhiêu. Nếu làm vội trên vài file Excel rời rạc, rất dễ xảy ra chuyện một khối lượng được giao cho hai đơn vị, hoặc ngược lại, có hạng mục không ai nhận cho đến khi công trường cần làm. Bài viết này trình bày cách chia gói thầu phụ bám sát dự toán đã duyệt, theo dõi được phần đã giao và phần còn lại, để mỗi gói vừa có phạm vi rõ ràng vừa có ngân sách kiểm soát được."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao gói thầu phụ phải bắt đầu từ dự toán đã duyệt?"
+      },
+      {
+        "type": "p",
+        "text": "Dự toán thi công (hoặc dự toán nội bộ) đã được duyệt là nguồn dữ liệu duy nhất mô tả đầy đủ công trình sẽ thi công những gì, với khối lượng và đơn giá dự kiến bao nhiêu. Khi gói thầu phụ được dựng trực tiếp từ các hạng mục của dự toán, doanh nghiệp có ba lợi ích rõ ràng:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Phạm vi gói thầu được mô tả bằng cùng ngôn ngữ với dự toán: mã hạng mục, mô tả, đơn vị tính, khối lượng.",
+          "Có thể so sánh ngay giá thầu phụ chào với đơn giá trong dự toán, biết gói nào đang có lãi, gói nào đang lỗ trước khi ký.",
+          "Tổng khối lượng giao cho các thầu phụ luôn đối chiếu được với khối lượng dự toán, tránh giao vượt hoặc giao sót."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Ngược lại, khi gói thầu phụ được lập từ một bảng khối lượng “tự gõ lại”, mỗi người hiểu phạm vi một kiểu. Đến lúc nghiệm thu và thanh toán, các bên mới tranh luận hạng mục này thuộc gói nào, khối lượng nào đã tính trong hợp đồng nào."
+      },
+      {
+        "type": "h2",
+        "text": "Các cách chia gói thầu phụ thường gặp"
+      },
+      {
+        "type": "p",
+        "text": "Không có một cách chia đúng cho mọi công trình. Thông thường, ban chỉ huy kết hợp một vài tiêu chí sau:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Theo chuyên môn (trade): cốp pha – cốt thép – bê tông, xây trát, chống thấm, điện, nước, PCCC, nhôm kính.",
+          "Theo khu vực hoặc giai đoạn: phần ngầm, phần thân, hoàn thiện; hoặc theo khối nhà, theo tầng.",
+          "Theo hình thức giao khoán: khoán nhân công, khoán gọn có vật tư, hoặc giao trọn gói thiết kế – thi công cho một hệ thống.",
+          "Theo năng lực thị trường: gói quá lớn khó tìm thầu phụ đủ năng lực tài chính, gói quá nhỏ làm tăng chi phí quản lý và số đầu mối."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Nguyên tắc ranh giới giữa các gói"
+      },
+      {
+        "type": "p",
+        "text": "Phần dễ phát sinh tranh chấp nhất là ranh giới. Ví dụ: ai chịu trách nhiệm đục tường đi ống, ai trát lại sau khi đi ống; ai lắp giá đỡ thiết bị; ai dọn vệ sinh mặt bằng. Mỗi gói nên ghi rõ phần giao tiếp với gói khác ngay trong mô tả, thay vì để lại cho “thỏa thuận tại hiện trường”."
+      },
+      {
+        "type": "quote",
+        "text": "Một khối lượng chỉ nên có một chủ: nếu hai gói cùng chứa một hạng mục, sớm muộn sẽ có một hồ sơ thanh toán bị trả hai lần hoặc một hạng mục không ai làm."
+      },
+      {
+        "type": "h2",
+        "text": "Làm sao tránh giao trùng khối lượng cho hai thầu phụ?"
+      },
+      {
+        "type": "p",
+        "text": "Nguyên tắc cốt lõi là theo dõi ba con số cho mỗi hạng mục dự toán: khối lượng dự toán, khối lượng đã đưa vào các gói đang hoạt động, và khối lượng còn lại có thể giao. Khi lập gói mới, người lập chỉ được chọn tối đa phần còn lại."
+      },
+      {
+        "type": "p",
+        "text": "Ví dụ giả định: hạng mục bê tông cột, dầm, sàn trong dự toán có 1.200 m3. Gói A (thầu phụ phần thân khối 1) nhận 700 m3, gói B (khối 2) nhận 300 m3. Khi lập gói C, hệ thống chỉ cho phép chọn tối đa 200 m3. Nếu gói B bị hủy, 300 m3 của gói này được trả lại thành khối lượng còn lại để giao cho gói khác."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "boq-split",
+          "kind": "bars",
+          "title": "Khối lượng một hạng mục dự toán chia cho các gói",
+          "caption": "Tổng khối lượng giao cho các gói đang hoạt động không vượt khối lượng dự toán; phần còn lại là trần cho gói tiếp theo.",
+          "alt": "Biểu đồ cột ví dụ giả định chia gói thầu phụ từ dự toán: hạng mục bê tông 1.200 m3, gói A nhận 700 m3, gói B nhận 300 m3, còn lại 200 m3 có thể giao cho gói khác.",
+          "note": "Ví dụ giả định",
+          "unit": "m3",
+          "items": [
+            {
+              "label": "Khối lượng dự toán",
+              "value": 1200,
+              "tone": "muted"
+            },
+            {
+              "label": "Gói A – khối 1",
+              "value": 700
+            },
+            {
+              "label": "Gói B – khối 2",
+              "value": 300
+            },
+            {
+              "label": "Còn lại có thể giao",
+              "value": 200,
+              "tone": "accent"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Khi nào được giao vượt dự toán?"
+      },
+      {
+        "type": "p",
+        "text": "Thực tế có trường hợp khối lượng thi công lớn hơn dự toán, ví dụ do thiết kế điều chỉnh hoặc dự toán đo bóc thiếu. Cách làm đúng không phải là “nới tay” khi lập gói, mà là điều chỉnh dự toán hoặc ghi nhận phát sinh theo quy trình, sau đó mới giao phần khối lượng tăng thêm. Nhờ vậy, mọi khối lượng giao thầu phụ đều có căn cứ, và phòng dự toán biết được chênh lệch đến từ đâu."
+      },
+      {
+        "type": "h3",
+        "text": "Hạng mục không có trong dự toán"
+      },
+      {
+        "type": "p",
+        "text": "Một số công việc giao thầu phụ không nằm trong dự toán dưới dạng một dòng riêng, ví dụ công tác phục vụ, biện pháp thi công hoặc hạng mục tạm. Với những hạng mục này, gói thầu có thể thêm dòng mới với mô tả, đơn vị tính và đơn giá dự kiến. Điều quan trọng là đánh dấu rõ đây là hạng mục bổ sung, để khi tổng hợp chi phí không nhầm với khối lượng đã có trong dự toán."
+      },
+      {
+        "type": "h2",
+        "text": "Ngân sách gói thầu và vòng đời của gói"
+      },
+      {
+        "type": "p",
+        "text": "Mỗi gói thầu phụ nên có một ngân sách dự kiến, tính từ khối lượng nhân đơn giá dự toán. Đây là mốc để so sánh khi nhận báo giá: nếu giá chào thấp nhất vẫn cao hơn ngân sách đáng kể, ban chỉ huy cần xem lại phạm vi hoặc cách chia gói trước khi chọn thầu."
+      },
+      {
+        "type": "p",
+        "text": "Vòng đời một gói thầu phụ thường đi qua các bước:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Nháp: chọn hạng mục, khối lượng, thời gian thực hiện dự kiến, ngân sách.",
+          "Mời báo giá: phát hành yêu cầu báo giá cho các thầu phụ đủ điều kiện.",
+          "Đã chọn thầu: kết quả chọn thầu được duyệt bởi người có thẩm quyền.",
+          "Đã ký hợp đồng: hợp đồng thầu phụ được duyệt, giá trị trở thành chi phí cam kết của dự án.",
+          "Hủy (nếu cần): ghi rõ lý do, trả lại khối lượng cho phần còn lại."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "package-lifecycle",
+          "kind": "flow",
+          "title": "Từ dự toán đã duyệt đến hợp đồng thầu phụ",
+          "caption": "Gói thầu phụ chỉ sửa được khi còn nháp; từ lúc mời báo giá, phạm vi được giữ cố định để các thầu phụ chào trên cùng một cơ sở.",
+          "alt": "Sơ đồ quy trình chia gói thầu phụ: chọn hạng mục từ dự toán đã duyệt, lập gói nháp có ngân sách, mời báo giá thầu phụ, chọn thầu qua phê duyệt, ký hợp đồng ghi nhận chi phí cam kết.",
+          "highlight": 1,
+          "steps": [
+            {
+              "label": "Dự toán đã duyệt",
+              "detail": "Nguồn hạng mục, khối lượng, đơn giá"
+            },
+            {
+              "label": "Gói thầu nháp",
+              "detail": "Chỉ chọn trong phần khối lượng còn lại"
+            },
+            {
+              "label": "Mời báo giá",
+              "detail": "Phạm vi cố định cho mọi thầu phụ"
+            },
+            {
+              "label": "Chọn thầu",
+              "detail": "Duyệt bởi người khác người trình"
+            },
+            {
+              "label": "Hợp đồng thầu phụ",
+              "detail": "Ghi nhận chi phí cam kết"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Việc khóa phạm vi gói khi đã mời báo giá rất quan trọng. Nếu sửa khối lượng giữa chừng, các thầu phụ chào trên những cơ sở khác nhau và việc so sánh giá mất ý nghĩa."
+      },
+      {
+        "type": "h2",
+        "text": "Những lỗi thường gặp khi chia gói thầu phụ"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Chia gói theo quan hệ quen biết thay vì theo phạm vi kỹ thuật, dẫn đến gói chồng lấn.",
+          "Không ghi đơn vị tính thống nhất với dự toán: dự toán tính theo m3, gói giao khoán tính theo m2 hoặc theo “bộ”, khiến không đối chiếu được.",
+          "Giao gói trước khi dự toán được duyệt, sau đó dự toán thay đổi nhưng gói không cập nhật.",
+          "Không theo dõi phần còn lại, đến cuối dự án mới phát hiện tổng khối lượng giao thầu phụ vượt dự toán.",
+          "Gói thầu không có ngân sách nên không biết giá chọn thầu tốt hay xấu."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Vai trò của từng bộ phận"
+      },
+      {
+        "type": "p",
+        "text": "Chia gói thầu phụ là việc phối hợp nhiều bộ phận. Phòng dự toán bảo đảm dự toán được duyệt và cấu trúc hạng mục đủ chi tiết để chia. Ban chỉ huy công trường đề xuất cách chia theo biện pháp thi công và tiến độ. Phòng mua hàng hoặc phòng hợp đồng tổ chức mời báo giá và lập hợp đồng. Giám đốc dự án duyệt kết quả chọn thầu và chịu trách nhiệm về tổng chi phí cam kết. Khi mỗi người làm trên cùng một nguồn dữ liệu, các câu hỏi như “hạng mục này đã giao chưa” được trả lời trong vài giây."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ chia gói thầu phụ như thế nào?"
+      },
+      {
+        "type": "p",
+        "text": "Trong phân hệ Quản lý thầu phụ của ConBase, gói thầu phụ được lập từ hạng mục của dự toán đã duyệt hoặc đã khóa của dự án, hoặc thêm hạng mục mới với mô tả, đơn vị tính và đơn giá dự kiến. Hạng mục lấy từ dự toán dùng mô tả, đơn vị tính và đơn giá của dự toán. Với mỗi hạng mục, hệ thống hiển thị khối lượng dự toán, khối lượng đã đưa vào các gói đang hoạt động khác và phần còn lại; khối lượng nhập vào gói không được vượt phần còn lại."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Gói có thời gian dự kiến, ngân sách và trạng thái Nháp → Đang mời báo giá → Đã chọn thầu → Đã ký hợp đồng; hủy gói cần ghi lý do.",
+          "Chỉ sửa gói ở trạng thái Nháp; yêu cầu báo giá thầu phụ được tạo trực tiếp từ gói và chỉ mời đối tác đã được duyệt hồ sơ.",
+          "Kết quả chọn thầu đi qua quy trình phê duyệt, người trình không tự duyệt; hợp đồng nháp được tạo từ kết quả chọn thầu với các dòng gắn hạng mục dự toán, và khi hợp đồng được duyệt, giá trị được ghi nhận là chi phí cam kết của dự án."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Việc đánh giá thầu phụ định kỳ sau khi thực hiện hợp đồng hiện đang trong lộ trình phát triển."
+      },
+      {
+        "type": "p",
+        "text": "Chia gói thầu phụ tốt không cần phức tạp: một nguồn dự toán, một chủ cho mỗi khối lượng, và một con số “còn lại” luôn cập nhật. Khi ba điều đó được giữ vững, việc chọn thầu, nghiệm thu và thanh toán phía sau sẽ nhẹ nhàng hơn rất nhiều."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Có nên chia gói thầu phụ trước khi dự toán được duyệt không?",
+        "a": "Không nên. Nếu dự toán còn thay đổi, phạm vi gói cũng phải thay đổi theo và rất khó kiểm soát phần đã giao. Nên duyệt hoặc khóa dự toán trước, rồi mới chia gói từ các hạng mục đã duyệt."
+      },
+      {
+        "q": "Một hạng mục có thể chia cho nhiều gói thầu phụ không?",
+        "a": "Có, ví dụ chia theo khối nhà hoặc theo tầng. Điều kiện là tổng khối lượng giao cho các gói đang hoạt động không vượt khối lượng dự toán, và mỗi gói ghi rõ phần phạm vi của mình."
+      },
+      {
+        "q": "Khi gói thầu phụ bị hủy thì khối lượng xử lý thế nào?",
+        "a": "Khối lượng của gói bị hủy được trả lại thành phần còn lại của hạng mục, để có thể đưa vào gói khác. Lý do hủy cần được ghi lại để tra cứu sau này."
+      },
+      {
+        "q": "Hạng mục không có trong dự toán thì có giao thầu phụ được không?",
+        "a": "Được, bằng cách thêm hạng mục mới vào gói với mô tả, đơn vị tính và đơn giá dự kiến. Nên đánh dấu rõ đây là hạng mục bổ sung và xem xét có cần điều chỉnh dự toán hay ghi nhận phát sinh không."
+      },
+      {
+        "q": "Ngân sách gói thầu phụ dùng để làm gì?",
+        "a": "Ngân sách là mốc so sánh khi nhận báo giá và khi chọn thầu. Nếu giá chào cao hơn ngân sách đáng kể, cần xem lại phạm vi gói hoặc phương án thi công trước khi ký hợp đồng."
+      }
+    ]
+  },
+  "en": {
+    "slug": "subcontract-work-packages-from-estimate",
+    "title": "Subcontract work packages from the estimate: no double-let quantities",
+    "description": "How to split subcontract packages from the approved estimate: pick work items, track let and remaining quantities, avoid letting the same work twice.",
+    "category": "Site management",
+    "author": "ConBase team",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "Splitting the work into subcontract packages is one of the first and most important decisions after a contract is won. The site leadership team has to decide what to self-perform and what to subcontract, which work items go into each package and in what quantity. Done in a hurry across scattered spreadsheets, it is easy to let the same quantity to two subcontractors, or to leave an item with no owner until the site needs it. This article explains how to split subcontract packages from the approved estimate, track let and remaining quantities, and give each package a clear scope and a controllable budget."
+      },
+      {
+        "type": "h2",
+        "text": "Why should subcontract packages start from the approved estimate?"
+      },
+      {
+        "type": "p",
+        "text": "The approved construction (or internal) estimate is the single source that describes everything to be built, with planned quantities and unit rates. When packages are built directly from estimate items, the company gains three things:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "The package scope uses the same language as the estimate: item code, description, unit and quantity.",
+          "Subcontractor prices can be compared with estimate rates straight away, so you know which packages make or lose money before signing.",
+          "The total quantity let to subcontractors can always be reconciled with the estimate, avoiding over-letting or gaps."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "When packages are built from a re-typed quantity sheet instead, everyone reads the scope differently. At acceptance and payment time the parties argue about which package an item belongs to and which quantity is already in which contract."
+      },
+      {
+        "type": "h2",
+        "text": "Common ways to split subcontract packages"
+      },
+      {
+        "type": "p",
+        "text": "There is no single right split. Site teams usually combine a few criteria:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "By trade: formwork, rebar and concrete, masonry and plastering, waterproofing, electrical, plumbing, fire protection, glazing.",
+          "By area or phase: substructure, superstructure, finishes; or by building block or floor.",
+          "By contract form: labour-only, supply-and-install, or design-and-build for a system.",
+          "By market capacity: very large packages are hard to fill with financially capable subcontractors; very small ones raise management cost and the number of interfaces."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Interfaces between packages"
+      },
+      {
+        "type": "p",
+        "text": "The most disputed part is the boundary. Who chases walls for conduits and who makes good afterwards; who installs equipment brackets; who cleans the area. Each package should state its interfaces with other packages in its description rather than leaving them to an on-site agreement."
+      },
+      {
+        "type": "quote",
+        "text": "Every quantity should have exactly one owner: if two packages contain the same item, sooner or later a claim is paid twice or an item is left undone."
+      },
+      {
+        "type": "h2",
+        "text": "How do you avoid letting the same quantity twice?"
+      },
+      {
+        "type": "p",
+        "text": "Track three numbers for each estimate item: the estimate quantity, the quantity already placed in active packages, and the remaining quantity that can still be let. A new package may only take up to the remaining quantity."
+      },
+      {
+        "type": "p",
+        "text": "Hypothetical example: the estimate has 1,200 m3 of concrete for columns, beams and slabs. Package A (superstructure, block 1) takes 700 m3, package B (block 2) takes 300 m3. When package C is created, at most 200 m3 can be selected. If package B is cancelled, its 300 m3 returns to the remaining quantity."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "boq-split",
+          "kind": "bars",
+          "title": "One estimate item split across packages",
+          "caption": "Quantities in active packages never exceed the estimate quantity; what remains is the ceiling for the next package.",
+          "alt": "Hypothetical bar chart of splitting subcontract packages from the estimate: 1,200 m3 concrete item, package A takes 700 m3, package B takes 300 m3, 200 m3 remains available for another package.",
+          "note": "Hypothetical example",
+          "unit": "m3",
+          "items": [
+            {
+              "label": "Estimate quantity",
+              "value": 1200,
+              "tone": "muted"
+            },
+            {
+              "label": "Package A – block 1",
+              "value": 700
+            },
+            {
+              "label": "Package B – block 2",
+              "value": 300
+            },
+            {
+              "label": "Remaining to let",
+              "value": 200,
+              "tone": "accent"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "When can you let more than the estimate?"
+      },
+      {
+        "type": "p",
+        "text": "Sometimes the work is larger than estimated, because the design changed or the take-off missed something. The right response is not to loosen the limit when creating packages, but to revise the estimate or record a variation through the proper process, then let the extra quantity. Every let quantity then has a basis, and the estimating team knows where the difference came from."
+      },
+      {
+        "type": "h3",
+        "text": "Items that are not in the estimate"
+      },
+      {
+        "type": "p",
+        "text": "Some subcontracted work is not a separate estimate line, such as attendance, temporary works or construction methods. A package can add a new item with description, unit and expected rate. Mark it clearly as an additional item so it is not confused with estimated quantities when costs are summarised."
+      },
+      {
+        "type": "h2",
+        "text": "Package budget and package lifecycle"
+      },
+      {
+        "type": "p",
+        "text": "Each package should carry a budget, calculated from quantities times estimate rates. It is the benchmark when quotations arrive: if even the lowest price is well above budget, review the scope or the split before awarding."
+      },
+      {
+        "type": "p",
+        "text": "A subcontract package typically moves through these stages:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Draft: select items, quantities, planned dates and budget.",
+          "Bidding: issue a request for quotation to qualified subcontractors.",
+          "Awarded: the award is approved by someone with authority.",
+          "Contracted: the subcontract is approved and its value becomes committed cost.",
+          "Cancelled (if needed): with a reason, returning the quantities to the remaining pool."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "package-lifecycle",
+          "kind": "flow",
+          "title": "From approved estimate to subcontract",
+          "caption": "A package can only be edited as a draft; once bids are invited, its scope is frozen so every subcontractor prices the same basis.",
+          "alt": "Flow of subcontract work packages: select items from the approved estimate, create a draft package with budget, invite subcontractor quotations, award through approval, sign the subcontract and record committed cost.",
+          "highlight": 1,
+          "steps": [
+            {
+              "label": "Approved estimate",
+              "detail": "Source of items, quantities and rates"
+            },
+            {
+              "label": "Draft package",
+              "detail": "Only within the remaining quantity"
+            },
+            {
+              "label": "Invite quotations",
+              "detail": "Same fixed scope for all bidders"
+            },
+            {
+              "label": "Award",
+              "detail": "Approved by someone other than the proposer"
+            },
+            {
+              "label": "Subcontract",
+              "detail": "Recorded as committed cost"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Freezing the scope once bids are invited matters. If quantities change midway, bidders price different bases and comparison becomes meaningless."
+      },
+      {
+        "type": "h2",
+        "text": "Common mistakes when splitting packages"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Splitting by relationships rather than technical scope, which creates overlaps.",
+          "Using units that differ from the estimate, for example m2 or lump sums against m3, so nothing reconciles.",
+          "Letting packages before the estimate is approved, then not updating them when the estimate changes.",
+          "Not tracking the remaining quantity, and finding at project end that subcontracted quantities exceed the estimate.",
+          "Packages without a budget, so nobody knows whether an award price is good or bad."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Who does what"
+      },
+      {
+        "type": "p",
+        "text": "Splitting packages is a joint effort. The estimating team ensures the estimate is approved and detailed enough to split. The site team proposes the split based on method and schedule. Procurement or the contracts team runs the bidding and drafts the subcontract. The project director approves the award and owns the total committed cost. When everyone works from the same data, questions such as whether an item has been let are answered in seconds."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports subcontract packages"
+      },
+      {
+        "type": "p",
+        "text": "In ConBase's Subcontract Management module, a package is built from work items of the project's approved or locked estimate, or from new items entered with description, unit and expected rate. Items taken from the estimate use the estimate's description, unit and rate. For each item the system shows the estimate quantity, the quantity in other active packages and the remainder; the package quantity cannot exceed the remainder."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "A package has planned dates, a budget and the statuses Draft, Bidding, Awarded and Contracted; cancelling requires a reason.",
+          "Packages can only be edited in Draft; the subcontract RFQ is created from the package and only invites partners whose registration has been approved.",
+          "The award goes through the approval workflow and the proposer cannot approve it; a draft subcontract is created from the award with lines linked to estimate items, and on approval its value is recorded as the project's committed cost."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Periodic subcontractor performance evaluation after the contract is on the development roadmap."
+      },
+      {
+        "type": "p",
+        "text": "Good package splitting does not need to be complicated: one estimate source, one owner for every quantity, and an always-current remaining figure. Hold on to those three and award, acceptance and payment downstream become much easier."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Should packages be split before the estimate is approved?",
+        "a": "It is better not to. If the estimate is still changing, package scopes must change too and the let quantities become hard to control. Approve or lock the estimate first, then split packages from its items."
+      },
+      {
+        "q": "Can one estimate item be split across several packages?",
+        "a": "Yes, for example by building block or floor, provided the total in active packages does not exceed the estimate quantity and each package states its part of the scope."
+      },
+      {
+        "q": "What happens to quantities when a package is cancelled?",
+        "a": "They return to the item's remaining quantity so they can be placed in another package. Record the cancellation reason for future reference."
+      },
+      {
+        "q": "Can work that is not in the estimate be subcontracted?",
+        "a": "Yes, by adding a new item to the package with description, unit and expected rate. Mark it as additional and consider whether the estimate should be revised or a variation recorded."
+      },
+      {
+        "q": "What is the package budget for?",
+        "a": "It is the benchmark when quotations come in and at award. If prices are well above budget, review the package scope or the construction method before signing."
+      }
+    ]
+  }
+}

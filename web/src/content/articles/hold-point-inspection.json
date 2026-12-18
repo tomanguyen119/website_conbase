@@ -1,0 +1,504 @@
+{
+  "key": "hold-point-inspection",
+  "published": "2026-12-18",
+  "cover": "quality",
+  "modules": [
+    "quality"
+  ],
+  "related": [
+    "quality-inspection-acceptance",
+    "ncr-root-cause",
+    "incoming-material-inspection",
+    "wbs-guide"
+  ],
+  "vi": {
+    "slug": "diem-dung-kiem-tra-hold-point",
+    "title": "Điểm dừng kiểm tra (hold point): lập kế hoạch và ghi kết quả",
+    "description": "Điểm dừng kiểm tra (hold point) là nơi không được thi công tiếp khi chưa có xác nhận. Cách lập kế hoạch kiểm tra theo WBS, ghi kết quả đạt, có điều kiện, không đạt.",
+    "category": "Quản lý thi công",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "Điểm dừng kiểm tra (hold point) là những thời điểm trong quá trình thi công mà công việc không được phép tiếp tục nếu chưa có kiểm tra và xác nhận. Ví dụ điển hình là kiểm tra cốt thép trước khi đổ bê tông, kiểm tra lớp chống thấm trước khi lấp, hay kiểm tra hệ ống trước khi đóng trần. Khi bỏ qua một điểm dừng, sai lỗi bị che khuất và chi phí sửa chữa tăng lên nhiều lần. Bài viết này trình bày cách xác định điểm dừng kiểm tra, lập kế hoạch kiểm tra gắn với cấu trúc công việc (WBS), và ghi kết quả đạt, đạt có điều kiện hay không đạt sao cho mọi bên đều hiểu bước tiếp theo."
+      },
+      {
+        "type": "h2",
+        "text": "Hold point khác gì với các điểm kiểm tra khác?"
+      },
+      {
+        "type": "p",
+        "text": "Trong kế hoạch kiểm tra và nghiệm thu, các điểm kiểm tra thường được chia theo mức độ bắt buộc:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Điểm dừng (hold point): bắt buộc dừng thi công cho đến khi người có thẩm quyền kiểm tra và xác nhận. Không có xác nhận thì không làm tiếp.",
+          "Điểm chứng kiến (witness point): bên giám sát hoặc chủ đầu tư được mời chứng kiến; nếu họ không có mặt đúng hẹn, nhà thầu có thể tiếp tục theo quy định của hợp đồng.",
+          "Điểm xem xét hồ sơ (review point): kiểm tra trên hồ sơ như chứng chỉ vật liệu, kết quả thí nghiệm, không nhất thiết có mặt tại hiện trường."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Cách gọi cụ thể và quyền hạn của từng bên cần theo chỉ dẫn kỹ thuật của dự án, hợp đồng và quy định hiện hành về quản lý chất lượng công trình. Điều quan trọng về mặt quản trị là mọi người trên công trường đều biết điểm nào là điểm dừng thật sự."
+      },
+      {
+        "type": "h2",
+        "text": "Những công việc nào thường là điểm dừng kiểm tra?"
+      },
+      {
+        "type": "p",
+        "text": "Nguyên tắc chung: công việc sẽ bị che khuất hoặc không thể kiểm tra lại mà không phá dỡ. Một số ví dụ phổ biến:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Hố móng trước khi đổ bê tông lót: cao độ, địa chất đáy móng.",
+          "Cốt thép và ván khuôn trước khi đổ bê tông: chủng loại, khoảng cách, lớp bảo vệ, mối nối.",
+          "Lớp chống thấm trước khi lấp đất hoặc lát hoàn thiện.",
+          "Hệ ống cấp thoát nước, ống điện âm tường trước khi trát hoặc đóng trần, kèm thử áp hoặc thử thông mạch.",
+          "Kết cấu thép trước khi sơn chống cháy hoặc bao che."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "Một điểm dừng chỉ có giá trị khi cả đội thi công hiểu rằng “chưa ký thì chưa đổ”, kể cả khi bê tông thương phẩm đã đặt."
+      },
+      {
+        "type": "h2",
+        "text": "Lập kế hoạch kiểm tra gắn với WBS như thế nào?"
+      },
+      {
+        "type": "p",
+        "text": "Kế hoạch kiểm tra (thường gọi là ITP – Inspection and Test Plan) liệt kê cho từng hạng mục: điểm kiểm tra, loại điểm, tiêu chí chấp nhận, hồ sơ cần có và người xác nhận. Khi kế hoạch gắn với WBS, mỗi điểm kiểm tra có vị trí rõ ràng trong tiến độ và có thể theo dõi “hạng mục nào đã qua điểm dừng, hạng mục nào chưa”."
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Xác định các hạng mục WBS có công việc bị che khuất.",
+          "Với mỗi hạng mục, liệt kê điểm kiểm tra và đánh dấu điểm nào là điểm dừng.",
+          "Ghi tiêu chí chấp nhận: bản vẽ, chỉ dẫn kỹ thuật, dung sai cho phép.",
+          "Ghi người kiểm tra nội bộ và người xác nhận phía giám sát.",
+          "Đưa thời điểm dự kiến vào lịch tuần để mời kiểm tra đúng lúc, không để đội thi công phải chờ."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "hold-point-flow",
+          "kind": "flow",
+          "title": "Một điểm dừng kiểm tra từ lúc sẵn sàng đến khi làm tiếp",
+          "caption": "Kết quả kiểm tra quyết định bước tiếp theo: đạt thì thi công tiếp, có điều kiện thì làm tiếp kèm theo dõi, không đạt thì mở NCR và kiểm tra lại.",
+          "alt": "Sơ đồ quy trình điểm dừng kiểm tra hold point: tổ đội báo sẵn sàng, QA/QC tự kiểm tra, mời giám sát, ghi kết quả đạt, đạt có điều kiện hoặc không đạt, mở NCR nếu cần, cho phép thi công tiếp.",
+          "highlight": 3,
+          "steps": [
+            {
+              "label": "Báo sẵn sàng",
+              "detail": "Tổ đội hoàn thành phần việc"
+            },
+            {
+              "label": "QA/QC tự kiểm tra",
+              "detail": "Sửa lỗi trước khi mời giám sát"
+            },
+            {
+              "label": "Mời giám sát",
+              "detail": "Theo lịch kiểm tra đã lập"
+            },
+            {
+              "label": "Ghi kết quả",
+              "detail": "Đạt, có điều kiện hoặc không đạt"
+            },
+            {
+              "label": "Xử lý tồn tại",
+              "detail": "Mở NCR nếu không đạt"
+            },
+            {
+              "label": "Cho phép làm tiếp",
+              "detail": "Chỉ khi điểm dừng đã thông qua"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Đạt, đạt có điều kiện, không đạt: ghi kết quả thế nào cho đúng?"
+      },
+      {
+        "type": "p",
+        "text": "Ba mức kết quả nghe đơn giản nhưng thường bị dùng lẫn lộn. Quy ước rõ ràng giúp đội thi công không hiểu sai."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "result-actions",
+          "kind": "matrix",
+          "title": "Ý nghĩa và bước tiếp theo của từng kết quả kiểm tra",
+          "caption": "Kết quả khác “đạt” luôn cần ghi nội dung tồn tại; “có điều kiện” chỉ dùng cho tồn tại nhỏ, có hạn khắc phục rõ ràng.",
+          "alt": "Bảng kết quả kiểm tra tại điểm dừng hold point: đạt được thi công tiếp, đạt có điều kiện được làm tiếp kèm ghi tồn tại và hạn khắc phục, không đạt phải dừng, mở phiếu NCR và kiểm tra lại.",
+          "corner": "Kết quả",
+          "columns": [
+            "Được làm tiếp?",
+            "Phải ghi lại",
+            "Việc tiếp theo"
+          ],
+          "rows": [
+            {
+              "label": "Đạt",
+              "cells": [
+                "Có",
+                "Biên bản, ảnh nếu cần",
+                "Thi công tiếp"
+              ]
+            },
+            {
+              "label": "Có điều kiện",
+              "cells": [
+                "Có, kèm điều kiện",
+                "Tồn tại nhỏ, hạn xử lý",
+                "Theo dõi đến khi đóng"
+              ]
+            },
+            {
+              "label": "Không đạt",
+              "cells": [
+                "Không",
+                "Nội dung không đạt",
+                "Mở NCR, kiểm tra lại"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Khi nào dùng “đạt có điều kiện”?"
+      },
+      {
+        "type": "p",
+        "text": "Kết quả có điều kiện phù hợp với các tồn tại nhỏ không ảnh hưởng đến kết cấu hay chức năng và có thể sửa song song, ví dụ vệ sinh ván khuôn chưa sạch hoàn toàn, thiếu vài con kê. Không nên dùng “có điều kiện” để né kết quả không đạt khi tiến độ gấp. Mỗi điều kiện cần có người chịu trách nhiệm và hạn xử lý, nếu không nó sẽ bị quên ngay sau khi đổ bê tông."
+      },
+      {
+        "type": "h3",
+        "text": "Khi không đạt: nối sang NCR"
+      },
+      {
+        "type": "p",
+        "text": "Kết quả không đạt nên dẫn đến một phiếu báo cáo không phù hợp (NCR) có mức độ, đơn vị chịu trách nhiệm và hạn khắc phục. Sau khi khắc phục, cần một lần kiểm tra lại với kết quả mới. Liên kết giữa phiếu kiểm tra và NCR giúp sau này truy được lỗi phát sinh từ điểm dừng nào, của thầu phụ nào."
+      },
+      {
+        "type": "h2",
+        "text": "Những lỗi thường gặp với điểm dừng kiểm tra"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Không phân biệt điểm dừng và điểm chứng kiến, khiến đội thi công hoặc dừng quá nhiều, hoặc bỏ qua điểm dừng thật.",
+          "Mời giám sát khi chưa tự kiểm tra nội bộ, biến giám sát thành người tìm lỗi giúp.",
+          "Ghi kết quả vào sổ tay cá nhân, không ai tổng hợp được bao nhiêu điểm dừng đã thông qua.",
+          "Kết quả “có điều kiện” không có hạn và không ai theo dõi.",
+          "Không ghi người kiểm tra và ngày kiểm tra, gây khó khăn khi lập hồ sơ nghiệm thu."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Theo dõi điểm dừng kiểm tra ở cấp dự án"
+      },
+      {
+        "type": "p",
+        "text": "Khi kết quả kiểm tra được ghi tập trung, ban chỉ huy có thể trả lời các câu hỏi quản lý quan trọng: tuần này còn bao nhiêu điểm dừng chưa kiểm tra, tỷ lệ đạt ngay lần đầu của từng thầu phụ là bao nhiêu, NCR nào đã quá hạn khắc phục. Tỷ lệ đạt lần đầu thấp ở một tổ đội là tín hiệu cần huấn luyện lại hoặc tăng cường giám sát, trước khi nó trở thành chi phí làm lại lớn."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ điểm dừng kiểm tra như thế nào?"
+      },
+      {
+        "type": "p",
+        "text": "Trong tab Chất lượng của dự án, ConBase cho phép lập phiếu kiểm tra với các loại: kiểm tra vật liệu đầu vào, kiểm tra công việc, điểm dừng (hold point) và kiểm tra hoàn thành. Mỗi phiếu được đánh số tự động, có ngày kiểm tra, người kiểm tra và có thể gắn với hạng mục WBS đang hoạt động của dự án."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Kết quả được ghi là đạt, đạt có điều kiện hoặc không đạt; với kết quả khác “đạt”, bắt buộc nhập nội dung tồn tại. Phiếu đã hoàn tất không sửa kết quả được.",
+          "Phiếu NCR có thể gắn với phiếu kiểm tra, có mức độ nhẹ, nặng, nghiêm trọng, đơn vị chịu trách nhiệm, hạn khắc phục, trạng thái mở → đang xử lý → đã đóng và cảnh báo quá hạn.",
+          "Mọi thao tác tạo, ghi kết quả, chuyển trạng thái đều được ghi nhật ký kiểm tra."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Mẫu kế hoạch kiểm tra (ITP) dựng sẵn và đính ảnh trực tiếp lên phiếu kiểm tra, phiếu NCR hiện đang trong lộ trình phát triển. Trong thời gian này, danh sách điểm dừng có thể được quản lý theo hạng mục WBS, còn ảnh hiện trường có thể ghi qua chức năng vấn đề hiện trường có ảnh trước, sau."
+      },
+      {
+        "type": "p",
+        "text": "Điểm dừng kiểm tra không làm chậm công trường; nó chỉ đặt việc kiểm tra vào đúng thời điểm rẻ nhất để sửa lỗi. Một kế hoạch rõ ràng và một cách ghi kết quả thống nhất là đủ để biến nguyên tắc này thành thói quen."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Điểm dừng kiểm tra (hold point) là gì?",
+        "a": "Là điểm trong quá trình thi công mà công việc phải dừng lại cho đến khi được kiểm tra và xác nhận, thường áp dụng cho công việc sẽ bị che khuất như cốt thép trước khi đổ bê tông hay chống thấm trước khi lấp."
+      },
+      {
+        "q": "Hold point khác witness point thế nào?",
+        "a": "Tại hold point, không có xác nhận thì không được làm tiếp. Tại witness point, bên giám sát được mời chứng kiến nhưng nếu họ không có mặt đúng hẹn, nhà thầu có thể tiếp tục theo quy định của hợp đồng."
+      },
+      {
+        "q": "Khi nào được dùng kết quả “đạt có điều kiện”?",
+        "a": "Khi tồn tại nhỏ, không ảnh hưởng đến kết cấu hay chức năng và có thể khắc phục song song. Cần ghi rõ nội dung tồn tại, người chịu trách nhiệm và hạn xử lý."
+      },
+      {
+        "q": "Kết quả không đạt tại điểm dừng thì xử lý ra sao?",
+        "a": "Dừng thi công phần liên quan, lập phiếu NCR với đơn vị chịu trách nhiệm và hạn khắc phục, sau đó kiểm tra lại và chỉ cho làm tiếp khi kết quả mới đạt."
+      },
+      {
+        "q": "Kế hoạch kiểm tra (ITP) nên lập khi nào?",
+        "a": "Ngay khi có tiến độ và WBS của dự án, trước khi thi công các hạng mục bị che khuất. Kế hoạch cần thống nhất với tư vấn giám sát để hai bên dùng cùng danh sách điểm dừng."
+      }
+    ]
+  },
+  "en": {
+    "slug": "hold-point-inspection",
+    "title": "Hold point inspections: planning them and recording the results",
+    "description": "A hold point is where work must stop until inspection is confirmed. How to plan inspections by WBS and record pass, conditional and fail results with follow-up.",
+    "category": "Site management",
+    "author": "ConBase team",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "A hold point is a moment in construction when work may not continue until an inspection has been carried out and confirmed. Classic examples are checking reinforcement before pouring concrete, checking waterproofing before backfilling, or checking pipework before closing a ceiling. Skip a hold point and defects are buried, multiplying the cost of repair. This article explains how to identify hold points, plan inspections against the work breakdown structure (WBS), and record pass, conditional and fail results so everyone knows the next step."
+      },
+      {
+        "type": "h2",
+        "text": "How does a hold point differ from other inspection points?"
+      },
+      {
+        "type": "p",
+        "text": "In an inspection and acceptance plan, points are usually classified by how binding they are:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Hold point: work must stop until an authorised person inspects and confirms. No sign-off, no progress.",
+          "Witness point: the supervisor or client is invited to witness; if they do not attend on time, the contractor may proceed as the contract allows.",
+          "Review point: a document check such as material certificates or test results, not necessarily on site."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Exact terms and authority follow the project specification, the contract and current construction quality regulations. What matters for management is that everyone on site knows which points are real hold points."
+      },
+      {
+        "type": "h2",
+        "text": "Which activities are typically hold points?"
+      },
+      {
+        "type": "p",
+        "text": "The general rule: work that will be covered up or cannot be checked again without demolition. Common examples:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Excavations before blinding concrete: levels and founding conditions.",
+          "Reinforcement and formwork before pouring: bar type, spacing, cover, laps.",
+          "Waterproofing before backfilling or finishes.",
+          "Concealed plumbing and electrical conduits before plastering or ceilings, with pressure or continuity tests.",
+          "Structural steel before fire protection or cladding."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "A hold point only works when the whole crew understands “no signature, no pour” – even when the ready-mix is already ordered."
+      },
+      {
+        "type": "h2",
+        "text": "How do you plan inspections against the WBS?"
+      },
+      {
+        "type": "p",
+        "text": "An inspection and test plan (ITP) lists, for each work item, the inspection points, their type, acceptance criteria, required records and who signs off. When the plan is linked to the WBS, each point has a clear place in the schedule and you can see which items have passed their hold points and which have not."
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Identify the WBS items that contain work to be covered up.",
+          "For each, list the inspection points and mark which are hold points.",
+          "Record acceptance criteria: drawings, specification, tolerances.",
+          "Name the internal inspector and the supervisor who confirms.",
+          "Put expected dates into the weekly plan so inspections are called on time and crews do not wait."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "hold-point-flow",
+          "kind": "flow",
+          "title": "A hold point from readiness to release",
+          "caption": "The result decides the next step: pass means continue, conditional means continue with follow-up, fail means an NCR and re-inspection.",
+          "alt": "Flow of a hold point inspection: crew reports ready, QA/QC self-inspects, supervisor invited, result recorded as pass, conditional or fail, NCR opened if needed, work released to continue.",
+          "highlight": 3,
+          "steps": [
+            {
+              "label": "Report ready",
+              "detail": "Crew has finished the activity"
+            },
+            {
+              "label": "QA/QC self-check",
+              "detail": "Fix defects before inviting others"
+            },
+            {
+              "label": "Invite supervisor",
+              "detail": "According to the inspection plan"
+            },
+            {
+              "label": "Record result",
+              "detail": "Pass, conditional or fail"
+            },
+            {
+              "label": "Handle defects",
+              "detail": "Open an NCR if it fails"
+            },
+            {
+              "label": "Release work",
+              "detail": "Only when the hold point is passed"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Pass, conditional, fail: how should results be recorded?"
+      },
+      {
+        "type": "p",
+        "text": "Three result levels sound simple but are often used loosely. Clear conventions stop crews misreading them."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "result-actions",
+          "kind": "matrix",
+          "title": "What each inspection result means and what follows",
+          "caption": "Any result other than pass needs the findings written down; conditional is only for minor issues with a clear fix date.",
+          "alt": "Table of hold point inspection results: pass allows work to continue, conditional allows work with recorded findings and a fix date, fail stops work and requires an NCR and re-inspection.",
+          "corner": "Result",
+          "columns": [
+            "Continue?",
+            "Must record",
+            "Next step"
+          ],
+          "rows": [
+            {
+              "label": "Pass",
+              "cells": [
+                "Yes",
+                "Record, photos if needed",
+                "Continue work"
+              ]
+            },
+            {
+              "label": "Conditional",
+              "cells": [
+                "Yes, with conditions",
+                "Minor findings, due date",
+                "Track until closed"
+              ]
+            },
+            {
+              "label": "Fail",
+              "cells": [
+                "No",
+                "What failed",
+                "Open NCR, re-inspect"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "When is “conditional” appropriate?"
+      },
+      {
+        "type": "p",
+        "text": "A conditional result suits minor issues that do not affect structure or function and can be fixed in parallel, such as formwork not fully cleaned or a few missing spacers. It should not be used to avoid a fail when the schedule is tight. Each condition needs an owner and a due date, or it will be forgotten as soon as the concrete is poured."
+      },
+      {
+        "type": "h3",
+        "text": "When it fails: link to an NCR"
+      },
+      {
+        "type": "p",
+        "text": "A fail should lead to a non-conformance report (NCR) with a severity, a responsible party and a correction deadline. After correction, re-inspect and record a new result. Linking the inspection and the NCR lets you trace later which hold point – and which subcontractor – a defect came from."
+      },
+      {
+        "type": "h2",
+        "text": "Common mistakes with hold points"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Not distinguishing hold and witness points, so crews either stop too often or skip real hold points.",
+          "Inviting the supervisor without an internal check first, turning supervision into fault-finding.",
+          "Recording results in personal notebooks, so nobody can tell how many hold points have passed.",
+          "Conditional results with no due date and nobody following up.",
+          "Not recording the inspector and date, which complicates acceptance records."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Tracking hold points at project level"
+      },
+      {
+        "type": "p",
+        "text": "When inspection results are recorded in one place, the site team can answer key management questions: how many hold points remain uninspected this week, what each subcontractor's first-time pass rate is, which NCRs are past their correction date. A low first-time pass rate for one crew is a signal to retrain or increase supervision before it turns into expensive rework. Reviewing these figures in the weekly site meeting keeps quality on the same agenda as progress and cost."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports hold point inspections"
+      },
+      {
+        "type": "p",
+        "text": "In a project's Quality tab, ConBase lets you create inspections of four types: incoming material, work, hold point and final. Each inspection is numbered automatically, has an inspection date and inspector, and can be linked to an active WBS item of the project."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Results are recorded as pass, conditional or fail; any result other than pass requires findings. A completed inspection cannot have its result changed.",
+          "An NCR can be linked to the inspection, with minor, major or critical severity, a responsible party, a due date, the statuses open, in progress and closed, and an overdue flag.",
+          "Creating records, recording results and changing status are all written to the audit log."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Ready-made ITP templates and attaching photos directly to inspections and NCRs are on the development roadmap. Meanwhile, hold points can be managed by WBS item, and site photos can be recorded through field issues with before and after photos."
+      },
+      {
+        "type": "p",
+        "text": "Hold points do not slow a site down; they place the inspection at the cheapest moment to fix a defect. A clear plan and a consistent way of recording results are enough to make the principle a habit."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is a hold point in construction?",
+        "a": "A point where work must stop until it is inspected and confirmed, typically for work that will be covered up, such as reinforcement before pouring or waterproofing before backfilling."
+      },
+      {
+        "q": "How is a hold point different from a witness point?",
+        "a": "At a hold point there is no progress without sign-off. At a witness point the supervisor is invited to attend, but if they do not come on time the contractor may proceed as the contract allows."
+      },
+      {
+        "q": "When can a conditional result be used?",
+        "a": "For minor issues that do not affect structure or function and can be fixed in parallel. Record the findings, the owner and the due date."
+      },
+      {
+        "q": "What happens when a hold point inspection fails?",
+        "a": "Stop the affected work, raise an NCR with a responsible party and deadline, then re-inspect and only release the work when the new result passes."
+      },
+      {
+        "q": "When should the inspection and test plan be prepared?",
+        "a": "As soon as the schedule and WBS exist, before any concealed work begins. Agree it with the supervising consultant so both sides use the same list of hold points."
+      }
+    ]
+  }
+}

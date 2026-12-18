@@ -1,6 +1,6 @@
 {
   "base": "http://localhost:4173",
-  "at": "2026-12-18T17:17:56.314Z",
+  "at": "2026-12-18T18:03:34.882Z",
   "browser": "Chromium (Playwright)",
   "results": [
     {
@@ -767,6 +767,42 @@
     },
     {
       "suite": "pages",
+      "name": "/vi/kien-thuc/uy-quyen-phe-duyet-khi-vang-mat",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/insights/approval-delegation-during-absence",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/vi/kien-thuc/sla-phe-duyet-nhac-viec-leo-thang",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/insights/approval-sla-reminders-escalation",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/vi/kien-thuc/thiet-ke-quy-trinh-phe-duyet-chung-tu",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/insights/designing-document-approval-workflows",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
       "name": "/vi/kien-thuc/nhat-ky-thay-doi-du-lieu-erp",
       "ok": true,
       "detail": ""
@@ -774,6 +810,18 @@
     {
       "suite": "pages",
       "name": "/en/insights/audit-trail-and-data-governance",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/vi/kien-thuc/dinh-khoan-tu-dong-tu-chung-tu-nghiep-vu",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/insights/automatic-journal-posting-rules",
       "ok": true,
       "detail": ""
     },
@@ -810,6 +858,42 @@
     {
       "suite": "pages",
       "name": "/en/insights/bid-no-bid-decision",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/vi/kien-thuc/bim-4d-lien-ket-mo-hinh-tien-do",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/insights/bim-4d-schedule-progress",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/vi/kien-thuc/bim-cho-nha-thau-thi-cong",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/insights/bim-for-contractors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/vi/kien-thuc/doi-chieu-khoi-luong-bim-voi-boq",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/insights/bim-quantity-check-boq",
       "ok": true,
       "detail": ""
     },
@@ -875,6 +959,30 @@
     },
     {
       "suite": "pages",
+      "name": "/vi/kien-thuc/cong-bo-tai-lieu-cho-chu-dau-tu",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/insights/client-document-publishing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/vi/kien-thuc/chu-dau-tu-phe-duyet-truc-tuyen-qua-cong",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/insights/client-portal-online-approvals",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
       "name": "/vi/kien-thuc/cong-thong-tin-chu-dau-tu",
       "ok": true,
       "detail": ""
@@ -906,6 +1014,18 @@
     {
       "suite": "pages",
       "name": "/en/insights/committed-cost-construction",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/vi/kien-thuc/do-phat-thai-carbon-cong-trinh",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/insights/construction-project-carbon-accounting",
       "ok": true,
       "detail": ""
     },
@@ -947,6 +1067,30 @@
     },
     {
       "suite": "pages",
+      "name": "/vi/kien-thuc/ghi-nhan-doanh-thu-hop-dong-xay-dung",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/insights/construction-contract-revenue-recognition",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/vi/kien-thuc/quan-ly-du-phong-ngan-sach-thi-cong",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/insights/construction-budget-contingency-management",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
       "name": "/vi/kien-thuc/thiet-ke-ma-chi-phi-cong-trinh",
       "ok": true,
       "detail": ""
@@ -978,6 +1122,18 @@
     {
       "suite": "pages",
       "name": "/en/insights/causes-of-construction-cost-overruns",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/vi/kien-thuc/ra-soat-chi-phi-con-lai-cost-to-complete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/insights/cost-to-complete-review",
       "ok": true,
       "detail": ""
     },
@@ -1043,6 +1199,30 @@
     },
     {
       "suite": "pages",
+      "name": "/vi/kien-thuc/phan-loai-muc-bao-mat-tai-lieu-du-an",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/insights/project-document-security-levels",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/vi/kien-thuc/kiem-soat-phien-ban-ban-ve-thi-cong",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/insights/drawing-revision-control",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
       "name": "/vi/kien-thuc/du-bao-chi-phi-hoan-thanh-eac",
       "ok": true,
       "detail": ""
@@ -1062,6 +1242,66 @@
     {
       "suite": "pages",
       "name": "/en/insights/earned-value-management-construction",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/vi/kien-thuc/carbon-ham-chua-vat-lieu-xay-dung",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/insights/embodied-carbon-construction-materials",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/vi/kien-thuc/quan-ly-he-so-phat-thai",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/insights/emission-factor-governance",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/vi/kien-thuc/phan-bo-chi-phi-may-thi-cong",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/insights/construction-equipment-cost-allocation",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/vi/kien-thuc/khau-hao-may-moc-thiet-bi-thi-cong",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/insights/construction-equipment-depreciation",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/vi/kien-thuc/cau-hoi-thuong-gap-ve-erp-xay-dung",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/insights/construction-erp-buyer-faq",
       "ok": true,
       "detail": ""
     },
@@ -1103,6 +1343,18 @@
     },
     {
       "suite": "pages",
+      "name": "/vi/kien-thuc/do-hieu-qua-sau-trien-khai-erp-xay-dung",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/insights/measuring-construction-erp-value",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
       "name": "/vi/kien-thuc/erp-xay-dung-va-phan-mem-ke-toan",
       "ok": true,
       "detail": ""
@@ -1110,6 +1362,18 @@
     {
       "suite": "pages",
       "name": "/en/insights/construction-erp-vs-accounting-software",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/vi/kien-thuc/muc-tieu-giam-phat-thai-bao-cao-esg-du-an",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/insights/emission-reduction-targets-esg-report-draft",
       "ok": true,
       "detail": ""
     },
@@ -1199,6 +1463,18 @@
     },
     {
       "suite": "pages",
+      "name": "/vi/kien-thuc/quan-ly-tai-san-cong-cu-dung-cu-xay-dung",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/insights/construction-asset-and-tool-control",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
       "name": "/vi/kien-thuc/quy-trinh-phe-duyet-bon-mat",
       "ok": true,
       "detail": ""
@@ -1223,6 +1499,18 @@
     },
     {
       "suite": "pages",
+      "name": "/vi/kien-thuc/gantt-hay-kanban-xay-dung",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/insights/gantt-vs-kanban-construction",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
       "name": "/vi/kien-thuc/ho-so-nghiem-thu-ban-giao",
       "ok": true,
       "detail": ""
@@ -1230,6 +1518,54 @@
     {
       "suite": "pages",
       "name": "/en/insights/handover-acceptance-documents",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/vi/kien-thuc/giay-phep-lam-viec-rui-ro-cao",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/insights/permit-to-work-high-risk-construction",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/vi/kien-thuc/diem-dung-kiem-tra-hold-point",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/insights/hold-point-inspection",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/vi/kien-thuc/quan-ly-phien-ban-mo-hinh-ifc",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/insights/ifc-model-version-control",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/vi/kien-thuc/kiem-tra-vat-lieu-dau-vao-cong-truong",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/insights/incoming-material-inspection-on-site",
       "ok": true,
       "detail": ""
     },
@@ -1319,6 +1655,18 @@
     },
     {
       "suite": "pages",
+      "name": "/vi/kien-thuc/chuan-hoa-danh-muc-truoc-khi-trien-khai-erp",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/insights/master-data-governance-before-erp",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
       "name": "/vi/kien-thuc/ma-hoa-danh-muc-vat-tu",
       "ok": true,
       "detail": ""
@@ -1355,6 +1703,18 @@
     },
     {
       "suite": "pages",
+      "name": "/vi/kien-thuc/duyet-chung-tu-tren-dien-thoai",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/insights/mobile-document-approvals",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
       "name": "/vi/kien-thuc/bao-cao-hien-truong-tren-di-dong",
       "ok": true,
       "detail": ""
@@ -1367,6 +1727,18 @@
     },
     {
       "suite": "pages",
+      "name": "/vi/kien-thuc/khoa-so-cuoi-thang-doanh-nghiep-xay-dung",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/insights/month-end-close-checklist-construction",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
       "name": "/vi/kien-thuc/bao-cao-chi-phi-du-an-hang-thang",
       "ok": true,
       "detail": ""
@@ -1374,6 +1746,18 @@
     {
       "suite": "pages",
       "name": "/en/insights/monthly-project-cost-report",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/vi/kien-thuc/kiem-soat-chi-phi-nhieu-du-an",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/insights/multi-project-cost-control",
       "ok": true,
       "detail": ""
     },
@@ -1410,6 +1794,18 @@
     {
       "suite": "pages",
       "name": "/en/insights/construction-norm-library-management",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/vi/kien-thuc/quan-ly-cong-viec-van-phong-cong-ty-xay-dung",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/insights/construction-office-task-management",
       "ok": true,
       "detail": ""
     },
@@ -1458,6 +1854,30 @@
     {
       "suite": "pages",
       "name": "/en/insights/payment-claims-and-receivables",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/vi/kien-thuc/phat-sinh-chua-duoc-chu-dau-tu-duyet",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/insights/unapproved-variations-cost-exposure",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/vi/kien-thuc/lo-trinh-roi-excel-theo-giai-doan",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/insights/phased-exit-from-excel",
       "ok": true,
       "detail": ""
     },
@@ -1655,6 +2075,18 @@
     },
     {
       "suite": "pages",
+      "name": "/vi/kien-thuc/quy-trinh-cong-viec-lap-lai-checklist-mau",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/insights/recurring-work-checklist-templates",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
       "name": "/vi/kien-thuc/tong-hop-vat-tu-nhan-cong-may",
       "ok": true,
       "detail": ""
@@ -1703,6 +2135,18 @@
     },
     {
       "suite": "pages",
+      "name": "/vi/kien-thuc/duong-cong-s-dong-tien-du-an",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/insights/project-cash-flow-s-curve",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
       "name": "/vi/kien-thuc/bao-cao-tu-dong-dinh-ky",
       "ok": true,
       "detail": ""
@@ -1715,6 +2159,18 @@
     },
     {
       "suite": "pages",
+      "name": "/vi/kien-thuc/niem-phong-bao-gia-thau-phu",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/insights/sealed-subcontract-bids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
       "name": "/vi/kien-thuc/tu-xay-bao-cao-quan-tri",
       "ok": true,
       "detail": ""
@@ -1722,6 +2178,18 @@
     {
       "suite": "pages",
       "name": "/en/insights/self-service-reporting",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/vi/kien-thuc/trinh-duyet-ban-ve-thi-cong-vat-lieu-mau",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/insights/shop-drawing-material-submittal-approval",
       "ok": true,
       "detail": ""
     },
@@ -1746,6 +2214,18 @@
     {
       "suite": "pages",
       "name": "/en/insights/site-manager-digital-day",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/vi/kien-thuc/chi-phi-chung-cong-truong",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/insights/site-overhead-costs",
       "ok": true,
       "detail": ""
     },
@@ -1787,6 +2267,42 @@
     },
     {
       "suite": "pages",
+      "name": "/vi/kien-thuc/quyet-toan-thanh-ly-hop-dong-thau-phu",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/insights/subcontract-final-account-and-close-out",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/vi/kien-thuc/chia-goi-thau-phu-tu-du-toan",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/insights/subcontract-work-packages-from-estimate",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/vi/kien-thuc/cham-diem-bao-gia-thau-phu",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/insights/subcontractor-bid-evaluation",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
       "name": "/vi/kien-thuc/quan-ly-thau-phu",
       "ok": true,
       "detail": ""
@@ -1794,6 +2310,18 @@
     {
       "suite": "pages",
       "name": "/en/insights/subcontractor-management",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/vi/kien-thuc/doi-chieu-cong-no-thau-phu",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/insights/subcontractor-account-reconciliation",
       "ok": true,
       "detail": ""
     },
@@ -1811,6 +2339,18 @@
     },
     {
       "suite": "pages",
+      "name": "/vi/kien-thuc/dieu-khoan-thanh-toan-nha-cung-cap",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/insights/supplier-payment-terms-cash-flow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
       "name": "/vi/kien-thuc/cong-nha-cung-cap",
       "ok": true,
       "detail": ""
@@ -1818,6 +2358,30 @@
     {
       "suite": "pages",
       "name": "/en/insights/supplier-portal-construction",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/vi/kien-thuc/ho-so-nang-luc-nha-cung-cap-thau-phu",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/insights/supplier-subcontractor-prequalification",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/vi/kien-thuc/checklist-ho-so-du-thau-xay-dung",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/insights/construction-tender-dossier-checklist",
       "ok": true,
       "detail": ""
     },
@@ -1847,6 +2411,18 @@
     },
     {
       "suite": "pages",
+      "name": "/vi/kien-thuc/hop-an-toan-dau-ca-toolbox-talk",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/insights/toolbox-talk-safety-briefing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
       "name": "/vi/kien-thuc/phan-tich-don-gia-chi-tiet",
       "ok": true,
       "detail": ""
@@ -1854,6 +2430,18 @@
     {
       "suite": "pages",
       "name": "/en/insights/unit-price-analysis-construction",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/vi/kien-thuc/theo-doi-thue-gtgt-theo-cong-trinh",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/insights/vat-tracking-by-construction-project",
       "ok": true,
       "detail": ""
     },
@@ -1907,6 +2495,18 @@
     },
     {
       "suite": "pages",
+      "name": "/vi/kien-thuc/chi-phi-do-dang-tk-154-theo-cong-trinh",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
+      "name": "/en/insights/construction-wip-account-154-by-project",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "pages",
       "name": "/vi/kien-thuc/von-luu-dong-doanh-nghiep-xay-dung",
       "ok": true,
       "detail": ""
@@ -1943,7 +2543,7 @@
     },
     {
       "suite": "links",
-      "name": "630 unique internal links return 200",
+      "name": "830 unique internal links return 200",
       "ok": true,
       "detail": ""
     },
@@ -1955,7 +2555,7 @@
     },
     {
       "suite": "images",
-      "name": "412 article illustrations (+880w variants) served as WebP",
+      "name": "612 article illustrations (+880w variants) served as WebP",
       "ok": true,
       "detail": ""
     },
@@ -2017,7 +2617,7 @@
       "suite": "form",
       "name": "consultation submitted → thank-you page with lead code",
       "ok": true,
-      "detail": "LD-2026-000268"
+      "detail": "LD-2026-000273"
     },
     {
       "suite": "form",
@@ -2029,7 +2629,7 @@
       "suite": "form",
       "name": "demo booking (EN) submitted",
       "ok": true,
-      "detail": "LD-2026-000269"
+      "detail": "LD-2026-000274"
     },
     {
       "suite": "pricing",
@@ -2059,7 +2659,7 @@
       "suite": "pricing",
       "name": "quote submitted → thank-you message for quote requests",
       "ok": true,
-      "detail": "LD-2026-000270"
+      "detail": "LD-2026-000275"
     },
     {
       "suite": "pricing",
@@ -2089,7 +2689,7 @@
       "suite": "pricing",
       "name": "quote lead stored with package, legal entities and source \"Pricing Page\"",
       "ok": true,
-      "detail": "LD-2026-000270 · Báo giá E2E Kiểm thử 1797614110836 Báo giá Trạng thái Mới Đã liên hệ Đủ điều kiện Đã hẹn demo Đã gửi đề xuất Đàm phán Thành công Thất bại Người phụ trách — Chưa giao — Administrator Loại yêu cầu Báo giá Điểm ưu tiên 80/100 (Ưu tiên cao) Gói quan tâm ENTERPRISE Số pháp nhân 2-3 Nguồn lead Pricing Page Doanh nghiệp Tổng công ty Demo E2E Chức vụ Giám đốc tài chính Điện thoại 0901 234"
+      "detail": "LD-2026-000275 · Báo giá E2E Kiểm thử 1797616849312 Báo giá Trạng thái Mới Đã liên hệ Đủ điều kiện Đã hẹn demo Đã gửi đề xuất Đàm phán Thành công Thất bại Người phụ trách — Chưa giao — Administrator Loại yêu cầu Báo giá Điểm ưu tiên 80/100 (Ưu tiên cao) Gói quan tâm ENTERPRISE Số pháp nhân 2-3 Nguồn lead Pricing Page Doanh nghiệp Tổng công ty Demo E2E Chức vụ Giám đốc tài chính Điện thoại 0901 234"
     },
     {
       "suite": "security",
@@ -2107,7 +2707,7 @@
       "suite": "growth",
       "name": "callback: name + phone submitted → request code shown inline",
       "ok": true,
-      "detail": "LD-2026-000271"
+      "detail": "LD-2026-000276"
     },
     {
       "suite": "growth",
@@ -2167,7 +2767,7 @@
       "suite": "growth",
       "name": "knowledge centre: 12 at a time, \"show more\" adds 12 and focuses the first new card, all links prerendered",
       "ok": true,
-      "detail": "103 articles, html links 103, visible 12→24, \"Đang hiển thị 24/103 bài viết\""
+      "detail": "153 articles, html links 153, visible 12→24, \"Đang hiển thị 24/153 bài viết\""
     },
     {
       "suite": "growth",
@@ -2639,21 +3239,21 @@
     },
     {
       "suite": "performance",
-      "name": "/vi (Slow 4G-ish, 4× CPU): LCP 340 ms, FCP 340 ms, CLS 0",
+      "name": "/vi (Slow 4G-ish, 4× CPU): LCP 308 ms, FCP 308 ms, CLS 0",
       "ok": true,
-      "detail": "~346 KB"
+      "detail": "~354 KB"
     },
     {
       "suite": "performance",
-      "name": "/en/solutions/cost-management (Slow 4G-ish, 4× CPU): LCP 312 ms, FCP 312 ms, CLS 0",
+      "name": "/en/solutions/cost-management (Slow 4G-ish, 4× CPU): LCP 368 ms, FCP 260 ms, CLS 0",
       "ok": true,
-      "detail": "~346 KB"
+      "detail": "~354 KB"
     },
     {
       "suite": "performance",
-      "name": "/vi/kien-thuc/erp-xay-dung-la-gi (Slow 4G-ish, 4× CPU): LCP 832 ms, FCP 320 ms, CLS 0",
+      "name": "/vi/kien-thuc/erp-xay-dung-la-gi (Slow 4G-ish, 4× CPU): LCP 824 ms, FCP 352 ms, CLS 0",
       "ok": true,
-      "detail": "~371 KB"
+      "detail": "~380 KB"
     },
     {
       "suite": "security",
@@ -2681,13 +3281,13 @@
     },
     {
       "suite": "seo",
-      "name": "sitemap.xml lists 320 URLs with hreflang alternates",
+      "name": "sitemap.xml lists 420 URLs with hreflang alternates",
       "ok": true,
       "detail": ""
     },
     {
       "suite": "security",
-      "name": "no secrets / connection strings in 466 built files",
+      "name": "no secrets / connection strings in 616 built files",
       "ok": true,
       "detail": ""
     },

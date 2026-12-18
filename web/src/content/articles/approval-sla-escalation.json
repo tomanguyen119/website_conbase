@@ -1,0 +1,458 @@
+{
+  "key": "approval-sla-escalation",
+  "published": "2026-12-18",
+  "cover": "approvalSteps",
+  "modules": [
+    "approvals"
+  ],
+  "related": [
+    "approval-workflow-design",
+    "approval-delegation",
+    "mobile-approvals",
+    "four-eyes-approval"
+  ],
+  "vi": {
+    "slug": "sla-phe-duyet-nhac-viec-leo-thang",
+    "title": "SLA phê duyệt và leo thang: duyệt nhanh mà không mất kiểm soát",
+    "description": "Đặt thời hạn xử lý (SLA) cho từng bước duyệt, nhắc việc có giới hạn và leo thang đúng cách để chứng từ xây dựng không nằm chờ mà vẫn đúng thẩm quyền.",
+    "category": "Quản trị doanh nghiệp xây dựng",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 7,
+    "body": [
+      {
+        "type": "p",
+        "text": "Ở công trường, một đề nghị mua thép chờ duyệt ba ngày có thể làm dừng cả một mũi thi công. Ở văn phòng, một hồ sơ thanh toán thầu phụ nằm trong hộp duyệt một tuần có thể khiến tổ đội bỏ việc. Phê duyệt chậm không chỉ gây khó chịu; nó có chi phí thật: máy chờ, người chờ, phạt chậm tiến độ và mất uy tín với đối tác."
+      },
+      {
+        "type": "p",
+        "text": "Phản ứng thường thấy là “bỏ bớt bước duyệt” hoặc “cho duyệt miệng rồi bổ sung sau”. Cả hai đều làm mất kiểm soát. Bài viết này trình bày cách dùng thời hạn xử lý (SLA), nhắc việc và leo thang để chứng từ đi nhanh mà mỗi quyết định vẫn do đúng người có thẩm quyền đưa ra."
+      },
+      {
+        "type": "h2",
+        "text": "SLA phê duyệt là gì?"
+      },
+      {
+        "type": "p",
+        "text": "SLA phê duyệt là thời hạn xử lý cam kết cho từng bước duyệt, thường tính bằng giờ làm việc hoặc giờ lịch, bắt đầu từ lúc bước đó được giao cho người duyệt. Quá thời hạn, bước duyệt được coi là quá hạn và kích hoạt các hành động tiếp theo: nhắc người duyệt, rồi báo cho cấp có trách nhiệm theo dõi."
+      },
+      {
+        "type": "p",
+        "text": "SLA không phải là hạn để “phải duyệt”. Người duyệt hoàn toàn có thể trả lại hoặc từ chối trong thời hạn. Mục tiêu của SLA là chứng từ không nằm im: trong thời hạn đó, nó phải có một quyết định."
+      },
+      {
+        "type": "h3",
+        "text": "Đặt SLA bao nhiêu là hợp lý?"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Theo mức độ khẩn của loại chứng từ: đề nghị vật tư cho thi công ngày mai cần ngắn hơn quyết toán hợp đồng.",
+          "Theo cấp duyệt: cấp công trường thường nhanh hơn cấp ban giám đốc, nhưng không nên để cấp cao có SLA quá dài khiến họ trở thành nút thắt cố định.",
+          "Theo khối lượng thực tế: nếu một người phải xử lý hàng trăm chứng từ mỗi tuần, SLA ngắn chỉ tạo ra hàng loạt nhắc nhở vô ích – cần xem lại phân cấp.",
+          "Bắt đầu bằng con số dễ đạt, đo thực tế trong vài tháng, rồi siết dần."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Nhắc việc: bao nhiêu lần là đủ?"
+      },
+      {
+        "type": "p",
+        "text": "Nhắc quá ít thì chứng từ bị quên, nhắc quá nhiều thì người duyệt tắt thông báo. Một cơ chế cân bằng là nhắc có giới hạn số lần và khoảng cách tối thiểu giữa hai lần nhắc, đồng thời đánh dấu rõ việc quá hạn trong hộp duyệt để người duyệt tự sắp xếp ưu tiên. Mỗi lần nhắc nên được ghi vào lịch sử chứng từ, để sau này biết chứng từ chậm vì người duyệt không được báo hay vì đã được báo mà không xử lý."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "sla-timeline",
+          "kind": "flow",
+          "title": "Một bước duyệt từ lúc giao việc đến leo thang",
+          "caption": "Nhắc việc và leo thang chỉ là thông báo; quyết định vẫn thuộc người duyệt có thẩm quyền, hệ thống không tự duyệt thay.",
+          "alt": "Dòng thời gian một bước phê duyệt: giao việc cho người duyệt, đến hạn SLA, nhắc người duyệt tối đa ba lần, quá hai lần SLA thì báo vai trò leo thang, người duyệt hoặc người được ủy quyền ra quyết định.",
+          "highlight": 3,
+          "steps": [
+            {
+              "label": "Giao việc",
+              "detail": "Bước duyệt đến hộp duyệt của người phụ trách"
+            },
+            {
+              "label": "Đến hạn SLA",
+              "detail": "Việc được đánh dấu quá hạn"
+            },
+            {
+              "label": "Nhắc người duyệt",
+              "detail": "Có giới hạn số lần, ghi lịch sử"
+            },
+            {
+              "label": "Báo vai trò leo thang",
+              "detail": "Khi quá hai lần SLA, chỉ thông báo"
+            },
+            {
+              "label": "Quyết định",
+              "detail": "Duyệt, trả lại hoặc từ chối có lý do"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Leo thang: báo cho ai và để làm gì?"
+      },
+      {
+        "type": "p",
+        "text": "Leo thang là bước báo cho một cấp khác – thường là quản lý của người duyệt, giám đốc dự án hoặc một vai trò điều phối – khi chứng từ đã chậm đáng kể. Điểm quan trọng: người nhận leo thang không phải là người duyệt thay. Họ có trách nhiệm tìm hiểu vì sao chậm và xử lý nguyên nhân:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Người duyệt đang nghỉ phép mà chưa ủy quyền: thực hiện ủy quyền cho việc đang chờ.",
+          "Người duyệt thiếu thông tin: yêu cầu người trình bổ sung, hoặc người duyệt trả lại chứng từ kèm lý do.",
+          "Người duyệt quá tải: xem lại phân cấp, chuyển bớt chứng từ giá trị nhỏ xuống cấp thấp hơn.",
+          "Người duyệt không đồng ý nhưng ngại từ chối: khuyến khích từ chối hoặc trả lại có lý do rõ ràng, thay vì để chứng từ nằm im."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "Leo thang để giải quyết nút thắt, không phải để vượt quyền người có thẩm quyền."
+      },
+      {
+        "type": "h3",
+        "text": "Vì sao không nên tự động duyệt khi quá hạn?"
+      },
+      {
+        "type": "p",
+        "text": "Một số hệ thống cho phép “quá hạn thì tự duyệt”. Với doanh nghiệp xây dựng, đây là lỗ hổng kiểm soát nghiêm trọng: chỉ cần người duyệt bận một tuần, đơn hàng hàng tỷ đồng tự có hiệu lực mà không ai xem. Tự động chuyển việc sang người khác cũng tiềm ẩn rủi ro nếu người nhận không có thẩm quyền tương đương. Cách an toàn hơn là leo thang bằng thông báo và dùng ủy quyền có chủ đích khi người duyệt vắng mặt."
+      },
+      {
+        "type": "h2",
+        "text": "Đo và cải tiến thời gian duyệt"
+      },
+      {
+        "type": "p",
+        "text": "SLA chỉ hữu ích khi được đo. Hằng tháng, nên xem thời gian chờ trung bình theo từng bước và từng loại chứng từ, tỷ lệ quá hạn, số lần bị trả lại. Thường sẽ thấy một hoặc hai bước chiếm phần lớn thời gian chờ – đó là nơi cần cải tiến trước."
+      },
+      {
+        "type": "h3",
+        "text": "Những chỉ số nên theo dõi hằng tháng"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Thời gian từ lúc trình đến lúc có quyết định cuối cùng, theo từng loại chứng từ.",
+          "Thời gian chờ trung bình và dài nhất của từng bước, từng người duyệt.",
+          "Tỷ lệ bước duyệt quá SLA và số lần phải leo thang.",
+          "Tỷ lệ chứng từ bị trả lại, cùng các lý do trả lại phổ biến nhất – thường chỉ ra lỗi chuẩn bị hồ sơ ở người trình.",
+          "Số chứng từ đang chờ tại thời điểm cuối tháng, để thấy tồn đọng có đang tăng hay không."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "sla-bottleneck",
+          "kind": "bars",
+          "title": "Thời gian chờ trung bình theo bước duyệt",
+          "caption": "Trong ví dụ, bước giám đốc chiếm phần lớn thời gian chờ; giải pháp có thể là nâng ngưỡng giá trị để chứng từ nhỏ dừng ở cấp quản lý dự án.",
+          "alt": "Biểu đồ cột ví dụ giả định thời gian chờ trung bình theo bước duyệt hợp đồng thầu phụ: chỉ huy trưởng 6 giờ, quản lý dự án 20 giờ, kế toán 30 giờ, giám đốc 52 giờ.",
+          "note": "Ví dụ giả định",
+          "unit": "giờ",
+          "items": [
+            {
+              "label": "Chỉ huy trưởng",
+              "value": 6
+            },
+            {
+              "label": "Quản lý dự án",
+              "value": 20
+            },
+            {
+              "label": "Kế toán",
+              "value": 30
+            },
+            {
+              "label": "Giám đốc",
+              "value": 52,
+              "tone": "accent"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Ví dụ giả định: phân tích ba tháng hồ sơ hợp đồng thầu phụ cho thấy bước giám đốc chờ trung bình 52 giờ, trong khi 70% hợp đồng có giá trị dưới 500 triệu đồng. Nâng ngưỡng của bước giám đốc lên 500 triệu sẽ giảm đáng kể thời gian chờ mà vẫn giữ kiểm soát với hợp đồng lớn. Con số cụ thể tùy doanh nghiệp; điều quan trọng là quyết định dựa trên dữ liệu."
+      },
+      {
+        "type": "h2",
+        "text": "Thói quen giúp duyệt nhanh mà vẫn kỹ"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Người trình chuẩn bị đủ chứng từ đính kèm và ghi chú trước khi trình, để người duyệt không phải hỏi lại.",
+          "Người duyệt có khung giờ cố định mỗi ngày để xử lý hộp duyệt, thay vì chờ được nhắc.",
+          "Trả lại sớm khi thiếu thông tin, kèm lý do cụ thể, tốt hơn là giữ chứng từ chờ.",
+          "Thiết lập ủy quyền trước mỗi chuyến công tác hoặc kỳ nghỉ.",
+          "Khi có người nghỉ việc, rà soát ngay các việc đang treo của họ để giao lại."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ SLA và leo thang phê duyệt như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trong ConBase Construction ERP, mỗi bước của quy trình phê duyệt có thể đặt thời hạn SLA tính bằng giờ và vai trò leo thang. Hộp duyệt hiển thị hạn xử lý, việc quá hạn được đánh dấu. Khi quá SLA, hệ thống nhắc người duyệt tối đa ba lần, mỗi lần cách nhau ít nhất bốn giờ, và ghi lịch sử nhắc. Khi quá hai lần SLA, hệ thống báo một lần cho vai trò leo thang và ghi lịch sử leo thang. Leo thang chỉ là thông báo: hệ thống không tự duyệt hay tự chuyển việc thay người duyệt."
+      },
+      {
+        "type": "p",
+        "text": "Thông báo được gửi trong ứng dụng, và số việc chờ duyệt hiển thị trên thanh điều hướng di động. Người duyệt có thể ủy quyền theo thời gian hoặc ủy quyền từng việc đang chờ. Khi đồng bộ nhân sự với HrOnline và một nhân viên nghỉ việc, tài khoản bị khóa và số việc phê duyệt còn treo của họ được báo để giao lại. Duyệt qua email, duyệt hàng loạt hiện đang trong lộ trình phát triển."
+      },
+      {
+        "type": "p",
+        "text": "SLA, nhắc việc và leo thang không làm thay đổi ai có quyền quyết định; chúng chỉ bảo đảm rằng quyết định được đưa ra đúng lúc. Kết hợp với phân cấp hợp lý và dữ liệu đo thời gian chờ, doanh nghiệp có thể duyệt nhanh hơn mà không phải đánh đổi kiểm soát."
+      }
+    ],
+    "faq": [
+      {
+        "q": "SLA phê duyệt nên đặt bao nhiêu giờ?",
+        "a": "Tùy mức độ khẩn của chứng từ và khối lượng việc của người duyệt. Nên bắt đầu bằng con số dễ đạt, đo thực tế vài tháng rồi điều chỉnh; chứng từ phục vụ thi công trực tiếp thường cần SLA ngắn hơn chứng từ quyết toán."
+      },
+      {
+        "q": "Leo thang có nghĩa là cấp trên duyệt thay không?",
+        "a": "Không nên. Leo thang là thông báo để cấp có trách nhiệm tìm hiểu và xử lý nguyên nhân chậm; quyết định vẫn thuộc người duyệt có thẩm quyền hoặc người được ủy quyền hợp lệ."
+      },
+      {
+        "q": "Có nên cho tự động duyệt khi quá hạn không?",
+        "a": "Không nên với chứng từ tạo cam kết hoặc chi tiền, vì một đơn hàng lớn có thể tự có hiệu lực mà không ai xem. Dùng nhắc việc, leo thang và ủy quyền thay thế."
+      },
+      {
+        "q": "Làm sao biết bước nào đang làm chậm quy trình?",
+        "a": "Đo thời gian chờ trung bình theo từng bước và loại chứng từ, tỷ lệ quá hạn và số lần bị trả lại. Thường một vài bước chiếm phần lớn thời gian chờ và cần ưu tiên cải tiến."
+      },
+      {
+        "q": "ConBase có tự duyệt khi quá SLA không?",
+        "a": "Không. ConBase nhắc người duyệt tối đa ba lần, cách nhau ít nhất bốn giờ, và báo vai trò leo thang khi quá hai lần SLA; hệ thống không tự duyệt hay tự chuyển việc."
+      }
+    ]
+  },
+  "en": {
+    "slug": "approval-sla-reminders-escalation",
+    "title": "Approval SLAs, reminders and escalation without losing control",
+    "description": "Set response times (SLAs) for each approval step, limited reminders and proper escalation so construction documents keep moving while staying within authority.",
+    "category": "Construction business management",
+    "author": "ConBase team",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "On site, a steel purchase request waiting three days for approval can stop a whole work front. In the office, a subcontractor payment claim sitting in an inbox for a week can make a crew walk off. Slow approvals are not just annoying; they cost real money: idle plant, idle people, delay penalties and lost credibility with partners."
+      },
+      {
+        "type": "p",
+        "text": "The usual reaction is “remove approval steps” or “approve verbally and paper it later”. Both lose control. This article explains how to use service levels (SLAs), reminders and escalation so documents move fast while every decision is still made by the right authorised person."
+      },
+      {
+        "type": "h2",
+        "text": "What is an approval SLA?"
+      },
+      {
+        "type": "p",
+        "text": "An approval SLA is the committed response time for each approval step, usually in working or calendar hours, starting when the step is assigned. Once exceeded, the step is overdue and triggers follow-up: reminding the approver, then notifying someone responsible for oversight."
+      },
+      {
+        "type": "p",
+        "text": "An SLA is not a deadline to approve. The approver can return or reject within the time limit. The aim is that documents never sit still: within that time, there must be a decision."
+      },
+      {
+        "type": "h3",
+        "text": "What SLA is reasonable?"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "By urgency of document type: a material request for tomorrow's work needs a shorter SLA than a contract final account.",
+          "By level: site-level steps are usually faster than board-level ones, but senior steps should not have SLAs so long they become permanent bottlenecks.",
+          "By actual workload: if one person handles hundreds of documents a week, a short SLA only creates useless reminders – revisit the delegation of authority.",
+          "Start with an achievable figure, measure for a few months, then tighten."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Reminders: how many are enough?"
+      },
+      {
+        "type": "p",
+        "text": "Too few reminders and documents are forgotten; too many and approvers mute notifications. A balanced mechanism limits the number of reminders and sets a minimum interval between them, while clearly flagging overdue items in the inbox so approvers can prioritise. Each reminder should be logged in the document history, so you can later tell whether a delay came from an approver not being told or being told and not acting."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "sla-timeline",
+          "kind": "flow",
+          "title": "One approval step from assignment to escalation",
+          "caption": "Reminders and escalation are notifications only; the decision stays with the authorised approver and the system never approves on their behalf.",
+          "alt": "Timeline of one approval step: task assigned to approver, SLA reached, approver reminded up to three times, escalation role notified after twice the SLA, approver or delegate makes the decision.",
+          "highlight": 3,
+          "steps": [
+            {
+              "label": "Assign",
+              "detail": "Step arrives in the approver's inbox"
+            },
+            {
+              "label": "SLA reached",
+              "detail": "Task is flagged overdue"
+            },
+            {
+              "label": "Remind approver",
+              "detail": "Limited number of reminders, logged"
+            },
+            {
+              "label": "Notify escalation role",
+              "detail": "After twice the SLA, notification only"
+            },
+            {
+              "label": "Decision",
+              "detail": "Approve, return or reject with a reason"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Escalation: who is told, and why?"
+      },
+      {
+        "type": "p",
+        "text": "Escalation notifies another level – usually the approver's manager, the project director or a coordinating role – when a document is significantly late. The key point: the escalation recipient does not approve instead. They find out why it is late and fix the cause:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "The approver is on leave without delegating: delegate the pending task.",
+          "The approver lacks information: ask the submitter for more, or have the approver return the document with a reason.",
+          "The approver is overloaded: revisit the delegation of authority and push small documents to a lower level.",
+          "The approver disagrees but avoids saying no: encourage a clear rejection or return with reasons instead of silence."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "Escalate to clear the bottleneck, not to bypass the person who holds the authority."
+      },
+      {
+        "type": "h3",
+        "text": "Why not auto-approve when overdue?"
+      },
+      {
+        "type": "p",
+        "text": "Some systems allow “auto-approve when overdue”. For a contractor this is a serious control gap: if an approver is busy for a week, a multi-billion order takes effect without anyone looking. Automatically reassigning to someone else is also risky if they lack equivalent authority. Safer is escalation by notification and deliberate delegation when approvers are away."
+      },
+      {
+        "type": "h2",
+        "text": "Measure and improve approval time"
+      },
+      {
+        "type": "p",
+        "text": "SLAs are only useful when measured. Each month, review average waiting time by step and document type, overdue rates and return counts. Usually one or two steps account for most of the waiting – improve those first."
+      },
+      {
+        "type": "h3",
+        "text": "Which measures to track monthly"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Time from submission to final decision, by document type.",
+          "Average and longest waiting time per step and per approver.",
+          "Share of steps exceeding the SLA and the number of escalations.",
+          "Share of documents returned, with the most common return reasons – these usually reveal preparation problems on the submitter's side.",
+          "Number of documents pending at month end, to see whether the backlog is growing."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "sla-bottleneck",
+          "kind": "bars",
+          "title": "Average waiting time by approval step",
+          "caption": "In this example the director step causes most of the wait; raising its value threshold could let small documents stop at project manager level.",
+          "alt": "Hypothetical bar chart of average waiting time per subcontract approval step: site manager 6 hours, project manager 20 hours, accounting 30 hours, director 52 hours.",
+          "note": "Hypothetical example",
+          "unit": "hours",
+          "items": [
+            {
+              "label": "Site manager",
+              "value": 6
+            },
+            {
+              "label": "Project manager",
+              "value": 20
+            },
+            {
+              "label": "Accounting",
+              "value": 30
+            },
+            {
+              "label": "Director",
+              "value": 52,
+              "tone": "accent"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Hypothetical example: three months of subcontract approvals show the director step waiting 52 hours on average, while 70% of subcontracts are under 500 million VND. Raising the director threshold to 500 million would cut waiting time significantly while keeping control over large contracts. The figures vary by company; what matters is deciding on data."
+      },
+      {
+        "type": "h2",
+        "text": "Habits that make approvals fast and thorough"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Submitters attach complete documents and notes before submitting, so approvers need not ask.",
+          "Approvers block a fixed time each day for their inbox instead of waiting for reminders.",
+          "Return early with a specific reason when information is missing, rather than holding the document.",
+          "Set up delegation before every business trip or holiday.",
+          "When someone leaves, immediately review their pending tasks and reassign them."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports approval SLAs and escalation"
+      },
+      {
+        "type": "p",
+        "text": "In ConBase Construction ERP, each workflow step can have an SLA in hours and an escalation role. The approval inbox shows due times and flags overdue tasks. Once the SLA passes, the system reminds the approver up to three times, at least four hours apart, and logs each reminder. After twice the SLA, it notifies the escalation role once and logs the escalation. Escalation is notification only: the system never approves or reassigns on the approver's behalf."
+      },
+      {
+        "type": "p",
+        "text": "Notifications are in-app, and the pending count appears in the mobile navigation bar. Approvers can delegate for a period or delegate individual pending tasks. When staff data is synchronised with HrOnline and an employee leaves, their account is locked and their pending approvals are reported for reassignment. Email approval and bulk approval are on the roadmap."
+      },
+      {
+        "type": "p",
+        "text": "SLAs, reminders and escalation do not change who decides; they ensure decisions happen on time. Combined with a sensible delegation of authority and measured waiting times, companies can approve faster without trading away control."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How many hours should an approval SLA be?",
+        "a": "It depends on document urgency and approver workload. Start with an achievable figure, measure for a few months and adjust; documents that directly support site work usually need shorter SLAs than final accounts."
+      },
+      {
+        "q": "Does escalation mean the manager approves instead?",
+        "a": "It should not. Escalation is a notification so someone responsible can find and fix the cause of delay; the decision stays with the authorised approver or a valid delegate."
+      },
+      {
+        "q": "Should documents be auto-approved when overdue?",
+        "a": "Not for documents that commit or pay money, because a large order could take effect unseen. Use reminders, escalation and delegation instead."
+      },
+      {
+        "q": "How do I find which step slows the process?",
+        "a": "Measure average waiting time by step and document type, overdue rates and return counts. A few steps usually account for most of the wait and should be improved first."
+      },
+      {
+        "q": "Does ConBase auto-approve after the SLA?",
+        "a": "No. ConBase reminds the approver up to three times at least four hours apart and notifies the escalation role after twice the SLA; it never approves or reassigns automatically."
+      }
+    ]
+  }
+}

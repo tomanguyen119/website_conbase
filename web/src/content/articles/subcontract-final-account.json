@@ -1,0 +1,509 @@
+{
+  "key": "subcontract-final-account",
+  "published": "2026-12-18",
+  "cover": "subcontractClaim",
+  "modules": [
+    "subcontracts",
+    "cost"
+  ],
+  "related": [
+    "subcontractor-progress-payment",
+    "retention-and-guarantees",
+    "final-account-settlement",
+    "subcontractor-payables-reconciliation"
+  ],
+  "vi": {
+    "slug": "quyet-toan-thanh-ly-hop-dong-thau-phu",
+    "title": "Quyết toán, thanh lý hợp đồng thầu phụ: đối chiếu và giữ lại",
+    "description": "Quyết toán và thanh lý hợp đồng thầu phụ: điều kiện cần đủ, đối chiếu nghiệm thu, thanh toán, tạm ứng, phát sinh và chuyển tiền giữ lại thành công nợ có hạn.",
+    "category": "Quản lý chi phí",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 7,
+    "body": [
+      {
+        "type": "p",
+        "text": "Quyết toán hợp đồng thầu phụ thường bị để đến cuối dự án, khi ban chỉ huy đã giải tán, hồ sơ nằm rải rác và thầu phụ liên tục gọi điện hỏi tiền giữ lại. Đến lúc đó, mỗi bên có một con số khác nhau: thầu phụ tính khối lượng theo nhật ký của họ, công trường theo biên bản nghiệm thu, kế toán theo số đã chi. Chênh lệch nhỏ cũng có thể kéo dài nhiều tháng. Bài viết này trình bày cách quyết toán và thanh lý hợp đồng thầu phụ có kỷ luật: điều kiện trước khi quyết toán, cách đối chiếu, xử lý tiền giữ lại và những gì cần lưu lại sau khi hợp đồng đã đóng."
+      },
+      {
+        "type": "h2",
+        "text": "Quyết toán và thanh lý hợp đồng thầu phụ khác nhau thế nào?"
+      },
+      {
+        "type": "p",
+        "text": "Trong thực tế hai khái niệm thường đi cùng nhau nhưng có ý nghĩa khác nhau. Cách gọi và thủ tục cụ thể cần theo điều khoản hợp đồng và quy định hiện hành, nhưng về quản trị có thể hiểu:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Quyết toán hợp đồng: xác định giá trị cuối cùng của hợp đồng thầu phụ, dựa trên khối lượng đã nghiệm thu, đơn giá hợp đồng và các phát sinh đã duyệt; đối chiếu với số đã thanh toán, tạm ứng, giữ lại.",
+          "Thanh lý hợp đồng: xác nhận các bên đã hoàn thành nghĩa vụ chính, chấm dứt hợp đồng, chỉ còn lại nghĩa vụ bảo hành và khoản giữ lại sẽ hoàn trả khi hết thời hạn bảo hành theo thỏa thuận."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Hai bước này liên quan chặt chẽ: không thể thanh lý một hợp đồng mà giá trị cuối cùng còn tranh cãi."
+      },
+      {
+        "type": "h2",
+        "text": "Điều kiện nào cần đủ trước khi quyết toán?"
+      },
+      {
+        "type": "p",
+        "text": "Cách nhanh nhất để quyết toán không bị kéo dài là không bắt đầu khi còn việc dở dang. Một danh sách điều kiện thực tế:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Mọi biên bản nghiệm thu của thầu phụ đã được duyệt và đã đưa vào hồ sơ thanh toán.",
+          "Mọi hồ sơ thanh toán đã được xác nhận và đã chi trả xong.",
+          "Không còn phát sinh nào đang chờ duyệt; phát sinh bị từ chối đã được thông báo cho thầu phụ.",
+          "Khoản tạm ứng đã được thu hồi hết qua các đợt thanh toán.",
+          "Các khoản khấu trừ (vật tư cấp, điện nước, phạt vi phạm theo hợp đồng) đã được thống nhất."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "settlement-gates",
+          "kind": "flow",
+          "title": "Các điều kiện trước khi quyết toán hợp đồng thầu phụ",
+          "caption": "Mỗi điều kiện là một “cổng”: chỉ khi tất cả đã đóng, giá trị quyết toán mới ổn định và có thể trình duyệt.",
+          "alt": "Sơ đồ điều kiện quyết toán hợp đồng thầu phụ: nghiệm thu đã duyệt và đưa vào hồ sơ thanh toán, hồ sơ thanh toán đã chi trả, không còn phát sinh chờ duyệt, tạm ứng thu hồi hết, trình duyệt quyết toán và thanh lý.",
+          "highlight": 4,
+          "steps": [
+            {
+              "label": "Nghiệm thu đã duyệt",
+              "detail": "Và đã đưa vào hồ sơ thanh toán"
+            },
+            {
+              "label": "Thanh toán đã chi",
+              "detail": "Mọi hồ sơ đã xác nhận, đã trả"
+            },
+            {
+              "label": "Phát sinh đã chốt",
+              "detail": "Không còn phát sinh chờ duyệt"
+            },
+            {
+              "label": "Tạm ứng thu hồi hết",
+              "detail": "Số dư tạm ứng bằng không"
+            },
+            {
+              "label": "Duyệt quyết toán",
+              "detail": "Ghi giá trị cuối, thanh lý hợp đồng"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Đối chiếu số liệu với thầu phụ"
+      },
+      {
+        "type": "p",
+        "text": "Biên bản đối chiếu là tài liệu trung tâm của quyết toán. Nó nên trình bày rõ ràng các dòng sau, theo cùng một thứ tự mà cả hai bên đều kiểm tra được:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Giá trị hợp đồng ban đầu và các phụ lục, phát sinh đã duyệt.",
+          "Giá trị khối lượng đã nghiệm thu lũy kế.",
+          "Tổng đã thanh toán, trong đó phần thu hồi tạm ứng.",
+          "Tổng tiền giữ lại theo tỷ lệ hợp đồng.",
+          "Các khoản khấu trừ đã thống nhất.",
+          "Giá trị còn phải trả (hoặc phải thu lại nếu đã trả thừa)."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Ví dụ giả định về số liệu quyết toán"
+      },
+      {
+        "type": "p",
+        "text": "Hợp đồng thầu phụ ban đầu 5.000 triệu đồng, phát sinh đã duyệt 300 triệu. Khối lượng nghiệm thu lũy kế đạt 5.200 triệu do một số hạng mục thực tế ít hơn khối lượng hợp đồng. Giữ lại 5% là 260 triệu. Đã thanh toán qua các đợt 4.940 triệu. Khi quyết toán được duyệt, chi phí cam kết của dự án được điều chỉnh từ 5.300 triệu về 5.200 triệu, và 260 triệu giữ lại trở thành khoản phải trả có hạn sau thời gian bảo hành."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "settlement-figures",
+          "kind": "bars",
+          "title": "Số liệu quyết toán một hợp đồng thầu phụ",
+          "caption": "Giá trị quyết toán bằng giá trị nghiệm thu, không phải giá trị hợp đồng; khoản giữ lại được tách thành công nợ có ngày đến hạn.",
+          "alt": "Biểu đồ cột ví dụ giả định quyết toán hợp đồng thầu phụ: giá trị hợp đồng gồm phát sinh 5.300 triệu, giá trị nghiệm thu 5.200 triệu, đã thanh toán 4.940 triệu, giữ lại 260 triệu chờ hoàn trả sau bảo hành.",
+          "note": "Ví dụ giả định",
+          "unit": "triệu đ",
+          "items": [
+            {
+              "label": "Hợp đồng + phát sinh",
+              "value": 5300,
+              "tone": "muted"
+            },
+            {
+              "label": "Giá trị nghiệm thu",
+              "value": 5200
+            },
+            {
+              "label": "Đã thanh toán",
+              "value": 4940
+            },
+            {
+              "label": "Giữ lại chờ hoàn trả",
+              "value": 260,
+              "tone": "accent"
+            }
+          ]
+        }
+      },
+      {
+        "type": "quote",
+        "text": "Giá trị quyết toán đến từ biên bản nghiệm thu, không đến từ con số trên hợp đồng; hợp đồng chỉ là mức trần đã cam kết."
+      },
+      {
+        "type": "h2",
+        "text": "Tiền giữ lại sau thanh lý: đừng để thành “khoản treo”"
+      },
+      {
+        "type": "p",
+        "text": "Khoản giữ lại bảo hành là nơi dễ phát sinh tranh chấp nhất sau khi dự án đã kết thúc. Thầu phụ nhớ rất rõ khoản này, nhưng doanh nghiệp thì thường quên, vì nó không còn gắn với một dự án đang chạy. Cách làm tốt:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Khi thanh lý, chuyển khoản giữ lại thành một khoản công nợ phải trả riêng, có ngày đến hạn bằng ngày quyết toán cộng thời gian bảo hành theo hợp đồng.",
+          "Gắn khoản phải trả đó với dự án và hợp đồng gốc để biết nguồn gốc.",
+          "Trước ngày đến hạn, kiểm tra xem trong thời gian bảo hành có yêu cầu sửa chữa nào thầu phụ chưa xử lý không.",
+          "Nếu hợp đồng có bảo lãnh bảo hành thay cho giữ lại, theo dõi ngày hết hạn bảo lãnh tương tự."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Những sai lầm thường gặp khi quyết toán thầu phụ"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Quyết toán theo giá trị hợp đồng thay vì giá trị nghiệm thu thực tế.",
+          "Quên thu hồi phần tạm ứng còn lại, đến lúc thanh lý mới phát hiện đã trả thừa.",
+          "Không chốt phát sinh, để thầu phụ tiếp tục gửi yêu cầu sau khi đã thanh lý.",
+          "Không điều chỉnh chi phí cam kết của dự án, khiến báo cáo chi phí còn “treo” phần chênh lệch.",
+          "Lưu biên bản thanh lý trong tủ hồ sơ mà không ghi nhận khoản giữ lại vào công nợ.",
+          "Không đối chiếu bảo lãnh của thầu phụ, để bảo lãnh tạm ứng hoặc bảo lãnh thực hiện hết hạn mà không giải tỏa hay gia hạn đúng lúc."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Chuẩn bị quyết toán từ đợt nghiệm thu đầu tiên"
+      },
+      {
+        "type": "p",
+        "text": "Phần lớn công việc quyết toán có thể làm dần trong suốt dự án:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Mỗi đợt nghiệm thu ghi rõ khối lượng theo dòng hợp đồng, lũy kế đến kỳ.",
+          "Mỗi hồ sơ thanh toán ghi rõ phần thu hồi tạm ứng, giữ lại, khấu trừ.",
+          "Phát sinh được trình và duyệt ngay khi phát sinh, không dồn cuối dự án.",
+          "Đối chiếu công nợ với thầu phụ định kỳ, ví dụ hằng quý, có biên bản ký xác nhận."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Khi làm như vậy, biên bản đối chiếu cuối cùng chỉ còn là tổng hợp các con số đã được hai bên xác nhận từng phần."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ quyết toán và thanh lý hợp đồng thầu phụ như thế nào?"
+      },
+      {
+        "type": "p",
+        "text": "Trong ConBase, quyết toán và thanh lý dùng chung cho hợp đồng chủ đầu tư và hợp đồng thầu phụ. Bản nháp quyết toán được lập từ dữ liệu của hợp đồng: giá trị đã nghiệm thu, đã thanh toán, tiền giữ lại. Bản nháp có thể làm mới số liệu cho đến khi trình duyệt."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Hệ thống chỉ cho quyết toán khi mọi nghiệm thu đã duyệt và đã đưa vào hồ sơ thanh toán, mọi hồ sơ thanh toán đã được xác nhận và đã chi trả, không còn phát sinh chờ duyệt và tạm ứng đã thu hồi hết.",
+          "Quyết toán đi qua quy trình phê duyệt; khi được duyệt, chi phí cam kết của dự án được điều chỉnh về giá trị quyết toán, biên bản thanh lý được đánh số và hợp đồng chuyển sang trạng thái đã thanh lý.",
+          "Tiền giữ lại được chuyển thành khoản công nợ phải trả “hoàn trả giữ lại bảo hành”, có hạn bằng ngày quyết toán cộng số tháng bảo hành của hợp đồng.",
+          "Bảo lãnh của thầu phụ (thực hiện, tạm ứng, bảo hành) được theo dõi với nhắc hạn, gia hạn và giải tỏa."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Việc ghi nhận yêu cầu bảo hành và vi phạm của thầu phụ hiện đang trong lộ trình phát triển, vì vậy kiểm tra các tồn tại bảo hành trước khi hoàn trả giữ lại vẫn cần thực hiện theo quy trình nội bộ của doanh nghiệp. Về hạch toán và hồ sơ pháp lý của thanh lý, doanh nghiệp nên thống nhất với kế toán trưởng theo quy định hiện hành."
+      },
+      {
+        "type": "p",
+        "text": "Quyết toán hợp đồng thầu phụ suôn sẻ khi được chuẩn bị từ đợt nghiệm thu đầu tiên. Đến lúc thanh lý, việc còn lại chỉ là xác nhận những gì đã được ghi đúng từ trước."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Khi nào nên bắt đầu quyết toán hợp đồng thầu phụ?",
+        "a": "Khi thầu phụ đã hoàn thành phạm vi, mọi nghiệm thu đã được duyệt và thanh toán, phát sinh đã chốt và tạm ứng đã thu hồi hết. Bắt đầu sớm hơn thường dẫn đến phải làm lại số liệu nhiều lần."
+      },
+      {
+        "q": "Giá trị quyết toán có bằng giá trị hợp đồng không?",
+        "a": "Không nhất thiết. Giá trị quyết toán dựa trên khối lượng nghiệm thu thực tế và các phát sinh đã duyệt, có thể thấp hơn hoặc cao hơn giá trị hợp đồng tùy điều khoản."
+      },
+      {
+        "q": "Tiền giữ lại bảo hành được xử lý thế nào sau khi thanh lý?",
+        "a": "Nên chuyển thành một khoản công nợ phải trả riêng có ngày đến hạn sau thời gian bảo hành, gắn với dự án và hợp đồng gốc, và kiểm tra tồn tại bảo hành trước khi hoàn trả."
+      },
+      {
+        "q": "Nếu phát hiện đã thanh toán thừa cho thầu phụ thì sao?",
+        "a": "Biên bản đối chiếu cần thể hiện khoản phải thu lại, và hai bên thống nhất cách xử lý như khấu trừ hoặc hoàn trả. Nên tham vấn kế toán trưởng về cách hạch toán theo quy định hiện hành."
+      },
+      {
+        "q": "Sau khi thanh lý, thầu phụ còn gửi phát sinh được không?",
+        "a": "Về nguyên tắc, thanh lý xác nhận các bên đã hoàn thành nghĩa vụ chính, nên mọi phát sinh cần được chốt trước. Đây là lý do không nên quyết toán khi còn phát sinh chờ duyệt."
+      }
+    ]
+  },
+  "en": {
+    "slug": "subcontract-final-account-and-close-out",
+    "title": "Subcontract final account: reconciling and releasing retention",
+    "description": "Settling and closing out a subcontract: prerequisites, reconciling acceptances, payments, advances and variations, and turning retention into a dated payable.",
+    "category": "Cost management",
+    "author": "ConBase team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "Subcontract final accounts are often left until the end of the project, when the site team has dispersed, records are scattered and subcontractors keep calling about their retention. By then each party has a different number: the subcontractor counts quantities from its own logs, the site from acceptance records, accounting from what was paid. Small differences can drag on for months. This article explains a disciplined way to settle and close out subcontracts: prerequisites, reconciliation, retention handling and what to keep after the contract is closed."
+      },
+      {
+        "type": "h2",
+        "text": "How do subcontract settlement and close-out differ?"
+      },
+      {
+        "type": "p",
+        "text": "The two usually go together but mean different things. Terms and procedures follow the contract and current regulations, but from a management view:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Final settlement: fixes the final subcontract value from accepted quantities, contract rates and approved variations, and reconciles it with payments, advances and retention.",
+          "Close-out (liquidation): confirms both parties have fulfilled their main obligations and ends the contract, leaving only warranty obligations and the retention to be released when the agreed warranty period ends."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "They are closely linked: you cannot close out a contract whose final value is still disputed."
+      },
+      {
+        "type": "h2",
+        "text": "What must be in place before settlement?"
+      },
+      {
+        "type": "p",
+        "text": "The quickest way to avoid a drawn-out settlement is not to start while work is still open. A practical checklist:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Every subcontractor acceptance is approved and included in a payment claim.",
+          "Every payment claim is certified and paid.",
+          "No variation is pending; rejected variations have been communicated.",
+          "The advance has been fully recovered through progress payments.",
+          "Deductions (free-issue materials, utilities, contractual penalties) are agreed."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "settlement-gates",
+          "kind": "flow",
+          "title": "Prerequisites for settling a subcontract",
+          "caption": "Each condition is a gate: only when all are closed is the final value stable enough to submit for approval.",
+          "alt": "Flow of subcontract final account prerequisites: acceptances approved and claimed, claims certified and paid, no pending variations, advance fully recovered, then settlement approval and contract close-out.",
+          "highlight": 4,
+          "steps": [
+            {
+              "label": "Acceptances approved",
+              "detail": "And included in payment claims"
+            },
+            {
+              "label": "Claims paid",
+              "detail": "All certified and settled"
+            },
+            {
+              "label": "Variations closed",
+              "detail": "Nothing pending approval"
+            },
+            {
+              "label": "Advance recovered",
+              "detail": "Advance balance is zero"
+            },
+            {
+              "label": "Approve settlement",
+              "detail": "Final value, contract closed out"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Reconciling figures with the subcontractor"
+      },
+      {
+        "type": "p",
+        "text": "The reconciliation statement is the core of the final account. It should show the following lines in an order both sides can check:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Original contract value plus approved appendices and variations.",
+          "Cumulative value of accepted work.",
+          "Total paid, including the advance recovered.",
+          "Total retention held at the contract rate.",
+          "Agreed deductions.",
+          "Balance payable (or recoverable if overpaid)."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Hypothetical settlement figures"
+      },
+      {
+        "type": "p",
+        "text": "A subcontract of 5,000 million VND has 300 million of approved variations. Cumulative accepted work is 5,200 million because some items came in below contract quantities. Retention at 5% is 260 million. Payments to date total 4,940 million. When the settlement is approved, the project's committed cost is adjusted from 5,300 million down to 5,200 million, and the 260 million retention becomes a payable due after the warranty period."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "settlement-figures",
+          "kind": "bars",
+          "title": "Settlement figures for one subcontract",
+          "caption": "The settled value equals the accepted value, not the contract value; retention is split out as a payable with a due date.",
+          "alt": "Hypothetical bar chart of a subcontract final account: contract plus variations 5,300 million, accepted value 5,200 million, paid 4,940 million, retention of 260 million awaiting release after the warranty period.",
+          "note": "Hypothetical example",
+          "unit": "million VND",
+          "items": [
+            {
+              "label": "Contract + variations",
+              "value": 5300,
+              "tone": "muted"
+            },
+            {
+              "label": "Accepted value",
+              "value": 5200
+            },
+            {
+              "label": "Paid to date",
+              "value": 4940
+            },
+            {
+              "label": "Retention to release",
+              "value": 260,
+              "tone": "accent"
+            }
+          ]
+        }
+      },
+      {
+        "type": "quote",
+        "text": "The settled value comes from acceptance records, not from the contract; the contract is only the committed ceiling."
+      },
+      {
+        "type": "h2",
+        "text": "Retention after close-out: don't let it become a forgotten balance"
+      },
+      {
+        "type": "p",
+        "text": "Warranty retention is where disputes most often arise after a project ends. Subcontractors remember it well; companies often forget, because it no longer belongs to a live project. Good practice:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "At close-out, turn the retention into a separate payable, due on the settlement date plus the contractual warranty period.",
+          "Link that payable to the project and original contract so its origin is clear.",
+          "Before the due date, check whether any warranty defects remain unresolved by the subcontractor.",
+          "If a warranty guarantee replaces retention, track the guarantee expiry the same way."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Common mistakes in subcontract final accounts"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Settling on contract value instead of actual accepted value.",
+          "Forgetting to recover the remaining advance and discovering an overpayment at close-out.",
+          "Not closing variations, so the subcontractor keeps sending claims after close-out.",
+          "Not adjusting the project's committed cost, leaving the difference hanging in cost reports.",
+          "Filing the close-out record but never recording the retention as a payable.",
+          "Not reconciling the subcontractor's guarantees, so advance or performance guarantees expire without being released or extended at the right time."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Prepare the final account from the first acceptance"
+      },
+      {
+        "type": "p",
+        "text": "Most of the final account work can be done gradually during the project:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Each acceptance records quantities per contract line, cumulative to date.",
+          "Each payment claim states the advance recovered, retention held and deductions.",
+          "Variations are submitted and approved as they arise, not piled up at the end.",
+          "Balances are reconciled with the subcontractor periodically, for example quarterly, with a signed statement."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Done this way, the final reconciliation statement is simply a summary of figures both parties have already confirmed piece by piece, and the close-out meeting becomes a formality rather than a negotiation."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports subcontract settlement and close-out"
+      },
+      {
+        "type": "p",
+        "text": "In ConBase, settlement and close-out work the same way for client contracts and subcontracts. A settlement draft is prepared from the contract's data – accepted value, amounts paid, retention held – and can be refreshed until it is submitted."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Settlement is allowed only when every acceptance is approved and claimed, every claim is certified and paid, no variation is pending and the advance is fully recovered.",
+          "Settlement goes through the approval workflow; on approval the project's committed cost is adjusted to the settled value, the close-out record is numbered and the contract moves to the liquidated status.",
+          "Retention becomes a “warranty retention release” payable, due on the settlement date plus the contract's warranty months.",
+          "Subcontractor guarantees (performance, advance, warranty) are tracked with expiry reminders, extension and release."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Recording subcontractor warranty claims and violations is on the development roadmap, so checking open warranty defects before releasing retention still follows the company's internal process. For the accounting and legal paperwork of close-out, agree the treatment with the chief accountant under current regulations."
+      },
+      {
+        "type": "p",
+        "text": "A subcontract final account goes smoothly when it is prepared from the first acceptance onwards. At close-out, all that remains is to confirm what was recorded correctly along the way."
+      }
+    ],
+    "faq": [
+      {
+        "q": "When should a subcontract settlement start?",
+        "a": "When the subcontractor has completed its scope, all acceptances are approved and paid, variations are closed and the advance is fully recovered. Starting earlier usually means redoing the figures several times."
+      },
+      {
+        "q": "Is the settled value the same as the contract value?",
+        "a": "Not necessarily. It is based on actually accepted quantities and approved variations, and may be lower or higher than the contract value depending on the terms."
+      },
+      {
+        "q": "How is warranty retention handled after close-out?",
+        "a": "Record it as a separate payable due after the warranty period, linked to the project and original contract, and check for outstanding defects before releasing it."
+      },
+      {
+        "q": "What if the subcontractor has been overpaid?",
+        "a": "The reconciliation statement should show the amount to recover and both parties agree how, by deduction or refund. Consult the chief accountant on the accounting treatment under current regulations."
+      },
+      {
+        "q": "Can a subcontractor submit variations after close-out?",
+        "a": "In principle close-out confirms the main obligations are fulfilled, so all variations should be settled first. That is why settlement should not start while variations are pending."
+      }
+    ]
+  }
+}

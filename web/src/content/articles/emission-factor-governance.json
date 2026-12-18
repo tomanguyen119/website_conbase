@@ -1,0 +1,426 @@
+{
+  "key": "emission-factor-governance",
+  "published": "2026-12-18",
+  "cover": "emissionFactors",
+  "modules": [
+    "carbon"
+  ],
+  "related": [
+    "esg-report-draft",
+    "construction-carbon-accounting",
+    "audit-trail-data-governance",
+    "data-quality"
+  ],
+  "vi": {
+    "slug": "quan-ly-he-so-phat-thai",
+    "title": "Quản lý hệ số phát thải: nguồn, phiên bản và xác minh trong xây dựng",
+    "description": "Hệ số phát thải quyết định độ tin cậy của mọi con số carbon. Cách ghi nguồn, năm, phiên bản, hiệu lực, xác minh hệ số và vì sao thiếu hệ số không được tính bằng 0.",
+    "category": "Chuyển đổi số",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 8,
+    "body": [
+      {
+        "type": "p",
+        "text": "Mọi con số phát thải carbon của công trình đều được tính theo cùng một công thức: dữ liệu hoạt động nhân với hệ số phát thải. Dữ liệu hoạt động – số tấn thép đã xuất kho, số lít dầu máy đào đã đổ, số kWh điện công trường – thường có chứng từ đi kèm. Nhưng hệ số, phần còn lại của phép nhân, lại hay bị xem nhẹ: được chép từ một bảng tính cũ, không ghi nguồn, không ghi năm, và đôi khi mỗi dự án dùng một giá trị khác nhau cho cùng một loại vật liệu."
+      },
+      {
+        "type": "p",
+        "text": "Khi hệ số không được quản lý, cả báo cáo phát thải trở nên không thể kiểm chứng. Bài viết này trình bày cách quản lý hệ số phát thải như một loại dữ liệu gốc quan trọng: mỗi hệ số có nguồn, năm, phiên bản, phạm vi tính, thời gian hiệu lực, được người thứ hai xác minh, và khi thiếu hệ số thì hệ thống phải nói rõ là thiếu chứ không lặng lẽ tính bằng 0."
+      },
+      {
+        "type": "h2",
+        "text": "Hệ số phát thải là gì và vì sao cần quản trị?"
+      },
+      {
+        "type": "p",
+        "text": "Hệ số phát thải cho biết một đơn vị hoạt động tạo ra bao nhiêu kg CO2e (hoặc CO2): một lít dầu diesel đốt trong động cơ, một kWh điện lấy từ lưới, một tấn xi măng hay một mét khối bê tông thương phẩm. Giá trị này đến từ các tài liệu công bố, ví dụ hệ số lưới điện do cơ quan có thẩm quyền công bố theo từng năm, tuyên bố môi trường sản phẩm (EPD) của nhà sản xuất, hoặc các cơ sở dữ liệu quốc tế."
+      },
+      {
+        "type": "p",
+        "text": "Cùng một loại vật liệu có thể có nhiều hệ số khác nhau tùy nguồn, năm công bố, phạm vi tính (chỉ khâu sản xuất hay tính cả vận chuyển đến công trường) và phương pháp. Nếu không ghi lại đã dùng hệ số nào, hai báo cáo của cùng một dự án lập cách nhau vài tháng có thể chênh lệch đáng kể mà không ai giải thích được vì sao. Đó là lý do hệ số cần được quản trị như danh mục vật tư hay mã chi phí: có chủ sở hữu, có quy tắc tạo mới và có lịch sử thay đổi."
+      },
+      {
+        "type": "h2",
+        "text": "Một hệ số phát thải cần ghi những thông tin gì?"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Mã hệ số và tên dễ hiểu, ví dụ phân biệt rõ bê tông thương phẩm theo mác.",
+          "Loại hoạt động và đối tượng áp dụng: vật tư cụ thể hay nhóm vật tư, loại nhiên liệu, loại chi tiết cho điện, nước, vận chuyển, chất thải.",
+          "Đơn vị của dữ liệu hoạt động: kg, tấn, m³, lít, kWh… và giá trị kg CO2e trên một đơn vị.",
+          "Nguồn công bố, năm của nguồn và nhãn phiên bản, để người khác tra lại được.",
+          "Phạm vi tính và phương pháp: ví dụ chỉ từ khai thác nguyên liệu đến cổng nhà máy, hay đã gồm vận chuyển.",
+          "Khu vực áp dụng và thời gian hiệu lực từ ngày đến ngày.",
+          "Tài liệu nguồn đính kèm và trạng thái xác minh."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Danh sách trông dài, nhưng thực tế một doanh nghiệp xây dựng chỉ cần vài chục hệ số để bao phủ phần lớn phát thải: điện lưới, dầu diesel, xăng, thép, xi măng, bê tông theo vài mác phổ biến, gạch, nhôm kính và vận chuyển đường bộ. Bắt đầu từ những nguồn phát thải lớn nhất và làm kỹ hơn là cố nhập hàng trăm hệ số không ai kiểm tra."
+      },
+      {
+        "type": "h2",
+        "text": "Vòng đời của một hệ số: từ khai báo đến thay thế"
+      },
+      {
+        "type": "p",
+        "text": "Hệ số không phải giá trị “nhập một lần dùng mãi”. Hệ số lưới điện thay đổi theo năm, nhà cung cấp bê tông có thể công bố EPD mới, doanh nghiệp có thể chuyển từ hệ số trung bình ngành sang hệ số riêng của nhà sản xuất. Vì vậy mỗi hệ số cần một vòng đời rõ ràng."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "factor-lifecycle",
+          "kind": "flow",
+          "title": "Vòng đời của một hệ số phát thải",
+          "caption": "Hệ số mới chỉ thay hệ số cũ từ ngày hiệu lực của nó; số liệu quá khứ vẫn tính theo hệ số đúng thời điểm, và mọi thay đổi đều có dấu vết.",
+          "alt": "Quy trình quản lý hệ số phát thải: khai báo kèm nguồn và năm, người thứ hai xác minh có tài liệu, áp dụng và tính lại các bản ghi liên quan, thay thế bằng phiên bản mới theo ngày hiệu lực, ngừng dùng có lý do.",
+          "steps": [
+            {
+              "label": "Khai báo có nguồn",
+              "detail": "Giá trị, đơn vị, nguồn, năm, phiên bản, phạm vi"
+            },
+            {
+              "label": "Xác minh bốn mắt",
+              "detail": "Người khác người nhập, kèm tài liệu nguồn"
+            },
+            {
+              "label": "Áp dụng, tính lại",
+              "detail": "Các bản ghi trong thời gian hiệu lực được tính"
+            },
+            {
+              "label": "Thay thế theo ngày",
+              "detail": "Hệ số cũ hết hiệu lực trước ngày của hệ số mới"
+            },
+            {
+              "label": "Ngừng dùng có lý do",
+              "detail": "Không xóa, giữ lịch sử để tái lập số liệu"
+            }
+          ],
+          "highlight": 1
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Không để hai hệ số chồng hiệu lực"
+      },
+      {
+        "type": "p",
+        "text": "Nếu cùng một đối tượng có hai hệ số cùng còn hiệu lực trong một khoảng thời gian, kết quả tính sẽ phụ thuộc vào việc hệ thống hay người tính chọn hệ số nào – tức là không tái lập được. Quy tắc nên là: muốn đổi giá trị thì tạo phiên bản thay thế, hệ số cũ kết thúc hiệu lực trước ngày hiệu lực của hệ số mới. Khi có cả hệ số riêng cho một vật tư cụ thể và hệ số chung cho nhóm vật tư, hệ số cụ thể được ưu tiên."
+      },
+      {
+        "type": "h3",
+        "text": "Quá khứ tính theo hệ số của quá khứ"
+      },
+      {
+        "type": "p",
+        "text": "Thép xuất kho tháng 3 nên được tính theo hệ số còn hiệu lực vào tháng 3, kể cả khi tháng 9 doanh nghiệp đã cập nhật hệ số mới. Nếu muốn trình bày lại toàn bộ lịch sử theo hệ số mới để so sánh, đó là một phân tích riêng và cần ghi rõ trong báo cáo, không được âm thầm ghi đè."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao thiếu hệ số không được tính bằng 0?"
+      },
+      {
+        "type": "p",
+        "text": "Đây là lỗi phổ biến và nguy hiểm nhất. Trong một bảng tính, ô hệ số để trống nhân với khối lượng sẽ cho kết quả 0, và tổng phát thải trông nhỏ hơn thực tế. Ví dụ giả định: một dự án đã có hệ số cho thép và dầu diesel nhưng chưa có hệ số cho bê tông. Nếu bê tông được tính bằng 0, tổng phát thải có thể thấp hơn thực tế rất nhiều, vì bê tông thường là một trong những nguồn lớn nhất của công trình nhà cao tầng."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "missing-factor",
+          "kind": "compare",
+          "title": "Thiếu hệ số: tính bằng 0 hay ghi “chưa tính”",
+          "caption": "Tính bằng 0 làm báo cáo đẹp nhưng sai. Ghi rõ “thiếu hệ số” khiến tổng nhỏ hơn được hiểu đúng và chỉ ra việc cần làm tiếp.",
+          "alt": "So sánh hai cách xử lý khi thiếu hệ số phát thải: tính bằng 0 làm tổng phát thải thấp giả tạo và không ai biết thiếu gì, so với ghi trạng thái thiếu hệ số, liệt kê nhóm thiếu và tự tính lại khi có hệ số.",
+          "left": {
+            "title": "Tính bằng 0",
+            "items": [
+              "Tổng phát thải thấp giả tạo",
+              "Không ai biết đang thiếu nguồn nào",
+              "Mục tiêu trông như đã đạt",
+              "Báo cáo sai, khó giải thích về sau"
+            ]
+          },
+          "right": {
+            "title": "Ghi “thiếu hệ số”",
+            "items": [
+              "Bản ghi giữ khối lượng, kết quả để trống",
+              "Danh sách nhóm thiếu kèm khối lượng, kỳ",
+              "Mức đầy đủ dữ liệu hiển thị rõ",
+              "Tự tính lại khi hệ số được bổ sung"
+            ]
+          }
+        }
+      },
+      {
+        "type": "p",
+        "text": "Cách làm đúng là giữ bản ghi dữ liệu hoạt động với trạng thái “thiếu hệ số”, kết quả để trống, và tổng hợp các nhóm thiếu thành một danh sách: đối tượng nào, bao nhiêu bản ghi, khối lượng bao nhiêu, trong khoảng thời gian nào. Danh sách này chính là kế hoạch công việc của cán bộ phụ trách ESG. Tương tự, khi đơn vị của dữ liệu không quy đổi được về đơn vị của hệ số – ví dụ phiếu kho ghi theo cây thép còn hệ số theo kg mà chưa có quy đổi – bản ghi phải được đánh dấu sai đơn vị chứ không đoán."
+      },
+      {
+        "type": "quote",
+        "text": "Một ô trống được gọi đúng tên có giá trị hơn một con số 0 trông có vẻ hoàn chỉnh."
+      },
+      {
+        "type": "h2",
+        "text": "Ai chịu trách nhiệm và xác minh hệ số?"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Cán bộ phụ trách ESG hoặc phòng kỹ thuật: tìm nguồn, khai báo hệ số, đính kèm tài liệu, đề xuất thay thế khi có nguồn mới.",
+          "Người xác minh độc lập với người nhập: đối chiếu giá trị, đơn vị và phạm vi với tài liệu gốc trước khi hệ số được coi là đã xác minh.",
+          "Ban lãnh đạo: quyết định chính sách chọn nguồn, ví dụ ưu tiên EPD của nhà cung cấp khi có, dùng hệ số trung bình khi chưa có.",
+          "Phòng mua hàng: khi chọn nhà cung cấp vật liệu chính, có thể đề nghị nhà cung cấp cung cấp EPD để doanh nghiệp có hệ số sát thực tế hơn."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Nguyên tắc bốn mắt ở đây giống như trong phê duyệt chứng từ: người nhập không tự xác minh. Một hệ số sai đơn vị, nhầm giữa kg và tấn, có thể làm sai lệch kết quả hàng nghìn lần; người thứ hai nhìn lại là lớp bảo vệ rẻ nhất."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ quản lý hệ số phát thải như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP không cài sẵn hệ số phát thải; doanh nghiệp tự khai báo từ tài liệu công bố. Mỗi hệ số có mã, loại hoạt động, đối tượng áp dụng (vật tư cụ thể hoặc nhóm vật tư, loại nhiên liệu, loại chi tiết cho điện, nước, vận chuyển, chất thải, thầu phụ, thiết bị thuê), đơn vị, giá trị, nguồn, năm, phiên bản, phạm vi tính, phương pháp, khu vực và thời gian hiệu lực. Hệ thống từ chối hệ số chồng hiệu lực với hệ số đang dùng cho cùng đối tượng; muốn đổi giá trị thì dùng chức năng thay thế, ngừng dùng phải có lý do, và mọi thay đổi hệ số đều kích hoạt tính lại các bản ghi liên quan."
+      },
+      {
+        "type": "p",
+        "text": "Khi tính, hệ thống chọn hệ số còn hiệu lực tại ngày phát sinh, ưu tiên vật tư cụ thể hơn nhóm vật tư, và quy đổi đơn vị theo quy đổi chuẩn hoặc quy đổi đơn vị tính của vật tư. Bản ghi không có hệ số hoặc không quy đổi được đơn vị mang trạng thái thiếu hệ số hoặc sai đơn vị với giá trị để trống, không tính bằng 0, và bảng tổng quan liệt kê các nhóm thiếu hệ số. Hệ số và bản ghi mặc định chưa xác minh; người nhập không tự xác minh được và hệ số cần tài liệu nguồn. Thư viện hệ số dựng sẵn và chức năng nhập EPD hiện đang trong lộ trình phát triển."
+      },
+      {
+        "type": "p",
+        "text": "Quản lý tốt vài chục hệ số quan trọng là bước nền để mọi báo cáo carbon sau này đứng vững. Nếu doanh nghiệp muốn trao đổi cách tổ chức danh mục hệ số cho các loại vật liệu chính, đội ngũ ConBase sẵn sàng cùng xem trên dữ liệu mẫu."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Lấy hệ số phát thải ở đâu cho dự án xây dựng tại Việt Nam?",
+        "a": "Thường từ các tài liệu công bố như hệ số lưới điện do cơ quan có thẩm quyền công bố theo năm, EPD của nhà sản xuất vật liệu và các cơ sở dữ liệu quốc tế. Điều quan trọng là ghi rõ nguồn, năm, phạm vi tính và lưu tài liệu gốc."
+      },
+      {
+        "q": "Khi có hệ số mới thì số liệu các tháng trước có phải tính lại không?",
+        "a": "Số liệu quá khứ nên tính theo hệ số còn hiệu lực tại thời điểm phát sinh. Hệ số mới áp dụng từ ngày hiệu lực của nó. Nếu muốn trình bày lại lịch sử theo hệ số mới, hãy làm như một phân tích riêng và ghi chú rõ."
+      },
+      {
+        "q": "Vì sao không nên để trống hệ số rồi tính bằng 0?",
+        "a": "Vì tổng phát thải sẽ thấp giả tạo và không ai biết đang thiếu nguồn nào. Bản ghi thiếu hệ số nên được giữ với trạng thái thiếu, tổng hợp thành danh sách cần bổ sung và tự tính lại khi có hệ số."
+      },
+      {
+        "q": "Có cần xác minh hệ số phát thải không?",
+        "a": "Nên có. Một người khác người nhập đối chiếu giá trị, đơn vị và phạm vi với tài liệu nguồn. Lỗi nhầm kg với tấn có thể làm kết quả sai hàng nghìn lần, nên bước kiểm tra này rất đáng làm."
+      },
+      {
+        "q": "ConBase có sẵn thư viện hệ số phát thải không?",
+        "a": "Chưa. ConBase không cài sẵn hệ số; doanh nghiệp khai báo hệ số kèm nguồn và tài liệu. Thư viện hệ số dựng sẵn và nhập EPD đang trong lộ trình phát triển."
+      }
+    ]
+  },
+  "en": {
+    "slug": "emission-factor-governance",
+    "title": "Emission factor governance: sources, versions and verification",
+    "description": "Emission factors decide how trustworthy every carbon figure is. How to record source, year, version and validity, verify factors, and why a missing factor is never zero.",
+    "category": "Digital transformation",
+    "author": "ConBase team",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "Every carbon figure for a construction project comes from the same formula: activity data multiplied by an emission factor. Activity data – tonnes of steel issued, litres of diesel put into an excavator, kWh of site electricity – usually comes with documents. The factor, the other half of the multiplication, is often neglected: copied from an old spreadsheet, with no source or year, and sometimes a different value for the same material on each project."
+      },
+      {
+        "type": "p",
+        "text": "When factors are not managed, the whole emission report becomes unverifiable. This article explains how to treat emission factors as important master data: each factor has a source, year, version, boundary and validity period, is verified by a second person, and when a factor is missing the system says so instead of quietly counting zero."
+      },
+      {
+        "type": "h2",
+        "text": "What is an emission factor and why govern it?"
+      },
+      {
+        "type": "p",
+        "text": "An emission factor states how many kg of CO2e (or CO2) one unit of activity produces: a litre of diesel burned in an engine, a kWh of grid electricity, a tonne of cement or a cubic metre of ready-mixed concrete. Values come from published documents such as grid factors issued yearly by the competent authority, manufacturers’ environmental product declarations (EPDs) or international databases."
+      },
+      {
+        "type": "p",
+        "text": "The same material can have several factors depending on source, publication year, boundary (production only or including transport to site) and method. If nobody records which factor was used, two reports for the same project a few months apart can differ significantly with no explanation. That is why factors need governance like the material catalogue or cost codes: an owner, rules for creating new entries and a change history."
+      },
+      {
+        "type": "h2",
+        "text": "What should each emission factor record?"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "A code and a clear name, for example distinguishing ready-mixed concrete by grade.",
+          "Activity type and what it applies to: a specific material or material group, a fuel type, or a sub-type for electricity, water, transport or waste.",
+          "The unit of activity data – kg, tonne, m³, litre, kWh – and the kg CO2e value per unit.",
+          "Published source, source year and version label, so others can trace it.",
+          "Boundary and method: for example cradle to factory gate, or including transport.",
+          "Region and validity period from one date to another.",
+          "An attached source document and verification status."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "The list looks long, but a contractor typically needs only a few dozen factors to cover most emissions: grid electricity, diesel, petrol, steel, cement, a few common concrete grades, bricks, aluminium and glass, and road transport. Start with the largest sources and do them well rather than loading hundreds of unchecked factors."
+      },
+      {
+        "type": "h2",
+        "text": "The lifecycle of a factor: from declaration to replacement"
+      },
+      {
+        "type": "p",
+        "text": "A factor is not “enter once, use forever”. Grid factors change yearly, a concrete supplier may publish a new EPD, and a company may move from an industry average to a manufacturer-specific value. Each factor therefore needs a clear lifecycle."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "factor-lifecycle",
+          "kind": "flow",
+          "title": "The lifecycle of an emission factor",
+          "caption": "A new factor replaces the old one only from its own effective date; past data stays on the factor valid at the time, and every change leaves a trail.",
+          "alt": "Emission factor management process: declare with source and year, second-person verification with documents, apply and recalculate related records, replace with a new version by effective date, retire with a reason.",
+          "steps": [
+            {
+              "label": "Declare with a source",
+              "detail": "Value, unit, source, year, version, boundary"
+            },
+            {
+              "label": "Four-eyes verification",
+              "detail": "Someone other than the creator, with documents"
+            },
+            {
+              "label": "Apply and recalculate",
+              "detail": "Records within the validity period are calculated"
+            },
+            {
+              "label": "Replace by date",
+              "detail": "Old factor ends before the new one starts"
+            },
+            {
+              "label": "Retire with a reason",
+              "detail": "Never deleted; history kept to reproduce figures"
+            }
+          ],
+          "highlight": 1
+        }
+      },
+      {
+        "type": "h3",
+        "text": "No overlapping factors"
+      },
+      {
+        "type": "p",
+        "text": "If two factors for the same item are valid over the same period, the result depends on which one the system or person picks – so it cannot be reproduced. The rule should be: to change a value, create a replacement version, and the old factor ends before the new one takes effect. When both a material-specific and a material-group factor exist, the specific one wins."
+      },
+      {
+        "type": "h3",
+        "text": "The past uses the factors of the past"
+      },
+      {
+        "type": "p",
+        "text": "Steel issued in March should be calculated with the factor valid in March, even if the company updated the factor in September. Restating history with the new factor for comparison is a separate analysis and must be labelled as such, never silently overwritten."
+      },
+      {
+        "type": "h2",
+        "text": "Why must a missing factor never count as zero?"
+      },
+      {
+        "type": "p",
+        "text": "This is the most common and most dangerous mistake. In a spreadsheet, an empty factor cell multiplied by a quantity returns zero, and total emissions look smaller than they are. Hypothetical example: a project has factors for steel and diesel but none for concrete. If concrete counts as zero, the total may be far too low, because concrete is often one of the largest sources on a high-rise building."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "missing-factor",
+          "kind": "compare",
+          "title": "Missing factor: count zero or flag “not calculated”",
+          "caption": "Counting zero makes the report look good but wrong. Flagging “missing factor” lets a smaller total be read correctly and shows what to do next.",
+          "alt": "Comparison of two ways to handle a missing emission factor: counting zero gives artificially low totals and hides what is missing, versus flagging missing factor, listing missing groups and recalculating once the factor is added.",
+          "left": {
+            "title": "Count as zero",
+            "items": [
+              "Artificially low total emissions",
+              "Nobody knows which source is missing",
+              "Target appears to be met",
+              "Wrong report, hard to explain later"
+            ]
+          },
+          "right": {
+            "title": "Flag “missing factor”",
+            "items": [
+              "Record keeps quantity, result left empty",
+              "List of missing groups with quantity, period",
+              "Data completeness shown clearly",
+              "Recalculated once the factor is added"
+            ]
+          }
+        }
+      },
+      {
+        "type": "p",
+        "text": "The right approach is to keep the activity record with a “missing factor” status and an empty result, and to summarise missing groups in a list: which item, how many records, what quantity, which period. That list is the ESG officer’s work plan. Likewise, when the data unit cannot be converted to the factor’s unit – a stock issue in bars of steel while the factor is per kg and no conversion exists – the record must be flagged as a unit mismatch, not guessed."
+      },
+      {
+        "type": "quote",
+        "text": "A blank called by its real name is worth more than a zero that looks complete."
+      },
+      {
+        "type": "h2",
+        "text": "Who owns and verifies factors?"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "The ESG officer or technical department: finds sources, declares factors, attaches documents, proposes replacements.",
+          "A verifier independent of the creator: checks value, unit and boundary against the source document before the factor counts as verified.",
+          "Management: sets the source policy, for example preferring supplier EPDs where available and industry averages otherwise.",
+          "Procurement: when selecting main material suppliers, can ask for EPDs so the company has more realistic factors."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Four-eyes control works here just as in document approval: the creator does not verify their own entry. A factor with the wrong unit, confusing kg and tonnes, can distort results a thousandfold; a second look is the cheapest protection."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports emission factor governance"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP ships no emission factors; companies declare their own from published documents. Each factor has a code, activity type, target (a specific material or group, a fuel type, or a sub-type for electricity, water, transport, waste, subcontractors or hired plant), unit, value, source, year, version, boundary, method, region and validity period. The system rejects a factor that overlaps an active factor for the same target; values are changed through replacement, retirement requires a reason, and every factor change triggers recalculation of related records."
+      },
+      {
+        "type": "p",
+        "text": "When calculating, the system picks the factor valid on the activity date, prefers specific materials over groups, and converts units using standard conversions or the material’s own unit conversions. Records without a factor or with an unconvertible unit are flagged as missing factor or unit mismatch with an empty value, never zero, and the overview lists missing-factor groups. Factors and records start unverified; creators cannot verify their own entries and factors need a source document. A prebuilt factor library and EPD import are on the roadmap."
+      },
+      {
+        "type": "p",
+        "text": "Managing a few dozen key factors well is the foundation that keeps every later carbon report standing. If you would like to discuss how to organise factors for your main materials, the ConBase team can walk through it on sample data."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Where do construction emission factors come from?",
+        "a": "Usually from published documents such as yearly grid factors from the competent authority, manufacturers’ EPDs and international databases. What matters is recording the source, year and boundary and keeping the source document."
+      },
+      {
+        "q": "When a new factor arrives, should past months be recalculated?",
+        "a": "Past data should use the factor valid at the time of the activity. A new factor applies from its effective date. Restating history with the new factor should be done as a separate, clearly labelled analysis."
+      },
+      {
+        "q": "Why not leave the factor blank and count zero?",
+        "a": "Because total emissions become artificially low and nobody knows what is missing. Records without a factor should keep a missing status, appear in a to-do list and be recalculated once a factor is added."
+      },
+      {
+        "q": "Do emission factors need verification?",
+        "a": "They should. Someone other than the creator checks value, unit and boundary against the source. Confusing kg and tonnes can make results wrong by a factor of a thousand, so the check is well worth it."
+      },
+      {
+        "q": "Does ConBase include an emission factor library?",
+        "a": "Not yet. ConBase ships no factors; companies declare them with sources and documents. A prebuilt factor library and EPD import are on the roadmap."
+      }
+    ]
+  }
+}

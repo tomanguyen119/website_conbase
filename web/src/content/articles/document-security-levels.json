@@ -1,0 +1,492 @@
+{
+  "key": "document-security-levels",
+  "published": "2026-12-18",
+  "cover": "projectDocuments",
+  "modules": [
+    "documents"
+  ],
+  "related": [
+    "project-based-access",
+    "project-document-control",
+    "client-document-publishing",
+    "audit-trail-data-governance"
+  ],
+  "vi": {
+    "slug": "phan-loai-muc-bao-mat-tai-lieu-du-an",
+    "title": "Phân loại mức bảo mật tài liệu dự án: ai được xem hồ sơ nào",
+    "description": "Phân loại mức bảo mật tài liệu dự án giúp bảo vệ hồ sơ thầu, hợp đồng và giá mà không cản trở công trường. Cách đặt mức, phân quyền và kiểm soát chia sẻ ra ngoài.",
+    "category": "Quản trị doanh nghiệp xây dựng",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "Phân loại mức bảo mật tài liệu dự án là câu chuyện mà doanh nghiệp xây dựng thường chỉ nghĩ đến sau một sự cố: bảng giá dự thầu bị lộ cho đối thủ, hợp đồng thầu phụ có đơn giá bị gửi nhầm cho chủ đầu tư, hoặc một nhân viên đã nghỉ việc vẫn còn giữ thư mục chung với toàn bộ hồ sơ giá mua. Ngược lại, nếu khóa mọi thứ, kỹ sư công trường không tìm được bản vẽ cần dùng và lại quay về gửi qua chat."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này đề xuất cách phân loại tài liệu dự án theo vài mức bảo mật đơn giản, cách kết hợp với phân quyền theo dự án, và cách kiểm soát những gì được chia sẻ ra ngoài cho chủ đầu tư, nhà cung cấp, thầu phụ."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao tài liệu dự án cần phân loại mức bảo mật?"
+      },
+      {
+        "type": "p",
+        "text": "Một dự án xây dựng tạo ra hàng nghìn tài liệu với mức nhạy cảm rất khác nhau. Bản vẽ phát hành cho thi công cần đến tay càng nhiều người liên quan càng tốt. Bảng phân tích giá dự thầu, hợp đồng thầu phụ có đơn giá, báo giá nhà cung cấp lại là thông tin thương mại cần giới hạn chặt. Nếu tất cả nằm chung một thư mục với cùng một quyền truy cập, doanh nghiệp buộc phải chọn giữa “mở quá rộng” và “khóa quá chặt”."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Rủi ro thương mại: lộ giá dự thầu, giá mua, biên lợi nhuận.",
+          "Rủi ro quan hệ: chủ đầu tư thấy đơn giá thầu phụ, thầu phụ thấy giá của nhau.",
+          "Rủi ro pháp lý: tài liệu tranh chấp, hồ sơ nhân sự, thông tin cá nhân bị chia sẻ sai.",
+          "Rủi ro vận hành: khóa quá chặt khiến người cần dùng không tìm thấy tài liệu."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Bốn mức bảo mật tài liệu nên dùng"
+      },
+      {
+        "type": "p",
+        "text": "Nhiều doanh nghiệp đặt quá nhiều mức khiến người tải tài liệu không biết chọn mức nào. Bốn mức thường là đủ cho doanh nghiệp xây dựng:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "security-levels",
+          "kind": "matrix",
+          "title": "Bốn mức bảo mật tài liệu dự án",
+          "caption": "Mức bảo mật là quy ước của doanh nghiệp, được hệ thống hỗ trợ thực thi; tài liệu mật và hạn chế không bao giờ được công bố cho chủ đầu tư.",
+          "alt": "Bảng bốn mức bảo mật tài liệu dự án xây dựng: công khai, nội bộ, mật, hạn chế, kèm ví dụ hồ sơ và khả năng công bố cho chủ đầu tư.",
+          "corner": "Mức",
+          "columns": [
+            "Ví dụ hồ sơ",
+            "Công bố cho CĐT"
+          ],
+          "rows": [
+            {
+              "label": "Công khai",
+              "cells": [
+                "Bản vẽ phát hành, biên bản",
+                "Được, khi chọn công bố"
+              ]
+            },
+            {
+              "label": "Nội bộ",
+              "cells": [
+                "Biện pháp, báo cáo tuần",
+                "Được, khi chọn công bố"
+              ]
+            },
+            {
+              "label": "Mật",
+              "cells": [
+                "Hợp đồng thầu phụ, báo giá",
+                "Không"
+              ]
+            },
+            {
+              "label": "Hạn chế",
+              "cells": [
+                "Giá dự thầu, hồ sơ tranh chấp",
+                "Không, chỉ người được cấp"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Gợi ý cách chọn mức"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Mặc định là Nội bộ: phần lớn tài liệu công trường thuộc mức này.",
+          "Chọn Công khai khi tài liệu được tạo ra để chia sẻ với bên ngoài: bản vẽ phát hành, biên bản đã ký, thông báo.",
+          "Chọn Mật khi tài liệu chứa giá, điều khoản thương mại với nhà cung cấp, thầu phụ.",
+          "Chọn Hạn chế khi chỉ một nhóm rất nhỏ được xem: hồ sơ giá dự thầu trước khi nộp, tài liệu tranh chấp, đàm phán đặc biệt.",
+          "Khi phân vân giữa hai mức, chọn mức cao hơn và ghi chú lý do."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "Mức bảo mật tốt là mức mà người tải tài liệu chọn được trong năm giây."
+      },
+      {
+        "type": "h2",
+        "text": "Ai được xem hồ sơ thầu, hợp đồng và giá?"
+      },
+      {
+        "type": "p",
+        "text": "Mức bảo mật chỉ là một lớp. Quyền xem thực tế của một người với một tài liệu nên được quyết định bởi nhiều lớp kiểm soát chồng lên nhau:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "access-layers",
+          "kind": "stack",
+          "title": "Các lớp quyết định ai xem được một tài liệu",
+          "caption": "Một người chỉ xem được tài liệu khi qua đủ các lớp: có quyền chức năng, thuộc phạm vi dự án, phù hợp mức bảo mật và, với tài liệu hạn chế, được cấp quyền riêng.",
+          "alt": "Sơ đồ các lớp phân quyền tài liệu dự án: quyền chức năng xem tài liệu, phạm vi dự án được giao, mức bảo mật của tài liệu, quyền riêng với tài liệu hạn chế, kiểm soát công bố ra bên ngoài.",
+          "layers": [
+            {
+              "label": "Công bố ra bên ngoài",
+              "detail": "Chỉ nội dung đủ điều kiện, chủ động chọn"
+            },
+            {
+              "label": "Quyền riêng",
+              "detail": "Tài liệu hạn chế: người tải, người quản lý, người được cấp"
+            },
+            {
+              "label": "Mức bảo mật",
+              "detail": "Công khai, nội bộ, mật, hạn chế"
+            },
+            {
+              "label": "Phạm vi dự án",
+              "detail": "Chỉ dự án được giao"
+            },
+            {
+              "label": "Quyền chức năng",
+              "detail": "Được phép xem, tải, quản lý tài liệu"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Ví dụ, chỉ huy trưởng dự án A có quyền xem tài liệu nhưng không thấy bất kỳ tài liệu nào của dự án B. Trong dự án A, anh ấy xem được bản vẽ và hợp đồng thầu phụ, nhưng không thấy hồ sơ giá dự thầu ở mức Hạn chế nếu không được cấp riêng. Phòng đấu thầu ngược lại có thể xem hồ sơ giá của gói thầu mình phụ trách nhưng không cần thấy nhật ký công trường."
+      },
+      {
+        "type": "h2",
+        "text": "Kiểm soát chia sẻ tài liệu ra bên ngoài"
+      },
+      {
+        "type": "p",
+        "text": "Rủi ro lớn nhất thường không nằm trong nội bộ, mà ở khoảnh khắc tài liệu được gửi ra ngoài. Một số nguyên tắc:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Chủ đầu tư chỉ thấy những gì nhà thầu chủ động công bố, không phải toàn bộ hồ sơ dự án.",
+          "Tài liệu Mật, Hạn chế, hồ sơ đấu thầu, hồ sơ nhà cung cấp, thầu phụ và tài liệu gắn với đơn hàng, hợp đồng chi phí không đủ điều kiện công bố – kể cả khi người dùng muốn.",
+          "Nhà cung cấp, thầu phụ trên cổng chỉ thấy tài liệu của chính mình.",
+          "Mỗi lần bên ngoài tải tài liệu được ghi nhật ký.",
+          "Hạn chế gửi tệp đính kèm qua email; ưu tiên chia sẻ qua cổng có phân quyền và thu hồi được."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Rà soát định kỳ và khi có biến động nhân sự"
+      },
+      {
+        "type": "p",
+        "text": "Phân quyền tài liệu không phải việc làm một lần. Nên rà soát khi: nhân sự chuyển dự án hoặc nghỉ việc, dự án chuyển giai đoạn (từ đấu thầu sang thi công, từ thi công sang bảo hành), hoặc khi đổi thầu phụ. Đặc biệt, tài khoản của người đã nghỉ phải được khóa ngay, và quyền riêng với tài liệu hạn chế phải được xem lại. Nhật ký truy cập giúp trả lời câu hỏi “ai đã xem, ai đã tải tài liệu này” khi có nghi vấn."
+      },
+      {
+        "type": "h2",
+        "text": "Sai lầm thường gặp khi phân loại tài liệu"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Đặt mọi thứ ở mức cao nhất “cho chắc”: người cần dùng phải xin quyền liên tục và cuối cùng lại gửi tệp qua chat.",
+          "Để người dùng tự đặt mức mà không có hướng dẫn: cùng một loại hợp đồng, người chọn Nội bộ, người chọn Mật.",
+          "Chỉ phân loại tài liệu mới, bỏ quên kho tài liệu cũ chuyển từ thư mục chung sang.",
+          "Chia sẻ tài liệu Mật bằng cách tải về rồi gửi email – mọi lớp kiểm soát trên hệ thống mất tác dụng.",
+          "Không ai chịu trách nhiệm rà soát: quyền riêng được cấp cho một việc tạm thời nhưng tồn tại mãi."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Cách khắc phục đơn giản là ban hành một bảng hướng dẫn ngắn: loại tài liệu nào thì mức nào, ai được cấp quyền riêng, ai duyệt việc chia sẻ ra ngoài. Bảng này nên vừa một trang và được nhắc lại khi đào tạo người dùng mới."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ phân loại mức bảo mật tài liệu như thế nào"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Bốn mức bảo mật: Công khai, Nội bộ, Mật, Hạn chế, chọn khi tải tài liệu.",
+          "Tài liệu gắn dự án kế thừa phạm vi dự án của người dùng: không được giao dự án thì không thấy tài liệu của dự án đó.",
+          "Tài liệu Hạn chế chỉ hiển thị với người tải, người có quyền quản lý tài liệu hoặc người được cấp quyền riêng.",
+          "Danh sách nội dung có thể công bố cho chủ đầu tư tự loại trừ tài liệu Mật, Hạn chế, hồ sơ đấu thầu, nhà cung cấp, thầu phụ và tài liệu gắn hợp đồng chi phí, yêu cầu báo giá, đơn hàng, công nợ phải trả.",
+          "Tệp nhà cung cấp tải lên qua cổng được lưu ở mức Mật của chính đối tác đó; mỗi đối tác chỉ thấy tệp của mình.",
+          "Lượt tải tài liệu của tài khoản chủ đầu tư được ghi nhật ký kiểm toán."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Phân quyền theo cây thư mục hiện chưa có giao diện và nằm trong lộ trình phát triển; hiện tại quyền được quản lý theo dự án, mức bảo mật và quyền riêng của từng tài liệu."
+      },
+      {
+        "type": "p",
+        "text": "Một hệ thống mức bảo mật đơn giản, được áp dụng nhất quán, bảo vệ tốt hơn nhiều so với một quy chế phức tạp mà không ai làm theo. Bắt đầu với bốn mức, mặc định Nội bộ, và để hệ thống chặn những gì không bao giờ được ra ngoài."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Nên có bao nhiêu mức bảo mật tài liệu?",
+        "a": "Bốn mức – công khai, nội bộ, mật, hạn chế – thường đủ cho doanh nghiệp xây dựng. Nhiều mức hơn dễ khiến người dùng chọn sai hoặc bỏ qua."
+      },
+      {
+        "q": "Hồ sơ giá dự thầu nên đặt ở mức nào?",
+        "a": "Trước khi nộp thầu nên ở mức hạn chế, chỉ nhóm đấu thầu và lãnh đạo được cấp quyền mới xem được."
+      },
+      {
+        "q": "Chủ đầu tư có thấy hợp đồng thầu phụ trên cổng không?",
+        "a": "Không nên. Trong ConBase, tài liệu mật, hạn chế và tài liệu gắn với hợp đồng chi phí, đơn hàng không đủ điều kiện công bố cho chủ đầu tư."
+      },
+      {
+        "q": "Nhân viên nghỉ việc thì cần làm gì với quyền tài liệu?",
+        "a": "Khóa tài khoản ngay, rà soát quyền riêng với tài liệu hạn chế và kiểm tra nhật ký truy cập nếu có nghi vấn."
+      },
+      {
+        "q": "ConBase có phân quyền theo thư mục không?",
+        "a": "Chưa. Quyền hiện được quản lý theo dự án, mức bảo mật và quyền riêng từng tài liệu; phân quyền thư mục đang trong lộ trình phát triển."
+      }
+    ]
+  },
+  "en": {
+    "slug": "project-document-security-levels",
+    "title": "Project Document Security Levels: Who Can See Which Records",
+    "description": "Classifying project documents by security level protects tender, contract and pricing records without blocking the site. How to set levels and control sharing.",
+    "category": "Construction business management",
+    "author": "ConBase team",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Construction companies usually think about document security levels only after an incident: a tender price breakdown leaks to a competitor, a subcontract with unit rates is sent to the client by mistake, or a former employee still has the shared folder with every purchase price. Lock everything down, on the other hand, and site engineers cannot find the drawings they need and go back to sharing files in chat."
+      },
+      {
+        "type": "p",
+        "text": "This article proposes classifying project documents into a few simple security levels, combining them with project-based permissions, and controlling what is shared externally with clients, suppliers and subcontractors."
+      },
+      {
+        "type": "h2",
+        "text": "Why do project documents need security levels?"
+      },
+      {
+        "type": "p",
+        "text": "A construction project produces thousands of documents with very different sensitivity. Drawings issued for construction should reach as many people involved as possible. Tender price analyses, subcontracts with rates and supplier quotations are commercial information that must be tightly limited. If everything sits in one folder with the same access, the company has to choose between “too open” and “too locked”."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Commercial risk: tender prices, purchase prices and margins leak.",
+          "Relationship risk: the client sees subcontract rates, subcontractors see each other’s prices.",
+          "Legal risk: dispute files, HR records or personal data are shared wrongly.",
+          "Operational risk: over-restriction stops people finding what they need."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Four document security levels to use"
+      },
+      {
+        "type": "p",
+        "text": "Many companies define so many levels that uploaders cannot decide which to pick. Four levels are usually enough for a contractor:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "security-levels",
+          "kind": "matrix",
+          "title": "Four project document security levels",
+          "caption": "Security levels are a company convention that the system helps enforce; confidential and restricted documents are never published to the client.",
+          "alt": "Table of four construction project document security levels: public, internal, confidential, restricted, with example records and whether they can be published to the client.",
+          "corner": "Level",
+          "columns": [
+            "Example records",
+            "Publish to client"
+          ],
+          "rows": [
+            {
+              "label": "Public",
+              "cells": [
+                "Issued drawings, minutes",
+                "Yes, when chosen"
+              ]
+            },
+            {
+              "label": "Internal",
+              "cells": [
+                "Method statements, reports",
+                "Yes, when chosen"
+              ]
+            },
+            {
+              "label": "Confidential",
+              "cells": [
+                "Subcontracts, quotations",
+                "No"
+              ]
+            },
+            {
+              "label": "Restricted",
+              "cells": [
+                "Tender prices, dispute files",
+                "No; named users only"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "How to choose a level"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Default to Internal: most site documents belong here.",
+          "Use Public for documents created to be shared externally: issued drawings, signed minutes, notices.",
+          "Use Confidential for documents containing prices or commercial terms with suppliers and subcontractors.",
+          "Use Restricted when only a very small group may see it: tender pricing before submission, dispute files, special negotiations.",
+          "When torn between two levels, choose the higher one and note why."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "A good security level is one an uploader can choose in five seconds."
+      },
+      {
+        "type": "h2",
+        "text": "Who should see tender, contract and pricing records?"
+      },
+      {
+        "type": "p",
+        "text": "The security level is only one layer. What a person can actually see should be decided by several overlapping controls:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "access-layers",
+          "kind": "stack",
+          "title": "Layers that decide who can see a document",
+          "caption": "A person sees a document only after passing every layer: functional permission, project scope, security level and, for restricted documents, an explicit grant.",
+          "alt": "Layers of project document access control: functional permission to view documents, assigned project scope, the document’s security level, explicit grants for restricted documents, control of external publishing.",
+          "layers": [
+            {
+              "label": "External publishing",
+              "detail": "Only eligible content, chosen deliberately"
+            },
+            {
+              "label": "Explicit grant",
+              "detail": "Restricted: uploader, manager, named users"
+            },
+            {
+              "label": "Security level",
+              "detail": "Public, internal, confidential, restricted"
+            },
+            {
+              "label": "Project scope",
+              "detail": "Only assigned projects"
+            },
+            {
+              "label": "Functional permission",
+              "detail": "Allowed to view, upload, manage"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "For example, the construction manager of project A can view documents but sees nothing from project B. Within project A he sees drawings and subcontracts, but not the restricted tender pricing file unless explicitly granted. The tender team, by contrast, may see pricing for its own packages but has no need to see site diaries."
+      },
+      {
+        "type": "h2",
+        "text": "Controlling what is shared externally"
+      },
+      {
+        "type": "p",
+        "text": "The biggest risk is usually not inside the company but at the moment a document leaves it. Some principles:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "The client sees only what the contractor deliberately publishes, not the whole project file.",
+          "Confidential and restricted documents, tender files, supplier and subcontractor files, and documents linked to orders or cost contracts are not eligible for publishing – even if a user wants to.",
+          "Suppliers and subcontractors on the portal see only their own files.",
+          "Every external download is logged.",
+          "Avoid email attachments; prefer sharing through a portal with permissions and the ability to withdraw."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Periodic reviews and staff changes"
+      },
+      {
+        "type": "p",
+        "text": "Document permissions are not set once and forgotten. Review them when staff move projects or leave, when a project changes phase (tender to construction, construction to defects liability) and when subcontractors change. Accounts of leavers must be locked immediately and explicit grants to restricted documents reviewed. Access logs answer “who viewed or downloaded this document?” when questions arise."
+      },
+      {
+        "type": "h2",
+        "text": "Common mistakes when classifying documents"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Putting everything at the highest level “to be safe”: people who need the files keep requesting access and end up sharing them in chat anyway.",
+          "Letting users choose levels without guidance: for the same type of contract, one person picks Internal and another Confidential.",
+          "Classifying only new documents and forgetting the legacy files migrated from shared folders.",
+          "Sharing confidential documents by downloading them and emailing them – which defeats every control in the system.",
+          "Nobody owns the review: an explicit grant given for a temporary task stays forever."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "The simple fix is a short guideline: which document types get which level, who may receive explicit grants and who approves external sharing. It should fit on one page and be repeated when training new users. A short guideline that people actually read and follow is worth far more than a detailed policy stored in a folder nobody opens, and it gives document controllers a clear reference when someone asks why a file is classified the way it is."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports document security levels"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Four levels – Public, Internal, Confidential, Restricted – chosen at upload.",
+          "Project documents inherit the user’s project scope: no assignment, no access to that project’s documents.",
+          "Restricted documents are visible only to the uploader, users with document management permission or users granted explicit access.",
+          "The list of content that can be published to the client automatically excludes confidential and restricted documents, tender, supplier and subcontractor files, and documents linked to cost contracts, RFQs, purchase orders or payables.",
+          "Files uploaded by suppliers through the portal are stored as confidential documents of that partner; each partner sees only its own files.",
+          "Downloads by client accounts are recorded in the audit log."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Folder-level permissions do not yet have a user interface and are on the roadmap; today access is managed by project, security level and per-document grants."
+      },
+      {
+        "type": "p",
+        "text": "A simple set of security levels applied consistently protects far better than an elaborate policy nobody follows. Start with four levels, default to Internal and let the system block what must never leave the company."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How many document security levels should we have?",
+        "a": "Four – public, internal, confidential, restricted – are usually enough for a contractor. More levels make users choose wrongly or skip the choice."
+      },
+      {
+        "q": "What level should tender pricing have?",
+        "a": "Before submission it should be restricted, visible only to the tender team and managers who are explicitly granted access."
+      },
+      {
+        "q": "Can the client see subcontracts on the portal?",
+        "a": "It should not. In ConBase, confidential and restricted documents and documents linked to cost contracts or orders are not eligible for publishing to the client."
+      },
+      {
+        "q": "What should happen to document access when someone leaves?",
+        "a": "Lock the account immediately, review explicit grants to restricted documents and check access logs if anything looks suspicious."
+      },
+      {
+        "q": "Does ConBase support folder permissions?",
+        "a": "Not yet. Access is managed by project, security level and per-document grants; folder permissions are on the roadmap."
+      }
+    ]
+  }
+}

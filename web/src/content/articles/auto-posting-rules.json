@@ -1,0 +1,506 @@
+{
+  "key": "auto-posting-rules",
+  "published": "2026-12-18",
+  "cover": "accountingSetup",
+  "modules": [
+    "accounting"
+  ],
+  "related": [
+    "erp-vs-accounting-software",
+    "audit-trail-data-governance",
+    "month-end-close-checklist",
+    "wip-cost-account-154"
+  ],
+  "vi": {
+    "slug": "dinh-khoan-tu-dong-tu-chung-tu-nghiep-vu",
+    "title": "Định khoản tự động từ chứng từ: vai trò, xem trước và bút toán đảo",
+    "description": "Định khoản tự động trong doanh nghiệp xây dựng: vai trò định khoản, xem trước trước khi bật, xử lý chứng từ lỗi và nguyên tắc bút toán đảo thay vì sửa đè.",
+    "category": "Tài chính & dòng tiền",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 8,
+    "body": [
+      {
+        "type": "p",
+        "text": "Ở nhiều doanh nghiệp xây dựng, một nghiệp vụ được nhập ít nhất hai lần: phòng mua hàng nhập đơn hàng và phiếu nhập kho, công trường nhập biên bản nghiệm thu, rồi kế toán nhập lại tất cả thành bút toán trong phần mềm kế toán. Mỗi lần nhập lại là một lần có thể sai số tiền, sai công trình, sai tài khoản. Định khoản tự động từ chứng từ nghiệp vụ giải quyết đúng chỗ đó: chứng từ được duyệt ở đâu thì bút toán sinh ra từ đó, kế toán chuyển từ “nhập” sang “rà soát”."
+      },
+      {
+        "type": "p",
+        "text": "Nhưng tự động không có nghĩa là thả nổi. Bài viết này giải thích các thành phần của một cơ chế định khoản tự động đáng tin cậy: vai trò định khoản, bước xem trước trước khi bật, danh sách chứng từ không định khoản được, nguyên tắc bút toán đảo thay vì sửa đè, và cách đối chiếu sổ cái với sổ chi tiết nghiệp vụ."
+      },
+      {
+        "type": "h2",
+        "text": "Định khoản tự động là gì và khác nhập bút toán tay thế nào?"
+      },
+      {
+        "type": "p",
+        "text": "Định khoản tự động là việc hệ thống tự sinh bút toán Nợ – Có khi một chứng từ nghiệp vụ được ghi sổ hoặc được duyệt, dựa trên một bộ quy tắc đã cấu hình trước. Ví dụ: khi hóa đơn mua vào của nhà cung cấp được ghi nhận, hệ thống ghi Nợ chi phí công trình hoặc hàng đã nhập kho chưa có hóa đơn, Nợ thuế GTGT được khấu trừ, Có phải trả người bán – với đúng số tiền, đúng đối tượng, đúng dự án của chứng từ."
+      },
+      {
+        "type": "p",
+        "text": "Khác biệt lớn nhất so với nhập tay không phải là tốc độ, mà là tính nhất quán. Cùng một loại chứng từ luôn đi vào cùng một cặp tài khoản; mỗi bút toán luôn trỏ ngược về chứng từ gốc; và không ai có thể “chỉnh nhẹ” một bút toán mà không để lại dấu vết."
+      },
+      {
+        "type": "h3",
+        "text": "Những chứng từ nào thường được định khoản tự động?"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Hóa đơn mua vào theo đơn hàng hoặc không theo đơn hàng; hóa đơn bán ra.",
+          "Hồ sơ thanh toán với chủ đầu tư và với thầu phụ đã được xác nhận.",
+          "Nghiệm thu khối lượng thầu phụ và nghiệm thu doanh thu với chủ đầu tư.",
+          "Phiếu thu, phiếu chi, lệnh chi đã xác nhận, giao dịch ngân hàng.",
+          "Phiếu nhập, xuất kho theo giá bình quân; lần trích khấu hao; chi phí máy, chi phí nhân công phân bổ cho dự án."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Vai trò định khoản: vì sao không gắn cứng số tài khoản?"
+      },
+      {
+        "type": "p",
+        "text": "Một sai lầm phổ biến khi tự viết quy tắc là gắn thẳng số tài khoản vào từng loại chứng từ, kiểu “hóa đơn mua vào thì Có 331”. Khi kế toán trưởng muốn mở tài khoản chi tiết, đổi cách theo dõi hoặc khi chế độ kế toán thay đổi, phải sửa hàng chục quy tắc. Cách làm bền vững hơn là dùng một lớp trung gian gọi là vai trò định khoản."
+      },
+      {
+        "type": "p",
+        "text": "Mỗi vai trò mô tả ý nghĩa nghiệp vụ – phải trả người bán, thuế GTGT đầu vào, chi phí dở dang vật liệu, tiền gửi ngân hàng, doanh thu hợp đồng xây dựng… – và được gán vào một tài khoản cụ thể. Quy tắc định khoản chỉ nói “Nợ vai trò A, Có vai trò B”. Muốn đổi tài khoản, kế toán trưởng chỉ đổi phần gán của vai trò, không phải sửa quy tắc."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "posting-roles",
+          "kind": "matrix",
+          "title": "Chứng từ nghiệp vụ và vai trò định khoản mặc định",
+          "caption": "Quy tắc chỉ trỏ tới vai trò; tài khoản cụ thể của từng vai trò do kế toán trưởng gán và có thể đổi mà không sửa quy tắc. Bảng rút gọn, mang tính minh họa.",
+          "alt": "Bảng minh họa định khoản theo vai trò: hóa đơn mua vào Nợ chi phí, thuế GTGT đầu vào, Có phải trả người bán; xuất kho cho dự án Nợ chi phí dở dang, Có vật liệu; phiếu thu Nợ tiền, Có phải thu; lệnh chi Nợ phải trả, Có tiền; trích khấu hao Có hao mòn.",
+          "corner": "Chứng từ",
+          "columns": [
+            "Vai trò bên Nợ",
+            "Vai trò bên Có"
+          ],
+          "rows": [
+            {
+              "label": "Hóa đơn mua vào",
+              "cells": [
+                "Chi phí công trình, GTGT vào",
+                "Phải trả người bán"
+              ]
+            },
+            {
+              "label": "Xuất kho cho dự án",
+              "cells": [
+                "Chi phí dở dang của dự án",
+                "Nguyên vật liệu"
+              ]
+            },
+            {
+              "label": "Phiếu thu",
+              "cells": [
+                "Tiền mặt, tiền gửi",
+                "Phải thu khách hàng"
+              ]
+            },
+            {
+              "label": "Lệnh chi đã xác nhận",
+              "cells": [
+                "Phải trả người bán",
+                "Tiền gửi ngân hàng"
+              ]
+            },
+            {
+              "label": "Trích khấu hao",
+              "cells": [
+                "Chi phí dự án, quản lý",
+                "Hao mòn tài sản"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Xem trước trước khi bật: cần kiểm tra những gì?"
+      },
+      {
+        "type": "p",
+        "text": "Bật định khoản tự động trên dữ liệu thật là một quyết định không nên làm vội. Trước khi bật, hệ thống nên chạy thử toàn bộ quy tắc trên chứng từ từ ngày bắt đầu đã chọn mà không ghi gì vào sổ, và cho kế toán trưởng thấy:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Số bút toán sẽ sinh ra và số bút toán đảo (từ chứng từ đã hủy).",
+          "Tổng Nợ có bằng tổng Có theo từng nguồn chứng từ và theo từng tài khoản hay không.",
+          "Danh sách chứng từ không định khoản được và lý do cụ thể.",
+          "Bút toán nào rơi vào kỳ kế toán đã khóa.",
+          "Bảng đối chiếu số dư sổ cái dự kiến với số dư nghiệp vụ: tiền, phải thu, phải trả, tồn kho."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Chỉ khi các điểm trên đã được giải thích và người có thẩm quyền đồng ý, mới bật và cho hệ thống ghi bút toán lịch sử. Chứng từ trước ngày bắt đầu không được định khoản lại; thay vào đó kế toán nhập số dư đầu kỳ và rà soát tài khoản đối ứng."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "posting-rollout",
+          "kind": "flow",
+          "title": "Các bước đưa định khoản tự động vào sử dụng",
+          "caption": "Bước xem trước không ghi gì vào sổ; chỉ bật khi Nợ bằng Có, chứng từ lỗi đã được giải thích và đối chiếu không còn phần chưa rõ.",
+          "alt": "Quy trình triển khai định khoản tự động: nạp hệ thống tài khoản, gán vai trò định khoản, chọn ngày bắt đầu và xem trước, bật và định khoản chứng từ lịch sử, tự động định khoản chứng từ mới, đối chiếu và xử lý chứng từ lỗi.",
+          "highlight": 2,
+          "steps": [
+            {
+              "label": "Nạp hệ thống tài khoản",
+              "detail": "Rà soát, mở tài khoản chi tiết cần thiết"
+            },
+            {
+              "label": "Gán vai trò định khoản",
+              "detail": "Mỗi vai trò trỏ tới một tài khoản"
+            },
+            {
+              "label": "Xem trước",
+              "detail": "Chạy thử từ ngày bắt đầu, không ghi sổ"
+            },
+            {
+              "label": "Bật và ghi lịch sử",
+              "detail": "Sau khi kế toán trưởng đồng ý"
+            },
+            {
+              "label": "Tự động hằng ngày",
+              "detail": "Chứng từ mới, chứng từ hủy sinh bút toán"
+            },
+            {
+              "label": "Đối chiếu, xử lý lỗi",
+              "detail": "Phần chưa giải thích phải bằng 0"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Chứng từ không định khoản được: xử lý ra sao?"
+      },
+      {
+        "type": "p",
+        "text": "Không có bộ quy tắc nào bao phủ được mọi tình huống. Một số chứng từ sẽ không định khoản được: thiếu tỷ giá cho chứng từ ngoại tệ, chứng từ nhiều loại tiền, vai trò chưa được gán tài khoản, ngày chứng từ rơi vào kỳ đã khóa. Điều nguy hiểm không phải là có chứng từ lỗi, mà là chứng từ lỗi bị bỏ qua trong im lặng."
+      },
+      {
+        "type": "p",
+        "text": "Vì vậy cần một danh sách chứng từ chưa định khoản được, ghi rõ lý do, để kế toán xử lý trước khi kết chuyển cuối kỳ. Cách xử lý tùy lý do: bổ sung tỷ giá rồi chạy lại, gán vai trò còn thiếu, hoặc lập bút toán thủ công có ghi chú cho trường hợp đặc biệt. Danh sách này nên trống trước mỗi lần khóa sổ."
+      },
+      {
+        "type": "h2",
+        "text": "Sai thì đảo, không sửa đè"
+      },
+      {
+        "type": "p",
+        "text": "Nguyên tắc quan trọng nhất của sổ cái là bất biến: một bút toán đã ghi không bị sửa hay xóa. Khi chứng từ nghiệp vụ bị hủy – đơn hàng hủy, phiếu chi ghi nhầm, nghiệm thu bị thu hồi – hệ thống sinh bút toán đảo với số âm hoặc đối ứng ngược, vào ngày hủy. Bút toán gốc vẫn còn, bút toán đảo đứng cạnh, và ai cũng thấy chuyện gì đã xảy ra."
+      },
+      {
+        "type": "quote",
+        "text": "Một sổ cái mà ai cũng có thể sửa lặng lẽ thì không còn là sổ cái, chỉ là một bảng tính."
+      },
+      {
+        "type": "p",
+        "text": "Với bút toán tự động, kế toán cũng không nên đảo tay. Nếu bút toán sai vì chứng từ sai, hãy hủy chứng từ gốc và lập lại; hệ thống tự sinh bút toán đảo và bút toán mới. Bút toán thủ công thì được phép đảo, nhưng phải có lý do và người thực hiện được ghi lại."
+      },
+      {
+        "type": "h2",
+        "text": "Ai chịu trách nhiệm phần nào?"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Kế toán trưởng: duyệt hệ thống tài khoản, gán vai trò định khoản, quyết định ngày bắt đầu và bật định khoản tự động.",
+          "Kế toán viên: theo dõi danh sách chứng từ lỗi, đối chiếu sổ cái với sổ chi tiết, lập bút toán thủ công khi cần.",
+          "Bộ phận nghiệp vụ (mua hàng, kho, công trường): nhập chứng từ đúng dự án, đúng đối tượng, đúng ngày, vì sai từ chứng từ sẽ đi thẳng vào sổ cái.",
+          "Quản trị hệ thống: phân quyền để người nhập chứng từ không tự sửa được cấu hình định khoản."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ định khoản tự động như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP có hệ thống tài khoản mặc định dựa trên Thông tư 99/2025 và 37 vai trò định khoản, mỗi vai trò có tài khoản mặc định mà kế toán trưởng có thể đổi. Các chứng từ như hóa đơn bán ra và mua vào, hồ sơ thanh toán, nghiệm thu, phiếu thu chi, lệnh chi, giao dịch ngân hàng, phiếu kho, khấu hao và chi phí dự án được định khoản tự động. Trước khi bật, chức năng xem trước chạy toàn bộ quy tắc mà không ghi gì, hiển thị số bút toán, tổng Nợ – Có, chứng từ không định khoản được, bút toán rơi vào kỳ khóa và bảng đối chiếu."
+      },
+      {
+        "type": "p",
+        "text": "Sau khi bật, chứng từ mới ghi sổ và chứng từ mới hủy được định khoản định kỳ, mỗi chứng từ chỉ một bút toán nên chạy lại không trùng. Hủy chứng từ sinh bút toán đảo; bút toán tự động không sửa tay. Danh sách chứng từ chưa định khoản được ghi lý do; chức năng đối chiếu tách chênh lệch giữa sổ cái và số dư nghiệp vụ thành các phần đã biết và phần chưa giải thích. Hệ thống tài khoản và vai trò định khoản là bộ mặc định cần kế toán trưởng rà soát trước khi dùng trên dữ liệu thật; ConBase không tự nhận là phần mềm kế toán đã được chứng nhận."
+      },
+      {
+        "type": "p",
+        "text": "Định khoản tự động tốt không làm kế toán biến mất; nó chuyển công sức của kế toán từ gõ lại chứng từ sang kiểm soát chất lượng dữ liệu. Khi vai trò rõ ràng, xem trước đầy đủ và sai sót được đảo thay vì xóa, sổ cái trở thành nơi phản ánh trung thực những gì đã xảy ra ở dự án."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Định khoản tự động có làm sai số liệu kế toán không?",
+        "a": "Định khoản tự động chỉ đúng khi quy tắc và vai trò định khoản đúng, và chứng từ nghiệp vụ được nhập đúng. Vì vậy cần bước xem trước, danh sách chứng từ lỗi và đối chiếu định kỳ trước khi dùng số liệu để lập báo cáo."
+      },
+      {
+        "q": "Vai trò định khoản là gì?",
+        "a": "Là lớp trung gian mô tả ý nghĩa nghiệp vụ như phải trả người bán hay thuế GTGT đầu vào, được gán vào một tài khoản cụ thể. Quy tắc định khoản trỏ tới vai trò, nên đổi tài khoản không cần sửa quy tắc."
+      },
+      {
+        "q": "Khi hủy chứng từ đã định khoản thì sao?",
+        "a": "Hệ thống sinh bút toán đảo vào ngày hủy; bút toán gốc được giữ nguyên để truy vết. Bút toán tự động không nên sửa hay đảo tay mà xử lý qua chứng từ gốc."
+      },
+      {
+        "q": "Chứng từ trước ngày bắt đầu có được định khoản lại không?",
+        "a": "Thường là không. Doanh nghiệp nhập số dư đầu kỳ tại ngày bắt đầu và kế toán trưởng rà soát tài khoản đối ứng của số dư đầu kỳ."
+      },
+      {
+        "q": "ConBase có thay thế phần mềm kế toán hiện tại không?",
+        "a": "Tùy phạm vi doanh nghiệp chọn. ConBase có sổ cái và định khoản tự động, nhưng hệ thống tài khoản và báo cáo cần kế toán trưởng rà soát; doanh nghiệp có thể dùng song song phần mềm kế toán đang có trong giai đoạn chuyển đổi."
+      }
+    ]
+  },
+  "en": {
+    "slug": "automatic-journal-posting-rules",
+    "title": "Automatic journal posting from operational documents",
+    "description": "Automatic posting for contractors: posting roles, a preview before go-live, handling documents that fail to post, and reversing entries instead of editing the ledger.",
+    "category": "Finance & cash flow",
+    "author": "ConBase team",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "In many construction companies one transaction is entered at least twice: procurement enters the order and goods receipt, the site enters the acceptance record, then accounting re-keys everything as journal entries in the accounting package. Every re-entry is another chance to get the amount, project or account wrong. Automatic posting from operational documents fixes exactly that: entries are generated where the document is approved, and accountants move from keying to reviewing."
+      },
+      {
+        "type": "p",
+        "text": "Automatic does not mean uncontrolled. This article covers the parts of a trustworthy posting engine: posting roles, a preview before go-live, a list of documents that could not be posted, reversals instead of edits, and reconciliation of the ledger with operational sub-ledgers."
+      },
+      {
+        "type": "h2",
+        "text": "What is automatic posting and how is it different from manual journals?"
+      },
+      {
+        "type": "p",
+        "text": "Automatic posting means the system generates debit and credit entries when an operational document is posted or approved, using rules configured in advance. For example, when a supplier invoice is recorded the system debits project cost or goods-received-not-invoiced, debits deductible input VAT and credits accounts payable, with the document's exact amount, counterparty and project."
+      },
+      {
+        "type": "p",
+        "text": "The biggest difference from manual journals is not speed but consistency. The same document type always lands in the same pair of accounts; every entry points back to its source; and nobody can quietly adjust an entry without leaving a trace."
+      },
+      {
+        "type": "h3",
+        "text": "Which documents are usually posted automatically?"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Supplier invoices with or without purchase orders; sales invoices.",
+          "Certified payment claims with the client and with subcontractors.",
+          "Subcontractor acceptances and revenue acceptances with the client.",
+          "Receipts, payments, confirmed payment orders, bank transactions.",
+          "Stock receipts and issues at average cost; depreciation runs; equipment and labour costs allocated to projects."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Posting roles: why not hard-code account numbers?"
+      },
+      {
+        "type": "p",
+        "text": "A common mistake is to hard-code account numbers per document type, such as “supplier invoice credits 331”. When the chief accountant wants sub-accounts, changes tracking, or the accounting regime changes, dozens of rules must be edited. A more durable design uses an intermediate layer called posting roles."
+      },
+      {
+        "type": "p",
+        "text": "Each role describes a business meaning – accounts payable, input VAT, WIP materials, bank deposits, construction revenue – and is mapped to one account. Rules only say “debit role A, credit role B”. To change accounts, the chief accountant changes the role mapping, not the rules."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "posting-roles",
+          "kind": "matrix",
+          "title": "Operational documents and default posting roles",
+          "caption": "Rules point to roles; the account behind each role is mapped by the chief accountant and can change without editing rules. Simplified, illustrative table.",
+          "alt": "Posting-role table: supplier invoice debits cost and input VAT, credits payables; stock issue debits project WIP, credits materials; receipt debits cash, credits receivables; payment order credits bank; depreciation credits accumulated depreciation.",
+          "corner": "Document",
+          "columns": [
+            "Debit role",
+            "Credit role"
+          ],
+          "rows": [
+            {
+              "label": "Supplier invoice",
+              "cells": [
+                "Project cost, input VAT",
+                "Accounts payable"
+              ]
+            },
+            {
+              "label": "Stock issue to project",
+              "cells": [
+                "Project WIP",
+                "Raw materials"
+              ]
+            },
+            {
+              "label": "Receipt",
+              "cells": [
+                "Cash, bank",
+                "Accounts receivable"
+              ]
+            },
+            {
+              "label": "Confirmed payment order",
+              "cells": [
+                "Accounts payable",
+                "Bank deposits"
+              ]
+            },
+            {
+              "label": "Depreciation run",
+              "cells": [
+                "Project or admin cost",
+                "Accumulated depreciation"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Preview before go-live: what should you check?"
+      },
+      {
+        "type": "p",
+        "text": "Switching on automatic posting for live data should not be rushed. Before go-live, the system should run every rule on documents from the chosen start date without writing anything, and show the chief accountant:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "How many entries and reversals (from cancelled documents) will be created.",
+          "Whether total debits equal total credits by document source and by account.",
+          "Which documents cannot be posted, and why.",
+          "Which entries would fall into a locked period.",
+          "A reconciliation of projected ledger balances with operational balances: cash, receivables, payables, inventory."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Only when these points are explained and an authorised person agrees should posting be enabled and historical entries written. Documents before the start date are not posted; instead the accountant enters opening balances and reviews the offsetting account."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "posting-rollout",
+          "kind": "flow",
+          "title": "Steps to put automatic posting into use",
+          "caption": "The preview writes nothing; go live only when debits equal credits, failed documents are explained and the reconciliation has no unexplained difference.",
+          "alt": "Process for rolling out automatic posting: load the chart of accounts, map posting roles, choose a start date and preview, enable and post historical documents, post new documents automatically, reconcile and resolve failed documents.",
+          "highlight": 2,
+          "steps": [
+            {
+              "label": "Load chart of accounts",
+              "detail": "Review it, open the sub-accounts you need"
+            },
+            {
+              "label": "Map posting roles",
+              "detail": "Each role points to one account"
+            },
+            {
+              "label": "Preview",
+              "detail": "Dry run from the start date, nothing written"
+            },
+            {
+              "label": "Enable, post history",
+              "detail": "After the chief accountant agrees"
+            },
+            {
+              "label": "Automatic daily posting",
+              "detail": "New and cancelled documents create entries"
+            },
+            {
+              "label": "Reconcile, fix failures",
+              "detail": "Unexplained difference must be zero"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Documents that cannot be posted: what then?"
+      },
+      {
+        "type": "p",
+        "text": "No rule set covers every case. Some documents will fail: missing exchange rate for a foreign-currency document, mixed currencies, a role without an account, a date in a locked period. The danger is not that failures exist but that they are ignored silently."
+      },
+      {
+        "type": "p",
+        "text": "There must be a list of unposted documents with reasons, cleared before period-end closing. The fix depends on the reason: add the rate and rerun, map the missing role, or post a documented manual entry for a genuine exception. The list should be empty before every period lock."
+      },
+      {
+        "type": "h2",
+        "text": "Reverse, never overwrite"
+      },
+      {
+        "type": "p",
+        "text": "The most important ledger principle is immutability: a posted entry is never edited or deleted. When an operational document is cancelled – an order cancelled, a payment recorded in error, an acceptance withdrawn – the system posts a reversing entry on the cancellation date. The original stays, the reversal sits next to it, and everyone can see what happened."
+      },
+      {
+        "type": "quote",
+        "text": "A ledger anyone can quietly edit is not a ledger, just a spreadsheet."
+      },
+      {
+        "type": "p",
+        "text": "Accountants should not reverse automatic entries by hand either. If an entry is wrong because the document is wrong, cancel the source document and re-enter it; the system generates the reversal and the new entry. Manual journals may be reversed, with the reason and user recorded."
+      },
+      {
+        "type": "h2",
+        "text": "Who is responsible for what?"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Chief accountant: approves the chart of accounts, maps posting roles, chooses the start date and enables automatic posting.",
+          "Accountants: monitor failed documents, reconcile the ledger with sub-ledgers, post manual entries when needed.",
+          "Operational teams (procurement, stores, site): enter documents with the right project, counterparty and date, because errors flow straight into the ledger.",
+          "System administrators: set permissions so people who enter documents cannot change posting configuration."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports automatic posting"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP ships a default chart of accounts based on Circular 99/2025 and 37 posting roles, each with a default account the chief accountant can change. Documents such as sales and purchase invoices, payment claims, acceptances, receipts and payments, payment orders, bank transactions, stock documents, depreciation and project costs are posted automatically. Before go-live, the preview runs every rule without writing anything and shows entry counts, debit and credit totals, documents that cannot be posted, entries in locked periods and a reconciliation."
+      },
+      {
+        "type": "p",
+        "text": "Once enabled, newly posted and newly cancelled documents are posted periodically, one entry per document so reruns do not duplicate. Cancelling a document creates a reversal; automatic entries are not edited by hand. Unposted documents are listed with reasons, and the reconciliation splits differences between the ledger and operational balances into known items and an unexplained remainder. The chart of accounts and posting roles are defaults for the chief accountant to review before use on live data; ConBase does not claim to be certified accounting software."
+      },
+      {
+        "type": "p",
+        "text": "Good automatic posting does not make accountants disappear; it moves their effort from re-keying documents to controlling data quality. With clear roles, a full preview and reversals instead of deletions, the ledger becomes a faithful record of what happened on the projects."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Can automatic posting produce wrong accounting figures?",
+        "a": "Automatic posting is only as right as its rules, role mappings and the operational documents entered. That is why a preview, a failed-document list and regular reconciliation are needed before figures are used for reports."
+      },
+      {
+        "q": "What is a posting role?",
+        "a": "An intermediate layer that describes a business meaning, such as accounts payable or input VAT, mapped to a specific account. Rules point to roles, so changing an account does not require editing rules."
+      },
+      {
+        "q": "What happens when a posted document is cancelled?",
+        "a": "The system posts a reversing entry on the cancellation date and keeps the original for traceability. Automatic entries should be corrected through the source document, not edited or reversed by hand."
+      },
+      {
+        "q": "Are documents before the start date posted?",
+        "a": "Usually not. The company enters opening balances at the start date and the chief accountant reviews the offsetting account for those balances."
+      },
+      {
+        "q": "Does ConBase replace our current accounting software?",
+        "a": "That depends on the scope the company chooses. ConBase has a general ledger and automatic posting, but its chart of accounts and reports need chief accountant review; companies can run their existing package in parallel during transition."
+      }
+    ]
+  }
+}

@@ -1,0 +1,461 @@
+{
+  "key": "equipment-depreciation",
+  "published": "2026-12-18",
+  "cover": "depreciation",
+  "modules": [
+    "assets",
+    "accounting"
+  ],
+  "related": [
+    "construction-equipment-management",
+    "fixed-asset-control",
+    "wip-cost-account-154",
+    "overhead-allocation"
+  ],
+  "vi": {
+    "slug": "khau-hao-may-moc-thiet-bi-thi-cong",
+    "title": "Khấu hao máy móc thiết bị thi công và phân bổ vào chi phí công trình",
+    "description": "Các phương pháp khấu hao máy thi công, phân bổ khấu hao cho nhiều công trình theo ngày điều động, nhịp trích theo kỳ kế toán và lỗi thường gặp.",
+    "category": "Tài chính & dòng tiền",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 7,
+    "body": [
+      {
+        "type": "p",
+        "text": "Một chiếc máy đào mua 3 tỷ đồng không “miễn phí” cho các công trình chỉ vì doanh nghiệp đã trả tiền mua từ trước. Mỗi tháng máy làm việc ở công trình nào, công trình đó đang dùng một phần giá trị của máy. Nếu khấu hao không được đưa vào chi phí công trình, dự án dùng máy tự có sẽ trông lãi hơn dự án thuê máy, và doanh nghiệp sẽ ra quyết định sai về việc mua hay thuê."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này giải thích cách khấu hao máy móc thiết bị thi công và phân bổ vào chi phí công trình từ góc độ quản trị: các phương pháp khấu hao thường dùng, cách chia khấu hao cho nhiều công trình trong cùng một kỳ, nhịp trích khấu hao theo kỳ kế toán và những lỗi hay gặp. Việc lựa chọn, đăng ký và thay đổi phương pháp khấu hao phải tuân theo quy định hiện hành; doanh nghiệp cần kế toán trưởng hoặc tư vấn thuế xác nhận trước khi áp dụng."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao khấu hao máy phải vào chi phí công trình?"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "So sánh công bằng giữa các dự án: dự án dùng máy tự có và dự án thuê máy phải chịu chi phí máy tương đương.",
+          "Quyết định mua hay thuê: chỉ khi biết chi phí thực của máy tự có theo từng giờ, từng tháng mới so được với giá thuê ngoài.",
+          "Định giá dự thầu: đơn giá ca máy nội bộ nên phản ánh khấu hao, sửa chữa, nhiên liệu và nhân công vận hành.",
+          "Đánh giá hiệu quả đầu tư: máy nằm kho nhiều tháng vẫn khấu hao, đó là chi phí của việc đầu tư mà không khai thác."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Các phương pháp khấu hao máy thi công thường dùng"
+      },
+      {
+        "type": "p",
+        "text": "Có ba phương pháp phổ biến. Doanh nghiệp chọn phương pháp phù hợp với đặc điểm sử dụng của từng nhóm tài sản và áp dụng nhất quán; việc thay đổi phương pháp giữa chừng thường bị hạn chế theo quy định."
+      },
+      {
+        "type": "h3",
+        "text": "Khấu hao đường thẳng"
+      },
+      {
+        "type": "p",
+        "text": "Giá trị phải khấu hao (nguyên giá trừ giá trị thu hồi ước tính) chia đều cho thời gian sử dụng. Đơn giản, dễ dự báo, phù hợp với tài sản hao mòn đều theo thời gian như xe con, thiết bị văn phòng, container văn phòng công trường."
+      },
+      {
+        "type": "h3",
+        "text": "Khấu hao theo số dư giảm dần có điều chỉnh"
+      },
+      {
+        "type": "p",
+        "text": "Những năm đầu khấu hao nhiều hơn, những năm sau ít hơn, dựa trên tỷ lệ khấu hao nhân với hệ số điều chỉnh theo thời gian sử dụng. Phù hợp với máy móc có công nghệ thay đổi nhanh hoặc hiệu suất giảm rõ theo tuổi. Điều kiện áp dụng do quy định hiện hành đặt ra, cần kế toán trưởng xác nhận."
+      },
+      {
+        "type": "h3",
+        "text": "Khấu hao theo sản lượng (giờ máy)"
+      },
+      {
+        "type": "p",
+        "text": "Khấu hao kỳ bằng giá trị phải khấu hao nhân với tỷ lệ giờ máy thực tế trong kỳ trên tổng sản lượng dự kiến cả đời máy. Phù hợp nhất với máy thi công có mức sử dụng biến động mạnh theo mùa và theo dự án: tháng chạy nhiều chịu khấu hao nhiều, tháng nằm kho chịu ít. Điều kiện tiên quyết là nhật ký giờ máy phải được ghi đầy đủ và đáng tin cậy."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "depreciation-methods",
+          "kind": "matrix",
+          "title": "Ba phương pháp khấu hao máy móc thiết bị thi công",
+          "caption": "Lựa chọn phương pháp phụ thuộc cách sử dụng tài sản và điều kiện theo quy định hiện hành; cần kế toán trưởng xác nhận trước khi áp dụng.",
+          "alt": "Bảng so sánh ba phương pháp khấu hao máy thi công: đường thẳng chia đều theo thời gian, phù hợp tài sản hao mòn đều; số dư giảm dần khấu hao nhiều những năm đầu; theo sản lượng tính theo giờ máy, cần nhật ký máy tin cậy.",
+          "corner": "Phương pháp",
+          "columns": [
+            "Cách tính",
+            "Phù hợp khi",
+            "Lưu ý"
+          ],
+          "rows": [
+            {
+              "label": "Đường thẳng",
+              "cells": [
+                "Chia đều theo thời gian",
+                "Hao mòn đều theo thời gian",
+                "Đơn giản, dễ dự báo"
+              ]
+            },
+            {
+              "label": "Số dư giảm dần",
+              "cells": [
+                "Nhiều ở những năm đầu",
+                "Máy lạc hậu nhanh",
+                "Có điều kiện áp dụng"
+              ]
+            },
+            {
+              "label": "Theo sản lượng",
+              "cells": [
+                "Theo giờ máy thực tế",
+                "Mức dùng biến động mạnh",
+                "Cần nhật ký máy tin cậy"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Phân bổ khấu hao cho nhiều công trình trong cùng một kỳ"
+      },
+      {
+        "type": "p",
+        "text": "Máy thi công hiếm khi ở một công trình suốt cả tháng. Cách phân bổ phổ biến và dễ kiểm tra là theo số ngày điều động: khấu hao kỳ được chia cho từng dự án theo tỷ lệ số ngày máy được điều động tới dự án đó trên tổng số ngày trong kỳ. Những ngày máy nằm kho không phân bổ cho dự án nào; phần đó là chi phí chung của doanh nghiệp, phản ánh đúng thực tế máy không được khai thác."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "depreciation-split",
+          "kind": "bars",
+          "title": "Phân bổ khấu hao một tháng theo số ngày điều động",
+          "caption": "Khấu hao tháng 30 triệu đồng, tháng 30 ngày: dự án A 15 ngày, dự án B 9 ngày, 6 ngày máy nằm kho không phân bổ cho dự án.",
+          "alt": "Biểu đồ cột ví dụ giả định phân bổ khấu hao máy đào: khấu hao tháng 30 triệu đồng chia theo ngày điều động, dự án A 15 triệu cho 15 ngày, dự án B 9 triệu cho 9 ngày, 6 triệu cho 6 ngày nằm kho ghi vào chi phí chung.",
+          "note": "Ví dụ giả định",
+          "unit": "triệu đ",
+          "items": [
+            {
+              "label": "Dự án A (15 ngày)",
+              "value": 15,
+              "tone": "accent"
+            },
+            {
+              "label": "Dự án B (9 ngày)",
+              "value": 9
+            },
+            {
+              "label": "Nằm kho (6 ngày)",
+              "value": 6,
+              "tone": "muted"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Ví dụ giả định: máy đào có khấu hao tháng 30 triệu đồng. Tháng 6 có 30 ngày, máy ở dự án A 15 ngày, dự án B 9 ngày, nằm kho 6 ngày. Dự án A chịu 15 triệu, dự án B chịu 9 triệu, 6 triệu còn lại là chi phí chung. Nếu tháng nào phần nằm kho cũng lớn, đó là tín hiệu để xem xét điều động lại, cho thuê ngoài hoặc thanh lý."
+      },
+      {
+        "type": "quote",
+        "text": "Khấu hao của máy nằm kho không biến mất; nó chỉ chuyển từ chi phí công trình sang chi phí của quyết định đầu tư."
+      },
+      {
+        "type": "h3",
+        "text": "Phân biệt khấu hao với đơn giá ca máy nội bộ"
+      },
+      {
+        "type": "p",
+        "text": "Nhiều doanh nghiệp dùng đơn giá ca máy nội bộ để tính chi phí máy cho công trình. Đơn giá này hữu ích cho dự toán và giao khoán, nhưng không thay thế khấu hao kế toán. Nếu vừa ghi chi phí theo đơn giá ca máy vừa phân bổ khấu hao, chi phí sẽ bị tính trùng. Cần quy định rõ: đơn giá ca máy dùng để tham chiếu, hay là căn cứ ghi chi phí; và khi đó khấu hao được xử lý thế nào."
+      },
+      {
+        "type": "h2",
+        "text": "Nhịp trích khấu hao theo kỳ kế toán"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Trích sau khi kỳ kế toán kết thúc nhưng trước khi khóa sổ, để có đủ dữ liệu điều động và giờ máy của kỳ.",
+          "Mỗi kỳ trích một lần, theo thứ tự thời gian; kỳ bị bỏ sót được trích bù ở kỳ sau.",
+          "Xem trước số khấu hao từng tài sản và phần phân bổ cho từng dự án trước khi ghi.",
+          "Nếu phát hiện sai, hủy lần trích gần nhất khi kỳ chưa khóa, sửa dữ liệu rồi trích lại.",
+          "Thay đổi nguyên giá hoặc thời gian sử dụng sau khi đã trích được xử lý ở các kỳ sau theo quy định, không sửa ngược các kỳ đã khóa."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Những lỗi thường gặp"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Trích khấu hao cho tài sản thuê hoạt động – tài sản này thuộc bên cho thuê, chi phí của doanh nghiệp là tiền thuê.",
+          "Không cập nhật vị trí điều động, khiến toàn bộ khấu hao rơi vào một dự án hoặc không vào dự án nào.",
+          "Ghi chi phí máy theo đơn giá ca nội bộ và đồng thời phân bổ khấu hao, tính trùng chi phí.",
+          "Đổi phương pháp khấu hao giữa chừng mà không có quyết định và căn cứ.",
+          "Dùng phương pháp theo sản lượng nhưng nhật ký giờ máy ghi thiếu, làm khấu hao kỳ sai lệch."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ khấu hao và phân bổ chi phí máy như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trong ConBase Construction ERP, hồ sơ tài sản lưu nguyên giá, ngày mua, thời gian sử dụng và giá trị thu hồi ước tính. Khấu hao được trích theo kỳ kế toán với ba phương pháp: đường thẳng theo tháng, số dư giảm dần có điều chỉnh, và theo sản lượng dựa trên giờ máy trong nhật ký máy; phương pháp không đổi được sau khi đã trích. Chức năng trích khấu hao chạy sau khi kỳ kết thúc và trước khi khóa sổ, mỗi kỳ một lần theo thứ tự, kỳ bỏ sót được trích bù. Phần khấu hao được phân bổ vào chi phí thực tế của từng dự án theo số ngày điều động trong kỳ; ngày không điều động không phân bổ cho dự án. Tài sản thuê không trích khấu hao."
+      },
+      {
+        "type": "p",
+        "text": "Khi bật sổ cái, lần trích khấu hao được định khoản tự động: phần dự án vào chi phí dở dang của dự án, phần còn lại vào chi phí theo tài khoản kế toán trưởng gán, đối ứng hao mòn tài sản. Chỉ hủy được lần trích mới nhất khi kỳ chưa khóa, bằng bút toán đảo. Đơn giá ngày khi điều động chỉ để tham chiếu, không tự ghi chi phí, nên không tính trùng với khấu hao. Việc đăng ký phương pháp khấu hao với cơ quan thuế và rà soát số liệu thuộc trách nhiệm kế toán trưởng theo quy định hiện hành."
+      },
+      {
+        "type": "p",
+        "text": "Khấu hao máy móc thiết bị thi công không chỉ là một bút toán cuối kỳ. Khi được phân bổ đúng công trình theo thời gian sử dụng thực tế, nó trả lời được những câu hỏi quản trị quan trọng: công trình nào thực sự lãi, máy nào đáng giữ, và khi nào nên thuê thay vì mua."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Có bắt buộc phân bổ khấu hao máy vào chi phí công trình không?",
+        "a": "Về quản trị, nên phân bổ để lãi lỗ các công trình được so sánh công bằng và để quyết định mua hay thuê máy đúng. Cách hạch toán cụ thể theo chế độ kế toán áp dụng do kế toán trưởng quyết định."
+      },
+      {
+        "q": "Nên chọn phương pháp khấu hao nào cho máy thi công?",
+        "a": "Đường thẳng đơn giản và phổ biến; theo sản lượng phản ánh tốt máy dùng không đều nếu nhật ký giờ máy đáng tin cậy; số dư giảm dần phù hợp máy lạc hậu nhanh nhưng có điều kiện áp dụng. Lựa chọn cần kế toán trưởng hoặc tư vấn thuế xác nhận theo quy định hiện hành."
+      },
+      {
+        "q": "Khấu hao những ngày máy nằm kho tính vào đâu?",
+        "a": "Thường không phân bổ cho dự án nào mà ghi vào chi phí chung của doanh nghiệp, phản ánh chi phí của việc máy không được khai thác."
+      },
+      {
+        "q": "Tài sản thuê có trích khấu hao không?",
+        "a": "Tài sản thuê hoạt động không trích khấu hao ở bên đi thuê; chi phí là tiền thuê. Tài sản thuê tài chính có cách xử lý riêng theo quy định, cần kế toán trưởng xác nhận."
+      },
+      {
+        "q": "ConBase phân bổ khấu hao cho dự án như thế nào?",
+        "a": "ConBase chia khấu hao kỳ của từng tài sản cho các dự án theo số ngày điều động trong kỳ và ghi vào chi phí thực tế của dự án; ngày không điều động không phân bổ cho dự án, và tài sản thuê không trích khấu hao."
+      }
+    ]
+  },
+  "en": {
+    "slug": "construction-equipment-depreciation",
+    "title": "Construction equipment depreciation and charging it to projects",
+    "description": "Depreciation methods for construction plant, allocating depreciation across projects by assignment days, the period rhythm of depreciation runs and common mistakes.",
+    "category": "Finance & cash flow",
+    "author": "ConBase team",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "A 3-billion-VND excavator is not “free” to projects just because the company paid for it earlier. Every month it works on a project, that project consumes part of its value. If depreciation is not charged to project cost, projects using owned plant look more profitable than those hiring, and the company makes the wrong buy-or-hire decisions."
+      },
+      {
+        "type": "p",
+        "text": "This article explains how to depreciate construction equipment and charge it to projects from a management view: common methods, splitting one period's depreciation across several projects, the period rhythm of depreciation runs and frequent mistakes. Choosing, registering and changing a depreciation method must follow current regulations; the chief accountant or tax adviser should confirm before applying it."
+      },
+      {
+        "type": "h2",
+        "text": "Why must equipment depreciation go into project cost?"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Fair comparison between projects: projects using owned plant and those hiring should bear comparable equipment cost.",
+          "Buy-or-hire decisions: only knowing the real cost of owned plant per hour or month allows comparison with hire rates.",
+          "Tender pricing: internal plant rates should reflect depreciation, repairs, fuel and operator labour.",
+          "Investment review: a machine idle in the yard for months still depreciates – that is the cost of investing without using it."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Common depreciation methods for construction plant"
+      },
+      {
+        "type": "p",
+        "text": "Three methods are common. Companies choose the one that fits how each asset group is used and apply it consistently; changing method midway is usually restricted by regulation."
+      },
+      {
+        "type": "h3",
+        "text": "Straight-line"
+      },
+      {
+        "type": "p",
+        "text": "The depreciable amount (cost less estimated residual value) is spread evenly over useful life. Simple and predictable, it suits assets that wear evenly over time such as cars, office equipment and site office containers."
+      },
+      {
+        "type": "h3",
+        "text": "Adjusted declining balance"
+      },
+      {
+        "type": "p",
+        "text": "More depreciation in early years and less later, based on the depreciation rate multiplied by an adjustment coefficient by useful life. It suits machines whose technology changes quickly or whose performance clearly drops with age. Conditions for using it are set by current regulations and should be confirmed by the chief accountant."
+      },
+      {
+        "type": "h3",
+        "text": "Units of production (machine hours)"
+      },
+      {
+        "type": "p",
+        "text": "Period depreciation equals the depreciable amount times actual machine hours in the period over expected lifetime output. It fits plant whose usage swings by season and project: busy months bear more depreciation, idle months less. The prerequisite is a complete, reliable machine-hour log."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "depreciation-methods",
+          "kind": "matrix",
+          "title": "Three depreciation methods for construction equipment",
+          "caption": "The choice depends on how the asset is used and on conditions under current regulations; the chief accountant should confirm before applying it.",
+          "alt": "Comparison of three construction plant depreciation methods: straight-line spreads evenly over time and suits even wear; declining balance front-loads early years; units of production follows machine hours and needs a reliable log.",
+          "corner": "Method",
+          "columns": [
+            "Calculation",
+            "Suits",
+            "Note"
+          ],
+          "rows": [
+            {
+              "label": "Straight-line",
+              "cells": [
+                "Even over time",
+                "Even wear over time",
+                "Simple, predictable"
+              ]
+            },
+            {
+              "label": "Declining balance",
+              "cells": [
+                "Higher in early years",
+                "Machines that age fast",
+                "Conditions apply"
+              ]
+            },
+            {
+              "label": "Units of production",
+              "cells": [
+                "By actual machine hours",
+                "Strongly varying usage",
+                "Needs a reliable hour log"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Splitting depreciation across projects in one period"
+      },
+      {
+        "type": "p",
+        "text": "Plant rarely stays on one project all month. A common, auditable allocation is by assignment days: the period's depreciation is split across projects by the share of days the machine was assigned to each over the total days in the period. Days in the yard are not allocated to any project; that portion is company overhead, correctly showing the machine was not used."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "depreciation-split",
+          "kind": "bars",
+          "title": "Allocating one month's depreciation by assignment days",
+          "caption": "Monthly depreciation of 30 million VND in a 30-day month: project A 15 days, project B 9 days, 6 idle days in the yard not allocated to projects.",
+          "alt": "Hypothetical bar chart of excavator depreciation allocation: 30 million VND monthly depreciation split by assignment days, project A 15 million for 15 days, project B 9 million for 9 days, 6 million for 6 idle days charged to overhead.",
+          "note": "Hypothetical example",
+          "unit": "million VND",
+          "items": [
+            {
+              "label": "Project A (15 days)",
+              "value": 15,
+              "tone": "accent"
+            },
+            {
+              "label": "Project B (9 days)",
+              "value": 9
+            },
+            {
+              "label": "Idle in yard (6 days)",
+              "value": 6,
+              "tone": "muted"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Hypothetical example: an excavator depreciates 30 million VND a month. June has 30 days; the machine spends 15 days on project A, 9 on project B and 6 in the yard. Project A bears 15 million, project B 9 million, and 6 million is overhead. If the idle share is large every month, it is a signal to redeploy, hire the machine out or dispose of it."
+      },
+      {
+        "type": "quote",
+        "text": "Depreciation of an idle machine does not disappear; it simply moves from project cost to the cost of the investment decision."
+      },
+      {
+        "type": "h3",
+        "text": "Depreciation versus internal plant rates"
+      },
+      {
+        "type": "p",
+        "text": "Many companies charge projects an internal plant rate per shift. It is useful for estimating and crew contracts but does not replace accounting depreciation. Charging cost at the internal rate and also allocating depreciation double-counts. Be explicit whether the rate is a reference or the basis for cost, and how depreciation is then treated."
+      },
+      {
+        "type": "h2",
+        "text": "The period rhythm of depreciation runs"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Run after the period ends but before it is locked, so assignment and machine-hour data are complete.",
+          "Run once per period, in chronological order; missed periods are caught up in the next run.",
+          "Preview depreciation per asset and the allocation per project before posting.",
+          "If wrong, cancel the latest run while the period is open, fix the data and run again.",
+          "Changes to cost or useful life after depreciation has started are handled in later periods as regulations allow, without rewriting locked periods."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Common mistakes"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Depreciating operating-lease assets – they belong to the lessor; the company's cost is the hire charge.",
+          "Not updating assignments, so all depreciation lands on one project or none.",
+          "Charging cost at internal plant rates and also allocating depreciation, double-counting.",
+          "Changing method midway without a decision and basis.",
+          "Using units of production with an incomplete hour log, distorting period depreciation."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports equipment depreciation and cost allocation"
+      },
+      {
+        "type": "p",
+        "text": "In ConBase Construction ERP, the asset record holds cost, purchase date, useful life and estimated residual value. Depreciation runs per accounting period with three methods: monthly straight-line, adjusted declining balance, and units of production based on machine hours from the equipment log; the method cannot change once depreciation has been posted. The run happens after the period ends and before locking, once per period in order, with missed periods caught up. Depreciation is allocated to each project's actual cost by assignment days in the period; unassigned days are not allocated to projects. Hired assets are not depreciated."
+      },
+      {
+        "type": "p",
+        "text": "With the general ledger enabled, each run is posted automatically: the project share to project WIP, the rest to the expense account the chief accountant maps, against accumulated depreciation. Only the latest run can be cancelled while the period is open, by reversal. The daily rate entered at assignment is reference only and is not posted as cost, so it does not double-count depreciation. Registering the method with the tax authority and reviewing the figures remain the chief accountant's responsibility under current regulations."
+      },
+      {
+        "type": "p",
+        "text": "Equipment depreciation is more than a period-end entry. Allocated to projects by actual use, it answers key management questions: which projects really make money, which machines are worth keeping, and when hiring beats buying."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Must equipment depreciation be charged to project cost?",
+        "a": "For management, yes, so project margins compare fairly and buy-or-hire decisions are sound. The specific accounting treatment under the applicable regime is the chief accountant's decision."
+      },
+      {
+        "q": "Which depreciation method suits construction plant?",
+        "a": "Straight-line is simple and common; units of production reflects uneven usage well if the hour log is reliable; declining balance suits fast-ageing machines but has conditions. Confirm the choice with the chief accountant or tax adviser under current regulations."
+      },
+      {
+        "q": "Where does depreciation for idle days go?",
+        "a": "Usually it is not allocated to any project but charged to company overhead, showing the cost of the machine not being used."
+      },
+      {
+        "q": "Are hired assets depreciated?",
+        "a": "Operating-lease assets are not depreciated by the lessee; the cost is the hire charge. Finance-leased assets have their own treatment under regulations, to be confirmed by the chief accountant."
+      },
+      {
+        "q": "How does ConBase allocate depreciation to projects?",
+        "a": "ConBase splits each asset's period depreciation across projects by assignment days in the period and posts it to project actual cost; unassigned days are not allocated to projects, and hired assets are not depreciated."
+      }
+    ]
+  }
+}

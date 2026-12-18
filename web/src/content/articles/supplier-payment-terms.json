@@ -1,0 +1,481 @@
+{
+  "key": "supplier-payment-terms",
+  "published": "2026-12-18",
+  "cover": "paymentPlan",
+  "modules": [
+    "finance",
+    "procurement"
+  ],
+  "related": [
+    "weekly-payment-plan",
+    "payables-management",
+    "framework-agreements",
+    "s-curve-cashflow"
+  ],
+  "vi": {
+    "slug": "dieu-khoan-thanh-toan-nha-cung-cap",
+    "title": "Điều khoản thanh toán nhà cung cấp và tác động lên dòng tiền dự án",
+    "description": "Điều khoản thanh toán nhà cung cấp quyết định tiền ra sớm hay muộn. Cách so sánh báo giá có tính điều khoản, khớp với chu kỳ tiền về và quản lý hạn trả trong xây dựng.",
+    "category": "Tài chính & dòng tiền",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 7,
+    "body": [
+      {
+        "type": "p",
+        "text": "Khi so sánh báo giá vật tư, phần lớn nhà thầu nhìn vào đơn giá. Nhưng hai báo giá thép cùng đơn giá có thể tạo ra hai bức tranh dòng tiền rất khác: một bên yêu cầu thanh toán 100% trước khi giao, bên kia cho trả sau 45 ngày. Với một dự án mà tiền của chủ đầu tư chỉ về sau nghiệm thu và hồ sơ thanh toán, khác biệt đó có thể quyết định doanh nghiệp có phải vay thêm hay không."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này phân tích các loại điều khoản thanh toán thường gặp với nhà cung cấp vật tư và dịch vụ trong xây dựng, cách đánh giá tác động lên dòng tiền dự án, cách đưa điều khoản vào so sánh báo giá và cách quản lý hạn trả để giữ uy tín."
+      },
+      {
+        "type": "h2",
+        "text": "Các loại điều khoản thanh toán nhà cung cấp thường gặp"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Trả trước toàn bộ: thường gặp với hàng đặt riêng, nhà cung cấp mới hoặc khi thị trường khan hàng.",
+          "Tạm ứng một phần, phần còn lại khi giao: ví dụ 30% khi ký, 70% khi giao hàng.",
+          "Trả sau theo số ngày: 15, 30, 45 hoặc 60 ngày kể từ ngày giao hàng hoặc ngày nhận hóa đơn.",
+          "Trả theo chu kỳ: chốt công nợ cuối tháng, thanh toán vào một ngày cố định tháng sau.",
+          "Trả theo hạn mức tín dụng: nhà cung cấp cho nợ đến một hạn mức, vượt thì phải thanh toán trước khi giao tiếp.",
+          "Chiết khấu thanh toán sớm: giảm một tỷ lệ nếu trả trong số ngày ngắn hơn hạn chuẩn."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Điều quan trọng là xác định mốc tính hạn: từ ngày giao hàng, ngày ký biên bản giao nhận, hay ngày nhận hóa đơn hợp lệ. Mốc khác nhau có thể làm hạn trả lệch nhau hai đến ba tuần."
+      },
+      {
+        "type": "h2",
+        "text": "Điều khoản thanh toán tác động lên dòng tiền dự án thế nào?"
+      },
+      {
+        "type": "p",
+        "text": "Dòng tiền của nhà thầu bị kẹp giữa hai chu kỳ: chu kỳ tiền về từ chủ đầu tư và chu kỳ tiền ra cho nhà cung cấp, thầu phụ. Với một đợt khối lượng điển hình:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "cash-gap",
+          "kind": "bars",
+          "title": "Số ngày nhà thầu phải ứng vốn cho một lô vật tư",
+          "caption": "Kéo dài hạn trả nhà cung cấp từ 0 lên 45 ngày làm giảm mạnh số ngày phải ứng vốn, trong khi chu kỳ tiền về không đổi.",
+          "alt": "Biểu đồ cột ví dụ giả định về số ngày nhà thầu phải ứng vốn cho một lô vật tư khi tiền chủ đầu tư về sau khoảng 75 ngày: trả trước khi giao 75 ngày, trả sau 30 ngày 45 ngày, trả sau 45 ngày 30 ngày.",
+          "note": "Ví dụ giả định – tiền về khoảng 75 ngày sau khi giao",
+          "unit": "ngày",
+          "items": [
+            {
+              "label": "Trả trước khi giao",
+              "value": 75,
+              "tone": "accent"
+            },
+            {
+              "label": "Trả sau 30 ngày",
+              "value": 45
+            },
+            {
+              "label": "Trả sau 45 ngày",
+              "value": 30,
+              "tone": "muted"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Ví dụ giả định: vật tư giao ngày 1, được dùng và nghiệm thu với chủ đầu tư cuối tháng, hồ sơ thanh toán nộp đầu tháng sau, chủ đầu tư thanh toán sau 30 ngày xử lý – tổng cộng khoảng 75 ngày từ khi giao đến khi tiền về. Nếu trả nhà cung cấp trước khi giao, doanh nghiệp ứng vốn toàn bộ 75 ngày; nếu trả sau 45 ngày, chỉ còn khoảng 30 ngày. Nhân với giá trị vật tư của cả dự án, khác biệt này tương đương một khoản vốn lưu động đáng kể."
+      },
+      {
+        "type": "quote",
+        "text": "Đơn giá cho biết vật tư tốn bao nhiêu; điều khoản thanh toán cho biết doanh nghiệp phải ứng bao nhiêu và bao lâu."
+      },
+      {
+        "type": "h2",
+        "text": "So sánh báo giá có tính đến điều khoản thanh toán"
+      },
+      {
+        "type": "p",
+        "text": "Để so sánh công bằng, cần quy các báo giá về cùng một mặt bằng. Một cách đơn giản là tính chi phí vốn của điều khoản:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Xác định số ngày doanh nghiệp phải ứng vốn với từng báo giá, dựa trên chu kỳ tiền về của dự án.",
+          "Nhân giá trị đơn hàng với chi phí vốn của doanh nghiệp (lãi suất vay hoặc chi phí cơ hội) theo số ngày đó.",
+          "Cộng chi phí vốn vào giá báo để có giá so sánh.",
+          "Cân nhắc thêm các yếu tố khác: thời gian giao, bảo hành, chi phí vận chuyển, uy tín giao hàng."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "quote-compare",
+          "kind": "matrix",
+          "title": "So sánh hai báo giá có tính điều khoản thanh toán",
+          "caption": "Báo giá B đắt hơn 1% về đơn giá nhưng có thể rẻ hơn khi tính chi phí vốn của số ngày phải ứng – tùy chi phí vốn của từng doanh nghiệp.",
+          "alt": "Bảng ví dụ giả định so sánh hai báo giá vật tư có tính điều khoản thanh toán: báo giá A rẻ hơn nhưng trả trước khi giao, báo giá B đắt hơn 1% nhưng trả sau 45 ngày; số ngày ứng vốn, chi phí vốn ước tính và giá so sánh.",
+          "note": "Ví dụ giả định",
+          "corner": "Tiêu chí",
+          "columns": [
+            "Báo giá A",
+            "Báo giá B"
+          ],
+          "rows": [
+            {
+              "label": "Giá trị đơn hàng",
+              "cells": [
+                "2.000 triệu",
+                "2.020 triệu"
+              ]
+            },
+            {
+              "label": "Điều khoản",
+              "cells": [
+                "Trả trước khi giao",
+                "Trả sau 45 ngày"
+              ]
+            },
+            {
+              "label": "Số ngày ứng vốn",
+              "cells": [
+                "75 ngày",
+                "30 ngày"
+              ]
+            },
+            {
+              "label": "Chi phí vốn ước tính",
+              "cells": [
+                "~41 triệu",
+                "~17 triệu"
+              ]
+            },
+            {
+              "label": "Giá so sánh",
+              "cells": [
+                "~2.041 triệu",
+                "~2.037 triệu"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Con số chi phí vốn trong ví dụ chỉ mang tính minh họa; mỗi doanh nghiệp nên dùng chi phí vốn thực tế của mình. Điều quan trọng là đưa điều khoản thanh toán thành một dòng trong bảng so sánh, thay vì để nó nằm trong phần ghi chú."
+      },
+      {
+        "type": "h2",
+        "text": "Khớp điều khoản nhà cung cấp với chu kỳ tiền về"
+      },
+      {
+        "type": "p",
+        "text": "Nguyên tắc chung là cố gắng để tiền ra cho nhà cung cấp gần với thời điểm tiền về từ chủ đầu tư. Một số cách làm:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Với vật tư chính khối lượng lớn, ưu tiên hợp đồng nguyên tắc có hạn trả theo chu kỳ, chốt công nợ cuối tháng.",
+          "Đàm phán mốc tính hạn từ ngày nhận hóa đơn hợp lệ thay vì ngày giao hàng, khi phù hợp.",
+          "Dùng chiết khấu thanh toán sớm có chọn lọc: chỉ khi dự án đang dư tiền và tỷ lệ chiết khấu cao hơn chi phí vốn.",
+          "Tránh tạm ứng lớn cho nhà cung cấp chưa có lịch sử giao dịch; nếu bắt buộc, yêu cầu bảo lãnh tạm ứng.",
+          "Theo dõi tổng tạm ứng chưa khấu trừ cho nhà cung cấp như một khoản vốn bị chiếm dụng."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Đừng kéo dài hạn trả bằng cách trả chậm"
+      },
+      {
+        "type": "p",
+        "text": "Kéo dài hạn trả qua đàm phán là quản trị dòng tiền; trả chậm so với điều khoản đã ký là làm mất uy tín. Nhà cung cấp bị trả chậm sẽ ưu tiên công trình khác khi hàng khan, tăng giá ở lần báo giá sau hoặc yêu cầu trả trước. Trong ngành xây dựng, uy tín thanh toán là một tài sản ảnh hưởng trực tiếp đến giá mua."
+      },
+      {
+        "type": "h2",
+        "text": "Quản lý hạn trả hằng tuần"
+      },
+      {
+        "type": "p",
+        "text": "Khi điều khoản đã ký, việc còn lại là trả đúng hạn trong giới hạn tiền có. Một nhịp làm việc phổ biến:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Mỗi khoản công nợ phải trả có ngày đến hạn tính theo điều khoản.",
+          "Đầu tuần, kế toán lập danh sách khoản đến hạn và quá hạn trong tuần, đối chiếu với số dư tiền khả dụng.",
+          "Lập kế hoạch chi tuần theo thứ tự ưu tiên đã thống nhất: quá hạn, nhân công và thầu phụ, nhà cung cấp chiến lược, khoản đến hạn gần.",
+          "Kế hoạch chi được phê duyệt, sau đó mới lập lệnh chi.",
+          "Theo dõi chỉ số số ngày trả nợ bình quân để biết doanh nghiệp đang trả nhanh hay chậm so với điều khoản."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ quản lý điều khoản thanh toán như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trong ConBase Construction ERP, hợp đồng với nhà cung cấp và thầu phụ có các đợt thanh toán: tạm ứng, theo tiến độ, theo mốc, đợt cuối, hoàn trả giữ lại, với tỷ lệ hoặc số tiền, số ngày đến hạn hoặc ngày dự kiến. Báo giá nhà cung cấp nộp qua RFQ có trường điều khoản thanh toán và thời gian giao để đặt cạnh nhau khi so sánh. Hóa đơn mua vào và phiếu chi phí sinh công nợ phải trả có hạn thanh toán; đề nghị thanh toán nhà cung cấp hỗ trợ tạm ứng, thanh toán, quyết toán và thu hồi tạm ứng."
+      },
+      {
+        "type": "p",
+        "text": "Dự báo dòng tiền dùng ngày giao và điều khoản của đơn mua hàng đã duyệt, cùng hạn của công nợ phải trả, để xếp tiền ra vào đúng kỳ; phần vốn lưu động hiển thị tuổi nợ, tạm ứng chưa khấu trừ, và chỉ tính số ngày trả nợ bình quân khi có đủ lịch sử. Kế hoạch chi tuần được lập dựa trên số dư khả dụng, có gợi ý thứ tự thanh toán cho công nợ chưa lên kế hoạch – chỉ là gợi ý, việc lập và duyệt kế hoạch vẫn theo quy trình. Lệnh chi chỉ được đánh dấu đã chi khi một người khác xác nhận kèm số tham chiếu ngân hàng. Hệ thống không tự đàm phán hay chuyển tiền."
+      },
+      {
+        "type": "p",
+        "text": "Điều khoản thanh toán nhà cung cấp là một đòn bẩy dòng tiền ít tốn kém nhất mà nhà thầu có. Đưa nó vào bảng so sánh báo giá, khớp với chu kỳ tiền về và trả đúng hạn đã ký giúp doanh nghiệp vừa giảm nhu cầu vốn, vừa giữ được uy tín với nhà cung cấp."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Nên tính hạn thanh toán nhà cung cấp từ ngày nào?",
+        "a": "Tùy thỏa thuận: ngày giao hàng, ngày ký biên bản giao nhận hoặc ngày nhận hóa đơn hợp lệ. Mốc cần được ghi rõ trong hợp đồng hoặc đơn hàng để tránh hiểu khác nhau."
+      },
+      {
+        "q": "Có nên nhận chiết khấu thanh toán sớm không?",
+        "a": "Chỉ khi doanh nghiệp đang có tiền nhàn rỗi và tỷ lệ chiết khấu quy ra theo năm cao hơn chi phí vốn. Nếu phải vay để trả sớm, chiết khấu thường không bù được lãi vay."
+      },
+      {
+        "q": "Làm sao so sánh báo giá khác nhau về điều khoản thanh toán?",
+        "a": "Quy về cùng mặt bằng bằng cách cộng chi phí vốn của số ngày doanh nghiệp phải ứng vốn vào giá báo, rồi xét thêm thời gian giao, bảo hành, vận chuyển và uy tín giao hàng."
+      },
+      {
+        "q": "Trả chậm nhà cung cấp có phải là cách cải thiện dòng tiền?",
+        "a": "Không nên. Trả chậm so với điều khoản đã ký làm mất uy tín, dẫn đến giá cao hơn hoặc bị yêu cầu trả trước. Nên cải thiện dòng tiền bằng đàm phán điều khoản ngay từ đầu."
+      }
+    ]
+  },
+  "en": {
+    "slug": "supplier-payment-terms-cash-flow",
+    "title": "Supplier payment terms and their impact on project cash flow",
+    "description": "Supplier payment terms decide whether cash leaves early or late. How to compare quotes with terms, align them with cash-in cycles and manage due dates in construction.",
+    "category": "Finance & cash flow",
+    "author": "ConBase team",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "When comparing material quotes, most contractors look at the unit price. But two steel quotes with the same price can create very different cash flows: one requires 100 percent payment before delivery, the other allows 45 days after. On a project where the client’s money arrives only after certification and a payment claim, that difference can decide whether the company has to borrow more."
+      },
+      {
+        "type": "p",
+        "text": "This article looks at common payment terms with material and service suppliers in construction, how to assess their impact on project cash flow, how to include terms in quote comparison and how to manage due dates to protect your reputation."
+      },
+      {
+        "type": "h2",
+        "text": "Common supplier payment terms"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Full prepayment: common for made-to-order goods, new suppliers or tight markets.",
+          "Partial advance, balance on delivery: for example 30 percent on signing, 70 percent on delivery.",
+          "Payment after a number of days: 15, 30, 45 or 60 days from delivery or from receipt of the invoice.",
+          "Cyclical payment: balance agreed at month end and paid on a fixed day the following month.",
+          "Credit limit: the supplier extends credit up to a limit; above it, payment is required before further delivery.",
+          "Early payment discount: a percentage off if paid within fewer days than the standard term."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "What matters is the start point of the term: delivery date, signed delivery note or receipt of a valid invoice. Different start points can move the due date by two or three weeks."
+      },
+      {
+        "type": "h2",
+        "text": "How do payment terms affect project cash flow?"
+      },
+      {
+        "type": "p",
+        "text": "A contractor’s cash is squeezed between two cycles: cash in from the client and cash out to suppliers and subcontractors. For a typical batch of work:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "cash-gap",
+          "kind": "bars",
+          "title": "Days the contractor funds a batch of materials",
+          "caption": "Extending supplier terms from 0 to 45 days sharply reduces the days funded, while the cash-in cycle is unchanged.",
+          "alt": "Hypothetical bar chart of days a contractor funds a batch of materials when the client pays about 75 days after delivery: paying before delivery 75 days, paying at 30 days 45 days, paying at 45 days 30 days.",
+          "note": "Hypothetical example – client cash arrives about 75 days after delivery",
+          "unit": "days",
+          "items": [
+            {
+              "label": "Paid before delivery",
+              "value": 75,
+              "tone": "accent"
+            },
+            {
+              "label": "Paid after 30 days",
+              "value": 45
+            },
+            {
+              "label": "Paid after 45 days",
+              "value": 30,
+              "tone": "muted"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Hypothetical example: materials delivered on day 1 are used and certified with the client at month end, the payment claim is submitted early the next month and the client pays after 30 days of processing – about 75 days from delivery to cash in. If the supplier is paid before delivery, the company funds the full 75 days; at 45-day terms, only about 30. Multiplied across the project’s materials, the difference amounts to significant working capital."
+      },
+      {
+        "type": "quote",
+        "text": "The unit price tells you what the material costs; the payment terms tell you how much you must fund and for how long."
+      },
+      {
+        "type": "h2",
+        "text": "Comparing quotes including payment terms"
+      },
+      {
+        "type": "p",
+        "text": "For a fair comparison, bring quotes to the same basis. A simple method is to price the cost of funding:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Determine the days the company must fund for each quote, based on the project’s cash-in cycle.",
+          "Multiply the order value by the company’s cost of capital (borrowing rate or opportunity cost) for those days.",
+          "Add the funding cost to the quoted price to get a comparison price.",
+          "Then weigh other factors: delivery time, warranty, transport cost and delivery reliability."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "quote-compare",
+          "kind": "matrix",
+          "title": "Comparing two quotes including payment terms",
+          "caption": "Quote B is 1 percent dearer on price but may be cheaper once the cost of funding is included – depending on each company’s cost of capital.",
+          "alt": "Hypothetical comparison of two material quotes including payment terms: quote A cheaper but paid before delivery, quote B 1 percent dearer but paid after 45 days; days funded, estimated funding cost and comparison price.",
+          "note": "Hypothetical example",
+          "corner": "Criterion",
+          "columns": [
+            "Quote A",
+            "Quote B"
+          ],
+          "rows": [
+            {
+              "label": "Order value",
+              "cells": [
+                "VND 2,000 m",
+                "VND 2,020 m"
+              ]
+            },
+            {
+              "label": "Terms",
+              "cells": [
+                "Paid before delivery",
+                "Paid after 45 days"
+              ]
+            },
+            {
+              "label": "Days funded",
+              "cells": [
+                "75 days",
+                "30 days"
+              ]
+            },
+            {
+              "label": "Estimated funding cost",
+              "cells": [
+                "~VND 41 m",
+                "~VND 17 m"
+              ]
+            },
+            {
+              "label": "Comparison price",
+              "cells": [
+                "~VND 2,041 m",
+                "~VND 2,037 m"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "The funding cost in the example is illustrative; each company should use its own cost of capital. The point is to make payment terms a line in the comparison table rather than leaving them in the notes."
+      },
+      {
+        "type": "h2",
+        "text": "Align supplier terms with the cash-in cycle"
+      },
+      {
+        "type": "p",
+        "text": "The general principle is to keep cash out to suppliers close to cash in from the client. Some approaches:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "For major bulk materials, prefer framework agreements with cyclical terms and month-end statements.",
+          "Negotiate the term to start from receipt of a valid invoice rather than delivery, where appropriate.",
+          "Use early payment discounts selectively: only when the project has surplus cash and the discount exceeds the cost of capital.",
+          "Avoid large advances to suppliers without a track record; if unavoidable, require an advance guarantee.",
+          "Track total unrecovered advances to suppliers as capital tied up."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Do not extend terms by paying late"
+      },
+      {
+        "type": "p",
+        "text": "Extending terms through negotiation is cash management; paying later than the signed terms damages your reputation. Suppliers who are paid late prioritise other sites when goods are scarce, raise prices next time or demand prepayment. In construction, a reputation for paying on time is an asset that directly affects purchase prices."
+      },
+      {
+        "type": "h2",
+        "text": "Managing due dates weekly"
+      },
+      {
+        "type": "p",
+        "text": "Once terms are signed, what remains is paying on time within the cash available. A common rhythm:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Every payable has a due date calculated from its terms.",
+          "At the start of each week, accounting lists amounts due and overdue in the week and compares them with available cash.",
+          "A weekly payment plan follows the agreed priority: overdue items, labour and subcontractors, strategic suppliers, items due soonest.",
+          "The plan is approved before payment orders are created.",
+          "Track average days payable to see whether the company pays faster or slower than its terms."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports payment terms management"
+      },
+      {
+        "type": "p",
+        "text": "In ConBase Construction ERP, supplier and subcontract contracts have payment instalments – advance, progress, milestone, final and retention release – with a percentage or amount and due days or a planned date. Supplier quotes submitted through an RFQ include payment terms and delivery time so they can be placed side by side. Purchase invoices and expense documents create payables with a due date; supplier payment requests support advances, payments, settlement and advance recovery."
+      },
+      {
+        "type": "p",
+        "text": "The cash flow forecast uses the delivery date and terms of approved purchase orders, and the due dates of payables, to place cash out in the right period; the working capital view shows ageing and unrecovered advances, and calculates average days payable only when there is enough history. The weekly payment plan is built on the available balance, with a suggested payment order for unplanned payables – only a suggestion, as preparing and approving the plan still follows the workflow. A payment order is marked paid only when a different user confirms it with a bank reference. The system does not negotiate or transfer money."
+      },
+      {
+        "type": "p",
+        "text": "Supplier payment terms are the cheapest cash flow lever a contractor has. Putting them in the quote comparison, aligning them with the cash-in cycle and paying on the agreed dates reduces funding needs and protects your standing with suppliers."
+      }
+    ],
+    "faq": [
+      {
+        "q": "From which date should supplier payment terms run?",
+        "a": "It depends on the agreement: delivery date, signed delivery note or receipt of a valid invoice. State the start point clearly in the contract or order to avoid different readings."
+      },
+      {
+        "q": "Should we take early payment discounts?",
+        "a": "Only when the company has idle cash and the annualised discount exceeds the cost of capital. If you must borrow to pay early, the discount rarely covers the interest."
+      },
+      {
+        "q": "How do we compare quotes with different payment terms?",
+        "a": "Bring them to the same basis by adding the cost of funding for the days the company must finance, then weigh delivery time, warranty, transport and delivery reliability."
+      },
+      {
+        "q": "Is paying suppliers late a way to improve cash flow?",
+        "a": "No. Paying later than agreed damages your reputation and leads to higher prices or prepayment demands. Improve cash flow by negotiating terms up front."
+      }
+    ]
+  }
+}

@@ -1,0 +1,454 @@
+{
+  "key": "approval-delegation",
+  "published": "2026-12-18",
+  "cover": "approvalInbox",
+  "modules": [
+    "approvals"
+  ],
+  "related": [
+    "approval-workflow-design",
+    "approval-sla-escalation",
+    "internal-control-construction",
+    "audit-trail-data-governance"
+  ],
+  "vi": {
+    "slug": "uy-quyen-phe-duyet-khi-vang-mat",
+    "title": "Ủy quyền phê duyệt khi vắng mặt: phạm vi, thời hạn và nhật ký",
+    "description": "Ủy quyền phê duyệt đúng cách khi lãnh đạo vắng mặt: chọn người nhận, phạm vi theo loại chứng từ, thời hạn, giới hạn không tự duyệt và rà soát nhật ký ủy quyền.",
+    "category": "Quản trị doanh nghiệp xây dựng",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 7,
+    "body": [
+      {
+        "type": "p",
+        "text": "Giám đốc dự án đi công tác nước ngoài một tuần, kế toán trưởng nghỉ phép, chỉ huy trưởng nằm viện. Trong khi đó đơn hàng vẫn cần duyệt, hồ sơ thanh toán thầu phụ vẫn đến hạn. Cách xử lý phổ biến ở nhiều doanh nghiệp là “nhắn tin cho anh ấy duyệt hộ”, hoặc tệ hơn, đưa mật khẩu cho trợ lý bấm thay. Cả hai cách đều làm hỏng nguyên tắc kiểm soát: không ai chứng minh được ai thực sự đã ra quyết định."
+      },
+      {
+        "type": "p",
+        "text": "Ủy quyền phê duyệt đúng cách giải quyết vấn đề này: công việc vẫn chạy, người được ủy quyền chịu trách nhiệm với quyết định của mình, và mọi thứ được ghi lại. Bài viết trình bày cách thiết lập phạm vi, thời hạn, những giới hạn không được vượt qua và cách đọc nhật ký ủy quyền."
+      },
+      {
+        "type": "h2",
+        "text": "Ủy quyền phê duyệt khác gì “duyệt hộ”?"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "delegation-compare",
+          "kind": "compare",
+          "title": "Duyệt hộ không chính thức và ủy quyền trên hệ thống",
+          "caption": "Ủy quyền trên hệ thống giữ được trách nhiệm cá nhân và dấu vết; duyệt hộ bằng tin nhắn hay mật khẩu chung xóa mất cả hai.",
+          "alt": "So sánh duyệt hộ không chính thức qua tin nhắn hoặc dùng chung mật khẩu với ủy quyền phê duyệt trên hệ thống có người nhận, phạm vi, thời hạn, nhật ký và giới hạn không tự duyệt chứng từ của mình.",
+          "left": {
+            "title": "Duyệt hộ không chính thức",
+            "items": [
+              "Nhắn tin, gọi điện rồi người khác bấm thay",
+              "Dùng chung mật khẩu, không biết ai thực sự duyệt",
+              "Không có thời hạn, dễ kéo dài mãi",
+              "Không chứng minh được khi có tranh chấp"
+            ]
+          },
+          "right": {
+            "title": "Ủy quyền trên hệ thống",
+            "items": [
+              "Người nhận dùng tài khoản của chính mình",
+              "Phạm vi theo loại chứng từ, thời hạn rõ ràng",
+              "Ghi nhật ký ai ủy quyền cho ai, khi nào",
+              "Không tự duyệt chứng từ do chính mình trình"
+            ]
+          }
+        }
+      },
+      {
+        "type": "p",
+        "text": "Điểm cốt lõi là người được ủy quyền đăng nhập bằng tài khoản của chính họ. Lịch sử chứng từ ghi rõ: bước này được duyệt bởi người B, theo ủy quyền của người A. Khi có kiểm toán hay tranh chấp, doanh nghiệp chứng minh được cả quyết định lẫn căn cứ ủy quyền."
+      },
+      {
+        "type": "h2",
+        "text": "Thiết lập ủy quyền: cần xác định những gì?"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Người ủy quyền: thường là chính người sắp vắng mặt; trong trường hợp khẩn cấp (ốm đột ngột), người có quyền quản trị ủy quyền có thể lập thay.",
+          "Người nhận ủy quyền: nên là người có thẩm quyền tương đương hoặc cấp phó trực tiếp, hiểu nghiệp vụ của chứng từ.",
+          "Phạm vi: tất cả loại chứng từ hay chỉ một số loại. Ví dụ ủy quyền đề nghị mua hàng cho phó giám đốc dự án, nhưng giữ lại hợp đồng thầu phụ.",
+          "Thời hạn: ngày bắt đầu và ngày kết thúc cụ thể, không để mở.",
+          "Ghi chú lý do: đi công tác, nghỉ phép, nghỉ ốm – giúp người đọc nhật ký hiểu bối cảnh."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Ủy quyền theo loại chứng từ hay tất cả?"
+      },
+      {
+        "type": "p",
+        "text": "Ủy quyền toàn bộ tiện nhưng rủi ro: người nhận bỗng có quyền duyệt cả những chứng từ họ không quen. Ủy quyền theo loại chứng từ cho phép chia việc hợp lý hơn – đề nghị mua hàng cho chỉ huy phó, đề nghị thanh toán cho kế toán tổng hợp được giao. Với chứng từ giá trị rất lớn hoặc nhạy cảm, doanh nghiệp có thể quy định bước đó không cho phép ủy quyền: nếu người duyệt vắng mặt, chứng từ chờ hoặc được xử lý theo quy trình riêng."
+      },
+      {
+        "type": "h2",
+        "text": "Việc mới và việc đang chờ: điểm hay bị hiểu nhầm"
+      },
+      {
+        "type": "p",
+        "text": "Ủy quyền thường áp dụng cho các bước duyệt được giao mới trong thời gian hiệu lực. Những việc đã nằm sẵn trong hộp duyệt của người ủy quyền trước đó không tự động chuyển đi. Đây là thiết kế có chủ ý: người ủy quyền có thể muốn tự xử lý vài việc quan trọng trước khi đi, và việc đang chờ có thể đã được trao đổi riêng."
+      },
+      {
+        "type": "p",
+        "text": "Vì vậy, trước khi vắng mặt, người duyệt nên rà soát hộp duyệt: xử lý những gì có thể, rồi ủy quyền từng việc còn lại cho người phù hợp. Đây là thói quen đơn giản nhưng tránh được tình huống ủy quyền đã lập mà chứng từ quan trọng vẫn nằm im."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "delegation-flow",
+          "kind": "flow",
+          "title": "Vòng đời một ủy quyền phê duyệt",
+          "caption": "Ủy quyền chỉ áp dụng cho bước duyệt mới; việc đang chờ cần ủy quyền từng việc. Mọi thao tác đều có nhật ký.",
+          "alt": "Vòng đời ủy quyền phê duyệt: rà soát hộp duyệt trước khi vắng mặt, lập ủy quyền với người nhận, loại chứng từ và thời hạn, bước duyệt mới chuyển cho người nhận, ủy quyền từng việc đang chờ, hết hạn hoặc hủy ủy quyền.",
+          "highlight": 2,
+          "steps": [
+            {
+              "label": "Rà soát hộp duyệt",
+              "detail": "Xử lý việc có thể làm trước khi đi"
+            },
+            {
+              "label": "Lập ủy quyền",
+              "detail": "Người nhận, loại chứng từ, từ ngày – đến ngày"
+            },
+            {
+              "label": "Việc mới chuyển đi",
+              "detail": "Bước duyệt mới giao cho người nhận"
+            },
+            {
+              "label": "Ủy quyền từng việc",
+              "detail": "Việc đang chờ chuyển thủ công"
+            },
+            {
+              "label": "Hết hạn hoặc hủy",
+              "detail": "Quyền duyệt trở về người ủy quyền"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Checklist trước một chuyến công tác hay kỳ nghỉ"
+      },
+      {
+        "type": "p",
+        "text": "Phần lớn sự cố về ủy quyền không đến từ hệ thống mà từ việc chuẩn bị vội vàng vào buổi chiều trước ngày đi. Một checklist ngắn giúp người duyệt bàn giao gọn gàng:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Xem lại hộp duyệt, xử lý các chứng từ đã đủ thông tin; trả lại kèm lý do những chứng từ còn thiếu.",
+          "Chọn người nhận cho từng nhóm chứng từ, trao đổi trực tiếp để họ biết và đồng ý trước khi lập ủy quyền.",
+          "Lập ủy quyền trên hệ thống với thời hạn khớp lịch vắng mặt, cộng thêm một ngày dự phòng nếu cần.",
+          "Ủy quyền từng việc còn đang chờ cho đúng người, kèm ghi chú những điểm cần lưu ý.",
+          "Thông báo cho người trình thường xuyên và ban chỉ huy biết ai đang duyệt thay trong thời gian này.",
+          "Khi quay lại, xem lịch sử các chứng từ đã được duyệt theo ủy quyền để nắm tình hình."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Những giới hạn không được vượt qua"
+      },
+      {
+        "type": "p",
+        "text": "Ủy quyền là công cụ giữ cho công việc chạy, không phải lỗ hổng để lách kiểm soát. Một số giới hạn nên được hệ thống bảo đảm, không phụ thuộc vào ý thức từng người:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Người nhận ủy quyền không bao giờ được duyệt chứng từ do chính họ trình. Nếu người nhận chính là người trình, bước duyệt phải ở lại với người ủy quyền hoặc người khác.",
+          "Ủy quyền có thời hạn tối đa; ủy quyền dài hạn thực chất là thay đổi phân công, cần sửa quy trình hoặc vai trò thay vì ủy quyền.",
+          "Không ủy quyền tiếp: người nhận không được chuyển tiếp quyền cho người thứ ba.",
+          "Ủy quyền có thể hủy bất cứ lúc nào, và việc hủy cũng được ghi nhật ký."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "Ủy quyền chuyển việc, không chuyển trách nhiệm giải trình: ai bấm duyệt thì người đó phải giải thích được vì sao duyệt."
+      },
+      {
+        "type": "h2",
+        "text": "Đọc nhật ký ủy quyền: kiểm soát nội bộ cần xem gì?"
+      },
+      {
+        "type": "p",
+        "text": "Định kỳ, bộ phận kiểm soát nội bộ hoặc kế toán trưởng nên rà soát danh sách ủy quyền toàn công ty, đặc biệt:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Ủy quyền đang hiệu lực kéo dài bất thường, hoặc lặp lại liên tục giữa cùng hai người.",
+          "Ủy quyền cho người cấp thấp hơn nhiều so với người ủy quyền.",
+          "Chứng từ giá trị lớn được duyệt bởi người nhận ủy quyền ngay trước khi ủy quyền hết hạn.",
+          "Ủy quyền được lập bởi người quản trị thay cho người khác – cần có căn cứ."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Không điểm nào trong số này tự nó là bằng chứng sai phạm; chúng là gợi ý để trao đổi với người liên quan và, nếu cần, siết lại chính sách ủy quyền của doanh nghiệp."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ ủy quyền phê duyệt như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trong ConBase Construction ERP, người duyệt tự lập ủy quyền cho đồng nghiệp với loại chứng từ cụ thể hoặc tất cả loại chứng từ, kèm ngày bắt đầu và ngày kết thúc, tối đa một năm. Người có quyền quản lý ủy quyền có thể lập ủy quyền thay cho người khác. Trong thời gian hiệu lực, các bước duyệt mới của người ủy quyền được giao cho người nhận, lịch sử ghi rõ việc được ủy quyền từ ai. Việc đang chờ không tự chuyển; người duyệt dùng thao tác ủy quyền trên từng việc. Nếu người nhận chính là người trình chứng từ, việc vẫn giao cho người ủy quyền – người nhận không bao giờ duyệt chứng từ do chính họ trình."
+      },
+      {
+        "type": "p",
+        "text": "Mỗi bước trong quy trình có thể bật hoặc tắt việc cho phép ủy quyền. Danh sách ủy quyền hiển thị trạng thái đang hiệu lực, sắp hiệu lực, hết hạn hoặc đã hủy, xem được của riêng mình hoặc toàn công ty với người có quyền; mọi ủy quyền được ghi nhật ký. Nhắc hạn SLA và leo thang giúp phát hiện trường hợp người duyệt vắng mặt mà chưa ủy quyền."
+      },
+      {
+        "type": "p",
+        "text": "Một chính sách ủy quyền rõ ràng – ai được ủy quyền cho ai, loại chứng từ nào, tối đa bao lâu – kết hợp với hệ thống ghi nhận đầy đủ sẽ giúp doanh nghiệp xây dựng không bị tắc khi lãnh đạo vắng mặt, mà cũng không phải đánh đổi tính minh bạch."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Ủy quyền phê duyệt có hợp lệ như người ủy quyền tự duyệt không?",
+        "a": "Về mặt hệ thống, quyết định của người nhận ủy quyền có hiệu lực trong phạm vi và thời hạn đã lập. Về mặt pháp lý và quy chế nội bộ, doanh nghiệp cần có văn bản quy định thẩm quyền ủy quyền phù hợp; nên tham khảo bộ phận pháp chế."
+      },
+      {
+        "q": "Việc đang chờ trong hộp duyệt có tự chuyển cho người nhận ủy quyền không?",
+        "a": "Thường là không; ủy quyền áp dụng cho bước duyệt mới. Việc đang chờ cần được ủy quyền từng việc hoặc người duyệt tự xử lý trước khi vắng mặt."
+      },
+      {
+        "q": "Người nhận ủy quyền có duyệt được chứng từ do chính họ trình không?",
+        "a": "Không. Đây là giới hạn bắt buộc của nguyên tắc bốn mắt; bước duyệt đó phải ở lại với người ủy quyền hoặc người có thẩm quyền khác."
+      },
+      {
+        "q": "Nên ủy quyền tối đa bao lâu?",
+        "a": "Nên đủ cho thời gian vắng mặt cụ thể. Nếu cần ủy quyền kéo dài nhiều tháng, đó là dấu hiệu nên thay đổi phân công trong quy trình hoặc vai trò thay vì dùng ủy quyền."
+      },
+      {
+        "q": "ConBase có giới hạn thời hạn ủy quyền không?",
+        "a": "Có. Mỗi ủy quyền trong ConBase có ngày bắt đầu, ngày kết thúc và tối đa một năm; ủy quyền có thể hủy bất cứ lúc nào và được ghi nhật ký."
+      }
+    ]
+  },
+  "en": {
+    "slug": "approval-delegation-during-absence",
+    "title": "Approval delegation during absence: scope, duration and audit log",
+    "description": "Delegating approvals properly when managers are away: choosing the delegate, scope by document type, duration, the no-self-approval rule and reviewing the delegation log.",
+    "category": "Construction business management",
+    "author": "ConBase team",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "The project director is abroad for a week, the chief accountant is on leave, the site manager is in hospital. Meanwhile orders still need approval and subcontractor claims still fall due. A common workaround is “text him to approve on his behalf” or, worse, giving an assistant the password to click instead. Both break control: nobody can prove who actually made the decision."
+      },
+      {
+        "type": "p",
+        "text": "Proper approval delegation solves this: work keeps moving, the delegate is accountable for their decisions, and everything is recorded. This article covers scope, duration, limits that must never be crossed and how to read the delegation log."
+      },
+      {
+        "type": "h2",
+        "text": "How does delegation differ from “approving on someone's behalf”?"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "delegation-compare",
+          "kind": "compare",
+          "title": "Informal proxy approval versus delegation in the system",
+          "caption": "System delegation preserves personal accountability and an audit trail; proxy approval by message or shared password erases both.",
+          "alt": "Comparison of informal proxy approval by message or shared password with system approval delegation that has a delegate, scope, duration, log and a rule against approving one's own documents.",
+          "left": {
+            "title": "Informal proxy approval",
+            "items": [
+              "Message or call, then someone else clicks",
+              "Shared password, unclear who really approved",
+              "No end date, easily left open",
+              "Cannot be proven in a dispute"
+            ]
+          },
+          "right": {
+            "title": "Delegation in the system",
+            "items": [
+              "Delegate uses their own account",
+              "Scope by document type, clear dates",
+              "Log of who delegated to whom and when",
+              "Never approve documents you submitted"
+            ]
+          }
+        }
+      },
+      {
+        "type": "p",
+        "text": "The core point is that the delegate signs in with their own account. The document history states: this step was approved by person B, on delegation from person A. In an audit or dispute, the company can show both the decision and the basis for it."
+      },
+      {
+        "type": "h2",
+        "text": "Setting up delegation: what must be defined?"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Delegator: usually the person about to be away; in an emergency (sudden illness), someone with delegation admin rights can set it up for them.",
+          "Delegate: ideally someone with equivalent authority or the direct deputy, who understands the documents.",
+          "Scope: all document types or only some. For example, delegate purchase requests to the deputy project director but keep subcontracts.",
+          "Duration: a specific start and end date, never open-ended.",
+          "Reason: business trip, leave, sickness – so log readers understand the context."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Delegate by document type or everything?"
+      },
+      {
+        "type": "p",
+        "text": "Delegating everything is convenient but risky: the delegate suddenly approves documents they are unfamiliar with. Delegating by type splits work more sensibly – purchase requests to the deputy site manager, payment requests to an assigned accountant. For very large or sensitive documents, a company can configure that step to disallow delegation: if the approver is away, the document waits or follows a separate procedure."
+      },
+      {
+        "type": "h2",
+        "text": "New tasks versus pending tasks: a common misunderstanding"
+      },
+      {
+        "type": "p",
+        "text": "Delegation usually applies to approval steps assigned during its validity. Tasks already sitting in the delegator's inbox do not move automatically. This is deliberate: the delegator may want to handle a few important items before leaving, and pending items may already have been discussed."
+      },
+      {
+        "type": "p",
+        "text": "So before going away, approvers should review their inbox: clear what they can, then delegate the remaining tasks one by one to the right person. It is a simple habit that avoids important documents sitting still despite a delegation being in place."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "delegation-flow",
+          "kind": "flow",
+          "title": "Lifecycle of an approval delegation",
+          "caption": "Delegation applies to new approval steps; pending tasks must be delegated individually. Every action is logged.",
+          "alt": "Lifecycle of approval delegation: review the inbox before leaving, create a delegation with delegate, document type and dates, new steps go to the delegate, delegate pending tasks individually, delegation expires or is cancelled.",
+          "highlight": 2,
+          "steps": [
+            {
+              "label": "Review inbox",
+              "detail": "Clear what you can before leaving"
+            },
+            {
+              "label": "Create delegation",
+              "detail": "Delegate, document type, from and to dates"
+            },
+            {
+              "label": "New tasks redirected",
+              "detail": "New steps are assigned to the delegate"
+            },
+            {
+              "label": "Delegate pending tasks",
+              "detail": "Existing tasks are moved one by one"
+            },
+            {
+              "label": "Expire or cancel",
+              "detail": "Approval returns to the delegator"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Checklist before a business trip or holiday"
+      },
+      {
+        "type": "p",
+        "text": "Most delegation problems come not from the system but from rushed preparation the afternoon before leaving. A short checklist helps approvers hand over cleanly:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Review the inbox, decide documents that are complete, and return incomplete ones with a reason.",
+          "Choose a delegate for each group of documents and talk to them first so they know and agree.",
+          "Create the delegation in the system with dates matching the absence, plus a spare day if needed.",
+          "Delegate each remaining pending task to the right person, with notes on anything to watch.",
+          "Tell regular submitters and the site team who is approving in the meantime.",
+          "On return, review the history of documents approved under delegation to catch up."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Limits that must never be crossed"
+      },
+      {
+        "type": "p",
+        "text": "Delegation keeps work moving; it must not become a loophole. Some limits should be enforced by the system rather than left to individual judgement:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "A delegate must never approve a document they submitted. If the delegate is the submitter, the step stays with the delegator or another authorised person.",
+          "Delegations have a maximum duration; long-term delegation is really a change of responsibilities and belongs in the workflow or roles.",
+          "No onward delegation: the delegate cannot pass the authority to a third person.",
+          "A delegation can be cancelled at any time, and cancellation is logged too."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "Delegation moves the work, not the accountability: whoever clicks approve must be able to explain why."
+      },
+      {
+        "type": "h2",
+        "text": "Reading the delegation log: what should internal control check?"
+      },
+      {
+        "type": "p",
+        "text": "Periodically, internal control or the chief accountant should review company-wide delegations, especially:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Active delegations that run unusually long or repeat continually between the same two people.",
+          "Delegations to someone far more junior than the delegator.",
+          "Large documents approved by a delegate just before the delegation expires.",
+          "Delegations created by an administrator on someone else's behalf – these need a documented basis."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "None of these is proof of wrongdoing on its own; they are prompts for a conversation with the people involved and, where needed, for tightening the company's delegation policy."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports approval delegation"
+      },
+      {
+        "type": "p",
+        "text": "In ConBase Construction ERP, approvers create delegations to colleagues for a specific document type or all types, with start and end dates, up to one year. Users with delegation management rights can create delegations for others. While active, the delegator's new approval steps are assigned to the delegate, and the history shows who the task was delegated from. Pending tasks do not move automatically; approvers use the delegate action on individual tasks. If the delegate is the submitter, the task stays with the delegator – a delegate never approves their own documents."
+      },
+      {
+        "type": "p",
+        "text": "Each workflow step can allow or disallow delegation. The delegation list shows active, upcoming, expired or cancelled status, for your own delegations or company-wide for authorised users, and every delegation is logged. SLA reminders and escalation help spot approvers who are away without delegating."
+      },
+      {
+        "type": "p",
+        "text": "A clear delegation policy – who may delegate to whom, for which documents, for how long – combined with a system that records everything lets contractors keep moving when leaders are away, without trading away transparency."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Is a delegated approval as valid as the delegator's own?",
+        "a": "In the system, the delegate's decision is effective within the scope and dates set. Legally and under internal rules, the company needs a written policy on delegation authority; consult your legal team."
+      },
+      {
+        "q": "Do pending tasks move to the delegate automatically?",
+        "a": "Usually not; delegation applies to new approval steps. Pending tasks must be delegated individually or handled by the approver before leaving."
+      },
+      {
+        "q": "Can a delegate approve a document they submitted?",
+        "a": "No. This is a mandatory four-eyes limit; that step must stay with the delegator or another authorised person."
+      },
+      {
+        "q": "How long should a delegation last?",
+        "a": "Long enough for the specific absence. If delegation is needed for many months, change the responsibilities in the workflow or roles instead."
+      },
+      {
+        "q": "Does ConBase limit delegation duration?",
+        "a": "Yes. Each ConBase delegation has a start and end date and a maximum of one year; it can be cancelled at any time and is logged."
+      }
+    ]
+  }
+}

@@ -1,0 +1,453 @@
+{
+  "key": "gantt-vs-kanban",
+  "published": "2026-12-18",
+  "cover": "workGantt",
+  "modules": [
+    "work",
+    "project"
+  ],
+  "related": [
+    "baseline-schedule-management",
+    "office-task-management",
+    "progress-by-verified-quantity",
+    "wbs-guide"
+  ],
+  "vi": {
+    "slug": "gantt-hay-kanban-xay-dung",
+    "title": "Gantt hay Kanban: chọn cách theo dõi công việc xây dựng phù hợp",
+    "description": "So sánh biểu đồ Gantt và bảng Kanban trong quản lý dự án xây dựng: khi nào cần phụ thuộc, đường găng, phiên bản kế hoạch; khi nào cần dòng chảy công việc và giới hạn WIP.",
+    "category": "Quản lý dự án",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "Trong các cuộc họp chọn phần mềm, câu hỏi “nên dùng Gantt hay Kanban?” xuất hiện rất thường xuyên. Phòng kế hoạch quen với biểu đồ Gantt từ thời lập tiến độ bằng phần mềm chuyên dụng; đội trẻ ở văn phòng lại thích bảng Kanban vì nhìn là biết việc đang ở đâu. Thực tế, đây không phải lựa chọn một trong hai. Mỗi công cụ trả lời một câu hỏi khác nhau, và một doanh nghiệp xây dựng thường cần cả hai cho những loại công việc khác nhau."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này giải thích Gantt và Kanban mạnh ở đâu, yếu ở đâu, loại công việc xây dựng nào hợp với từng cách, và những lưu ý để hai cách theo dõi không mâu thuẫn với tiến độ thi công chính thức của dự án."
+      },
+      {
+        "type": "h2",
+        "text": "Biểu đồ Gantt trả lời câu hỏi gì?"
+      },
+      {
+        "type": "p",
+        "text": "Biểu đồ Gantt đặt các công việc trên trục thời gian: mỗi việc là một thanh từ ngày bắt đầu đến ngày kết thúc, nối với nhau bằng các mũi tên phụ thuộc. Câu hỏi chính mà Gantt trả lời là “khi nào”: khi nào việc này bắt đầu, việc nào phải xong trước, nếu việc này trễ ba ngày thì ngày hoàn thành dự án dịch đi bao nhiêu."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Phụ thuộc: kết thúc – bắt đầu (FS) là phổ biến nhất, ví dụ đổ bê tông sàn xong mới lắp dựng ván khuôn tầng trên; ngoài ra có bắt đầu – bắt đầu (SS), kết thúc – kết thúc (FF), bắt đầu – kết thúc (SF), kèm độ trễ dương hoặc âm.",
+          "Đường găng: chuỗi công việc không có thời gian dự trữ; trễ một ngày ở đây là trễ một ngày của cả dự án.",
+          "Mốc: các điểm quan trọng như cất nóc, nghiệm thu phần thô, bàn giao.",
+          "Phiên bản kế hoạch: chụp lại kế hoạch tại một thời điểm để so sánh kế hoạch với thực tế và dự báo."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Điểm yếu của Gantt là chi phí duy trì. Một biểu đồ hàng trăm dòng chỉ có giá trị khi ngày thực tế được cập nhật đều đặn; nếu không, nó trở thành bức tranh đẹp treo tường từ ngày khởi công. Gantt cũng không cho thấy ai đang quá tải hay việc nào đang chờ ai duyệt."
+      },
+      {
+        "type": "h2",
+        "text": "Bảng Kanban trả lời câu hỏi gì?"
+      },
+      {
+        "type": "p",
+        "text": "Kanban sắp công việc theo cột trạng thái: Cần làm, Đang làm, Chờ duyệt, Hoàn thành. Câu hỏi chính mà Kanban trả lời là “đang ở đâu và đang tắc ở đâu”. Kanban không quan tâm nhiều đến trình tự thời gian, mà quan tâm đến dòng chảy: việc có đang trôi đều qua các cột không, cột nào đang ùn ứ."
+      },
+      {
+        "type": "p",
+        "text": "Điểm mạnh của Kanban là dễ dùng và dễ cập nhật: chuyển một thẻ sang cột khác mất vài giây, kể cả trên điện thoại. Giới hạn số việc đang làm (WIP) giúp nhóm không nhận quá nhiều việc cùng lúc. Điểm yếu là Kanban không thể hiện phụ thuộc và không tính được ảnh hưởng của một việc trễ đến ngày hoàn thành chung."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "gantt-vs-kanban",
+          "kind": "compare",
+          "title": "Gantt và Kanban khác nhau ở đâu",
+          "caption": "Gantt trả lời “khi nào và việc nào phải xong trước”; Kanban trả lời “việc đang ở đâu và tắc ở đâu”. Hai câu hỏi đều quan trọng nhưng cho các loại việc khác nhau.",
+          "alt": "So sánh biểu đồ Gantt và bảng Kanban trong quản lý dự án xây dựng: Gantt có trục thời gian, phụ thuộc, đường găng, phiên bản kế hoạch; Kanban có cột trạng thái, giới hạn WIP, cập nhật nhanh, thấy nút thắt duyệt.",
+          "left": {
+            "title": "Biểu đồ Gantt",
+            "items": [
+              "Trục thời gian, ngày bắt đầu và kết thúc",
+              "Phụ thuộc FS/SS/FF/SF và độ trễ",
+              "Đường găng, thời gian dự trữ",
+              "So sánh với phiên bản kế hoạch đã lưu"
+            ]
+          },
+          "right": {
+            "title": "Bảng Kanban",
+            "items": [
+              "Cột trạng thái theo quy trình",
+              "Giới hạn số việc đang làm (WIP)",
+              "Cập nhật nhanh, kể cả trên điện thoại",
+              "Thấy ngay việc chờ duyệt, việc bị tắc"
+            ]
+          }
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Loại công việc xây dựng nào hợp với Gantt, loại nào hợp với Kanban?"
+      },
+      {
+        "type": "p",
+        "text": "Cách chọn đơn giản là hỏi hai câu: công việc này có phụ thuộc chặt về trình tự không, và việc trễ của nó có làm dịch mốc quan trọng không. Nếu cả hai câu trả lời là có, dùng Gantt. Nếu công việc chủ yếu là một dòng chảy các đầu việc độc lập, cần biết ai đang làm gì, dùng Kanban."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "work-type-fit",
+          "kind": "matrix",
+          "title": "Chọn cách theo dõi theo loại công việc",
+          "caption": "Gợi ý tham khảo: công việc có trình tự chặt và ảnh hưởng mốc nên theo Gantt; công việc dạng dòng chảy, nhiều đầu việc nhỏ nên theo Kanban.",
+          "alt": "Bảng gợi ý chọn Gantt hay Kanban cho từng loại công việc xây dựng: chuẩn bị khởi công, trình duyệt bản vẽ, hồ sơ thanh toán, xử lý tồn tại sau nghiệm thu, chuẩn bị hồ sơ dự thầu.",
+          "corner": "Loại công việc",
+          "columns": [
+            "Gantt",
+            "Kanban"
+          ],
+          "rows": [
+            {
+              "label": "Chuẩn bị khởi công",
+              "cells": [
+                "Phù hợp – nhiều phụ thuộc",
+                "Bổ trợ"
+              ]
+            },
+            {
+              "label": "Trình duyệt bản vẽ thi công",
+              "cells": [
+                "Mốc trình, mốc duyệt",
+                "Phù hợp – nhiều vòng"
+              ]
+            },
+            {
+              "label": "Hồ sơ thanh toán hằng tháng",
+              "cells": [
+                "Ít cần",
+                "Phù hợp"
+              ]
+            },
+            {
+              "label": "Xử lý tồn tại sau nghiệm thu",
+              "cells": [
+                "Ít cần",
+                "Phù hợp"
+              ]
+            },
+            {
+              "label": "Chuẩn bị hồ sơ dự thầu",
+              "cells": [
+                "Phù hợp – hạn nộp cố định",
+                "Bổ trợ"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Dùng cả hai trên cùng một danh sách công việc"
+      },
+      {
+        "type": "p",
+        "text": "Cách làm hiệu quả nhất là không tách thành hai hệ thống. Cùng một danh sách công việc có thể được nhìn dưới dạng Gantt bởi giám đốc dự án khi cần xem trình tự và mốc, và dưới dạng Kanban bởi nhóm thực hiện khi cập nhật trạng thái hằng ngày. Nếu Gantt nằm trong một phần mềm và Kanban nằm trong một công cụ khác, hai bức tranh sẽ lệch nhau chỉ sau vài tuần."
+      },
+      {
+        "type": "p",
+        "text": "Khi chọn công cụ, hãy kiểm tra rằng việc cập nhật trạng thái trên Kanban và ngày thực tế trên Gantt là cùng một dữ liệu, để người quản lý không phải đối chiếu hai nơi. Một danh sách chung cũng có nghĩa là một lịch sử thay đổi duy nhất: ai đổi gì, khi nào."
+      },
+      {
+        "type": "h2",
+        "text": "Tiến độ công việc khác gì tiến độ thi công?"
+      },
+      {
+        "type": "p",
+        "text": "Đây là điểm dễ nhầm. Tiến độ thi công chính thức của dự án thường được đo bằng khối lượng đã thực hiện theo hạng mục WBS, có xác nhận của người có thẩm quyền, và là cơ sở cho nghiệm thu, thanh toán, báo cáo với chủ đầu tư. Còn công việc trên Gantt hay Kanban là các đầu việc quản lý: chuẩn bị hồ sơ, trình duyệt, đặt hàng, xử lý tồn tại. Phần trăm hoàn thành của một công việc quản lý không nên được tự động coi là phần trăm khối lượng thi công."
+      },
+      {
+        "type": "quote",
+        "text": "Một công việc “hoàn thành 80%” trên bảng không có nghĩa 80% bê tông đã được đổ."
+      },
+      {
+        "type": "p",
+        "text": "Giữ hai thước đo tách biệt giúp báo cáo trung thực: tiến độ thi công dựa trên khối lượng đã xác nhận, còn tiến độ công việc cho biết bộ máy quản lý có đang theo kịp công trường hay không."
+      },
+      {
+        "type": "h2",
+        "text": "Những lỗi thường gặp khi lập Gantt cho công việc xây dựng"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Quá chi tiết: hàng nghìn dòng khiến không ai cập nhật nổi. Nên dừng ở mức mà người phụ trách thực sự theo dõi hằng tuần.",
+          "Không lưu phiên bản kế hoạch trước khi sửa: mất khả năng so sánh kế hoạch ban đầu với thực tế.",
+          "Kéo thanh trên biểu đồ mà không xem các việc phụ thuộc bị dời theo, dẫn đến thay đổi ngoài ý muốn.",
+          "Không phân biệt ngày làm việc và ngày lịch khi đặt thời lượng, nhất là quanh dịp Tết.",
+          "Dùng Gantt như báo cáo tiến độ thi công thay vì dựa trên khối lượng đã xác nhận."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ Gantt và Kanban như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trong phân hệ Quản lý công việc của ConBase Construction ERP, cùng một danh sách công việc của dự án được xem dưới dạng danh sách, Kanban và Gantt. Kanban theo dự án có cột trạng thái do doanh nghiệp cấu hình, giới hạn WIP mỗi cột và chuyển trạng thái bằng ô chọn thay cho kéo thả. Gantt hỗ trợ phụ thuộc FS, SS, FF, SF kèm độ trễ, kiểm tra vòng lặp, đường găng và thời gian dự trữ, mốc tiến độ, dự báo ngày kết thúc theo thực tế, và lưu phiên bản kế hoạch để so sánh. Khi kéo hoặc sửa ngày, hệ thống hiển thị bản xem trước các việc bị dời theo phụ thuộc và chỉ lưu khi người dùng xác nhận."
+      },
+      {
+        "type": "p",
+        "text": "Một số giới hạn hiện tại: Gantt tính theo ngày lịch, chưa có lịch làm việc và ngày nghỉ lễ; tối đa 2.000 công việc mỗi dự án; chưa nhập tệp từ MS Project hay Primavera. Phần trăm hoàn thành của công việc không đồng bộ vào khối lượng thi công; tiến độ thi công của dự án được tổng hợp từ khối lượng đã xác nhận theo WBS."
+      },
+      {
+        "type": "p",
+        "text": "Không cần chọn phe giữa Gantt và Kanban: hãy để mỗi công cụ trả lời đúng câu hỏi của nó, trên cùng một dữ liệu. Nếu muốn xem hai cách nhìn này trên một dự án mẫu, bạn có thể đăng ký buổi trình diễn với đội ngũ ConBase."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Nên dùng Gantt hay Kanban cho dự án xây dựng?",
+        "a": "Thường cần cả hai. Gantt phù hợp với công việc có trình tự và phụ thuộc chặt, ảnh hưởng mốc dự án; Kanban phù hợp với dòng công việc nhiều đầu việc nhỏ như hồ sơ thanh toán, xử lý tồn tại."
+      },
+      {
+        "q": "Đường găng là gì?",
+        "a": "Là chuỗi công việc không có thời gian dự trữ. Bất kỳ công việc nào trên đường găng bị trễ sẽ làm trễ ngày hoàn thành chung, nên cần được theo dõi sát nhất."
+      },
+      {
+        "q": "Phiên bản kế hoạch (baseline) dùng để làm gì?",
+        "a": "Để chụp lại kế hoạch tại một thời điểm, sau đó so sánh với thực tế và dự báo. Nên lưu phiên bản trước mỗi lần điều chỉnh kế hoạch lớn để không mất mốc so sánh."
+      },
+      {
+        "q": "Phần trăm hoàn thành công việc có phải tiến độ thi công không?",
+        "a": "Không. Tiến độ thi công nên dựa trên khối lượng đã thực hiện và được xác nhận theo hạng mục WBS. Phần trăm của một công việc quản lý chỉ phản ánh tiến độ của đầu việc đó."
+      },
+      {
+        "q": "ConBase có nhập tiến độ từ MS Project được không?",
+        "a": "Hiện chưa. Gantt của ConBase lập trực tiếp trên hệ thống, tính theo ngày lịch, chưa có lịch làm việc và ngày nghỉ lễ, tối đa 2.000 công việc mỗi dự án."
+      }
+    ]
+  },
+  "en": {
+    "slug": "gantt-vs-kanban-construction",
+    "title": "Gantt or Kanban: choosing how to track construction work",
+    "description": "Gantt charts versus Kanban boards in construction project management: when you need dependencies, critical path and baselines, and when you need flow and WIP limits.",
+    "category": "Project management",
+    "author": "ConBase team",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "In software selection meetings, “Gantt or Kanban?” comes up all the time. Planners are used to Gantt charts from dedicated scheduling tools; younger office teams prefer Kanban boards because they show at a glance where work stands. In reality it is not an either-or choice. Each tool answers a different question, and a construction company usually needs both for different kinds of work."
+      },
+      {
+        "type": "p",
+        "text": "This article explains where Gantt and Kanban are strong and weak, which construction work suits each, and how to keep both views from contradicting the project’s official construction progress."
+      },
+      {
+        "type": "h2",
+        "text": "What question does a Gantt chart answer?"
+      },
+      {
+        "type": "p",
+        "text": "A Gantt chart places tasks on a time axis: each task is a bar from start to finish, linked by dependency arrows. Its main question is “when”: when does this start, what must finish first, and if this slips three days how far does the completion date move."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Dependencies: finish-to-start (FS) is the most common, for example the slab pour finishes before formwork for the next floor; there are also start-to-start (SS), finish-to-finish (FF) and start-to-finish (SF), with positive or negative lag.",
+          "Critical path: the chain of tasks with no float; one day late here is one day late for the whole project.",
+          "Milestones: key points such as topping out, structural acceptance and handover.",
+          "Baselines: a snapshot of the plan to compare plan against actual and forecast."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Gantt’s weakness is upkeep. A chart with hundreds of rows is only valuable if actual dates are updated regularly; otherwise it becomes a nice picture on the wall from day one. Gantt also does not show who is overloaded or which task is waiting for approval."
+      },
+      {
+        "type": "h2",
+        "text": "What question does a Kanban board answer?"
+      },
+      {
+        "type": "p",
+        "text": "Kanban arranges tasks in status columns: To do, In progress, Awaiting approval, Done. Its main question is “where is it and where is it stuck”. Kanban cares less about time sequence and more about flow: is work moving steadily through the columns, and which column is piling up."
+      },
+      {
+        "type": "p",
+        "text": "Kanban’s strength is ease of use: moving a card takes seconds, even on a phone. A work-in-progress (WIP) limit stops a team from taking on too much at once. Its weakness is that it shows no dependencies and cannot work out how a late task affects the overall finish date."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "gantt-vs-kanban",
+          "kind": "compare",
+          "title": "How Gantt and Kanban differ",
+          "caption": "Gantt answers “when, and what must finish first”; Kanban answers “where is the work and where is it stuck”. Both matter, for different kinds of work.",
+          "alt": "Comparison of Gantt charts and Kanban boards in construction project management: Gantt has a time axis, dependencies, critical path and baselines; Kanban has status columns, WIP limits, quick updates and visible approval bottlenecks.",
+          "left": {
+            "title": "Gantt chart",
+            "items": [
+              "Time axis with start and finish dates",
+              "FS/SS/FF/SF dependencies with lag",
+              "Critical path and float",
+              "Comparison with a saved baseline"
+            ]
+          },
+          "right": {
+            "title": "Kanban board",
+            "items": [
+              "Status columns following the workflow",
+              "Work-in-progress (WIP) limits",
+              "Quick updates, including on phones",
+              "Approval waits and blockers visible at once"
+            ]
+          }
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Which construction work suits Gantt and which suits Kanban?"
+      },
+      {
+        "type": "p",
+        "text": "A simple test is two questions: does this work have strict sequencing, and does a delay move an important milestone? If both answers are yes, use Gantt. If the work is mainly a flow of independent items where you need to know who is doing what, use Kanban."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "work-type-fit",
+          "kind": "matrix",
+          "title": "Choosing a view by type of work",
+          "caption": "A guideline: work with strict sequencing and milestone impact belongs on Gantt; flow-type work with many small items belongs on Kanban.",
+          "alt": "Guide to choosing Gantt or Kanban for construction work types: mobilisation, shop drawing approval, monthly payment claims, post-inspection snagging and tender preparation.",
+          "corner": "Type of work",
+          "columns": [
+            "Gantt",
+            "Kanban"
+          ],
+          "rows": [
+            {
+              "label": "Mobilisation",
+              "cells": [
+                "Good fit – many links",
+                "Supporting"
+              ]
+            },
+            {
+              "label": "Shop drawing approval",
+              "cells": [
+                "Submit and approve dates",
+                "Good fit – many rounds"
+              ]
+            },
+            {
+              "label": "Monthly payment claims",
+              "cells": [
+                "Rarely needed",
+                "Good fit"
+              ]
+            },
+            {
+              "label": "Snagging after inspection",
+              "cells": [
+                "Rarely needed",
+                "Good fit"
+              ]
+            },
+            {
+              "label": "Tender preparation",
+              "cells": [
+                "Good fit – fixed deadline",
+                "Supporting"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Use both on the same task list"
+      },
+      {
+        "type": "p",
+        "text": "The most effective approach is not to split into two systems. The same task list can be viewed as a Gantt chart by the project director checking sequence and milestones, and as a Kanban board by the team updating status daily. If Gantt lives in one tool and Kanban in another, the two pictures drift apart within weeks."
+      },
+      {
+        "type": "p",
+        "text": "When choosing a tool, check that status updates on the Kanban and actual dates on the Gantt are the same data, so managers never reconcile two places. A single list also means a single change history: who changed what, and when."
+      },
+      {
+        "type": "h2",
+        "text": "How is task progress different from construction progress?"
+      },
+      {
+        "type": "p",
+        "text": "This is easy to confuse. Official construction progress is usually measured by quantities completed per WBS item, confirmed by an authorised person, and it underpins acceptance, payment and client reporting. Tasks on a Gantt or Kanban are management work: preparing documents, submitting for approval, ordering, resolving snags. The percent complete of a management task should not automatically count as construction quantity."
+      },
+      {
+        "type": "quote",
+        "text": "A task “80% done” on a board does not mean 80% of the concrete has been poured."
+      },
+      {
+        "type": "p",
+        "text": "Keeping the two measures separate keeps reporting honest: construction progress rests on confirmed quantities, while task progress shows whether the management machine is keeping up with the site."
+      },
+      {
+        "type": "h2",
+        "text": "Common mistakes when building a Gantt for construction work"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Too much detail: thousands of rows nobody can keep updated. Stop at the level the owner actually tracks weekly.",
+          "Not saving a baseline before changes, losing the ability to compare the original plan with reality.",
+          "Dragging bars without seeing which dependent tasks move with them, causing unintended changes.",
+          "Ignoring working days versus calendar days when setting durations, especially around Lunar New Year.",
+          "Using the Gantt as the construction progress report instead of confirmed quantities."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports Gantt and Kanban"
+      },
+      {
+        "type": "p",
+        "text": "In the Work Management module of ConBase Construction ERP, the same project task list can be viewed as a list, a Kanban board and a Gantt chart. The project Kanban has company-configured status columns, per-column WIP limits and a status picker instead of drag and drop. The Gantt supports FS, SS, FF and SF dependencies with lag, cycle checks, critical path and float, milestones, forecast finish dates based on actuals, and saved plan versions for comparison. When dragging or editing dates, the system previews which tasks move through dependencies and saves only after the user confirms."
+      },
+      {
+        "type": "p",
+        "text": "Current limits: the Gantt uses calendar days with no working calendar or public holidays yet; up to 2,000 tasks per project; no import from MS Project or Primavera. Task percent complete is not synchronised into construction quantities; project construction progress is rolled up from confirmed quantities by WBS."
+      },
+      {
+        "type": "p",
+        "text": "There is no need to pick a side: let each tool answer its own question on the same data. To see both views on a sample project, you can book a demo with the ConBase team."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Should a construction project use Gantt or Kanban?",
+        "a": "Usually both. Gantt suits work with strict sequence and dependencies affecting milestones; Kanban suits flows of many small items such as payment claims and snagging."
+      },
+      {
+        "q": "What is the critical path?",
+        "a": "The chain of tasks with no float. Any delay on the critical path delays the overall completion date, so it needs the closest watch."
+      },
+      {
+        "q": "What is a baseline for?",
+        "a": "To snapshot the plan at a point in time and compare it with actuals and forecasts. Save a baseline before each major re-plan so you keep a reference."
+      },
+      {
+        "q": "Is task percent complete the same as construction progress?",
+        "a": "No. Construction progress should rest on quantities completed and confirmed per WBS item. A management task’s percentage reflects only that task."
+      },
+      {
+        "q": "Can ConBase import schedules from MS Project?",
+        "a": "Not currently. ConBase Gantt schedules are built in the system, use calendar days with no working calendar or holidays yet, and support up to 2,000 tasks per project."
+      }
+    ]
+  }
+}

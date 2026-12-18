@@ -1,0 +1,497 @@
+{
+  "key": "shop-drawing-approval",
+  "published": "2026-12-18",
+  "cover": "drawingApproval",
+  "modules": [
+    "documents",
+    "portals"
+  ],
+  "related": [
+    "drawing-revision-control",
+    "client-portal-approvals",
+    "client-portal-transparency",
+    "quality-inspection-acceptance"
+  ],
+  "vi": {
+    "slug": "trinh-duyet-ban-ve-thi-cong-vat-lieu-mau",
+    "title": "Trình duyệt bản vẽ thi công và vật liệu mẫu với chủ đầu tư",
+    "description": "Trình duyệt bản vẽ thi công và vật liệu mẫu thường kéo dài nhiều vòng. Cách chuẩn bị hồ sơ trình, theo dõi từng vòng góp ý, lý do và lưu vết quyết định của chủ đầu tư.",
+    "category": "Quản lý dự án",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "Trình duyệt bản vẽ thi công (shop drawing) và vật liệu mẫu là bước bắt buộc trước khi thi công nhiều hạng mục: kết cấu thép, nhôm kính, hoàn thiện, cơ điện. Nhà thầu lập hồ sơ, gửi chủ đầu tư và tư vấn giám sát, nhận góp ý, sửa, trình lại – có khi ba, bốn vòng. Mỗi tuần chờ duyệt là một tuần đặt hàng, gia công bị lùi, và nếu không theo dõi chặt, rất dễ xảy ra chuyện thi công theo bản chưa được chấp thuận."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này đưa ra cách tổ chức quy trình trình duyệt nhiều vòng: chuẩn bị hồ sơ trình sao cho ít bị trả lại, theo dõi từng vòng với lý do rõ ràng, và lưu vết quyết định của chủ đầu tư để làm căn cứ khi nghiệm thu, thanh toán hay xử lý phát sinh."
+      },
+      {
+        "type": "h2",
+        "text": "Những gì cần trình duyệt trước khi thi công?"
+      },
+      {
+        "type": "p",
+        "text": "Danh mục cụ thể phụ thuộc hợp đồng và chỉ dẫn kỹ thuật của dự án, nhưng thường gồm các nhóm sau:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "submittal-types",
+          "kind": "matrix",
+          "title": "Các nhóm hồ sơ trình duyệt thường gặp",
+          "caption": "Mỗi nhóm hồ sơ cần tài liệu đi kèm khác nhau; danh mục cụ thể theo hợp đồng và chỉ dẫn kỹ thuật của từng dự án.",
+          "alt": "Bảng các nhóm hồ sơ trình duyệt với chủ đầu tư: bản vẽ thi công, vật liệu và thiết bị, mẫu hoàn thiện, biện pháp thi công, kèm tài liệu cần có và thời điểm trình.",
+          "corner": "Nhóm hồ sơ",
+          "columns": [
+            "Tài liệu kèm theo",
+            "Thời điểm trình"
+          ],
+          "rows": [
+            {
+              "label": "Bản vẽ thi công",
+              "cells": [
+                "Bản vẽ chi tiết, thuyết minh",
+                "Trước gia công, đặt hàng"
+              ]
+            },
+            {
+              "label": "Vật liệu, thiết bị",
+              "cells": [
+                "Catalogue, chứng chỉ, xuất xứ",
+                "Trước khi ký hợp đồng mua"
+              ]
+            },
+            {
+              "label": "Mẫu hoàn thiện",
+              "cells": [
+                "Mẫu thật, ảnh, thông số",
+                "Trước khi đặt số lượng lớn"
+              ]
+            },
+            {
+              "label": "Biện pháp thi công",
+              "cells": [
+                "Thuyết minh, bản vẽ biện pháp",
+                "Trước khi triển khai hạng mục"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Nên lập danh mục hồ sơ trình duyệt ngay khi khởi động dự án, gắn với tiến độ: hạng mục nào, cần trình gì, hạn trình muộn nhất để không ảnh hưởng thời gian gia công, đặt hàng. Danh mục này chính là công cụ để ban chỉ huy chủ động, thay vì “đến lúc cần mới trình”."
+      },
+      {
+        "type": "h2",
+        "text": "Chuẩn bị hồ sơ trình để ít bị trả lại"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Đối chiếu với bản vẽ thiết kế và chỉ dẫn kỹ thuật đúng phiên bản hiện hành trước khi trình.",
+          "Ghi rõ điểm khác biệt so với thiết kế (nếu có) và lý do đề xuất, thay vì để người duyệt tự phát hiện.",
+          "Đủ tài liệu chứng minh: catalogue, chứng chỉ chất lượng, kết quả thí nghiệm, xuất xứ.",
+          "Mỗi hồ sơ trình một chủ đề rõ ràng; tránh gộp nhiều nội dung khiến một điểm bị trả lại kéo cả bộ.",
+          "Kiểm tra nội bộ bởi kỹ thuật và QA/QC của nhà thầu trước khi gửi ra ngoài."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "Mỗi vòng bị trả lại vì thiếu tài liệu là một vòng mất đi mà không ai được gì."
+      },
+      {
+        "type": "h2",
+        "text": "Quản lý trình duyệt nhiều vòng như thế nào?"
+      },
+      {
+        "type": "p",
+        "text": "Trình duyệt hiếm khi xong trong một vòng. Điều quan trọng là mỗi vòng phải rõ: trình phiên bản nào, ai quyết định, quyết định gì, lý do gì, và vòng sau sửa những gì. Một quy trình gợi ý:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "submittal-rounds",
+          "kind": "flow",
+          "title": "Vòng trình duyệt hồ sơ với chủ đầu tư",
+          "caption": "Yêu cầu bổ sung hoặc từ chối luôn kèm ý kiến; nhà thầu sửa, cập nhật phiên bản và trình lại ở vòng tiếp theo.",
+          "alt": "Quy trình trình duyệt bản vẽ thi công và vật liệu mẫu: chuẩn bị và kiểm tra nội bộ, công bố đúng phiên bản, gửi yêu cầu phê duyệt, chủ đầu tư quyết định có ý kiến, sửa và trình lại vòng sau, phát hành cho thi công khi được duyệt.",
+          "highlight": 3,
+          "steps": [
+            {
+              "label": "Chuẩn bị, kiểm tra nội bộ",
+              "detail": "Kỹ thuật, QA/QC nhà thầu rà soát"
+            },
+            {
+              "label": "Công bố đúng phiên bản",
+              "detail": "Chủ đầu tư thấy bản đang trình"
+            },
+            {
+              "label": "Gửi yêu cầu phê duyệt",
+              "detail": "Loại hồ sơ, hạn mong muốn, ghi chú"
+            },
+            {
+              "label": "Chủ đầu tư quyết định",
+              "detail": "Duyệt, yêu cầu bổ sung hoặc từ chối"
+            },
+            {
+              "label": "Sửa và trình lại",
+              "detail": "Phiên bản mới, vòng tiếp theo"
+            },
+            {
+              "label": "Phát hành thi công",
+              "detail": "Chỉ bản đã được duyệt"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Ba kiểu quyết định và cách xử lý"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Phê duyệt: hồ sơ được chấp thuận; bản được duyệt trở thành căn cứ để gia công, đặt hàng, thi công.",
+          "Yêu cầu bổ sung: chưa đủ để quyết định; nhà thầu bổ sung theo ý kiến và trình lại vòng sau.",
+          "Từ chối: hồ sơ không đạt; nhà thầu cần phương án khác, có thể phải xem lại vật liệu hoặc nhà cung cấp."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Yêu cầu bổ sung và từ chối luôn phải kèm ý kiến cụ thể. Một quyết định “không đạt” không có lý do buộc nhà thầu đoán, và vòng sau nhiều khả năng lại bị trả lại."
+      },
+      {
+        "type": "h2",
+        "text": "Phân vai trong quy trình trình duyệt"
+      },
+      {
+        "type": "p",
+        "text": "Trình duyệt kéo dài thường vì không rõ ai đang giữ hồ sơ. Nên thống nhất vai trò ngay trong quy trình phối hợp của dự án:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Kỹ thuật nhà thầu: lập hoặc tổng hợp hồ sơ từ nhà cung cấp, thầu phụ; chịu trách nhiệm về độ đầy đủ.",
+          "QA/QC nhà thầu: kiểm tra nội bộ sự phù hợp với chỉ dẫn kỹ thuật trước khi gửi.",
+          "Chỉ huy trưởng hoặc giám đốc dự án: quyết định gửi, theo dõi hạn và đưa hồ sơ chậm vào họp giao ban.",
+          "Tư vấn giám sát: xem xét kỹ thuật, đưa ý kiến theo phạm vi được chủ đầu tư giao.",
+          "Chủ đầu tư: người quyết định cuối cùng, hoặc ủy quyền rõ ràng cho đại diện của mình.",
+          "Thầu phụ, nhà cung cấp: bổ sung tài liệu theo ý kiến, không tự trình trực tiếp cho chủ đầu tư."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Khi vai trò rõ, mỗi hồ sơ luôn có một người đang chịu trách nhiệm ở mỗi thời điểm – và danh sách chờ duyệt trở thành công cụ điều hành, không chỉ là bảng thống kê."
+      },
+      {
+        "type": "h2",
+        "text": "Theo dõi thời gian chờ duyệt và tác động tiến độ"
+      },
+      {
+        "type": "p",
+        "text": "Ban chỉ huy nên theo dõi danh sách hồ sơ đang chờ: ngày trình, số vòng, người đang giữ, hạn mong muốn. Hồ sơ chờ quá lâu cần được nêu trong họp giao ban với chủ đầu tư, kèm tác động đến tiến độ gia công và thi công. Nếu hợp đồng quy định thời hạn phản hồi, việc chậm duyệt có thể là căn cứ đề nghị gia hạn – nhưng chỉ khi nhà thầu có bằng chứng về ngày trình và nội dung từng vòng."
+      },
+      {
+        "type": "p",
+        "text": "Ví dụ giả định: hồ sơ vách kính mặt dựng trình lần đầu ngày 1, yêu cầu bổ sung ngày 9, trình lại ngày 12, được duyệt ngày 20. Nhà cung cấp cần 45 ngày gia công sau khi có bản duyệt. Nếu chỉ nhìn ngày duyệt cuối, không ai thấy 8 ngày đầu là do hồ sơ thiếu chứng chỉ – bài học cho lần trình sau."
+      },
+      {
+        "type": "h2",
+        "text": "Lưu vết quyết định để làm căn cứ"
+      },
+      {
+        "type": "p",
+        "text": "Quyết định duyệt bản vẽ thi công và vật liệu là căn cứ quan trọng cho nghiệm thu, thanh toán và phát sinh. Vì vậy cần lưu: phiên bản tài liệu đã trình, người quyết định, thời điểm, nội dung quyết định và ý kiến kèm theo. Hình thức xác nhận có giá trị pháp lý (chữ ký, văn bản) cần theo thỏa thuận trong hợp đồng và quy định hiện hành; nhật ký phê duyệt trên hệ thống là bằng chứng bổ trợ, giúp tra cứu nhanh và không thất lạc."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ trình duyệt với chủ đầu tư như thế nào"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Yêu cầu phê duyệt gửi qua cổng chủ đầu tư cho các loại: thiết kế, vật liệu/mẫu, nghiệm thu, thanh toán, bàn giao, xác nhận mốc và loại khác.",
+          "Chỉ trình được tài liệu đang công bố, đúng phiên bản mới nhất đã công bố – tránh duyệt nhầm bản cũ.",
+          "Tài khoản chủ đầu tư vai trò phê duyệt chọn Phê duyệt, Yêu cầu bổ sung hoặc Từ chối (hai lựa chọn sau bắt buộc ý kiến) và phải nhập lại mật khẩu để xác nhận.",
+          "Nhà thầu trình lại ở vòng tiếp theo hoặc hủy yêu cầu; lịch sử từng vòng được lưu; nhà thầu không có thao tác quyết định thay chủ đầu tư.",
+          "Quản lý dự án, giám đốc và chỉ huy trưởng được thông báo khi chủ đầu tư quyết định; trao đổi, làm rõ có thể gắn với yêu cầu phê duyệt."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Ký số, xác thực OTP và đính kèm tệp ngay trong bước duyệt hiện chưa có và nằm trong lộ trình phát triển; việc xác nhận trên cổng không thay thế hình thức văn bản mà hợp đồng yêu cầu."
+      },
+      {
+        "type": "p",
+        "text": "Trình duyệt bản vẽ thi công và vật liệu mẫu sẽ luôn có nhiều vòng, nhưng không nhất thiết phải chậm và mù mờ. Danh mục trình duyệt gắn tiến độ, hồ sơ chuẩn bị kỹ và lịch sử quyết định rõ ràng giúp cả nhà thầu lẫn chủ đầu tư tiết kiệm thời gian."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Bản vẽ thi công (shop drawing) là gì?",
+        "a": "Là bản vẽ chi tiết do nhà thầu hoặc nhà cung cấp lập dựa trên thiết kế, thể hiện cách gia công, lắp đặt cụ thể, cần được chủ đầu tư hoặc tư vấn chấp thuận trước khi thi công."
+      },
+      {
+        "q": "Có được thi công khi hồ sơ đang chờ duyệt không?",
+        "a": "Không nên, trừ khi có chấp thuận bằng văn bản cho phép. Thi công theo bản chưa duyệt có rủi ro phải làm lại và khó được thanh toán."
+      },
+      {
+        "q": "Làm sao giảm số vòng trình duyệt?",
+        "a": "Kiểm tra nội bộ trước khi trình, ghi rõ điểm khác thiết kế, đủ tài liệu chứng minh và tách hồ sơ theo chủ đề để một điểm bị trả lại không kéo cả bộ."
+      },
+      {
+        "q": "Phê duyệt trên cổng chủ đầu tư có thay văn bản ký không?",
+        "a": "Không mặc nhiên. Hình thức xác nhận có giá trị pháp lý theo hợp đồng và quy định hiện hành; nhật ký phê duyệt trên hệ thống là bằng chứng bổ trợ."
+      },
+      {
+        "q": "Chủ đầu tư từ chối mà không nêu lý do thì sao?",
+        "a": "Trong ConBase, yêu cầu bổ sung và từ chối bắt buộc có ý kiến. Ngoài hệ thống, nhà thầu nên đề nghị chủ đầu tư nêu lý do cụ thể bằng văn bản."
+      }
+    ]
+  },
+  "en": {
+    "slug": "shop-drawing-material-submittal-approval",
+    "title": "Shop Drawing and Material Submittal Approval With the Client",
+    "description": "Shop drawing and material submittals often take several rounds. How to prepare submittals, track each review round with reasons and keep a record of client decisions.",
+    "category": "Project management",
+    "author": "ConBase team",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Submitting shop drawings and material samples for approval is mandatory before many work packages start: structural steel, curtain wall, finishes, MEP. The contractor prepares the submittal, sends it to the client and supervising consultant, receives comments, revises and resubmits – sometimes three or four times. Every week waiting is a week of procurement and fabrication delay, and without tight tracking it is easy to end up building from something that was never approved."
+      },
+      {
+        "type": "p",
+        "text": "This article sets out how to run a multi-round submittal process: preparing submittals that are rarely returned, tracking each round with clear reasons, and recording the client’s decisions as evidence for acceptance, payment and variations."
+      },
+      {
+        "type": "h2",
+        "text": "What needs approval before construction?"
+      },
+      {
+        "type": "p",
+        "text": "The exact list depends on the contract and project specification, but it usually includes these groups:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "submittal-types",
+          "kind": "matrix",
+          "title": "Common submittal groups",
+          "caption": "Each group needs different supporting documents; the exact list follows each project’s contract and specification.",
+          "alt": "Table of submittal groups for client approval: shop drawings, materials and equipment, finish samples, method statements, with the supporting documents and when to submit.",
+          "corner": "Submittal",
+          "columns": [
+            "Supporting documents",
+            "When to submit"
+          ],
+          "rows": [
+            {
+              "label": "Shop drawings",
+              "cells": [
+                "Detail drawings, notes",
+                "Before fabrication, ordering"
+              ]
+            },
+            {
+              "label": "Materials, equipment",
+              "cells": [
+                "Catalogues, certificates, origin",
+                "Before signing the purchase"
+              ]
+            },
+            {
+              "label": "Finish samples",
+              "cells": [
+                "Physical sample, photos, specs",
+                "Before ordering in bulk"
+              ]
+            },
+            {
+              "label": "Method statements",
+              "cells": [
+                "Narrative, method drawings",
+                "Before starting the work"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Build a submittal register at project kickoff, tied to the schedule: which item, what to submit, and the latest submission date that does not affect fabrication and ordering lead times. That register is what lets the site team act ahead instead of “submitting when needed”."
+      },
+      {
+        "type": "h2",
+        "text": "Preparing submittals that are rarely returned"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Check against the current design drawings and specification before submitting.",
+          "State any deviation from the design and the reason, rather than leaving reviewers to discover it.",
+          "Include full evidence: catalogues, quality certificates, test results, origin.",
+          "Keep one clear subject per submittal; bundling means one rejected point holds up the whole set.",
+          "Have the contractor’s engineering and QA/QC review it internally before it goes out."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "Every round returned for a missing document is a round lost for nobody’s benefit."
+      },
+      {
+        "type": "h2",
+        "text": "How should multiple review rounds be managed?"
+      },
+      {
+        "type": "p",
+        "text": "Submittals rarely close in one round. What matters is that each round is clear: which version was submitted, who decided, what was decided, why, and what the next round changes. A suggested process:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "submittal-rounds",
+          "kind": "flow",
+          "title": "Submittal review rounds with the client",
+          "caption": "Requests for information and rejections always carry comments; the contractor revises, updates the version and resubmits in the next round.",
+          "alt": "Shop drawing and material submittal process: prepare and review internally, publish the right version, send an approval request, client decides with comments, revise and resubmit, issue for construction once approved.",
+          "highlight": 3,
+          "steps": [
+            {
+              "label": "Prepare, review internally",
+              "detail": "Contractor engineering and QA/QC"
+            },
+            {
+              "label": "Publish the right version",
+              "detail": "The client sees what is submitted"
+            },
+            {
+              "label": "Send approval request",
+              "detail": "Type, requested date, note"
+            },
+            {
+              "label": "Client decides",
+              "detail": "Approve, request info or reject"
+            },
+            {
+              "label": "Revise and resubmit",
+              "detail": "New version, next round"
+            },
+            {
+              "label": "Issue for construction",
+              "detail": "Approved version only"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Three kinds of decision and how to respond"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Approved: the submittal is accepted; the approved version becomes the basis for fabrication, ordering and construction.",
+          "More information requested: not enough to decide; the contractor responds to the comments and resubmits.",
+          "Rejected: the submittal does not meet requirements; the contractor needs another solution, possibly another material or supplier."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Requests for information and rejections must always carry specific comments. A “not accepted” without a reason forces the contractor to guess, and the next round is likely to be returned again."
+      },
+      {
+        "type": "h2",
+        "text": "Roles in the submittal process"
+      },
+      {
+        "type": "p",
+        "text": "Submittals drag on when nobody knows who is holding them. Agree roles in the project coordination procedure:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Contractor engineering: prepares or compiles submittals from suppliers and subcontractors and is responsible for completeness.",
+          "Contractor QA/QC: checks compliance with the specification internally before sending.",
+          "Construction manager or project director: decides to send, tracks deadlines and raises late items in the weekly meeting.",
+          "Supervising consultant: reviews technically and comments within the scope assigned by the client.",
+          "Client: makes the final decision, or clearly delegates it to a representative.",
+          "Subcontractors and suppliers: provide documents in response to comments, never submitting directly to the client."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "With clear roles, every submittal has one accountable person at any moment – and the pending list becomes a management tool rather than a statistic."
+      },
+      {
+        "type": "h2",
+        "text": "Tracking review time and schedule impact"
+      },
+      {
+        "type": "p",
+        "text": "The site team should track the list of pending submittals: date submitted, number of rounds, who holds it, requested response date. Submittals waiting too long belong on the agenda of the meeting with the client, together with their impact on fabrication and construction. If the contract sets review periods, late reviews may support an extension of time – but only if the contractor can prove the submission dates and the content of each round."
+      },
+      {
+        "type": "p",
+        "text": "Hypothetical example: a curtain wall submittal goes in on day 1, more information is requested on day 9, it is resubmitted on day 12 and approved on day 20. The supplier needs 45 days of fabrication after approval. Looking only at the final approval date, nobody sees that the first 8 days were lost to missing certificates – a lesson for the next submittal."
+      },
+      {
+        "type": "h2",
+        "text": "Recording decisions as evidence"
+      },
+      {
+        "type": "p",
+        "text": "Approval of shop drawings and materials is key evidence for acceptance, payment and variations. Keep the document version submitted, the decision maker, the time, the decision and its comments. The legally valid form of confirmation (signature, letter) follows the contract and current regulations; the approval log in a system is supporting evidence that is quick to search and never lost."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports client submittals"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Approval requests are sent through the client portal for design, materials/samples, acceptance, payment, handover, milestone confirmation and other types.",
+          "Only documents currently published, at the latest published version, can be submitted – avoiding approval of an old version.",
+          "A client account with the approver role chooses Approve, Request information or Reject (the last two require a comment) and must re-enter its password to confirm.",
+          "The contractor resubmits in a new round or cancels the request; every round is kept; the contractor has no action to decide on the client’s behalf.",
+          "The project manager, director and construction manager are notified of the client’s decision; comments and clarifications can be attached to the request."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Digital signatures, OTP verification and attaching files within the approval step are not available yet and are on the roadmap; confirmation on the portal does not replace any written form the contract requires."
+      },
+      {
+        "type": "p",
+        "text": "Shop drawing and material submittals will always take several rounds, but they need not be slow or opaque. A submittal register tied to the schedule, well-prepared submissions and a clear decision history save time for both contractor and client."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is a shop drawing?",
+        "a": "A detailed drawing prepared by the contractor or supplier from the design, showing how an element will be fabricated and installed. It needs client or consultant approval before construction."
+      },
+      {
+        "q": "Can work start while a submittal is pending?",
+        "a": "It should not, unless there is written permission. Building from unapproved drawings risks rework and payment disputes."
+      },
+      {
+        "q": "How can the number of review rounds be reduced?",
+        "a": "Review internally before submitting, state deviations from the design, include full evidence and split submittals by subject so one returned point does not hold up the whole set."
+      },
+      {
+        "q": "Does approval on the client portal replace a signed document?",
+        "a": "Not automatically. The legally valid form follows the contract and current regulations; the system’s approval log is supporting evidence."
+      },
+      {
+        "q": "What if the client rejects without a reason?",
+        "a": "In ConBase, requests for information and rejections require a comment. Outside the system, ask the client to state specific reasons in writing."
+      }
+    ]
+  }
+}

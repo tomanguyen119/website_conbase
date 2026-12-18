@@ -1,0 +1,521 @@
+{
+  "key": "subcontractor-bid-evaluation",
+  "published": "2026-12-18",
+  "cover": "subcontractComparison",
+  "modules": [
+    "subcontracts",
+    "procurement"
+  ],
+  "related": [
+    "sealed-subcontract-bids",
+    "subcontract-work-packages",
+    "subcontractor-management",
+    "rfq-sealed-quotation"
+  ],
+  "vi": {
+    "slug": "cham-diem-bao-gia-thau-phu",
+    "title": "Chấm điểm báo giá thầu phụ: đừng chỉ chọn giá rẻ nhất",
+    "description": "Chấm điểm báo giá thầu phụ theo giá, năng lực, kinh nghiệm, tiến độ, chất lượng và lịch sử hợp tác. Cách đặt trọng số, ghi lý do và tránh bẫy giá thấp.",
+    "category": "Quản lý mua hàng",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 7,
+    "body": [
+      {
+        "type": "p",
+        "text": "Chấm điểm báo giá thầu phụ là bước quyết định ai sẽ thi công một phần công trình của doanh nghiệp, với chất lượng và tiến độ mà doanh nghiệp phải chịu trách nhiệm trước chủ đầu tư. Thế nhưng ở nhiều công ty, việc chọn thầu phụ vẫn rút gọn thành một câu hỏi: ai chào giá thấp nhất. Kết quả quen thuộc là thầu phụ giá rẻ thiếu nhân lực, chậm tiến độ, làm lại nhiều lần, hoặc liên tục đề nghị phát sinh để bù giá. Bài viết này trình bày cách chấm điểm báo giá thầu phụ theo nhiều tiêu chí, có trọng số và lý do rõ ràng, để quyết định chọn thầu vừa minh bạch vừa bảo vệ được dự án."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao giá thấp nhất chưa chắc rẻ nhất?"
+      },
+      {
+        "type": "p",
+        "text": "Giá chào chỉ là một phần của tổng chi phí mà doanh nghiệp thực sự trả cho một gói thầu phụ. Những khoản ẩn thường gặp:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Chi phí chậm tiến độ: máy móc, giàn giáo, ban chỉ huy kéo dài thời gian; thậm chí bị chủ đầu tư phạt.",
+          "Chi phí sửa lỗi: phá dỡ, làm lại, vật tư hao hụt, thời gian kiểm tra lại.",
+          "Chi phí quản lý: kỹ sư phải giám sát sát hơn, họp nhiều hơn, xử lý tranh chấp.",
+          "Phát sinh “bù giá”: thầu phụ chào thấp để trúng, sau đó tìm cách tăng giá trị qua phát sinh.",
+          "Rủi ro bỏ dở: thầu phụ thiếu năng lực tài chính dừng giữa chừng, doanh nghiệp phải tìm đơn vị thay thế với giá cao hơn."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "Báo giá thầu phụ rẻ nhất là báo giá có tổng chi phí thấp nhất khi công việc đã hoàn thành đạt chất lượng, không phải con số thấp nhất trên bảng so sánh."
+      },
+      {
+        "type": "h2",
+        "text": "Bộ tiêu chí chấm điểm thầu phụ nên gồm những gì?"
+      },
+      {
+        "type": "p",
+        "text": "Một bộ tiêu chí thực tế cho thầu phụ thi công thường gồm sáu nhóm:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Giá: tổng giá chào sau khi đã đưa về cùng cơ sở (cùng phạm vi, cùng điều kiện thanh toán, đã tính VAT hoặc chưa).",
+          "Năng lực: nhân lực, thiết bị, năng lực tài chính, đội ngũ kỹ thuật, hồ sơ pháp lý còn hiệu lực.",
+          "Kinh nghiệm: số công trình tương tự đã làm, quy mô, chủ đầu tư, ngành hàng.",
+          "Tiến độ: thời gian thực hiện đề xuất, biện pháp huy động, khả năng tăng ca khi cần.",
+          "Chất lượng: biện pháp kỹ thuật, quy trình tự kiểm tra, vật tư đề xuất, chế độ bảo hành.",
+          "Lịch sử hợp tác: kết quả các hợp đồng trước với doanh nghiệp – đúng hạn không, có nhiều sai lỗi không, xử lý tranh chấp ra sao."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "criteria-weights",
+          "kind": "matrix",
+          "title": "Tiêu chí và trọng số chấm điểm báo giá thầu phụ",
+          "caption": "Giá vẫn là tiêu chí nặng nhất nhưng chỉ chiếm 40%; 60% còn lại dành cho năng lực, kinh nghiệm, tiến độ, chất lượng và lịch sử hợp tác.",
+          "alt": "Bảng tiêu chí chấm điểm báo giá thầu phụ: giá 40%, năng lực 15%, kinh nghiệm 10%, tiến độ 15%, chất lượng 10%, lịch sử hợp tác 10%, kèm nguồn dữ liệu dùng để chấm từng tiêu chí.",
+          "corner": "Tiêu chí",
+          "columns": [
+            "Trọng số",
+            "Dữ liệu dùng để chấm"
+          ],
+          "rows": [
+            {
+              "label": "Giá",
+              "cells": [
+                "40%",
+                "Tự tính từ báo giá"
+              ]
+            },
+            {
+              "label": "Năng lực",
+              "cells": [
+                "15%",
+                "Nhân lực, thiết bị, tài chính"
+              ]
+            },
+            {
+              "label": "Kinh nghiệm",
+              "cells": [
+                "10%",
+                "Công trình tương tự"
+              ]
+            },
+            {
+              "label": "Tiến độ",
+              "cells": [
+                "15%",
+                "Thời gian, biện pháp huy động"
+              ]
+            },
+            {
+              "label": "Chất lượng",
+              "cells": [
+                "10%",
+                "Biện pháp, bảo hành"
+              ]
+            },
+            {
+              "label": "Lịch sử hợp tác",
+              "cells": [
+                "10%",
+                "Kết quả hợp đồng trước"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Điểm giá nên tính thế nào?"
+      },
+      {
+        "type": "p",
+        "text": "Cách phổ biến và dễ giải thích là cho báo giá thấp nhất 100 điểm, các báo giá khác được điểm theo tỷ lệ: điểm giá = giá thấp nhất / giá của nhà thầu × 100. Một báo giá cao hơn giá thấp nhất 10% sẽ được khoảng 91 điểm. Cách tính này tự động, không ai “chấm tay” được tiêu chí giá, nên giảm đáng kể nghi ngờ thiên vị."
+      },
+      {
+        "type": "p",
+        "text": "Trước khi tính, cần đưa các báo giá về cùng cơ sở. Nếu một thầu phụ chào thiếu một hạng mục, chào thêm chi phí vận chuyển, hoặc yêu cầu tạm ứng cao hơn, người chấm phải ghi nhận và điều chỉnh, hoặc làm rõ với thầu phụ trước khi so sánh."
+      },
+      {
+        "type": "h3",
+        "text": "Các tiêu chí phi giá cần bằng chứng"
+      },
+      {
+        "type": "p",
+        "text": "Điểm năng lực, kinh nghiệm, tiến độ, chất lượng không nên là cảm tính. Mỗi điểm số nên đi kèm căn cứ: hồ sơ năng lực đã nộp, danh sách công trình tương tự, bảng tiến độ đề xuất, biện pháp thi công. Thang điểm 0–100 cho từng tiêu chí, kèm mô tả mức điểm (ví dụ 80–100: đã làm từ ba công trình tương tự trở lên với quy mô tương đương), giúp các người chấm khác nhau cho điểm nhất quán."
+      },
+      {
+        "type": "h2",
+        "text": "Ví dụ giả định: khi người thắng không phải người rẻ nhất"
+      },
+      {
+        "type": "p",
+        "text": "Giả sử một gói thầu phụ xây trát có ba báo giá. Thầu phụ A chào thấp nhất nhưng mới thành lập, ít kinh nghiệm và tiến độ đề xuất dài. Thầu phụ B chào cao hơn A khoảng 6%, đã hợp tác tốt với doanh nghiệp ở hai dự án trước. Thầu phụ C chào cao nhất, năng lực tốt nhưng tiến độ đề xuất không phù hợp."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "weighted-totals",
+          "kind": "bars",
+          "title": "Điểm tổng hợp của ba báo giá thầu phụ",
+          "caption": "Thầu phụ A có điểm giá cao nhất nhưng điểm tổng thấp hơn B do yếu về kinh nghiệm, tiến độ và chưa có lịch sử hợp tác.",
+          "alt": "Biểu đồ cột ví dụ giả định chấm điểm báo giá thầu phụ: thầu phụ A rẻ nhất đạt 72 điểm, thầu phụ B đạt 84 điểm cao nhất, thầu phụ C đạt 76 điểm theo bộ tiêu chí có trọng số.",
+          "note": "Ví dụ giả định",
+          "unit": "điểm",
+          "items": [
+            {
+              "label": "Thầu phụ A – rẻ nhất",
+              "value": 72,
+              "tone": "muted"
+            },
+            {
+              "label": "Thầu phụ B",
+              "value": 84,
+              "tone": "accent"
+            },
+            {
+              "label": "Thầu phụ C",
+              "value": 76
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Với điểm tổng hợp như trên, đề xuất chọn B là có cơ sở. Quan trọng hơn, lý do được ghi lại: nếu sau này có người hỏi vì sao không chọn A rẻ hơn, câu trả lời nằm trong hồ sơ chấm thầu chứ không nằm trong trí nhớ của một người."
+      },
+      {
+        "type": "h2",
+        "text": "Ai chấm điểm và chấm khi nào?"
+      },
+      {
+        "type": "p",
+        "text": "Để giảm thiên vị, nên có ít nhất hai người chấm độc lập, ví dụ chỉ huy trưởng chấm năng lực, tiến độ, chất lượng; phòng mua hàng hoặc hợp đồng chấm kinh nghiệm và kiểm tra hồ sơ. Điểm cuối cùng là trung bình các người chấm. Một số nguyên tắc nên giữ:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Chỉ chấm sau khi đã mở niêm phong báo giá và hết hạn nộp, trên bản báo giá mới nhất của mỗi thầu phụ.",
+          "Người đề xuất chọn thầu không phải là người duyệt kết quả.",
+          "Mọi thay đổi điểm đều để lại dấu vết: ai chấm, lúc nào, điểm cũ và điểm mới.",
+          "Thầu phụ có hồ sơ pháp lý hết hạn hoặc chưa được duyệt không được mời ngay từ đầu, thay vì bị loại ở bước chấm."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Những sai lầm thường gặp khi chấm thầu phụ"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Thay đổi tiêu chí hoặc trọng số sau khi đã thấy giá, để “hợp thức hóa” lựa chọn có sẵn.",
+          "Cho điểm phi giá giống nhau cho mọi thầu phụ, khiến tiêu chí giá thực chất quyết định tất cả.",
+          "Không đưa báo giá về cùng phạm vi, so sánh một báo giá thiếu hạng mục với báo giá đầy đủ.",
+          "Không ghi lý do chọn thầu, gây khó khăn khi kiểm toán nội bộ hoặc khi chủ đầu tư hỏi.",
+          "Bỏ qua lịch sử hợp tác: thầu phụ từng chậm tiến độ nghiêm trọng vẫn được chọn vì giá thấp."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ chấm điểm báo giá thầu phụ như thế nào?"
+      },
+      {
+        "type": "p",
+        "text": "Trong ConBase, yêu cầu báo giá thầu phụ được tạo từ gói thầu phụ và thầu phụ nộp báo giá trên cổng nhà cung cấp. Sau khi mở niêm phong, hệ thống so sánh báo giá theo từng dòng hạng mục và theo tổng giá, đánh dấu báo giá thấp nhất, và tính điểm giá tự động theo tỷ lệ giá thấp nhất trên giá của từng báo giá."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Người chấm nhập điểm 0–100 cho năng lực, kinh nghiệm, tiến độ, chất lượng và lịch sử hợp tác; điểm tổng được tính với bộ trọng số cố định của hệ thống: giá 40%, năng lực 15%, kinh nghiệm 10%, tiến độ 15%, chất lượng 10%, lịch sử 10%.",
+          "Chỉ chấm được bản báo giá mới nhất và chỉ khi đã mở niêm phong; nhiều người chấm được lấy điểm trung bình để xếp hạng; mỗi lần chấm được ghi nhật ký.",
+          "Đề xuất chọn thầu là một chứng từ đi qua quy trình phê duyệt; người trình không tự duyệt, và kết quả chọn thầu là căn cứ tạo hợp đồng thầu phụ nháp."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Bộ trọng số hiện là cố định; tùy chỉnh trọng số theo từng gói không có sẵn. Đánh giá thầu phụ định kỳ sau hợp đồng đang trong lộ trình phát triển, vì vậy điểm lịch sử hợp tác hiện do người chấm nhập dựa trên hồ sơ các dự án trước."
+      },
+      {
+        "type": "p",
+        "text": "Chấm điểm báo giá thầu phụ có trọng số không làm chậm việc chọn thầu; nó chỉ buộc mọi người nói rõ vì sao. Và chính câu trả lời “vì sao” đó là thứ bảo vệ dự án khi thi công bắt đầu."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Trọng số giá bao nhiêu là hợp lý khi chấm thầu phụ?",
+        "a": "Không có con số chung cho mọi gói. Với gói đơn giản, giá có thể chiếm tỷ trọng cao hơn; với gói kỹ thuật phức tạp hoặc tiến độ gấp, tiêu chí năng lực và tiến độ nên được coi trọng hơn. Điều quan trọng là thống nhất trọng số trước khi mở giá."
+      },
+      {
+        "q": "Điểm giá được tính như thế nào cho công bằng?",
+        "a": "Cách phổ biến là báo giá thấp nhất được 100 điểm, các báo giá khác được điểm theo tỷ lệ giá thấp nhất chia giá của nhà thầu nhân 100. Cần đưa các báo giá về cùng phạm vi và điều kiện trước khi tính."
+      },
+      {
+        "q": "Có nên để một người chấm toàn bộ tiêu chí không?",
+        "a": "Không nên. Ít nhất hai người chấm độc lập rồi lấy trung bình sẽ giảm thiên vị, và người đề xuất chọn thầu không nên đồng thời là người duyệt."
+      },
+      {
+        "q": "Làm sao chấm tiêu chí lịch sử hợp tác khi thầu phụ chưa từng làm với công ty?",
+        "a": "Có thể dùng mức điểm trung tính và ghi chú rõ chưa có lịch sử, đồng thời tham khảo thêm chủ đầu tư hoặc nhà thầu chính của các công trình thầu phụ đã làm."
+      },
+      {
+        "q": "Chấm điểm có thay thế được phê duyệt chọn thầu không?",
+        "a": "Không. Chấm điểm là căn cứ cho đề xuất; quyết định chọn thầu vẫn phải được người có thẩm quyền phê duyệt theo quy trình của doanh nghiệp."
+      }
+    ]
+  },
+  "en": {
+    "slug": "subcontractor-bid-evaluation",
+    "title": "Subcontractor bid evaluation: look beyond the lowest price",
+    "description": "Score subcontractor quotations on price, capability, experience, schedule, quality and track record. How to weight criteria, record reasons and avoid low-price traps.",
+    "category": "Procurement",
+    "author": "ConBase team",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Evaluating subcontractor bids decides who will build part of your project, with the quality and schedule you remain accountable for to the client. Yet in many companies the choice still boils down to one question: who is cheapest. The familiar result is a low-price subcontractor short of labour, running late, redoing work, or pushing variations to recover margin. This article explains how to score subcontractor quotations on several weighted criteria with recorded reasons, so the award decision is transparent and protects the project."
+      },
+      {
+        "type": "h2",
+        "text": "Why is the lowest price not always the cheapest?"
+      },
+      {
+        "type": "p",
+        "text": "The quoted price is only part of what the company really pays for a subcontract package. Common hidden costs:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Delay costs: plant, scaffolding and the site team stay longer; the client may apply penalties.",
+          "Rework costs: demolition, redoing work, wasted material, repeated inspections.",
+          "Management costs: engineers supervise more closely, more meetings, more disputes.",
+          "Margin-recovery variations: a subcontractor bids low to win, then looks for variations.",
+          "Abandonment risk: a financially weak subcontractor stops midway and a replacement costs more."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "The cheapest subcontract is the one with the lowest total cost once the work is finished to standard, not the lowest number on the comparison sheet."
+      },
+      {
+        "type": "h2",
+        "text": "What criteria should a subcontractor scorecard include?"
+      },
+      {
+        "type": "p",
+        "text": "A practical scorecard for construction subcontracts usually has six groups:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Price: total price after normalising to the same basis (scope, payment terms, VAT treatment).",
+          "Capability: labour, equipment, financial strength, technical staff, valid legal documents.",
+          "Experience: similar projects completed, size, clients, sector.",
+          "Schedule: proposed duration, mobilisation plan, ability to add shifts.",
+          "Quality: method statement, self-inspection process, proposed materials, warranty.",
+          "Track record: results of previous contracts with your company – on time, defect levels, dispute handling."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "criteria-weights",
+          "kind": "matrix",
+          "title": "Criteria and weights for scoring subcontractor bids",
+          "caption": "Price is still the heaviest criterion but only 40%; the other 60% goes to capability, experience, schedule, quality and track record.",
+          "alt": "Table of subcontractor bid evaluation criteria: price 40%, capability 15%, experience 10%, schedule 15%, quality 10%, track record 10%, with the evidence used to score each criterion.",
+          "corner": "Criterion",
+          "columns": [
+            "Weight",
+            "Evidence used"
+          ],
+          "rows": [
+            {
+              "label": "Price",
+              "cells": [
+                "40%",
+                "Calculated from the quote"
+              ]
+            },
+            {
+              "label": "Capability",
+              "cells": [
+                "15%",
+                "Labour, plant, finances"
+              ]
+            },
+            {
+              "label": "Experience",
+              "cells": [
+                "10%",
+                "Similar projects"
+              ]
+            },
+            {
+              "label": "Schedule",
+              "cells": [
+                "15%",
+                "Duration, mobilisation"
+              ]
+            },
+            {
+              "label": "Quality",
+              "cells": [
+                "10%",
+                "Method, warranty"
+              ]
+            },
+            {
+              "label": "Track record",
+              "cells": [
+                "10%",
+                "Previous contract results"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "How should the price score be calculated?"
+      },
+      {
+        "type": "p",
+        "text": "A common, easy-to-explain method gives the lowest bid 100 points and scores the others proportionally: price score = lowest price / bidder's price × 100. A bid 10% above the lowest scores about 91. Because it is calculated, nobody can hand-score price, which greatly reduces suspicion of bias."
+      },
+      {
+        "type": "p",
+        "text": "Before calculating, normalise the bids. If a subcontractor omitted an item, added transport costs or asked for a larger advance, the evaluator must record and adjust for it, or clarify with the bidder before comparing."
+      },
+      {
+        "type": "h3",
+        "text": "Non-price criteria need evidence"
+      },
+      {
+        "type": "p",
+        "text": "Capability, experience, schedule and quality scores should not be gut feeling. Each score should rest on evidence: the capability statement, the list of similar projects, the proposed programme, the method statement. A 0–100 scale per criterion with described bands (for example 80–100: three or more similar projects of comparable size) helps different evaluators score consistently."
+      },
+      {
+        "type": "h2",
+        "text": "Hypothetical example: when the winner is not the cheapest"
+      },
+      {
+        "type": "p",
+        "text": "Suppose a masonry and plastering package receives three quotes. Subcontractor A is cheapest but newly established, with little experience and a long proposed duration. Subcontractor B is about 6% above A and has worked well with the company on two earlier projects. Subcontractor C is the most expensive, capable, but its proposed schedule does not fit."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "weighted-totals",
+          "kind": "bars",
+          "title": "Weighted totals of three subcontractor bids",
+          "caption": "Subcontractor A has the best price score, but its total is lower than B's because of weaker experience, schedule and no track record.",
+          "alt": "Hypothetical bar chart of subcontractor bid evaluation: cheapest subcontractor A scores 72, subcontractor B scores the highest at 84, subcontractor C scores 76 on the weighted criteria.",
+          "note": "Hypothetical example",
+          "unit": "points",
+          "items": [
+            {
+              "label": "Subcontractor A – cheapest",
+              "value": 72,
+              "tone": "muted"
+            },
+            {
+              "label": "Subcontractor B",
+              "value": 84,
+              "tone": "accent"
+            },
+            {
+              "label": "Subcontractor C",
+              "value": 76
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "With these totals, recommending B is justified. More importantly, the reason is recorded: if anyone later asks why the cheaper A was not chosen, the answer is in the evaluation file, not in one person's memory."
+      },
+      {
+        "type": "h2",
+        "text": "Who scores, and when?"
+      },
+      {
+        "type": "p",
+        "text": "To reduce bias, have at least two independent evaluators – for example, the site manager scores capability, schedule and quality, while procurement or contracts scores experience and checks documents. The final score is the average. Keep a few rules:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Score only after the deadline and after the sealed quotes are opened, on each bidder's latest revision.",
+          "The person proposing the award is not the person approving it.",
+          "Every score change leaves a trail: who, when, old and new values.",
+          "Subcontractors with expired or unapproved documents are not invited in the first place, rather than being eliminated at scoring."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Common mistakes in subcontractor evaluation"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Changing criteria or weights after seeing prices to justify a choice already made.",
+          "Giving every bidder the same non-price scores, so price effectively decides everything.",
+          "Comparing an incomplete quote with a complete one without normalising scope.",
+          "Not recording the award reason, which hurts internal audits and client queries.",
+          "Ignoring track record: a subcontractor who caused serious delays is chosen again because of price."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Keeping the evaluation file with the award decision also makes later reviews easier, whether by internal audit or by the client."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports subcontractor bid evaluation"
+      },
+      {
+        "type": "p",
+        "text": "In ConBase, the subcontract RFQ is created from the work package and subcontractors submit quotes on the supplier portal. After the quotes are unsealed, the system compares them line by line and in total, flags the lowest, and calculates the price score automatically as the lowest price divided by each bid's price."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Evaluators enter 0–100 scores for capability, experience, schedule, quality and track record; the total uses the system's fixed weights: price 40%, capability 15%, experience 10%, schedule 15%, quality 10%, track record 10%.",
+          "Only the latest revision can be scored, and only after unsealing; several evaluators' scores are averaged for ranking; each evaluation is logged.",
+          "The award proposal is a document routed through the approval workflow; the proposer cannot approve it, and the approved award is the basis for the draft subcontract."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "The weights are currently fixed; per-package weight customisation is not available. Periodic post-contract subcontractor evaluation is on the development roadmap, so the track-record score is currently entered by evaluators from earlier project records."
+      },
+      {
+        "type": "p",
+        "text": "Weighted scoring does not slow the award down; it simply makes everyone state why. That answer is what protects the project once work starts."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What price weight is reasonable for subcontractor bids?",
+        "a": "There is no universal figure. For simple packages price may weigh more; for complex or urgent packages capability and schedule deserve more weight. What matters is agreeing the weights before prices are opened."
+      },
+      {
+        "q": "How is a fair price score calculated?",
+        "a": "A common approach gives the lowest bid 100 points and scores others as the lowest price divided by the bidder's price times 100. Normalise scope and terms first."
+      },
+      {
+        "q": "Should one person score every criterion?",
+        "a": "No. At least two independent evaluators, averaged, reduce bias, and the person proposing the award should not also approve it."
+      },
+      {
+        "q": "How do you score track record for a subcontractor new to the company?",
+        "a": "Use a neutral score with a note that there is no history, and seek references from clients or main contractors on the subcontractor's earlier projects."
+      },
+      {
+        "q": "Does scoring replace award approval?",
+        "a": "No. Scoring supports the recommendation; the award decision still needs approval by someone with authority under the company's process."
+      }
+    ]
+  }
+}

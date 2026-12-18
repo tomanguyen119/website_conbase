@@ -30,7 +30,7 @@ Tài liệu này liệt kê các điểm trên website cần người có chuyê
 - [ ] Không có câu nào ngụ ý chuyển giao mã nguồn nếu hợp đồng không bao gồm.
 - [ ] Các nhãn "Lộ trình phát triển" / "Theo phạm vi triển khai" đủ rõ để không bị coi là quảng cáo sai sự thật.
 - [ ] Trang so sánh "ConBase và Excel": không nêu tên đối thủ. Cần xác nhận cách so sánh với "phần mềm rời rạc" không vi phạm quy định về so sánh trong quảng cáo.
-- [ ] Bài viết kiến thức (103 bài): các đoạn nhắc tới quy định (định mức, hóa đơn, thuế, hợp đồng xây dựng) có lời khuyên tham khảo chuyên gia. Đề nghị kiểm tra ngẫu nhiên 10 bài.
+- [ ] Bài viết kiến thức (153 bài; đợt 3 có các bài về kế toán, thuế GTGT, doanh thu, khấu hao, an toàn lao động, carbon/ESG – cần ưu tiên rà soát): các đoạn nhắc tới quy định (định mức, hóa đơn, thuế, hợp đồng xây dựng) có lời khuyên tham khảo chuyên gia. Đề nghị kiểm tra ngẫu nhiên 10 bài.
 - [ ] ConBase **không** tự nhận là phần mềm kế toán đáp ứng đầy đủ quy định. Kiểm tra lại nếu marketing bổ sung nội dung.
 - [ ] Checklist PDF tải về: điều khoản sử dụng (miễn phí, được chia sẻ nội bộ doanh nghiệp) là đủ.
 

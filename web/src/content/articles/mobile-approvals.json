@@ -1,0 +1,458 @@
+{
+  "key": "mobile-approvals",
+  "published": "2026-12-18",
+  "cover": "mobileApprovals",
+  "modules": [
+    "approvals"
+  ],
+  "related": [
+    "approval-workflow-design",
+    "approval-sla-escalation",
+    "mobile-site-reporting",
+    "four-eyes-approval"
+  ],
+  "vi": {
+    "slug": "duyet-chung-tu-tren-dien-thoai",
+    "title": "Duyệt chứng từ trên điện thoại: đủ ngữ cảnh, an toàn, không duyệt mù",
+    "description": "Duyệt chứng từ xây dựng trên điện thoại sao cho nhanh mà vẫn đủ ngữ cảnh: thông tin cần xem trước khi duyệt, an toàn tài khoản và thói quen tránh duyệt mù.",
+    "category": "Chuyển đổi số",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "Lãnh đạo doanh nghiệp xây dựng dành nhiều thời gian ngoài văn phòng: đi công trường, gặp chủ đầu tư, họp với ngân hàng. Nếu mọi phê duyệt đều phải chờ họ ngồi vào máy tính, chứng từ sẽ dồn ứ và công trường phải chờ. Duyệt trên điện thoại là lời giải hiển nhiên. Nhưng nó cũng mang theo một rủi ro ít được nói tới: duyệt mù – bấm “Đồng ý” trên một dòng thông báo mà không thật sự biết mình đang duyệt cái gì."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này bàn về cách duyệt chứng từ trên điện thoại sao cho nhanh mà vẫn đủ ngữ cảnh: người duyệt cần thấy gì trước khi quyết định, loại chứng từ nào nên mở bản đầy đủ, an toàn tài khoản trên thiết bị di động, và những thói quen giúp tránh duyệt mù."
+      },
+      {
+        "type": "h2",
+        "text": "Duyệt mù là gì và vì sao nguy hiểm?"
+      },
+      {
+        "type": "p",
+        "text": "Duyệt mù xảy ra khi người duyệt ra quyết định chỉ dựa trên tiêu đề hoặc số tiền, không xem nội dung, không biết chứng từ đã qua những bước nào và ai đã góp ý gì. Trên điện thoại, nguy cơ này cao hơn vì màn hình nhỏ, người dùng thường đang làm việc khác, và các ứng dụng hay tối ưu cho “bấm một lần là xong”."
+      },
+      {
+        "type": "p",
+        "text": "Hậu quả không chỉ là một quyết định sai. Khi người duyệt cấp cao duyệt mù, các cấp dưới hiểu rằng bước duyệt chỉ là thủ tục, và chất lượng hồ sơ trình lên giảm dần. Toàn bộ chuỗi kiểm soát bị bào mòn mà không ai nhận ra."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "blind-vs-context",
+          "kind": "compare",
+          "title": "Duyệt mù và duyệt có ngữ cảnh trên điện thoại",
+          "caption": "Duyệt trên điện thoại chỉ an toàn khi người duyệt thấy đủ thông tin cốt lõi và có đường mở chứng từ gốc khi cần.",
+          "alt": "So sánh duyệt mù chỉ dựa trên tiêu đề và số tiền với duyệt có ngữ cảnh trên điện thoại: thấy loại chứng từ, dự án, người trình, bước hiện tại, lịch sử các bước trước và mở được chứng từ gốc, trả lại kèm lý do.",
+          "left": {
+            "title": "Duyệt mù",
+            "items": [
+              "Chỉ thấy tiêu đề và số tiền",
+              "Không biết các bước trước đã góp ý gì",
+              "Bấm đồng ý từ dòng thông báo",
+              "Không có đường xem chứng từ đầy đủ"
+            ]
+          },
+          "right": {
+            "title": "Duyệt có ngữ cảnh",
+            "items": [
+              "Thấy loại chứng từ, dự án, người trình, bước",
+              "Xem lịch sử và ý kiến các bước trước",
+              "Mở được chứng từ gốc khi cần",
+              "Trả lại, từ chối luôn kèm lý do"
+            ]
+          }
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Người duyệt cần thấy gì trước khi bấm duyệt?"
+      },
+      {
+        "type": "p",
+        "text": "Không phải mọi thông tin đều cần hiện trên màn hình điện thoại. Nhưng có một tập tối thiểu mà thiếu nó thì không nên duyệt:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Loại chứng từ và số chứng từ: đề nghị mua hàng, đơn hàng, hợp đồng, phát sinh, đề nghị thanh toán…",
+          "Dự án liên quan và giá trị.",
+          "Người trình và thời điểm trình.",
+          "Bước hiện tại trong quy trình và hạn xử lý.",
+          "Lịch sử các bước đã qua: ai đã duyệt, ai đã trả lại, ý kiến kèm theo.",
+          "Đường mở chứng từ gốc đầy đủ – các dòng hàng, điều khoản, chứng từ đính kèm."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Chứng từ nào nên mở bản đầy đủ?"
+      },
+      {
+        "type": "p",
+        "text": "Một quy tắc thực tế: chứng từ giá trị nhỏ, lặp lại, đã qua kiểm tra ở cấp dưới có thể duyệt từ tóm tắt. Chứng từ tạo cam kết lớn – hợp đồng thầu phụ, phụ lục phát sinh, đơn hàng vượt ngưỡng – nên mở chứng từ gốc, kể cả trên điện thoại. Nếu nội dung quá phức tạp để đọc trên màn hình nhỏ, quyết định đúng là để lại và xử lý trên máy tính, hoặc trả lại xin giải trình, chứ không phải duyệt cho xong."
+      },
+      {
+        "type": "quote",
+        "text": "Duyệt nhanh là mục tiêu; duyệt mà không biết mình duyệt gì là rủi ro."
+      },
+      {
+        "type": "h2",
+        "text": "Quy trình duyệt một chứng từ trên điện thoại"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "mobile-approval-flow",
+          "kind": "flow",
+          "title": "Duyệt một chứng từ trên điện thoại",
+          "caption": "Bước xem lịch sử và mở chứng từ gốc là chỗ phân biệt duyệt có ngữ cảnh với duyệt mù.",
+          "alt": "Quy trình duyệt chứng từ trên điện thoại: nhận thông báo, mở hộp duyệt, xem tóm tắt chứng từ, xem lịch sử các bước và mở chứng từ gốc, ra quyết định duyệt, trả lại hoặc từ chối kèm lý do.",
+          "highlight": 3,
+          "steps": [
+            {
+              "label": "Nhận thông báo",
+              "detail": "Số việc chờ duyệt hiện trên thanh điều hướng"
+            },
+            {
+              "label": "Mở hộp duyệt",
+              "detail": "Việc quá hạn được đánh dấu"
+            },
+            {
+              "label": "Xem tóm tắt",
+              "detail": "Loại, số, dự án, giá trị, người trình"
+            },
+            {
+              "label": "Xem lịch sử, chứng từ",
+              "detail": "Các bước trước và chứng từ gốc"
+            },
+            {
+              "label": "Quyết định",
+              "detail": "Duyệt, trả lại, từ chối kèm lý do"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Một chi tiết nhỏ nhưng quan trọng: trả lại và từ chối nên bắt buộc ghi lý do, còn duyệt có thể kèm ý kiến không bắt buộc. Lý do ngắn gọn như “thiếu báo giá so sánh” hay “khối lượng vượt dự toán, cần giải trình” giúp người trình sửa đúng chỗ và trình lại nhanh, thay vì gọi điện hỏi."
+      },
+      {
+        "type": "h2",
+        "text": "Khi nào nên để lại và duyệt trên máy tính?"
+      },
+      {
+        "type": "p",
+        "text": "Điện thoại phù hợp với phần lớn chứng từ hằng ngày, nhưng có những trường hợp nên dừng lại. Đây không phải là quy định cứng, mà là những tín hiệu cho thấy quyết định cần nhiều ngữ cảnh hơn màn hình nhỏ có thể cung cấp:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Chứng từ cần so sánh nhiều phương án, ví dụ bảng so sánh báo giá của nhiều nhà cung cấp hay nhiều thầu phụ.",
+          "Hợp đồng hoặc phụ lục có điều khoản mới, khác mẫu chuẩn của doanh nghiệp.",
+          "Phát sinh làm thay đổi đáng kể ngân sách hạng mục, cần đối chiếu với báo cáo chi phí dự án.",
+          "Chứng từ đã bị trả lại nhiều vòng, cần đọc kỹ lịch sử trao đổi.",
+          "Bất kỳ chứng từ nào mà người duyệt cảm thấy chưa hiểu hết – cảm giác đó chính là lý do để dừng."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Trong những trường hợp này, thay vì để chứng từ nằm im, người duyệt có thể trả lại xin giải trình ngay trên điện thoại, hoặc ghi nhận để xử lý trên máy tính trong ngày trước khi đến hạn."
+      },
+      {
+        "type": "h2",
+        "text": "An toàn tài khoản khi duyệt trên điện thoại"
+      },
+      {
+        "type": "p",
+        "text": "Điện thoại dễ mất, dễ bị người khác cầm, và thường đăng nhập ở mạng không tin cậy. Với tài khoản có quyền duyệt chi tiền hay ký hợp đồng, nên áp dụng tối thiểu:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Xác thực hai lớp (mã từ ứng dụng xác thực hoặc mã gửi qua email) cho mọi tài khoản có quyền phê duyệt.",
+          "Ưu tiên đăng nhập bằng khóa truy cập (passkey) gắn với thiết bị và sinh trắc học, thay vì mật khẩu.",
+          "Khóa màn hình điện thoại; không lưu mật khẩu trong ghi chú hay tin nhắn.",
+          "Định kỳ xem danh sách phiên đăng nhập và thiết bị, đăng xuất những thiết bị lạ hoặc đã thay.",
+          "Không chia sẻ tài khoản; khi vắng mặt, dùng ủy quyền trên hệ thống."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Thói quen giúp duyệt trên điện thoại hiệu quả"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Dành hai, ba khung giờ cố định trong ngày để xử lý hộp duyệt, thay vì phản ứng với từng thông báo.",
+          "Xử lý việc quá hạn trước, rồi đến việc giá trị lớn.",
+          "Với chứng từ phức tạp, đánh dấu để xử lý trên máy tính trong ngày, không để quá hạn.",
+          "Khi thấy cùng một lỗi lặp lại ở nhiều chứng từ, phản hồi cho bộ phận trình để sửa từ gốc.",
+          "Không duyệt khi đang lái xe hay đang trong cuộc họp cần tập trung."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ duyệt chứng từ trên điện thoại như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP là ứng dụng web tương thích điện thoại – không cần cài ứng dụng riêng, mở bằng trình duyệt trên điện thoại. Số việc chờ duyệt hiển thị trên thanh điều hướng di động, thông báo được gửi trong ứng dụng. Hộp duyệt trên điện thoại hiển thị mỗi việc dưới dạng thẻ: tiêu đề, loại và số chứng từ, người trình, bước hiện tại, giá trị và nhãn quá hạn. Mở một việc sẽ thấy dòng thời gian các bước của quy trình cùng ý kiến đã có, và nút mở chứng từ gốc. Người duyệt có thể duyệt kèm ý kiến không bắt buộc, trả lại hoặc từ chối với lý do bắt buộc; người trình không tự duyệt được chứng từ của mình."
+      },
+      {
+        "type": "p",
+        "text": "Về an toàn, ConBase hỗ trợ xác thực đa yếu tố (ứng dụng xác thực, mã qua email, mã khôi phục), đăng nhập bằng passkey, đăng nhập bằng quét mã QR từ điện thoại, chính sách bảo mật và quản lý phiên, thiết bị. Duyệt qua email, duyệt hàng loạt, đính kèm tệp khi duyệt và ký số hoặc OTP tại thời điểm duyệt hiện đang trong lộ trình phát triển."
+      },
+      {
+        "type": "p",
+        "text": "Duyệt trên điện thoại giúp lãnh đạo không trở thành nút thắt, nhưng chỉ tạo ra giá trị khi mỗi lần bấm duyệt là một quyết định có hiểu biết. Đủ ngữ cảnh, tài khoản an toàn và thói quen xử lý có kỷ luật là ba điều kiện để chuyển đổi số không biến thành “ký nhanh, ký mù”."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Duyệt chứng từ trên điện thoại có an toàn không?",
+        "a": "An toàn khi tài khoản được bảo vệ bằng xác thực hai lớp hoặc passkey, điện thoại có khóa màn hình, phiên đăng nhập được rà soát định kỳ và người duyệt xem đủ thông tin trước khi quyết định."
+      },
+      {
+        "q": "Chứng từ nào không nên duyệt chỉ từ tóm tắt trên điện thoại?",
+        "a": "Chứng từ tạo cam kết lớn như hợp đồng thầu phụ, phụ lục phát sinh, đơn hàng vượt ngưỡng nên được mở chứng từ gốc; nếu quá phức tạp, nên xử lý trên máy tính hoặc trả lại xin giải trình."
+      },
+      {
+        "q": "Vì sao trả lại và từ chối nên bắt buộc ghi lý do?",
+        "a": "Lý do giúp người trình biết cần sửa gì, rút ngắn vòng trình lại và để lại dấu vết cho kiểm soát nội bộ."
+      },
+      {
+        "q": "ConBase có ứng dụng điện thoại riêng không?",
+        "a": "Không. ConBase là ứng dụng web tương thích điện thoại, dùng qua trình duyệt; hộp duyệt, thông báo và số việc chờ duyệt hoạt động trên màn hình điện thoại."
+      },
+      {
+        "q": "Có thể duyệt qua email hoặc duyệt hàng loạt trong ConBase không?",
+        "a": "Chưa. Duyệt qua email, duyệt hàng loạt và ký số hoặc OTP khi duyệt đang trong lộ trình phát triển; hiện nay mỗi chứng từ được duyệt trong hộp duyệt của ConBase."
+      }
+    ]
+  },
+  "en": {
+    "slug": "mobile-document-approvals",
+    "title": "Mobile document approvals: enough context, secure, never blind",
+    "description": "How to approve construction documents on a phone quickly but with context: what to check before approving, account security and habits that prevent blind approval.",
+    "category": "Digital transformation",
+    "author": "ConBase team",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Construction executives spend much of their time away from the office: on site, with clients, at the bank. If every approval waits for them to sit at a computer, documents pile up and sites wait. Approving on the phone is the obvious answer. It also brings a less discussed risk: blind approval – tapping “Approve” on a notification without really knowing what is being approved."
+      },
+      {
+        "type": "p",
+        "text": "This article covers how to approve documents on a phone quickly but with enough context: what an approver needs to see before deciding, which documents deserve the full version, account security on mobile devices, and habits that prevent blind approvals."
+      },
+      {
+        "type": "h2",
+        "text": "What is blind approval and why is it dangerous?"
+      },
+      {
+        "type": "p",
+        "text": "Blind approval happens when a decision is based only on the title or amount, without seeing the content, the steps already taken or comments made. On a phone the risk is higher: the screen is small, users are usually doing something else, and apps are often optimised for “one tap and done”."
+      },
+      {
+        "type": "p",
+        "text": "The consequence is more than one bad decision. When senior approvers approve blindly, people below learn that approval is a formality, and the quality of submissions declines. The whole control chain erodes without anyone noticing."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "blind-vs-context",
+          "kind": "compare",
+          "title": "Blind approval versus approval with context on a phone",
+          "caption": "Mobile approval is only safe when the approver sees the core facts and can open the source document when needed.",
+          "alt": "Comparison of blind approval based only on title and amount with contextual mobile approval: seeing document type, project, submitter, current step, earlier steps' history, opening the source document and returning with a reason.",
+          "left": {
+            "title": "Blind approval",
+            "items": [
+              "Sees only title and amount",
+              "No idea what earlier steps said",
+              "Approves straight from a notification",
+              "No way to see the full document"
+            ]
+          },
+          "right": {
+            "title": "Approval with context",
+            "items": [
+              "Sees type, project, submitter, step",
+              "Reviews history and earlier comments",
+              "Opens the source document when needed",
+              "Returns or rejects with a reason"
+            ]
+          }
+        }
+      },
+      {
+        "type": "h2",
+        "text": "What should approvers see before tapping approve?"
+      },
+      {
+        "type": "p",
+        "text": "Not everything has to fit on a phone screen. But there is a minimum set without which you should not approve:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Document type and number: purchase request, order, contract, variation, payment request…",
+          "Related project and value.",
+          "Submitter and submission time.",
+          "Current workflow step and due time.",
+          "History of previous steps: who approved, who returned, and their comments.",
+          "A link to the full source document – lines, terms, attachments."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Which documents deserve the full version?"
+      },
+      {
+        "type": "p",
+        "text": "A practical rule: small, routine documents already checked at lower levels can be approved from the summary. Documents creating large commitments – subcontracts, variation appendices, orders above threshold – should be opened in full, even on a phone. If the content is too complex for a small screen, the right decision is to leave it for the computer or return it asking for an explanation, not to approve it to clear the queue."
+      },
+      {
+        "type": "quote",
+        "text": "Fast approval is the goal; approving without knowing what you approved is the risk."
+      },
+      {
+        "type": "h2",
+        "text": "Approving a document on a phone, step by step"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "mobile-approval-flow",
+          "kind": "flow",
+          "title": "Approving a document on a phone",
+          "caption": "Reviewing history and opening the source document is what separates contextual approval from blind approval.",
+          "alt": "Mobile document approval process: receive notification, open the approval inbox, read the document summary, review step history and open the source document, decide to approve, return or reject with a reason.",
+          "highlight": 3,
+          "steps": [
+            {
+              "label": "Get notified",
+              "detail": "Pending count shows in the navigation bar"
+            },
+            {
+              "label": "Open the inbox",
+              "detail": "Overdue items are flagged"
+            },
+            {
+              "label": "Read the summary",
+              "detail": "Type, number, project, value, submitter"
+            },
+            {
+              "label": "Check history, source",
+              "detail": "Earlier steps and the source document"
+            },
+            {
+              "label": "Decide",
+              "detail": "Approve, return or reject with a reason"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "A small but important detail: returning and rejecting should require a reason, while approval can carry an optional comment. A short reason such as “no comparison quotes” or “quantity exceeds estimate, please explain” lets the submitter fix the right thing and resubmit quickly instead of phoning to ask."
+      },
+      {
+        "type": "h2",
+        "text": "When should you wait and approve on a computer?"
+      },
+      {
+        "type": "p",
+        "text": "A phone suits most day-to-day documents, but some cases call for a pause. These are not hard rules, but signals that a decision needs more context than a small screen can give:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Documents that require comparing options, such as a bid comparison across several suppliers or subcontractors.",
+          "Contracts or appendices with new clauses that differ from the company's standard template.",
+          "Variations that significantly change a work item's budget and need checking against the project cost report.",
+          "Documents returned several times, where the discussion history must be read carefully.",
+          "Any document the approver does not fully understand – that feeling is the reason to stop."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "In these cases, rather than leaving the document idle, the approver can return it from the phone asking for an explanation, or note it for handling on a computer the same day before it falls due."
+      },
+      {
+        "type": "h2",
+        "text": "Account security when approving on a phone"
+      },
+      {
+        "type": "p",
+        "text": "Phones get lost, picked up by others and used on untrusted networks. For accounts that can approve payments or contracts, apply at least:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Two-factor authentication (authenticator app or email code) for every account with approval rights.",
+          "Prefer passkeys tied to the device and biometrics over passwords.",
+          "Lock the phone screen; never keep passwords in notes or messages.",
+          "Regularly review active sessions and devices and sign out unknown or replaced ones.",
+          "Never share accounts; when away, use delegation in the system."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Habits for effective mobile approval"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Set two or three fixed times a day to clear the inbox instead of reacting to each notification.",
+          "Handle overdue items first, then high-value ones.",
+          "Flag complex documents to handle on a computer the same day so they do not go overdue.",
+          "When the same error repeats across documents, give feedback to the submitting team to fix it at source.",
+          "Do not approve while driving or in a meeting that needs your attention."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports mobile approvals"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP is a mobile-responsive web application – no separate app to install, it opens in the phone's browser. The pending approval count appears in the mobile navigation bar and notifications are delivered in-app. On a phone, the approval inbox shows each task as a card: title, document type and number, submitter, current step, value and an overdue badge. Opening a task shows the workflow timeline with earlier comments and a button to open the source document. Approvers can approve with an optional comment, or return or reject with a mandatory reason; submitters cannot approve their own documents."
+      },
+      {
+        "type": "p",
+        "text": "For security, ConBase supports multi-factor authentication (authenticator app, email code, recovery codes), passkey sign-in, QR-code sign-in approved from the phone, security policies and session and device management. Email approval, bulk approval, attachments at approval and digital signature or OTP at the moment of approval are on the roadmap."
+      },
+      {
+        "type": "p",
+        "text": "Mobile approval keeps executives from becoming bottlenecks, but only adds value when every tap is an informed decision. Enough context, secure accounts and disciplined habits are the three conditions that stop digital transformation turning into “sign fast, sign blind”."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Is approving documents on a phone safe?",
+        "a": "Yes, when accounts are protected by two-factor authentication or passkeys, the phone is screen-locked, sessions are reviewed regularly and approvers see enough information before deciding."
+      },
+      {
+        "q": "Which documents should not be approved from a phone summary alone?",
+        "a": "Large commitments such as subcontracts, variation appendices and orders above threshold should be opened in full; if too complex, handle them on a computer or return them for explanation."
+      },
+      {
+        "q": "Why should return and reject require a reason?",
+        "a": "A reason tells the submitter what to fix, shortens resubmission and leaves a trail for internal control."
+      },
+      {
+        "q": "Does ConBase have a native mobile app?",
+        "a": "No. ConBase is a mobile-responsive web application used through the browser; the approval inbox, notifications and pending count work on a phone screen."
+      },
+      {
+        "q": "Can I approve by email or in bulk in ConBase?",
+        "a": "Not yet. Email approval, bulk approval and digital signature or OTP at approval are on the roadmap; today each document is approved in the ConBase approval inbox."
+      }
+    ]
+  }
+}

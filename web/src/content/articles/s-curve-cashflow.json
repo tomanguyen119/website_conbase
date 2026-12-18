@@ -1,0 +1,480 @@
+{
+  "key": "s-curve-cashflow",
+  "published": "2026-12-18",
+  "cover": "projectCashflow",
+  "modules": [
+    "finance"
+  ],
+  "related": [
+    "project-cashflow-forecast",
+    "receivables-collection",
+    "weekly-payment-plan",
+    "supplier-payment-terms"
+  ],
+  "vi": {
+    "slug": "duong-cong-s-dong-tien-du-an",
+    "title": "Đường cong S dòng tiền dự án: đọc, lập và tìm khoảng thiếu vốn",
+    "description": "Đường cong S tiền về – tiền ra cho thấy dự án cần ứng vốn khi nào và bao nhiêu. Cách lập từ tiến độ, điều khoản thanh toán và cách đọc để tìm khoảng thiếu vốn.",
+    "category": "Tài chính & dòng tiền",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 7,
+    "body": [
+      {
+        "type": "p",
+        "text": "Một dự án có lãi trên giấy vẫn có thể làm doanh nghiệp thiếu tiền. Lý do nằm ở thời điểm: nhà thầu phải trả tiền vật tư, thầu phụ, nhân công trước, còn tiền của chủ đầu tư về sau nghiệm thu, sau hồ sơ thanh toán, sau thời gian xử lý, và một phần bị giữ lại đến khi hết bảo hành. Khoảng cách giữa tiền ra và tiền về chính là phần vốn doanh nghiệp phải tự ứng."
+      },
+      {
+        "type": "p",
+        "text": "Đường cong S dòng tiền là công cụ trực quan nhất để thấy khoảng cách đó. Bài viết này giải thích đường cong S tiền về – tiền ra là gì, cách lập từ dữ liệu sẵn có, cách đọc để tìm khoảng thiếu vốn và những yếu tố làm đường cong thay đổi."
+      },
+      {
+        "type": "h2",
+        "text": "Đường cong S dòng tiền là gì?"
+      },
+      {
+        "type": "p",
+        "text": "Nếu vẽ chi phí lũy kế của một dự án xây dựng theo thời gian, đường thường có hình chữ S: tăng chậm ở giai đoạn chuẩn bị, tăng nhanh ở giai đoạn thi công chính, rồi chậm lại ở giai đoạn hoàn thiện và bàn giao. Đường cong S dòng tiền gồm hai đường lũy kế đặt cạnh nhau:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Đường tiền ra lũy kế: tổng số tiền nhà thầu đã và sẽ chi cho vật tư, thầu phụ, nhân công, máy, chi phí chung, tính theo ngày chi tiền thực tế chứ không theo ngày phát sinh chi phí.",
+          "Đường tiền về lũy kế: tổng số tiền đã và sẽ nhận từ chủ đầu tư, gồm tạm ứng, các đợt thanh toán theo khối lượng, theo mốc và phần giữ lại được hoàn trả."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Khoảng cách theo chiều dọc giữa hai đường tại mỗi thời điểm là vị thế tiền thuần lũy kế của dự án. Khi đường tiền ra nằm trên đường tiền về, dự án đang dùng vốn của doanh nghiệp; điểm có khoảng cách lớn nhất là nhu cầu vốn đỉnh của dự án."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "cash-position",
+          "kind": "bars",
+          "title": "Vị thế tiền thuần lũy kế của dự án theo quý",
+          "caption": "Tạm ứng giúp dự án dương ở quý đầu; sau đó tiền ra vượt tiền về, nhu cầu vốn đỉnh rơi vào quý 4 trước khi được bù lại.",
+          "alt": "Biểu đồ cột ví dụ giả định về vị thế tiền thuần lũy kế của dự án theo quý, tính bằng tiền về lũy kế trừ tiền ra lũy kế: quý 1 dương 1,2 tỷ, quý 3 âm 3,5 tỷ, quý 4 âm 6,0 tỷ là nhu cầu vốn đỉnh, quý 6 âm 1,8 tỷ.",
+          "note": "Ví dụ giả định – độ cao cột là mức thiếu hoặc dư tuyệt đối",
+          "unit": "tỷ đ",
+          "items": [
+            {
+              "label": "Quý 1: dư nhờ tạm ứng",
+              "value": 1.2,
+              "tone": "muted"
+            },
+            {
+              "label": "Quý 3: thiếu",
+              "value": 3.5
+            },
+            {
+              "label": "Quý 4: thiếu (đỉnh)",
+              "value": 6.0,
+              "tone": "accent"
+            },
+            {
+              "label": "Quý 6: thiếu",
+              "value": 1.8
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Lập đường cong S tiền ra – tiền về như thế nào?"
+      },
+      {
+        "type": "p",
+        "text": "Không cần phần mềm phức tạp để lập một đường cong S đủ dùng. Cần ba nguồn dữ liệu: tiến độ, ngân sách và điều khoản thanh toán của các hợp đồng."
+      },
+      {
+        "type": "h3",
+        "text": "Đường tiền ra"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Phân bổ ngân sách chi phí theo thời gian dựa trên tiến độ thi công: hạng mục nào làm tháng nào thì chi phí của hạng mục đó phát sinh tháng đó.",
+          "Dịch chuyển chi phí phát sinh sang ngày chi tiền theo điều khoản của từng loại: nhà cung cấp vật tư trả sau 30 ngày, thầu phụ trả sau nghiệm thu và hồ sơ khoảng 30 đến 45 ngày, lương trả hằng tháng.",
+          "Trừ phần giữ lại với thầu phụ: phần này chi muộn hơn, thường sau bàn giao hoặc hết bảo hành.",
+          "Thêm các khoản tạm ứng cho nhà cung cấp, thầu phụ ở đúng thời điểm chi."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Đường tiền về"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Tạm ứng hợp đồng từ chủ đầu tư ở thời điểm dự kiến nhận.",
+          "Giá trị thanh toán theo từng đợt: khối lượng hoàn thành theo tiến độ, chuyển thành hồ sơ thanh toán, cộng thời gian chủ đầu tư xử lý theo hợp đồng.",
+          "Trừ phần thu hồi tạm ứng và phần giữ lại ở mỗi đợt.",
+          "Phần giữ lại được hoàn trả ở thời điểm bàn giao hoặc hết bảo hành."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Khi có cả hai đường, cộng dồn theo tháng và đặt cạnh nhau. Nên bắt đầu đường cong bằng số tiền đã thực thu, thực chi của dự án đến nay, rồi nối phần dự báo phía sau."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "build-steps",
+          "kind": "flow",
+          "title": "Các bước lập đường cong S dòng tiền dự án",
+          "caption": "Bước dịch chuyển theo điều khoản thanh toán quan trọng nhất: đường cong S chi phí không phải là đường cong S tiền.",
+          "alt": "Quy trình năm bước lập đường cong S dòng tiền dự án: phân bổ chi phí theo tiến độ, dịch sang ngày chi theo điều khoản, lập tiền về theo đợt thanh toán, cộng dồn và so sánh, tìm điểm thiếu vốn đỉnh.",
+          "highlight": 1,
+          "steps": [
+            {
+              "label": "Chi phí theo tiến độ",
+              "detail": "Ngân sách hạng mục rải theo tháng thi công"
+            },
+            {
+              "label": "Dịch theo điều khoản",
+              "detail": "Từ ngày phát sinh sang ngày chi tiền"
+            },
+            {
+              "label": "Tiền về theo đợt",
+              "detail": "Tạm ứng, thanh toán, giữ lại, thu hồi"
+            },
+            {
+              "label": "Cộng dồn, đặt cạnh nhau",
+              "detail": "Bắt đầu từ số thực thu, thực chi"
+            },
+            {
+              "label": "Tìm điểm thiếu vốn",
+              "detail": "Khoảng cách lớn nhất và thời điểm"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Đọc đường cong S để tìm khoảng thiếu vốn"
+      },
+      {
+        "type": "p",
+        "text": "Khi đã có hai đường, ba điểm cần đọc:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Thời điểm đường tiền ra vượt đường tiền về lần đầu: từ đây dự án bắt đầu dùng vốn của doanh nghiệp. Tạm ứng càng lớn, điểm này càng muộn.",
+          "Khoảng cách lớn nhất và thời điểm xảy ra: đây là nhu cầu vốn đỉnh, con số phòng tài chính cần chuẩn bị nguồn, như hạn mức tín dụng hoặc vốn tự có.",
+          "Thời điểm hai đường gặp lại: dự án tự cân đối được tiền, thường muộn hơn nhiều so với ngày bàn giao vì phần giữ lại."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "Đường cong S chi phí cho biết dự án tốn bao nhiêu; đường cong S tiền cho biết doanh nghiệp phải ứng bao nhiêu và khi nào."
+      },
+      {
+        "type": "p",
+        "text": "Ở cấp công ty, đường cong của từng dự án cần được cộng lại. Hai dự án có nhu cầu vốn đỉnh cùng một quý có thể gây áp lực lớn hơn nhiều so với từng dự án riêng lẻ. Đây là lý do nên xem dòng tiền dự án cùng với dòng tiền toàn công ty, có tính số dư tiền hiện có và mức tồn quỹ tối thiểu."
+      },
+      {
+        "type": "h2",
+        "text": "Những yếu tố làm đường cong S thay đổi"
+      },
+      {
+        "type": "p",
+        "text": "Đường cong S không cố định; nó nên được cập nhật ít nhất hằng tháng. Những thay đổi thường gặp:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Chủ đầu tư thanh toán chậm hơn hợp đồng: đường tiền về dịch sang phải, khoảng thiếu vốn sâu hơn.",
+          "Tiến độ chậm: cả hai đường dịch sang phải, nhưng chi phí chung theo thời gian vẫn chạy nên đường tiền ra dịch ít hơn.",
+          "Giá vật tư tăng: đường tiền ra cao hơn.",
+          "Thầu phụ, nhà cung cấp yêu cầu thanh toán sớm hơn: đường tiền ra dịch sang trái.",
+          "Phát sinh ngoài dự toán: tiền ra tăng ngay, tiền về chỉ tăng khi phát sinh được duyệt và thanh toán."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Cách quản trị tốt là lập một vài kịch bản cho các yếu tố này và so sánh với đường cơ sở, thay vì chỉ có một dự báo duy nhất. Ví dụ giả định: nếu chủ đầu tư chậm thanh toán 45 ngày, nhu cầu vốn đỉnh có thể tăng từ 6 tỷ lên 8 tỷ đồng và kéo dài thêm một quý."
+      },
+      {
+        "type": "h2",
+        "text": "Dùng đường cong S để ra quyết định"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Trước khi ký hợp đồng: đánh giá điều khoản tạm ứng, chu kỳ thanh toán, tỷ lệ giữ lại ảnh hưởng thế nào đến nhu cầu vốn đỉnh; đưa vào đàm phán.",
+          "Khi đàm phán với thầu phụ, nhà cung cấp: điều khoản thanh toán của họ nên khớp với chu kỳ tiền về của dự án.",
+          "Trong thi công: ưu tiên hoàn thiện hồ sơ thanh toán đúng hạn, vì mỗi ngày chậm lập hồ sơ là một ngày đường tiền về dịch sang phải.",
+          "Ở cấp công ty: sắp xếp thời điểm khởi công các dự án để các đỉnh nhu cầu vốn không trùng nhau."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ dự báo dòng tiền dự án như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trong ConBase Construction ERP, dự báo dòng tiền dự án và toàn công ty được tổng hợp từ dữ liệu sẵn có: công nợ phải thu, phải trả còn mở theo hạn; hợp đồng doanh thu chưa lập công nợ (tạm ứng, mốc thanh toán, khối lượng phân bổ theo tiến độ WBS kèm độ trễ thanh toán của điều khoản, thu hồi giữ lại); đơn mua hàng đã duyệt theo ngày giao và điều khoản; ngân sách còn lại chưa cam kết rải theo tiến độ; và các khoản dự kiến do người dùng nhập. Phần đã lập công nợ không bị đếm trùng. Mỗi dòng mang nhãn đã ghi sổ, người dùng xác nhận, dự báo hay kịch bản, kèm chứng từ nguồn."
+      },
+      {
+        "type": "p",
+        "text": "Dự báo được tổng hợp theo ngày, tuần, tháng hoặc quý với đầu kỳ, thu, chi, thuần, cuối kỳ và số dư thấp nhất; với dự án, đầu kỳ là số đã thu trừ số đã chi, và khoảng thiếu vốn là số tiền phải ứng để dự án không âm. Màn hình hiển thị cột thu, chi theo kỳ và đường số dư cuối kỳ, kèm bảng số liệu – hai đường lũy kế tiền về, tiền ra riêng biệt có thể dựng từ bảng này. Kịch bản như chủ đầu tư thanh toán chậm, giá vật tư thay đổi, khối lượng chậm, thầu phụ đòi thanh toán sớm, phát sinh ngoài dự toán được áp lên bản sao để so với kế hoạch gốc. Khoảng trống dữ liệu, như hợp đồng thiếu độ trễ thanh toán hay đơn hàng thiếu ngày giao, được liệt kê rõ. Hệ thống không vay vốn, không chuyển tiền."
+      },
+      {
+        "type": "p",
+        "text": "Đường cong S dòng tiền không đòi hỏi dữ liệu mới, chỉ đòi hỏi đặt tiến độ, ngân sách và điều khoản thanh toán cạnh nhau. Làm điều đó đều đặn mỗi tháng, doanh nghiệp sẽ biết trước khi nào cần tiền thay vì phát hiện khi tài khoản đã cạn."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Đường cong S chi phí và đường cong S dòng tiền khác nhau thế nào?",
+        "a": "Đường cong S chi phí vẽ chi phí lũy kế theo thời điểm phát sinh. Đường cong S dòng tiền vẽ tiền ra và tiền về lũy kế theo ngày thực chi, thực thu, sau khi tính điều khoản thanh toán, tạm ứng và giữ lại."
+      },
+      {
+        "q": "Nhu cầu vốn đỉnh của dự án là gì?",
+        "a": "Là khoảng cách lớn nhất giữa tiền ra lũy kế và tiền về lũy kế trong suốt dự án – số vốn tối đa doanh nghiệp phải ứng cho dự án tại một thời điểm."
+      },
+      {
+        "q": "Bao lâu nên cập nhật đường cong S dòng tiền?",
+        "a": "Ít nhất hằng tháng, sau khi chốt số liệu chi phí và thanh toán; và ngay khi có thay đổi lớn như chủ đầu tư thông báo chậm thanh toán hoặc tiến độ bị điều chỉnh."
+      },
+      {
+        "q": "Có cần đường cong S cho từng dự án nếu đã có dòng tiền công ty?",
+        "a": "Có. Đường của từng dự án cho biết dự án nào đang dùng vốn nhiều nhất và vì sao; cộng các đường dự án lại mới thấy áp lực vốn của toàn công ty theo thời gian."
+      }
+    ]
+  },
+  "en": {
+    "slug": "project-cash-flow-s-curve",
+    "title": "Project cash flow S-curve: read it, build it, find the funding gap",
+    "description": "The cash-in and cash-out S-curve shows when and how much a project needs funding. How to build it from schedule and payment terms, and read it to find the funding gap.",
+    "category": "Finance & cash flow",
+    "author": "ConBase team",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "A project that is profitable on paper can still leave the company short of cash. The reason is timing: the contractor pays for materials, subcontractors and labour first, while the client’s money arrives after certification, after the payment claim, after processing time, with part retained until the defects period ends. The gap between cash out and cash in is the capital the company must fund itself."
+      },
+      {
+        "type": "p",
+        "text": "The cash flow S-curve is the clearest way to see that gap. This article explains what the cash-in and cash-out S-curve is, how to build it from existing data, how to read it to find the funding gap and what makes the curve move."
+      },
+      {
+        "type": "h2",
+        "text": "What is a cash flow S-curve?"
+      },
+      {
+        "type": "p",
+        "text": "If you plot a construction project’s cumulative cost over time, the line usually forms an S: slow during mobilisation, fast during main construction, slow again in finishing and handover. A cash flow S-curve consists of two cumulative lines side by side:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Cumulative cash out: everything the contractor has paid and will pay for materials, subcontractors, labour, plant and overheads, by payment date rather than cost date.",
+          "Cumulative cash in: everything received and to be received from the client, including advances, progress and milestone payments and released retention."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "The vertical distance between the two lines at any time is the project’s cumulative net cash position. When cash out sits above cash in, the project is using company money; the point of greatest distance is the project’s peak funding requirement."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "cash-position",
+          "kind": "bars",
+          "title": "Cumulative net cash position by quarter",
+          "caption": "The advance keeps the project positive in the first quarter; then cash out overtakes cash in and the peak requirement falls in quarter 4 before it recovers.",
+          "alt": "Hypothetical bar chart of a project’s cumulative net cash position by quarter, cash in minus cash out: quarter 1 positive VND 1.2 billion, quarter 3 short VND 3.5 billion, quarter 4 short VND 6.0 billion at peak, quarter 6 short VND 1.8 billion.",
+          "note": "Hypothetical example – bar height is the absolute shortfall or surplus",
+          "unit": "VND bn",
+          "items": [
+            {
+              "label": "Q1: surplus from advance",
+              "value": 1.2,
+              "tone": "muted"
+            },
+            {
+              "label": "Q3: shortfall",
+              "value": 3.5
+            },
+            {
+              "label": "Q4: shortfall (peak)",
+              "value": 6.0,
+              "tone": "accent"
+            },
+            {
+              "label": "Q6: shortfall",
+              "value": 1.8
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "How do you build a cash-in and cash-out S-curve?"
+      },
+      {
+        "type": "p",
+        "text": "A usable S-curve does not require complex software. It needs three sources: the schedule, the budget and the payment terms of the contracts."
+      },
+      {
+        "type": "h3",
+        "text": "The cash-out line"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Spread the cost budget over time according to the construction schedule: each work item’s cost falls in the months it is built.",
+          "Shift cost from the date incurred to the payment date according to each type’s terms: suppliers paid after 30 days, subcontractors paid 30 to 45 days after certification and claim, wages monthly.",
+          "Deduct subcontractor retention: it is paid later, usually after handover or the defects period.",
+          "Add advances to suppliers and subcontractors when they are paid."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "The cash-in line"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "The client’s contract advance when expected.",
+          "Each payment instalment: work completed per schedule, turned into a payment claim, plus the client’s processing time under the contract.",
+          "Deduct advance recovery and retention from each instalment.",
+          "Retention released at handover or at the end of the defects period."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "With both lines, accumulate month by month and place them together. Start the curve with the project’s actual receipts and payments to date, then attach the forecast."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "build-steps",
+          "kind": "flow",
+          "title": "Steps to build a project cash flow S-curve",
+          "caption": "Shifting by payment terms is the key step: a cost S-curve is not a cash S-curve.",
+          "alt": "Five steps to build a project cash flow S-curve: spread cost by schedule, shift to payment dates by terms, build cash in by instalment, accumulate side by side, find the peak funding point.",
+          "highlight": 1,
+          "steps": [
+            {
+              "label": "Cost by schedule",
+              "detail": "Spread work item budgets by month"
+            },
+            {
+              "label": "Shift by payment terms",
+              "detail": "From cost date to payment date"
+            },
+            {
+              "label": "Cash in by instalment",
+              "detail": "Advance, payments, retention, recovery"
+            },
+            {
+              "label": "Accumulate side by side",
+              "detail": "Start from actual receipts and payments"
+            },
+            {
+              "label": "Find the funding gap",
+              "detail": "Largest distance and when it occurs"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Reading the S-curve to find the funding gap"
+      },
+      {
+        "type": "p",
+        "text": "With both lines in place, read three points:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "When cash out first overtakes cash in: from here the project uses company funds. The larger the advance, the later this happens.",
+          "The largest distance and when it occurs: the peak funding requirement, which finance must cover from credit lines or equity.",
+          "When the two lines meet again: the project becomes self-funding, usually well after handover because of retention."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "A cost S-curve tells you what the project costs; a cash S-curve tells you how much the company must fund and when."
+      },
+      {
+        "type": "p",
+        "text": "At company level, project curves must be added up. Two projects peaking in the same quarter can create far more pressure than either alone. That is why project cash flow should be viewed together with company cash flow, including cash on hand and the minimum cash balance."
+      },
+      {
+        "type": "h2",
+        "text": "What makes the S-curve move?"
+      },
+      {
+        "type": "p",
+        "text": "The S-curve is not fixed; update it at least monthly. Common changes:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "The client pays later than the contract: cash in moves right and the gap deepens.",
+          "The schedule slips: both lines move right, but time-related overheads keep running so cash out moves less.",
+          "Material prices rise: cash out is higher.",
+          "Subcontractors or suppliers demand earlier payment: cash out moves left.",
+          "Unbudgeted variations: cash out rises immediately, cash in only once the variation is approved and paid."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Good practice is to run a few scenarios for these factors and compare them with the baseline rather than relying on a single forecast. Hypothetical example: if the client pays 45 days late, peak funding might rise from VND 6 billion to VND 8 billion and last one quarter longer."
+      },
+      {
+        "type": "h2",
+        "text": "Using the S-curve for decisions"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Before signing a contract: assess how advance terms, payment cycle and retention affect peak funding, and use that in negotiation.",
+          "When negotiating with subcontractors and suppliers: align their payment terms with the project’s cash-in cycle.",
+          "During construction: prioritise timely payment claims, since every day of delay moves cash in to the right.",
+          "At company level: schedule project starts so funding peaks do not coincide."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports project cash flow forecasting"
+      },
+      {
+        "type": "p",
+        "text": "In ConBase Construction ERP, project and company cash flow forecasts are compiled from existing data: open receivables and payables by due date; revenue contracts not yet invoiced (advances, payment milestones, quantities spread by WBS progress with the payment delay in the terms, retention release); approved purchase orders by delivery date and terms; uncommitted remaining budget spread by progress; and expected items entered by users. Amounts already recorded as receivables or payables are not counted twice. Every line is labelled actual, user-confirmed, forecast or scenario, with its source document."
+      },
+      {
+        "type": "p",
+        "text": "The forecast is grouped by day, week, month or quarter with opening, in, out, net, closing and lowest balance; for a project, the opening position is cash received minus cash paid, and the funding gap is the amount needed to keep the project from going negative. The screen shows cash in and cash out bars per period with a closing balance line, plus a data table – separate cumulative cash-in and cash-out lines can be built from that table. Scenarios such as late client payment, material price changes, slower quantities, early subcontractor payment and unbudgeted variations are applied to a copy and compared with the baseline. Data gaps, such as contracts without a payment delay or orders without a delivery date, are listed. The system never borrows or transfers money."
+      },
+      {
+        "type": "p",
+        "text": "A cash flow S-curve needs no new data, only the schedule, the budget and the payment terms placed side by side. Done every month, it tells the company when it will need money before the account runs dry."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How does a cost S-curve differ from a cash flow S-curve?",
+        "a": "A cost S-curve plots cumulative cost by the date it is incurred. A cash flow S-curve plots cumulative cash out and cash in by actual payment and receipt dates, after payment terms, advances and retention."
+      },
+      {
+        "q": "What is a project’s peak funding requirement?",
+        "a": "The largest distance between cumulative cash out and cumulative cash in over the project – the maximum capital the company must put into the project at any one time."
+      },
+      {
+        "q": "How often should the cash flow S-curve be updated?",
+        "a": "At least monthly after cost and payment figures are closed, and immediately after major changes such as notice of late client payment or a revised schedule."
+      },
+      {
+        "q": "Is a project S-curve needed if there is a company cash flow forecast?",
+        "a": "Yes. Each project’s curve shows which project uses most capital and why; adding project curves together shows the company’s funding pressure over time."
+      }
+    ]
+  }
+}

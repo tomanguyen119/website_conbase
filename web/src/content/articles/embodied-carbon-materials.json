@@ -1,0 +1,477 @@
+{
+  "key": "embodied-carbon-materials",
+  "published": "2026-12-18",
+  "cover": "carbonInsights",
+  "modules": [
+    "carbon",
+    "materials"
+  ],
+  "related": [
+    "construction-carbon-accounting",
+    "material-coding",
+    "emission-factor-governance",
+    "esg-report-draft"
+  ],
+  "vi": {
+    "slug": "carbon-ham-chua-vat-lieu-xay-dung",
+    "title": "Carbon hàm chứa trong vật liệu xây dựng: thép, xi măng, bê tông",
+    "description": "Carbon hàm chứa trong vật liệu xây dựng là gì, vì sao thép, xi măng, bê tông chiếm phần lớn phát thải công trình, và cách so sánh phương án vật liệu một cách trung thực.",
+    "category": "Chuyển đổi số",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 7,
+    "body": [
+      {
+        "type": "p",
+        "text": "Carbon hàm chứa (embodied carbon) trong vật liệu xây dựng là lượng khí nhà kính phát sinh để sản xuất vật liệu trước khi nó được đưa vào công trình: khai thác nguyên liệu, nung clinker, luyện thép, sản xuất và vận chuyển. Với nhiều công trình, đây là phần phát thải lớn nhất, lớn hơn nhiều so với nhiên liệu máy thi công hay điện công trường. Khác với phát thải vận hành, carbon hàm chứa đã “khóa” vào công trình ngay khi vật liệu được chọn và mua. Vì vậy, nếu muốn giảm, thời điểm hiệu quả nhất là khi thiết kế và khi chọn vật liệu. Bài viết này giải thích carbon hàm chứa là gì, vì sao thép, xi măng và bê tông là trọng tâm, và cách so sánh phương án vật liệu sao cho trung thực."
+      },
+      {
+        "type": "h2",
+        "text": "Carbon hàm chứa được tính trong giai đoạn nào?"
+      },
+      {
+        "type": "p",
+        "text": "Các tiêu chuẩn đánh giá vòng đời công trình thường chia vòng đời thành các giai đoạn. Cách gọi phổ biến:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "life-stages",
+          "kind": "stack",
+          "title": "Các giai đoạn vòng đời liên quan đến carbon của vật liệu",
+          "caption": "Khi nói carbon hàm chứa của vật liệu, nhiều nguồn chỉ tính giai đoạn sản xuất (từ khai thác đến cổng nhà máy); cần ghi rõ ranh giới khi so sánh.",
+          "alt": "Sơ đồ các giai đoạn vòng đời công trình liên quan carbon hàm chứa vật liệu xây dựng: sản xuất vật liệu từ khai thác đến cổng nhà máy, vận chuyển đến công trường, thi công lắp đặt, sử dụng và bảo trì, cuối vòng đời phá dỡ xử lý.",
+          "layers": [
+            {
+              "label": "Cuối vòng đời",
+              "detail": "Phá dỡ, vận chuyển, xử lý, tái chế"
+            },
+            {
+              "label": "Sử dụng, bảo trì",
+              "detail": "Sửa chữa, thay thế trong vòng đời"
+            },
+            {
+              "label": "Thi công, lắp đặt",
+              "detail": "Hao hụt, năng lượng tại công trường"
+            },
+            {
+              "label": "Vận chuyển",
+              "detail": "Từ nhà máy đến công trường"
+            },
+            {
+              "label": "Sản xuất vật liệu",
+              "detail": "Khai thác đến cổng nhà máy"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Giai đoạn sản xuất (thường gọi là từ khai thác đến cổng nhà máy – cradle to gate) chiếm phần lớn carbon hàm chứa của các vật liệu chính. Khi so sánh hai nguồn số liệu, câu hỏi đầu tiên luôn là: hai hệ số có cùng ranh giới không? So sánh hệ số “đến cổng nhà máy” với hệ số “đến công trường” là so sánh khập khiễng."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao thép, xi măng và bê tông là trọng tâm?"
+      },
+      {
+        "type": "p",
+        "text": "Ba nhóm vật liệu này có hai đặc điểm cùng lúc: khối lượng sử dụng rất lớn trong công trình, và quá trình sản xuất tiêu tốn nhiều năng lượng."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Xi măng: phát thải chủ yếu từ quá trình nung clinker, gồm cả nhiên liệu đốt lò và phản ứng hóa học khi nung đá vôi. Xi măng có tỷ lệ clinker thấp hơn, dùng phụ gia khoáng, thường có hệ số thấp hơn.",
+          "Bê tông: carbon hàm chứa phụ thuộc chủ yếu vào lượng và loại xi măng trong cấp phối. Cùng mác bê tông, cấp phối khác nhau có thể có phát thải khác nhau đáng kể.",
+          "Thép: phụ thuộc mạnh vào công nghệ luyện, ví dụ lò cao từ quặng hay lò điện từ thép phế liệu, và nguồn điện sử dụng."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Các vật liệu khác như nhôm, kính, gạch nung, vật liệu cách nhiệt cũng có hệ số đáng kể, nhưng tổng ảnh hưởng tùy vào khối lượng sử dụng trong từng công trình."
+      },
+      {
+        "type": "quote",
+        "text": "Hệ số phát thải của cùng một loại vật liệu có thể khác nhau đáng kể giữa các nhà sản xuất; dùng một con số trung bình cho mọi nguồn cung là che mất cơ hội giảm phát thải lớn nhất."
+      },
+      {
+        "type": "h2",
+        "text": "Lấy hệ số carbon hàm chứa ở đâu?"
+      },
+      {
+        "type": "p",
+        "text": "Có ba nguồn chính, với mức độ cụ thể giảm dần:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Tuyên bố môi trường sản phẩm (EPD) của chính nhà sản xuất, cho đúng sản phẩm, đã được thẩm định theo tiêu chuẩn.",
+          "Hệ số trung bình ngành hoặc quốc gia, do hiệp hội hoặc cơ quan công bố.",
+          "Cơ sở dữ liệu quốc tế, dùng khi chưa có nguồn trong nước, cần lưu ý khác biệt về công nghệ và nguồn điện."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Dù dùng nguồn nào, mỗi hệ số cần ghi rõ nguồn, năm công bố, đơn vị, ranh giới hệ thống và thời gian áp dụng. Bài viết không đưa ra hệ số cụ thể cho từng vật liệu, vì con số phù hợp phụ thuộc vào nguồn cung thực tế của từng dự án."
+      },
+      {
+        "type": "h2",
+        "text": "So sánh phương án vật liệu thế nào cho trung thực?"
+      },
+      {
+        "type": "p",
+        "text": "So sánh carbon giữa các phương án vật liệu là cách dùng số liệu có giá trị nhất, nhưng cũng dễ sai nhất. Một số nguyên tắc:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "So sánh trên cùng chức năng: cùng một cấu kiện, cùng yêu cầu kỹ thuật, không so sánh 1 tấn thép với 1 m3 bê tông.",
+          "Dùng khối lượng của từng phương án: phương án dùng vật liệu nhẹ hơn có thể cần khối lượng khác; khối lượng do thiết kế quyết định.",
+          "Cùng ranh giới hệ số: cùng “đến cổng nhà máy” hoặc cùng “đến công trường”.",
+          "Nói rõ những gì chưa tính: vận chuyển, hao hụt thi công, độ bền và bảo trì.",
+          "Phương án chưa có hệ số không được coi là phát thải bằng 0."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Ví dụ giả định: ba phương án bê tông cho phần thân"
+      },
+      {
+        "type": "p",
+        "text": "Giả sử ban chỉ huy cần so sánh ba phương án bê tông cho cùng khối lượng phần thân, cùng mác thiết kế: cấp phối thông thường, cấp phối dùng xi măng có phụ gia khoáng, và cấp phối thay một phần xi măng bằng tro bay theo chấp thuận của thiết kế. Với hệ số do nhà cung cấp công bố, kết quả có thể như sau."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "option-compare",
+          "kind": "bars",
+          "title": "Carbon hàm chứa của ba phương án bê tông cùng khối lượng",
+          "caption": "Chênh lệch tính trên giai đoạn sản xuất vật liệu, cùng khối lượng; chưa gồm vận chuyển, hao hụt. Lựa chọn cuối cùng vẫn cần kỹ sư thiết kế đánh giá kỹ thuật.",
+          "alt": "Biểu đồ cột ví dụ giả định so sánh carbon hàm chứa vật liệu: phương án bê tông thông thường 410 tấn CO2e, xi măng có phụ gia khoáng 350 tấn CO2e, thay một phần xi măng bằng tro bay 300 tấn CO2e cho cùng khối lượng.",
+          "note": "Ví dụ giả định – hệ số theo nhà cung cấp",
+          "unit": "tấn CO2e",
+          "items": [
+            {
+              "label": "Cấp phối thông thường",
+              "value": 410,
+              "tone": "muted"
+            },
+            {
+              "label": "Xi măng có phụ gia khoáng",
+              "value": 350
+            },
+            {
+              "label": "Thay một phần bằng tro bay",
+              "value": 300,
+              "tone": "accent"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Con số chỉ có ý nghĩa khi đi kèm điều kiện: cùng khối lượng, cùng ranh giới, hệ số có nguồn. Quyết định cuối cùng còn phụ thuộc cường độ, thời gian đạt cường độ, chi phí, nguồn cung và chấp thuận của thiết kế, chủ đầu tư."
+      },
+      {
+        "type": "h2",
+        "text": "Nhà thầu thi công có thể làm gì với carbon hàm chứa?"
+      },
+      {
+        "type": "p",
+        "text": "Nhà thầu thường không quyết định thiết kế, nhưng vẫn có nhiều cách tác động:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Đề xuất phương án vật liệu tương đương có hệ số thấp hơn khi được phép đề xuất thay thế.",
+          "Yêu cầu nhà cung cấp cung cấp EPD hoặc hệ số có nguồn trong hồ sơ chào giá.",
+          "Giảm hao hụt vật liệu: hao hụt thép, bê tông cũng là carbon hàm chứa bị lãng phí.",
+          "Ghi nhận chính xác vật liệu đã xuất cho công trình để có số liệu thực tế thay vì ước tính theo dự toán."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Đưa yêu cầu carbon vào hồ sơ mời chào giá"
+      },
+      {
+        "type": "p",
+        "text": "Khi doanh nghiệp đã quen với số liệu, có thể đưa yêu cầu cung cấp hệ số phát thải hoặc EPD vào hồ sơ mời chào giá vật liệu chính. Ban đầu đây chỉ là thông tin tham khảo, không phải tiêu chí loại; dần dần, khi thị trường có nhiều dữ liệu hơn, nó có thể trở thành một tiêu chí chấm điểm cùng với giá, chất lượng và tiến độ giao hàng."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ theo dõi carbon hàm chứa vật liệu như thế nào?"
+      },
+      {
+        "type": "p",
+        "text": "Trong phân hệ Phát triển bền vững & Carbon của ConBase, phát thải của vật liệu được tính từ chính các chứng từ vật tư: phiếu xuất kho cho công trình, phiếu nhập trả lại kho và dòng đơn hàng giao thẳng công trình đã có hóa đơn. Hệ số vật liệu do doanh nghiệp khai báo, có thể gắn cho từng vật tư hoặc cho nhóm vật tư, kèm nguồn, năm, phiên bản, ranh giới và thời gian hiệu lực; khi tính, hệ số cụ thể của vật tư được ưu tiên hơn hệ số của nhóm."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Công cụ so sánh phương án vật liệu cho phép so sánh từ 2 đến 10 phương án, mỗi phương án là một vật tư và khối lượng, hiển thị phát thải và chênh lệch so với phương án đầu tiên, cùng nguồn và năm của hệ số đã dùng.",
+          "Phép so sánh chỉ dùng hệ số sản xuất vật liệu đã cấu hình; không gồm vận chuyển, hao hụt thi công hay khác biệt khối lượng do thiết kế; phương án chưa có hệ số không được so sánh.",
+          "Tổng quan phát thải hiển thị theo vật liệu, theo dự án và theo tháng, giúp tìm vật liệu chiếm tỷ trọng lớn."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "ConBase không cung cấp sẵn hệ số phát thải và chưa hỗ trợ nhập EPD tự động; thư viện hệ số và nhập EPD đang trong lộ trình phát triển. Số liệu là số liệu quản trị nội bộ, không phải chứng nhận."
+      },
+      {
+        "type": "p",
+        "text": "Carbon hàm chứa được quyết định từ lúc chọn vật liệu. Một phép so sánh trung thực – cùng chức năng, cùng ranh giới, hệ số có nguồn – là bước đầu tiên để nhà thầu tham gia giảm phát thải mà không phải hứa những con số không kiểm chứng được."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Carbon hàm chứa trong vật liệu xây dựng là gì?",
+        "a": "Là lượng khí nhà kính phát sinh để sản xuất vật liệu, từ khai thác nguyên liệu đến khi vật liệu rời nhà máy, và tùy phạm vi có thể gồm cả vận chuyển đến công trường."
+      },
+      {
+        "q": "Vì sao xi măng có carbon hàm chứa cao?",
+        "a": "Chủ yếu do quá trình nung clinker, vừa đốt nhiều nhiên liệu vừa giải phóng CO2 từ phản ứng nung đá vôi. Vì vậy tỷ lệ clinker trong xi măng ảnh hưởng lớn đến hệ số."
+      },
+      {
+        "q": "EPD là gì và có cần thiết không?",
+        "a": "EPD là tuyên bố môi trường sản phẩm do nhà sản xuất công bố, đã được thẩm định theo tiêu chuẩn. Đây là nguồn hệ số cụ thể nhất cho một sản phẩm; khi chưa có, có thể dùng hệ số trung bình có nguồn rõ ràng."
+      },
+      {
+        "q": "Có thể so sánh carbon của thép và bê tông trực tiếp không?",
+        "a": "Không nên so sánh theo đơn vị khối lượng. Cần so sánh hai phương án thực hiện cùng một chức năng, ví dụ cùng một cấu kiện, với khối lượng do thiết kế xác định cho từng phương án."
+      },
+      {
+        "q": "Nhà thầu có thể giảm carbon hàm chứa khi không quyết định thiết kế không?",
+        "a": "Có, bằng cách đề xuất vật liệu tương đương có hệ số thấp hơn khi được phép, yêu cầu nhà cung cấp cung cấp hệ số có nguồn, và giảm hao hụt vật liệu tại công trường."
+      }
+    ]
+  },
+  "en": {
+    "slug": "embodied-carbon-construction-materials",
+    "title": "Embodied carbon in construction materials: steel, cement, concrete",
+    "description": "What embodied carbon in construction materials is, why steel, cement and concrete dominate project emissions, and how to compare material options honestly.",
+    "category": "Digital transformation",
+    "author": "ConBase team",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Embodied carbon in construction materials is the greenhouse gas released to produce materials before they reach the project: extracting raw materials, burning clinker, making steel, manufacturing and transport. On many projects it is the largest share of emissions, far greater than plant fuel or site electricity. Unlike operational emissions, embodied carbon is locked into the building as soon as materials are chosen and bought. So the most effective time to reduce it is during design and material selection. This article explains what embodied carbon is, why steel, cement and concrete are the focus, and how to compare material options honestly."
+      },
+      {
+        "type": "h2",
+        "text": "Which life-cycle stages does embodied carbon cover?"
+      },
+      {
+        "type": "p",
+        "text": "Whole-life assessment standards usually divide a building's life into stages. In common terms:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "life-stages",
+          "kind": "stack",
+          "title": "Life-cycle stages relevant to material carbon",
+          "caption": "When people quote a material's embodied carbon, many sources count only production (cradle to gate); state the boundary whenever you compare.",
+          "alt": "Life-cycle stages relevant to embodied carbon in construction materials: material production cradle to gate, transport to site, construction and installation, use and maintenance, end of life demolition and disposal.",
+          "layers": [
+            {
+              "label": "End of life",
+              "detail": "Demolition, transport, disposal, recycling"
+            },
+            {
+              "label": "Use and maintenance",
+              "detail": "Repairs and replacements over the life"
+            },
+            {
+              "label": "Construction",
+              "detail": "Waste and energy on site"
+            },
+            {
+              "label": "Transport",
+              "detail": "Factory to site"
+            },
+            {
+              "label": "Material production",
+              "detail": "Cradle to factory gate"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "The production stage – cradle to gate – accounts for most of the embodied carbon of the main materials. When comparing two data sources, the first question is always whether the factors share the same boundary. Comparing a cradle-to-gate factor with a cradle-to-site factor is not like for like."
+      },
+      {
+        "type": "h2",
+        "text": "Why are steel, cement and concrete the focus?"
+      },
+      {
+        "type": "p",
+        "text": "These three groups combine two traits: very large quantities in a building, and energy-intensive production."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Cement: emissions come mainly from clinker production, both kiln fuel and the chemical reaction when limestone is heated. Cements with less clinker, using mineral additions, usually have lower factors.",
+          "Concrete: embodied carbon depends mostly on the amount and type of cement in the mix. For the same strength class, different mixes can differ significantly.",
+          "Steel: strongly depends on the production route, such as blast furnace from ore or electric arc furnace from scrap, and on the electricity source."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Other materials such as aluminium, glass, fired bricks and insulation also have significant factors, but their overall impact depends on quantities in each project."
+      },
+      {
+        "type": "quote",
+        "text": "Factors for the same material can differ markedly between manufacturers; using one average for every supplier hides the biggest reduction opportunity."
+      },
+      {
+        "type": "h2",
+        "text": "Where do embodied carbon factors come from?"
+      },
+      {
+        "type": "p",
+        "text": "There are three main sources, from most to least specific:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "The manufacturer's environmental product declaration (EPD) for the exact product, verified to a standard.",
+          "Industry or national average factors published by associations or authorities.",
+          "International databases, used when no local source exists, bearing in mind differences in technology and electricity mix."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Whatever the source, each factor needs its source, publication year, unit, system boundary and validity period. This article gives no specific factors for each material, because the right number depends on each project's actual supply."
+      },
+      {
+        "type": "h2",
+        "text": "How do you compare material options honestly?"
+      },
+      {
+        "type": "p",
+        "text": "Comparing the carbon of material options is the most valuable use of the data, and the easiest to get wrong. Some principles:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Compare equal function: the same element and performance requirement, not 1 tonne of steel against 1 m3 of concrete.",
+          "Use each option's own quantities: a lighter option may need a different quantity, which the design determines.",
+          "Use the same factor boundary: both cradle-to-gate or both cradle-to-site.",
+          "State what is excluded: transport, construction waste, durability and maintenance.",
+          "An option without a factor is never treated as zero emissions."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Hypothetical example: three concrete options for the superstructure"
+      },
+      {
+        "type": "p",
+        "text": "Suppose the site team compares three concrete options for the same superstructure volume and design strength: a standard mix, a mix using cement with mineral additions, and a mix replacing part of the cement with fly ash as approved by the designer. Using supplier-published factors, the result might look like this."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "option-compare",
+          "kind": "bars",
+          "title": "Embodied carbon of three concrete options, same volume",
+          "caption": "Differences cover material production only, for the same volume; transport and waste are excluded. The final choice still needs the design engineer's technical review.",
+          "alt": "Hypothetical bar chart comparing embodied carbon of construction materials: standard concrete mix 410 tonnes CO2e, cement with mineral additions 350 tonnes CO2e, partial fly ash replacement 300 tonnes CO2e for the same volume.",
+          "note": "Hypothetical example – supplier factors",
+          "unit": "t CO2e",
+          "items": [
+            {
+              "label": "Standard mix",
+              "value": 410,
+              "tone": "muted"
+            },
+            {
+              "label": "Cement with mineral additions",
+              "value": 350
+            },
+            {
+              "label": "Partial fly ash replacement",
+              "value": 300,
+              "tone": "accent"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "The numbers only mean something with their conditions: the same volume, the same boundary, sourced factors. The final decision also depends on strength, strength gain time, cost, supply and approval by the designer and client."
+      },
+      {
+        "type": "h2",
+        "text": "What can a contractor do about embodied carbon?"
+      },
+      {
+        "type": "p",
+        "text": "Contractors often do not control the design, but they still have levers:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Propose equivalent materials with lower factors when substitutions are allowed.",
+          "Ask suppliers to include EPDs or sourced factors in their quotations.",
+          "Reduce material waste: wasted steel and concrete is wasted embodied carbon.",
+          "Record exactly what material was issued to the project, so figures are actual rather than estimated from the estimate."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Put carbon requirements into requests for quotation"
+      },
+      {
+        "type": "p",
+        "text": "Once the team is used to the data, it can ask suppliers of main materials to provide emission factors or EPDs in their quotations. At first this is information only, not a pass-fail criterion; as more market data becomes available, it can become a scoring criterion alongside price, quality and delivery."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports embodied carbon tracking"
+      },
+      {
+        "type": "p",
+        "text": "In ConBase's Sustainability & Carbon module, material emissions are calculated from the material documents themselves: stock issues to the project, returns to store and invoiced purchase-order lines delivered straight to site. Material factors are entered by the company, for an individual material or a material category, with source, year, version, boundary and validity; a material's own factor takes precedence over its category's."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "The material options tool compares 2 to 10 options, each a material and quantity, showing emissions and the difference from the first option, together with the source and year of the factor used.",
+          "The comparison uses only configured material production factors; it excludes transport, construction waste and design-driven quantity differences, and options without a factor are not compared.",
+          "Emission overviews by material, project and month help identify the materials with the largest share."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "ConBase does not ship emission factors and does not yet import EPDs automatically; a factor library and EPD import are on the development roadmap. Figures are internal management data, not a certification."
+      },
+      {
+        "type": "p",
+        "text": "Embodied carbon is decided when materials are chosen. An honest comparison – equal function, same boundary, sourced factors – is the first step for contractors to help reduce emissions without promising numbers nobody can verify."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is embodied carbon in construction materials?",
+        "a": "The greenhouse gas released to produce materials, from raw material extraction until they leave the factory, and depending on the boundary, transport to site as well."
+      },
+      {
+        "q": "Why does cement have high embodied carbon?",
+        "a": "Mainly because of clinker production, which burns a lot of fuel and releases CO2 when limestone is heated. The clinker share in cement therefore strongly affects its factor."
+      },
+      {
+        "q": "What is an EPD and is it necessary?",
+        "a": "An environmental product declaration is published by the manufacturer and verified to a standard. It is the most specific factor source for a product; without one, a clearly sourced average factor can be used."
+      },
+      {
+        "q": "Can steel and concrete be compared directly?",
+        "a": "Not per unit of mass. Compare two options that perform the same function, such as the same element, using the quantities the design gives for each option."
+      },
+      {
+        "q": "Can a contractor reduce embodied carbon without controlling the design?",
+        "a": "Yes, by proposing lower-carbon equivalents where substitutions are allowed, asking suppliers for sourced factors, and reducing material waste on site."
+      }
+    ]
+  }
+}

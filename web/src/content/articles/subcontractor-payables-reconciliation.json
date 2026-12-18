@@ -1,0 +1,569 @@
+{
+  "key": "subcontractor-payables-reconciliation",
+  "published": "2026-12-18",
+  "cover": "payables",
+  "modules": [
+    "finance",
+    "subcontracts"
+  ],
+  "related": [
+    "payables-management",
+    "subcontractor-progress-payment",
+    "retention-and-guarantees",
+    "subcontract-final-account"
+  ],
+  "vi": {
+    "slug": "doi-chieu-cong-no-thau-phu",
+    "title": "Đối chiếu công nợ thầu phụ định kỳ: biên bản, chênh lệch, giữ lại",
+    "description": "Đối chiếu công nợ thầu phụ định kỳ giúp hai bên thống nhất số phải trả, tiền giữ lại và tạm ứng chưa thu hồi. Quy trình, nguồn chênh lệch thường gặp và cách xử lý.",
+    "category": "Tài chính & dòng tiền",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 7,
+    "body": [
+      {
+        "type": "p",
+        "text": "Cuối dự án, nhiều nhà thầu chính mới phát hiện số công nợ với thầu phụ trên sổ của mình khác xa con số thầu phụ đòi. Thầu phụ tính cả khối lượng chưa nghiệm thu, nhà thầu chính quên một khoản tạm ứng chưa thu hồi, hai bên hiểu khác nhau về tiền giữ lại. Việc gỡ rối sau hai năm thi công tốn nhiều thời gian và thường kết thúc bằng một thỏa hiệp mà không bên nào hài lòng."
+      },
+      {
+        "type": "p",
+        "text": "Đối chiếu công nợ thầu phụ định kỳ – hằng quý hoặc tại mỗi mốc quan trọng – giúp phát hiện chênh lệch khi còn nhỏ và còn nhớ nguyên nhân. Bài viết này trình bày nội dung cần đối chiếu, quy trình thực hiện, các nguồn chênh lệch thường gặp và cách xử lý tiền giữ lại."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao phải đối chiếu công nợ thầu phụ định kỳ?"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Phát hiện sớm chênh lệch về khối lượng, đơn giá, khấu trừ khi hồ sơ gốc còn đầy đủ.",
+          "Có căn cứ cho kế hoạch dòng tiền: biết chính xác còn phải trả bao nhiêu, khi nào.",
+          "Giảm tranh chấp khi quyết toán và thanh lý hợp đồng.",
+          "Phục vụ kiểm toán và quyết toán thuế: biên bản đối chiếu có xác nhận của hai bên là chứng từ quan trọng theo thông lệ.",
+          "Kiểm soát rủi ro thanh toán vượt: trả nhiều hơn giá trị đã nghiệm thu hoặc vượt giá trị hợp đồng."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "Một chênh lệch nhỏ được đối chiếu hằng quý rẻ hơn rất nhiều so với một tranh chấp lớn khi thanh lý hợp đồng."
+      },
+      {
+        "type": "h2",
+        "text": "Đối chiếu công nợ thầu phụ gồm những nội dung gì?"
+      },
+      {
+        "type": "p",
+        "text": "Biên bản đối chiếu công nợ với thầu phụ nên đi từ giá trị hợp đồng xuống số còn phải trả, để hai bên thấy được từng bước:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "balance-build",
+          "kind": "matrix",
+          "title": "Từ giá trị hợp đồng đến số còn phải trả thầu phụ",
+          "caption": "Mỗi dòng là một điểm hai bên có thể hiểu khác nhau; đối chiếu từng dòng thay vì chỉ so con số cuối.",
+          "alt": "Bảng ví dụ giả định đối chiếu công nợ thầu phụ: giá trị hợp đồng và phát sinh, khối lượng nghiệm thu đã duyệt, thu hồi tạm ứng, tiền giữ lại, đã thanh toán, còn phải trả; so sánh số của nhà thầu chính và thầu phụ.",
+          "note": "Ví dụ giả định, đơn vị triệu đồng",
+          "corner": "Khoản mục",
+          "columns": [
+            "Số nhà thầu chính",
+            "Số thầu phụ",
+            "Chênh lệch"
+          ],
+          "rows": [
+            {
+              "label": "HĐ + phát sinh đã duyệt",
+              "cells": [
+                "8.500",
+                "8.900",
+                "400 – phát sinh chờ"
+              ]
+            },
+            {
+              "label": "Nghiệm thu đã duyệt",
+              "cells": [
+                "5.200",
+                "5.600",
+                "400 – đợt chưa duyệt"
+              ]
+            },
+            {
+              "label": "Thu hồi tạm ứng",
+              "cells": [
+                "600",
+                "400",
+                "200 – cách tính %"
+              ]
+            },
+            {
+              "label": "Giữ lại 5%",
+              "cells": [
+                "260",
+                "260",
+                "0"
+              ]
+            },
+            {
+              "label": "Đã thanh toán",
+              "cells": [
+                "3.900",
+                "3.900",
+                "0"
+              ]
+            },
+            {
+              "label": "Còn phải trả",
+              "cells": [
+                "440",
+                "1.040",
+                "600"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Giá trị hợp đồng và các phụ lục phát sinh đã ký.",
+          "Giá trị khối lượng đã nghiệm thu được duyệt, lũy kế đến ngày đối chiếu; tách riêng các đợt đang chờ duyệt.",
+          "Tạm ứng đã chi và phần đã thu hồi qua các đợt thanh toán.",
+          "Tiền giữ lại lũy kế: giữ lại bảo hành, giữ lại chờ quyết toán, theo tỷ lệ hợp đồng.",
+          "Các khoản khấu trừ khác: vật tư nhà thầu chính cấp, điện nước, phạt vi phạm theo hợp đồng, chi phí sửa lỗi.",
+          "Hóa đơn thầu phụ đã xuất và đã được ghi nhận.",
+          "Số đã thanh toán, đối chiếu theo từng lệnh chi, chứng từ ngân hàng.",
+          "Số còn phải trả, tách phần đến hạn, chưa đến hạn và phần giữ lại."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Quy trình đối chiếu định kỳ"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "recon-flow",
+          "kind": "flow",
+          "title": "Quy trình đối chiếu công nợ thầu phụ",
+          "caption": "Bước phân loại chênh lệch quyết định cách xử lý: chênh do thời điểm tự hết, chênh do bản chất phải đàm phán.",
+          "alt": "Quy trình năm bước đối chiếu công nợ thầu phụ định kỳ: chốt số liệu nội bộ, gửi bảng đối chiếu cho thầu phụ, nhận số liệu thầu phụ, phân loại và xử lý chênh lệch, ký biên bản và lưu hồ sơ.",
+          "highlight": 3,
+          "steps": [
+            {
+              "label": "Chốt số liệu nội bộ",
+              "detail": "Hợp đồng, nghiệm thu, thanh toán, khấu trừ"
+            },
+            {
+              "label": "Gửi bảng đối chiếu",
+              "detail": "Chi tiết từng đợt, không chỉ số tổng"
+            },
+            {
+              "label": "Nhận số của thầu phụ",
+              "detail": "Kèm danh sách chứng từ của họ"
+            },
+            {
+              "label": "Phân loại chênh lệch",
+              "detail": "Do thời điểm hay do bản chất"
+            },
+            {
+              "label": "Ký biên bản, lưu hồ sơ",
+              "detail": "Ghi rõ khoản còn treo và hạn xử lý"
+            }
+          ]
+        }
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Kế toán công nợ cùng QS dự án chốt số liệu nội bộ đến ngày đối chiếu, kiểm tra nghiệm thu, hóa đơn, thanh toán đã ghi nhận đầy đủ.",
+          "Gửi bảng đối chiếu chi tiết cho thầu phụ: từng đợt nghiệm thu, từng lần thanh toán, từng khoản khấu trừ.",
+          "Thầu phụ đối chiếu với sổ của họ và gửi lại số liệu, kèm danh sách chứng từ nếu có chênh lệch.",
+          "Hai bên phân loại và xử lý chênh lệch; QS và chỉ huy trưởng tham gia khi chênh lệch liên quan khối lượng.",
+          "Ký biên bản đối chiếu, ghi rõ số đã thống nhất và các khoản còn treo kèm người xử lý, thời hạn."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Ai tham gia đối chiếu?"
+      },
+      {
+        "type": "p",
+        "text": "Đối chiếu công nợ không nên là việc riêng của kế toán. Mỗi bên giữ một phần dữ liệu và một phần hiểu biết về chênh lệch:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Kế toán công nợ: hóa đơn, thanh toán, khấu trừ, số dư trên sổ.",
+          "QS hoặc kỹ sư kinh tế dự án: khối lượng nghiệm thu, đơn giá, phát sinh, cách tính thu hồi tạm ứng và giữ lại.",
+          "Chỉ huy trưởng: xác nhận khối lượng thực tế, các khoản khấu trừ do vật tư cấp, điện nước, sửa lỗi.",
+          "Giám đốc dự án: quyết định với chênh lệch do bản chất và ký biên bản theo phân cấp."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Những nguồn chênh lệch thường gặp"
+      },
+      {
+        "type": "h3",
+        "text": "Chênh lệch do thời điểm"
+      },
+      {
+        "type": "p",
+        "text": "Đây là chênh lệch sẽ tự hết khi chứng từ được xử lý: đợt nghiệm thu thầu phụ đã nộp nhưng nhà thầu chính chưa duyệt, hóa đơn đã xuất nhưng chưa được ghi nhận, khoản thanh toán đã chuyển nhưng thầu phụ chưa nhận báo có. Chỉ cần ghi rõ trong biên bản và theo dõi."
+      },
+      {
+        "type": "h3",
+        "text": "Chênh lệch do bản chất"
+      },
+      {
+        "type": "p",
+        "text": "Đây là chênh lệch cần đàm phán hoặc điều chỉnh: phát sinh thầu phụ tự tính nhưng chưa có phụ lục, cách tính thu hồi tạm ứng khác nhau, khoản khấu trừ thầu phụ không đồng ý, khối lượng đo khác nhau. Mỗi khoản cần một người phụ trách và thời hạn xử lý; không nên để kéo sang kỳ đối chiếu sau mà không có hành động."
+      },
+      {
+        "type": "h2",
+        "text": "Xử lý tiền giữ lại khi đối chiếu và quyết toán"
+      },
+      {
+        "type": "p",
+        "text": "Tiền giữ lại là nguồn tranh chấp phổ biến nhất vì kéo dài sau khi thầu phụ rời công trường. Một số nguyên tắc:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Ghi rõ trong biên bản tổng tiền giữ lại lũy kế, tách theo loại: giữ lại bảo hành, giữ lại chờ quyết toán.",
+          "Ghi điều kiện và thời điểm hoàn trả theo hợp đồng: sau nghiệm thu bàn giao, sau hết thời hạn bảo hành, hoặc khi có bảo lãnh bảo hành thay thế.",
+          "Khi quyết toán, thanh lý hợp đồng, chuyển phần giữ lại thành một khoản công nợ phải trả có ngày đến hạn, để nó xuất hiện trong kế hoạch dòng tiền và không bị quên.",
+          "Nếu có chi phí sửa lỗi bảo hành do nhà thầu chính tự làm thay, lập biên bản và khấu trừ vào tiền giữ lại theo điều khoản hợp đồng."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Cách hạch toán và các nghĩa vụ thuế liên quan đến hóa đơn, khấu trừ, tiền giữ lại nên được thống nhất với kế toán trưởng theo quy định hiện hành."
+      },
+      {
+        "type": "h2",
+        "text": "Những sai lầm thường gặp"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Chỉ đối chiếu một lần khi thanh lý hợp đồng.",
+          "So con số cuối mà không đối chiếu từng đợt, nên không tìm được nguồn chênh lệch.",
+          "Không tách đợt nghiệm thu đang chờ duyệt, gây hiểu nhầm là thiếu sót.",
+          "Quên tạm ứng chưa thu hồi khi thầu phụ dừng thi công giữa chừng.",
+          "Tiền giữ lại không có ngày đến hạn, bị quên hoặc bị đòi bất ngờ."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ đối chiếu công nợ thầu phụ như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trong ConBase Construction ERP, mỗi hợp đồng có màn hình đối chiếu cho thấy giá trị hợp đồng gồm phát sinh, nghiệm thu đã duyệt và đang chờ duyệt, các hồ sơ thanh toán (giá trị, xác nhận, hóa đơn gắn hồ sơ, đã trả) và hóa đơn đã ghi sổ, kèm danh sách vấn đề như vượt giá trị hợp đồng, hóa đơn vượt hồ sơ, lệch tiền hoặc VAT giữa hóa đơn và hồ sơ, hồ sơ chưa có hóa đơn, nghiệm thu chưa vào hồ sơ. Hồ sơ thanh toán thầu phụ lập từ nghiệm thu đã duyệt, không trùng, tính thu hồi tạm ứng theo tỷ lệ (không vượt tạm ứng đã chi), giữ lại, khấu trừ và VAT."
+      },
+      {
+        "type": "p",
+        "text": "Công nợ phải trả được theo dõi theo đối tác và dự án, có phân tích tuổi nợ và giữ lại hai chiều trong phần vốn lưu động. Khi quyết toán và thanh lý hợp đồng thầu phụ, phần giữ lại được chuyển thành công nợ có ngày đến hạn. Khi sổ cái được bật, sổ chi tiết tài khoản có thể lọc theo đối tác và dự án. Biên bản đối chiếu có chữ ký hai bên vẫn được lập theo mẫu của doanh nghiệp; ConBase cung cấp số liệu chi tiết làm căn cứ, chưa có mẫu in biên bản đối chiếu công nợ riêng, và thầu phụ chưa tự đối chiếu được trên cổng nhà cung cấp."
+      },
+      {
+        "type": "p",
+        "text": "Đối chiếu công nợ thầu phụ không phải là thủ tục kế toán cuối năm, mà là công cụ quản trị rủi ro thanh toán. Làm định kỳ, chi tiết theo từng đợt và ghi rõ khoản còn treo, nó giúp việc quyết toán và thanh lý hợp đồng diễn ra nhanh và ít tranh chấp hơn."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Bao lâu nên đối chiếu công nợ với thầu phụ một lần?",
+        "a": "Thông thường hằng quý, và thêm tại các mốc như hoàn thành giai đoạn, thầu phụ rời công trường, cuối năm tài chính hoặc trước khi quyết toán hợp đồng."
+      },
+      {
+        "q": "Biên bản đối chiếu công nợ cần những nội dung gì?",
+        "a": "Giá trị hợp đồng và phát sinh, nghiệm thu đã duyệt, tạm ứng và thu hồi, tiền giữ lại, các khoản khấu trừ, hóa đơn, số đã thanh toán và số còn phải trả, cùng danh sách khoản chênh lệch còn treo, có chữ ký đại diện hai bên."
+      },
+      {
+        "q": "Thầu phụ tính cả đợt nghiệm thu chưa duyệt thì xử lý thế nào?",
+        "a": "Ghi riêng thành chênh lệch do thời điểm trong biên bản, nêu trạng thái và thời hạn duyệt dự kiến. Số đã thống nhất chỉ gồm các đợt đã được duyệt."
+      },
+      {
+        "q": "Tiền giữ lại có cần đối chiếu nếu chưa đến hạn trả?",
+        "a": "Có. Cần thống nhất tổng tiền giữ lại lũy kế, loại giữ lại, điều kiện và thời điểm hoàn trả, để tránh tranh chấp khi hết thời hạn bảo hành."
+      }
+    ]
+  },
+  "en": {
+    "slug": "subcontractor-account-reconciliation",
+    "title": "Periodic subcontractor account reconciliation: statements, gaps, retention",
+    "description": "Regular reconciliation with subcontractors aligns amounts payable, retention and unrecovered advances. The process, common sources of differences and how to resolve them.",
+    "category": "Finance & cash flow",
+    "author": "ConBase team",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "At the end of a project, many main contractors discover that the subcontractor balance in their books is far from what the subcontractor claims. The subcontractor includes uncertified quantities, the main contractor forgets an unrecovered advance, and the two sides read retention differently. Untangling this after two years of construction takes a lot of time and usually ends in a compromise neither side likes."
+      },
+      {
+        "type": "p",
+        "text": "Reconciling subcontractor accounts regularly – quarterly or at key milestones – catches differences while they are small and the causes are still remembered. This article covers what to reconcile, the process, common sources of differences and how to treat retention."
+      },
+      {
+        "type": "h2",
+        "text": "Why reconcile subcontractor accounts regularly?"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Find differences in quantities, rates and deductions early, while source documents are complete.",
+          "Give cash flow planning a firm basis: know exactly how much remains payable and when.",
+          "Reduce disputes at final account and contract close-out.",
+          "Support audit and tax finalisation: a reconciliation statement signed by both parties is an important document in common practice.",
+          "Control overpayment risk: paying more than certified work or more than the contract value."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "A small difference reconciled each quarter is far cheaper than a large dispute at close-out."
+      },
+      {
+        "type": "h2",
+        "text": "What should a subcontractor reconciliation cover?"
+      },
+      {
+        "type": "p",
+        "text": "The reconciliation statement should step down from contract value to the balance payable, so both sides can see each step:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "balance-build",
+          "kind": "matrix",
+          "title": "From contract value to balance payable",
+          "caption": "Each line is a point where the two sides may differ; reconcile line by line rather than comparing only the final figure.",
+          "alt": "Hypothetical subcontractor reconciliation: contract value with approved variations, certified work, advance recovery, retention, paid and balance payable, comparing the main contractor’s and subcontractor’s figures.",
+          "note": "Hypothetical example, VND million",
+          "corner": "Item",
+          "columns": [
+            "Main contractor",
+            "Subcontractor",
+            "Difference"
+          ],
+          "rows": [
+            {
+              "label": "Contract + approved variations",
+              "cells": [
+                "8,500",
+                "8,900",
+                "400 – pending variation"
+              ]
+            },
+            {
+              "label": "Certified work",
+              "cells": [
+                "5,200",
+                "5,600",
+                "400 – uncertified batch"
+              ]
+            },
+            {
+              "label": "Advance recovered",
+              "cells": [
+                "600",
+                "400",
+                "200 – % method"
+              ]
+            },
+            {
+              "label": "Retention 5%",
+              "cells": [
+                "260",
+                "260",
+                "0"
+              ]
+            },
+            {
+              "label": "Paid",
+              "cells": [
+                "3,900",
+                "3,900",
+                "0"
+              ]
+            },
+            {
+              "label": "Balance payable",
+              "cells": [
+                "440",
+                "1,040",
+                "600"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Contract value and signed variation appendices.",
+          "Value of approved certifications, cumulative to the reconciliation date, with pending certifications shown separately.",
+          "Advances paid and the part recovered through payments.",
+          "Cumulative retention: defects retention and retention pending final account, at the contract rates.",
+          "Other deductions: materials supplied by the main contractor, utilities, contractual penalties, cost of remedial work.",
+          "Subcontractor invoices issued and recorded.",
+          "Amounts paid, matched to each payment order and bank record.",
+          "Balance payable, split into due, not yet due and retention."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "The periodic reconciliation process"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "recon-flow",
+          "kind": "flow",
+          "title": "Subcontractor reconciliation process",
+          "caption": "Classifying differences decides how they are handled: timing differences clear themselves, substantive ones must be negotiated.",
+          "alt": "Five-step periodic subcontractor reconciliation: close internal figures, send the statement to the subcontractor, receive the subcontractor’s figures, classify and resolve differences, sign the statement and file it.",
+          "highlight": 3,
+          "steps": [
+            {
+              "label": "Close internal figures",
+              "detail": "Contract, certifications, payments, deductions"
+            },
+            {
+              "label": "Send the statement",
+              "detail": "Detail by instalment, not just totals"
+            },
+            {
+              "label": "Receive their figures",
+              "detail": "With their list of documents"
+            },
+            {
+              "label": "Classify differences",
+              "detail": "Timing or substance"
+            },
+            {
+              "label": "Sign and file",
+              "detail": "Open items with owner and deadline"
+            }
+          ]
+        }
+      },
+      {
+        "type": "ol",
+        "items": [
+          "The payables accountant and project QS close internal figures to the reconciliation date and check that certifications, invoices and payments are fully recorded.",
+          "Send a detailed statement to the subcontractor: each certification, each payment and each deduction.",
+          "The subcontractor checks it against its own books and returns its figures, with documents for any differences.",
+          "Both sides classify and resolve differences; the QS and site manager join where quantities are involved.",
+          "Sign the reconciliation statement, stating the agreed figures and open items with an owner and deadline."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Who takes part?"
+      },
+      {
+        "type": "p",
+        "text": "Reconciliation should not be left to accounting alone. Each party holds part of the data and part of the understanding of the differences:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Payables accountant: invoices, payments, deductions and the ledger balance.",
+          "Project QS: certified quantities, rates, variations and how advance recovery and retention are calculated.",
+          "Site manager: confirms actual quantities and deductions for supplied materials, utilities and remedial work.",
+          "Project director: decides on substantive differences and signs the statement within delegated authority."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Common sources of differences"
+      },
+      {
+        "type": "h3",
+        "text": "Timing differences"
+      },
+      {
+        "type": "p",
+        "text": "These clear once documents are processed: a certification submitted by the subcontractor but not yet approved, an invoice issued but not yet recorded, a payment sent but not yet seen by the subcontractor. Note them in the statement and follow them up."
+      },
+      {
+        "type": "h3",
+        "text": "Substantive differences"
+      },
+      {
+        "type": "p",
+        "text": "These need negotiation or adjustment: variations the subcontractor has priced without an appendix, different methods of calculating advance recovery, deductions the subcontractor disputes, different measured quantities. Each needs an owner and a deadline; do not let them roll into the next reconciliation without action."
+      },
+      {
+        "type": "h2",
+        "text": "Treating retention in reconciliation and final account"
+      },
+      {
+        "type": "p",
+        "text": "Retention is the most common source of dispute because it outlasts the subcontractor’s time on site. Some principles:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "State cumulative retention in the statement, split by type: defects retention and retention pending final account.",
+          "State the conditions and timing of release under the contract: after handover, after the defects period, or against a warranty bond.",
+          "At final account and close-out, turn retention into a payable with a due date so it appears in the cash flow plan and is not forgotten.",
+          "If the main contractor carries out defect repairs itself, record them and deduct from retention under the contract terms."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Accounting treatment and tax obligations related to invoices, deductions and retention should be agreed with the chief accountant under current regulations."
+      },
+      {
+        "type": "h2",
+        "text": "Common mistakes"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Reconciling only once, at contract close-out.",
+          "Comparing only the final balance without reconciling each instalment, so differences cannot be traced.",
+          "Not separating pending certifications, which then look like errors.",
+          "Forgetting unrecovered advances when a subcontractor leaves mid-way.",
+          "Retention with no due date, forgotten or claimed unexpectedly."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports subcontractor reconciliation"
+      },
+      {
+        "type": "p",
+        "text": "In ConBase Construction ERP, each contract has a reconciliation view showing contract value including variations, certifications approved and pending, payment claims (value, certification, linked invoices, paid) and posted invoices, with a list of issues such as over contract value, invoices exceeding claims, amount or VAT mismatches between invoice and claim, claims without invoices and certifications not yet claimed. Subcontractor payment claims are built from approved certifications without duplication and calculate advance recovery by percentage (never above the advance paid), retention, deductions and VAT."
+      },
+      {
+        "type": "p",
+        "text": "Payables are tracked by partner and project, with ageing and two-way retention in the working capital view. At subcontract final account and close-out, retention becomes a payable with a due date. When the general ledger is enabled, the account ledger can be filtered by partner and project. The signed reconciliation statement is still prepared on the company’s own template; ConBase provides the detailed figures behind it but does not have a dedicated printable reconciliation statement, and subcontractors cannot yet reconcile on the supplier portal."
+      },
+      {
+        "type": "p",
+        "text": "Subcontractor reconciliation is not a year-end accounting chore but a tool for managing payment risk. Done regularly, instalment by instalment, with open items recorded, it makes final account and close-out faster and less contentious."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How often should subcontractor accounts be reconciled?",
+        "a": "Usually quarterly, plus at milestones such as the end of a phase, the subcontractor leaving site, financial year end or before contract final account."
+      },
+      {
+        "q": "What should a reconciliation statement contain?",
+        "a": "Contract value and variations, approved certifications, advances and recovery, retention, deductions, invoices, amounts paid and balance payable, with a list of open differences, signed by representatives of both parties."
+      },
+      {
+        "q": "What if the subcontractor includes a certification not yet approved?",
+        "a": "Record it separately as a timing difference with its status and expected approval date. The agreed balance includes only approved certifications."
+      },
+      {
+        "q": "Does retention need reconciling before it is due?",
+        "a": "Yes. Agree cumulative retention, its type, release conditions and timing to avoid disputes when the defects period ends."
+      }
+    ]
+  }
+}

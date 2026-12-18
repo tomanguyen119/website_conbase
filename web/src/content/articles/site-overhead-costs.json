@@ -1,0 +1,495 @@
+{
+  "key": "site-overhead-costs",
+  "published": "2026-12-18",
+  "cover": "costControl",
+  "modules": [
+    "cost",
+    "finance"
+  ],
+  "related": [
+    "overhead-allocation",
+    "cost-control-wbs-cbs",
+    "monthly-cost-report",
+    "contingency-management"
+  ],
+  "vi": {
+    "slug": "chi-phi-chung-cong-truong",
+    "title": "Chi phí chung công trường: lập ngân sách và theo dõi theo tháng",
+    "description": "Chi phí chung công trường gồm lán trại, điện nước, bảo vệ, lương ban chỉ huy. Cách lập ngân sách theo thời gian, theo dõi hằng tháng và xử lý khi kéo dài tiến độ.",
+    "category": "Quản lý chi phí",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 8,
+    "body": [
+      {
+        "type": "p",
+        "text": "Chi phí chung công trường là nhóm chi phí không gắn trực tiếp với một khối lượng cụ thể nhưng công trình không thể vận hành nếu thiếu: lán trại, văn phòng ban chỉ huy, điện nước thi công, bảo vệ, vệ sinh, lương và phụ cấp của ban chỉ huy, xe đưa đón, thiết bị văn phòng, bảo hiểm công trình. Mỗi khoản nhìn riêng thì nhỏ, nhưng cộng lại qua 18 đến 24 tháng thi công có thể chiếm một tỷ trọng đáng kể trong giá thành."
+      },
+      {
+        "type": "p",
+        "text": "Điểm khác biệt quan trọng nhất của chi phí chung công trường là nó chạy theo thời gian chứ không chạy theo khối lượng. Bê tông chỉ tốn tiền khi đổ, còn bảo vệ và lương ban chỉ huy tốn tiền mỗi tháng, kể cả tháng công trường đứng chờ bản vẽ. Bài viết này hướng dẫn cách lập ngân sách chi phí chung theo thời gian, theo dõi theo tháng và xử lý khi tiến độ bị kéo dài."
+      },
+      {
+        "type": "h2",
+        "text": "Chi phí chung công trường gồm những khoản nào?"
+      },
+      {
+        "type": "p",
+        "text": "Mỗi doanh nghiệp có cách phân nhóm riêng, nhưng danh mục dưới đây bao quát phần lớn công trình dân dụng và công nghiệp tại Việt Nam:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Nhân sự ban chỉ huy: chỉ huy trưởng, kỹ sư giám sát nội bộ, kỹ thuật viên, thủ kho, kế toán công trường, an toàn viên.",
+          "Lán trại và văn phòng công trường: dựng, thuê container, nội thất, tháo dỡ khi kết thúc.",
+          "Điện nước thi công: đấu nối, công tơ tạm, tiền điện nước hằng tháng, máy phát dự phòng.",
+          "Bảo vệ, rào chắn, biển báo, chiếu sáng công trường.",
+          "Vệ sinh công trường, thu gom phế thải, nhà vệ sinh tạm.",
+          "Phương tiện đi lại, xe đưa đón, chi phí công tác của ban chỉ huy.",
+          "Văn phòng phẩm, in ấn hồ sơ, thiết bị văn phòng, mạng internet.",
+          "Bảo hiểm công trình, phí thí nghiệm chung, chi phí tiếp khách và họp giao ban."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Nên tách hai nhóm có bản chất khác nhau: chi phí cố định một lần (dựng lán trại, đấu nối điện, tháo dỡ) và chi phí theo thời gian (lương, bảo vệ, điện nước, thuê container). Nhóm thứ hai mới là nhóm nhạy cảm với tiến độ."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "overhead-tree",
+          "kind": "tree",
+          "title": "Cấu trúc chi phí chung công trường",
+          "caption": "Tách chi phí một lần và chi phí theo tháng giúp ước tính đúng tác động khi tiến độ kéo dài.",
+          "alt": "Sơ đồ cây chi phí chung công trường gồm chi phí một lần như dựng lán trại, đấu nối điện; chi phí theo tháng như lương ban chỉ huy, bảo vệ, điện nước; và chi phí theo sự kiện như thí nghiệm, tiếp khách.",
+          "root": "Chi phí chung công trường",
+          "children": [
+            {
+              "label": "Chi phí một lần",
+              "children": [
+                "Dựng lán trại",
+                "Đấu nối điện nước",
+                "Tháo dỡ, hoàn trả mặt bằng"
+              ]
+            },
+            {
+              "label": "Chi phí theo tháng",
+              "children": [
+                "Lương ban chỉ huy",
+                "Bảo vệ, vệ sinh",
+                "Điện nước, thuê container"
+              ]
+            },
+            {
+              "label": "Chi phí theo sự kiện",
+              "children": [
+                "Thí nghiệm chung",
+                "Họp, tiếp khách",
+                "Sửa chữa lán trại"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Lập ngân sách chi phí chung theo thời gian như thế nào?"
+      },
+      {
+        "type": "p",
+        "text": "Sai lầm phổ biến là lấy một tỷ lệ phần trăm trên chi phí trực tiếp từ dự toán dự thầu rồi dùng luôn làm ngân sách thi công. Tỷ lệ đó phù hợp cho việc chào giá, nhưng không cho ban chỉ huy biết mỗi tháng được tiêu bao nhiêu. Ngân sách thi công nên được dựng từ dưới lên:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Xác định thời gian thi công kế hoạch theo tiến độ đã duyệt, chia thành các giai đoạn: chuẩn bị, phần ngầm, phần thân, hoàn thiện, bàn giao.",
+          "Lập biểu đồ nhân sự ban chỉ huy theo giai đoạn: giai đoạn phần thân thường cần nhiều kỹ sư hơn giai đoạn bàn giao.",
+          "Ước tính chi phí theo tháng cho từng khoản theo thời gian: lương, bảo vệ, điện nước, thuê container.",
+          "Cộng chi phí một lần vào đúng tháng phát sinh: dựng lán trại ở tháng đầu, tháo dỡ ở tháng cuối.",
+          "Gán mỗi khoản vào một mã chi phí gián tiếp trong cấu trúc CBS để sau này so sánh được với thực tế.",
+          "Phân kỳ ngân sách theo tháng và đối chiếu tổng với phần chi phí chung trong dự toán nội bộ đã duyệt."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Ví dụ giả định: một công trình 20 tháng có chi phí chung theo tháng khoảng 350 triệu đồng ở giai đoạn cao điểm và 200 triệu đồng ở giai đoạn đầu và cuối. Chi phí một lần khoảng 900 triệu đồng. Tổng ngân sách được dựng từ các con số này, không phải từ một tỷ lệ cố định, nên khi tiến độ thay đổi có thể tính lại ngay."
+      },
+      {
+        "type": "h3",
+        "text": "Giữ chi phí chung ở cấp dự án hay chia vào hạng mục?"
+      },
+      {
+        "type": "p",
+        "text": "Thông thường chi phí chung được lập ngân sách ở cấp toàn dự án, không chia vào từng hạng mục WBS, vì không có cơ sở chính xác để biết bao nhiêu tiền bảo vệ thuộc về móng hay mái. Khi cần biết giá thành đầy đủ theo hạng mục, doanh nghiệp phân bổ chi phí chung theo một tiêu thức thống nhất, ví dụ theo ngân sách hoặc theo chi phí trực tiếp đã thực hiện. Điều quan trọng là phân bổ phải có lý do, xem trước được và sửa được, để không làm méo lãi lỗ của hạng mục."
+      },
+      {
+        "type": "h2",
+        "text": "Theo dõi chi phí chung hằng tháng ra sao?"
+      },
+      {
+        "type": "p",
+        "text": "Vì chi phí chung chạy theo thời gian, cách đọc hiệu quả nhất là so sánh theo tháng: ngân sách phân kỳ của tháng với chi phí thực tế của tháng, và lũy kế đến tháng với lũy kế kế hoạch. Báo cáo cuối tháng nên trả lời ba câu hỏi:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Tháng này tiêu bao nhiêu so với kế hoạch tháng, khoản nào lệch nhiều nhất và vì sao.",
+          "Tốc độ tiêu bình quân ba tháng gần nhất là bao nhiêu, có xu hướng tăng không.",
+          "Với tốc độ đó và số tháng còn lại theo tiến độ mới nhất, tổng chi phí chung dự kiến khi hoàn thành là bao nhiêu."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Câu hỏi thứ ba quan trọng nhất. Một công trình có chi phí chung tháng nào cũng đúng kế hoạch nhưng bị chậm bốn tháng vẫn vượt ngân sách chi phí chung một khoản lớn. Nếu chỉ so tháng với tháng, khoản vượt này không lộ ra cho đến khi gần bàn giao."
+      },
+      {
+        "type": "quote",
+        "text": "Chi phí chung công trường không vượt vì tiêu hoang trong một tháng, mà vì công trường tồn tại lâu hơn kế hoạch."
+      },
+      {
+        "type": "h3",
+        "text": "Kiểm soát chứng từ chi phí chung"
+      },
+      {
+        "type": "p",
+        "text": "Chi phí chung thường đi qua nhiều chứng từ nhỏ: phiếu chi tiền mặt, hóa đơn điện nước, đề nghị thanh toán dịch vụ bảo vệ, bảng lương ban chỉ huy. Mỗi chứng từ cần gắn đúng dự án và đúng mã chi phí gián tiếp ngay khi lập. Nếu để kế toán gom lại cuối tháng và ghi chung một mã “chi phí khác”, báo cáo sẽ không cho biết khoản nào đang tăng. Nên quy định ngưỡng phê duyệt riêng cho chi phí chung, vì nhóm này dễ bị xem nhẹ do mỗi khoản đều nhỏ."
+      },
+      {
+        "type": "h2",
+        "text": "Xử lý khi tiến độ bị kéo dài"
+      },
+      {
+        "type": "p",
+        "text": "Kéo dài tiến độ là rủi ro lớn nhất đối với chi phí chung. Khi tiến độ có dấu hiệu chậm, ban chỉ huy và phòng kinh tế cần làm ngay bốn việc:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Ước tính chi phí chung cho mỗi tháng kéo dài: dùng tốc độ tiêu bình quân gần nhất, không dùng mức trung bình của cả dự toán.",
+          "Xác định nguyên nhân chậm và bên chịu trách nhiệm: do chủ đầu tư chậm bàn giao mặt bằng, chậm bản vẽ, hay do nhà thầu tự chậm.",
+          "Nếu nguyên nhân thuộc về chủ đầu tư, chuẩn bị hồ sơ đề nghị gia hạn kèm chi phí kéo dài, với nhật ký công trường và văn bản làm bằng chứng.",
+          "Rà soát lại cơ cấu ban chỉ huy và các khoản thuê theo tháng: trả bớt container, giảm nhân sự ở giai đoạn ít việc."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "delay-impact",
+          "kind": "bars",
+          "title": "Chậm 3 tháng làm chi phí chung tăng thế nào",
+          "caption": "Mỗi tháng kéo dài cộng thêm khoảng chi phí theo tháng của giai đoạn cuối; chi phí một lần gần như không đổi.",
+          "alt": "Biểu đồ cột ví dụ giả định về chi phí chung công trường khi chậm tiến độ: ngân sách 6,1 tỷ đồng, dự báo khi chậm 3 tháng 6,8 tỷ đồng, dự báo sau khi tinh gọn ban chỉ huy 6,5 tỷ đồng.",
+          "note": "Ví dụ giả định",
+          "unit": "tỷ đ",
+          "items": [
+            {
+              "label": "Ngân sách chi phí chung",
+              "value": 6.1,
+              "tone": "muted"
+            },
+            {
+              "label": "Dự báo khi chậm 3 tháng",
+              "value": 6.8,
+              "tone": "accent"
+            },
+            {
+              "label": "Dự báo sau khi tinh gọn",
+              "value": 6.5
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Trong ví dụ giả định trên, mỗi tháng kéo dài tốn thêm khoảng 230 triệu đồng. Việc tinh gọn ban chỉ huy và trả bớt thiết bị thuê không xóa được khoản vượt, nhưng thu hẹp nó. Phần còn lại nên được thể hiện rõ trong dự báo chi phí hoàn thành, thay vì hy vọng bù vào hạng mục khác."
+      },
+      {
+        "type": "h2",
+        "text": "Những sai lầm thường gặp"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Dùng tỷ lệ phần trăm của dự toán dự thầu làm ngân sách thi công, không có phân kỳ theo tháng.",
+          "Ghi chi phí chung vào hạng mục trực tiếp để “cân” báo cáo, làm méo lãi lỗ từng hạng mục.",
+          "Không cập nhật dự báo chi phí chung khi tiến độ thay đổi.",
+          "Không giữ bằng chứng về nguyên nhân chậm, nên không có cơ sở đề nghị bù chi phí kéo dài.",
+          "Để lại container, máy phát, dịch vụ bảo vệ thuê theo tháng sau khi đã không cần."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ quản lý chi phí chung công trường như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trong ConBase Construction ERP, danh mục mã chi phí CBS phân biệt chi phí trực tiếp và gián tiếp, cố định và biến đổi. Ngân sách dự án được lập theo ma trận WBS × mã chi phí, cho phép đặt dòng ngân sách ở cấp toàn dự án và phân kỳ theo tháng; màn hình Kiểm soát chi phí đặt kế hoạch tháng cạnh thực hiện tháng và lũy kế. Phiếu chi phí và hóa đơn mua vào được gắn dự án và mã chi phí ngay khi lập; phiếu chi phí đi qua quy trình phê duyệt trước khi được ghi vào chi phí của dự án."
+      },
+      {
+        "type": "p",
+        "text": "Chức năng phân bổ chi phí chung chia các chứng từ chưa gắn hạng mục cho các hạng mục WBS theo ngân sách hiện hành hoặc theo chi phí trực tiếp đã thực hiện, luôn có bước xem trước và bắt buộc nhập lý do; phân bổ sửa hoặc hủy được sau. Kịch bản chậm tiến độ ước tính chi phí theo thời gian của mỗi mã cho N tháng kéo dài dựa trên thực hiện ba tháng gần nhất (hoặc ngân sách chia số tháng kế hoạch) và ghi rõ cơ sở ước tính. Đây là con số ước tính để hỗ trợ quyết định, không phải hồ sơ đề nghị bù chi phí gửi chủ đầu tư."
+      },
+      {
+        "type": "p",
+        "text": "Chi phí chung công trường không cần một công cụ phức tạp, nhưng cần ba thứ: lập theo thời gian, ghi đúng mã ngay từ chứng từ, và dự báo lại mỗi khi tiến độ thay đổi. Làm được ba điều đó, doanh nghiệp sẽ thấy khoản vượt từ sớm thay vì phát hiện khi quyết toán."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Chi phí chung công trường khác chi phí quản lý doanh nghiệp thế nào?",
+        "a": "Chi phí chung công trường phát sinh tại công trình và phục vụ riêng công trình đó, như lán trại, bảo vệ, lương ban chỉ huy. Chi phí quản lý doanh nghiệp phát sinh ở văn phòng công ty và phục vụ nhiều dự án; cách hạch toán cụ thể nên thống nhất với kế toán trưởng theo quy định hiện hành."
+      },
+      {
+        "q": "Có nên phân bổ chi phí chung vào từng hạng mục WBS không?",
+        "a": "Nên lập ngân sách và ghi nhận ở cấp dự án, sau đó chỉ phân bổ khi cần giá thành đầy đủ theo hạng mục. Tiêu thức phân bổ cần thống nhất, có lý do và xem trước được để không làm méo lãi lỗ."
+      },
+      {
+        "q": "Làm sao ước tính chi phí khi tiến độ bị kéo dài?",
+        "a": "Lấy tốc độ tiêu bình quân của các khoản theo thời gian trong vài tháng gần nhất nhân với số tháng kéo dài, rồi trừ đi phần có thể cắt giảm như nhân sự hoặc thiết bị thuê không còn cần."
+      },
+      {
+        "q": "Chi phí kéo dài có được chủ đầu tư bù không?",
+        "a": "Tùy điều khoản hợp đồng và nguyên nhân chậm. Nhà thầu cần chứng minh nguyên nhân thuộc về chủ đầu tư bằng nhật ký, văn bản và tiến độ; nên tham vấn bộ phận pháp chế hoặc hợp đồng trước khi lập hồ sơ."
+      }
+    ]
+  },
+  "en": {
+    "slug": "site-overhead-costs",
+    "title": "Site overhead costs: time-based budgeting and monthly tracking",
+    "description": "Site overheads cover site offices, utilities, security and the site team. How to budget them over time, track them monthly and respond when the schedule slips.",
+    "category": "Cost management",
+    "author": "ConBase team",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "Site overhead costs are the costs that are not tied to any specific quantity of work but without which the site cannot run: site offices and welfare, construction power and water, security, cleaning, the salaries of the site management team, transport, office equipment and project insurance. Each item looks small, but over 18 to 24 months of construction they add up to a significant share of project cost."
+      },
+      {
+        "type": "p",
+        "text": "The defining feature of site overheads is that they follow time, not quantities. Concrete only costs money when it is poured; security and site team salaries cost money every month, including months when the site is waiting for drawings. This article explains how to budget site overheads over time, track them monthly and respond when the schedule is extended."
+      },
+      {
+        "type": "h2",
+        "text": "What do site overhead costs include?"
+      },
+      {
+        "type": "p",
+        "text": "Every contractor groups them differently, but the list below covers most building and industrial projects:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Site management team: project or site manager, site engineers, technicians, storekeeper, site accountant, safety officer.",
+          "Site offices and welfare: set-up, container rental, furniture, removal at the end.",
+          "Construction power and water: connections, temporary meters, monthly bills, standby generators.",
+          "Security, hoarding, signage and site lighting.",
+          "Cleaning, waste collection and temporary toilets.",
+          "Vehicles, staff transport and travel for the site team.",
+          "Stationery, printing, office equipment and internet.",
+          "Project insurance, general testing, meetings and hospitality."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Separate two groups with different behaviour: one-off costs (setting up offices, connecting power, demobilisation) and time-related costs (salaries, security, utilities, container rental). The second group is the one that is sensitive to the schedule."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "overhead-tree",
+          "kind": "tree",
+          "title": "Structure of site overhead costs",
+          "caption": "Separating one-off and monthly costs makes it possible to estimate the real impact of a schedule extension.",
+          "alt": "Tree diagram of site overhead costs: one-off costs such as site set-up and utility connections; monthly costs such as site team salaries, security and utilities; event-driven costs such as general testing and meetings.",
+          "root": "Site overhead costs",
+          "children": [
+            {
+              "label": "One-off costs",
+              "children": [
+                "Site set-up",
+                "Utility connections",
+                "Demobilisation"
+              ]
+            },
+            {
+              "label": "Monthly costs",
+              "children": [
+                "Site team salaries",
+                "Security, cleaning",
+                "Utilities, containers"
+              ]
+            },
+            {
+              "label": "Event-driven costs",
+              "children": [
+                "General testing",
+                "Meetings, hospitality",
+                "Office repairs"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "How should you budget site overheads over time?"
+      },
+      {
+        "type": "p",
+        "text": "A common mistake is to take the overhead percentage from the tender estimate and use it as the construction budget. That percentage works for pricing, but it does not tell the site team how much it may spend each month. A construction budget should be built bottom-up:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Take the planned duration from the approved schedule and split it into phases: mobilisation, substructure, superstructure, finishes, handover.",
+          "Plan site team headcount by phase; the superstructure phase usually needs more engineers than handover.",
+          "Estimate a monthly cost for each time-related item: salaries, security, utilities, container rental.",
+          "Place one-off costs in the month they occur: set-up in the first month, removal in the last.",
+          "Assign every item to an indirect cost code in the CBS so it can later be compared with actuals.",
+          "Phase the budget by month and reconcile the total with the overhead allowance in the approved internal estimate."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Hypothetical example: a 20-month project has monthly overheads of about VND 350 million at peak and VND 200 million in the early and late phases, plus about VND 900 million of one-off costs. The budget is built from these figures rather than a fixed percentage, so it can be recalculated immediately when the schedule changes."
+      },
+      {
+        "type": "h3",
+        "text": "Keep overheads at project level or spread them to work items?"
+      },
+      {
+        "type": "p",
+        "text": "Overheads are usually budgeted at whole-project level rather than per WBS item, because there is no accurate way to say how much of the security cost belongs to the foundations or the roof. When a full cost per work item is needed, the overheads are allocated on a consistent basis, such as budget or direct cost incurred. The allocation must have a reason, be previewable and be reversible, so it does not distort item margins."
+      },
+      {
+        "type": "h2",
+        "text": "How do you track site overheads every month?"
+      },
+      {
+        "type": "p",
+        "text": "Because overheads follow time, the most useful view is monthly: the phased budget for the month against the actual cost for the month, and cumulative actual against cumulative plan. The month-end report should answer three questions:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "How much was spent this month against plan, which item deviated most and why.",
+          "What is the average monthly burn rate over the last three months and is it rising.",
+          "At that rate and with the remaining months in the latest schedule, what will total overheads be at completion."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "The third question matters most. A project whose overheads are on plan every single month but which is four months late will still overrun its overhead budget by a large amount. Comparing month against month alone hides this until handover."
+      },
+      {
+        "type": "quote",
+        "text": "Site overheads rarely overrun because of one extravagant month; they overrun because the site exists longer than planned."
+      },
+      {
+        "type": "h3",
+        "text": "Control the overhead documents"
+      },
+      {
+        "type": "p",
+        "text": "Overheads flow through many small documents: petty cash vouchers, utility bills, security service invoices, site team payroll. Each one should carry the right project and indirect cost code when it is created. If accounting lumps them together at month end under an “other costs” code, the report cannot show which item is growing. Set approval thresholds for overheads too, because small items are easy to overlook."
+      },
+      {
+        "type": "h2",
+        "text": "What to do when the schedule slips"
+      },
+      {
+        "type": "p",
+        "text": "Schedule extension is the biggest risk for site overheads. When the programme starts to slip, the site team and the commercial department should do four things immediately:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Estimate the overhead cost per extra month using the recent burn rate, not the average from the estimate.",
+          "Identify the cause of delay and who is responsible: late site handover or drawings from the client, or the contractor’s own delay.",
+          "If the cause lies with the client, prepare an extension of time request with prolongation cost, backed by the site diary and correspondence.",
+          "Review the site team and monthly rentals: return containers and reduce staff in quieter phases."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "delay-impact",
+          "kind": "bars",
+          "title": "How a 3-month delay raises site overheads",
+          "caption": "Each extra month adds roughly the late-phase monthly cost; one-off costs barely change.",
+          "alt": "Hypothetical bar chart of site overheads under delay: budget VND 6.1 billion, forecast with a 3-month delay VND 6.8 billion, forecast after slimming the site team VND 6.5 billion.",
+          "note": "Hypothetical example",
+          "unit": "VND bn",
+          "items": [
+            {
+              "label": "Overhead budget",
+              "value": 6.1,
+              "tone": "muted"
+            },
+            {
+              "label": "Forecast, 3-month delay",
+              "value": 6.8,
+              "tone": "accent"
+            },
+            {
+              "label": "Forecast after slimming",
+              "value": 6.5
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "In this hypothetical example each extra month costs about VND 230 million. Slimming the site team and returning rented equipment does not remove the overrun but narrows it. The remainder should be visible in the estimate at completion rather than hoping to recover it from another work item."
+      },
+      {
+        "type": "h2",
+        "text": "Common mistakes"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Using the tender overhead percentage as the construction budget, with no monthly phasing.",
+          "Booking overheads to direct work items to make the report look balanced, distorting item margins.",
+          "Not updating the overhead forecast when the schedule changes.",
+          "Not keeping evidence of delay causes, leaving no basis for claiming prolongation costs.",
+          "Keeping containers, generators or security services on monthly rental after they are no longer needed."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports site overhead management"
+      },
+      {
+        "type": "p",
+        "text": "In ConBase Construction ERP, the CBS cost code catalogue distinguishes direct and indirect, fixed and variable costs. The project budget is built as a WBS × cost code matrix; budget lines can sit at whole-project level and be phased by month, and the Cost Control screen shows monthly plan against monthly actual and cumulative figures. Expense documents and purchase invoices carry the project and cost code when created; expense documents go through approval before they are recorded as project cost."
+      },
+      {
+        "type": "p",
+        "text": "The overhead allocation function spreads documents with no work item across WBS items by current budget or by direct cost incurred, always with a preview and a mandatory reason; allocations can be edited or cancelled later. The delay scenario estimates time-related cost per code for N extra months from the last three months of actuals (or budget divided by planned months) and states the basis of the estimate. It is an estimate to support decisions, not a prolongation claim to send to the client."
+      },
+      {
+        "type": "p",
+        "text": "Site overheads do not need a complicated tool, but they need three things: a time-based budget, the right cost code from the source document, and a new forecast every time the schedule changes. With those in place, an overrun shows up early instead of at final account."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How do site overheads differ from head office overheads?",
+        "a": "Site overheads arise at the site and serve only that project, such as site offices, security and site team salaries. Head office overheads arise at company level and serve many projects; the accounting treatment should be agreed with the chief accountant under current regulations."
+      },
+      {
+        "q": "Should overheads be allocated to every WBS item?",
+        "a": "Budget and record them at project level, and allocate only when you need a full cost per work item. The allocation basis should be consistent, justified and previewable so item margins are not distorted."
+      },
+      {
+        "q": "How do you estimate the cost of a schedule extension?",
+        "a": "Multiply the recent average monthly burn rate of time-related items by the number of extra months, then deduct what can be cut, such as staff or rented equipment that is no longer needed."
+      },
+      {
+        "q": "Will the client pay for prolongation costs?",
+        "a": "It depends on the contract terms and the cause of delay. The contractor must show the cause lies with the client using the site diary, correspondence and the programme; consult your contracts or legal team before preparing a claim."
+      }
+    ]
+  }
+}

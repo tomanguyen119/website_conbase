@@ -1,0 +1,451 @@
+{
+  "key": "esg-report-draft",
+  "published": "2026-12-18",
+  "cover": "carbonTargets",
+  "modules": [
+    "carbon",
+    "reporting"
+  ],
+  "related": [
+    "emission-factor-governance",
+    "construction-carbon-accounting",
+    "construction-kpi-framework",
+    "embodied-carbon-materials"
+  ],
+  "vi": {
+    "slug": "muc-tieu-giam-phat-thai-bao-cao-esg-du-an",
+    "title": "Mục tiêu giảm phát thải và báo cáo ESG nháp cho dự án xây dựng",
+    "description": "Cách đặt mục tiêu giảm phát thải tuyệt đối hoặc theo cường độ cho dự án xây dựng và lập báo cáo ESG nháp trung thực: nêu rõ giả định, hệ số và khoảng trống dữ liệu.",
+    "category": "Quản trị doanh nghiệp xây dựng",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 9,
+    "body": [
+      {
+        "type": "p",
+        "text": "Ngày càng nhiều chủ đầu tư, ngân hàng và đối tác nước ngoài hỏi nhà thầu về phát thải khí nhà kính của công trình. Có doanh nghiệp được yêu cầu nêu mục tiêu giảm phát thải trong hồ sơ dự thầu, có doanh nghiệp phải gửi số liệu định kỳ cho chủ đầu tư để đưa vào báo cáo phát triển bền vững của họ. Áp lực này khiến nhiều nhà thầu vội vàng đưa ra một con số “đẹp”, trong khi dữ liệu phía sau còn mỏng và chưa ai kiểm tra."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này hướng dẫn cách đặt mục tiêu giảm phát thải cho dự án và cho doanh nghiệp một cách thực tế, và cách lập một bản báo cáo ESG nháp trung thực: nói rõ số liệu nào đã đo, số liệu nào ước tính, dùng hệ số nào, còn thiếu gì. Bản nháp như vậy có giá trị quản trị thật, và là nền móng để sau này đi tới báo cáo chính thức hoặc xác minh độc lập nếu doanh nghiệp cần."
+      },
+      {
+        "type": "h2",
+        "text": "Mục tiêu giảm phát thải của dự án xây dựng nên đặt thế nào?"
+      },
+      {
+        "type": "p",
+        "text": "Một mục tiêu có ích phải trả lời được năm câu hỏi: đo cái gì, trong phạm vi nào, so với mốc nào, đến năm nào và ai chịu trách nhiệm. Nếu thiếu một trong năm yếu tố, mục tiêu chỉ còn là khẩu hiệu. Với nhà thầu thi công, có hai kiểu mục tiêu thường dùng."
+      },
+      {
+        "type": "h3",
+        "text": "Mục tiêu tuyệt đối"
+      },
+      {
+        "type": "p",
+        "text": "Mục tiêu tuyệt đối đặt giới hạn cho tổng phát thải, ví dụ tổng phát thải Scope 1 của đội máy thi công năm sau không vượt quá một số tấn CO2e nhất định. Kiểu mục tiêu này dễ hiểu, phù hợp khi quy mô hoạt động tương đối ổn định. Nhược điểm là khi doanh nghiệp trúng thêm nhiều công trình, phát thải tuyệt đối tăng theo khối lượng thi công, và mục tiêu có thể “trượt” dù hiệu quả từng công trình đã tốt hơn."
+      },
+      {
+        "type": "h3",
+        "text": "Mục tiêu theo cường độ"
+      },
+      {
+        "type": "p",
+        "text": "Mục tiêu cường độ chia phát thải cho một đại lượng đo quy mô, phổ biến nhất trong xây dựng dân dụng là kg CO2e trên mỗi mét vuông sàn. Kiểu mục tiêu này cho phép so sánh công trình lớn với công trình nhỏ và phản ánh đúng nỗ lực cải thiện, nhưng đòi hỏi số liệu diện tích sàn chính xác và cách tính nhất quán giữa các dự án. Với công trình hạ tầng, đại lượng chia có thể khác, ví dụ theo chiều dài tuyến hoặc theo giá trị sản lượng; điều quan trọng là thống nhất và ghi rõ."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Phạm vi: Scope 1 (nhiên liệu máy thi công, máy phát của doanh nghiệp), Scope 2 (điện mua vào), Scope 3 (vật liệu, vận chuyển thuê ngoài, thầu phụ, máy thuê…). Nên nói rõ mục tiêu áp dụng cho Scope nào.",
+          "Năm gốc và giá trị gốc: lấy từ dữ liệu đã có, không lấy từ ước đoán. Nếu năm gốc còn nhiều dữ liệu ước tính, cần ghi chú.",
+          "Năm mục tiêu: ngắn hạn theo từng dự án hoặc theo năm tài chính dễ theo dõi hơn mục tiêu dài hạn mơ hồ.",
+          "Người chịu trách nhiệm: giám đốc dự án cho mục tiêu dự án, ban lãnh đạo cho mục tiêu toàn doanh nghiệp, cán bộ phụ trách ESG cho chất lượng số liệu."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "intensity-target",
+          "kind": "bars",
+          "title": "Theo dõi mục tiêu cường độ phát thải của một dự án",
+          "caption": "So với năm gốc, dự án đặt mục tiêu giảm 10% cường độ. Số hiện tại mới tính trên phần dữ liệu đã có hệ số, nên phải đọc kèm mức đầy đủ dữ liệu.",
+          "alt": "Biểu đồ cột ví dụ giả định về mục tiêu giảm phát thải theo cường độ: năm gốc 400 kg CO2e/m², mục tiêu 360 kg CO2e/m², số hiện tại 372 kg CO2e/m² tính trên dữ liệu đã có hệ số.",
+          "note": "Ví dụ giả định",
+          "unit": "kg CO2e/m²",
+          "items": [
+            {
+              "label": "Năm gốc",
+              "value": 400,
+              "tone": "muted"
+            },
+            {
+              "label": "Mục tiêu (−10%)",
+              "value": 360,
+              "tone": "accent"
+            },
+            {
+              "label": "Hiện tại (dữ liệu đã tính)",
+              "value": 372
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao báo cáo ESG của nhà thầu nên bắt đầu từ bản nháp?"
+      },
+      {
+        "type": "p",
+        "text": "Báo cáo phát triển bền vững chính thức thường phải theo một khung công bố nhất định và có thể cần xác minh độc lập. Phần lớn nhà thầu vừa và nhỏ chưa ở giai đoạn đó: dữ liệu nhiên liệu còn rời rạc, hóa đơn điện công trường chưa gom về, hệ số phát thải vật liệu chưa có nguồn thống nhất. Nếu cố đi thẳng tới báo cáo chính thức, doanh nghiệp dễ rơi vào hai lỗi: hoặc bỏ cuộc vì quá nặng, hoặc lấp chỗ trống bằng giả định không ghi lại."
+      },
+      {
+        "type": "p",
+        "text": "Bản nháp nội bộ giải quyết vấn đề này. Nó cho ban lãnh đạo thấy bức tranh hiện tại, cho cán bộ phụ trách biết phải bổ sung dữ liệu ở đâu, và khi gửi cho chủ đầu tư thì người đọc hiểu đúng mức độ tin cậy của số liệu. Một bản nháp tốt không cần hoàn hảo, nhưng phải trung thực về những gì nó chưa biết."
+      },
+      {
+        "type": "quote",
+        "text": "Một con số phát thải không kèm giả định và khoảng trống dữ liệu chỉ là một con số, chưa phải thông tin."
+      },
+      {
+        "type": "h2",
+        "text": "Báo cáo ESG nháp cho dự án cần những phần nào?"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Phạm vi và kỳ báo cáo: dự án nào, từ ngày nào đến ngày nào, Scope nào được tính, nguồn phát thải nào chưa tính.",
+          "Số liệu tổng hợp: tổng phát thải đã tính, chia theo Scope, theo nguồn (vật liệu, nhiên liệu, điện, vận chuyển, thầu phụ), theo tháng; cường độ trên mét vuông sàn nếu có diện tích.",
+          "Hệ số đã dùng: mã hệ số, nguồn công bố, năm, phiên bản, trạng thái đã xác minh hay chưa.",
+          "Mức đầy đủ dữ liệu: tỷ lệ bản ghi đã tính, đã xác minh, tỷ lệ dựa trên ước tính thay vì đo đếm hoặc hóa đơn.",
+          "Giả định: ví dụ diện tích sàn lấy theo hồ sơ thiết kế, khối lượng vật liệu lấy từ phiếu xuất kho, nhiên liệu máy thuê lấy từ nhật ký máy.",
+          "Khoảng trống dữ liệu: nhóm hoạt động chưa có hệ số, thiết bị chưa khai báo loại nhiên liệu, tháng thiếu hóa đơn điện.",
+          "Tiến độ so với mục tiêu và các hành động đề xuất cho kỳ sau."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "draft-report-layers",
+          "kind": "stack",
+          "title": "Cấu trúc một báo cáo ESG nháp trung thực",
+          "caption": "Con số tổng chỉ là lớp trên cùng. Bên dưới phải có hệ số, mức đầy đủ dữ liệu, giả định và khoảng trống để người đọc đánh giá được độ tin cậy.",
+          "alt": "Sơ đồ các lớp của báo cáo ESG nháp cho dự án xây dựng: số liệu tổng hợp và tiến độ mục tiêu, hệ số đã dùng, mức đầy đủ dữ liệu, giả định, khoảng trống dữ liệu và phần chưa bao gồm.",
+          "layers": [
+            {
+              "label": "Số liệu và tiến độ mục tiêu",
+              "detail": "Tổng phát thải theo Scope, nguồn, tháng; so với mục tiêu"
+            },
+            {
+              "label": "Hệ số đã dùng",
+              "detail": "Nguồn, năm, phiên bản, trạng thái xác minh"
+            },
+            {
+              "label": "Mức đầy đủ dữ liệu",
+              "detail": "Tỷ lệ đã tính, đã xác minh, tỷ lệ ước tính"
+            },
+            {
+              "label": "Giả định",
+              "detail": "Diện tích sàn, nguồn khối lượng, cách quy đổi đơn vị"
+            },
+            {
+              "label": "Khoảng trống, phần chưa tính",
+              "detail": "Thiếu hệ số, thiếu chứng từ, nguồn nằm ngoài phạm vi"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Những lỗi thường gặp khi lập báo cáo phát thải"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Coi “chưa có dữ liệu” là bằng 0: một tháng thiếu hóa đơn điện không có nghĩa là công trường không dùng điện. Thiếu dữ liệu phải được ghi là thiếu.",
+          "Trộn số đo đếm với số ước tính mà không phân biệt: người đọc không biết phần nào đáng tin.",
+          "Dùng hệ số không rõ nguồn hoặc không rõ năm, lấy từ một bảng tính cũ không ai còn nhớ xuất xứ.",
+          "Đếm trùng vật liệu: vừa tính từ hóa đơn mua, vừa tính từ phiếu xuất kho cho cùng một lô thép.",
+          "Đổi mốc so sánh giữa chừng để mục tiêu trông dễ đạt hơn, mà không ghi lại lý do.",
+          "Gọi bản nháp nội bộ là “báo cáo đạt chuẩn” hoặc “đã được chứng nhận” khi chưa có bên độc lập nào xác minh."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Quy trình theo dõi mục tiêu hằng tháng"
+      },
+      {
+        "type": "p",
+        "text": "Mục tiêu chỉ có ý nghĩa khi được theo dõi định kỳ cùng nhịp với các báo cáo quản trị khác. Một nhịp đơn giản cho nhà thầu là gắn việc rà soát phát thải vào buổi chốt số liệu chi phí cuối tháng của dự án, vì phần lớn dữ liệu hoạt động đến từ cùng các chứng từ: phiếu xuất kho vật tư, nhật ký máy, hóa đơn điện nước."
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Thủ kho và kế toán công trường hoàn tất ghi sổ phiếu xuất kho trong tháng; đội máy cập nhật nhật ký máy có số lít nhiên liệu.",
+          "Cán bộ phụ trách nhập các nguồn còn lại kèm chứng từ: hóa đơn điện, nước, vận chuyển thuê ngoài, số liệu từ thầu phụ.",
+          "Người khác người nhập xác minh các bản ghi quan trọng và các hệ số mới.",
+          "Giám đốc dự án xem tiến độ so với mục tiêu, danh sách khoảng trống dữ liệu và các bất thường như suất tiêu hao nhiên liệu tăng đột biến.",
+          "Hằng quý hoặc khi chủ đầu tư yêu cầu, lập bản báo cáo ESG nháp chụp lại số liệu tại thời điểm đó và lưu trữ."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Điểm cần nhấn mạnh là hành động, không phải con số. Nếu báo cáo tháng cho thấy phần lớn phát thải đến từ bê tông và thép, câu hỏi đáng thảo luận là có phương án vật liệu nào phù hợp hơn ở các hạng mục chưa thi công. Nếu nhiên liệu máy đào tăng bất thường, cần kiểm tra chạy không tải hoặc ghi nhật ký sai trước khi kết luận."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ mục tiêu phát thải và báo cáo ESG nháp như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trong phân hệ Phát triển bền vững & Carbon của ConBase Construction ERP, phát thải được tính bằng dữ liệu hoạt động nhân với hệ số do chính doanh nghiệp khai báo; hệ thống không cài sẵn hệ số. Dữ liệu vật liệu được lấy tự động từ phiếu xuất kho công trình đã ghi sổ và vật tư giao thẳng, nhiên liệu lấy từ nhật ký máy theo loại nhiên liệu khai báo của thiết bị; điện, nước, vận chuyển, chất thải, thầu phụ và thiết bị thuê được nhập tay với mức tin cậy đo đếm, theo hóa đơn (bắt buộc chứng từ) hoặc ước tính. Khi thiếu hệ số, bản ghi ở trạng thái thiếu hệ số chứ không tính bằng 0."
+      },
+      {
+        "type": "p",
+        "text": "Doanh nghiệp đặt mục tiêu tuyệt đối hoặc theo cường độ kg CO2e/m², theo năm và theo Scope, cho từng dự án hoặc toàn doanh nghiệp. Báo cáo ESG nháp chụp lại số liệu, liệt kê hệ số đã dùng kèm nguồn, năm và trạng thái xác minh, các giả định, khoảng trống dữ liệu và phần chưa bao gồm; báo cáo luôn mang trạng thái bản nháp, chưa được kiểm toán hay xác minh độc lập. Hệ thống hiện chưa xuất báo cáo theo mẫu của các khung công bố như GHG Protocol hay GRI, chưa có thư viện hệ số và chưa nhập EPD – các nội dung này đang trong lộ trình phát triển."
+      },
+      {
+        "type": "p",
+        "text": "Bắt đầu bằng một dự án, một mục tiêu và một bản nháp trung thực thường hiệu quả hơn một báo cáo dày nhưng không ai dám giải thích. Nếu doanh nghiệp muốn xem cách dữ liệu kho và nhật ký máy trở thành số liệu phát thải, có thể đăng ký buổi trao đổi với đội ngũ ConBase."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Nên đặt mục tiêu phát thải tuyệt đối hay theo cường độ cho dự án?",
+        "a": "Mục tiêu cường độ, ví dụ kg CO2e trên mét vuông sàn, phù hợp khi muốn so sánh các công trình khác quy mô. Mục tiêu tuyệt đối phù hợp với phạm vi ổn định như đội máy của doanh nghiệp. Nhiều nhà thầu dùng cả hai và ghi rõ phạm vi Scope áp dụng."
+      },
+      {
+        "q": "Báo cáo ESG nháp khác gì báo cáo phát triển bền vững chính thức?",
+        "a": "Bản nháp là tài liệu quản trị nội bộ, nêu rõ hệ số, giả định và khoảng trống dữ liệu. Báo cáo chính thức thường phải theo một khung công bố nhất định và có thể cần xác minh độc lập; bản nháp không thay thế việc đó."
+      },
+      {
+        "q": "Thiếu dữ liệu một số nguồn phát thải thì có nên ước tính cho đủ?",
+        "a": "Có thể ước tính, nhưng phải gắn nhãn ước tính, ghi phương pháp và tách riêng khỏi số liệu đo đếm hoặc theo hóa đơn. Phần không ước tính được nên liệt kê trong mục khoảng trống dữ liệu thay vì coi bằng 0."
+      },
+      {
+        "q": "Ai nên chịu trách nhiệm số liệu phát thải trong doanh nghiệp xây dựng?",
+        "a": "Giám đốc dự án chịu trách nhiệm mục tiêu của dự án, cán bộ phụ trách ESG chịu trách nhiệm phương pháp và hệ số, còn thủ kho, đội máy, kế toán công trường chịu trách nhiệm dữ liệu gốc. Người nhập không nên tự xác minh số liệu của mình."
+      },
+      {
+        "q": "ConBase có cấp chứng nhận xanh hoặc báo cáo ESG đạt chuẩn không?",
+        "a": "Không. ConBase tính phát thải từ dữ liệu và hệ số doanh nghiệp khai báo và lập báo cáo ESG nháp nội bộ. Hệ thống không cấp chứng nhận và chưa xuất báo cáo theo mẫu các khung công bố; phần này đang trong lộ trình."
+      }
+    ]
+  },
+  "en": {
+    "slug": "emission-reduction-targets-esg-report-draft",
+    "title": "Emission reduction targets and draft ESG reports for construction",
+    "description": "How to set absolute or intensity-based emission reduction targets for construction projects and write an honest draft ESG report with assumptions, factors and data gaps.",
+    "category": "Construction business management",
+    "author": "ConBase team",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "More and more clients, banks and international partners ask contractors about the greenhouse gas emissions of their projects. Some contractors are asked to state an emission reduction target in a tender; others must send periodic figures to the client for its own sustainability report. Under that pressure, many contractors rush out a “nice” number while the data behind it is thin and nobody has checked it."
+      },
+      {
+        "type": "p",
+        "text": "This article explains how to set realistic emission reduction targets for a project and for the company, and how to write an honest draft ESG report: which figures were measured, which were estimated, which factors were used and what is still missing. Such a draft has real management value and lays the foundation for formal reporting or independent verification later, if the company needs it."
+      },
+      {
+        "type": "h2",
+        "text": "How should a construction project set an emission reduction target?"
+      },
+      {
+        "type": "p",
+        "text": "A useful target answers five questions: what is measured, within which boundary, against which baseline, by which year, and who is accountable. Without any one of them the target is only a slogan. Contractors typically use two kinds of target."
+      },
+      {
+        "type": "h3",
+        "text": "Absolute targets"
+      },
+      {
+        "type": "p",
+        "text": "An absolute target caps total emissions, for example keeping next year’s Scope 1 emissions from the company’s own plant below a set number of tonnes of CO2e. It is easy to understand and suits a fairly stable scope of activity. The drawback is that when the company wins more work, absolute emissions grow with volume, and the target can be missed even though each project has become more efficient."
+      },
+      {
+        "type": "h3",
+        "text": "Intensity targets"
+      },
+      {
+        "type": "p",
+        "text": "An intensity target divides emissions by a measure of size, most commonly kg CO2e per square metre of floor area in building work. It allows large and small projects to be compared and reflects genuine improvement, but it needs accurate floor areas and a consistent method across projects. For infrastructure the divisor may differ, such as route length or output value; what matters is consistency and stating it clearly."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Boundary: Scope 1 (fuel for owned plant and generators), Scope 2 (purchased electricity), Scope 3 (materials, outsourced transport, subcontractors, hired plant). State which scopes the target covers.",
+          "Baseline year and value: taken from data you already have, not from guesswork. If the baseline contains many estimates, say so.",
+          "Target year: short-term targets per project or per financial year are easier to track than vague long-term ones.",
+          "Accountability: the project director for project targets, the board for company targets, the ESG officer for data quality."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "intensity-target",
+          "kind": "bars",
+          "title": "Tracking an emission intensity target on one project",
+          "caption": "Against the baseline the project targets a 10% intensity cut. The current figure covers only data that already has a factor, so read it with data completeness.",
+          "alt": "Hypothetical bar chart of an intensity-based emission reduction target: baseline 400 kg CO2e/m², target 360 kg CO2e/m², current 372 kg CO2e/m² calculated on data that has an emission factor.",
+          "note": "Hypothetical example",
+          "unit": "kg CO2e/m²",
+          "items": [
+            {
+              "label": "Baseline",
+              "value": 400,
+              "tone": "muted"
+            },
+            {
+              "label": "Target (−10%)",
+              "value": 360,
+              "tone": "accent"
+            },
+            {
+              "label": "Current (calculated data)",
+              "value": 372
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Why should a contractor’s ESG reporting start with a draft?"
+      },
+      {
+        "type": "p",
+        "text": "Formal sustainability reports usually follow a disclosure framework and may require independent verification. Most small and mid-sized contractors are not there yet: fuel data is scattered, site electricity bills are not collected centrally, and material emission factors have no agreed source. Jumping straight to a formal report leads to two failures: giving up because it is too heavy, or filling gaps with unrecorded assumptions."
+      },
+      {
+        "type": "p",
+        "text": "An internal draft solves this. It shows management the current picture, tells the ESG officer where data must be added, and lets a client reading it understand how reliable the figures are. A good draft does not need to be perfect, but it must be honest about what it does not yet know."
+      },
+      {
+        "type": "quote",
+        "text": "An emission figure without its assumptions and data gaps is just a number, not information."
+      },
+      {
+        "type": "h2",
+        "text": "What should a draft project ESG report contain?"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Boundary and period: which project, which dates, which scopes are included and which sources are not.",
+          "Summary figures: total calculated emissions by scope, by source and by month; intensity per square metre where floor area is known.",
+          "Factors used: factor code, published source, year, version and whether it has been verified.",
+          "Data completeness: share of records calculated, verified, and based on estimates rather than metering or invoices.",
+          "Assumptions: for example floor area from design documents, material quantities from stock issues, hired plant fuel from plant logs.",
+          "Data gaps: activity groups without a factor, equipment without a declared fuel type, months missing electricity bills.",
+          "Progress against target and proposed actions for the next period."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "draft-report-layers",
+          "kind": "stack",
+          "title": "The layers of an honest draft ESG report",
+          "caption": "The total is only the top layer. Underneath sit the factors, data completeness, assumptions and gaps that let the reader judge how reliable it is.",
+          "alt": "Diagram of the layers of a draft ESG report for a construction project: summary figures and target progress, factors used, data completeness, assumptions, data gaps and items not included.",
+          "layers": [
+            {
+              "label": "Figures and target progress",
+              "detail": "Totals by scope, source and month; versus target"
+            },
+            {
+              "label": "Factors used",
+              "detail": "Source, year, version, verification status"
+            },
+            {
+              "label": "Data completeness",
+              "detail": "Share calculated, verified and estimated"
+            },
+            {
+              "label": "Assumptions",
+              "detail": "Floor area, quantity sources, unit conversions"
+            },
+            {
+              "label": "Gaps and exclusions",
+              "detail": "Missing factors or documents, sources out of scope"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Common mistakes in emission reporting"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Treating “no data” as zero: a month without an electricity bill does not mean the site used no power. Missing data must be shown as missing.",
+          "Mixing measured and estimated figures without distinction, so readers cannot tell which part to trust.",
+          "Using factors with no known source or year, copied from an old spreadsheet nobody can trace.",
+          "Double counting materials: once from the purchase invoice and again from the stock issue of the same batch of steel.",
+          "Changing the baseline mid-way to make the target easier, without recording why.",
+          "Calling an internal draft “compliant” or “certified” when no independent party has verified it."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "A monthly routine for tracking targets"
+      },
+      {
+        "type": "p",
+        "text": "Targets only mean something when they are reviewed at the same rhythm as other management reports. A simple routine is to attach the emission review to the project’s month-end cost close, because most activity data comes from the same documents: stock issues, plant logs, utility bills."
+      },
+      {
+        "type": "ol",
+        "items": [
+          "The storekeeper and site accountant post all stock issues for the month; the plant team updates logs with fuel litres.",
+          "The ESG officer enters the remaining sources with documents: electricity and water bills, outsourced transport, subcontractor data.",
+          "Someone other than the person who entered them verifies key records and new factors.",
+          "The project director reviews progress against target, the list of data gaps and anomalies such as a sudden jump in fuel rate.",
+          "Quarterly, or when the client asks, a draft ESG report snapshots the figures at that point and is archived."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Focus on actions, not numbers. If the monthly view shows most emissions come from concrete and steel, the question worth discussing is whether a better material option exists for elements not yet built. If an excavator’s fuel use jumps, check for idling or logging errors before drawing conclusions."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports emission targets and draft ESG reports"
+      },
+      {
+        "type": "p",
+        "text": "In the Sustainability & Carbon module of ConBase Construction ERP, emissions are calculated as activity data multiplied by factors the company declares itself; no factors are preloaded. Material data comes automatically from posted site stock issues and direct deliveries, fuel from plant logs by each machine’s declared fuel type; electricity, water, transport, waste, subcontractors and hired plant are entered manually as measured, invoiced (document required) or estimated. When a factor is missing, the record is flagged as missing a factor rather than counted as zero."
+      },
+      {
+        "type": "p",
+        "text": "Companies set absolute or intensity targets in kg CO2e/m², by year and scope, for a project or the whole company. The draft ESG report snapshots the figures and lists the factors used with source, year and verification status, the assumptions, data gaps and exclusions; it is always marked as a draft that has not been audited or independently verified. The system does not yet export reports in the format of disclosure frameworks such as the GHG Protocol or GRI, has no factor library and does not import EPDs; these items are on the roadmap."
+      },
+      {
+        "type": "p",
+        "text": "Starting with one project, one target and one honest draft usually works better than a thick report nobody can explain. If you would like to see how stock and plant log data turn into emission figures, you can book a session with the ConBase team."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Should a project use an absolute or an intensity emission target?",
+        "a": "Intensity targets, such as kg CO2e per square metre, suit comparisons between projects of different sizes. Absolute targets suit a stable boundary such as the company’s own plant. Many contractors use both and state which scopes apply."
+      },
+      {
+        "q": "How is a draft ESG report different from a formal sustainability report?",
+        "a": "A draft is an internal management document stating factors, assumptions and data gaps. A formal report usually follows a disclosure framework and may need independent verification; a draft does not replace that."
+      },
+      {
+        "q": "If some sources have no data, should we estimate to fill the gap?",
+        "a": "You can estimate, but label it as an estimate, record the method and keep it separate from measured or invoiced data. Anything you cannot estimate should be listed under data gaps instead of counted as zero."
+      },
+      {
+        "q": "Who should own emission data in a construction company?",
+        "a": "The project director owns the project target, the ESG officer owns methods and factors, and storekeepers, plant teams and site accountants own the source data. Whoever enters a record should not verify it."
+      },
+      {
+        "q": "Does ConBase issue green certificates or compliant ESG reports?",
+        "a": "No. ConBase calculates emissions from the data and factors the company declares and produces internal draft ESG reports. It issues no certificates and does not yet export framework-formatted reports; that is on the roadmap."
+      }
+    ]
+  }
+}

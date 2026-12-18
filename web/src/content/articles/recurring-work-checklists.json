@@ -1,0 +1,472 @@
+{
+  "key": "recurring-work-checklists",
+  "published": "2026-12-18",
+  "cover": "workWorkflow",
+  "modules": [
+    "work"
+  ],
+  "related": [
+    "office-task-management",
+    "project-kickoff-setup",
+    "project-closeout-checklist",
+    "month-end-close-checklist"
+  ],
+  "vi": {
+    "slug": "quy-trinh-cong-viec-lap-lai-checklist-mau",
+    "title": "Quy trình công việc lặp lại và checklist mẫu cho doanh nghiệp xây dựng",
+    "description": "Chuẩn hóa việc lặp lại như khởi động dự án, bàn giao công trình, đóng sổ tháng bằng checklist mẫu: cách soạn, giao việc, duyệt hoàn thành và cải tiến sau mỗi lần dùng.",
+    "category": "Quản trị doanh nghiệp xây dựng",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 7,
+    "body": [
+      {
+        "type": "p",
+        "text": "Một doanh nghiệp xây dựng mỗi năm có thể khởi công năm, bảy công trình, bàn giao một số công trình khác và đóng sổ quản trị mười hai lần. Mỗi lần như vậy là một chuỗi hàng chục đầu việc gần như giống hệt lần trước: lập ban chỉ huy, mở mã dự án, chuẩn bị hồ sơ hoàn công, đối chiếu công nợ, chốt chi phí. Nhưng nếu hỏi “quy trình khởi động dự án của công ty gồm những bước nào”, câu trả lời thường nằm trong đầu một vài người có kinh nghiệm."
+      },
+      {
+        "type": "p",
+        "text": "Khi những người đó bận, nghỉ phép hoặc nghỉ việc, công trình mới khởi công thiếu bảo hiểm công trình, hồ sơ bàn giao thiếu bản vẽ hoàn công, tháng đóng sổ quên đối chiếu một tài khoản ngân hàng. Bài viết này hướng dẫn cách biến các việc lặp lại thành checklist mẫu: soạn ra sao, giao việc thế nào, ai xác nhận hoàn thành, và làm sao để checklist tốt dần lên sau mỗi lần dùng."
+      },
+      {
+        "type": "h2",
+        "text": "Công việc lặp lại trong doanh nghiệp xây dựng là gì?"
+      },
+      {
+        "type": "p",
+        "text": "Công việc lặp lại là những chuỗi việc xảy ra nhiều lần với cấu trúc gần như giống nhau, chỉ khác dự án, khác kỳ hoặc khác đối tác. Có thể chia thành ba nhóm theo nhịp xuất hiện."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Theo vòng đời dự án: khởi động dự án, khởi công, chuyển giai đoạn, bàn giao, đóng dự án, hết thời gian bảo hành.",
+          "Theo kỳ: chốt khối lượng và chi phí tháng, đóng sổ kế toán tháng, rà soát công nợ, báo cáo quý cho ban lãnh đạo.",
+          "Theo sự kiện: nhận hồ sơ mời thầu, ký hợp đồng thầu phụ mới, tiếp nhận thiết bị về công trường, xảy ra sự cố an toàn."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Điểm chung của ba nhóm là: hậu quả của việc bỏ sót thường xuất hiện muộn và tốn kém. Quên mở bảo lãnh tạm ứng khi ký hợp đồng chỉ lộ ra khi chủ đầu tư từ chối chuyển tiền tạm ứng; quên đối chiếu công nợ thầu phụ chỉ lộ ra khi quyết toán."
+      },
+      {
+        "type": "h2",
+        "text": "Ba checklist mẫu nên có đầu tiên"
+      },
+      {
+        "type": "p",
+        "text": "Không cần chuẩn hóa mọi thứ cùng lúc. Ba checklist dưới đây bao phủ những thời điểm rủi ro nhất của doanh nghiệp xây dựng và thường mang lại hiệu quả nhanh nhất."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "three-checklists",
+          "kind": "tree",
+          "title": "Ba checklist mẫu nên chuẩn hóa trước",
+          "caption": "Khởi động dự án, bàn giao công trình và đóng sổ tháng là ba thời điểm lặp lại có rủi ro bỏ sót cao nhất; mỗi nhóm có vài đầu mục lớn để chia việc con.",
+          "alt": "Sơ đồ cây ba checklist mẫu cho doanh nghiệp xây dựng: khởi động dự án gồm mã dự án, ban chỉ huy, ngân sách, bảo lãnh; bàn giao công trình gồm hồ sơ hoàn công, nghiệm thu, bảo hành; đóng sổ tháng gồm chốt kho, đối chiếu công nợ, khóa kỳ.",
+          "root": "Checklist mẫu",
+          "children": [
+            {
+              "label": "Khởi động dự án",
+              "children": [
+                "Mã dự án, WBS, phân quyền",
+                "Ban chỉ huy, thành viên",
+                "Ngân sách từ dự toán",
+                "Bảo lãnh, bảo hiểm"
+              ]
+            },
+            {
+              "label": "Bàn giao công trình",
+              "children": [
+                "Hồ sơ hoàn công",
+                "Nghiệm thu đưa vào sử dụng",
+                "Tài liệu vận hành, bảo hành",
+                "Thu hồi thiết bị, vật tư thừa"
+              ]
+            },
+            {
+              "label": "Đóng sổ tháng",
+              "children": [
+                "Ghi sổ phiếu kho",
+                "Đối chiếu ngân hàng, công nợ",
+                "Chốt chi phí, dự báo",
+                "Khóa kỳ"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Checklist khởi động dự án"
+      },
+      {
+        "type": "p",
+        "text": "Từ khi trúng thầu đến khi khởi công thường chỉ có vài tuần, và đây là lúc nhiều việc nền tảng bị làm vội. Checklist nên bao gồm: tạo mã dự án và cấu trúc WBS, phân quyền cho ban chỉ huy và các phòng ban, lập dự toán nội bộ và ngân sách, mở bảo lãnh thực hiện hợp đồng và bảo lãnh tạm ứng theo yêu cầu hợp đồng, mua bảo hiểm công trình, đăng ký kho công trường, chuẩn bị kế hoạch mua hàng cho các vật tư chính và kế hoạch an toàn."
+      },
+      {
+        "type": "h3",
+        "text": "Checklist bàn giao công trình"
+      },
+      {
+        "type": "p",
+        "text": "Bàn giao là lúc hồ sơ dễ thiếu nhất vì đội thi công đã bắt đầu chuyển sang công trình khác. Checklist nên liệt kê từng loại hồ sơ hoàn công, biên bản nghiệm thu hoàn thành, tài liệu hướng dẫn vận hành và bảo trì, danh mục bảo hành thiết bị, bảo lãnh bảo hành, kế hoạch thu hồi máy móc, vật tư thừa và giải phóng mặt bằng. Danh mục cụ thể phụ thuộc yêu cầu của hợp đồng và quy định hiện hành về nghiệm thu, bàn giao."
+      },
+      {
+        "type": "h3",
+        "text": "Checklist đóng sổ tháng"
+      },
+      {
+        "type": "p",
+        "text": "Đóng sổ tháng là việc lặp lại đều đặn nhất và cũng dễ trượt nhất. Checklist nên có thứ tự rõ ràng: ghi sổ toàn bộ phiếu nhập xuất kho, nghiệm thu khối lượng thầu phụ trong tháng, nhập hóa đơn mua vào, đối chiếu sao kê ngân hàng, rà soát công nợ, phân bổ chi phí chung, chốt báo cáo chi phí và dự báo từng dự án, cuối cùng mới khóa kỳ. Kế toán trưởng là người quyết định danh mục kế toán chi tiết theo chế độ áp dụng của doanh nghiệp."
+      },
+      {
+        "type": "h2",
+        "text": "Cách soạn một checklist mẫu dùng được"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Bắt đầu từ lần làm gần nhất: liệt kê những gì đã thực sự làm, không liệt kê những gì “lẽ ra nên làm”.",
+          "Mỗi dòng là một hành động kiểm tra được, bắt đầu bằng động từ: “Mở bảo lãnh tạm ứng”, không phải “Bảo lãnh”.",
+          "Gắn vai trò thực hiện thay vì tên người: “kế toán dự án”, “chỉ huy trưởng”, để mẫu dùng được cho mọi dự án.",
+          "Ghi hạn tương đối: “trong 5 ngày sau khi ký hợp đồng”, “trước ngày 5 tháng sau”.",
+          "Đánh dấu các dòng cần người duyệt hoặc cần đính kèm chứng từ.",
+          "Giữ ngắn: một checklist quá 40 dòng nên tách thành các việc con theo nhóm."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "Checklist tốt không thay kinh nghiệm, nó giữ kinh nghiệm lại khi người có kinh nghiệm vắng mặt."
+      },
+      {
+        "type": "h2",
+        "text": "Biến checklist thành công việc có người chịu trách nhiệm"
+      },
+      {
+        "type": "p",
+        "text": "Một checklist nằm trong thư mục tài liệu sẽ sớm bị quên. Nó chỉ phát huy tác dụng khi được biến thành công việc thật: mỗi lần khởi động dự án, người quản lý tạo một công việc cha, chia thành các việc con theo nhóm, giao cho đúng người, đặt hạn theo mốc thực tế và đưa danh sách kiểm tra vào từng việc. Khi đó tiến độ của checklist hiện ngay trên bảng công việc chứ không nằm trong một tệp Excel riêng."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "checklist-cycle",
+          "kind": "flow",
+          "title": "Vòng đời của một checklist mẫu",
+          "caption": "Checklist được cải tiến sau mỗi lần dùng: những gì bị sót lần này trở thành một dòng mới cho lần sau.",
+          "alt": "Quy trình sử dụng checklist mẫu trong doanh nghiệp xây dựng: soạn mẫu từ lần làm gần nhất, tạo công việc và việc con cho dự án, giao người và hạn, duyệt hoàn thành, rút kinh nghiệm và cập nhật mẫu.",
+          "steps": [
+            {
+              "label": "Soạn mẫu",
+              "detail": "Từ lần làm gần nhất, mỗi dòng một hành động"
+            },
+            {
+              "label": "Tạo việc cho dự án",
+              "detail": "Việc cha, việc con, danh sách kiểm tra"
+            },
+            {
+              "label": "Giao người, đặt hạn",
+              "detail": "Theo vai trò và mốc thực tế"
+            },
+            {
+              "label": "Duyệt hoàn thành",
+              "detail": "Dòng quan trọng cần người thứ hai xác nhận"
+            },
+            {
+              "label": "Rút kinh nghiệm",
+              "detail": "Bổ sung điều bị sót, ghi phiên bản mới"
+            }
+          ],
+          "highlight": 4
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Ai được đánh dấu “xong”?"
+      },
+      {
+        "type": "p",
+        "text": "Với các dòng như “mở bảo lãnh tạm ứng” hay “khóa kỳ kế toán”, đánh dấu xong mà không ai kiểm tra là rủi ro. Nên quy định trước những công việc cần người duyệt: người thực hiện chuyển sang chờ duyệt, người duyệt xem chứng từ đính kèm rồi mới xác nhận hoàn thành."
+      },
+      {
+        "type": "h2",
+        "text": "Duy trì và cải tiến checklist"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Chỉ định một người sở hữu cho mỗi checklist mẫu, thường là trưởng bộ phận liên quan.",
+          "Sau mỗi lần dùng, dành mười lăm phút hỏi: điều gì bị sót, dòng nào thừa, hạn nào không thực tế.",
+          "Ghi số phiên bản và ngày cập nhật để biết dự án nào dùng mẫu nào.",
+          "Rà soát lại khi có thay đổi quy định hiện hành hoặc thay đổi cơ cấu tổ chức."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ công việc lặp lại như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trong phân hệ Quản lý công việc của ConBase Construction ERP, mỗi công việc có thể có việc con tới 5 cấp và danh sách kiểm tra tới 200 mục; khi đánh dấu một mục, hệ thống ghi lại người và thời điểm. Việc cha không hoàn thành được khi còn việc con đang mở. Doanh nghiệp tự cấu hình trạng thái và bước chuyển của quy trình công việc; với công việc cần duyệt, người thực hiện không tự đưa sang hoàn thành. Tệp đính kèm, bình luận và nhắc hạn nằm ngay trong từng công việc."
+      },
+      {
+        "type": "p",
+        "text": "Một số khâu lặp lại khác đã có cơ chế riêng: WBS tạo được từ mẫu hoặc từ dự toán khi khởi động dự án, hồ sơ thanh toán có danh mục chứng từ theo mẫu và không trình được khi còn thiếu chứng từ bắt buộc, kỳ kế toán có chức năng khóa. Hiện ConBase chưa có chức năng lưu mẫu công việc hoặc tự tạo công việc lặp lại theo lịch; doanh nghiệp lưu checklist mẫu như một tài liệu và tạo công việc từ đó cho mỗi lần dùng."
+      },
+      {
+        "type": "p",
+        "text": "Bắt đầu với một checklist, dùng nó cho dự án tiếp theo và sửa nó ngay sau đó là cách nhanh nhất để kinh nghiệm của doanh nghiệp không còn phụ thuộc vào trí nhớ của vài người. Bạn có thể đăng ký buổi trao đổi với đội ngũ ConBase để xem cách tổ chức việc con và danh sách kiểm tra trên dữ liệu mẫu."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Checklist khởi động dự án xây dựng nên có những gì?",
+        "a": "Tối thiểu gồm mã dự án và WBS, phân quyền ban chỉ huy, dự toán nội bộ và ngân sách, bảo lãnh thực hiện và tạm ứng theo hợp đồng, bảo hiểm công trình, kho công trường, kế hoạch mua vật tư chính và kế hoạch an toàn."
+      },
+      {
+        "q": "Một checklist mẫu nên dài bao nhiêu?",
+        "a": "Nên giữ dưới khoảng 40 dòng. Checklist dài hơn nên tách thành các việc con theo nhóm, mỗi việc con có người phụ trách và danh sách kiểm tra riêng."
+      },
+      {
+        "q": "Ai nên sở hữu checklist mẫu?",
+        "a": "Trưởng bộ phận liên quan: giám đốc dự án cho khởi động và bàn giao, kế toán trưởng cho đóng sổ tháng. Người sở hữu chịu trách nhiệm cập nhật mẫu sau mỗi lần dùng."
+      },
+      {
+        "q": "Checklist đóng sổ tháng có thay quy định kế toán không?",
+        "a": "Không. Checklist là công cụ quản lý công việc; danh mục bút toán và kiểm tra chi tiết do kế toán trưởng quyết định theo chế độ kế toán và quy định hiện hành mà doanh nghiệp áp dụng."
+      },
+      {
+        "q": "ConBase có tự tạo công việc lặp lại theo lịch không?",
+        "a": "Chưa. ConBase có việc con, danh sách kiểm tra, quy trình trạng thái và duyệt hoàn thành, nhưng chưa có mẫu công việc hay lịch lặp lại tự động; doanh nghiệp tạo công việc từ checklist mẫu cho mỗi lần dùng."
+      }
+    ]
+  },
+  "en": {
+    "slug": "recurring-work-checklist-templates",
+    "title": "Recurring work and checklist templates for construction companies",
+    "description": "Standardise recurring work such as project kick-off, handover and month-end close with checklist templates: writing them, assigning tasks, approving and improving them.",
+    "category": "Construction business management",
+    "author": "ConBase team",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "A construction company may start five or seven projects a year, hand over others and close its management books twelve times. Each occasion is a chain of dozens of steps almost identical to the last: set up the site management team, open a project code, prepare as-built records, reconcile balances, close costs. Yet ask “what are the steps of our project kick-off?” and the answer usually lives in the heads of a few experienced people."
+      },
+      {
+        "type": "p",
+        "text": "When those people are busy, on leave or gone, a new project starts without construction insurance, a handover lacks as-built drawings, and a month-end close forgets a bank account. This article explains how to turn recurring work into checklist templates: how to write them, how to assign the work, who confirms completion and how to make each checklist better after every use."
+      },
+      {
+        "type": "h2",
+        "text": "What counts as recurring work in a construction company?"
+      },
+      {
+        "type": "p",
+        "text": "Recurring work is a chain of tasks that happens many times with nearly the same structure, differing only by project, period or counterparty. It falls into three groups by rhythm."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Project lifecycle: kick-off, start on site, phase changes, handover, close-out, end of defects liability.",
+          "Periodic: monthly quantity and cost close, accounting month-end, balance reviews, quarterly management reports.",
+          "Event-driven: receiving tender documents, signing a new subcontract, plant arriving on site, a safety incident."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "What they share is that the cost of a missed step appears late and is expensive. Forgetting the advance payment guarantee at contract signing shows up only when the client refuses to release the advance; forgetting to reconcile a subcontractor’s balance shows up only at final account."
+      },
+      {
+        "type": "h2",
+        "text": "Three checklist templates to start with"
+      },
+      {
+        "type": "p",
+        "text": "You do not need to standardise everything at once. These three checklists cover the riskiest moments for a contractor and usually pay off fastest."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "three-checklists",
+          "kind": "tree",
+          "title": "Three checklist templates to standardise first",
+          "caption": "Project kick-off, handover and month-end close are the recurring moments with the highest risk of missed steps; each has a few major headings to split into sub-tasks.",
+          "alt": "Tree of three checklist templates for construction companies: project kick-off with project code, team, budget and guarantees; handover with as-built records, acceptance and warranties; month-end close with stock posting, reconciliations and period lock.",
+          "root": "Checklist templates",
+          "children": [
+            {
+              "label": "Project kick-off",
+              "children": [
+                "Project code, WBS, access",
+                "Site team, members",
+                "Budget from estimate",
+                "Guarantees, insurance"
+              ]
+            },
+            {
+              "label": "Project handover",
+              "children": [
+                "As-built records",
+                "Completion acceptance",
+                "O&M manuals, warranties",
+                "Remove plant, surplus stock"
+              ]
+            },
+            {
+              "label": "Month-end close",
+              "children": [
+                "Post stock documents",
+                "Bank and balance reconciliation",
+                "Close costs, forecast",
+                "Lock the period"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Project kick-off checklist"
+      },
+      {
+        "type": "p",
+        "text": "Between award and start on site there are often only a few weeks, and foundational work gets rushed. The checklist should cover: project code and WBS, access rights for the site team and departments, internal estimate and budget, performance and advance payment guarantees as the contract requires, construction insurance, a site warehouse, a procurement plan for main materials and a safety plan."
+      },
+      {
+        "type": "h3",
+        "text": "Handover checklist"
+      },
+      {
+        "type": "p",
+        "text": "Handover is when records most often go missing because the team is already moving to the next project. List every type of as-built record, completion acceptance minutes, operation and maintenance manuals, equipment warranties, the defects liability guarantee, and plans to remove plant and surplus materials and clear the site. The exact list depends on the contract and current regulations on acceptance and handover."
+      },
+      {
+        "type": "h3",
+        "text": "Month-end close checklist"
+      },
+      {
+        "type": "p",
+        "text": "Month-end is the most regular recurring job and the easiest to let slip. Give it a clear order: post all stock receipts and issues, accept subcontractor quantities for the month, enter purchase invoices, reconcile bank statements, review balances, allocate overheads, close each project’s cost report and forecast, and only then lock the period. The chief accountant decides the detailed accounting steps under the company’s accounting regime."
+      },
+      {
+        "type": "h2",
+        "text": "How to write a checklist template people actually use"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Start from the last time: list what was actually done, not what “should have been done”.",
+          "Make each line a checkable action starting with a verb: “Open advance payment guarantee”, not “Guarantee”.",
+          "Name roles instead of people – “project accountant”, “site manager” – so the template works on any project.",
+          "Use relative deadlines: “within 5 days of contract signing”, “before the 5th of next month”.",
+          "Mark lines that need an approver or an attached document.",
+          "Keep it short: a checklist over about 40 lines should be split into sub-tasks by group."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "A good checklist does not replace experience; it keeps experience in place when the experienced person is away."
+      },
+      {
+        "type": "h2",
+        "text": "Turning a checklist into owned tasks"
+      },
+      {
+        "type": "p",
+        "text": "A checklist sitting in a document folder is soon forgotten. It only works when it becomes real tasks: at each kick-off, the manager creates a parent task, splits it into sub-tasks by group, assigns the right people, sets deadlines from real milestones and puts the checklist items into each task. Progress then shows on the task board instead of in a separate spreadsheet."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "checklist-cycle",
+          "kind": "flow",
+          "title": "The lifecycle of a checklist template",
+          "caption": "Each use improves the checklist: whatever was missed this time becomes a new line for next time.",
+          "alt": "Process for using checklist templates in a construction company: write the template from the last run, create tasks and sub-tasks for the project, assign owners and deadlines, approve completion, review lessons and update the template.",
+          "steps": [
+            {
+              "label": "Write the template",
+              "detail": "From the last run, one action per line"
+            },
+            {
+              "label": "Create project tasks",
+              "detail": "Parent task, sub-tasks, checklist items"
+            },
+            {
+              "label": "Assign and schedule",
+              "detail": "By role and real milestones"
+            },
+            {
+              "label": "Approve completion",
+              "detail": "Key lines confirmed by a second person"
+            },
+            {
+              "label": "Review lessons",
+              "detail": "Add what was missed, record a new version"
+            }
+          ],
+          "highlight": 4
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Who may tick “done”?"
+      },
+      {
+        "type": "p",
+        "text": "For lines such as “open advance payment guarantee” or “lock the accounting period”, ticking done without a check is risky. Decide in advance which tasks need an approver: the assignee moves the task to awaiting approval and the approver checks the attached documents before confirming completion."
+      },
+      {
+        "type": "h2",
+        "text": "Maintaining and improving checklists"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Give each template an owner, usually the relevant department head.",
+          "After each use, spend fifteen minutes asking what was missed, which lines are redundant and which deadlines are unrealistic.",
+          "Record a version number and update date so you know which project used which template.",
+          "Review templates when current regulations or the organisation structure change."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports recurring work"
+      },
+      {
+        "type": "p",
+        "text": "In the Work Management module of ConBase Construction ERP, each task can have sub-tasks up to five levels and a checklist of up to 200 items; ticking an item records who and when. A parent task cannot be completed while sub-tasks are open. Companies configure their own workflow statuses and transitions; for tasks requiring approval, the assignee cannot move the task to done. Attachments, comments and deadline reminders sit inside each task."
+      },
+      {
+        "type": "p",
+        "text": "Some other recurring steps have their own mechanisms: a WBS can be created from a template or from the estimate at kick-off, payment claims have a templated document checklist and cannot be submitted while required documents are missing, and accounting periods can be locked. ConBase does not yet offer saved task templates or automatically scheduled recurring tasks; companies keep checklist templates as documents and create tasks from them each time."
+      },
+      {
+        "type": "p",
+        "text": "Starting with one checklist, using it on the next project and fixing it right afterwards is the fastest way to stop company know-how depending on a few people’s memory. You can book a session with the ConBase team to see sub-tasks and checklists on sample data."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What should a construction project kick-off checklist include?",
+        "a": "At least the project code and WBS, site team access, internal estimate and budget, performance and advance guarantees per contract, construction insurance, a site warehouse, a procurement plan for main materials and a safety plan."
+      },
+      {
+        "q": "How long should a checklist template be?",
+        "a": "Keep it under about 40 lines. Longer checklists should be split into sub-tasks by group, each with its own owner and checklist."
+      },
+      {
+        "q": "Who should own a checklist template?",
+        "a": "The relevant department head: the project director for kick-off and handover, the chief accountant for month-end close. The owner updates the template after each use."
+      },
+      {
+        "q": "Does a month-end checklist replace accounting rules?",
+        "a": "No. It is a work management tool; the detailed entries and checks are decided by the chief accountant under the accounting regime and current regulations the company applies."
+      },
+      {
+        "q": "Does ConBase create recurring tasks automatically?",
+        "a": "Not yet. ConBase has sub-tasks, checklists, workflow statuses and completion approval, but no task templates or automatic recurring schedules; companies create tasks from a checklist template each time."
+      }
+    ]
+  }
+}

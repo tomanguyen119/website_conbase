@@ -1,0 +1,474 @@
+{
+  "key": "fixed-asset-control",
+  "published": "2026-12-18",
+  "cover": "assets",
+  "modules": [
+    "assets"
+  ],
+  "related": [
+    "construction-equipment-management",
+    "equipment-depreciation",
+    "internal-control-construction",
+    "inventory-count-average-cost"
+  ],
+  "vi": {
+    "slug": "quan-ly-tai-san-cong-cu-dung-cu-xay-dung",
+    "title": "Quản lý tài sản, công cụ dụng cụ xây dựng: điều động và kiểm kê",
+    "description": "Quản lý tài sản, công cụ dụng cụ của doanh nghiệp xây dựng theo vòng đời: lập hồ sơ, giao nhận, điều động giữa kho và công trình, kiểm kê, xử lý chênh lệch, thanh lý.",
+    "category": "Quản trị doanh nghiệp xây dựng",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 7,
+    "body": [
+      {
+        "type": "p",
+        "text": "Một doanh nghiệp xây dựng cỡ vừa có thể sở hữu hàng trăm tài sản: máy đào, cần trục, xe tải, máy phát, giàn giáo, cốp pha định hình, máy toàn đạc, máy hàn, đến máy khoan cầm tay. Chúng liên tục di chuyển giữa kho tổng và các công trường. Sau vài năm, câu hỏi “chiếc máy phát 100 kVA đang ở đâu?” thường chỉ có câu trả lời “để hỏi anh thủ kho công trường cũ”."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này trình bày cách quản lý tài sản và công cụ dụng cụ trong doanh nghiệp xây dựng theo vòng đời: lập hồ sơ, giao nhận, điều động giữa kho và công trình, kiểm kê định kỳ, xử lý chênh lệch và thanh lý. Trọng tâm là vị trí, tình trạng và trách nhiệm; phần chi phí ca máy và khấu hao được bàn ở các bài riêng."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao tài sản trong doanh nghiệp xây dựng dễ “thất lạc”?"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Tài sản di chuyển liên tục giữa nhiều công trường, mỗi nơi một người quản lý.",
+          "Giao nhận bằng lời hoặc bằng giấy viết tay, không có biên bản thống nhất.",
+          "Công cụ dụng cụ giá trị nhỏ không được theo dõi từng chiếc, chỉ ghi chi phí một lần khi mua.",
+          "Tài sản thuê ngoài lẫn với tài sản tự có, đến khi trả máy mới phát hiện thiếu.",
+          "Kiểm kê chỉ làm cuối năm, chênh lệch được “cân” cho khớp sổ thay vì tìm nguyên nhân."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Hậu quả là doanh nghiệp vừa mất tài sản thật, vừa mất dữ liệu để ra quyết định: không biết nên mua thêm hay điều động máy đang nằm không ở công trường khác, không biết chi phí máy thực sự của từng dự án."
+      },
+      {
+        "type": "h2",
+        "text": "Lập hồ sơ tài sản: những thông tin nào là bắt buộc?"
+      },
+      {
+        "type": "p",
+        "text": "Hồ sơ tài sản tốt không cần quá nhiều trường, nhưng những trường cốt lõi phải đúng và đủ ngay từ đầu:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Mã tài sản duy nhất, tên, nhóm (máy thi công, phương tiện, công cụ dụng cụ, thiết bị đo đạc…), model, số serial hoặc biển số.",
+          "Hình thức sở hữu: tự có, thuê hoạt động, thuê tài chính; với tài sản thuê phải ghi bên cho thuê và hợp đồng thuê.",
+          "Nguyên giá, ngày mua, thời gian sử dụng dự kiến, giá trị thu hồi ước tính – phục vụ khấu hao và thanh lý.",
+          "Vị trí hiện tại: kho nào hoặc dự án nào.",
+          "Tình trạng: sẵn sàng, đang dùng, đang bảo dưỡng, hỏng, đã thanh lý."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Công cụ dụng cụ: theo dõi từng chiếc hay theo nhóm?"
+      },
+      {
+        "type": "p",
+        "text": "Không phải công cụ nào cũng cần một hồ sơ riêng. Một cách phân loại thực tế: công cụ có số serial, giá trị đáng kể hoặc dễ mất (máy toàn đạc, máy thủy bình, máy cắt, máy khoan bê tông) nên theo dõi từng chiếc như tài sản; công cụ rẻ, số lượng lớn, tiêu hao nhanh (bay, xẻng, bao tay) có thể quản lý như vật tư theo số lượng trong kho. Ranh giới cụ thể nên được ghi trong quy chế, kết hợp với tiêu chuẩn ghi nhận tài sản cố định và công cụ dụng cụ theo quy định hiện hành mà kế toán trưởng áp dụng."
+      },
+      {
+        "type": "h2",
+        "text": "Giao nhận và điều động giữa kho và công trình"
+      },
+      {
+        "type": "p",
+        "text": "Nguyên tắc vàng là mỗi lần tài sản đổi chỗ đều phải có một chứng từ ghi nhận: từ đâu, đến đâu, ngày nào, ai giao, ai nhận, tình trạng lúc giao. Các nghiệp vụ thường gặp:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Nhập kho: tài sản mới mua hoặc mới thuê về được nhập vào một kho cụ thể, gắn với hợp đồng mua hoặc thuê.",
+          "Chuyển kho: chuyển giữa các kho khi tài sản chưa điều động cho dự án nào.",
+          "Điều động về dự án: chỉ điều động tài sản đang sẵn sàng; từ thời điểm này dự án chịu trách nhiệm quản lý và chi phí sử dụng.",
+          "Thu hồi: khi dự án hết nhu cầu, tài sản được thu hồi về một kho, ghi nhận tình trạng lúc trả.",
+          "Điều động sang dự án khác: nên đi qua bước thu hồi để tình trạng được kiểm tra, hoặc ít nhất ghi rõ tình trạng khi bàn giao giữa hai ban chỉ huy."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "asset-lifecycle",
+          "kind": "flow",
+          "title": "Vòng đời một tài sản trong doanh nghiệp xây dựng",
+          "caption": "Mỗi lần tài sản đổi vị trí đều có chứng từ và lịch sử; kiểm kê đối chiếu sổ với thực tế trước khi xử lý chênh lệch hay thanh lý.",
+          "alt": "Vòng đời tài sản trong doanh nghiệp xây dựng: mua hoặc thuê và nhập kho, điều động về dự án, thu hồi hoặc chuyển kho, kiểm kê định kỳ và xử lý chênh lệch, thanh lý hoặc trả bên cho thuê.",
+          "highlight": 3,
+          "steps": [
+            {
+              "label": "Mua hoặc thuê, nhập kho",
+              "detail": "Gắn hợp đồng, nguyên giá, vị trí ban đầu"
+            },
+            {
+              "label": "Điều động về dự án",
+              "detail": "Chỉ tài sản sẵn sàng, ghi ngày và người nhận"
+            },
+            {
+              "label": "Thu hồi, chuyển kho",
+              "detail": "Ghi tình trạng khi trả, giữ lịch sử"
+            },
+            {
+              "label": "Kiểm kê định kỳ",
+              "detail": "Đối chiếu sổ với thực tế, xử lý chênh lệch"
+            },
+            {
+              "label": "Thanh lý, trả máy thuê",
+              "detail": "Bán, hủy, mất hoặc trả bên cho thuê"
+            }
+          ]
+        }
+      },
+      {
+        "type": "quote",
+        "text": "Tài sản không có chứng từ di chuyển thì trên sổ vẫn ở chỗ cũ, dù ngoài thực tế đã đi xa."
+      },
+      {
+        "type": "h2",
+        "text": "Kiểm kê tài sản: làm thế nào để có ý nghĩa?"
+      },
+      {
+        "type": "p",
+        "text": "Kiểm kê không phải để làm đẹp biên bản cuối năm, mà để tìm ra sự thật và nguyên nhân. Một đợt kiểm kê có ý nghĩa nên:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Xác định rõ phạm vi: toàn công ty, một kho hoặc một dự án.",
+          "Chốt danh sách tài sản theo sổ tại thời điểm bắt đầu, để ban kiểm kê đối chiếu từng tài sản.",
+          "Ghi nhận cho từng tài sản: có mặt, không tìm thấy, hay đang ở nơi khác; kèm tình trạng thực tế.",
+          "Chỉ kết thúc khi đã kiểm hết danh sách, có kết luận và chữ ký ban kiểm kê.",
+          "Không sửa sổ ngay trong lúc kiểm kê; chênh lệch được xem xét và xử lý sau, bằng nghiệp vụ có chứng từ."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "count-outcomes",
+          "kind": "matrix",
+          "title": "Kết quả kiểm kê và hướng xử lý chênh lệch",
+          "caption": "Mỗi kết quả kiểm kê dẫn tới một nghiệp vụ xử lý có chứng từ, không sửa trực tiếp vào hồ sơ tài sản.",
+          "alt": "Bảng kết quả kiểm kê tài sản và hướng xử lý: có mặt đúng nơi thì không điều chỉnh, ở nơi khác thì chuyển kho cập nhật vị trí, không tìm thấy thì điều tra và thanh lý hình thức mất, tình trạng khác sổ thì cập nhật tình trạng.",
+          "corner": "Kết quả kiểm kê",
+          "columns": [
+            "Ý nghĩa",
+            "Hướng xử lý"
+          ],
+          "rows": [
+            {
+              "label": "Có mặt, đúng nơi",
+              "cells": [
+                "Sổ khớp thực tế",
+                "Không điều chỉnh"
+              ]
+            },
+            {
+              "label": "Ở nơi khác",
+              "cells": [
+                "Di chuyển không có chứng từ",
+                "Chuyển kho, cập nhật vị trí"
+              ]
+            },
+            {
+              "label": "Không tìm thấy",
+              "cells": [
+                "Có thể mất hoặc ghi sai",
+                "Điều tra, thanh lý hình thức mất"
+              ]
+            },
+            {
+              "label": "Tình trạng khác sổ",
+              "cells": [
+                "Hỏng, xuống cấp chưa báo",
+                "Cập nhật tình trạng, bảo dưỡng"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Tài sản “ở nơi khác” là tín hiệu quy trình giao nhận có lỗ hổng: ai đó đã di chuyển tài sản mà không lập chứng từ. Tài sản “không tìm thấy” cần được điều tra trước khi thanh lý, và trách nhiệm bồi thường (nếu có) xử lý theo quy chế nội bộ."
+      },
+      {
+        "type": "h2",
+        "text": "Thanh lý tài sản: những gì cần ghi nhận?"
+      },
+      {
+        "type": "p",
+        "text": "Khi tài sản hỏng không sửa được, lạc hậu hoặc bị mất, doanh nghiệp lập biên bản thanh lý với hình thức (bán, hủy, chuyển giao, mất; hoặc trả lại bên cho thuê với tài sản thuê), bên mua nếu bán, giá trị thu hồi, chi phí thanh lý, và chốt nguyên giá, hao mòn lũy kế, giá trị còn lại tại ngày thanh lý. Chỉ nên thanh lý tài sản đã được thu hồi về kho, không thanh lý tài sản đang điều động ở dự án."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ quản lý tài sản như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trong ConBase Construction ERP, hồ sơ tài sản bao gồm máy thi công, phương tiện và công cụ dụng cụ với model, số serial, biển số; hình thức tự có, thuê hoặc thuê tài chính (tài sản thuê bắt buộc có bên cho thuê); nguyên giá, ngày mua, thời gian sử dụng, giá trị thu hồi ước tính; hợp đồng mua hoặc thuê; tình trạng và vị trí hiện tại ở kho hoặc dự án. Tài sản được nhập kho, chuyển kho, điều động về dự án (chỉ khi sẵn sàng) và thu hồi về kho với lịch sử đầy đủ; ngày di chuyển không được trước lần di chuyển gần nhất."
+      },
+      {
+        "type": "p",
+        "text": "Kiểm kê tài sản được lập theo phạm vi toàn công ty, kho hoặc dự án; hệ thống chốt danh sách theo sổ, ban kiểm kê ghi có mặt, không tìm thấy hoặc ở nơi khác cùng tình trạng thực tế, rồi in biên bản theo mẫu 05-TSCĐ. Kiểm kê không tự sửa hồ sơ; chênh lệch được xử lý bằng chuyển kho, đổi tình trạng, thanh lý hình thức mất hoặc không điều chỉnh kèm lý do. Thanh lý theo mẫu 02-TSCĐ tính giá trị còn lại, lãi hoặc lỗ thanh lý, hiển thị định khoản gợi ý và gắn với phiếu thu, phiếu chi. Hiện ConBase theo dõi vị trí tài sản ở cấp kho hoặc dự án, chưa theo dõi cấp phát đến từng cá nhân; phiếu yêu cầu cấp tài sản chưa có trong phiên bản hiện tại."
+      },
+      {
+        "type": "p",
+        "text": "Quản lý tài sản tốt bắt đầu từ một kỷ luật đơn giản: tài sản đi đâu, chứng từ đi theo đó. Khi mọi di chuyển đều được ghi nhận và kiểm kê được làm nghiêm túc, doanh nghiệp vừa giảm thất thoát, vừa có dữ liệu để quyết định nên mua, thuê hay điều động."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Công cụ dụng cụ có cần theo dõi từng chiếc không?",
+        "a": "Không nhất thiết. Công cụ có số serial, giá trị đáng kể hoặc dễ mất nên theo dõi từng chiếc; công cụ rẻ, số lượng lớn có thể quản lý như vật tư theo số lượng. Ranh giới nên được quy định trong quy chế nội bộ, phù hợp chính sách kế toán do kế toán trưởng áp dụng."
+      },
+      {
+        "q": "Bao lâu nên kiểm kê tài sản một lần?",
+        "a": "Ngoài kiểm kê cuối năm theo yêu cầu kế toán, nhiều doanh nghiệp kiểm kê theo dự án khi bàn giao hoặc kết thúc công trình, và kiểm kê đột xuất kho tổng. Tần suất phụ thuộc số lượng và mức độ di chuyển của tài sản."
+      },
+      {
+        "q": "Tài sản không tìm thấy khi kiểm kê thì xử lý thế nào?",
+        "a": "Cần điều tra nguyên nhân trước: có thể đang ở nơi khác mà chưa có chứng từ, hoặc mất thật. Nếu xác định mất, lập biên bản thanh lý hình thức mất và xử lý trách nhiệm theo quy chế nội bộ."
+      },
+      {
+        "q": "Có nên điều động tài sản thẳng từ dự án này sang dự án khác?",
+        "a": "Nên đi qua bước thu hồi để kiểm tra tình trạng, hoặc ít nhất ghi rõ tình trạng khi bàn giao giữa hai ban chỉ huy, để trách nhiệm hư hỏng được phân định rõ."
+      },
+      {
+        "q": "ConBase có theo dõi tài sản cấp phát cho từng cá nhân không?",
+        "a": "Hiện chưa. ConBase theo dõi vị trí tài sản theo kho hoặc dự án, cùng lịch sử điều động, kiểm kê và thanh lý; cấp phát đến từng cá nhân và phiếu yêu cầu tài sản chưa có trong phiên bản hiện tại."
+      }
+    ]
+  },
+  "en": {
+    "slug": "construction-asset-and-tool-control",
+    "title": "Construction asset and tool control: movements and counts",
+    "description": "Managing a contractor's assets and tools across their lifecycle: register, handover, moves between yards and projects, counts, resolving differences and disposal.",
+    "category": "Construction business management",
+    "author": "ConBase team",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "A mid-sized contractor can own hundreds of assets: excavators, cranes, trucks, generators, scaffolding, system formwork, total stations, welders, down to handheld drills. They move constantly between the central yard and sites. After a few years, the question “where is the 100 kVA generator?” is often answered with “ask the storekeeper from the old site”."
+      },
+      {
+        "type": "p",
+        "text": "This article explains how to manage assets and tools in a construction company across their lifecycle: registering, handing over, moving between yards and projects, periodic counts, resolving differences and disposal. The focus is location, condition and responsibility; equipment running cost and depreciation are covered in separate articles."
+      },
+      {
+        "type": "h2",
+        "text": "Why do construction assets go missing?"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Assets move constantly between sites, each with its own custodian.",
+          "Handovers are verbal or handwritten, with no standard record.",
+          "Low-value tools are not tracked individually, only expensed once at purchase.",
+          "Hired assets mix with owned ones, and shortages only surface when returning them.",
+          "Counts happen only at year end and differences are “balanced” to the books instead of investigated."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "The company loses both physical assets and the data to decide: whether to buy more or move an idle machine from another site, and what equipment really costs each project."
+      },
+      {
+        "type": "h2",
+        "text": "Asset register: which fields are mandatory?"
+      },
+      {
+        "type": "p",
+        "text": "A good register does not need many fields, but the core ones must be right from day one:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Unique asset code, name, group (plant, vehicle, tool, survey instrument…), model, serial number or plate.",
+          "Ownership: owned, operating lease, finance lease; for hired assets, the lessor and hire contract.",
+          "Cost, purchase date, expected useful life and estimated residual value – for depreciation and disposal.",
+          "Current location: which yard or which project.",
+          "Condition: available, in use, under maintenance, broken, disposed."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Tools: track each item or by group?"
+      },
+      {
+        "type": "p",
+        "text": "Not every tool needs its own record. A practical split: tools with a serial number, significant value or high loss risk (total stations, levels, cutters, core drills) are tracked individually like assets; cheap, numerous, fast-wearing tools (trowels, shovels, gloves) can be managed like stock by quantity. The exact boundary belongs in internal rules, aligned with the asset and tool recognition criteria under current regulations applied by the chief accountant."
+      },
+      {
+        "type": "h2",
+        "text": "Handover and movement between yards and projects"
+      },
+      {
+        "type": "p",
+        "text": "The golden rule: every time an asset changes place there is a record of from where, to where, when, who handed over, who received and its condition. Typical movements:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Receipt: a newly bought or hired asset is received into a specific yard, linked to its purchase or hire contract.",
+          "Yard transfer: moving between yards while the asset is not assigned to a project.",
+          "Assignment to a project: only available assets are assigned; from then on the project is responsible for custody and usage cost.",
+          "Return: when the project no longer needs it, the asset returns to a yard with its condition recorded.",
+          "Moving to another project: preferably via a return so condition is checked, or at least with condition recorded at handover between the two site teams."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "asset-lifecycle",
+          "kind": "flow",
+          "title": "Lifecycle of an asset in a construction company",
+          "caption": "Every change of location has a record and history; counts compare the books with reality before differences are resolved or assets disposed of.",
+          "alt": "Asset lifecycle in a construction company: buy or hire and receive into a yard, assign to a project, return or transfer between yards, periodic count and resolution of differences, disposal or return to the lessor.",
+          "highlight": 3,
+          "steps": [
+            {
+              "label": "Buy or hire, receive",
+              "detail": "Link contract, cost, initial location"
+            },
+            {
+              "label": "Assign to project",
+              "detail": "Only available assets, date and recipient"
+            },
+            {
+              "label": "Return, transfer",
+              "detail": "Record condition on return, keep history"
+            },
+            {
+              "label": "Periodic count",
+              "detail": "Compare books with reality, resolve gaps"
+            },
+            {
+              "label": "Dispose, return hire",
+              "detail": "Sell, scrap, lost or return to lessor"
+            }
+          ]
+        }
+      },
+      {
+        "type": "quote",
+        "text": "An asset moved without a record is still in its old place on the books, however far it has really gone."
+      },
+      {
+        "type": "h2",
+        "text": "Asset counts: how to make them meaningful"
+      },
+      {
+        "type": "p",
+        "text": "A count is not for tidying the year-end record but for finding the truth and its causes. A meaningful count should:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Define scope clearly: whole company, one yard or one project.",
+          "Freeze the book list at the start so the team checks every asset against it.",
+          "Record for each asset: present, not found, or elsewhere; plus actual condition.",
+          "Only finish when the whole list is checked, with conclusions and the count team's signatures.",
+          "Not edit the register during the count; differences are reviewed and resolved afterwards with documented transactions."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "count-outcomes",
+          "kind": "matrix",
+          "title": "Count results and how to resolve differences",
+          "caption": "Each count result leads to a documented resolution, never a direct edit of the asset record.",
+          "alt": "Table of asset count results and resolutions: present in the right place needs no adjustment, elsewhere means transfer and update location, not found means investigate and dispose as lost, condition different means update condition.",
+          "corner": "Count result",
+          "columns": [
+            "Meaning",
+            "Resolution"
+          ],
+          "rows": [
+            {
+              "label": "Present, right place",
+              "cells": [
+                "Books match reality",
+                "No adjustment"
+              ]
+            },
+            {
+              "label": "Elsewhere",
+              "cells": [
+                "Moved without a record",
+                "Transfer, update location"
+              ]
+            },
+            {
+              "label": "Not found",
+              "cells": [
+                "Possibly lost or misrecorded",
+                "Investigate, dispose as lost"
+              ]
+            },
+            {
+              "label": "Condition differs",
+              "cells": [
+                "Damage not reported",
+                "Update condition, maintain"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Assets found “elsewhere” show a gap in the handover process: someone moved them without a record. Assets “not found” must be investigated before disposal, and any liability is handled under internal rules."
+      },
+      {
+        "type": "h2",
+        "text": "Disposal: what must be recorded?"
+      },
+      {
+        "type": "p",
+        "text": "When an asset is beyond repair, obsolete or lost, the company prepares a disposal record with the method (sale, scrapping, transfer, loss; or return to the lessor for hired assets), the buyer if sold, proceeds, disposal costs, and fixes cost, accumulated depreciation and net book value at the disposal date. Only dispose of assets returned to a yard, not those still assigned to a project."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports asset management"
+      },
+      {
+        "type": "p",
+        "text": "In ConBase Construction ERP, the asset register covers plant, vehicles and tools with model, serial number and plate; owned, hired or finance-leased status (hired assets require a lessor); cost, purchase date, useful life and residual value; purchase or hire contract; condition and current location in a yard or project. Assets are received, transferred between yards, assigned to projects (only when available) and returned with full history; a movement date cannot precede the previous movement."
+      },
+      {
+        "type": "p",
+        "text": "Asset counts are created for the whole company, a yard or a project; the system freezes the book list, the count team records present, not found or elsewhere with actual condition, and the count prints on the Vietnamese 05-TSCĐ form. Counts never edit records; differences are resolved by transfer, condition change, disposal as lost or no adjustment with a reason. Disposal on the 02-TSCĐ form calculates net book value and gain or loss, shows suggested entries and links to receipts and payments. ConBase currently tracks location at yard or project level, not issue to individual people; asset request forms are not part of the current version."
+      },
+      {
+        "type": "p",
+        "text": "Good asset management starts with one simple discipline: where the asset goes, the record follows. When every movement is recorded and counts are taken seriously, companies lose less and have the data to decide whether to buy, hire or redeploy."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Do tools need to be tracked individually?",
+        "a": "Not necessarily. Tools with a serial number, significant value or high loss risk should be tracked individually; cheap, numerous tools can be managed by quantity like stock. Define the boundary in internal rules aligned with the chief accountant's policy."
+      },
+      {
+        "q": "How often should assets be counted?",
+        "a": "Besides the year-end count required for accounting, many companies count per project at handover or completion and run spot counts at the central yard. Frequency depends on the number of assets and how often they move."
+      },
+      {
+        "q": "What if an asset is not found during a count?",
+        "a": "Investigate first: it may be elsewhere without a record, or genuinely lost. If lost, prepare a disposal record for loss and handle liability under internal rules."
+      },
+      {
+        "q": "Should assets move directly from one project to another?",
+        "a": "Preferably via a return to check condition, or at least with condition recorded at handover between the two site teams, so responsibility for damage is clear."
+      },
+      {
+        "q": "Does ConBase track assets issued to individual people?",
+        "a": "Not currently. ConBase tracks asset location by yard or project, with assignment, count and disposal history; issue to individuals and asset request forms are not in the current version."
+      }
+    ]
+  }
+}

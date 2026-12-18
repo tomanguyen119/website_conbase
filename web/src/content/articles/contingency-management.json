@@ -1,0 +1,468 @@
+{
+  "key": "contingency-management",
+  "published": "2026-12-18",
+  "cover": "costControl",
+  "modules": [
+    "cost"
+  ],
+  "related": [
+    "budget-revision-control",
+    "cost-control-wbs-cbs",
+    "project-risk-signals",
+    "site-overhead-costs"
+  ],
+  "vi": {
+    "slug": "quan-ly-du-phong-ngan-sach-thi-cong",
+    "title": "Dự phòng ngân sách thi công: lập, giữ tập trung, giải phóng có duyệt",
+    "description": "Dự phòng ngân sách thi công là khoản giữ lại cho rủi ro chưa lường hết. Cách xác định mức dự phòng, giữ tập trung ở cấp dự án và chỉ giải phóng khi có phê duyệt.",
+    "category": "Quản lý chi phí",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 7,
+    "body": [
+      {
+        "type": "p",
+        "text": "Không dự án xây dựng nào đi đúng hoàn toàn như dự toán. Nền đất yếu hơn khảo sát, giá vật liệu biến động, một hạng mục phải làm lại do lỗi phối hợp. Nhà thầu có kinh nghiệm luôn giữ lại một phần ngân sách để đối phó với những điều chưa biết – đó là dự phòng. Nhưng ở nhiều doanh nghiệp, dự phòng hoặc bị rải sẵn vào mọi hạng mục để “cho thoải mái”, hoặc bị tiêu dần mà không ai biết đã dùng vào việc gì."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này trình bày cách quản lý dự phòng trong ngân sách thi công theo ba nguyên tắc: lập có căn cứ rủi ro, giữ tập trung một chỗ, và chỉ giải phóng khi có lý do và phê duyệt."
+      },
+      {
+        "type": "h2",
+        "text": "Dự phòng trong ngân sách thi công là gì?"
+      },
+      {
+        "type": "p",
+        "text": "Cần phân biệt dự phòng trong giá dự thầu và dự phòng trong ngân sách thi công nội bộ. Dự phòng trong giá dự thầu hoặc tổng mức đầu tư là khoản được tính theo quy định hoặc theo thỏa thuận hợp đồng, có thể thuộc về chủ đầu tư. Bài viết này nói về dự phòng nội bộ: phần ngân sách nhà thầu tự giữ lại trong dự toán thi công của mình, không giao cho hạng mục nào, để xử lý các rủi ro đã nhận diện nhưng chưa chắc xảy ra."
+      },
+      {
+        "type": "p",
+        "text": "Dự phòng nội bộ cũng khác với khoản dự trữ quản lý mà ban giám đốc giữ cho những rủi ro hoàn toàn chưa lường được. Nhiều doanh nghiệp gộp hai khoản này; điều quan trọng là phải biết ai được quyết định dùng khoản nào."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "budget-layers",
+          "kind": "stack",
+          "title": "Các lớp của ngân sách thi công",
+          "caption": "Dự phòng nằm trên ngân sách các hạng mục, dưới quyền quyết định của giám đốc dự án; dự trữ quản lý nằm trên cùng, do ban giám đốc giữ.",
+          "alt": "Sơ đồ các lớp ngân sách thi công: ngân sách hạng mục giao cho ban chỉ huy, dự phòng rủi ro đã nhận diện do giám đốc dự án giữ, dự trữ quản lý cho rủi ro chưa lường do ban giám đốc giữ.",
+          "layers": [
+            {
+              "label": "Dự trữ quản lý",
+              "detail": "Rủi ro chưa lường – ban giám đốc giữ"
+            },
+            {
+              "label": "Dự phòng dự án",
+              "detail": "Rủi ro đã nhận diện – giám đốc dự án giữ"
+            },
+            {
+              "label": "Ngân sách hạng mục",
+              "detail": "Giao cho ban chỉ huy theo WBS và mã chi phí"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Nên lập dự phòng bao nhiêu?"
+      },
+      {
+        "type": "p",
+        "text": "Một tỷ lệ cố định cho mọi dự án là cách đơn giản nhưng thiếu căn cứ. Cách tốt hơn là dựng dự phòng từ danh sách rủi ro của chính dự án:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Liệt kê rủi ro chi phí đã nhận diện: địa chất, biến động giá vật liệu chính, khối lượng chưa rõ do thiết kế chưa hoàn chỉnh, năng lực thầu phụ, điều kiện thời tiết, mặt bằng.",
+          "Với mỗi rủi ro, ước tính tác động chi phí nếu xảy ra và khả năng xảy ra theo ba mức thấp, trung bình, cao.",
+          "Tính giá trị kỳ vọng sơ bộ: tác động nhân khả năng; cộng lại để có mức dự phòng tham chiếu.",
+          "Điều chỉnh theo kinh nghiệm từ các dự án tương tự đã hoàn thành: dự phòng đã dùng thực tế bao nhiêu.",
+          "Ghi rõ mức dự phòng được duyệt và danh sách rủi ro làm căn cứ, để sau này đối chiếu."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Ví dụ giả định: một dự án có ba rủi ro chính – địa chất (tác động 1,5 tỷ, khả năng 30%), giá thép (tác động 1,2 tỷ, khả năng 50%), khối lượng hoàn thiện chưa rõ (tác động 0,8 tỷ, khả năng 50%). Giá trị kỳ vọng khoảng 1,45 tỷ đồng; doanh nghiệp có thể chọn mức dự phòng 1,5 tỷ đồng và ghi rõ ba rủi ro này là căn cứ."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao phải giữ dự phòng tập trung?"
+      },
+      {
+        "type": "p",
+        "text": "Khi dự phòng được rải sẵn vào từng hạng mục, mỗi hạng mục đều có “dư một chút”. Kết quả quen thuộc là phần dư đó được tiêu hết, vì không ai có động lực trả lại. Theo quy luật quen thuộc, công việc thường nở ra cho vừa với ngân sách được giao."
+      },
+      {
+        "type": "quote",
+        "text": "Dự phòng rải vào mọi hạng mục sẽ được tiêu ở mọi hạng mục."
+      },
+      {
+        "type": "p",
+        "text": "Giữ dự phòng tập trung có ba lợi ích:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Ngân sách hạng mục phản ánh đúng chi phí kỳ vọng, nên chênh lệch của hạng mục là tín hiệu thật.",
+          "Biết chính xác còn bao nhiêu dự phòng và đã dùng vào rủi ro nào.",
+          "Phần dự phòng không dùng đến cuối dự án trở thành lợi nhuận được nhìn thấy, không bị che khuất trong hạng mục."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Về mặt kỹ thuật, dự phòng nên là một dòng ngân sách riêng ở cấp toàn dự án, với một mã chi phí riêng trong danh mục CBS, không gắn với hạng mục WBS nào. Không ghi chi phí thực tế trực tiếp vào dòng dự phòng; dự phòng chỉ được chuyển sang hạng mục khi rủi ro xảy ra."
+      },
+      {
+        "type": "h2",
+        "text": "Giải phóng dự phòng như thế nào?"
+      },
+      {
+        "type": "p",
+        "text": "Giải phóng dự phòng là chuyển một phần dự phòng sang ngân sách của hạng mục cụ thể khi rủi ro đã thành hiện thực. Đây là một lần điều chỉnh ngân sách và nên đi qua quy trình như mọi điều chỉnh khác:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "release-flow",
+          "kind": "flow",
+          "title": "Quy trình giải phóng dự phòng có phê duyệt",
+          "caption": "Bước kiểm tra xem rủi ro có nằm trong danh sách gốc hay không là chốt chặn chống dùng dự phòng để che lỗi quản lý.",
+          "alt": "Quy trình năm bước giải phóng dự phòng ngân sách thi công: phát hiện rủi ro xảy ra, lập đề nghị có lý do, kiểm tra với danh sách rủi ro, phê duyệt theo thẩm quyền, chuyển ngân sách sang hạng mục bằng phiên bản điều chỉnh.",
+          "highlight": 2,
+          "steps": [
+            {
+              "label": "Rủi ro xảy ra",
+              "detail": "Ví dụ nền đất yếu hơn khảo sát"
+            },
+            {
+              "label": "Lập đề nghị",
+              "detail": "Số tiền, hạng mục nhận, bằng chứng"
+            },
+            {
+              "label": "Đối chiếu danh sách rủi ro",
+              "detail": "Rủi ro đã nhận diện hay lỗi quản lý?"
+            },
+            {
+              "label": "Phê duyệt theo thẩm quyền",
+              "detail": "Ngưỡng giá trị, người duyệt rõ ràng"
+            },
+            {
+              "label": "Chuyển ngân sách",
+              "detail": "Bằng phiên bản ngân sách điều chỉnh"
+            }
+          ]
+        }
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Đề nghị nêu rõ rủi ro nào đã xảy ra, bằng chứng (biên bản hiện trường, báo giá mới, bản vẽ sửa đổi), số tiền cần và hạng mục nhận.",
+          "Người kiểm soát chi phí kiểm tra rủi ro đó có nằm trong danh sách đã lập không. Nếu là lỗi thi công hay lỗi quản lý, đó là vượt chi phí của hạng mục, không phải sử dụng dự phòng – và nên được báo cáo như vậy.",
+          "Thẩm quyền duyệt theo ngưỡng: giám đốc dự án duyệt khoản nhỏ, ban giám đốc duyệt khoản lớn hoặc khi tổng dự phòng đã dùng vượt một tỷ lệ.",
+          "Sau khi duyệt, ngân sách hạng mục tăng và dòng dự phòng giảm tương ứng; tổng ngân sách dự án không đổi."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Khi nào trả dự phòng về lợi nhuận?"
+      },
+      {
+        "type": "p",
+        "text": "Khi một rủi ro không còn khả năng xảy ra – ví dụ phần móng đã thi công xong mà không gặp địa chất xấu – phần dự phòng gắn với rủi ro đó có thể được giải phóng về lợi nhuận dự kiến. Việc này cũng nên được quyết định có chủ đích tại các mốc của dự án, thay vì để dự phòng nằm im đến cuối rồi bất ngờ “thừa”."
+      },
+      {
+        "type": "h2",
+        "text": "Theo dõi dự phòng hằng tháng"
+      },
+      {
+        "type": "p",
+        "text": "Báo cáo chi phí hằng tháng của dự án nên có một phần riêng cho dự phòng:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Dự phòng ban đầu, đã giải phóng, còn lại.",
+          "Danh sách các lần giải phóng: ngày, rủi ro, hạng mục nhận, số tiền, người duyệt.",
+          "So sánh dự phòng còn lại với các rủi ro còn mở: còn đủ không.",
+          "Tỷ lệ dự phòng đã dùng so với tỷ lệ tiến độ: dùng 70% dự phòng khi mới đạt 30% tiến độ là dấu hiệu đáng lo."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Những sai lầm thường gặp"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Rải dự phòng vào mọi hạng mục ngay từ đầu.",
+          "Ghi chi phí thực tế trực tiếp vào dòng dự phòng thay vì chuyển ngân sách sang hạng mục.",
+          "Dùng dự phòng để che lỗi thi công hoặc vượt chi phí do quản lý kém.",
+          "Không có danh sách rủi ro làm căn cứ, nên không biết dự phòng dùng có đúng mục đích không.",
+          "Không bao giờ giải phóng dự phòng về lợi nhuận khi rủi ro đã qua."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ quản lý dự phòng như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP chưa có một sổ dự phòng hay danh sách rủi ro chi phí chuyên biệt; doanh nghiệp quản lý dự phòng bằng chính các công cụ ngân sách sẵn có. Danh mục mã chi phí CBS cho phép tạo một mã riêng cho dự phòng; ngân sách dự án theo ma trận WBS × mã chi phí cho phép đặt dòng dự phòng ở cấp toàn dự án, không gắn hạng mục."
+      },
+      {
+        "type": "p",
+        "text": "Ngân sách đã duyệt không sửa trực tiếp: mỗi lần giải phóng dự phòng là một phiên bản ngân sách điều chỉnh, chép từ bản hiện hành, chuyển số từ dòng dự phòng sang dòng của hạng mục và đi qua quy trình phê duyệt; bản cũ được giữ lại để tra cứu. Màn hình Kiểm soát chi phí cho thấy ngân sách, cam kết, thực hiện và EAC của từng dòng, nên dễ thấy hạng mục nào đang cần dự phòng. Khi lập giá dự thầu, kịch bản giá cho phép nhập tỷ lệ dự phòng cùng các tỷ lệ chi phí khác; hệ thống không cài sẵn tỷ lệ nào."
+      },
+      {
+        "type": "p",
+        "text": "Dự phòng không phải là tiền dư, mà là khoản được giữ có chủ đích cho những rủi ro có tên. Giữ nó tập trung, ghi rõ từng lần dùng và giải phóng có phê duyệt giúp ban giám đốc phân biệt được rủi ro đã lường trước với vượt chi do quản lý."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Dự phòng nội bộ khác dự phòng trong tổng mức đầu tư thế nào?",
+        "a": "Dự phòng trong tổng mức đầu tư hoặc giá hợp đồng được tính theo quy định hiện hành hoặc thỏa thuận và thường thuộc quyền quản lý của chủ đầu tư. Dự phòng nội bộ là phần nhà thầu tự giữ trong dự toán thi công của mình để xử lý rủi ro."
+      },
+      {
+        "q": "Có nên chia dự phòng vào từng hạng mục cho dễ quản lý?",
+        "a": "Không nên. Dự phòng rải vào hạng mục thường bị tiêu hết và làm chênh lệch của hạng mục mất ý nghĩa. Nên giữ một dòng dự phòng ở cấp dự án và chỉ chuyển sang hạng mục khi rủi ro xảy ra."
+      },
+      {
+        "q": "Ai được quyết định dùng dự phòng?",
+        "a": "Thường là giám đốc dự án với khoản nhỏ và ban giám đốc với khoản lớn hoặc khi tổng dự phòng đã dùng vượt một ngưỡng. Ngưỡng nên được ghi trong quy chế, không quyết định theo từng trường hợp."
+      },
+      {
+        "q": "Dùng dự phòng để bù lỗi thi công có được không?",
+        "a": "Về quản trị, lỗi thi công hay vượt chi do quản lý nên được báo cáo là vượt chi phí của hạng mục, không phải dùng dự phòng. Nếu vẫn quyết định dùng dự phòng, cần ghi rõ lý do để không che khuất vấn đề."
+      }
+    ]
+  },
+  "en": {
+    "slug": "construction-budget-contingency-management",
+    "title": "Construction budget contingency: set, hold centrally, release with approval",
+    "description": "Contingency is budget held back for risks not yet certain. How to size it from identified risks, hold it centrally at project level and release it only with approval.",
+    "category": "Cost management",
+    "author": "ConBase team",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "No construction project goes exactly as estimated. Ground conditions are worse than surveyed, material prices move, a work item has to be redone because of a coordination error. Experienced contractors always hold back part of the budget for the unknown – the contingency. Yet in many companies contingency is either spread into every work item “to be comfortable” or quietly consumed without anyone knowing what it was used for."
+      },
+      {
+        "type": "p",
+        "text": "This article explains how to manage contingency in the construction budget with three principles: size it from risks, hold it in one place, and release it only with a reason and approval."
+      },
+      {
+        "type": "h2",
+        "text": "What is contingency in a construction budget?"
+      },
+      {
+        "type": "p",
+        "text": "Distinguish between contingency in the tender price and contingency in the contractor’s internal construction budget. Contingency in the tender price or total investment is calculated under regulations or contract terms and may belong to the client. This article is about internal contingency: the part of the budget the contractor keeps in its own construction estimate, assigned to no work item, to handle risks that have been identified but may not happen."
+      },
+      {
+        "type": "p",
+        "text": "Internal contingency also differs from the management reserve that the board keeps for completely unforeseen risks. Many companies combine the two; what matters is knowing who may decide to use which."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "budget-layers",
+          "kind": "stack",
+          "title": "Layers of a construction budget",
+          "caption": "Contingency sits above the work item budgets under the project director’s control; the management reserve sits on top, held by the board.",
+          "alt": "Layers of a construction budget: work item budgets assigned to the site team, project contingency for identified risks held by the project director, management reserve for unforeseen risks held by the board.",
+          "layers": [
+            {
+              "label": "Management reserve",
+              "detail": "Unforeseen risks – held by the board"
+            },
+            {
+              "label": "Project contingency",
+              "detail": "Identified risks – held by project director"
+            },
+            {
+              "label": "Work item budgets",
+              "detail": "Assigned to site team by WBS and cost code"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "How much contingency should you set?"
+      },
+      {
+        "type": "p",
+        "text": "A fixed percentage for every project is simple but has no basis. It is better to build contingency from the project’s own risk list:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "List the identified cost risks: ground conditions, price of key materials, quantities unclear because design is incomplete, subcontractor capacity, weather, site access.",
+          "For each, estimate the cost impact if it happens and its likelihood as low, medium or high.",
+          "Compute a rough expected value: impact times likelihood, summed to give a reference contingency.",
+          "Adjust using experience from similar completed projects: how much contingency was actually used.",
+          "Record the approved contingency and the risk list it is based on, for later reference."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Hypothetical example: a project has three main risks – ground conditions (impact VND 1.5 billion, 30 percent likely), steel price (VND 1.2 billion, 50 percent), unclear finishing quantities (VND 0.8 billion, 50 percent). The expected value is about VND 1.45 billion; the company might set contingency at VND 1.5 billion and record these three risks as its basis."
+      },
+      {
+        "type": "h2",
+        "text": "Why hold contingency centrally?"
+      },
+      {
+        "type": "p",
+        "text": "When contingency is spread into every work item, every item has “a little extra”. The familiar result is that the extra is spent, because nobody has an incentive to give it back. As the old saying goes, work expands to fill the budget available."
+      },
+      {
+        "type": "quote",
+        "text": "Contingency spread across every work item will be spent across every work item."
+      },
+      {
+        "type": "p",
+        "text": "Holding contingency centrally has three benefits:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Work item budgets reflect expected cost, so item variances are real signals.",
+          "You know exactly how much contingency remains and which risks it was used for.",
+          "Contingency unused at the end becomes visible profit rather than being hidden in work items."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Technically, contingency should be a separate budget line at whole-project level, with its own code in the CBS catalogue and no WBS item. Do not book actual cost directly to the contingency line; contingency is only moved to a work item when a risk materialises."
+      },
+      {
+        "type": "h2",
+        "text": "How should contingency be released?"
+      },
+      {
+        "type": "p",
+        "text": "Releasing contingency means moving part of it into a specific work item budget when a risk has materialised. It is a budget revision and should follow the same process as any other:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "release-flow",
+          "kind": "flow",
+          "title": "Releasing contingency with approval",
+          "caption": "Checking whether the risk was on the original list is the safeguard against using contingency to hide management errors.",
+          "alt": "Five-step process for releasing construction budget contingency: risk occurs, request with reason, check against the risk list, approval by authority, move budget to the work item through a revised budget version.",
+          "highlight": 2,
+          "steps": [
+            {
+              "label": "Risk occurs",
+              "detail": "For example, ground worse than surveyed"
+            },
+            {
+              "label": "Prepare request",
+              "detail": "Amount, receiving item, evidence"
+            },
+            {
+              "label": "Check the risk list",
+              "detail": "Identified risk or management error?"
+            },
+            {
+              "label": "Approve by authority",
+              "detail": "Value thresholds, named approvers"
+            },
+            {
+              "label": "Move the budget",
+              "detail": "Through a revised budget version"
+            }
+          ]
+        }
+      },
+      {
+        "type": "ul",
+        "items": [
+          "The request states which risk occurred, the evidence (site records, new quotes, revised drawings), the amount and the receiving work item.",
+          "Cost control checks that the risk was on the list. If it is a workmanship or management error, it is an overrun on the work item, not a use of contingency – and should be reported as such.",
+          "Approval follows thresholds: the project director approves small amounts, the board approves large ones or when total contingency used passes a set share.",
+          "After approval, the work item budget rises and the contingency line falls by the same amount; the total project budget is unchanged."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "When should contingency go back to profit?"
+      },
+      {
+        "type": "p",
+        "text": "When a risk can no longer occur – for example, the foundations are complete and no bad ground was found – the contingency tied to it can be released to expected profit. Decide this deliberately at project milestones rather than letting contingency sit until it is unexpectedly “left over” at the end."
+      },
+      {
+        "type": "h2",
+        "text": "Track contingency monthly"
+      },
+      {
+        "type": "p",
+        "text": "The monthly project cost report should have a section on contingency:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Original contingency, amount released, amount remaining.",
+          "A log of releases: date, risk, receiving work item, amount, approver.",
+          "Remaining contingency against open risks: is it still enough.",
+          "Share of contingency used against percent complete: using 70 percent of contingency at 30 percent progress is a warning sign."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Common mistakes"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Spreading contingency across every work item from the start.",
+          "Booking actual cost directly to the contingency line instead of moving budget to the work item.",
+          "Using contingency to cover workmanship errors or overruns caused by poor management.",
+          "Having no risk list, so nobody can tell whether contingency was used as intended.",
+          "Never releasing contingency to profit when risks have passed."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports contingency management"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP does not have a dedicated contingency register or cost risk list; companies manage contingency with the budgeting tools already available. The CBS cost code catalogue allows a dedicated contingency code, and the project budget as a WBS × cost code matrix allows a contingency line at whole-project level with no work item."
+      },
+      {
+        "type": "p",
+        "text": "An approved budget is never edited directly: each contingency release is a revised budget version, copied from the current one, moving the amount from the contingency line to the work item line and going through the approval workflow; the previous version is kept for reference. The Cost Control screen shows budget, commitments, incurred cost and EAC for every line, making it easy to see which work items need contingency. When pricing a tender, pricing scenarios let you enter a contingency percentage along with other cost percentages; no rates are preset."
+      },
+      {
+        "type": "p",
+        "text": "Contingency is not spare money but an amount deliberately held for named risks. Keeping it central, logging every use and releasing it with approval lets management tell anticipated risk apart from overruns caused by management."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How does internal contingency differ from contingency in the total investment?",
+        "a": "Contingency in the total investment or contract price is set under current regulations or agreement and is usually controlled by the client. Internal contingency is what the contractor keeps in its own construction estimate to handle risks."
+      },
+      {
+        "q": "Should contingency be divided among work items to make it easier to manage?",
+        "a": "No. Contingency spread across work items tends to be spent and makes item variances meaningless. Keep one contingency line at project level and move amounts to work items only when risks occur."
+      },
+      {
+        "q": "Who may decide to use contingency?",
+        "a": "Usually the project director for small amounts and the board for large amounts or once total usage passes a threshold. Thresholds should be written into policy rather than decided case by case."
+      },
+      {
+        "q": "Can contingency be used to cover workmanship errors?",
+        "a": "From a management point of view, workmanship errors or overruns caused by management should be reported as overruns on the work item, not as use of contingency. If contingency is used anyway, record the reason so the problem is not hidden."
+      }
+    ]
+  }
+}

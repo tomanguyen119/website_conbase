@@ -1,0 +1,797 @@
+{
+  "key": "multi-project-cost-control",
+  "published": "2026-12-18",
+  "cover": "profitability",
+  "modules": [
+    "cost",
+    "reporting"
+  ],
+  "related": [
+    "cost-control-wbs-cbs",
+    "cost-code-structure",
+    "cross-project-benchmark",
+    "cost-to-complete-review"
+  ],
+  "vi": {
+    "slug": "kiem-soat-chi-phi-nhieu-du-an",
+    "title": "Kiểm soát chi phí đa dự án: hướng dẫn toàn diện cho nhà thầu",
+    "description": "Kiểm soát chi phí đa dự án cho doanh nghiệp xây dựng: chuẩn hóa CBS, thống nhất định nghĩa số liệu, nhịp chốt số hằng tháng, so sánh, cảnh báo sớm và phân vai rõ ràng.",
+    "category": "Quản lý chi phí",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 15,
+    "body": [
+      {
+        "type": "p",
+        "text": "Khi doanh nghiệp xây dựng chỉ có hai, ba công trình, giám đốc có thể nắm chi phí bằng cách gọi điện cho từng chỉ huy trưởng và xem file Excel của từng dự án. Khi số công trình tăng lên mười, hai mươi, ở nhiều tỉnh, với nhiều giám đốc dự án, cách đó không còn hiệu quả. Mỗi dự án có cách đặt mã chi phí riêng, chốt số vào ngày khác nhau, hiểu “chi phí thực tế” theo nghĩa khác nhau. Cộng các báo cáo lại không cho ra một bức tranh đúng; so sánh chúng với nhau càng dễ dẫn đến kết luận sai."
+      },
+      {
+        "type": "p",
+        "text": "Kiểm soát chi phí đa dự án không phải là kiểm soát từng dự án nhiều lần. Nó là một hệ thống quy tắc chung để mọi dự án nói cùng một ngôn ngữ, chốt số cùng nhịp và được nhìn qua cùng một lăng kính. Bài viết trụ cột này tổng hợp sáu thành phần của hệ thống đó: chuẩn hóa cấu trúc mã chi phí, thống nhất định nghĩa số liệu, nhịp chốt số, so sánh giữa các dự án, cảnh báo sớm và phân vai trách nhiệm, kèm lộ trình triển khai thực tế."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao kiểm soát chi phí nhiều dự án khó hơn cộng từng dự án lại?"
+      },
+      {
+        "type": "p",
+        "text": "Một doanh nghiệp có thể có mười dự án đều “đang kiểm soát tốt” theo báo cáo riêng, nhưng ở cấp công ty vẫn không trả lời được những câu hỏi đơn giản. Nguyên nhân thường nằm ở bốn chỗ:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Mã chi phí không thống nhất: dự án A tách “thép” và “bê tông” thành hai mã, dự án B gộp vào “vật liệu kết cấu”, dự án C ghi theo tên nhà cung cấp. Không thể cộng hay so sánh.",
+          "Định nghĩa khác nhau: một dự án tính chi phí thực tế theo hóa đơn, dự án khác theo nghiệm thu, dự án khác nữa theo tiền đã chi.",
+          "Thời điểm chốt khác nhau: báo cáo của dự án này chốt ngày 25, dự án kia chốt ngày 5 tháng sau, có dự án cập nhật khi rảnh.",
+          "Mức độ đầy đủ khác nhau: có dự án ghi nhận cả cam kết và dự báo, có dự án chỉ có số đã chi."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Hậu quả là ban giám đốc nhận được một bảng tổng hợp trông gọn gàng nhưng không ai dám dựa vào để ra quyết định. Các cuộc họp giao ban biến thành tranh luận số nào đúng thay vì bàn cách xử lý. Kiểm soát chi phí đa dự án bắt đầu từ việc loại bỏ bốn nguyên nhân này."
+      },
+      {
+        "type": "quote",
+        "text": "Không thể so sánh những gì không được đo theo cùng một cách."
+      },
+      {
+        "type": "h2",
+        "text": "Thành phần 1: Chuẩn hóa cấu trúc mã chi phí (CBS) dùng chung"
+      },
+      {
+        "type": "p",
+        "text": "Cấu trúc phân chia chi phí (CBS) là xương sống của mọi báo cáo chi phí. Ở cấp công ty, CBS phải được thiết kế một lần và dùng cho mọi dự án, với một số nguyên tắc:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Hai đến ba cấp là đủ: cấp 1 là nhóm lớn (vật liệu, nhân công, máy thi công, thầu phụ, chi phí chung công trường), cấp 2 là loại chi phí, cấp 3 chỉ dùng khi thực sự cần phân tích.",
+          "Mỗi mã có thuộc tính rõ: trực tiếp hay gián tiếp, cố định hay biến đổi, có chạy theo thời gian không.",
+          "Mã do một bộ phận sở hữu, thường là phòng kinh tế – kế hoạch hoặc kiểm soát chi phí; dự án không tự tạo mã mới mà đề xuất để được duyệt.",
+          "Không đặt mã theo tên nhà cung cấp, tên người hay tên công trình; những thông tin đó nằm ở chứng từ, không nằm ở mã."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "CBS dùng chung không có nghĩa mọi dự án phải giống hệt nhau về hạng mục. Cấu trúc phân chia công việc (WBS) có thể khác giữa nhà xưởng và chung cư, nhưng mã chi phí gắn vào từng hạng mục WBS phải lấy từ cùng một danh mục. Khi đó, ma trận WBS × CBS cho phép vừa nhìn theo hạng mục riêng của dự án, vừa cộng theo loại chi phí ở cấp công ty."
+      },
+      {
+        "type": "h3",
+        "text": "Chuyển đổi dữ liệu dự án cũ"
+      },
+      {
+        "type": "p",
+        "text": "Các dự án đang chạy với mã riêng không cần làm lại từ đầu. Có thể lập bảng ánh xạ từ mã cũ sang mã chuẩn cho phần số dư và áp dụng mã chuẩn cho mọi chứng từ mới từ một ngày cụ thể. Phần lịch sử trước ngày đó được ghi chú là “đã quy đổi” để người đọc báo cáo biết mức độ chính xác."
+      },
+      {
+        "type": "h2",
+        "text": "Thành phần 2: Thống nhất định nghĩa số liệu"
+      },
+      {
+        "type": "p",
+        "text": "Mỗi con số trên báo cáo chi phí đa dự án cần một định nghĩa viết ra, được mọi dự án áp dụng như nhau. Bộ định nghĩa tối thiểu gồm:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Ngân sách gốc: ngân sách được duyệt lần đầu khi khởi công, lấy từ dự toán thi công nội bộ.",
+          "Ngân sách hiện hành: ngân sách gốc cộng các lần điều chỉnh đã được duyệt; không tự sửa.",
+          "Cam kết: giá trị đơn hàng, hợp đồng, phụ lục đã duyệt mà chưa thực hiện hết.",
+          "Chi phí thực tế (đã phát sinh): vật tư đã xuất dùng, khối lượng thầu phụ đã nghiệm thu, chi phí đã có hóa đơn hoặc phiếu chi phí được duyệt, nhân công đã ghi nhận.",
+          "Đã chi: phần chi phí thực tế đã thanh toán.",
+          "Chi phí còn lại (ETC) và dự báo chi phí khi hoàn thành (EAC): EAC bằng chi phí thực tế cộng ETC; ghi rõ phương pháp tính.",
+          "Chênh lệch: ngân sách hiện hành trừ EAC; số âm nghĩa là dự kiến vượt."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Quan trọng không kém là quy tắc chống ghi trùng. Ví dụ, vật tư qua kho được ghi cam kết khi đặt hàng và ghi chi phí thực tế khi xuất dùng cho công trình, còn nhập kho và hóa đơn chỉ dùng để đối chiếu; thầu phụ được ghi cam kết theo hợp đồng và ghi chi phí thực tế theo nghiệm thu, hóa đơn của thầu phụ không ghi thêm chi phí. Nếu dự án này ghi chi phí thầu phụ theo hóa đơn còn dự án kia theo nghiệm thu, số liệu hai dự án không so được với nhau."
+      },
+      {
+        "type": "h2",
+        "text": "Thành phần 3: Nhịp chốt số hằng tháng"
+      },
+      {
+        "type": "p",
+        "text": "Số liệu đa dự án chỉ có ý nghĩa khi được chốt cùng thời điểm. Doanh nghiệp nên ban hành một lịch chốt số cố định, áp dụng cho mọi dự án, và coi việc đúng lịch là một tiêu chí đánh giá ban chỉ huy."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "close-rhythm",
+          "kind": "flow",
+          "title": "Nhịp chốt số chi phí đa dự án hằng tháng",
+          "caption": "Bước rà soát dự báo của từng dự án là nơi số liệu được giải thích; bảng tổng hợp công ty chỉ đáng tin khi bước này làm đủ.",
+          "alt": "Quy trình năm bước chốt số chi phí đa dự án hằng tháng: hoàn tất chứng từ đến ngày chốt, đối chiếu và phân bổ, rà soát dự báo từng dự án, tổng hợp và so sánh cấp công ty, họp quyết định và giao việc.",
+          "highlight": 2,
+          "steps": [
+            {
+              "label": "Hoàn tất chứng từ",
+              "detail": "Nghiệm thu, xuất kho, hóa đơn đến ngày chốt"
+            },
+            {
+              "label": "Đối chiếu và phân bổ",
+              "detail": "Chi phí chưa gắn hạng mục, chênh lệch sổ"
+            },
+            {
+              "label": "Rà soát dự báo dự án",
+              "detail": "ETC theo hạng mục, giải trình chênh lệch"
+            },
+            {
+              "label": "Tổng hợp cấp công ty",
+              "detail": "Cùng định nghĩa, cùng ngày chốt"
+            },
+            {
+              "label": "Họp quyết định",
+              "detail": "Chỉ bàn ngoại lệ, giao việc có hạn"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Một lịch mẫu cho tháng có ngày chốt là ngày cuối tháng:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Ngày 1 đến 3 tháng sau: công trường hoàn tất nghiệm thu nội bộ, phiếu xuất kho, phiếu chi phí của tháng; mua hàng xác nhận đơn hàng đã giao.",
+          "Ngày 3 đến 5: kế toán dự án đối chiếu sổ chi phí với chứng từ, xử lý chi phí chưa gắn hạng mục, phân bổ chi phí chung theo quy tắc.",
+          "Ngày 5 đến 7: giám đốc dự án cùng chỉ huy trưởng và QS rà soát chi phí còn lại, cập nhật dự báo, viết giải trình cho các chênh lệch lớn.",
+          "Ngày 8: bộ phận kiểm soát chi phí công ty tổng hợp, so sánh, đánh dấu ngoại lệ.",
+          "Ngày 10: họp ban giám đốc, chỉ thảo luận các dự án và hạng mục vượt ngưỡng."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Các con số sau ngày chốt vẫn có thể thay đổi do chứng từ đến muộn, nhưng phải được ghi vào kỳ sau, không sửa ngược báo cáo đã chốt. Nếu thường xuyên phải sửa, đó là dấu hiệu quy trình chứng từ ở công trường cần được cải thiện."
+      },
+      {
+        "type": "h2",
+        "text": "Thành phần 4: So sánh giữa các dự án bằng chỉ số chuẩn hóa"
+      },
+      {
+        "type": "p",
+        "text": "So sánh tổng chi phí giữa một nhà xưởng 5.000 m² và một chung cư 30 tầng không nói lên điều gì. So sánh có ý nghĩa cần chỉ số chuẩn hóa và nhóm dự án tương đồng:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Chỉ số theo tỷ lệ: phần trăm chênh lệch EAC so với ngân sách, chỉ số hiệu quả chi phí CPI, tỷ lệ chi phí chung trên chi phí trực tiếp.",
+          "Chỉ số theo đơn vị: chi phí trên m² sàn, chi phí thép trên m³ bê tông, chi phí chung công trường trên tháng.",
+          "Chỉ số về chất lượng dữ liệu: tỷ lệ chi phí chưa gắn mã, tỷ lệ chi phí chưa gắn hạng mục, số ngày trễ chốt số.",
+          "Chỉ số xu hướng: EAC tháng này so với tháng trước, số tháng liên tiếp EAC tăng."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Nhóm tương đồng nên dựa trên loại công trình, quy mô, khu vực và giai đoạn. Một dự án đang ở giai đoạn phần thân không nên so CPI với một dự án đang hoàn thiện, vì cơ cấu chi phí khác nhau. Và chỉ nên tính chỉ số khi dữ liệu đủ: một dự án có hơn một phần năm chi phí chưa gắn mã thì chỉ số chi phí theo loại của nó chưa đáng tin."
+      },
+      {
+        "type": "h3",
+        "text": "So sánh với dự án đã hoàn thành"
+      },
+      {
+        "type": "p",
+        "text": "Nguồn tham chiếu tốt nhất cho một dự án đang chạy là các dự án tương tự đã hoàn thành của chính doanh nghiệp. Nếu chi phí đã phát sinh cộng cam kết trên mỗi m² của dự án đang thi công đã vượt mức thường gặp của các dự án tương tự đã hoàn thành, đó là tín hiệu nên xem kỹ, ngay cả khi báo cáo riêng của dự án vẫn “trong ngân sách”."
+      },
+      {
+        "type": "h2",
+        "text": "Thành phần 5: Cảnh báo sớm theo quy tắc"
+      },
+      {
+        "type": "p",
+        "text": "Ở quy mô nhiều dự án, ban giám đốc không thể đọc mọi dòng. Cảnh báo theo quy tắc giúp chuyển sự chú ý đến đúng chỗ. Một bộ quy tắc khởi đầu thực tế:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Cam kết hoặc EAC của một dòng ngân sách vượt ngân sách hiện hành.",
+          "Chi phí đi trước tiến độ: phần trăm chi phí đã dùng cao hơn phần trăm tiến độ xác nhận quá một ngưỡng.",
+          "Giá mua vật tư cao hơn mức giá lịch sử của chính doanh nghiệp quá một tỷ lệ.",
+          "Hóa đơn có dấu hiệu trùng: cùng nhà cung cấp, cùng số tiền trong thời gian ngắn.",
+          "Vật tư xuất dùng vượt khối lượng dự toán đã duyệt.",
+          "Chi phí chưa phân bổ vào hạng mục quá lâu.",
+          "Công nợ phải trả vượt giá trị hợp đồng."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Mỗi cảnh báo cần một người nhận rõ ràng và một thời hạn phản hồi. Cảnh báo không có người xử lý sẽ nhanh chóng bị bỏ qua. Nguyên tắc quan trọng: cảnh báo chỉ gắn cờ và cung cấp bằng chứng, quyết định điều chỉnh ngân sách hay xử lý hợp đồng vẫn thuộc về con người có thẩm quyền."
+      },
+      {
+        "type": "h3",
+        "text": "Cảnh báo hay chặn?"
+      },
+      {
+        "type": "p",
+        "text": "Với cam kết vượt ngân sách, doanh nghiệp có thể chọn chỉ cảnh báo hoặc chặn không cho ghi nhận. Chặn hiệu quả ở dự án có ngân sách ổn định và kỷ luật cao, nhưng có thể làm kẹt hiện trường nếu ngân sách chưa được cập nhật kịp. Nhiều doanh nghiệp bắt đầu bằng cảnh báo ở mọi dự án, rồi bật chặn cho những dự án đã quen với quy trình điều chỉnh ngân sách."
+      },
+      {
+        "type": "h2",
+        "text": "Thành phần 6: Ai chịu trách nhiệm phần nào?"
+      },
+      {
+        "type": "p",
+        "text": "Hệ thống kiểm soát chi phí đa dự án chỉ chạy khi trách nhiệm được phân rõ. Bảng dưới đây là một cách phân vai phổ biến; mỗi doanh nghiệp điều chỉnh theo cơ cấu của mình."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "role-matrix",
+          "kind": "matrix",
+          "title": "Phân vai trong kiểm soát chi phí đa dự án",
+          "caption": "Dự án sở hữu số liệu và dự báo của mình; bộ phận kiểm soát chi phí sở hữu quy tắc và bảng tổng hợp; ban giám đốc sở hữu quyết định.",
+          "alt": "Bảng phân vai kiểm soát chi phí đa dự án: chỉ huy trưởng, giám đốc dự án, kiểm soát chi phí công ty, ban giám đốc với trách nhiệm về chứng từ, dự báo, danh mục mã và quy tắc, điều chỉnh ngân sách.",
+          "corner": "Việc",
+          "columns": [
+            "Chỉ huy trưởng",
+            "Giám đốc dự án",
+            "Kiểm soát chi phí",
+            "Ban giám đốc"
+          ],
+          "rows": [
+            {
+              "label": "Chứng từ đúng hạn, đúng mã",
+              "cells": [
+                "Thực hiện",
+                "Giám sát",
+                "Kiểm tra",
+                "—"
+              ]
+            },
+            {
+              "label": "Dự báo chi phí còn lại",
+              "cells": [
+                "Ước tính",
+                "Chấp nhận",
+                "So với công thức",
+                "Xem xét"
+              ]
+            },
+            {
+              "label": "Danh mục mã, quy tắc",
+              "cells": [
+                "Đề xuất",
+                "Đề xuất",
+                "Sở hữu",
+                "Phê duyệt"
+              ]
+            },
+            {
+              "label": "Điều chỉnh ngân sách",
+              "cells": [
+                "Đề xuất",
+                "Trình",
+                "Thẩm tra",
+                "Phê duyệt"
+              ]
+            },
+            {
+              "label": "Xử lý cảnh báo",
+              "cells": [
+                "Giải trình",
+                "Hành động",
+                "Theo dõi",
+                "Ngoại lệ lớn"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Một điểm thường bị bỏ qua là quyền xem dữ liệu. Giám đốc dự án cần thấy đầy đủ dự án của mình; ban giám đốc cần thấy mọi dự án; chỉ huy trưởng thường không cần thấy giá hợp đồng của dự án khác. Phân quyền theo dự án giúp chia sẻ dữ liệu rộng rãi hơn mà không lộ thông tin nhạy cảm."
+      },
+      {
+        "type": "h2",
+        "text": "Báo cáo chi phí đa dự án cho ban giám đốc nên trông thế nào?"
+      },
+      {
+        "type": "p",
+        "text": "Báo cáo cấp công ty nên ngắn và tập trung vào ngoại lệ. Một cấu trúc gợi ý:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Một bảng tóm tắt mọi dự án: doanh thu hợp đồng, ngân sách hiện hành, EAC, chênh lệch, biên lợi nhuận dự kiến, xu hướng so với tháng trước.",
+          "Danh sách dự án vượt ngưỡng cảnh báo, mỗi dự án một đoạn giải trình và hành động đã giao.",
+          "Năm hạng mục có chênh lệch lớn nhất toàn công ty.",
+          "Chỉ số chất lượng dữ liệu: dự án nào chốt trễ, dự án nào còn nhiều chi phí chưa gắn mã.",
+          "Các quyết định cần ban giám đốc: điều chỉnh ngân sách, phê duyệt phương án xử lý."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Mỗi con số nên ghi rõ loại: thực tế, kế hoạch hay dự báo. Ban giám đốc cần biết con số nào đã xảy ra và con số nào là ước tính để cân nhắc mức tin cậy."
+      },
+      {
+        "type": "h2",
+        "text": "Lộ trình triển khai thực tế"
+      },
+      {
+        "type": "p",
+        "text": "Không cần, và không nên, làm mọi thứ cùng lúc. Một lộ trình ba giai đoạn thường khả thi:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Giai đoạn 1 – Nền tảng (1 đến 3 tháng): ban hành danh mục mã chi phí chung, bộ định nghĩa số liệu, lịch chốt số; áp dụng cho dự án mới và ánh xạ dự án đang chạy.",
+          "Giai đoạn 2 – Kỷ luật (3 đến 6 tháng): đưa ngân sách, cam kết và chi phí thực tế của mọi dự án vào cùng một hệ thống; chạy chốt số hằng tháng; bắt đầu rà soát dự báo.",
+          "Giai đoạn 3 – Phân tích (từ tháng thứ 6): bật cảnh báo, so sánh giữa các dự án, xây kho dữ liệu dự án đã hoàn thành để làm tham chiếu."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Thước đo thành công của giai đoạn đầu không phải là số lượng báo cáo, mà là việc các cuộc họp giao ban không còn tranh luận số nào đúng."
+      },
+      {
+        "type": "h2",
+        "text": "Những sai lầm thường gặp"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Mua phần mềm trước khi thống nhất mã chi phí và định nghĩa, rồi nhập vào đó dữ liệu không đồng nhất.",
+          "Để mỗi dự án tự tạo mã chi phí, sau vài tháng danh mục phình to và trùng lặp.",
+          "Sửa ngược số liệu đã chốt, làm báo cáo các tháng trước không còn tái lập được.",
+          "Tạo quá nhiều cảnh báo không có người xử lý.",
+          "Chỉ so sánh tổng chi phí mà không chuẩn hóa theo quy mô và giai đoạn.",
+          "Dùng báo cáo đa dự án để tìm lỗi cá nhân thay vì tìm vấn đề cần xử lý, khiến dự án có xu hướng giấu số xấu."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ kiểm soát chi phí đa dự án như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP dùng một danh mục mã chi phí CBS cho cả doanh nghiệp, có thuộc tính trực tiếp/gián tiếp, cố định/biến đổi và quy tắc phân bổ; có bộ mã mặc định 11 nhóm để bắt đầu. Mỗi dự án có cây WBS riêng, ngân sách theo ma trận WBS × mã chi phí với phiên bản gốc và điều chỉnh, phân kỳ theo tháng. Sổ chi phí dự án ghi nhận theo các giai đoạn cam kết, thực hiện và đã chi từ chính chứng từ nghiệp vụ – đơn hàng, hợp đồng, phát sinh, xuất kho, nghiệm thu, hóa đơn, phiếu chi phí – theo một ma trận nguồn ghi nhận cố định để chống ghi trùng, nên mọi dự án dùng cùng định nghĩa."
+      },
+      {
+        "type": "p",
+        "text": "Màn hình Kiểm soát chi phí của từng dự án cho thấy ngân sách, cam kết, thực hiện, đã chi, ETC, EAC và chênh lệch, truy ngược được tới chứng từ; phương pháp EAC và chính sách vượt ngân sách (không kiểm tra, cảnh báo hoặc chặn cam kết) được chọn theo dự án. Bảy quy tắc bất thường chi phí với ngưỡng cố định gắn cờ các trường hợp như giá mua cao hơn lịch sử, hóa đơn có dấu hiệu trùng, vượt ngân sách, vật tư vượt định mức, chi phí đi trước tiến độ, chi phí chưa phân bổ và công nợ vượt giá trị hợp đồng; hệ thống không tự sửa ngân sách."
+      },
+      {
+        "type": "p",
+        "text": "Ở cấp công ty, Report Studio có các nguồn dữ liệu kiểm soát chi phí theo dự án × WBS × mã chi phí và mẫu dashboard kiểm soát chi phí theo WBS; báo cáo có thể được lập lịch gửi định kỳ, mỗi người nhận chỉ thấy dữ liệu trong phạm vi quyền của mình. Bảng điều hành theo vai trò cho CEO, CFO, giám đốc dự án ghi rõ mỗi con số là thực tế, đã xác nhận, kế hoạch hay dự báo. Chức năng benchmark so sánh dự án trong nhóm tương đồng với cỡ mẫu tối thiểu và đánh dấu dự án có chi phí trên m² vượt mức thường gặp của dự án tương tự đã hoàn thành. Phân quyền theo phạm vi dự án áp dụng cho mọi màn hình và báo cáo."
+      },
+      {
+        "type": "p",
+        "text": "Kiểm soát chi phí đa dự án là bài toán về chuẩn mực trước khi là bài toán về công cụ. Khi mã chi phí, định nghĩa và nhịp chốt số đã thống nhất, phần mềm giúp việc tổng hợp, so sánh và cảnh báo diễn ra hằng tháng mà không tốn công sức thủ công – và ban giám đốc có thể dành thời gian họp cho việc ra quyết định."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Bắt đầu kiểm soát chi phí đa dự án từ đâu?",
+        "a": "Từ danh mục mã chi phí dùng chung và bộ định nghĩa số liệu được viết ra. Sau đó ban hành lịch chốt số cố định. Công cụ phần mềm phát huy tác dụng khi ba nền tảng này đã có."
+      },
+      {
+        "q": "Các dự án khác loại công trình có dùng chung mã chi phí được không?",
+        "a": "Được. WBS có thể khác nhau theo loại công trình, nhưng mã chi phí gắn vào hạng mục nên lấy từ một danh mục chung để cộng và so sánh được ở cấp công ty."
+      },
+      {
+        "q": "Nên so sánh các dự án bằng chỉ số nào?",
+        "a": "Dùng chỉ số chuẩn hóa như phần trăm chênh lệch EAC so với ngân sách, CPI, chi phí trên m², tỷ lệ chi phí chung, và chỉ so trong nhóm dự án tương đồng về loại, quy mô, giai đoạn."
+      },
+      {
+        "q": "Có nên chặn cam kết vượt ngân sách ở mọi dự án?",
+        "a": "Không nhất thiết. Nhiều doanh nghiệp bắt đầu bằng cảnh báo, rồi bật chặn cho dự án đã có ngân sách ổn định và quy trình điều chỉnh ngân sách nhanh, để tránh làm kẹt hiện trường."
+      },
+      {
+        "q": "Báo cáo chi phí đa dự án nên chốt vào ngày nào?",
+        "a": "Một ngày cố định, áp dụng cho mọi dự án, thường là cuối tháng, với lịch hoàn tất chứng từ, rà soát dự báo và họp trong 10 ngày đầu tháng sau. Chứng từ đến muộn ghi vào kỳ sau thay vì sửa ngược."
+      }
+    ]
+  },
+  "en": {
+    "slug": "multi-project-cost-control",
+    "title": "Multi-project cost control: a complete guide for contractors",
+    "description": "Multi-project cost control for contractors: a shared CBS, common data definitions, a monthly close rhythm, cross-project comparison, early warnings and clear roles.",
+    "category": "Cost management",
+    "author": "ConBase team",
+    "readingMinutes": 10,
+    "body": [
+      {
+        "type": "p",
+        "text": "When a construction company has two or three projects, the managing director can follow costs by calling each site manager and opening each project’s spreadsheet. When the number grows to ten or twenty, across several provinces and project directors, that no longer works. Each project codes costs differently, closes on a different day and means something different by “actual cost”. Adding the reports together does not give a true picture, and comparing them leads easily to wrong conclusions."
+      },
+      {
+        "type": "p",
+        "text": "Multi-project cost control is not controlling each project several times. It is a common set of rules so every project speaks the same language, closes on the same rhythm and is seen through the same lens. This pillar article brings together six components of such a system: a standard cost breakdown structure, shared data definitions, a monthly close rhythm, cross-project comparison, early warnings and clear roles, with a practical rollout plan."
+      },
+      {
+        "type": "h2",
+        "text": "Why is controlling many projects harder than adding them up?"
+      },
+      {
+        "type": "p",
+        "text": "A company can have ten projects that are all “under control” according to their own reports and still be unable to answer simple questions at company level. The causes usually sit in four places:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Inconsistent cost codes: project A splits rebar and concrete, project B lumps them into “structural materials”, project C codes by supplier name. They cannot be added or compared.",
+          "Different definitions: one project counts actual cost by invoice, another by certified quantities, another by cash paid.",
+          "Different cut-off dates: one closes on the 25th, another on the 5th of next month, another whenever it has time.",
+          "Different completeness: some record commitments and forecasts, others only payments."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "The result is a tidy consolidated table that nobody dares to base decisions on. Management meetings become debates about which number is right instead of what to do. Multi-project cost control starts by removing these four causes."
+      },
+      {
+        "type": "quote",
+        "text": "You cannot compare what is not measured the same way."
+      },
+      {
+        "type": "h2",
+        "text": "Component 1: A standard cost breakdown structure (CBS)"
+      },
+      {
+        "type": "p",
+        "text": "The CBS is the backbone of every cost report. At company level it should be designed once and used on every project, following a few principles:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Two or three levels are enough: level 1 for major groups (materials, labour, plant, subcontracts, site overheads), level 2 for cost types, level 3 only where analysis truly needs it.",
+          "Each code has clear attributes: direct or indirect, fixed or variable, time-related or not.",
+          "One department owns the codes, usually commercial or cost control; projects do not create codes but propose them for approval.",
+          "Never code by supplier, person or project name; that information belongs on the document, not in the code."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "A shared CBS does not mean every project has the same work items. The work breakdown structure (WBS) of a factory differs from that of an apartment block, but the cost codes attached to each WBS item come from the same catalogue. A WBS × CBS matrix then lets you view each project by its own work items and add up by cost type at company level."
+      },
+      {
+        "type": "h3",
+        "text": "Converting existing projects"
+      },
+      {
+        "type": "p",
+        "text": "Running projects with their own codes do not need to start again. Map old codes to standard codes for balances and apply the standard codes to all new documents from a set date. History before that date is labelled “converted” so readers know its precision."
+      },
+      {
+        "type": "h2",
+        "text": "Component 2: Shared data definitions"
+      },
+      {
+        "type": "p",
+        "text": "Every figure in a multi-project cost report needs a written definition applied identically by every project. The minimum set:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Original budget: the first approved budget at start, taken from the internal construction estimate.",
+          "Current budget: original budget plus approved revisions; never edited directly.",
+          "Commitment: approved orders, contracts and appendices not yet fully delivered.",
+          "Actual cost: materials issued to site, subcontract quantities certified, approved invoices and expense documents, labour recorded.",
+          "Paid: the part of actual cost that has been paid.",
+          "Cost to complete (ETC) and estimate at completion (EAC): EAC equals actual plus ETC, with the method stated.",
+          "Variance: current budget minus EAC; a negative number means an expected overrun."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Equally important are rules against double counting. For example, stocked materials are committed when ordered and become actual cost when issued to site, while goods receipt and invoices are only for reconciliation; subcontracts are committed by contract and become actual cost on certification, and the subcontractor’s invoice adds no further cost. If one project records subcontract cost by invoice and another by certification, they cannot be compared."
+      },
+      {
+        "type": "h2",
+        "text": "Component 3: A monthly close rhythm"
+      },
+      {
+        "type": "p",
+        "text": "Multi-project figures only mean something when they are closed at the same point in time. Issue a fixed close calendar for all projects and treat keeping to it as a performance criterion for site teams."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "close-rhythm",
+          "kind": "flow",
+          "title": "Monthly multi-project cost close rhythm",
+          "caption": "The project forecast review is where numbers get explained; the company summary is only reliable when this step is done properly.",
+          "alt": "Five-step monthly multi-project cost close: complete documents to the cut-off, reconcile and allocate, review each project forecast, consolidate and compare at company level, decision meeting with assigned actions.",
+          "highlight": 2,
+          "steps": [
+            {
+              "label": "Complete documents",
+              "detail": "Certifications, stock issues, invoices to cut-off"
+            },
+            {
+              "label": "Reconcile and allocate",
+              "detail": "Unallocated costs, ledger differences"
+            },
+            {
+              "label": "Review project forecasts",
+              "detail": "ETC by work item, explain variances"
+            },
+            {
+              "label": "Consolidate company-wide",
+              "detail": "Same definitions, same cut-off"
+            },
+            {
+              "label": "Decision meeting",
+              "detail": "Exceptions only, actions with deadlines"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "A sample calendar for a month-end cut-off:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Days 1 to 3: the site completes internal certifications, stock issues and expense documents; procurement confirms deliveries.",
+          "Days 3 to 5: the project accountant reconciles the cost ledger with documents, resolves unallocated costs and allocates overheads.",
+          "Days 5 to 7: the project director, site manager and QS review cost to complete, update forecasts and explain large variances.",
+          "Day 8: company cost control consolidates, compares and flags exceptions.",
+          "Day 10: the management meeting discusses only projects and items beyond thresholds."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Figures may still change after cut-off because of late documents, but they go into the next period rather than rewriting a closed report. Frequent corrections are a sign the site document process needs work."
+      },
+      {
+        "type": "h2",
+        "text": "Component 4: Comparing projects with normalised indicators"
+      },
+      {
+        "type": "p",
+        "text": "Comparing the total cost of a 5,000 m² factory with a 30-storey tower says nothing. Meaningful comparison needs normalised indicators and peer groups:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Ratios: EAC variance against budget in percent, cost performance index CPI, overheads as a share of direct cost.",
+          "Unit indicators: cost per m² of floor area, rebar cost per m³ of concrete, site overheads per month.",
+          "Data quality: share of cost without a cost code or work item, days late in closing.",
+          "Trends: this month’s EAC against last month’s, consecutive months of rising EAC."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Peer groups should reflect building type, size, region and phase. A project in superstructure should not be compared on CPI with one in finishes, because their cost mix differs. Compute indicators only when the data is sufficient: if more than a fifth of a project’s cost has no cost code, its cost-by-type indicators are not yet reliable."
+      },
+      {
+        "type": "h3",
+        "text": "Compare with completed projects"
+      },
+      {
+        "type": "p",
+        "text": "The best reference for a running project is similar completed projects of the same company. If cost incurred plus commitments per m² on a live project already exceeds the usual level of similar completed projects, it deserves a closer look even if the project’s own report still says “within budget”."
+      },
+      {
+        "type": "h2",
+        "text": "Component 5: Rule-based early warnings"
+      },
+      {
+        "type": "p",
+        "text": "At portfolio scale, management cannot read every line. Rule-based warnings direct attention to the right place. A practical starting set:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Commitments or EAC on a budget line exceed the current budget.",
+          "Cost ahead of progress: percent of budget used exceeds confirmed percent complete by more than a threshold.",
+          "Purchase prices above the company’s own historical prices by more than a set ratio.",
+          "Possible duplicate invoices: same supplier and amount within a short period.",
+          "Materials issued beyond the approved estimate quantity.",
+          "Costs left unallocated to work items for too long.",
+          "Payables exceeding the contract value."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Every warning needs a named recipient and a response deadline; warnings nobody owns are soon ignored. The key principle: a warning only flags and provides evidence, while decisions on budget changes or contract actions remain with people who have authority."
+      },
+      {
+        "type": "h3",
+        "text": "Warn or block?"
+      },
+      {
+        "type": "p",
+        "text": "For commitments over budget, a company can warn only or block them from being recorded. Blocking works on projects with stable budgets and strong discipline, but can stall the site if budgets are not updated in time. Many companies start with warnings everywhere, then enable blocking on projects used to the budget revision process."
+      },
+      {
+        "type": "h2",
+        "text": "Component 6: Who is responsible for what?"
+      },
+      {
+        "type": "p",
+        "text": "A multi-project cost control system only runs when responsibilities are clear. The table below shows a common split; each company adapts it to its own structure."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "role-matrix",
+          "kind": "matrix",
+          "title": "Roles in multi-project cost control",
+          "caption": "Projects own their figures and forecasts; cost control owns the rules and consolidation; management owns the decisions.",
+          "alt": "Role matrix for multi-project cost control: site manager, project director, company cost control and management, with responsibilities for documents, forecasts, codes and rules, budget revisions and handling warnings.",
+          "corner": "Task",
+          "columns": [
+            "Site manager",
+            "Project director",
+            "Cost control",
+            "Management"
+          ],
+          "rows": [
+            {
+              "label": "Timely, correctly coded docs",
+              "cells": [
+                "Does",
+                "Supervises",
+                "Checks",
+                "—"
+              ]
+            },
+            {
+              "label": "Cost-to-complete forecast",
+              "cells": [
+                "Estimates",
+                "Accepts",
+                "Compares to formula",
+                "Reviews"
+              ]
+            },
+            {
+              "label": "Code catalogue and rules",
+              "cells": [
+                "Proposes",
+                "Proposes",
+                "Owns",
+                "Approves"
+              ]
+            },
+            {
+              "label": "Budget revisions",
+              "cells": [
+                "Proposes",
+                "Submits",
+                "Verifies",
+                "Approves"
+              ]
+            },
+            {
+              "label": "Handling warnings",
+              "cells": [
+                "Explains",
+                "Acts",
+                "Tracks",
+                "Major exceptions"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "An often overlooked point is data access. Project directors need full visibility of their own projects; management needs all projects; site managers usually do not need contract prices of other projects. Project-scoped permissions allow wider sharing without exposing sensitive information."
+      },
+      {
+        "type": "h2",
+        "text": "What should a multi-project cost report for management look like?"
+      },
+      {
+        "type": "p",
+        "text": "The company report should be short and focused on exceptions. A suggested structure:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "A summary table of all projects: contract revenue, current budget, EAC, variance, expected margin and trend against last month.",
+          "Projects beyond warning thresholds, each with a paragraph of explanation and the actions assigned.",
+          "The five work items with the largest variances company-wide.",
+          "Data quality indicators: which projects closed late, which still have much uncoded cost.",
+          "Decisions needed from management: budget revisions, approval of recovery plans."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Label every figure as actual, plan or forecast, so management knows what has happened and what is an estimate."
+      },
+      {
+        "type": "h2",
+        "text": "A practical rollout plan"
+      },
+      {
+        "type": "p",
+        "text": "There is no need to do everything at once. A three-phase plan is usually feasible:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Phase 1 – Foundations (1 to 3 months): issue the shared cost code catalogue, data definitions and close calendar; apply them to new projects and map running ones.",
+          "Phase 2 – Discipline (3 to 6 months): bring budgets, commitments and actual costs of all projects into one system; run the monthly close; start forecast reviews.",
+          "Phase 3 – Analysis (from month 6): turn on warnings, compare projects, build a base of completed projects as reference."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Success in the first phase is not measured by the number of reports but by meetings that no longer argue about which number is right."
+      },
+      {
+        "type": "h2",
+        "text": "Common mistakes"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Buying software before agreeing codes and definitions, then loading inconsistent data into it.",
+          "Letting each project create its own codes until the catalogue is bloated and duplicated.",
+          "Rewriting closed figures so earlier reports can no longer be reproduced.",
+          "Creating many warnings that nobody handles.",
+          "Comparing total cost without normalising for size and phase.",
+          "Using the portfolio report to blame individuals rather than find problems, which teaches projects to hide bad numbers."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports multi-project cost control"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP uses one CBS cost code catalogue across the company, with direct or indirect, fixed or variable attributes and allocation rules, and a default 11-group set to start from. Each project has its own WBS tree and a budget as a WBS × cost code matrix with original and revised versions and monthly phasing. The project cost ledger records commitments, incurred cost and payments from the operational documents themselves – orders, contracts, variations, stock issues, certifications, invoices, expense documents – following a fixed source matrix that prevents double counting, so every project uses the same definitions."
+      },
+      {
+        "type": "p",
+        "text": "Each project’s Cost Control screen shows budget, commitments, incurred cost, paid, ETC, EAC and variance with drill-down to documents; the EAC method and the over-budget policy (no check, warn, or block commitments) are chosen per project. Seven cost anomaly rules with fixed thresholds flag cases such as purchase prices above history, possible duplicate invoices, over budget, materials over norm, cost ahead of progress, unallocated cost and payables above contract value; the system never edits the budget itself."
+      },
+      {
+        "type": "p",
+        "text": "At company level, Report Studio provides cost control data sources by project × WBS × cost code and a cost-control-by-WBS dashboard template; reports can be scheduled, and each recipient sees only data within their own permissions. Role dashboards for the CEO, CFO and project directors label every figure as actual, confirmed, plan or forecast. The benchmark function compares projects within peer groups with a minimum sample size and flags live projects whose cost per m² exceeds the usual level of similar completed projects. Project-scoped permissions apply to every screen and report."
+      },
+      {
+        "type": "p",
+        "text": "Multi-project cost control is a question of standards before it is a question of tools. Once codes, definitions and the close rhythm are agreed, software makes consolidation, comparison and warnings happen every month without manual effort – and management can spend its meetings making decisions."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Where should multi-project cost control start?",
+        "a": "With a shared cost code catalogue and written data definitions, followed by a fixed close calendar. Software adds value once these three foundations exist."
+      },
+      {
+        "q": "Can projects of different building types share cost codes?",
+        "a": "Yes. The WBS may differ by building type, but the cost codes attached to work items should come from one catalogue so they can be added and compared at company level."
+      },
+      {
+        "q": "Which indicators should be used to compare projects?",
+        "a": "Normalised ones such as EAC variance percent, CPI, cost per m² and overhead ratio, compared only within peer groups of similar type, size and phase."
+      },
+      {
+        "q": "Should over-budget commitments be blocked on every project?",
+        "a": "Not necessarily. Many companies start with warnings and enable blocking on projects with stable budgets and a fast revision process, to avoid stalling the site."
+      },
+      {
+        "q": "On which date should the multi-project cost report close?",
+        "a": "A fixed date for all projects, usually month end, with documents, forecast reviews and the meeting completed in the first ten days of the following month. Late documents go into the next period rather than rewriting closed figures."
+      }
+    ]
+  }
+}

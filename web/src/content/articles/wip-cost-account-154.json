@@ -1,0 +1,515 @@
+{
+  "key": "wip-cost-account-154",
+  "published": "2026-12-18",
+  "cover": "generalJournal",
+  "modules": [
+    "accounting",
+    "cost"
+  ],
+  "related": [
+    "management-vs-financial-accounting",
+    "project-cost-ledger",
+    "month-end-close-checklist",
+    "construction-revenue-recognition"
+  ],
+  "vi": {
+    "slug": "chi-phi-do-dang-tk-154-theo-cong-trinh",
+    "title": "Chi phí dở dang TK 154 theo công trình: tập hợp và kết chuyển giá vốn",
+    "description": "Cách tập hợp chi phí dở dang (TK 154) theo từng công trình, kết chuyển giá vốn tương ứng doanh thu nghiệm thu và đối chiếu với sổ chi phí dự án.",
+    "category": "Tài chính & dòng tiền",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 10,
+    "body": [
+      {
+        "type": "p",
+        "text": "Chi phí sản xuất kinh doanh dở dang, thường được kế toán gọi tắt là “số dư tài khoản 154”, là nơi tập hợp mọi chi phí đã bỏ ra cho một công trình nhưng chưa được kết chuyển thành giá vốn. Với doanh nghiệp xây dựng, đây là một trong những số dư lớn nhất trên bảng cân đối và cũng là chỗ dễ “trôi” nhất: công trình kéo dài nhiều năm, chi phí đến từ nhiều nguồn, còn doanh thu chỉ được ghi nhận theo từng đợt nghiệm thu."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này trình bày cách tập hợp chi phí dở dang theo từng công trình, cách xác định phần kết chuyển sang giá vốn mỗi kỳ, và cách đối chiếu số dư 154 với sổ chi phí quản trị của dự án. Đây là góc nhìn quản lý thực hành; cách hạch toán cụ thể phụ thuộc chế độ kế toán doanh nghiệp áp dụng theo quy định hiện hành, vì vậy mọi lựa chọn chính sách nên được kế toán trưởng hoặc tư vấn thuế, kiểm toán của doanh nghiệp xác nhận."
+      },
+      {
+        "type": "h2",
+        "text": "Chi phí dở dang (TK 154) của công trình là gì?"
+      },
+      {
+        "type": "p",
+        "text": "Trong một kỳ kế toán, công trường tiêu hao vật liệu, trả lương tổ đội, chạy máy, nghiệm thu khối lượng thầu phụ và chịu thêm các chi phí chung như lán trại, điện nước, bảo vệ. Tất cả những khoản này chưa thể đưa ngay vào giá vốn, vì doanh thu tương ứng có thể chưa được chủ đầu tư xác nhận. Chúng được “giữ” lại trên tài khoản chi phí dở dang, chi tiết theo từng công trình, cho đến khi có căn cứ để kết chuyển."
+      },
+      {
+        "type": "p",
+        "text": "Nói cách khác, số dư 154 của một công trình trả lời câu hỏi: doanh nghiệp đã đổ bao nhiêu tiền vào phần việc chưa được ghi nhận doanh thu. Nếu con số này tăng đều mà doanh thu nghiệm thu không tăng tương ứng, đó là tín hiệu sớm của khối lượng làm rồi chưa nghiệm thu được, của phát sinh chưa được duyệt, hoặc đơn giản là chi phí đang vượt dự toán."
+      },
+      {
+        "type": "h3",
+        "text": "Vì sao phải theo dõi theo từng công trình?"
+      },
+      {
+        "type": "p",
+        "text": "Một số dư 154 gộp cho cả công ty gần như không có giá trị quản trị. Ban giám đốc cần biết công trình nào đang “ôm” nhiều chi phí dở dang nhất, công trình nào sắp bàn giao mà dở dang vẫn còn lớn, và công trình nào đã kết chuyển giá vốn vượt cả chi phí thực tế. Vì vậy mỗi bút toán vào 154 cần mang theo mã công trình, và nếu được, cả khoản mục chi phí."
+      },
+      {
+        "type": "h2",
+        "text": "Những chi phí nào được tập hợp vào 154 của công trình?"
+      },
+      {
+        "type": "p",
+        "text": "Về nguyên tắc quản trị, chi phí trực tiếp phục vụ thi công một công trình được tập hợp thẳng cho công trình đó; chi phí chung của nhiều công trình được phân bổ theo tiêu thức đã thống nhất. Trong thực tế doanh nghiệp xây dựng Việt Nam, các nhóm thường gặp gồm:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Vật liệu trực tiếp: giá trị vật tư xuất kho cho công trình hoặc giao thẳng đến chân công trình, đã trừ phần nhập trả lại.",
+          "Nhân công trực tiếp: lương, khoán tổ đội, công nhật của công nhân thi công công trình.",
+          "Máy thi công: nhiên liệu, thuê máy, sửa chữa, vận chuyển máy và phần khấu hao máy móc thuộc doanh nghiệp được phân bổ cho công trình.",
+          "Thầu phụ: giá trị khối lượng thầu phụ đã được nghiệm thu, kể cả khi hồ sơ thanh toán chưa được lập.",
+          "Chi phí chung công trường: ban chỉ huy, lán trại, điện nước, bảo vệ, an toàn, thí nghiệm, bảo hiểm công trình."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Tùy chế độ kế toán và cách tổ chức tài khoản mà doanh nghiệp lựa chọn, chi phí có thể được ghi thẳng vào 154 hoặc đi qua các tài khoản chi phí trung gian rồi kết chuyển về 154 cuối kỳ. Điều quan trọng không phải là đường đi, mà là số cuối kỳ của từng công trình phải khớp với chi phí quản trị của chính công trình đó."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "wip-structure",
+          "kind": "tree",
+          "title": "Tập hợp chi phí dở dang theo khoản mục của công trình",
+          "caption": "Tách chi phí dở dang theo khoản mục giúp đối chiếu với dự toán và sổ chi phí dự án; cách đặt số tài khoản chi tiết do kế toán trưởng quyết định.",
+          "alt": "Sơ đồ cây chi phí dở dang tài khoản 154 của một công trình, chia thành năm khoản mục: vật liệu trực tiếp, nhân công, máy thi công, thầu phụ và chi phí chung, mỗi khoản mục kèm nguồn chứng từ chính.",
+          "root": "Chi phí dở dang công trình",
+          "children": [
+            {
+              "label": "Vật liệu trực tiếp",
+              "children": [
+                "Phiếu xuất kho cho dự án",
+                "Hàng giao thẳng công trình"
+              ]
+            },
+            {
+              "label": "Nhân công",
+              "children": [
+                "Khoán tổ đội",
+                "Chi phí nhân công theo kỳ"
+              ]
+            },
+            {
+              "label": "Máy thi công",
+              "children": [
+                "Nhiên liệu, thuê máy",
+                "Khấu hao phân bổ"
+              ]
+            },
+            {
+              "label": "Thầu phụ",
+              "children": [
+                "Biên bản nghiệm thu thầu phụ"
+              ]
+            },
+            {
+              "label": "Chi phí chung",
+              "children": [
+                "Lán trại, điện nước",
+                "Phân bổ chi phí chung"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Tách 154 theo khoản mục: nên hay không?"
+      },
+      {
+        "type": "p",
+        "text": "Nhiều doanh nghiệp mở tài khoản chi tiết cấp 2 cho 154 theo khoản mục: vật liệu, nhân công, máy, thầu phụ, chi phí chung. Cách làm này không bắt buộc, nhưng giúp so sánh trực tiếp với cơ cấu dự toán và trả lời nhanh câu hỏi “dở dang đang nằm ở đâu”. Nhược điểm là số tài khoản tăng lên và quy tắc kết chuyển giá vốn phức tạp hơn. Quyết định này nên được kế toán trưởng chốt từ đầu năm tài chính, không nên đổi giữa chừng."
+      },
+      {
+        "type": "h2",
+        "text": "Kết chuyển giá vốn công trình: khi nào và bao nhiêu?"
+      },
+      {
+        "type": "p",
+        "text": "Giá vốn công trình được ghi nhận tương ứng với doanh thu đã ghi nhận. Đây là nguyên tắc phù hợp giữa doanh thu và chi phí. Khó khăn nằm ở chữ “tương ứng”: khi chủ đầu tư nghiệm thu 40% giá trị hợp đồng, phần chi phí dở dang nào được kết chuyển?"
+      },
+      {
+        "type": "p",
+        "text": "Có ba cách tiếp cận phổ biến trong quản trị, mỗi cách có ưu nhược điểm riêng:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Kết chuyển toàn bộ dở dang của công trình có doanh thu trong kỳ. Đơn giản nhưng làm lợi nhuận các kỳ dao động mạnh: kỳ nào nghiệm thu thì lỗ nặng hoặc lãi đột biến.",
+          "Kết chuyển theo tỷ lệ kế hoạch: giá vốn kỳ = doanh thu nghiệm thu × (tổng chi phí dự toán ÷ giá trị hợp đồng). Lợi nhuận đều hơn, nhưng phụ thuộc vào độ tin cậy của dự toán.",
+          "Kết chuyển theo chi phí thực tế của đúng phần khối lượng đã nghiệm thu, xác định qua đối chiếu từng hạng mục. Chính xác nhất nhưng tốn công nhất, đòi hỏi chi phí được gắn theo hạng mục ngay từ đầu."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Dù chọn cách nào, kế toán vẫn phải kiểm tra hai giới hạn: giá vốn kết chuyển không được vượt số dư dở dang hiện có, và số dư dở dang còn lại phải giải thích được bằng khối lượng đã thi công nhưng chưa nghiệm thu. Nếu không giải thích được, khả năng cao là công trình đang lỗ và cần đánh giá lại dự báo chi phí hoàn thành."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "wip-example",
+          "kind": "bars",
+          "title": "Kết chuyển giá vốn theo tỷ lệ kế hoạch trong một kỳ",
+          "caption": "Doanh thu nghiệm thu 10 tỷ, tỷ lệ chi phí kế hoạch 84% nên giá vốn kết chuyển 8,4 tỷ; dở dang còn lại 3,6 tỷ phải giải thích được bằng khối lượng chưa nghiệm thu.",
+          "alt": "Biểu đồ cột ví dụ giả định về chi phí dở dang tài khoản 154: chi phí tập hợp lũy kế 12 tỷ, doanh thu nghiệm thu trong kỳ 10 tỷ, giá vốn kết chuyển 8,4 tỷ và chi phí dở dang cuối kỳ 3,6 tỷ.",
+          "note": "Ví dụ giả định",
+          "unit": "tỷ đ",
+          "items": [
+            {
+              "label": "Chi phí tập hợp lũy kế",
+              "value": 12,
+              "tone": "muted"
+            },
+            {
+              "label": "Doanh thu nghiệm thu",
+              "value": 10
+            },
+            {
+              "label": "Giá vốn kết chuyển",
+              "value": 8.4,
+              "tone": "accent"
+            },
+            {
+              "label": "Dở dang cuối kỳ",
+              "value": 3.6
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Ví dụ giả định: công trình có giá trị hợp đồng 50 tỷ, tổng chi phí dự toán nội bộ 42 tỷ, tức tỷ lệ chi phí kế hoạch 84%. Đến cuối quý, chi phí tập hợp lũy kế là 12 tỷ, chủ đầu tư đã nghiệm thu 10 tỷ. Theo tỷ lệ kế hoạch, giá vốn kết chuyển là 8,4 tỷ, dở dang còn 3,6 tỷ. Ban chỉ huy cần chứng minh 3,6 tỷ này tương ứng với khối lượng đã làm nhưng chưa nghiệm thu, chẳng hạn phần móng đã thi công xong đang chờ hồ sơ."
+      },
+      {
+        "type": "quote",
+        "text": "Số dư dở dang không giải thích được bằng khối lượng chưa nghiệm thu thường là khoản lỗ chưa được gọi tên."
+      },
+      {
+        "type": "h2",
+        "text": "Đối chiếu 154 với sổ chi phí dự án như thế nào?"
+      },
+      {
+        "type": "p",
+        "text": "Phòng kế toán nhìn công trình qua tài khoản 154, còn ban chỉ huy và phòng quản lý chi phí nhìn qua sổ chi phí dự án theo hạng mục WBS và mã chi phí. Nếu hai bên dùng hai nguồn dữ liệu khác nhau, cuối năm sẽ có hai con số lãi lỗ cho cùng một công trình. Việc đối chiếu hằng tháng nên trả lời được các câu hỏi sau:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Tổng chi phí thực tế trong sổ chi phí dự án có bằng tổng phát sinh Nợ 154 của công trình (trước kết chuyển) hay không?",
+          "Nếu lệch, phần lệch nằm ở chứng từ nào: hóa đơn chưa về nhưng khối lượng đã nghiệm thu, chi phí chung chưa phân bổ, hay bút toán thủ công không gắn công trình?",
+          "Chi phí cam kết (đơn hàng, hợp đồng đã ký) có bị ghi nhầm thành chi phí thực tế không? Cam kết là chỉ số quản trị, không phải chi phí kế toán.",
+          "Có chi phí nào của công trình đã bàn giao hoặc đã quyết toán vẫn tiếp tục được ghi vào không?"
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Những sai lầm thường gặp với chi phí dở dang"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Ghi chi phí vào 154 không gắn mã công trình, cuối kỳ phải “chia đều” theo cảm tính.",
+          "Kết chuyển giá vốn theo số tiền thu được từ chủ đầu tư thay vì theo doanh thu đã ghi nhận.",
+          "Để dở dang của công trình đã bàn giao tồn tại nhiều năm mà không đánh giá lại, làm tài sản trên báo cáo tài chính bị phóng đại.",
+          "Không ghi nhận chi phí thầu phụ đã nghiệm thu vì chưa có hóa đơn, khiến dở dang thấp giả tạo và lợi nhuận kỳ đó đẹp hơn thực tế.",
+          "Đổi phương pháp kết chuyển giữa các kỳ mà không có quyết định chính thức, làm số liệu các kỳ không so sánh được."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ quản lý chi phí dở dang theo công trình như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trong ConBase Construction ERP, chi phí của dự án được ghi từ chính chứng từ nghiệp vụ: phiếu xuất kho cho công trình, nghiệm thu thầu phụ, chi phí máy, chi phí nhân công nhập theo kỳ, phiếu chi khác được phân bổ cho dự án. Khi doanh nghiệp bật sổ cái kế toán, các chứng từ này được định khoản tự động theo hệ thống tài khoản mặc định dựa trên Thông tư 99/2025, với chi phí dở dang theo dõi theo dự án. Hệ thống tài khoản mặc định có gợi ý tách 154 theo khoản mục (vật liệu, nhân công, máy, thầu phụ, chi phí chung); đây là đề xuất để kế toán trưởng rà soát, đổi số hoặc gán lại."
+      },
+      {
+        "type": "p",
+        "text": "Ở bước kết chuyển cuối kỳ, ConBase lập bản xem trước gồm kết chuyển các tài khoản chi phí trung gian về 154 của cùng dự án và bút toán giá vốn từ 154 sang 632. Số giá vốn chỉ là gợi ý: mặc định là dở dang của dự án có doanh thu trong kỳ, hoặc theo tùy chọn là tỷ lệ ngân sách chi phí hiện hành trên giá trị hợp đồng nhân với doanh thu nghiệm thu; kế toán sửa số từng dự án và không được vượt dở dang. Bảng cân đối số phát sinh và sổ cái tài khoản cho phép xem số dư 154 theo dự án, bấm vào từng dòng để mở bút toán và chứng từ gốc."
+      },
+      {
+        "type": "p",
+        "text": "ConBase không thay thế kế toán trưởng hay kiểm toán viên: phương pháp kết chuyển, cách tách tài khoản và số liệu cuối kỳ vẫn cần người có thẩm quyền rà soát theo quy định hiện hành trước khi lập báo cáo chính thức."
+      },
+      {
+        "type": "p",
+        "text": "Chi phí dở dang được quản lý tốt khi ba điều cùng đúng: chi phí gắn đúng công trình ngay từ chứng từ, giá vốn kết chuyển theo một phương pháp nhất quán, và số dư cuối kỳ luôn giải thích được bằng khối lượng thực tế ngoài hiện trường. Khi đó con số 154 không còn là “hộp đen” mà trở thành một chỉ báo sớm về sức khỏe tài chính của từng dự án."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Chi phí dở dang (TK 154) của doanh nghiệp xây dựng gồm những gì?",
+        "a": "Thường gồm vật liệu trực tiếp, nhân công, máy thi công, giá trị thầu phụ đã nghiệm thu và chi phí chung công trường đã tập hợp hoặc phân bổ cho công trình nhưng chưa kết chuyển thành giá vốn. Cách tổ chức tài khoản cụ thể do kế toán trưởng quyết định theo chế độ kế toán áp dụng."
+      },
+      {
+        "q": "Khi nào kết chuyển chi phí dở dang sang giá vốn công trình?",
+        "a": "Khi doanh thu tương ứng được ghi nhận, thường là khi có khối lượng được chủ đầu tư nghiệm thu. Phần giá vốn kết chuyển phải tương ứng với doanh thu đã ghi nhận và không vượt số dư dở dang của công trình."
+      },
+      {
+        "q": "Có bắt buộc tách tài khoản 154 theo khoản mục không?",
+        "a": "Không bắt buộc. Tách theo vật liệu, nhân công, máy, thầu phụ, chi phí chung giúp đối chiếu với dự toán dễ hơn nhưng làm việc kết chuyển phức tạp hơn. Nên quyết định từ đầu năm tài chính và áp dụng nhất quán."
+      },
+      {
+        "q": "Vì sao số dư 154 khác chi phí trong báo cáo quản trị dự án?",
+        "a": "Thường do chứng từ chưa định khoản, chi phí chung chưa phân bổ, bút toán thủ công không gắn công trình, hoặc nhầm chi phí cam kết thành chi phí thực tế. Đối chiếu hằng tháng giúp tìm và xử lý các chênh lệch này."
+      },
+      {
+        "q": "ConBase có tự quyết định giá vốn công trình không?",
+        "a": "Không. ConBase lập bản xem trước và gợi ý số giá vốn theo phương pháp đã chọn; kế toán sửa số từng dự án, và kế toán trưởng rà soát trước khi ghi kết chuyển."
+      }
+    ]
+  },
+  "en": {
+    "slug": "construction-wip-account-154-by-project",
+    "title": "Construction WIP (account 154) by project: accumulate and release",
+    "description": "How contractors accumulate WIP cost (account 154) by project, release it to cost of sales in line with certified revenue and reconcile it with the project ledger.",
+    "category": "Finance & cash flow",
+    "author": "ConBase team",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "Work-in-progress cost, which Vietnamese accountants usually call “the account 154 balance”, is where every cost spent on a project is held until it is released to cost of sales. For contractors it is one of the largest balances on the balance sheet and one of the easiest to lose control of: projects run for years, costs arrive from many sources, and revenue is only recognised as the client certifies work."
+      },
+      {
+        "type": "p",
+        "text": "This article explains how to accumulate WIP by project, how to decide how much to release to cost of sales each period, and how to reconcile the 154 balance with the project cost ledger. It takes a practical management view; the exact accounting treatment depends on the accounting regime the company applies under current regulations, so policy choices should be confirmed by the chief accountant or the company's tax and audit advisers."
+      },
+      {
+        "type": "h2",
+        "text": "What is project WIP (account 154)?"
+      },
+      {
+        "type": "p",
+        "text": "During a period the site consumes materials, pays crews, runs equipment, certifies subcontractor work and carries overheads such as site offices, utilities and security. These costs cannot go straight to cost of sales because the related revenue may not yet be certified by the client. They are held in the WIP account, detailed by project, until there is a basis to release them."
+      },
+      {
+        "type": "p",
+        "text": "In other words, a project's 154 balance answers one question: how much money has gone into work that has not yet been recognised as revenue? If the balance keeps rising while certified revenue does not, it is an early signal of unbilled work, unapproved variations, or simply costs running over the estimate."
+      },
+      {
+        "type": "h3",
+        "text": "Why track it by project?"
+      },
+      {
+        "type": "p",
+        "text": "A single company-wide WIP balance has almost no management value. Directors need to know which project holds the most WIP, which project is about to hand over with WIP still high, and which project has released more cost of sales than it actually spent. Every entry to 154 therefore needs a project code and, ideally, a cost category."
+      },
+      {
+        "type": "h2",
+        "text": "Which costs are accumulated in project WIP?"
+      },
+      {
+        "type": "p",
+        "text": "As a management principle, direct costs are charged straight to the project and shared overheads are allocated using an agreed basis. Typical groups for Vietnamese contractors are:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Direct materials: stock issued to the project or delivered direct to site, net of returns.",
+          "Direct labour: wages, crew lump-sum contracts and day labour on the project.",
+          "Plant: fuel, hire, repairs, transport and the share of company-owned equipment depreciation allocated to the project.",
+          "Subcontract: the value of certified subcontractor work, even before the payment claim is prepared.",
+          "Site overheads: site management team, temporary facilities, utilities, security, safety, testing, contractor's insurance."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Depending on the accounting regime and chart of accounts chosen, costs may be posted straight to 154 or go through intermediate expense accounts and be transferred to 154 at period end. The route matters less than the result: each project's closing figure must agree with that project's management cost."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "wip-structure",
+          "kind": "tree",
+          "title": "Accumulating project WIP by cost category",
+          "caption": "Splitting WIP by cost category makes it easier to reconcile with the estimate and the project ledger; the detailed account numbering is the chief accountant's decision.",
+          "alt": "Tree diagram of a project's work-in-progress (account 154) split into five cost categories: direct materials, labour, plant, subcontract and overheads, each with its main source documents.",
+          "root": "Project WIP",
+          "children": [
+            {
+              "label": "Direct materials",
+              "children": [
+                "Stock issues to project",
+                "Direct-to-site deliveries"
+              ]
+            },
+            {
+              "label": "Labour",
+              "children": [
+                "Crew lump-sum contracts",
+                "Labour cost per period"
+              ]
+            },
+            {
+              "label": "Plant",
+              "children": [
+                "Fuel, equipment hire",
+                "Allocated depreciation"
+              ]
+            },
+            {
+              "label": "Subcontract",
+              "children": [
+                "Certified subcontract work"
+              ]
+            },
+            {
+              "label": "Overheads",
+              "children": [
+                "Site facilities, utilities",
+                "Allocated overheads"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Should 154 be split by cost category?"
+      },
+      {
+        "type": "p",
+        "text": "Many companies open sub-accounts of 154 for materials, labour, plant, subcontract and overheads. It is not mandatory, but it allows direct comparison with the estimate structure and answers “where is the WIP sitting?” quickly. The downside is more accounts and more complex release rules. The chief accountant should decide at the start of the financial year and not change it midway."
+      },
+      {
+        "type": "h2",
+        "text": "Releasing WIP to cost of sales: when and how much?"
+      },
+      {
+        "type": "p",
+        "text": "Cost of sales is recognised in line with revenue recognised, the matching principle. The difficulty is the phrase “in line with”: when the client certifies 40% of the contract value, which part of WIP should be released? There are three common management approaches:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Release all WIP of any project with revenue in the period. Simple, but profit swings sharply: periods with certification show sudden losses or windfalls.",
+          "Release at the planned ratio: cost of sales = certified revenue × (total estimated cost ÷ contract value). Smoother, but only as reliable as the estimate.",
+          "Release the actual cost of exactly the certified work, identified item by item. Most accurate but most laborious, and it requires costs to be tagged by work item from the start."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Whichever method is chosen, two limits apply: cost of sales released cannot exceed the WIP balance, and the remaining WIP must be explained by work done but not yet certified. If it cannot be explained, the project is probably loss-making and its estimate at completion needs review."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "wip-example",
+          "kind": "bars",
+          "title": "Releasing cost of sales at the planned ratio in one period",
+          "caption": "Certified revenue of 10 billion at a planned cost ratio of 84% releases 8.4 billion to cost of sales; the remaining 3.6 billion WIP must be explained by uncertified work.",
+          "alt": "Hypothetical bar chart of project WIP (account 154): accumulated cost 12 billion VND, certified revenue in the period 10 billion, cost of sales released 8.4 billion and closing WIP 3.6 billion.",
+          "note": "Hypothetical example",
+          "unit": "bn VND",
+          "items": [
+            {
+              "label": "Accumulated cost",
+              "value": 12,
+              "tone": "muted"
+            },
+            {
+              "label": "Certified revenue",
+              "value": 10
+            },
+            {
+              "label": "Cost of sales released",
+              "value": 8.4,
+              "tone": "accent"
+            },
+            {
+              "label": "Closing WIP",
+              "value": 3.6
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Hypothetical example: a project has a contract value of 50 billion VND and an internal cost estimate of 42 billion, a planned cost ratio of 84%. At quarter end, accumulated cost is 12 billion and the client has certified 10 billion. At the planned ratio, 8.4 billion is released and 3.6 billion stays in WIP. The site team must show that this 3.6 billion matches work done but not yet certified, such as completed foundations awaiting paperwork."
+      },
+      {
+        "type": "quote",
+        "text": "A WIP balance that cannot be explained by uncertified work is usually a loss that has not yet been named."
+      },
+      {
+        "type": "h2",
+        "text": "How do you reconcile 154 with the project cost ledger?"
+      },
+      {
+        "type": "p",
+        "text": "Accounting sees the project through account 154; the site and cost control team see it through the project ledger by WBS item and cost code. If the two use different data, year end produces two profit figures for the same project. A monthly reconciliation should answer:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Does total actual cost in the project ledger equal the project's 154 debits before release?",
+          "If not, which documents explain the gap: certified work without an invoice, unallocated overheads, or manual entries without a project code?",
+          "Have commitments (signed orders and contracts) been mistaken for actual cost? Commitments are a management measure, not accounting cost.",
+          "Are costs still being posted to projects that have been handed over or settled?"
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Common mistakes with WIP"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Posting to 154 without a project code and splitting it “evenly” at period end.",
+          "Releasing cost of sales based on cash received rather than revenue recognised.",
+          "Leaving WIP of handed-over projects untouched for years, overstating assets.",
+          "Not recording certified subcontract work because the invoice has not arrived, making WIP artificially low and profit look better.",
+          "Changing the release method between periods without a formal decision, so periods are no longer comparable."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports project WIP management"
+      },
+      {
+        "type": "p",
+        "text": "In ConBase Construction ERP, project costs come from the operational documents themselves: stock issues to the project, subcontractor acceptances, equipment costs, labour cost imported per period and other payments allocated to the project. When the company enables the general ledger, these documents are posted automatically using a default chart of accounts based on Circular 99/2025, with WIP tracked by project. The default chart suggests splitting 154 by category (materials, labour, plant, subcontract, overheads); this is a proposal for the chief accountant to review, renumber or reassign."
+      },
+      {
+        "type": "p",
+        "text": "At period close, ConBase prepares a preview that transfers intermediate expense accounts to the same project's 154 and posts cost of sales from 154 to 632. The cost of sales figure is only a suggestion: by default the WIP of projects with revenue in the period, or optionally the ratio of current cost budget to contract value multiplied by certified revenue. The accountant edits the figure per project and it cannot exceed WIP. The trial balance and account ledger show 154 by project, and each line opens the entry and its source document."
+      },
+      {
+        "type": "p",
+        "text": "ConBase does not replace the chief accountant or auditor: the release method, account structure and period-end figures still need review by an authorised person under current regulations before official reports are prepared."
+      },
+      {
+        "type": "p",
+        "text": "WIP is under control when three things hold: costs are tagged to the right project at source, cost of sales is released by a consistent method, and the closing balance can always be explained by work on site. Then 154 stops being a black box and becomes an early indicator of each project's financial health."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What does a contractor's WIP (account 154) include?",
+        "a": "Typically direct materials, labour, plant, certified subcontract work and site overheads charged or allocated to the project but not yet released to cost of sales. The exact account structure is decided by the chief accountant under the applicable accounting regime."
+      },
+      {
+        "q": "When is WIP released to cost of sales?",
+        "a": "When the related revenue is recognised, usually when the client certifies work. The cost released must match the revenue recognised and cannot exceed the project's WIP balance."
+      },
+      {
+        "q": "Must account 154 be split by cost category?",
+        "a": "No. Splitting by materials, labour, plant, subcontract and overheads makes reconciliation with the estimate easier but release more complex. Decide at the start of the financial year and apply it consistently."
+      },
+      {
+        "q": "Why does the 154 balance differ from the project management report?",
+        "a": "Usually because of unposted documents, unallocated overheads, manual entries without a project code, or commitments mistaken for actual cost. A monthly reconciliation finds and resolves these gaps."
+      },
+      {
+        "q": "Does ConBase decide project cost of sales automatically?",
+        "a": "No. ConBase prepares a preview and suggests a figure using the chosen method; the accountant edits it per project and the chief accountant reviews before the closing entries are posted."
+      }
+    ]
+  }
+}

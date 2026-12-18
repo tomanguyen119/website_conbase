@@ -1,0 +1,482 @@
+{
+  "key": "bim-for-contractors",
+  "published": "2026-12-18",
+  "cover": "bimModel",
+  "modules": [
+    "bim"
+  ],
+  "related": [
+    "bim-4d-schedule",
+    "bim-quantity-check",
+    "ifc-model-versioning",
+    "project-document-control"
+  ],
+  "vi": {
+    "slug": "bim-cho-nha-thau-thi-cong",
+    "title": "BIM cho nhà thầu thi công: bắt đầu từ đâu để dùng được cho quản lý",
+    "description": "BIM cho nhà thầu thi công không chỉ là mô hình 3D đẹp. Hướng dẫn bắt đầu với IFC, mức chi tiết phù hợp và cách nối mô hình với tiến độ, chi phí, hồ sơ.",
+    "category": "Chuyển đổi số",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 8,
+    "body": [
+      {
+        "type": "p",
+        "text": "BIM cho nhà thầu thi công thường được nhắc đến như một yêu cầu của chủ đầu tư hoặc đơn vị tư vấn thiết kế: hồ sơ mời thầu ghi “áp dụng BIM”, nhà thầu nhận một bộ mô hình, mở lên xem vài lần rồi quay về bản vẽ PDF và bảng Excel. Mô hình đẹp nhưng không gắn với tiến độ, khối lượng hay chi phí mà ban chỉ huy đang quản lý hằng ngày, nên nhanh chóng trở thành “tài liệu tham khảo”."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này dành cho nhà thầu thi công muốn dùng BIM như một công cụ quản lý chứ không chỉ là sản phẩm thiết kế: nên bắt đầu từ đâu, vì sao định dạng mở IFC quan trọng, mức chi tiết bao nhiêu là đủ, và làm thế nào để mô hình trở thành nơi nhìn thấy dữ liệu tiến độ, chi phí, chất lượng của chính dự án."
+      },
+      {
+        "type": "h2",
+        "text": "BIM là gì đối với nhà thầu thi công?"
+      },
+      {
+        "type": "p",
+        "text": "Với đơn vị thiết kế, BIM là cách lập hồ sơ thiết kế bằng mô hình thông tin thay cho bản vẽ rời. Với nhà thầu thi công, câu hỏi thực tế hơn: mô hình giúp gì cho việc thi công đúng, đủ, đúng hạn và kiểm soát được tiền? Có ba cách dùng mà nhà thầu có thể khai thác ngay, kể cả khi chưa có đội BIM chuyên trách:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Hiểu công trình nhanh hơn: xem không gian 3D, cắt mặt bằng, đo khoảng cách, tìm cấu kiện theo tầng và loại thay vì lật hàng chục bản vẽ.",
+          "Làm nơi “neo” dữ liệu quản lý: gắn cấu kiện với hạng mục WBS, dòng BOQ, mã chi phí, hợp đồng thầu phụ, phiếu nghiệm thu, vấn đề hiện trường.",
+          "Trình bày trạng thái trực quan: tô màu cấu kiện theo tiến độ đã xác nhận, theo tình trạng liên kết, để họp giao ban nhìn thấy ngay chỗ chậm.",
+          "Đối chiếu tham khảo: so khối lượng trích từ mô hình với BOQ để phát hiện chỗ cần kiểm tra lại."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Điểm chung của cả bốn cách dùng là dữ liệu quản lý vẫn nằm ở hệ thống quản lý dự án; mô hình là “giao diện không gian” để nhìn dữ liệu đó. Nhà thầu không cần biến mô hình thành nơi nhập liệu thứ hai."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "bim-use-layers",
+          "kind": "stack",
+          "title": "Các lớp sử dụng BIM của nhà thầu thi công",
+          "caption": "Lớp dưới là mô hình IFC; mỗi lớp trên dùng dữ liệu quản lý có sẵn trong ERP thay vì nhập lại vào mô hình.",
+          "alt": "Sơ đồ các lớp sử dụng BIM cho nhà thầu: mô hình IFC, liên kết cấu kiện với dữ liệu ERP, tiến độ 4D từ khối lượng đã xác nhận, chi phí 5D từ ngân sách và sổ chi phí, đối chiếu khối lượng tham khảo.",
+          "layers": [
+            {
+              "label": "Đối chiếu khối lượng",
+              "detail": "So mô hình với BOQ – chỉ để tham khảo"
+            },
+            {
+              "label": "Chi phí 5D",
+              "detail": "Ngân sách, cam kết, thực chi theo cấu kiện"
+            },
+            {
+              "label": "Tiến độ 4D",
+              "detail": "Tô màu theo tiến độ đã xác nhận"
+            },
+            {
+              "label": "Liên kết dữ liệu ERP",
+              "detail": "WBS, BOQ, hợp đồng, nghiệm thu, vấn đề…"
+            },
+            {
+              "label": "Mô hình IFC",
+              "detail": "Hình học, tầng, loại cấu kiện, thuộc tính"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao nên dùng định dạng mở IFC?"
+      },
+      {
+        "type": "p",
+        "text": "Mô hình thường được dựng bằng nhiều phần mềm khác nhau: kiến trúc một phần mềm, kết cấu một phần mềm, cơ điện một phần mềm khác. Nếu nhà thầu phụ thuộc vào định dạng gốc của từng phần mềm, mỗi lần đối tác đổi công cụ hoặc đổi phiên bản là một lần mở không được. IFC (Industry Foundation Classes) là định dạng trao đổi mở, được hầu hết phần mềm thiết kế hỗ trợ xuất ra, phù hợp để làm “ngôn ngữ chung” giữa các bên."
+      },
+      {
+        "type": "p",
+        "text": "Khi nhận mô hình IFC, nhà thầu nên kiểm tra vài điểm cơ bản trước khi dùng cho quản lý:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Phiên bản IFC (thường là IFC2x3 hoặc IFC4) và phần mềm xuất – để biết khi có lỗi thì hỏi ai.",
+          "Mô hình chia theo bộ môn hay gộp: kiến trúc, kết cấu, cơ điện nên là các tệp riêng, cùng hệ tọa độ.",
+          "Tầng (storey) được đặt tên nhất quán, cấu kiện nằm đúng tầng.",
+          "Cấu kiện có mã định danh ổn định (GlobalId) giữa các lần xuất – điều kiện để liên kết không bị mất khi mô hình cập nhật.",
+          "Có thuộc tính khối lượng (thể tích, diện tích, chiều dài) nếu định đối chiếu với BOQ."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "Mô hình chỉ có ích cho quản lý khi cấu kiện giữ được “danh tính” qua các lần cập nhật."
+      },
+      {
+        "type": "h2",
+        "text": "Mức chi tiết (LOD) bao nhiêu là đủ cho thi công?"
+      },
+      {
+        "type": "p",
+        "text": "Mức chi tiết của mô hình (thường gọi là LOD – Level of Development) mô tả cấu kiện được thể hiện đến đâu: từ khối tượng trưng đến cấu kiện có kích thước, vật liệu và thông tin chế tạo. Nhà thầu dễ mắc hai lỗi ngược nhau: đòi mô hình quá chi tiết ngay từ đầu, hoặc chấp nhận mô hình quá sơ sài rồi kỳ vọng dùng để bóc khối lượng."
+      },
+      {
+        "type": "p",
+        "text": "Cách tiếp cận thực tế là xác định mức chi tiết theo mục đích sử dụng, theo từng bộ môn:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Để xem không gian và họp phối hợp: cấu kiện chính có kích thước, vị trí đúng là đủ.",
+          "Để theo dõi tiến độ 4D: cấu kiện phải được chia theo cách thi công – ví dụ sàn chia theo phân đoạn đổ bê tông, không phải một tấm sàn cho cả tầng.",
+          "Để phân bổ chi phí 5D: cần thuộc tính thể tích, diện tích hoặc chiều dài ổn định.",
+          "Để đối chiếu khối lượng: cần đơn vị đo rõ ràng và quy tắc dựng mô hình thống nhất với cách đo bóc của QS."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Yêu cầu về mức chi tiết, cách chia cấu kiện và thuộc tính bắt buộc nên được ghi vào kế hoạch thực hiện BIM hoặc yêu cầu thông tin của dự án, thống nhất với chủ đầu tư và đơn vị thiết kế ngay từ đầu. Chi tiết về tiêu chuẩn và hướng dẫn áp dụng BIM nên đối chiếu với quy định hiện hành và yêu cầu riêng của từng dự án."
+      },
+      {
+        "type": "h2",
+        "text": "Bắt đầu áp dụng BIM từ đâu?"
+      },
+      {
+        "type": "p",
+        "text": "Nhà thầu không cần triển khai BIM cho toàn bộ danh mục dự án cùng lúc. Một lộ trình gọn gồm năm bước, chọn một dự án thí điểm có sẵn mô hình:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "bim-start-steps",
+          "kind": "flow",
+          "title": "Năm bước bắt đầu dùng BIM cho quản lý thi công",
+          "caption": "Bước quan trọng nhất là liên kết cấu kiện với WBS: không có liên kết, mô hình không hiển thị được tiến độ hay chi phí.",
+          "alt": "Quy trình năm bước áp dụng BIM cho nhà thầu: chọn dự án thí điểm, kiểm tra mô hình IFC, liên kết cấu kiện với WBS, xem tiến độ 4D trong họp giao ban, mở rộng sang chi phí và khối lượng.",
+          "highlight": 2,
+          "steps": [
+            {
+              "label": "Chọn dự án thí điểm",
+              "detail": "Có mô hình IFC và WBS đã lập"
+            },
+            {
+              "label": "Kiểm tra mô hình",
+              "detail": "Tầng, bộ môn, GlobalId, thuộc tính khối lượng"
+            },
+            {
+              "label": "Liên kết với WBS",
+              "detail": "Gán cấu kiện cho hạng mục thi công"
+            },
+            {
+              "label": "Dùng 4D khi giao ban",
+              "detail": "Tô màu theo tiến độ đã xác nhận"
+            },
+            {
+              "label": "Mở rộng 5D, khối lượng",
+              "detail": "Khi liên kết BOQ, mã chi phí đã ổn định"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Ai làm việc gì trong dự án thí điểm"
+      },
+      {
+        "type": "p",
+        "text": "Thí điểm thành công khi có người chịu trách nhiệm rõ ràng. Thường cần một điều phối BIM (có thể là kỹ sư kỹ thuật của ban chỉ huy) quản lý việc tải mô hình và liên kết; QS chịu trách nhiệm liên kết với BOQ; kỹ sư hiện trường tiếp tục báo cáo khối lượng như bình thường – mô hình tự cập nhật màu theo số liệu đã được xác nhận, không cần nhập thêm. Giám đốc dự án dùng mô hình trong họp giao ban và đánh giá sau ba tháng xem có nên mở rộng."
+      },
+      {
+        "type": "h2",
+        "text": "Những sai lầm thường gặp khi nhà thầu làm BIM"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Coi mô hình là nguồn tiến độ: suy ra “đã thi công” vì cấu kiện xuất hiện trong mô hình. Tiến độ phải đến từ khối lượng hiện trường đã được xác nhận.",
+          "Dùng khối lượng mô hình để thanh toán: mô hình phản ánh thiết kế và cách dựng, không phải khối lượng nghiệm thu thực tế.",
+          "Không quản lý phiên bản: mỗi người mở một tệp IFC khác nhau, liên kết làm trên bản cũ bị mất mà không ai biết.",
+          "Nhập dữ liệu hai lần: ghi trạng thái, chi phí vào thuộc tính mô hình trong khi ERP đã có số liệu.",
+          "Chia cấu kiện không theo cách thi công: một bức tường dài nhiều tầng không thể hiện được tiến độ từng tầng."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ BIM cho nhà thầu như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Phân hệ Mô hình BIM của ConBase được thiết kế theo hướng dùng BIM cho quản lý thi công, dựa trên dữ liệu đã có trong ERP:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Tải mô hình IFC2x3 hoặc IFC4 (tối đa 2 GB) theo bộ môn; tệp được xử lý nền, lỗi được báo rõ. Tệp Revit gốc và IFC nén chưa được hỗ trợ – cần xuất sang IFC trước.",
+          "Viewer trên trình duyệt: cây theo tầng và loại cấu kiện, mặt cắt ngang, đo khoảng cách, tìm cấu kiện, bảng thuộc tính, lưu góc nhìn, chế độ xuyên thấu.",
+          "Liên kết cấu kiện với 11 loại dữ liệu ERP cùng dự án: WBS, dòng BOQ, mã chi phí, vật tư, đơn hàng, hợp đồng/thầu phụ, tài liệu, vấn đề hiện trường, QA/QC, nghiệm thu, phát sinh.",
+          "Phiên bản mô hình và so sánh theo GlobalId; liên kết mất khi cập nhật được giữ lại kèm gợi ý để người phụ trách gán lại.",
+          "Tiến độ 4D chỉ từ báo cáo tiến độ đã được xác nhận; xem chi phí 5D và đối chiếu khối lượng với BOQ ở mức tham khảo.",
+          "Công bố mô hình cho chủ đầu tư xem 3D chỉ đọc qua cổng chủ đầu tư."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Các tính năng như kiểm tra va chạm (clash detection), trao đổi BCF, ghi chú trực tiếp trên mô hình hay AI gợi ý liên kết hiện chưa có và nằm trong lộ trình phát triển; nhà thầu cần phần mềm phối hợp chuyên dụng cho các việc này."
+      },
+      {
+        "type": "p",
+        "text": "BIM mang lại giá trị cho nhà thầu khi mô hình được nối với dữ liệu thật của công trường. Bắt đầu nhỏ, giữ mô hình ở định dạng mở, quản lý phiên bản chặt và để tiến độ, chi phí đến từ nguồn đã xác nhận – đó là nền tảng để BIM không dừng lại ở bản trình diễn."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Nhà thầu thi công nhỏ có cần áp dụng BIM không?",
+        "a": "Không bắt buộc với mọi dự án. Nên bắt đầu khi chủ đầu tư cung cấp mô hình hoặc dự án đủ phức tạp; chọn một dự án thí điểm, dùng mô hình để xem không gian và theo dõi tiến độ trước khi mở rộng."
+      },
+      {
+        "q": "IFC là gì và vì sao nhà thầu nên yêu cầu mô hình IFC?",
+        "a": "IFC là định dạng trao đổi mở cho mô hình thông tin công trình, được nhiều phần mềm thiết kế hỗ trợ xuất. Dùng IFC giúp nhà thầu không phụ thuộc phần mềm gốc của từng đơn vị thiết kế."
+      },
+      {
+        "q": "Có thể dùng khối lượng từ mô hình BIM để thanh toán không?",
+        "a": "Không nên. Khối lượng mô hình chỉ để tham khảo và phát hiện sai lệch; khối lượng thanh toán phải dựa trên đo bóc và nghiệm thu thực tế theo hợp đồng."
+      },
+      {
+        "q": "ConBase có đọc được tệp Revit không?",
+        "a": "Hiện ConBase nhận tệp IFC2x3 và IFC4. Tệp Revit cần được xuất sang IFC trước khi tải lên."
+      },
+      {
+        "q": "Mức chi tiết mô hình bao nhiêu là đủ cho nhà thầu?",
+        "a": "Tùy mục đích: xem không gian cần cấu kiện chính đúng kích thước; theo dõi tiến độ cần chia cấu kiện theo phân đoạn thi công; phân bổ chi phí và đối chiếu khối lượng cần thuộc tính khối lượng ổn định."
+      }
+    ]
+  },
+  "en": {
+    "slug": "bim-for-contractors",
+    "title": "BIM for Contractors: Where to Start So It Serves Management",
+    "description": "BIM for contractors is more than a nice 3D model. How to start with IFC, choose the right level of detail and connect the model to schedule, cost and records.",
+    "category": "Digital transformation",
+    "author": "ConBase team",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "BIM is often presented to contractors as a client or designer requirement: the tender documents say “BIM shall be applied”, the contractor receives a set of models, opens them a few times and then goes back to PDF drawings and spreadsheets. The model looks good but is not connected to the schedule, quantities or costs the site team manages every day, so it quickly becomes “reference material”."
+      },
+      {
+        "type": "p",
+        "text": "This article is for contractors who want to use BIM as a management tool rather than a design deliverable: where to start, why the open IFC format matters, how much detail is enough, and how the model can become the place where the project’s own schedule, cost and quality data become visible."
+      },
+      {
+        "type": "h2",
+        "text": "What does BIM mean for a contractor?"
+      },
+      {
+        "type": "p",
+        "text": "For a designer, BIM is a way of producing design documents as an information model instead of separate drawings. For a contractor the question is more practical: how does the model help build correctly, on time and within budget? There are uses a contractor can exploit straight away, even without a dedicated BIM team:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Understand the building faster: view it in 3D, cut sections, measure distances and find elements by storey and type instead of flipping through dozens of drawings.",
+          "Anchor management data: link elements to WBS items, BOQ lines, cost codes, subcontracts, inspection records and site issues.",
+          "Show status visually: colour elements by verified progress or by link status so the weekly meeting sees immediately where work is late.",
+          "Cross-check for reference: compare quantities taken from the model with the BOQ to spot items worth re-checking."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "What these uses have in common is that the management data stays in the project management system; the model is a spatial interface for looking at that data. The contractor does not need to turn the model into a second place to enter data."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "bim-use-layers",
+          "kind": "stack",
+          "title": "Layers of BIM use for a contractor",
+          "caption": "The bottom layer is the IFC model; each layer above uses management data already in the ERP rather than re-entering it in the model.",
+          "alt": "Layers of BIM use for contractors: IFC model, element links to ERP data, 4D progress from verified quantities, 5D cost from budget and cost ledger, reference quantity check.",
+          "layers": [
+            {
+              "label": "Quantity check",
+              "detail": "Model vs BOQ – reference only"
+            },
+            {
+              "label": "5D cost",
+              "detail": "Budget, committed and actual cost by element"
+            },
+            {
+              "label": "4D progress",
+              "detail": "Colour by verified progress"
+            },
+            {
+              "label": "Links to ERP data",
+              "detail": "WBS, BOQ, contracts, inspections, issues…"
+            },
+            {
+              "label": "IFC model",
+              "detail": "Geometry, storeys, element types, properties"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Why use the open IFC format?"
+      },
+      {
+        "type": "p",
+        "text": "Models are usually authored in different tools: architecture in one, structure in another, MEP in a third. A contractor that depends on each tool’s native format cannot open the files whenever a partner changes software or version. IFC (Industry Foundation Classes) is an open exchange format that most design tools can export, which makes it a good common language between parties."
+      },
+      {
+        "type": "p",
+        "text": "When receiving an IFC model, check a few basics before relying on it for management:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "IFC version (usually IFC2x3 or IFC4) and the exporting software, so you know whom to ask when something is wrong.",
+          "Whether the model is split by discipline: architecture, structure and MEP are best kept as separate files sharing one coordinate system.",
+          "Storeys are named consistently and elements sit on the right storey.",
+          "Elements keep a stable identifier (GlobalId) between exports – the condition for links surviving model updates.",
+          "Quantity properties (volume, area, length) are present if you plan to compare with the BOQ."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "A model is only useful for management when elements keep their identity across updates."
+      },
+      {
+        "type": "h2",
+        "text": "How much detail (LOD) is enough for construction?"
+      },
+      {
+        "type": "p",
+        "text": "Level of development (LOD) describes how far an element is defined: from a symbolic mass to an element with exact size, material and fabrication data. Contractors make two opposite mistakes: demanding a highly detailed model from day one, or accepting a crude model and then expecting to take quantities from it."
+      },
+      {
+        "type": "p",
+        "text": "A practical approach is to set the level of detail by purpose and discipline:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "For spatial review and coordination meetings: main elements with correct size and position are enough.",
+          "For 4D progress: elements must be split the way they are built – a slab split by pour, not one slab for the whole floor.",
+          "For 5D cost allocation: stable volume, area or length properties are needed.",
+          "For quantity checks: clear units and modelling rules consistent with how the QS measures."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Requirements for detail, element splitting and mandatory properties belong in the project’s BIM execution plan or information requirements, agreed with the client and designer at the start. Standards and guidance on BIM adoption should be checked against current regulations and each project’s own requirements."
+      },
+      {
+        "type": "h2",
+        "text": "Where should a contractor start?"
+      },
+      {
+        "type": "p",
+        "text": "There is no need to roll BIM out across the whole portfolio at once. A lean path has five steps on one pilot project that already has a model:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "bim-start-steps",
+          "kind": "flow",
+          "title": "Five steps to start using BIM for site management",
+          "caption": "The key step is linking elements to the WBS: without links, the model cannot show progress or cost.",
+          "alt": "Five-step BIM adoption for contractors: choose a pilot project, check the IFC model, link elements to the WBS, use 4D in the weekly meeting, extend to cost and quantities.",
+          "highlight": 2,
+          "steps": [
+            {
+              "label": "Choose a pilot project",
+              "detail": "With an IFC model and a WBS in place"
+            },
+            {
+              "label": "Check the model",
+              "detail": "Storeys, disciplines, GlobalId, quantities"
+            },
+            {
+              "label": "Link to the WBS",
+              "detail": "Assign elements to work items"
+            },
+            {
+              "label": "Use 4D in meetings",
+              "detail": "Colour by verified progress"
+            },
+            {
+              "label": "Extend to 5D, quantities",
+              "detail": "Once BOQ and cost-code links are stable"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Who does what in the pilot"
+      },
+      {
+        "type": "p",
+        "text": "A pilot succeeds when responsibilities are clear. Usually a BIM coordinator (often a site engineer) manages model uploads and links; the QS owns links to the BOQ; site engineers keep reporting quantities as usual – the model updates its colours from verified data with no extra entry. The project director uses the model in weekly meetings and decides after three months whether to extend it."
+      },
+      {
+        "type": "h2",
+        "text": "Common mistakes contractors make with BIM"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Treating the model as the source of progress: assuming work is built because the element exists in the model. Progress must come from verified site quantities.",
+          "Paying from model quantities: the model reflects design and modelling choices, not certified quantities.",
+          "No version control: people open different IFC files, and links made on an old version are lost without anyone noticing.",
+          "Double entry: writing status or cost into model properties while the ERP already holds the figures.",
+          "Elements not split by construction sequence: a wall spanning several storeys cannot show storey-by-storey progress."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports BIM for contractors"
+      },
+      {
+        "type": "p",
+        "text": "The ConBase BIM module is designed to use BIM for construction management, built on data already in the ERP:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Upload IFC2x3 or IFC4 models (up to 2 GB) by discipline; files are processed in the background and errors are reported clearly. Native Revit and zipped IFC files are not supported yet – export to IFC first.",
+          "Browser viewer: storey and type trees, horizontal section, distance measurement, element search, property panel, saved views and x-ray mode.",
+          "Link elements to 11 kinds of ERP records in the same project: WBS, BOQ lines, cost codes, materials, purchase orders, contracts/subcontracts, documents, site issues, QA/QC, acceptances and variations.",
+          "Model versions compared by GlobalId; links lost in an update are kept with suggestions for the person in charge to reassign.",
+          "4D progress only from verified progress reports; 5D cost view and quantity comparison with the BOQ for reference.",
+          "Publish the model to the client portal as a read-only 3D view."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Clash detection, BCF exchange, markups on the model and AI-suggested links are not available yet and are on the roadmap; contractors need dedicated coordination software for these tasks."
+      },
+      {
+        "type": "p",
+        "text": "BIM pays off for a contractor when the model is connected to real site data. Start small, keep models in an open format, control versions tightly and let progress and cost come from verified sources – that is the foundation that keeps BIM from stopping at a demo."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Does a small contractor need BIM?",
+        "a": "Not on every project. Start when the client provides a model or the project is complex enough; pick one pilot and use the model for spatial review and progress tracking before extending it."
+      },
+      {
+        "q": "What is IFC and why should contractors ask for IFC models?",
+        "a": "IFC is an open exchange format for building information models that most design tools can export. Using IFC keeps the contractor independent of each designer’s native software."
+      },
+      {
+        "q": "Can quantities from a BIM model be used for payment?",
+        "a": "They should not be. Model quantities are a reference for spotting discrepancies; payment quantities must be based on measurement and acceptance under the contract."
+      },
+      {
+        "q": "Can ConBase read Revit files?",
+        "a": "ConBase currently accepts IFC2x3 and IFC4 files. Revit files need to be exported to IFC before uploading."
+      },
+      {
+        "q": "How much model detail does a contractor need?",
+        "a": "It depends on purpose: spatial review needs main elements at the right size; progress tracking needs elements split by pour or work zone; cost allocation and quantity checks need stable quantity properties."
+      }
+    ]
+  }
+}

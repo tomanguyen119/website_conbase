@@ -1,0 +1,515 @@
+{
+  "key": "erp-buyer-faq",
+  "published": "2026-12-18",
+  "cover": "apps",
+  "modules": [
+    "reporting",
+    "project"
+  ],
+  "related": [
+    "erp-selection-checklist",
+    "construction-erp-guide",
+    "erp-implementation-roadmap",
+    "erp-vs-accounting-software"
+  ],
+  "vi": {
+    "slug": "cau-hoi-thuong-gap-ve-erp-xay-dung",
+    "title": "Câu hỏi thường gặp về ERP xây dựng: dữ liệu, triển khai, bảo mật",
+    "description": "Câu hỏi doanh nghiệp xây dựng hay đặt ra khi tìm hiểu ERP: dữ liệu cũ, thời gian triển khai, bảo mật, phân quyền, AI, chi phí sở hữu và cách tự kiểm chứng câu trả lời.",
+    "category": "Quản trị doanh nghiệp xây dựng",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 7,
+    "body": [
+      {
+        "type": "p",
+        "text": "Khi bắt đầu tìm hiểu phần mềm ERP, ban lãnh đạo doanh nghiệp xây dựng thường mang theo một loạt câu hỏi: dữ liệu Excel bao năm nay có đưa vào được không, triển khai mất bao lâu, công trường có dùng được không, dữ liệu giá và hợp đồng có bị lộ không, chi phí tổng cộng gồm những gì. Đây đều là câu hỏi đúng, và câu trả lời của nhà cung cấp cần được kiểm chứng chứ không chỉ nghe."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này tổng hợp những câu hỏi thường gặp nhất, chia theo năm nhóm, kèm gợi ý cách tự kiểm chứng câu trả lời. Ở mỗi nhóm, chúng tôi nêu cả cách ConBase đang làm và những giới hạn hiện tại, để người đọc có thông tin đầy đủ khi so sánh. Bài viết không nêu giá; chi phí phụ thuộc phạm vi và được báo giá theo nhu cầu."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "faq-groups",
+          "kind": "tree",
+          "title": "Năm nhóm câu hỏi khi tìm hiểu ERP xây dựng",
+          "caption": "Phần lớn câu hỏi của doanh nghiệp xây dựng rơi vào năm nhóm; nên chuẩn bị câu hỏi theo nhóm trước buổi demo.",
+          "alt": "Sơ đồ cây năm nhóm câu hỏi thường gặp về phần mềm ERP xây dựng: dữ liệu, triển khai, bảo mật và phân quyền, sử dụng hằng ngày, chi phí sở hữu.",
+          "root": "Câu hỏi về ERP",
+          "children": [
+            {
+              "label": "Dữ liệu",
+              "children": [
+                "Dữ liệu Excel cũ",
+                "Định mức, đơn giá",
+                "Chủ sở hữu dữ liệu"
+              ]
+            },
+            {
+              "label": "Triển khai",
+              "children": [
+                "Thời gian, thứ tự",
+                "Cài đặt ở đâu",
+                "Đào tạo"
+              ]
+            },
+            {
+              "label": "Bảo mật",
+              "children": [
+                "Phân quyền dự án",
+                "Đăng nhập nhiều lớp",
+                "Nhật ký, sao lưu"
+              ]
+            },
+            {
+              "label": "Dùng hằng ngày",
+              "children": [
+                "Công trường, điện thoại",
+                "Phê duyệt",
+                "AI làm được gì"
+              ]
+            },
+            {
+              "label": "Chi phí sở hữu",
+              "children": [
+                "Bản quyền",
+                "Triển khai, bảo trì",
+                "Hạ tầng, nhân sự"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Câu hỏi về dữ liệu"
+      },
+      {
+        "type": "h3",
+        "text": "Dữ liệu Excel hiện có có đưa vào ERP được không?"
+      },
+      {
+        "type": "p",
+        "text": "Thường là được, nhưng không phải mọi loại dữ liệu đều nên đưa vào nguyên trạng. Nên hỏi cụ thể từng loại: dự toán, WBS, ngân sách, định mức, bảng giá, danh mục vật tư, đối tác, công nợ đầu kỳ. Trong ConBase, bảng dự toán sao chép – dán được với Excel và có chức năng nhập BOQ có kiểm tra; WBS, ngân sách, định mức và bảng giá nhập được từ Excel. Danh mục vật tư hiện chưa có chức năng nhập từ Excel và được tạo trực tiếp trên hệ thống có cảnh báo trùng."
+      },
+      {
+        "type": "h3",
+        "text": "Phần mềm có sẵn định mức, đơn giá Nhà nước không?"
+      },
+      {
+        "type": "p",
+        "text": "Đây là câu hỏi nên hỏi rất kỹ, vì dữ liệu định mức phải đúng phiên bản công bố. ConBase không cài sẵn dữ liệu định mức hay đơn giá Nhà nước; doanh nghiệp nhập các bộ đã công bố chính thức, và các bộ của Nhà nước, địa phương sau khi công bố ở chế độ chỉ đọc, doanh nghiệp tạo bộ riêng kế thừa và điều chỉnh."
+      },
+      {
+        "type": "h3",
+        "text": "Dữ liệu thuộc về ai?"
+      },
+      {
+        "type": "p",
+        "text": "Nên hỏi dữ liệu nằm ở đâu, có xuất ra được không, định dạng gì. ConBase được cài trên máy chủ của doanh nghiệp, các báo cáo và danh sách xuất được ra Excel, PDF, CSV, và doanh nghiệp chủ động quản lý hạ tầng, sao lưu theo kiến trúc triển khai đã thống nhất."
+      },
+      {
+        "type": "h2",
+        "text": "Câu hỏi về triển khai"
+      },
+      {
+        "type": "h3",
+        "text": "Triển khai ERP xây dựng mất bao lâu?"
+      },
+      {
+        "type": "p",
+        "text": "Không có con số chung đáng tin. Thời gian phụ thuộc số phân hệ, số dự án đang chạy, độ sạch của danh mục và mức độ sẵn sàng của đội nội bộ. Câu trả lời đáng tin là một kế hoạch theo giai đoạn có mốc và tiêu chí hoàn thành, không phải một con số tròn trong buổi chào hàng. Cách làm thường hiệu quả là bắt đầu từ danh mục và dự toán, rồi mua hàng, kho, hợp đồng, thanh toán, sau đó mới đến kế toán và báo cáo."
+      },
+      {
+        "type": "h3",
+        "text": "Phần mềm cài ở đâu?"
+      },
+      {
+        "type": "p",
+        "text": "Mô hình triển khai hiện tại của ConBase là cài đặt tại doanh nghiệp (on-premise), trên Windows Server với IIS hoặc hạ tầng tương đương và SQL Server 2019 trở lên. Doanh nghiệp nên hỏi rõ ai chịu trách nhiệm vận hành máy chủ, sao lưu và cập nhật phiên bản."
+      },
+      {
+        "type": "h2",
+        "text": "Câu hỏi về bảo mật và phân quyền"
+      },
+      {
+        "type": "h3",
+        "text": "Làm sao để chỉ huy trưởng công trình A không xem được giá của công trình B?"
+      },
+      {
+        "type": "p",
+        "text": "Đây là câu hỏi quan trọng nhất về phân quyền trong xây dựng. Cần hỏi quyền được kiểm tra ở đâu – trên giao diện hay ở máy chủ – và có giới hạn theo dự án không. Trong ConBase, quyền theo vai trò và phạm vi dữ liệu theo dự án được kiểm tra phía máy chủ ở mọi API; tài liệu dự án có bốn mức bảo mật, trong đó mức hạn chế chỉ người tải lên và người có quyền riêng được xem."
+      },
+      {
+        "type": "h3",
+        "text": "Đăng nhập và lịch sử thay đổi được bảo vệ thế nào?"
+      },
+      {
+        "type": "p",
+        "text": "ConBase hỗ trợ xác thực nhiều lớp bằng ứng dụng tạo mã hoặc mã gửi qua email, mã khôi phục, đăng nhập bằng passkey và đăng nhập bằng quét mã QR từ điện thoại; có chính sách bảo mật, theo dõi phiên và thiết bị. Mọi thay đổi quan trọng được ghi nhật ký kiểm toán. Hệ thống có tài liệu hướng dẫn sao lưu và khôi phục, nhưng việc chạy sao lưu, diễn tập khôi phục trên hạ tầng của doanh nghiệp cần được phân công rõ."
+      },
+      {
+        "type": "quote",
+        "text": "Hỏi “có phân quyền không” thì nhà cung cấp nào cũng trả lời có; hãy hỏi “cho tôi xem người dùng này bị từ chối ở đâu”."
+      },
+      {
+        "type": "h2",
+        "text": "Câu hỏi về sử dụng hằng ngày"
+      },
+      {
+        "type": "h3",
+        "text": "Công trường có dùng được trên điện thoại không?"
+      },
+      {
+        "type": "p",
+        "text": "Giao diện ConBase chạy trên trình duyệt điện thoại và được kiểm thử không tràn ngang; chưa có ứng dụng di động riêng. Vấn đề hiện trường kèm ảnh chụp ghi được khi mất mạng và tự gửi khi có mạng lại; nhật ký công trường và báo cáo tiến độ cần kết nối mạng. Giao diện ERP hiện chỉ có tiếng Việt."
+      },
+      {
+        "type": "h3",
+        "text": "Phê duyệt có linh hoạt theo công ty, chi nhánh, dự án không?"
+      },
+      {
+        "type": "p",
+        "text": "Nên hỏi về loại chứng từ, ngưỡng giá trị, số bước, ủy quyền khi vắng mặt và việc người lập có tự duyệt được không. ConBase dùng một bộ máy phê duyệt cho nhiều loại chứng từ, phân theo phạm vi công ty, chi nhánh, dự án và khoảng giá trị, có SLA nhắc việc, leo thang (chỉ thông báo) và ủy quyền; người trình không tự duyệt. Duyệt hàng loạt, ký số hay OTP khi duyệt chưa có."
+      },
+      {
+        "type": "h3",
+        "text": "AI trong phần mềm thực sự làm được gì?"
+      },
+      {
+        "type": "p",
+        "text": "Hãy hỏi phần nào dùng mô hình ngôn ngữ, phần nào là quy tắc cố định, và AI có tự thay đổi dữ liệu không. Trong ConBase, trợ lý AI, đọc hồ sơ mời thầu và hợp đồng cần doanh nghiệp tự cung cấp khóa API của nhà cung cấp mô hình; AI chỉ đề xuất, con người xác nhận. Kiểm tra dự toán, phát hiện bất thường chi phí là quy tắc cố định, không dùng mô hình ngôn ngữ. Hệ thống chưa hỗ trợ OCR tài liệu scan."
+      },
+      {
+        "type": "h2",
+        "text": "Câu hỏi về chi phí sở hữu"
+      },
+      {
+        "type": "p",
+        "text": "Chi phí sở hữu một ERP không chỉ là bản quyền. Nên yêu cầu nhà cung cấp tách rõ các khoản: bản quyền phần mềm, dịch vụ triển khai và đào tạo, bảo trì và hỗ trợ hằng năm, hạ tầng máy chủ, và thời gian của đội nội bộ tham gia dự án. ConBase cung cấp theo mô hình cấp phép vĩnh viễn trong phạm vi phân hệ, công ty và người dùng ghi trong hợp đồng, không bắt buộc thuê bao hằng tháng; phí bảo trì, hỗ trợ được thỏa thuận riêng. Báo giá cụ thể được lập theo nhu cầu của từng doanh nghiệp."
+      },
+      {
+        "type": "h2",
+        "text": "Làm sao tự kiểm chứng câu trả lời của nhà cung cấp?"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "verify-answers",
+          "kind": "flow",
+          "title": "Kiểm chứng câu trả lời trước khi quyết định",
+          "caption": "Câu trả lời bằng lời cần được chứng minh trên kịch bản của chính doanh nghiệp và được ghi vào phạm vi hợp đồng.",
+          "alt": "Quy trình tự kiểm chứng khi tìm hiểu phần mềm ERP xây dựng: chuẩn bị câu hỏi theo nhóm, yêu cầu demo theo kịch bản doanh nghiệp, thử trên dữ liệu mẫu, hỏi rõ giới hạn hiện tại, ghi vào phạm vi hợp đồng.",
+          "steps": [
+            {
+              "label": "Chuẩn bị câu hỏi",
+              "detail": "Theo năm nhóm, ưu tiên điểm đau thật"
+            },
+            {
+              "label": "Demo theo kịch bản",
+              "detail": "Dùng quy trình của doanh nghiệp, không theo slide"
+            },
+            {
+              "label": "Thử trên dữ liệu mẫu",
+              "detail": "Người dùng thật tự thao tác"
+            },
+            {
+              "label": "Hỏi rõ giới hạn",
+              "detail": "Cái gì chưa có, cái gì đang lộ trình"
+            },
+            {
+              "label": "Ghi vào hợp đồng",
+              "detail": "Phạm vi, tiêu chí nghiệm thu triển khai"
+            }
+          ],
+          "highlight": 3
+        }
+      },
+      {
+        "type": "p",
+        "text": "Một tín hiệu tốt là nhà cung cấp chủ động nói về những gì sản phẩm chưa làm được. Không phần mềm nào làm được mọi thứ; điều quan trọng là doanh nghiệp biết trước giới hạn để lên kế hoạch, thay vì phát hiện sau khi đã ký hợp đồng."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ doanh nghiệp tìm hiểu ERP như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP bao phủ chuỗi nghiệp vụ từ kinh doanh, đấu thầu, dự toán, dự án, thi công, mua hàng, kho, hợp đồng, chi phí đến tài chính, kế toán và báo cáo, trên một bộ danh mục dùng chung. Doanh nghiệp có thể yêu cầu buổi trình diễn theo kịch bản của mình trên bộ dữ liệu mẫu với tên hư cấu, và đội ngũ ConBase sẽ trả lời cả những gì hệ thống chưa hỗ trợ. Với các nội dung kế toán, thuế, hệ thống hỗ trợ chuẩn bị số liệu nhưng không thay thế kế toán trưởng hay đơn vị tư vấn thuế, và chưa phát hành hóa đơn điện tử hay nộp tờ khai điện tử."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Doanh nghiệp xây dựng vừa và nhỏ có cần ERP không?",
+        "a": "Khi số dự án chạy song song tăng, dữ liệu nằm rải rác trong nhiều file và báo cáo chi phí đến chậm, ERP giúp có một nguồn số liệu chung. Nên bắt đầu từ vấn đề cụ thể nhất, không cần triển khai mọi phân hệ cùng lúc."
+      },
+      {
+        "q": "Triển khai ERP xây dựng mất bao lâu?",
+        "a": "Phụ thuộc số phân hệ, số dự án, độ sạch của danh mục và nguồn lực nội bộ. Nên yêu cầu kế hoạch theo giai đoạn có mốc và tiêu chí hoàn thành thay vì một con số chung."
+      },
+      {
+        "q": "ConBase được cài đặt ở đâu?",
+        "a": "Trên máy chủ của doanh nghiệp (on-premise), Windows Server với IIS hoặc hạ tầng tương đương và SQL Server 2019 trở lên. Doanh nghiệp chủ động quản lý hạ tầng và sao lưu."
+      },
+      {
+        "q": "ConBase có ứng dụng di động không?",
+        "a": "Chưa có ứng dụng riêng. Giao diện chạy trên trình duyệt điện thoại; vấn đề hiện trường kèm ảnh ghi được khi mất mạng và tự gửi khi có mạng lại."
+      },
+      {
+        "q": "Chi phí ERP xây dựng gồm những khoản nào?",
+        "a": "Thường gồm bản quyền, triển khai và đào tạo, bảo trì và hỗ trợ, hạ tầng máy chủ và thời gian của đội nội bộ. ConBase cấp phép vĩnh viễn theo hợp đồng, không bắt buộc thuê bao; báo giá lập theo nhu cầu."
+      }
+    ]
+  },
+  "en": {
+    "slug": "construction-erp-buyer-faq",
+    "title": "Construction ERP FAQ: data, implementation and security questions",
+    "description": "Questions construction companies ask when exploring an ERP: legacy data, implementation time, security, permissions, AI, cost of ownership and how to verify answers.",
+    "category": "Construction business management",
+    "author": "ConBase team",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "When construction company leaders start exploring ERP software, they bring a list of questions: can years of Excel data be brought in, how long will implementation take, can site teams use it, will price and contract data leak, and what does it all cost. These are the right questions, and vendors’ answers should be verified, not just heard."
+      },
+      {
+        "type": "p",
+        "text": "This article gathers the most common questions in five groups, with tips on verifying the answers. For each group we also state how ConBase works today and its current limits, so readers have complete information when comparing. No prices are given; cost depends on scope and is quoted to requirements."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "faq-groups",
+          "kind": "tree",
+          "title": "Five groups of questions about a construction ERP",
+          "caption": "Most questions from construction companies fall into five groups; prepare them by group before the demo.",
+          "alt": "Tree of five groups of frequently asked questions about construction ERP software: data, implementation, security and permissions, daily use, cost of ownership.",
+          "root": "ERP questions",
+          "children": [
+            {
+              "label": "Data",
+              "children": [
+                "Legacy Excel data",
+                "Norms and unit prices",
+                "Who owns the data"
+              ]
+            },
+            {
+              "label": "Implementation",
+              "children": [
+                "Duration and sequence",
+                "Where it is installed",
+                "Training"
+              ]
+            },
+            {
+              "label": "Security",
+              "children": [
+                "Project permissions",
+                "Multi-factor sign-in",
+                "Audit log, backup"
+              ]
+            },
+            {
+              "label": "Daily use",
+              "children": [
+                "Site and mobile",
+                "Approvals",
+                "What AI can do"
+              ]
+            },
+            {
+              "label": "Cost of ownership",
+              "children": [
+                "Licence",
+                "Implementation, maintenance",
+                "Infrastructure, staff"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Questions about data"
+      },
+      {
+        "type": "h3",
+        "text": "Can our existing Excel data go into the ERP?"
+      },
+      {
+        "type": "p",
+        "text": "Usually yes, but not every kind of data should go in as is. Ask about each type: estimates, WBS, budgets, norms, price lists, materials, partners, opening balances. In ConBase, the estimate sheet supports copy and paste with Excel and BOQ import with checks; WBS, budgets, norms and price lists import from Excel. The material catalogue cannot yet be imported from Excel and is created in the system with duplicate warnings."
+      },
+      {
+        "type": "h3",
+        "text": "Does the software include state norms and unit prices?"
+      },
+      {
+        "type": "p",
+        "text": "Ask this carefully, because norm data must match the published edition. ConBase ships no state norm or unit price data; companies import the officially published sets, which become read-only once published, and create their own enterprise sets that inherit and adjust them."
+      },
+      {
+        "type": "h3",
+        "text": "Who owns the data?"
+      },
+      {
+        "type": "p",
+        "text": "Ask where data lives, whether it can be exported and in which formats. ConBase is installed on the company’s own servers, reports and lists export to Excel, PDF and CSV, and the company manages infrastructure and backups under the agreed deployment architecture."
+      },
+      {
+        "type": "h2",
+        "text": "Questions about implementation"
+      },
+      {
+        "type": "h3",
+        "text": "How long does a construction ERP implementation take?"
+      },
+      {
+        "type": "p",
+        "text": "There is no reliable universal number. It depends on the number of modules, live projects, how clean the catalogues are and how ready the internal team is. A trustworthy answer is a phased plan with milestones and completion criteria, not a round number in a sales meeting. A common effective sequence starts with master data and estimating, then procurement, stores, contracts and payment, then accounting and reporting."
+      },
+      {
+        "type": "h3",
+        "text": "Where is the software installed?"
+      },
+      {
+        "type": "p",
+        "text": "ConBase’s current deployment model is on-premise, on Windows Server with IIS or equivalent infrastructure and SQL Server 2019 or later. Ask clearly who is responsible for running servers, backups and version upgrades."
+      },
+      {
+        "type": "h2",
+        "text": "Questions about security and permissions"
+      },
+      {
+        "type": "h3",
+        "text": "How do we stop the site manager of project A seeing prices on project B?"
+      },
+      {
+        "type": "p",
+        "text": "This is the most important permission question in construction. Ask where permissions are checked – in the interface or on the server – and whether they are limited by project. In ConBase, role permissions and project data scope are checked on the server for every API; project documents have four security levels, the restricted level visible only to the uploader and people with specific rights."
+      },
+      {
+        "type": "h3",
+        "text": "How are sign-in and change history protected?"
+      },
+      {
+        "type": "p",
+        "text": "ConBase supports multi-factor authentication with an authenticator app or email code, recovery codes, passkey sign-in and QR sign-in approved from a phone, plus security policies and session and device monitoring. Important changes are written to an audit log. Backup and recovery guidance is documented, but running backups and recovery drills on the company’s infrastructure must be clearly assigned."
+      },
+      {
+        "type": "quote",
+        "text": "Ask “do you have permissions?” and every vendor says yes; ask “show me where this user gets refused”."
+      },
+      {
+        "type": "h2",
+        "text": "Questions about daily use"
+      },
+      {
+        "type": "h3",
+        "text": "Can site teams use it on their phones?"
+      },
+      {
+        "type": "p",
+        "text": "The ConBase interface runs in the phone browser and is tested for no horizontal overflow; there is no native mobile app. Field issues with photos can be recorded offline and are sent when the connection returns; site diaries and progress reports need a connection. The ERP interface is currently in Vietnamese only."
+      },
+      {
+        "type": "h3",
+        "text": "Can approvals vary by company, branch and project?"
+      },
+      {
+        "type": "p",
+        "text": "Ask about document types, value thresholds, number of steps, delegation during absence and whether creators can approve their own documents. ConBase uses one approval engine for many document types, scoped by company, branch, project and value range, with SLA reminders, escalation (notification only) and delegation; submitters cannot approve their own documents. Bulk approval and digital signature or OTP on approval are not available yet."
+      },
+      {
+        "type": "h3",
+        "text": "What can the AI actually do?"
+      },
+      {
+        "type": "p",
+        "text": "Ask which parts use a language model, which are fixed rules, and whether AI changes data on its own. In ConBase, the AI assistant and tender and contract reading need the company’s own API key from a model provider; AI only proposes and people confirm. Estimate checks and cost anomaly detection are fixed rules, not language models. Scanned documents (OCR) are not supported."
+      },
+      {
+        "type": "h2",
+        "text": "Questions about cost of ownership"
+      },
+      {
+        "type": "p",
+        "text": "The cost of owning an ERP is not just the licence. Ask the vendor to separate software licence, implementation and training, annual maintenance and support, server infrastructure, and the internal team’s time on the project. ConBase is offered as a perpetual licence within the modules, companies and users stated in the contract, with no mandatory monthly subscription; maintenance and support are agreed separately. Quotes are prepared to each company’s requirements."
+      },
+      {
+        "type": "h2",
+        "text": "How can you verify a vendor’s answers?"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "verify-answers",
+          "kind": "flow",
+          "title": "Verifying answers before you decide",
+          "caption": "Spoken answers should be proven on the company’s own scenarios and written into the contract scope.",
+          "alt": "Process for verifying answers when evaluating construction ERP software: prepare questions by group, request a scenario-based demo, test on sample data, ask about current limits, write into the contract scope.",
+          "steps": [
+            {
+              "label": "Prepare questions",
+              "detail": "By the five groups, focused on real pain points"
+            },
+            {
+              "label": "Scenario demo",
+              "detail": "Your own processes, not slides"
+            },
+            {
+              "label": "Test on sample data",
+              "detail": "Real users operate it themselves"
+            },
+            {
+              "label": "Ask about limits",
+              "detail": "What is missing, what is on the roadmap"
+            },
+            {
+              "label": "Write into the contract",
+              "detail": "Scope and implementation acceptance criteria"
+            }
+          ],
+          "highlight": 3
+        }
+      },
+      {
+        "type": "p",
+        "text": "A good sign is a vendor that volunteers what its product cannot do yet. No software does everything; what matters is knowing the limits in advance so you can plan, rather than discovering them after signing."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase helps companies evaluate an ERP"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP covers the chain from business development and tendering through estimating, projects, site work, procurement, stores, contracts and cost to finance, accounting and reporting, on one set of shared catalogues. You can request a demo following your own scenarios on a sample data set with fictitious names, and the ConBase team will also tell you what the system does not support. For accounting and tax, the system helps prepare figures but does not replace the chief accountant or tax adviser, and it does not issue e-invoices or file returns electronically."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Do small and mid-sized contractors need an ERP?",
+        "a": "As the number of parallel projects grows, data sits in many files and cost reports arrive late, an ERP gives one shared source of figures. Start from the most specific problem; there is no need to roll out every module at once."
+      },
+      {
+        "q": "How long does a construction ERP implementation take?",
+        "a": "It depends on modules, projects, catalogue quality and internal resources. Ask for a phased plan with milestones and completion criteria rather than a single number."
+      },
+      {
+        "q": "Where is ConBase installed?",
+        "a": "On the company’s own servers (on-premise), Windows Server with IIS or equivalent and SQL Server 2019 or later. The company manages infrastructure and backups."
+      },
+      {
+        "q": "Does ConBase have a mobile app?",
+        "a": "Not a native app. The interface runs in the phone browser; field issues with photos can be recorded offline and sent when the connection returns."
+      },
+      {
+        "q": "What does a construction ERP cost to own?",
+        "a": "Typically licence, implementation and training, maintenance and support, server infrastructure and internal staff time. ConBase uses a perpetual licence per contract with no mandatory subscription; quotes follow requirements."
+      }
+    ]
+  }
+}

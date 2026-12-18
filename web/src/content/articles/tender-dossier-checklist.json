@@ -1,0 +1,488 @@
+{
+  "key": "tender-dossier-checklist",
+  "published": "2026-12-18",
+  "cover": "tenderPackages",
+  "modules": [
+    "bidding"
+  ],
+  "related": [
+    "bid-no-bid-decision",
+    "tender-pricing-strategy",
+    "ai-tender-contract-reading",
+    "retention-and-guarantees"
+  ],
+  "vi": {
+    "slug": "checklist-ho-so-du-thau-xay-dung",
+    "title": "Checklist hồ sơ dự thầu xây dựng: kiểm tra chéo trước khi nộp",
+    "description": "Checklist hồ sơ dự thầu xây dựng theo nhóm pháp lý, năng lực, kỹ thuật, tài chính và giá; cách phân công, theo dõi hạn và kiểm tra chéo trước khi nộp để tránh bị loại.",
+    "category": "Dự toán xây dựng",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 7,
+    "body": [
+      {
+        "type": "p",
+        "text": "Nhiều nhà thầu mất gói thầu không phải vì giá cao hay năng lực yếu, mà vì một lỗi nhỏ trong hồ sơ: bảo lãnh dự thầu thiếu vài ngày hiệu lực, một hợp đồng tương tự không kèm biên bản nghiệm thu, bảng giá có dòng bỏ sót so với bảng khối lượng mời thầu. Những lỗi này thường xảy ra vào hai ngày cuối, khi cả nhóm dự thầu chạy đua với hạn nộp và không còn ai có thời gian đọc lại toàn bộ hồ sơ."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này đưa ra một checklist chuẩn bị hồ sơ dự thầu cho gói thầu xây lắp, chia theo năm nhóm, cùng cách phân công, theo dõi tiến độ và quy trình kiểm tra chéo trước khi nộp. Yêu cầu cụ thể của mỗi gói thầu được nêu trong hồ sơ mời thầu và quy định hiện hành về đấu thầu; checklist dưới đây là khung tham khảo để doanh nghiệp tự điều chỉnh, không thay thế việc đọc kỹ hồ sơ mời thầu."
+      },
+      {
+        "type": "h2",
+        "text": "Hồ sơ dự thầu xây dựng gồm những nhóm tài liệu nào?"
+      },
+      {
+        "type": "p",
+        "text": "Dù mỗi hồ sơ mời thầu có cấu trúc riêng, phần lớn yêu cầu với gói thầu xây lắp có thể xếp vào năm nhóm. Sắp xếp theo nhóm giúp phân công cho đúng người: phòng hành chính – pháp chế lo hồ sơ pháp lý, phòng kỹ thuật lo giải pháp, phòng dự toán lo giá, phòng tài chính lo năng lực tài chính và bảo lãnh."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "dossier-groups",
+          "kind": "tree",
+          "title": "Năm nhóm tài liệu trong hồ sơ dự thầu xây lắp",
+          "caption": "Khung tham khảo; danh mục cụ thể và mẫu biểu luôn theo hồ sơ mời thầu và quy định hiện hành của từng gói thầu.",
+          "alt": "Sơ đồ cây checklist hồ sơ dự thầu xây dựng gồm năm nhóm: pháp lý, năng lực và kinh nghiệm, kỹ thuật, tài chính, giá dự thầu, mỗi nhóm có các tài liệu chính.",
+          "root": "Hồ sơ dự thầu",
+          "children": [
+            {
+              "label": "Pháp lý",
+              "children": [
+                "Đơn dự thầu, ủy quyền",
+                "Đăng ký doanh nghiệp",
+                "Bảo lãnh dự thầu",
+                "Thỏa thuận liên danh"
+              ]
+            },
+            {
+              "label": "Năng lực, kinh nghiệm",
+              "children": [
+                "Hợp đồng tương tự",
+                "Nhân sự chủ chốt",
+                "Thiết bị chủ yếu"
+              ]
+            },
+            {
+              "label": "Kỹ thuật",
+              "children": [
+                "Biện pháp thi công",
+                "Tiến độ thực hiện",
+                "Chất lượng, an toàn"
+              ]
+            },
+            {
+              "label": "Tài chính",
+              "children": [
+                "Báo cáo tài chính",
+                "Doanh thu bình quân",
+                "Nguồn lực tài chính"
+              ]
+            },
+            {
+              "label": "Giá dự thầu",
+              "children": [
+                "Bảng tổng hợp giá",
+                "Đơn giá chi tiết",
+                "Giảm giá (nếu có)"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Nhóm pháp lý"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Đơn dự thầu đúng mẫu, ký đúng thẩm quyền; giấy ủy quyền nếu người ký không phải đại diện theo pháp luật.",
+          "Giấy chứng nhận đăng ký doanh nghiệp và các giấy tờ năng lực hoạt động theo yêu cầu của hồ sơ mời thầu.",
+          "Bảo lãnh dự thầu: đúng giá trị, đúng bên thụ hưởng, thời gian hiệu lực đủ theo yêu cầu tính từ ngày đóng thầu.",
+          "Thỏa thuận liên danh nếu dự thầu liên danh, phân chia rõ phạm vi công việc từng thành viên."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Nhóm năng lực và kinh nghiệm"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Hợp đồng tương tự về quy mô, tính chất, kèm tài liệu chứng minh như biên bản nghiệm thu, thanh lý theo yêu cầu.",
+          "Danh sách nhân sự chủ chốt kèm bằng cấp, chứng chỉ hành nghề, xác nhận kinh nghiệm; kiểm tra không trùng nhân sự đang cam kết ở gói thầu khác cùng thời gian.",
+          "Danh sách thiết bị chủ yếu kèm tài liệu chứng minh sở hữu hoặc khả năng huy động."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Nhóm kỹ thuật"
+      },
+      {
+        "type": "p",
+        "text": "Đề xuất kỹ thuật gồm biện pháp thi công các hạng mục chính, tiến độ thực hiện phù hợp thời gian yêu cầu, sơ đồ tổ chức hiện trường, biện pháp bảo đảm chất lượng, an toàn lao động, vệ sinh môi trường và phòng chống cháy nổ. Nhóm này thường được chấm theo tiêu chí đạt – không đạt hoặc chấm điểm, nên cần đối chiếu từng tiêu chí trong hồ sơ mời thầu với nội dung đề xuất."
+      },
+      {
+        "type": "h3",
+        "text": "Nhóm tài chính và giá"
+      },
+      {
+        "type": "p",
+        "text": "Nhóm tài chính gồm báo cáo tài chính các năm theo yêu cầu, chứng minh doanh thu bình quân và nguồn lực tài chính cho gói thầu. Nhóm giá gồm bảng tổng hợp giá dự thầu, bảng đơn giá chi tiết theo đúng bảng khối lượng mời thầu, thư giảm giá nếu có. Giá dự thầu phải khớp giữa đơn dự thầu, bảng tổng hợp và các bảng chi tiết."
+      },
+      {
+        "type": "h2",
+        "text": "Phân công và theo dõi tiến độ chuẩn bị hồ sơ"
+      },
+      {
+        "type": "p",
+        "text": "Thời gian chuẩn bị hồ sơ thường ngắn, nên mỗi nhóm tài liệu cần một người chịu trách nhiệm và một hạn nội bộ sớm hơn hạn nộp vài ngày. Một lịch làm việc hợp lý dành ít nhất hai ngày cuối cho kiểm tra chéo và hoàn thiện, không phải để soạn nội dung mới."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "tender-timeline",
+          "kind": "flow",
+          "title": "Các bước chuẩn bị hồ sơ dự thầu",
+          "caption": "Bước kiểm tra chéo cần thời gian riêng trước hạn nộp; đây là bước hay bị cắt nhất khi thiếu thời gian và cũng là bước tránh được nhiều lỗi bị loại nhất.",
+          "alt": "Quy trình chuẩn bị hồ sơ dự thầu xây dựng: nhận và đọc hồ sơ mời thầu, lập danh sách yêu cầu, phân công theo nhóm, hoàn thiện tài liệu, kiểm tra chéo, duyệt giá và nộp hồ sơ.",
+          "steps": [
+            {
+              "label": "Đọc hồ sơ mời thầu",
+              "detail": "Ghi lại yêu cầu kèm trang, điều khoản"
+            },
+            {
+              "label": "Lập danh sách yêu cầu",
+              "detail": "Mỗi yêu cầu một dòng, có người phụ trách"
+            },
+            {
+              "label": "Phân công, hạn nội bộ",
+              "detail": "Sớm hơn hạn nộp ít nhất hai ngày"
+            },
+            {
+              "label": "Hoàn thiện tài liệu",
+              "detail": "Theo đúng mẫu biểu của hồ sơ mời thầu"
+            },
+            {
+              "label": "Kiểm tra chéo",
+              "detail": "Người không soạn đọc lại theo danh sách"
+            },
+            {
+              "label": "Duyệt giá và nộp",
+              "detail": "Người có thẩm quyền duyệt, nộp đúng hạn"
+            }
+          ],
+          "highlight": 4
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Kiểm tra chéo hồ sơ dự thầu trước khi nộp cần xem gì?"
+      },
+      {
+        "type": "p",
+        "text": "Kiểm tra chéo nghĩa là người không trực tiếp soạn một phần hồ sơ đọc lại phần đó theo danh sách yêu cầu. Người soạn thường không thấy lỗi của chính mình vì đã quá quen nội dung. Danh sách kiểm tra chéo nên tập trung vào những lỗi dễ dẫn đến bị loại hoặc bị đánh giá thấp:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Mọi yêu cầu trong hồ sơ mời thầu đều có tài liệu đáp ứng, và tài liệu nằm đúng vị trí theo yêu cầu.",
+          "Bảo lãnh dự thầu: giá trị, bên thụ hưởng, tên gói thầu, thời gian hiệu lực khớp yêu cầu.",
+          "Giá dự thầu khớp giữa đơn dự thầu, bảng tổng hợp, bảng chi tiết; không bỏ sót hoặc thêm dòng so với bảng khối lượng mời thầu.",
+          "Đơn vị tính và khối lượng trong bảng giá giữ đúng như bảng khối lượng mời thầu.",
+          "Nhân sự chủ chốt: chứng chỉ còn hiệu lực, kinh nghiệm đúng yêu cầu, có cam kết tham gia.",
+          "Hợp đồng tương tự: đúng tiêu chí về quy mô, tính chất, có đủ tài liệu chứng minh.",
+          "Chữ ký, con dấu, ngày tháng ở mọi trang cần ký; số trang, mục lục khớp.",
+          "Với gói thầu qua mạng: định dạng, dung lượng tệp và cách nộp theo hướng dẫn của hệ thống đấu thầu và quy định hiện hành."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "Người soạn hồ sơ biết hồ sơ định nói gì; người kiểm tra chéo đọc xem hồ sơ thực sự nói gì."
+      },
+      {
+        "type": "h2",
+        "text": "Sau khi nộp: lưu lại để lần sau nhanh hơn"
+      },
+      {
+        "type": "p",
+        "text": "Mỗi bộ hồ sơ dự thầu là một kho tài liệu có thể dùng lại: hồ sơ năng lực cập nhật, danh sách hợp đồng tương tự đã có tài liệu chứng minh, biện pháp thi công các hạng mục phổ biến, hồ sơ nhân sự chủ chốt. Sau mỗi gói thầu, nên dành thời gian cập nhật thư viện này, ghi lại kết quả thầu, khoảng cách giá so với đơn vị trúng thầu nếu có thông tin công khai, và những yêu cầu mới đã gặp."
+      },
+      {
+        "type": "p",
+        "text": "Với gói thầu không trúng, một buổi rút kinh nghiệm ngắn sau khi có kết quả thường cho nhiều bài học nhất: tiêu chí nào bị đánh giá thấp, phần nào của hồ sơ mất nhiều thời gian nhất, yêu cầu nào lẽ ra phải phát hiện sớm hơn."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ chuẩn bị hồ sơ dự thầu như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trong phân hệ Kinh doanh & Đấu thầu của ConBase Construction ERP, mỗi gói thầu có danh sách việc chuẩn bị hồ sơ với hạn và nhắc hạn, sổ bảo lãnh dự thầu tập trung có nhắc trước khi hết hạn, và lịch sử thay đổi. Yêu cầu của hồ sơ mời thầu được ghi nhận thành danh sách để đánh giá mức đáp ứng từng yêu cầu. Khi doanh nghiệp đã cấu hình nhà cung cấp AI bằng khóa API của mình, hệ thống có thể đọc hồ sơ mời thầu dạng PDF, Word, Excel và đề xuất yêu cầu kèm tệp, số trang, trích dẫn nguyên văn; chỉ yêu cầu được con người xác nhận mới vào danh sách. Hệ thống chưa hỗ trợ OCR cho tài liệu scan; khi chưa cấu hình AI, người dùng nhập yêu cầu thủ công."
+      },
+      {
+        "type": "p",
+        "text": "Giá dự thầu được lập từ dự toán dự thầu, có kịch bản giá và giá sàn nội bộ duyệt bốn mắt; việc trình giá đi qua quy trình phê duyệt và bị chặn nếu thấp hơn giá sàn khi chưa có ngoại lệ được duyệt. Tài liệu đấu thầu được tách khỏi phần công bố cho chủ đầu tư. ConBase không tự nộp hồ sơ ra bên ngoài; việc nộp, kể cả trên hệ thống đấu thầu qua mạng, do người có thẩm quyền của doanh nghiệp thực hiện. Đội ngũ ConBase có thể trình diễn quy trình này trên một gói thầu mẫu."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Hồ sơ dự thầu xây lắp gồm những gì?",
+        "a": "Thường gồm hồ sơ pháp lý và bảo lãnh dự thầu, năng lực và kinh nghiệm, đề xuất kỹ thuật, năng lực tài chính và giá dự thầu. Danh mục và mẫu biểu cụ thể luôn theo hồ sơ mời thầu và quy định hiện hành."
+      },
+      {
+        "q": "Lỗi nào trong hồ sơ dự thầu hay dẫn đến bị loại?",
+        "a": "Các lỗi thường gặp là bảo lãnh dự thầu sai giá trị hoặc thiếu hiệu lực, giá không khớp giữa đơn dự thầu và bảng giá, thiếu tài liệu chứng minh hợp đồng tương tự, chứng chỉ nhân sự hết hạn, thiếu chữ ký đúng thẩm quyền."
+      },
+      {
+        "q": "Nên dành bao nhiêu thời gian cho kiểm tra chéo?",
+        "a": "Nên đặt hạn nội bộ sớm hơn hạn nộp ít nhất hai ngày và dành thời gian đó chỉ để kiểm tra chéo, hoàn thiện, không soạn thêm nội dung mới."
+      },
+      {
+        "q": "AI có thể tự lập hồ sơ dự thầu không?",
+        "a": "Không nên giao cho AI tự lập. AI có thể hỗ trợ đọc hồ sơ mời thầu và đề xuất danh sách yêu cầu kèm trích dẫn trang, nhưng con người phải xác nhận từng yêu cầu và chịu trách nhiệm nội dung hồ sơ."
+      },
+      {
+        "q": "ConBase có nộp hồ sơ dự thầu qua mạng thay doanh nghiệp không?",
+        "a": "Không. ConBase hỗ trợ quản lý việc chuẩn bị, yêu cầu, bảo lãnh và phê duyệt giá; việc nộp hồ sơ do người có thẩm quyền của doanh nghiệp thực hiện theo quy định."
+      }
+    ]
+  },
+  "en": {
+    "slug": "construction-tender-dossier-checklist",
+    "title": "Construction tender dossier checklist: cross-check before you submit",
+    "description": "A construction tender dossier checklist by legal, capability, technical, financial and price groups, with task allocation, deadlines and a pre-submission cross-check.",
+    "category": "Construction estimating",
+    "author": "ConBase team",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Many contractors lose tenders not because their price is high or their capability weak, but because of a small error in the dossier: a bid bond a few days short of validity, a similar-contract reference without its acceptance record, a price schedule missing a line from the bill of quantities. These errors usually happen in the last two days, when the whole bid team is racing the deadline and nobody has time to reread the full dossier."
+      },
+      {
+        "type": "p",
+        "text": "This article gives a checklist for preparing a tender dossier for a construction works package, in five groups, with how to allocate work, track progress and cross-check before submission. Each package’s specific requirements are set out in the tender documents and current procurement regulations; the checklist below is a reference framework to adapt, not a substitute for reading the tender documents carefully."
+      },
+      {
+        "type": "h2",
+        "text": "Which document groups make up a construction tender dossier?"
+      },
+      {
+        "type": "p",
+        "text": "Although every set of tender documents has its own structure, most requirements for a works package fall into five groups. Grouping them makes it easy to allocate work: administration and legal handle legal documents, the technical team handles the method, estimators handle price, and finance handles financial capacity and guarantees."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "dossier-groups",
+          "kind": "tree",
+          "title": "Five document groups in a works tender dossier",
+          "caption": "A reference framework; the exact list and forms always follow the tender documents and current regulations for each package.",
+          "alt": "Tree of a construction tender dossier checklist in five groups: legal, capability and experience, technical, financial and bid price, each with its main documents.",
+          "root": "Tender dossier",
+          "children": [
+            {
+              "label": "Legal",
+              "children": [
+                "Bid form, authorisation",
+                "Business registration",
+                "Bid bond",
+                "Joint venture agreement"
+              ]
+            },
+            {
+              "label": "Capability, experience",
+              "children": [
+                "Similar contracts",
+                "Key personnel",
+                "Main equipment"
+              ]
+            },
+            {
+              "label": "Technical",
+              "children": [
+                "Construction method",
+                "Programme",
+                "Quality, safety"
+              ]
+            },
+            {
+              "label": "Financial",
+              "children": [
+                "Financial statements",
+                "Average turnover",
+                "Financial resources"
+              ]
+            },
+            {
+              "label": "Bid price",
+              "children": [
+                "Price summary",
+                "Detailed unit rates",
+                "Discount (if any)"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Legal group"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Bid form in the required format, signed with proper authority; a power of attorney if the signatory is not the legal representative.",
+          "Business registration certificate and any operating capability documents the tender requires.",
+          "Bid bond: correct amount, correct beneficiary, and validity long enough from the bid closing date.",
+          "Joint venture agreement if bidding as a JV, clearly dividing each member’s scope."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Capability and experience group"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Similar contracts by scale and nature, with supporting evidence such as acceptance or liquidation records as required.",
+          "Key personnel list with degrees, practising certificates and experience; check nobody is committed to another package over the same period.",
+          "Main equipment list with evidence of ownership or ability to mobilise."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Technical group"
+      },
+      {
+        "type": "p",
+        "text": "The technical proposal covers construction methods for main elements, a programme meeting the required duration, site organisation, and measures for quality, health and safety, environment and fire prevention. This group is often assessed pass/fail or by points, so map each criterion in the tender documents to the proposal."
+      },
+      {
+        "type": "h3",
+        "text": "Financial and price groups"
+      },
+      {
+        "type": "p",
+        "text": "The financial group includes financial statements for the required years and evidence of average turnover and financial resources for the package. The price group includes the bid price summary, detailed unit rates following the tender bill of quantities exactly, and a discount letter if any. The bid price must match across the bid form, summary and detailed schedules."
+      },
+      {
+        "type": "h2",
+        "text": "Allocating and tracking dossier preparation"
+      },
+      {
+        "type": "p",
+        "text": "Preparation time is usually short, so each document group needs one owner and an internal deadline a few days before submission. A sensible plan reserves at least the last two days for cross-checking and finishing, not for writing new content."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "tender-timeline",
+          "kind": "flow",
+          "title": "Steps in preparing a tender dossier",
+          "caption": "The cross-check needs its own time before the deadline; it is the step most often cut when time runs short and the one that prevents the most disqualifications.",
+          "alt": "Construction tender dossier preparation process: read the tender documents, list requirements, allocate by group, complete documents, cross-check, approve price and submit.",
+          "steps": [
+            {
+              "label": "Read tender documents",
+              "detail": "Record requirements with page and clause"
+            },
+            {
+              "label": "List requirements",
+              "detail": "One line per requirement, each with an owner"
+            },
+            {
+              "label": "Allocate, set deadlines",
+              "detail": "At least two days before submission"
+            },
+            {
+              "label": "Complete documents",
+              "detail": "Using the tender’s own forms"
+            },
+            {
+              "label": "Cross-check",
+              "detail": "Someone who did not write it rereads it"
+            },
+            {
+              "label": "Approve price, submit",
+              "detail": "Authorised approval, submitted on time"
+            }
+          ],
+          "highlight": 4
+        }
+      },
+      {
+        "type": "h2",
+        "text": "What should the pre-submission cross-check cover?"
+      },
+      {
+        "type": "p",
+        "text": "Cross-checking means someone who did not write a section rereads it against the requirement list. Authors rarely see their own mistakes because they know the content too well. The cross-check list should focus on errors that lead to disqualification or low scores:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Every requirement in the tender documents has a responsive document, in the required place.",
+          "Bid bond: amount, beneficiary, package name and validity match the requirements.",
+          "Bid price matches across the bid form, summary and detailed schedules; no lines missing or added versus the tender bill of quantities.",
+          "Units and quantities in the price schedule are kept exactly as in the tender bill of quantities.",
+          "Key personnel: certificates valid, experience as required, commitment letters included.",
+          "Similar contracts: meet the scale and nature criteria, with full supporting evidence.",
+          "Signatures, stamps and dates on every page that needs them; page numbers and contents list match.",
+          "For e-tendering: file formats, sizes and submission method follow the bidding system’s guidance and current regulations."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "The author knows what the dossier means to say; the cross-checker reads what it actually says."
+      },
+      {
+        "type": "h2",
+        "text": "After submission: keep what you can reuse"
+      },
+      {
+        "type": "p",
+        "text": "Every tender dossier is a library you can reuse: updated company profile, similar contracts with evidence, construction methods for common elements, key personnel files. After each tender, update this library, record the result, the price gap to the winner where public information exists, and any new requirements you met."
+      },
+      {
+        "type": "p",
+        "text": "For tenders you lose, a short lessons-learned session after the result often teaches the most: which criteria scored low, which part of the dossier took longest, and which requirement should have been spotted earlier."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports tender dossier preparation"
+      },
+      {
+        "type": "p",
+        "text": "In the Business & Bidding module of ConBase Construction ERP, each tender package has a list of preparation tasks with deadlines and reminders, a central bid bond register with expiry reminders, and a change history. Tender requirements are recorded as a list so compliance can be assessed requirement by requirement. When the company has configured an AI provider with its own API key, the system can read tender documents in PDF, Word and Excel and propose requirements with file, page and verbatim quote; only requirements confirmed by a person enter the list. Scanned documents (OCR) are not supported; without AI configured, users enter requirements manually."
+      },
+      {
+        "type": "p",
+        "text": "The bid price is built from the tender estimate, with pricing scenarios and an internal bid floor approved under four-eyes control; price submission goes through the approval workflow and is blocked below the floor unless an exception is approved. Tender documents are kept out of what is published to clients. ConBase never submits bids externally; submission, including on e-tendering systems, is done by the company’s authorised people. The ConBase team can demonstrate this process on a sample tender package."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What does a construction works tender dossier include?",
+        "a": "Usually legal documents and the bid bond, capability and experience, the technical proposal, financial capacity and the bid price. The exact list and forms always follow the tender documents and current regulations."
+      },
+      {
+        "q": "Which dossier errors most often lead to disqualification?",
+        "a": "Common ones are a bid bond with the wrong amount or short validity, prices that do not match between bid form and schedules, missing evidence for similar contracts, expired personnel certificates and signatures without proper authority."
+      },
+      {
+        "q": "How much time should go to cross-checking?",
+        "a": "Set the internal deadline at least two days before submission and use that time only for cross-checking and finishing, not for writing new content."
+      },
+      {
+        "q": "Can AI prepare a tender dossier by itself?",
+        "a": "It should not. AI can help read tender documents and propose a requirement list with page quotes, but people must confirm each requirement and remain responsible for the dossier."
+      },
+      {
+        "q": "Does ConBase submit e-tenders on the company’s behalf?",
+        "a": "No. ConBase manages preparation, requirements, bid bonds and price approval; submission is done by the company’s authorised people in line with regulations."
+      }
+    ]
+  }
+}

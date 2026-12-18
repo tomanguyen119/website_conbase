@@ -1,0 +1,468 @@
+{
+  "key": "phased-excel-exit",
+  "published": "2026-12-18",
+  "cover": "dashboard",
+  "modules": [
+    "reporting"
+  ],
+  "related": [
+    "excel-to-erp-migration",
+    "erp-implementation-roadmap",
+    "master-data-governance",
+    "erp-change-management"
+  ],
+  "vi": {
+    "slug": "lo-trinh-roi-excel-theo-giai-doan",
+    "title": "Lộ trình rời Excel theo giai đoạn: phòng nào trước, khi nào dừng file",
+    "description": "Rời Excel từng bước theo phòng ban: thứ tự hợp lý, chạy song song bao lâu, tiêu chí để dừng một file Excel và cách xử lý file cũ mà không làm gián đoạn công trường.",
+    "category": "Chuyển đổi số",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "Hầu hết doanh nghiệp xây dựng đều đồng ý rằng quản lý bằng hàng trăm file Excel rời rạc là rủi ro. Nhưng khi bắt đầu chuyển sang ERP, câu hỏi khó nhất không phải là “có nên bỏ Excel không” mà là “bỏ file nào trước, chạy song song bao lâu, và khi nào thì thật sự được tắt file cũ”. Không trả lời rõ ba câu hỏi này, doanh nghiệp rất dễ rơi vào tình trạng nhân viên vừa nhập ERP vừa cập nhật Excel “cho chắc”, công việc tăng gấp đôi và cuối cùng quay lại Excel."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này không bàn lại cách làm sạch và chuyển dữ liệu – nội dung đã có trong bài hướng dẫn thay thế Excel bằng ERP. Ở đây tập trung vào trình tự rời Excel theo phòng ban, cách tổ chức giai đoạn chạy song song, và bộ tiêu chí để quyết định dừng một file Excel."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao không nên bỏ Excel cùng một lúc?"
+      },
+      {
+        "type": "p",
+        "text": "Chuyển toàn bộ doanh nghiệp sang hệ thống mới trong một ngày nghe có vẻ dứt khoát, nhưng với doanh nghiệp xây dựng thì rủi ro rất cao. Công trường không dừng lại để chờ phần mềm: vật tư vẫn phải đặt, thầu phụ vẫn phải nghiệm thu, hồ sơ thanh toán vẫn phải nộp đúng hạn. Nếu mọi phòng ban cùng học hệ thống mới trong cùng một tháng, đội triển khai bị quá tải, lỗi dữ liệu không được xử lý kịp và niềm tin của người dùng giảm rất nhanh."
+      },
+      {
+        "type": "p",
+        "text": "Ngược lại, kéo dài vô thời hạn cũng nguy hiểm. Khi không có ngày dừng file cụ thể, Excel trở thành “nguồn thật” còn ERP thành nơi nhập lại cho có. Lộ trình theo giai đoạn cần cân bằng giữa hai rủi ro này."
+      },
+      {
+        "type": "h2",
+        "text": "Phòng ban nào nên rời Excel trước?"
+      },
+      {
+        "type": "p",
+        "text": "Nguyên tắc chung là đi theo dòng dữ liệu: phòng nào tạo ra dữ liệu gốc mà các phòng khác dùng lại thì chuyển trước. Danh mục và dự toán là đầu nguồn; mua hàng và kho dùng dự toán; hợp đồng, thanh toán và kế toán dùng dữ liệu mua hàng; báo cáo quản trị dùng tất cả."
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Giai đoạn 1 – Danh mục và dự toán: danh mục đối tác, vật tư, mã chi phí, dự án, WBS; phòng dự toán lập dự toán nội bộ và ngân sách trên hệ thống.",
+          "Giai đoạn 2 – Mua hàng và kho: đề nghị mua, so sánh báo giá, đơn hàng, nhập xuất kho công trường. Đây là lúc chi phí cam kết bắt đầu được ghi nhận tự động.",
+          "Giai đoạn 3 – Hợp đồng, nghiệm thu, thanh toán: hợp đồng thầu phụ và nhà cung cấp, nghiệm thu, hồ sơ thanh toán, công nợ.",
+          "Giai đoạn 4 – Kế toán và báo cáo: định khoản, khóa sổ, báo cáo quản trị và dashboard thay cho file tổng hợp thủ công."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Thứ tự này có thể điều chỉnh. Nếu vấn đề lớn nhất của doanh nghiệp là kiểm soát mua hàng, có thể đưa giai đoạn 2 lên sớm cho một dự án thí điểm; nhưng danh mục dùng chung vẫn phải sẵn sàng trước."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "department-phases",
+          "kind": "matrix",
+          "title": "Trạng thái Excel của từng phòng qua các giai đoạn",
+          "caption": "Mỗi phòng đi qua ba trạng thái: Excel là nguồn chính, chạy song song có đối chiếu, rồi hệ thống là nguồn chính và file cũ chỉ để tra cứu.",
+          "alt": "Bảng lộ trình rời Excel theo phòng ban trong doanh nghiệp xây dựng: dự toán, mua hàng và kho, hợp đồng và thanh toán, kế toán qua ba giai đoạn Excel, chạy song song và chỉ dùng hệ thống.",
+          "corner": "Phòng ban",
+          "columns": [
+            "Tháng 1–2",
+            "Tháng 3–4",
+            "Tháng 5–6"
+          ],
+          "rows": [
+            {
+              "label": "Dự toán",
+              "cells": [
+                "Song song",
+                "Chỉ hệ thống",
+                "Chỉ hệ thống"
+              ]
+            },
+            {
+              "label": "Mua hàng, kho",
+              "cells": [
+                "Excel",
+                "Song song",
+                "Chỉ hệ thống"
+              ]
+            },
+            {
+              "label": "Hợp đồng, thanh toán",
+              "cells": [
+                "Excel",
+                "Excel",
+                "Song song"
+              ]
+            },
+            {
+              "label": "Kế toán, báo cáo",
+              "cells": [
+                "Excel",
+                "Excel",
+                "Song song"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Mốc tháng trong bảng chỉ là ví dụ minh họa cách sắp xếp; thời gian thực tế phụ thuộc quy mô doanh nghiệp, số dự án đang chạy và mức độ sẵn sàng của dữ liệu."
+      },
+      {
+        "type": "h2",
+        "text": "Chạy song song bao lâu là đủ?"
+      },
+      {
+        "type": "p",
+        "text": "Chạy song song nghĩa là trong một khoảng thời gian, nghiệp vụ được thực hiện trên hệ thống mới, đồng thời file Excel cũ vẫn được duy trì để đối chiếu. Mục đích không phải để “có đường lùi” mãi mãi, mà để chứng minh hệ thống mới cho ra kết quả đúng. Vì vậy giai đoạn song song nên được giới hạn theo chu kỳ nghiệp vụ, không theo cảm giác."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Với nghiệp vụ theo tháng như chốt chi phí, thanh toán, khóa sổ: thường một đến hai chu kỳ tháng trọn vẹn.",
+          "Với dự toán: song song trên một đến hai bộ dự toán thực, so sánh tổng và từng nhóm chi phí.",
+          "Với kho công trường: đến kỳ kiểm kê gần nhất, so sánh tồn kho thực tế với cả hai nguồn.",
+          "Chỉ một nguồn được coi là chính thức trong giai đoạn song song, và mọi người phải biết đó là nguồn nào."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Đối chiếu có hệ thống, không đối chiếu bằng mắt"
+      },
+      {
+        "type": "p",
+        "text": "Trong giai đoạn song song, nên chọn vài con số kiểm soát để so sánh: tổng giá trị đơn hàng trong tháng, tồn kho cuối kỳ của vật tư chính, tổng công nợ phải trả theo đối tác, chi phí thực tế theo hạng mục. Mỗi chênh lệch phải được giải thích: do nhập sai trên hệ thống, do file Excel có lỗi công thức, hay do khác biệt về thời điểm ghi nhận. Không ít doanh nghiệp phát hiện chính file Excel cũ mới là nơi sai."
+      },
+      {
+        "type": "h2",
+        "text": "Tiêu chí để dừng một file Excel"
+      },
+      {
+        "type": "p",
+        "text": "Quyết định dừng file nên dựa trên tiêu chí được thống nhất trước, do trưởng phòng và người phụ trách triển khai cùng xác nhận. Một bộ tiêu chí thực tế gồm:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Đã chạy song song đủ số chu kỳ nghiệp vụ đã định.",
+          "Các con số kiểm soát khớp, hoặc mọi chênh lệch đã được giải thích và xử lý.",
+          "Báo cáo mà file Excel phục vụ đã có trên hệ thống và người nhận báo cáo đã xác nhận dùng được.",
+          "Người dùng chính đã được đào tạo và có người hỗ trợ khi gặp vướng mắc.",
+          "Có ngày dừng cụ thể được thông báo cho mọi người liên quan."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "file-retirement",
+          "kind": "flow",
+          "title": "Các bước dừng một file Excel",
+          "caption": "File cũ không bị xóa ngay: sau khi đạt tiêu chí, file chuyển sang chỉ đọc rồi lưu trữ, để vẫn tra cứu được số liệu lịch sử.",
+          "alt": "Quy trình dừng file Excel khi chuyển sang ERP xây dựng: kiểm kê file, chạy song song có đối chiếu, xác nhận đạt tiêu chí, chuyển file sang chỉ đọc, lưu trữ có ghi chú.",
+          "steps": [
+            {
+              "label": "Kiểm kê file",
+              "detail": "Ai dùng, phục vụ báo cáo nào, ai sở hữu"
+            },
+            {
+              "label": "Chạy song song",
+              "detail": "Đủ chu kỳ nghiệp vụ, đối chiếu số kiểm soát"
+            },
+            {
+              "label": "Xác nhận tiêu chí",
+              "detail": "Trưởng phòng và người triển khai cùng ký"
+            },
+            {
+              "label": "Chuyển chỉ đọc",
+              "detail": "Thông báo ngày dừng, khóa quyền sửa"
+            },
+            {
+              "label": "Lưu trữ",
+              "detail": "Ghi chú phạm vi, giữ để tra cứu lịch sử"
+            }
+          ],
+          "highlight": 2
+        }
+      },
+      {
+        "type": "quote",
+        "text": "Ngày dừng file Excel phải được ghi vào kế hoạch triển khai ngay từ đầu, không đợi “khi nào quen”."
+      },
+      {
+        "type": "h2",
+        "text": "Những file Excel nào có thể giữ lại?"
+      },
+      {
+        "type": "p",
+        "text": "Rời Excel không có nghĩa là cấm Excel. Excel vẫn là công cụ tốt để phân tích nhanh, mô phỏng phương án, hoặc trao đổi với đối tác chưa dùng chung hệ thống. Điều cần chấm dứt là Excel làm “nguồn dữ liệu thật” song song với ERP. Một quy tắc đơn giản: dữ liệu có thể xuất ra Excel để phân tích, nhưng không nhập ngược vào báo cáo chính thức từ file đã chỉnh tay."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ lộ trình rời Excel như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP hỗ trợ đi theo giai đoạn vì các phân hệ dùng chung danh mục đối tác, vật tư, mã chi phí và WBS, nên phòng chuyển trước tạo dữ liệu nền cho phòng chuyển sau. Bảng dự toán có dạng lưới giống bảng tính, sao chép – dán được với Excel; WBS và ngân sách có nhập, xuất Excel; định mức và bảng giá nhập được từ file mẫu có xem trước lỗi; báo cáo dự toán và báo cáo quản trị xuất được ra Excel, PDF, CSV. Danh mục vật tư hiện chưa có chức năng nhập từ Excel và được tạo trực tiếp trên hệ thống có cảnh báo trùng."
+      },
+      {
+        "type": "p",
+        "text": "Ở giai đoạn báo cáo, Report Studio cho phép dựng báo cáo và dashboard từ dữ liệu hệ thống thay cho file tổng hợp thủ công, lập lịch gửi báo cáo, và có thể dựng báo cáo từ mẫu Excel sẵn có mà không thực thi macro hay công thức trong file. Kỳ kế toán có chức năng khóa để số liệu đã chốt không bị sửa ngược. Đội ngũ ConBase có thể cùng doanh nghiệp xây dựng lộ trình theo giai đoạn phù hợp với số dự án đang thi công."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Nên chuyển phòng ban nào sang ERP trước?",
+        "a": "Thường là danh mục và dự toán trước, vì đây là dữ liệu đầu nguồn. Tiếp theo là mua hàng, kho, rồi hợp đồng, thanh toán, cuối cùng là kế toán và báo cáo quản trị."
+      },
+      {
+        "q": "Chạy song song Excel và ERP bao lâu là hợp lý?",
+        "a": "Nên giới hạn theo chu kỳ nghiệp vụ, thường một đến hai chu kỳ tháng cho nghiệp vụ theo tháng, kèm đối chiếu các con số kiểm soát. Kéo dài không thời hạn dễ khiến Excel tiếp tục là nguồn chính."
+      },
+      {
+        "q": "Khi nào được dừng hẳn một file Excel?",
+        "a": "Khi đã chạy song song đủ chu kỳ, số kiểm soát khớp hoặc chênh lệch đã giải thích, báo cáo tương ứng đã có trên hệ thống, người dùng đã được đào tạo và có ngày dừng được thông báo."
+      },
+      {
+        "q": "Có phải xóa file Excel cũ sau khi chuyển không?",
+        "a": "Không nên xóa ngay. Hãy chuyển sang chỉ đọc, ghi chú phạm vi dữ liệu và lưu trữ để tra cứu lịch sử, đặc biệt với dữ liệu liên quan quyết toán và kiểm tra sau này."
+      },
+      {
+        "q": "Sau khi dùng ERP có còn được dùng Excel không?",
+        "a": "Có, để phân tích nhanh hoặc mô phỏng phương án từ dữ liệu xuất ra. Điều cần tránh là duy trì Excel làm nguồn dữ liệu chính thức song song với hệ thống."
+      }
+    ]
+  },
+  "en": {
+    "slug": "phased-exit-from-excel",
+    "title": "A phased exit from Excel: which department first, when to stop each file",
+    "description": "Leave Excel step by step by department: a sensible order, how long to run in parallel, criteria for retiring each spreadsheet and what to do with old files.",
+    "category": "Digital transformation",
+    "author": "ConBase team",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Most construction companies agree that running on hundreds of disconnected spreadsheets is risky. But when moving to an ERP, the hardest question is not “should we drop Excel” but “which files go first, how long do we run in parallel, and when may we actually switch the old file off”. Without clear answers, staff end up entering data in the ERP and updating Excel “just in case”, work doubles, and eventually everyone drifts back to Excel."
+      },
+      {
+        "type": "p",
+        "text": "This article does not repeat how to clean and migrate data – that is covered in the guide to replacing Excel with an ERP. It focuses on the order in which departments leave Excel, how to organise the parallel run, and the criteria for retiring a spreadsheet."
+      },
+      {
+        "type": "h2",
+        "text": "Why not drop Excel all at once?"
+      },
+      {
+        "type": "p",
+        "text": "Moving the whole company to a new system in one day sounds decisive, but for a contractor the risk is high. Sites do not stop to wait for software: materials must still be ordered, subcontractors still accepted, payment claims still submitted on time. If every department learns the new system in the same month, the implementation team is overloaded, data errors are not fixed in time and user confidence collapses."
+      },
+      {
+        "type": "p",
+        "text": "Dragging it out indefinitely is equally dangerous. Without a fixed stop date, Excel stays the “real” source and the ERP becomes a place to re-enter data for show. A phased roadmap must balance these two risks."
+      },
+      {
+        "type": "h2",
+        "text": "Which department should leave Excel first?"
+      },
+      {
+        "type": "p",
+        "text": "The general rule is to follow the data flow: departments that create master data others reuse move first. Catalogues and estimates are upstream; procurement and stores use estimates; contracts, payments and accounting use procurement data; management reporting uses everything."
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Phase 1 – Master data and estimating: partners, materials, cost codes, projects, WBS; estimators build internal estimates and budgets in the system.",
+          "Phase 2 – Procurement and stores: purchase requests, quote comparison, purchase orders, site stock movements. Committed cost starts being recorded automatically here.",
+          "Phase 3 – Contracts, acceptance, payment: subcontracts and supply contracts, acceptance, payment claims, balances.",
+          "Phase 4 – Accounting and reporting: postings, period close, management reports and dashboards replacing manual summary files."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "The order can be adjusted. If procurement control is the biggest problem, phase 2 can come earlier on a pilot project; but shared master data must still be ready first."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "department-phases",
+          "kind": "matrix",
+          "title": "Each department’s Excel status through the phases",
+          "caption": "Each department passes through three states: Excel as the main source, a reconciled parallel run, then the system as the main source with old files kept for reference.",
+          "alt": "Roadmap for leaving Excel by department in a construction company: estimating, procurement and stores, contracts and payment, accounting across three stages of Excel, parallel run and system only.",
+          "corner": "Department",
+          "columns": [
+            "Months 1–2",
+            "Months 3–4",
+            "Months 5–6"
+          ],
+          "rows": [
+            {
+              "label": "Estimating",
+              "cells": [
+                "Parallel",
+                "System only",
+                "System only"
+              ]
+            },
+            {
+              "label": "Procurement, stores",
+              "cells": [
+                "Excel",
+                "Parallel",
+                "System only"
+              ]
+            },
+            {
+              "label": "Contracts, payment",
+              "cells": [
+                "Excel",
+                "Excel",
+                "Parallel"
+              ]
+            },
+            {
+              "label": "Accounting, reporting",
+              "cells": [
+                "Excel",
+                "Excel",
+                "Parallel"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "The months in the table only illustrate the sequencing; real timing depends on company size, the number of live projects and how ready the data is."
+      },
+      {
+        "type": "h2",
+        "text": "How long should the parallel run last?"
+      },
+      {
+        "type": "p",
+        "text": "A parallel run means that for a period, work is done in the new system while the old spreadsheet is kept for comparison. The purpose is not a permanent fallback but proof that the new system gives correct results. So the parallel period should be bounded by business cycles, not by feeling."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Monthly processes such as cost close, payment and period close: usually one or two full monthly cycles.",
+          "Estimating: run in parallel on one or two real estimates, comparing totals and each cost group.",
+          "Site stores: until the next stock count, comparing physical stock with both sources.",
+          "Only one source is official during the parallel run, and everyone must know which."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Reconcile systematically, not by eye"
+      },
+      {
+        "type": "p",
+        "text": "During the parallel run, choose a few control figures: total purchase orders in the month, closing stock of main materials, total payables by partner, actual cost by WBS item. Every difference must be explained: a data entry error in the system, a formula error in the spreadsheet, or a timing difference. Many companies discover that the old spreadsheet was the one that was wrong."
+      },
+      {
+        "type": "h2",
+        "text": "Criteria for retiring a spreadsheet"
+      },
+      {
+        "type": "p",
+        "text": "The decision to stop a file should rest on criteria agreed in advance and confirmed jointly by the department head and the implementation lead. A practical set:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "The agreed number of business cycles has been run in parallel.",
+          "Control figures match, or every difference has been explained and resolved.",
+          "The reports the spreadsheet served exist in the system and their recipients confirm they work.",
+          "Main users are trained and have someone to turn to.",
+          "A specific stop date has been announced to everyone involved."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "file-retirement",
+          "kind": "flow",
+          "title": "Steps to retire a spreadsheet",
+          "caption": "Old files are not deleted at once: once criteria are met, the file becomes read-only and is then archived, so historical figures stay available.",
+          "alt": "Process for retiring an Excel file when moving to a construction ERP: inventory the file, run in parallel with reconciliation, confirm criteria, switch the file to read-only, archive with notes.",
+          "steps": [
+            {
+              "label": "Inventory the file",
+              "detail": "Who uses it, which report it feeds, who owns it"
+            },
+            {
+              "label": "Run in parallel",
+              "detail": "Full business cycles, reconcile control figures"
+            },
+            {
+              "label": "Confirm criteria",
+              "detail": "Department head and implementation lead sign off"
+            },
+            {
+              "label": "Switch to read-only",
+              "detail": "Announce the stop date, remove edit rights"
+            },
+            {
+              "label": "Archive",
+              "detail": "Note the data scope, keep for historical lookups"
+            }
+          ],
+          "highlight": 2
+        }
+      },
+      {
+        "type": "quote",
+        "text": "The date a spreadsheet stops belongs in the implementation plan from day one, not “once people get used to it”."
+      },
+      {
+        "type": "h2",
+        "text": "Which spreadsheets can stay?"
+      },
+      {
+        "type": "p",
+        "text": "Leaving Excel does not mean banning it. Excel remains a good tool for quick analysis, scenario modelling or exchanging data with partners outside the system. What must end is Excel acting as a “real” data source alongside the ERP. A simple rule: data may be exported to Excel for analysis, but hand-edited files are never fed back into official reports."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports a phased exit from Excel"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP supports a phased approach because its modules share the partner, material, cost code and WBS catalogues, so departments that move first create the foundation for those that follow. The estimate sheet is a spreadsheet-like grid with copy and paste to and from Excel; WBS and budgets import and export Excel; norms and price lists import from template files with an error preview; estimate and management reports export to Excel, PDF and CSV. The material catalogue cannot yet be imported from Excel and is built directly in the system with duplicate warnings."
+      },
+      {
+        "type": "p",
+        "text": "At the reporting stage, Report Studio builds reports and dashboards from system data in place of manual summary files, schedules report distribution, and can build reports from existing Excel templates without running macros or formulas in the file. Accounting periods can be locked so closed figures are not changed afterwards. The ConBase team can help plan a phased roadmap that fits the number of projects you have under way."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Which department should move to the ERP first?",
+        "a": "Usually master data and estimating, because they are upstream. Then procurement and stores, then contracts and payments, and finally accounting and management reporting."
+      },
+      {
+        "q": "How long should Excel and the ERP run in parallel?",
+        "a": "Bound it by business cycles – typically one or two monthly cycles for monthly processes – with reconciliation of control figures. An open-ended parallel run tends to keep Excel as the main source."
+      },
+      {
+        "q": "When can a spreadsheet be switched off completely?",
+        "a": "When the parallel run has covered enough cycles, control figures match or differences are explained, the related reports exist in the system, users are trained and a stop date has been announced."
+      },
+      {
+        "q": "Should old spreadsheets be deleted after the move?",
+        "a": "Not immediately. Make them read-only, note the data scope and archive them for historical lookups, especially data relevant to final accounts and later audits."
+      },
+      {
+        "q": "Can we still use Excel after the ERP goes live?",
+        "a": "Yes, for quick analysis or scenario modelling on exported data. What to avoid is keeping Excel as an official data source alongside the system."
+      }
+    ]
+  }
+}

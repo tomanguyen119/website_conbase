@@ -1,0 +1,448 @@
+{
+  "key": "client-portal-approvals",
+  "published": "2026-12-18",
+  "cover": "clientPortal",
+  "modules": [
+    "portals"
+  ],
+  "related": [
+    "client-portal-transparency",
+    "shop-drawing-approval",
+    "client-document-publishing",
+    "four-eyes-approval"
+  ],
+  "vi": {
+    "slug": "chu-dau-tu-phe-duyet-truc-tuyen-qua-cong",
+    "title": "Chủ đầu tư phê duyệt trực tuyến: vai trò, xác thực lại và lưu vết",
+    "description": "Chủ đầu tư phê duyệt trực tuyến qua cổng giúp rút ngắn thời gian chờ ký. Cách phân vai xem, góp ý, phê duyệt, xác thực lại khi quyết định và lưu vết đủ để làm căn cứ.",
+    "category": "Quản lý dự án",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "Chủ đầu tư phê duyệt trực tuyến là mong muốn của nhiều nhà thầu: thay vì chờ đại diện chủ đầu tư có mặt ở văn phòng để ký, hồ sơ được gửi lên cổng và quyết định được đưa ra ngay khi người có thẩm quyền xem xong. Nhưng phê duyệt trực tuyến chỉ có giá trị khi trả lời được ba câu hỏi: ai được quyền duyệt, làm sao chắc chắn chính người đó đã duyệt, và quyết định được lưu lại thế nào."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này hướng dẫn cách tổ chức phê duyệt qua cổng chủ đầu tư: phân vai trò xem – góp ý – phê duyệt, cấp và thu hồi tài khoản, xác thực lại khi quyết định, và những giới hạn cần nói rõ với chủ đầu tư ngay từ đầu."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao cần phân vai trò trên cổng chủ đầu tư?"
+      },
+      {
+        "type": "p",
+        "text": "Phía chủ đầu tư thường có nhiều người cùng theo dõi dự án: lãnh đạo, ban quản lý dự án, kỹ sư giám sát, bộ phận tài chính, đôi khi cả tư vấn được ủy quyền. Không phải ai cũng có thẩm quyền quyết định. Nếu mọi tài khoản có quyền như nhau, nhà thầu không biết quyết định nào có giá trị, còn chủ đầu tư có nguy cơ một nhân viên duyệt vượt thẩm quyền."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "client-roles",
+          "kind": "matrix",
+          "title": "Ba vai trò tài khoản chủ đầu tư trên cổng",
+          "caption": "Vai trò được cấp theo từng dự án và có thời hạn; quyền xem tài chính được bật riêng, không đi kèm vai trò.",
+          "alt": "Bảng ba vai trò tài khoản chủ đầu tư trên cổng: người xem chỉ xem nội dung công bố, người góp ý được bình luận và gửi tài liệu, người phê duyệt được phê duyệt, yêu cầu bổ sung hoặc từ chối.",
+          "corner": "Vai trò",
+          "columns": [
+            "Xem nội dung",
+            "Góp ý, gửi tài liệu",
+            "Phê duyệt"
+          ],
+          "rows": [
+            {
+              "label": "Người xem",
+              "cells": [
+                "Có",
+                "Không",
+                "Không"
+              ]
+            },
+            {
+              "label": "Người góp ý",
+              "cells": [
+                "Có",
+                "Có",
+                "Không"
+              ]
+            },
+            {
+              "label": "Người phê duyệt",
+              "cells": [
+                "Có",
+                "Có",
+                "Có"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Ngoài vai trò, mỗi quyền truy cập nên có thời hạn hiệu lực (từ ngày – đến ngày), gắn với đúng dự án, và quyền xem thông tin tài chính phía doanh thu (hợp đồng, thanh toán) được bật riêng cho người cần. Một kỹ sư giám sát không nhất thiết phải thấy giá trị thanh toán."
+      },
+      {
+        "type": "h2",
+        "text": "Cấp, thay đổi và thu hồi tài khoản chủ đầu tư"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Nhà thầu xác nhận với chủ đầu tư danh sách người và vai trò bằng văn bản, đặc biệt người có quyền phê duyệt.",
+          "Tạo tài khoản gắn với đúng chủ đầu tư của dự án; mật khẩu tạm chỉ hiển thị một lần và phải đổi ở lần đăng nhập đầu.",
+          "Một người theo dõi nhiều dự án của cùng chủ đầu tư dùng chung một tài khoản, được cấp quyền thêm cho từng dự án.",
+          "Khi người phía chủ đầu tư chuyển công tác: thu hồi quyền có ghi lý do, hoặc khóa tài khoản.",
+          "Rà soát danh sách tài khoản và vai trò ở mỗi mốc quan trọng của dự án."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "Danh sách người được phê duyệt phải do chủ đầu tư xác nhận, không phải do nhà thầu tự chọn."
+      },
+      {
+        "type": "h3",
+        "text": "Khi người phê duyệt vắng mặt"
+      },
+      {
+        "type": "p",
+        "text": "Hồ sơ chờ duyệt thường bị kẹt vì người có thẩm quyền đi công tác hoặc nghỉ phép. Cách xử lý đúng là chủ đầu tư chỉ định thêm một người phê duyệt có văn bản ủy quyền, và nhà thầu cấp vai trò phê duyệt cho người đó với thời hạn hiệu lực đúng bằng thời gian ủy quyền. Hết hạn, quyền tự động không còn hiệu lực. Cách này tránh được việc dùng chung tài khoản – điều làm mất hoàn toàn giá trị của việc lưu vết người quyết định."
+      },
+      {
+        "type": "h2",
+        "text": "Xác thực lại khi phê duyệt: vì sao cần thiết?"
+      },
+      {
+        "type": "p",
+        "text": "Một phiên đăng nhập có thể còn mở trên máy tính dùng chung, trên điện thoại cho người khác mượn, hoặc trên trình duyệt quên đăng xuất. Nếu chỉ cần bấm nút là quyết định được ghi nhận, khó khẳng định chính người có thẩm quyền đã quyết định. Vì vậy, với hành động phê duyệt, yêu cầu người dùng nhập lại mật khẩu ngay tại thời điểm quyết định là một lớp bảo vệ đơn giản nhưng hiệu quả."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "decision-flow",
+          "kind": "flow",
+          "title": "Chủ đầu tư ra quyết định phê duyệt trên cổng",
+          "caption": "Quyết định chỉ được ghi nhận sau khi người phê duyệt nhập lại mật khẩu; nhập sai nhiều lần thì tài khoản bị khóa.",
+          "alt": "Quy trình chủ đầu tư phê duyệt trên cổng: nhận thông báo yêu cầu, xem đúng phiên bản tài liệu, chọn quyết định và ghi ý kiến, nhập lại mật khẩu để xác thực, hệ thống lưu vết và thông báo nhà thầu.",
+          "highlight": 3,
+          "steps": [
+            {
+              "label": "Nhận yêu cầu",
+              "detail": "Thông báo trên cổng"
+            },
+            {
+              "label": "Xem đúng phiên bản",
+              "detail": "Tài liệu đang công bố, bản mới nhất"
+            },
+            {
+              "label": "Chọn quyết định",
+              "detail": "Duyệt, yêu cầu bổ sung, từ chối"
+            },
+            {
+              "label": "Nhập lại mật khẩu",
+              "detail": "Xác thực chính người có quyền"
+            },
+            {
+              "label": "Lưu vết, thông báo",
+              "detail": "Vòng, thời điểm, ý kiến, nhà thầu"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Khi xác thực thất bại"
+      },
+      {
+        "type": "p",
+        "text": "Mỗi lần nhập sai cần được ghi nhật ký. Sau một số lần sai liên tiếp, tài khoản nên bị khóa để chặn việc đoán mật khẩu; người quản trị phía nhà thầu đặt lại mật khẩu sau khi xác minh với chủ đầu tư. Cơ chế này cũng giúp phát hiện sớm trường hợp tài khoản bị người khác sử dụng."
+      },
+      {
+        "type": "h2",
+        "text": "Những gì cần lưu vết cho mỗi quyết định?"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Yêu cầu phê duyệt: loại hồ sơ, tài liệu và phiên bản được trình, người trình, thời điểm.",
+          "Mỗi vòng: quyết định, ý kiến, người quyết định, thời điểm, và việc người đó đã xác thực lại.",
+          "Lịch sử trình lại: vòng thứ mấy, đã sửa gì so với vòng trước.",
+          "Các trao đổi, làm rõ gắn với yêu cầu.",
+          "Nhật ký đăng nhập và các lần xác thực thất bại."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Nhà thầu tuyệt đối không có thao tác “duyệt thay” chủ đầu tư, kể cả khi chủ đầu tư đồng ý qua điện thoại. Nếu chủ đầu tư không thể duyệt trực tuyến, hãy dùng hình thức văn bản truyền thống và lưu bản scan vào hồ sơ dự án."
+      },
+      {
+        "type": "h2",
+        "text": "Giới hạn cần nói rõ với chủ đầu tư"
+      },
+      {
+        "type": "p",
+        "text": "Phê duyệt trên cổng là công cụ phối hợp, không mặc nhiên thay thế văn bản có chữ ký. Hình thức xác nhận có giá trị pháp lý cho từng loại hồ sơ – nghiệm thu, thanh toán, bàn giao – cần theo hợp đồng và quy định hiện hành. Thực tế, nhiều dự án dùng cổng để rút ngắn vòng góp ý và ra quyết định, sau đó hoàn thiện văn bản ký theo yêu cầu. Thỏa thuận này nên được ghi vào quy trình phối hợp của dự án ngay từ đầu."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ chủ đầu tư phê duyệt qua cổng như thế nào"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Tài khoản loại chủ đầu tư gắn với đối tác chủ đầu tư của dự án; vai trò Xem, Góp ý (xem, bình luận, gửi tài liệu), Phê duyệt; cờ xem tài chính; hiệu lực từ – đến; chỉ cấp tài khoản sẵn có cho người cùng chủ đầu tư.",
+          "Mật khẩu tạm hiển thị một lần, bắt buộc đổi lần đầu; thu hồi quyền có lý do, đặt lại mật khẩu, khóa tài khoản thu hồi mọi quyền.",
+          "Yêu cầu phê duyệt chỉ gửi được khi cổng đang bật và dự án có ít nhất một tài khoản phê duyệt; mỗi mốc chỉ một yêu cầu xác nhận đang mở.",
+          "Người phê duyệt chọn Phê duyệt, Yêu cầu bổ sung hoặc Từ chối (hai lựa chọn sau bắt buộc ý kiến) và nhập lại mật khẩu; nhập sai được ghi nhật ký, sai 5 lần thì khóa.",
+          "Lịch sử từng vòng có đánh dấu đã xác thực lại, nhật ký kiểm toán, thông báo cho quản lý dự án, giám đốc, chỉ huy trưởng; nhà thầu không có thao tác quyết định thay và trợ lý AI không có công cụ phê duyệt."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Ký số và xác thực OTP hiện chưa có và nằm trong lộ trình phát triển. Trợ lý trên cổng chỉ trả lời các câu hỏi thường gặp (tiến độ, hạng mục chậm, hồ sơ chờ duyệt, vấn đề chưa xử lý, mốc sắp tới, nghiệm thu) từ dữ liệu đã công bố, theo đúng quyền của tài khoản đang hỏi."
+      },
+      {
+        "type": "p",
+        "text": "Phê duyệt trực tuyến giúp cả hai bên tiết kiệm thời gian khi được thiết kế cẩn thận: đúng người, đúng vai trò, xác thực tại thời điểm quyết định và lưu vết đầy đủ. Làm đúng ngay từ đầu, cổng chủ đầu tư trở thành kênh ra quyết định đáng tin cậy, không chỉ là nơi xem báo cáo."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Chủ đầu tư có thể phê duyệt hồ sơ trực tuyến không?",
+        "a": "Có, qua cổng chủ đầu tư với tài khoản có vai trò phê duyệt. Hình thức xác nhận có giá trị pháp lý cho từng loại hồ sơ vẫn theo hợp đồng và quy định hiện hành."
+      },
+      {
+        "q": "Vì sao phải nhập lại mật khẩu khi phê duyệt?",
+        "a": "Để chắc chắn chính người có thẩm quyền đang quyết định, kể cả khi phiên đăng nhập còn mở trên máy dùng chung hoặc thiết bị của người khác."
+      },
+      {
+        "q": "Một người phía chủ đầu tư theo dõi nhiều dự án thì cần mấy tài khoản?",
+        "a": "Một tài khoản, được cấp quyền riêng cho từng dự án với vai trò và thời hạn phù hợp."
+      },
+      {
+        "q": "Nhà thầu có thể duyệt thay khi chủ đầu tư đồng ý qua điện thoại không?",
+        "a": "Không. Nhà thầu không có thao tác quyết định thay. Nếu chủ đầu tư không duyệt trực tuyến được, hãy dùng văn bản ký và lưu vào hồ sơ dự án."
+      },
+      {
+        "q": "ConBase có hỗ trợ ký số hoặc OTP khi phê duyệt không?",
+        "a": "Chưa. Hiện ConBase dùng xác thực lại bằng mật khẩu; ký số và OTP đang trong lộ trình phát triển."
+      }
+    ]
+  },
+  "en": {
+    "slug": "client-portal-online-approvals",
+    "title": "Client Online Approvals: Roles, Re-authentication and Audit Trail",
+    "description": "Online client approvals through a portal shorten the wait for signatures. How to assign view, review and approve roles, re-authenticate decisions and keep a record.",
+    "category": "Project management",
+    "author": "ConBase team",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Many contractors want clients to approve online: instead of waiting for the client’s representative to come to the office and sign, the submittal goes onto a portal and the decision is made as soon as the authorised person has reviewed it. Online approval is only worth something if it answers three questions: who may approve, how do we know that person really approved, and how is the decision recorded."
+      },
+      {
+        "type": "p",
+        "text": "This article explains how to organise approvals through a client portal: view, review and approve roles, issuing and revoking accounts, re-authentication at the moment of decision, and the limits to agree with the client from the start."
+      },
+      {
+        "type": "h2",
+        "text": "Why do client portal roles matter?"
+      },
+      {
+        "type": "p",
+        "text": "Several people on the client side usually follow a project: executives, the project management unit, supervising engineers, finance, sometimes an authorised consultant. Not all of them have decision authority. If every account has the same rights, the contractor cannot tell which decisions are valid, and the client risks a staff member approving beyond their authority."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "client-roles",
+          "kind": "matrix",
+          "title": "Three client account roles on the portal",
+          "caption": "Roles are granted per project and have validity dates; access to financial information is switched on separately, not implied by the role.",
+          "alt": "Table of three client portal roles: viewer sees published content only, reviewer can also comment and send documents, approver can also approve, request information or reject.",
+          "corner": "Role",
+          "columns": [
+            "View content",
+            "Comment, send files",
+            "Approve"
+          ],
+          "rows": [
+            {
+              "label": "Viewer",
+              "cells": [
+                "Yes",
+                "No",
+                "No"
+              ]
+            },
+            {
+              "label": "Reviewer",
+              "cells": [
+                "Yes",
+                "Yes",
+                "No"
+              ]
+            },
+            {
+              "label": "Approver",
+              "cells": [
+                "Yes",
+                "Yes",
+                "Yes"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Beyond the role, each access grant should have validity dates (from – to), apply to a specific project, and access to revenue-side financial information (contract, payments) should be switched on separately for those who need it. A supervising engineer does not necessarily need to see payment values."
+      },
+      {
+        "type": "h2",
+        "text": "Issuing, changing and revoking client accounts"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Confirm in writing with the client the list of people and roles, especially who may approve.",
+          "Create accounts linked to the project’s client; the temporary password is shown once and must be changed at first login.",
+          "A person following several projects of the same client uses one account, granted access to each project.",
+          "When someone on the client side changes role: revoke access with a reason, or lock the account.",
+          "Review the account and role list at each major project milestone."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "The list of approvers must be confirmed by the client, not chosen by the contractor."
+      },
+      {
+        "type": "h3",
+        "text": "When the approver is away"
+      },
+      {
+        "type": "p",
+        "text": "Pending submittals often get stuck because the authorised person is travelling or on leave. The right approach is for the client to nominate an additional approver with a written delegation, and for the contractor to grant that person the approver role with validity dates matching the delegation. When it expires, the access lapses. This avoids shared accounts – which destroy the value of recording who decided."
+      },
+      {
+        "type": "h2",
+        "text": "Why re-authenticate at the moment of approval?"
+      },
+      {
+        "type": "p",
+        "text": "A session can stay open on a shared computer, on a phone lent to someone else or in a browser nobody logged out of. If a single click records a decision, it is hard to say the authorised person actually decided. Asking the user to re-enter their password at the moment of approval is a simple but effective safeguard."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "decision-flow",
+          "kind": "flow",
+          "title": "A client approval decision on the portal",
+          "caption": "A decision is recorded only after the approver re-enters the password; repeated failures lock the account.",
+          "alt": "Client portal approval process: receive the request notification, review the right document version, choose a decision and add comments, re-enter the password, the system records the decision and notifies the contractor.",
+          "highlight": 3,
+          "steps": [
+            {
+              "label": "Receive request",
+              "detail": "Notification on the portal"
+            },
+            {
+              "label": "Review right version",
+              "detail": "Published document, latest version"
+            },
+            {
+              "label": "Choose decision",
+              "detail": "Approve, request info, reject"
+            },
+            {
+              "label": "Re-enter password",
+              "detail": "Confirms the authorised person"
+            },
+            {
+              "label": "Record and notify",
+              "detail": "Round, time, comments, contractor"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "When re-authentication fails"
+      },
+      {
+        "type": "p",
+        "text": "Every failed attempt should be logged. After a number of consecutive failures the account should be locked to stop password guessing; the contractor’s administrator resets the password after checking with the client. This also helps detect early when someone else is using an account."
+      },
+      {
+        "type": "h2",
+        "text": "What should be recorded for each decision?"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "The approval request: type, document and version submitted, who submitted and when.",
+          "Each round: decision, comments, decision maker, time, and whether they re-authenticated.",
+          "Resubmission history: which round, what changed since the previous one.",
+          "Discussions and clarifications attached to the request.",
+          "Login records and failed re-authentication attempts."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "The contractor must never have an action to “approve on behalf of” the client, even if the client agrees by phone. If the client cannot approve online, use a traditional signed letter and store the scan in the project file."
+      },
+      {
+        "type": "h2",
+        "text": "Limits to make clear to the client"
+      },
+      {
+        "type": "p",
+        "text": "Approval on a portal is a coordination tool and does not automatically replace a signed document. The legally valid form for each type of record – acceptance, payment, handover – follows the contract and current regulations. In practice many projects use the portal to shorten comment rounds and reach decisions, then complete the signed paperwork as required. This arrangement should be written into the project coordination procedure from the start."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports client approvals on the portal"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Client-type accounts are linked to the project’s client partner; roles View, Review (view, comment, send documents) and Approve; a finance visibility flag; validity dates; existing accounts can only be granted to people of the same client.",
+          "Temporary passwords are shown once and must be changed at first login; access can be revoked with a reason, passwords reset, and locking an account revokes all access.",
+          "Approval requests can be sent only when the portal is enabled and the project has at least one approver account; each milestone has at most one open confirmation request.",
+          "The approver chooses Approve, Request information or Reject (the last two require a comment) and re-enters the password; failures are logged and five failures lock the account.",
+          "Each round’s history is flagged as re-authenticated, audit-logged and notified to the project manager, director and construction manager; the contractor has no action to decide on the client’s behalf and the AI assistant has no approval tool."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Digital signatures and OTP verification are not available yet and are on the roadmap. The portal assistant only answers common questions (progress, delayed items, items awaiting my approval, open issues, upcoming milestones, acceptances) from published data, within the rights of the account asking."
+      },
+      {
+        "type": "p",
+        "text": "Online approval saves time for both sides when it is designed carefully: the right people, the right roles, re-authentication at the moment of decision and a complete record. Done right from the start, the client portal becomes a trusted decision channel rather than just a place to read reports."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Can a client approve submittals online?",
+        "a": "Yes, through the client portal with an approver account. The legally valid form of confirmation for each type of record still follows the contract and current regulations."
+      },
+      {
+        "q": "Why must the password be re-entered to approve?",
+        "a": "To make sure the authorised person is actually deciding, even if a session is still open on a shared computer or someone else’s device."
+      },
+      {
+        "q": "How many accounts does a client representative following several projects need?",
+        "a": "One account, granted access to each project with the appropriate role and validity dates."
+      },
+      {
+        "q": "Can the contractor approve on the client’s behalf after a phone call?",
+        "a": "No. The contractor has no action to decide on the client’s behalf. If the client cannot approve online, use a signed letter and store it in the project file."
+      },
+      {
+        "q": "Does ConBase support digital signatures or OTP for approvals?",
+        "a": "Not yet. ConBase currently uses password re-authentication; digital signatures and OTP are on the roadmap."
+      }
+    ]
+  }
+}

@@ -26,7 +26,7 @@ Tên, địa chỉ, điện thoại phải **giống hệt nhau** trên GBP, ch�
 |---|---|---|
 | LinkedIn Company Page, Facebook Page, YouTube, Zalo OA | Tạo trang, gắn link website | Nền tảng, làm ngay |
 | Đối tác, nhà cung cấp, hiệp hội ngành xây dựng mà công ty là thành viên thật | Xin đặt link/logo ở trang "đối tác/hội viên" | Link chất lượng, liên quan ngành |
-| Báo/tạp chí chuyên ngành xây dựng | Gửi bài chuyên môn (không quảng cáo) có tham chiếu bài trên conbase.vn | Dùng lại nội dung 103 bài viết |
+| Báo/tạp chí chuyên ngành xây dựng | Gửi bài chuyên môn (không quảng cáo) có tham chiếu bài trên conbase.vn | Dùng lại nội dung 153 bài viết |
 | Trường đại học xây dựng, sự kiện, hội thảo | Tài trợ, thuyết trình, cung cấp tài liệu checklist | Link .edu.vn / sự kiện |
 | Danh bạ phần mềm (Capterra, G2, các danh bạ phần mềm Việt Nam) | Đăng hồ sơ sản phẩm trung thực | Chỉ nêu chức năng đã có |
 | Tài liệu miễn phí (`/vi/tai-lieu`) | Giới thiệu checklist trên các nhóm cộng đồng QS/kế toán xây dựng | Mồi tự nhiên để người khác dẫn link |

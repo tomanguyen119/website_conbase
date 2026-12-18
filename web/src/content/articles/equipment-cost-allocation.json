@@ -1,0 +1,490 @@
+{
+  "key": "equipment-cost-allocation",
+  "published": "2026-12-18",
+  "cover": "equipment",
+  "modules": [
+    "construction",
+    "assets",
+    "cost"
+  ],
+  "related": [
+    "construction-equipment-management",
+    "equipment-depreciation",
+    "overhead-allocation",
+    "site-overhead-costs"
+  ],
+  "vi": {
+    "slug": "phan-bo-chi-phi-may-thi-cong",
+    "title": "Chi phí máy thi công: ca máy, nhiên liệu, khấu hao, thuê ngoài",
+    "description": "Chi phí máy thi công gồm ca máy, nhiên liệu, sửa chữa, khấu hao máy tự có và tiền thuê ngoài. Cách ghi nhận và phân bổ đúng công trình để giá thành phản ánh thực tế.",
+    "category": "Quản lý chi phí",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 7,
+    "body": [
+      {
+        "type": "p",
+        "text": "Máy thi công là khoản chi phí khó theo dõi nhất của nhiều nhà thầu. Một máy đào có thể làm ở ba công trình trong một tháng, đổ dầu ở cây xăng gần công trình này nhưng sửa chữa ở xưởng công ty, khấu hao được kế toán trích chung cho cả đội máy. Cuối tháng, chi phí máy thường được chia theo cảm tính hoặc dồn hết vào một mã “chi phí máy” của công ty, khiến giá thành công trình không phản ánh đúng thực tế."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này phân tích các thành phần của chi phí máy thi công, nguyên tắc phân bổ đúng công trình cho từng thành phần, và những dữ liệu cần ghi nhận hằng ngày để việc phân bổ có căn cứ."
+      },
+      {
+        "type": "h2",
+        "text": "Chi phí máy thi công gồm những thành phần nào?"
+      },
+      {
+        "type": "p",
+        "text": "Dù máy thuộc sở hữu hay đi thuê, chi phí đưa vào công trình thường gồm năm nhóm. Mỗi nhóm có căn cứ phân bổ khác nhau:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "equipment-cost-tree",
+          "kind": "tree",
+          "title": "Các thành phần chi phí máy thi công",
+          "caption": "Máy tự có và máy thuê có cơ cấu chi phí khác nhau, nhưng nhiên liệu và vận hành thì cả hai đều phải ghi theo công trình sử dụng.",
+          "alt": "Sơ đồ cây chi phí máy thi công gồm khấu hao máy tự có, tiền thuê máy ngoài, nhiên liệu, nhân công vận hành, sửa chữa bảo dưỡng và vận chuyển máy, mỗi nhóm có căn cứ phân bổ riêng.",
+          "root": "Chi phí máy thi công",
+          "children": [
+            {
+              "label": "Máy tự có",
+              "children": [
+                "Khấu hao",
+                "Sửa chữa lớn"
+              ]
+            },
+            {
+              "label": "Máy thuê ngoài",
+              "children": [
+                "Tiền thuê theo ca, tháng",
+                "Phí điều động"
+              ]
+            },
+            {
+              "label": "Vận hành",
+              "children": [
+                "Nhiên liệu",
+                "Thợ vận hành",
+                "Dầu mỡ, vật tư phụ"
+              ]
+            },
+            {
+              "label": "Di chuyển",
+              "children": [
+                "Vận chuyển máy",
+                "Lắp dựng, tháo dỡ"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Khấu hao máy tự có: phần giá trị máy hao mòn trong kỳ, phản ánh chi phí sở hữu máy.",
+          "Tiền thuê máy: theo ca, theo tháng hoặc theo khối lượng, kèm phí điều động nếu có.",
+          "Nhiên liệu và dầu mỡ: biến động theo giờ máy chạy và điều kiện làm việc.",
+          "Nhân công vận hành: thợ lái máy, phụ máy, có thể thuộc đội máy công ty hoặc đi kèm máy thuê.",
+          "Sửa chữa, bảo dưỡng: định kỳ hoặc đột xuất; sửa chữa lớn có thể được xử lý như chi phí trả trước tùy chính sách kế toán.",
+          "Vận chuyển, lắp dựng, tháo dỡ: với cẩu tháp, vận thăng, trạm trộn, khoản này đáng kể."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Ca máy là gì và vì sao phải ghi nhận hằng ngày?"
+      },
+      {
+        "type": "p",
+        "text": "Ca máy là đơn vị đo thời gian máy làm việc, thường là một ca 8 giờ. Trong dự toán, chi phí máy được tính bằng số ca máy nhân đơn giá ca máy. Khi thi công thực tế, số ca máy cũng là căn cứ quan trọng nhất để chia chi phí giữa các công trình và để so sánh với định mức."
+      },
+      {
+        "type": "p",
+        "text": "Nhật ký máy hằng ngày nên ghi: máy nào, ở công trình nào, làm hạng mục gì, số giờ chạy, số lít nhiên liệu cấp, người vận hành, tình trạng máy. Không có nhật ký máy, mọi phân bổ chi phí máy cuối tháng đều là ước đoán."
+      },
+      {
+        "type": "quote",
+        "text": "Chi phí máy chỉ phân bổ đúng được khi biết mỗi ngày máy ở đâu và làm gì."
+      },
+      {
+        "type": "h2",
+        "text": "Phân bổ chi phí máy tự có về công trình thế nào cho đúng?"
+      },
+      {
+        "type": "p",
+        "text": "Với máy thuộc sở hữu doanh nghiệp, hai câu hỏi cần trả lời là: khấu hao của kỳ chia cho công trình nào, và chi phí vận hành phát sinh ở đâu thì ghi vào đâu."
+      },
+      {
+        "type": "h3",
+        "text": "Khấu hao theo thời gian điều động"
+      },
+      {
+        "type": "p",
+        "text": "Cách phổ biến và dễ kiểm tra là phân bổ khấu hao của kỳ theo số ngày máy được điều động về từng công trình. Ví dụ giả định: máy đào khấu hao 30 triệu đồng một tháng, trong tháng được điều động 18 ngày ở công trình A, 9 ngày ở công trình B và 3 ngày nằm bãi. Công trình A nhận 18/30, công trình B nhận 9/30; phần 3 ngày nằm bãi không thuộc công trình nào và nên được theo dõi riêng như chi phí máy nhàn rỗi, vì đó là chỉ số hiệu quả sử dụng máy của công ty."
+      },
+      {
+        "type": "p",
+        "text": "Phương pháp trích khấu hao (đường thẳng, số dư giảm dần, theo sản lượng) và thời gian khấu hao cần tuân theo chính sách kế toán của doanh nghiệp và quy định hiện hành; nên thống nhất với kế toán trưởng trước khi áp dụng."
+      },
+      {
+        "type": "h3",
+        "text": "Chi phí vận hành theo công trình sử dụng"
+      },
+      {
+        "type": "p",
+        "text": "Nhiên liệu, sửa chữa nhỏ, vật tư phụ phát sinh khi máy đang làm việc ở công trình nào thì ghi vào công trình đó, theo ngày phát sinh. Nguyên tắc này đơn giản nhưng đòi hỏi chứng từ ghi rõ máy và ngày: một hóa đơn dầu chung cho cả đội xe trong tháng sẽ không phân bổ được chính xác."
+      },
+      {
+        "type": "h2",
+        "text": "Máy thuê ngoài: kiểm soát hợp đồng và nghiệm thu ca máy"
+      },
+      {
+        "type": "p",
+        "text": "Với máy thuê, chi phí chính là tiền thuê. Cách kiểm soát hiệu quả là coi hợp đồng thuê máy như một hợp đồng chi phí của dự án:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Ký hợp đồng thuê gắn với dự án, ghi rõ đơn giá theo ca hoặc tháng, điều kiện nhiên liệu, thợ vận hành, phí điều động.",
+          "Ghi nhận giá trị hợp đồng là cam kết của dự án ngay khi hợp đồng được duyệt.",
+          "Hằng ngày xác nhận nhật ký máy thuê: số giờ, số ca thực tế, thời gian chờ do bên thuê hay bên cho thuê.",
+          "Cuối kỳ nghiệm thu số ca máy với bên cho thuê dựa trên nhật ký đã xác nhận; chi phí thực tế được ghi theo nghiệm thu.",
+          "Đối chiếu hóa đơn của bên cho thuê với biên bản nghiệm thu trước khi thanh toán."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Máy thuê không trích khấu hao trên sổ của bên thuê, nên đừng để máy thuê xuất hiện trong bảng khấu hao. Ngược lại, thời gian máy thuê nằm chờ do công trường chưa có mặt bằng vẫn bị tính tiền; đó là chi phí cần được nhìn thấy để ban chỉ huy điều động hợp lý hơn."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "own-vs-rent",
+          "kind": "compare",
+          "title": "Máy tự có và máy thuê: ghi nhận chi phí khác nhau",
+          "caption": "Máy tự có cần khấu hao và theo dõi hiệu suất sử dụng; máy thuê cần kiểm soát hợp đồng và nghiệm thu ca máy.",
+          "alt": "So sánh cách ghi nhận chi phí máy thi công tự có và máy thuê ngoài: khấu hao phân bổ theo ngày điều động, chi phí vận hành theo công trình sử dụng; máy thuê ghi cam kết theo hợp đồng, chi phí thực tế theo nghiệm thu ca máy, không khấu hao.",
+          "left": {
+            "title": "Máy tự có",
+            "items": [
+              "Khấu hao chia theo ngày điều động",
+              "Vận hành ghi theo công trình sử dụng",
+              "Ngày nằm bãi theo dõi riêng",
+              "Sửa chữa lớn theo chính sách kế toán"
+            ]
+          },
+          "right": {
+            "title": "Máy thuê ngoài",
+            "items": [
+              "Hợp đồng thuê ghi cam kết dự án",
+              "Chi phí thực tế theo nghiệm thu ca máy",
+              "Không trích khấu hao",
+              "Thời gian chờ vẫn phải trả tiền"
+            ]
+          }
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Đối chiếu chi phí máy với dự toán"
+      },
+      {
+        "type": "p",
+        "text": "Khi chi phí máy đã được ghi đúng công trình, có thể so sánh với phần chi phí máy trong dự toán. Ba câu hỏi hữu ích:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Số ca máy thực tế so với số ca máy theo định mức của khối lượng đã thực hiện.",
+          "Chi phí trên mỗi ca máy thực tế so với đơn giá ca máy trong dự toán.",
+          "Suất tiêu hao nhiên liệu của từng máy so với chính lịch sử của máy đó; mức tăng đột biến có thể do máy hỏng, chạy không tải nhiều hoặc thất thoát."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Những sai lầm thường gặp"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Dồn toàn bộ chi phí máy vào một mã chung của công ty rồi chia theo doanh thu công trình.",
+          "Hóa đơn nhiên liệu gộp cả tháng, không ghi máy và công trình.",
+          "Không có nhật ký máy, chỉ có bảng chấm ca do bên cho thuê lập.",
+          "Trích khấu hao cho cả máy đi thuê, hoặc quên phân bổ khấu hao máy tự có về công trình.",
+          "Không theo dõi ngày máy nằm bãi, nên không biết đội máy đang được dùng hiệu quả đến đâu."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ quản lý chi phí máy thi công như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trong ConBase Construction ERP, mỗi thiết bị có hồ sơ (sở hữu hoặc thuê), được điều động về dự án và thu hồi; nhật ký máy ghi mỗi ngày một dòng khi máy đang được điều động, có thể kèm số lít nhiên liệu. Chi phí vận hành – nhiên liệu, thuê máy, sửa chữa, vận hành, vận chuyển – chỉ ghi được cho dự án mà thiết bị đang được điều động tới vào ngày chi, và được ghi ngay vào chi phí thực hiện của dự án; muốn sửa thì đảo bút toán, không sửa đè. Lịch bảo dưỡng được theo dõi; chi phí bảo dưỡng vào dự án dưới dạng chi phí vận hành."
+      },
+      {
+        "type": "p",
+        "text": "Khấu hao tài sản được trích theo kỳ với ba phương pháp (đường thẳng, số dư giảm dần, theo sản lượng) và phân bổ về dự án theo số ngày điều động; mỗi kỳ có một lần trích đã ghi sổ. Thiết bị thuê không bị trích khấu hao. Hợp đồng thuê thiết bị là một loại hợp đồng chi phí, được ghi cam kết khi duyệt và ghi chi phí thực hiện theo nghiệm thu. Một số giới hạn cần biết: đơn giá ca máy khai báo trên thiết bị không tự động sinh chi phí, và hệ thống chưa nhận dữ liệu từ GPS hay đồng hồ giờ máy – số giờ và nhiên liệu được nhập trên nhật ký."
+      },
+      {
+        "type": "p",
+        "text": "Chi phí máy thi công sẽ luôn phức tạp vì máy di chuyển và dùng chung. Nhưng khi nhật ký máy được ghi đều đặn và mọi chứng từ ghi rõ máy, ngày và công trình, việc phân bổ trở thành phép tính có căn cứ thay vì một cuộc thương lượng cuối tháng giữa các ban chỉ huy."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Nên phân bổ khấu hao máy về công trình theo tiêu thức nào?",
+        "a": "Phổ biến nhất là theo số ngày máy được điều động về từng công trình trong kỳ; với máy tính khấu hao theo sản lượng, có thể theo số ca hoặc khối lượng thực hiện. Tiêu thức cụ thể nên thống nhất với kế toán trưởng."
+      },
+      {
+        "q": "Thời gian máy nằm bãi tính vào đâu?",
+        "a": "Phần khấu hao của những ngày máy không được điều động không thuộc công trình nào; nên theo dõi riêng như chi phí máy nhàn rỗi để đánh giá hiệu quả sử dụng đội máy."
+      },
+      {
+        "q": "Có cần nhật ký máy nếu đã có bảng chấm ca của bên cho thuê?",
+        "a": "Có. Nhật ký do ban chỉ huy ghi hằng ngày là căn cứ để đối chiếu với bảng chấm ca của bên cho thuê trước khi nghiệm thu và thanh toán."
+      },
+      {
+        "q": "Hóa đơn nhiên liệu chung cho nhiều máy thì xử lý thế nào?",
+        "a": "Nên yêu cầu phiếu cấp nhiên liệu ghi rõ máy và ngày, rồi phân bổ hóa đơn theo các phiếu cấp. Hóa đơn gộp không có chi tiết thì không phân bổ chính xác được."
+      }
+    ]
+  },
+  "en": {
+    "slug": "construction-equipment-cost-allocation",
+    "title": "Construction plant costs: machine shifts, fuel, depreciation, hire",
+    "description": "Plant costs cover machine shifts, fuel, repairs, depreciation of owned equipment and hire. How to record and allocate them to the right project so project cost is true.",
+    "category": "Cost management",
+    "author": "ConBase team",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Construction plant is one of the hardest costs for contractors to track. An excavator may work on three sites in a month, refuel at a station near one site, be repaired at the company yard, and have its depreciation booked by accounting for the whole fleet. At month end plant costs are often split by feel or lumped into a company-wide “plant cost” code, so project costs do not reflect reality."
+      },
+      {
+        "type": "p",
+        "text": "This article looks at the components of plant cost, the right allocation principle for each, and the data that must be recorded daily so allocation has a basis."
+      },
+      {
+        "type": "h2",
+        "text": "What are the components of plant cost?"
+      },
+      {
+        "type": "p",
+        "text": "Whether equipment is owned or hired, the cost charged to a project usually falls into five groups, each with its own allocation basis:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "equipment-cost-tree",
+          "kind": "tree",
+          "title": "Components of construction plant cost",
+          "caption": "Owned and hired equipment have different cost structures, but fuel and operation must be charged to the project where the machine works in both cases.",
+          "alt": "Tree diagram of construction plant costs: depreciation of owned equipment, hire charges, fuel, operators, repairs and maintenance, transport of equipment, each with its own allocation basis.",
+          "root": "Construction plant cost",
+          "children": [
+            {
+              "label": "Owned equipment",
+              "children": [
+                "Depreciation",
+                "Major repairs"
+              ]
+            },
+            {
+              "label": "Hired equipment",
+              "children": [
+                "Hire by shift or month",
+                "Mobilisation fee"
+              ]
+            },
+            {
+              "label": "Operation",
+              "children": [
+                "Fuel",
+                "Operators",
+                "Lubricants, consumables"
+              ]
+            },
+            {
+              "label": "Movement",
+              "children": [
+                "Transport of plant",
+                "Erection, dismantling"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Depreciation of owned equipment: the value consumed in the period, reflecting the cost of ownership.",
+          "Hire charges: by shift, by month or by output, plus mobilisation fees.",
+          "Fuel and lubricants: vary with running hours and working conditions.",
+          "Operators: drivers and assistants, from the company fleet team or supplied with hired plant.",
+          "Repairs and maintenance: routine or unplanned; major repairs may be treated as prepaid cost depending on accounting policy.",
+          "Transport, erection and dismantling: significant for tower cranes, hoists and batching plants."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "What is a machine shift and why record it daily?"
+      },
+      {
+        "type": "p",
+        "text": "A machine shift is the unit of machine working time, usually an 8-hour shift. In the estimate, plant cost is machine shifts times the shift rate. On site, the number of machine shifts is also the most important basis for splitting cost between projects and comparing against norms."
+      },
+      {
+        "type": "p",
+        "text": "The daily plant log should record which machine, on which project, on which work item, running hours, litres of fuel issued, operator and condition. Without a plant log, every month-end allocation is a guess."
+      },
+      {
+        "type": "quote",
+        "text": "Plant cost can only be allocated correctly when you know where each machine was and what it did every day."
+      },
+      {
+        "type": "h2",
+        "text": "How should owned equipment costs be allocated to projects?"
+      },
+      {
+        "type": "p",
+        "text": "For owned equipment there are two questions: which projects share the period’s depreciation, and where operating costs belong."
+      },
+      {
+        "type": "h3",
+        "text": "Depreciation by days assigned"
+      },
+      {
+        "type": "p",
+        "text": "The common and easily checked method is to allocate the period’s depreciation by the number of days the machine was assigned to each project. Hypothetical example: an excavator depreciates by VND 30 million a month; in the month it spent 18 days on project A, 9 days on project B and 3 days idle in the yard. Project A receives 18/30, project B 9/30; the 3 idle days belong to no project and should be tracked separately as idle plant cost, a key indicator of fleet utilisation."
+      },
+      {
+        "type": "p",
+        "text": "The depreciation method (straight-line, declining balance, units of production) and useful life must follow the company’s accounting policy and current regulations; agree them with the chief accountant before applying them."
+      },
+      {
+        "type": "h3",
+        "text": "Operating costs by the project using the machine"
+      },
+      {
+        "type": "p",
+        "text": "Fuel, minor repairs and consumables incurred while the machine works on a project are charged to that project by date. The principle is simple but requires documents that state the machine and date: a single monthly fuel invoice for the whole fleet cannot be allocated accurately."
+      },
+      {
+        "type": "h2",
+        "text": "Hired equipment: control the contract and certify shifts"
+      },
+      {
+        "type": "p",
+        "text": "For hired plant the main cost is the hire charge. Treat the hire agreement as a project cost contract:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Sign the hire contract against the project, stating rates per shift or month, fuel terms, operator and mobilisation fees.",
+          "Record the contract value as a project commitment when it is approved.",
+          "Confirm the hired plant log daily: hours, actual shifts, waiting time caused by either party.",
+          "At period end, certify shifts with the hire company based on the confirmed log; actual cost is recorded on certification.",
+          "Match the hire company’s invoice to the certification before payment."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Hired plant is not depreciated in the hirer’s books, so it should never appear in the depreciation run. Conversely, time a hired machine waits because the site is not ready is still charged; that cost must be visible so the site team can plan movements better."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "own-vs-rent",
+          "kind": "compare",
+          "title": "Owned versus hired plant: cost recorded differently",
+          "caption": "Owned equipment needs depreciation and utilisation tracking; hired equipment needs contract control and shift certification.",
+          "alt": "Comparison of cost recording for owned and hired construction plant: depreciation allocated by days assigned and operating costs by project for owned plant; commitment by hire contract, actual cost by certified shifts and no depreciation for hired plant.",
+          "left": {
+            "title": "Owned equipment",
+            "items": [
+              "Depreciation split by days assigned",
+              "Operating cost by project using it",
+              "Idle days tracked separately",
+              "Major repairs per accounting policy"
+            ]
+          },
+          "right": {
+            "title": "Hired equipment",
+            "items": [
+              "Hire contract recorded as commitment",
+              "Actual cost by certified shifts",
+              "No depreciation",
+              "Waiting time is still paid"
+            ]
+          }
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Compare plant cost with the estimate"
+      },
+      {
+        "type": "p",
+        "text": "Once plant cost is charged to the right project, it can be compared with the plant allowance in the estimate. Three useful questions:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Actual machine shifts against the norm shifts for the quantities completed.",
+          "Actual cost per machine shift against the estimate shift rate.",
+          "Fuel consumption rate of each machine against its own history; sudden jumps may mean a fault, excessive idling or losses."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Common mistakes"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Lumping all plant cost into one company code and spreading it by project revenue.",
+          "Monthly fuel invoices with no machine or project detail.",
+          "No plant log, only shift sheets prepared by the hire company.",
+          "Depreciating hired plant, or forgetting to allocate owned plant depreciation to projects.",
+          "Not tracking idle days, so nobody knows how well the fleet is used."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports plant cost management"
+      },
+      {
+        "type": "p",
+        "text": "In ConBase Construction ERP each piece of equipment has a record (owned or hired) and is assigned to and returned from projects; the plant log takes one line per day while the machine is assigned and can include litres of fuel. Operating costs – fuel, hire, repairs, operation, transport – can only be charged to the project the equipment is assigned to on the cost date and are posted immediately to the project’s incurred cost; corrections are made by reversal, never by overwriting. Maintenance schedules are tracked, and maintenance cost reaches the project as operating cost."
+      },
+      {
+        "type": "p",
+        "text": "Asset depreciation is run by period with three methods (straight-line, declining balance, units of production) and allocated to projects by days assigned, with one posted run per period. Hired equipment is not depreciated. Equipment hire contracts are a type of cost contract, recorded as commitments on approval and as incurred cost on certification. Some limits to note: the daily rate declared on equipment does not generate cost automatically, and the system does not yet take GPS or hour-meter feeds – hours and fuel are entered in the log."
+      },
+      {
+        "type": "p",
+        "text": "Plant cost will always be complex because machines move and are shared. But when the plant log is kept daily and every document states the machine, date and project, allocation becomes a calculation with evidence rather than a month-end negotiation between site teams."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What basis should be used to allocate plant depreciation to projects?",
+        "a": "Most commonly the number of days the machine was assigned to each project in the period; for units-of-production depreciation, shifts or output can be used. Agree the basis with the chief accountant."
+      },
+      {
+        "q": "Where does idle time in the yard go?",
+        "a": "Depreciation for days when the machine is not assigned belongs to no project; track it separately as idle plant cost to assess fleet utilisation."
+      },
+      {
+        "q": "Is a plant log needed if the hire company provides shift sheets?",
+        "a": "Yes. The site team’s daily log is the basis for checking the hire company’s shift sheets before certification and payment."
+      },
+      {
+        "q": "How should a fuel invoice covering several machines be handled?",
+        "a": "Require fuel issue slips that state the machine and date, and allocate the invoice according to those slips. A lump-sum invoice without detail cannot be allocated accurately."
+      }
+    ]
+  }
+}

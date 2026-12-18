@@ -1,0 +1,514 @@
+{
+  "key": "sealed-subcontract-bids",
+  "published": "2026-12-18",
+  "cover": "subcontractSealedRfq",
+  "modules": [
+    "subcontracts"
+  ],
+  "related": [
+    "subcontractor-bid-evaluation",
+    "rfq-sealed-quotation",
+    "four-eyes-approval",
+    "subcontract-work-packages"
+  ],
+  "vi": {
+    "slug": "niem-phong-bao-gia-thau-phu",
+    "title": "Niêm phong báo giá thầu phụ: tách quyền mở, chống lộ giá",
+    "description": "Niêm phong báo giá thầu phụ giúp chống lộ giá và chọn thầu minh bạch. Cách đặt hạn nộp, tách quyền mở niêm phong, xử lý nộp lại, nộp muộn và lưu dấu vết.",
+    "category": "Quản lý mua hàng",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 7,
+    "body": [
+      {
+        "type": "p",
+        "text": "Niêm phong báo giá thầu phụ là cách đơn giản nhất để trả lời một câu hỏi khó: làm sao chứng minh không ai biết giá của các thầu phụ khác trước khi hết hạn nộp? Khi báo giá đến qua email, tin nhắn hoặc được chuyển tay, bất kỳ ai trong chuỗi đó cũng có thể nhìn thấy giá và vô tình hoặc cố ý tiết lộ cho một thầu phụ quen. Hệ quả không chỉ là giá thầu kém cạnh tranh, mà còn là nghi ngờ trong nội bộ và mất uy tín với các thầu phụ tốt. Bài viết này trình bày cách tổ chức một phiên báo giá thầu phụ niêm phong: hạn nộp, quyền mở, nộp lại, nộp muộn và dấu vết kiểm tra."
+      },
+      {
+        "type": "h2",
+        "text": "Lộ giá thầu phụ xảy ra như thế nào?"
+      },
+      {
+        "type": "p",
+        "text": "Lộ giá hiếm khi là một hành vi lớn. Nó thường đến từ những thói quen nhỏ:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Báo giá gửi vào hộp thư cá nhân của cán bộ mua hàng hoặc chỉ huy trưởng, nhiều người được chuyển tiếp.",
+          "Bảng tổng hợp giá được lập dần khi từng báo giá về, trước khi hết hạn nộp.",
+          "Một thầu phụ “quen” được gọi điện hỏi lại giá sau khi các bên khác đã nộp.",
+          "Thầu phụ được phép gửi bản sửa giá bất cứ lúc nào, kể cả sau hạn.",
+          "Không ai ghi lại ai đã xem báo giá, vào lúc nào."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Bất kỳ điểm nào trong số này cũng đủ để một thầu phụ chào giá “vừa đủ thấp hơn” đối thủ. Khi đó, cạnh tranh không còn thật và doanh nghiệp không biết mình có đang trả giá hợp lý hay không."
+      },
+      {
+        "type": "h2",
+        "text": "Nguyên tắc của một phiên báo giá niêm phong"
+      },
+      {
+        "type": "p",
+        "text": "Một phiên báo giá thầu phụ niêm phong đúng nghĩa cần bảo đảm bốn nguyên tắc:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Không ai, kể cả người tạo phiên và cấp quản lý, nhìn thấy giá trước khi phiên đóng.",
+          "Thầu phụ chỉ nộp trong thời hạn; báo giá sau hạn không được nhận.",
+          "Việc mở niêm phong là một quyền riêng, tách khỏi quyền quản lý phiên báo giá.",
+          "Mọi hành động – mời, nộp, nộp lại, đóng, mở – đều có dấu vết thời gian và người thực hiện."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "sealed-lifecycle",
+          "kind": "flow",
+          "title": "Vòng đời một phiên báo giá thầu phụ niêm phong",
+          "caption": "Giá chỉ hiện ra ở bước mở niêm phong, do người có quyền riêng thực hiện sau khi phiên đã đóng; so sánh và chấm điểm chỉ diễn ra sau đó.",
+          "alt": "Sơ đồ quy trình niêm phong báo giá thầu phụ: mời thầu phụ đủ điều kiện, nhận báo giá niêm phong đến hạn, đóng phiên, người có quyền riêng mở niêm phong, so sánh và chấm điểm, đề xuất chọn thầu.",
+          "highlight": 3,
+          "steps": [
+            {
+              "label": "Mời thầu phụ",
+              "detail": "Chỉ đối tác đã duyệt hồ sơ"
+            },
+            {
+              "label": "Nhận báo giá",
+              "detail": "Giá ẩn với mọi người đến khi mở"
+            },
+            {
+              "label": "Đóng phiên",
+              "detail": "Hết hạn hoặc mọi bên đã phản hồi"
+            },
+            {
+              "label": "Mở niêm phong",
+              "detail": "Quyền riêng, ghi nhật ký"
+            },
+            {
+              "label": "So sánh, chấm điểm",
+              "detail": "Trên bản báo giá mới nhất"
+            },
+            {
+              "label": "Đề xuất chọn thầu",
+              "detail": "Qua quy trình phê duyệt"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Ai nên có quyền mở niêm phong?"
+      },
+      {
+        "type": "p",
+        "text": "Đây là câu hỏi then chốt. Nếu người tổ chức phiên báo giá cũng là người mở niêm phong bất cứ lúc nào, niêm phong chỉ còn là hình thức. Cách làm tốt là tách hai vai trò:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Người quản lý phiên (thường là cán bộ mua hàng hoặc kỹ sư hợp đồng): soạn yêu cầu báo giá, mời thầu phụ, trả lời câu hỏi, đóng phiên.",
+          "Người mở niêm phong (thường là trưởng phòng mua hàng, kế toán trưởng hoặc giám đốc dự án): chỉ mở sau khi phiên đã đóng, và hành động mở được ghi lại."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Có nên mở niêm phong có nhiều người chứng kiến?"
+      },
+      {
+        "type": "p",
+        "text": "Với gói thầu phụ giá trị lớn, nhiều doanh nghiệp tổ chức buổi mở niêm phong có đại diện phòng mua hàng, phòng kỹ thuật và ban chỉ huy. Trên hệ thống, nhật ký mở niêm phong ghi rõ thời điểm và người mở; biên bản mở thầu ký tay vẫn có thể được lập theo quy chế nội bộ nếu doanh nghiệp yêu cầu."
+      },
+      {
+        "type": "quote",
+        "text": "Niêm phong không nhằm làm khó người mua hàng; nó bảo vệ họ khỏi câu hỏi “anh có báo giá cho ai không?”."
+      },
+      {
+        "type": "h2",
+        "text": "Xử lý nộp lại, nộp muộn và đóng phiên sớm"
+      },
+      {
+        "type": "p",
+        "text": "Thực tế đấu thầu thầu phụ có nhiều tình huống cần quy tắc rõ ràng ngay từ đầu."
+      },
+      {
+        "type": "h3",
+        "text": "Thầu phụ muốn sửa báo giá"
+      },
+      {
+        "type": "p",
+        "text": "Trong thời hạn, thầu phụ được phép nộp lại. Mỗi lần nộp tạo một bản mới, bản trước được đánh dấu là đã thay thế nhưng vẫn được lưu. Khi so sánh và chấm điểm, chỉ dùng bản mới nhất. Cách này cho thầu phụ cơ hội sửa sai sót mà không mở cửa cho việc “dò giá”, vì không ai thấy giá của bên khác."
+      },
+      {
+        "type": "h3",
+        "text": "Báo giá đến sau hạn"
+      },
+      {
+        "type": "p",
+        "text": "Nguyên tắc đơn giản nhất là không nhận. Nếu doanh nghiệp muốn cho thêm thời gian, nên gia hạn cho tất cả thầu phụ trước khi hết hạn và thông báo cùng lúc, thay vì nhận riêng một báo giá muộn."
+      },
+      {
+        "type": "h3",
+        "text": "Đóng phiên trước hạn"
+      },
+      {
+        "type": "p",
+        "text": "Chỉ nên đóng phiên trước hạn khi tất cả thầu phụ được mời đã phản hồi, nộp giá hoặc từ chối. Nếu còn bên chưa phản hồi, phải chờ đến hạn để bảo đảm công bằng."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "open-vs-sealed",
+          "kind": "compare",
+          "title": "Báo giá thầu phụ gửi rời rạc và báo giá niêm phong",
+          "caption": "Khác biệt không nằm ở việc ai trung thực hơn, mà ở việc quy trình có chứng minh được rằng không ai thấy giá trước hạn hay không.",
+          "alt": "So sánh báo giá thầu phụ gửi qua email, tin nhắn với báo giá niêm phong trên hệ thống: giá ẩn đến khi mở, quyền mở tách riêng, nộp muộn bị từ chối, nhật ký đầy đủ mọi thao tác.",
+          "left": {
+            "title": "Gửi qua email, tin nhắn",
+            "items": [
+              "Giá lộ dần khi báo giá về",
+              "Người nhận tự mở bất cứ lúc nào",
+              "Nhận cả báo giá muộn",
+              "Khó chứng minh ai đã xem"
+            ]
+          },
+          "right": {
+            "title": "Niêm phong trên hệ thống",
+            "items": [
+              "Giá ẩn với mọi người đến khi mở",
+              "Quyền mở niêm phong tách riêng",
+              "Báo giá sau hạn bị từ chối",
+              "Nhật ký mời, nộp, đóng, mở"
+            ]
+          }
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Sau khi mở niêm phong: so sánh, chấm điểm, chọn thầu"
+      },
+      {
+        "type": "p",
+        "text": "Mở niêm phong chỉ là điểm bắt đầu của việc chọn thầu. Sau đó, ban chỉ huy và phòng mua hàng cần so sánh báo giá theo từng hạng mục, đưa các báo giá về cùng phạm vi, chấm điểm các tiêu chí phi giá, rồi lập đề xuất chọn thầu trình người có thẩm quyền duyệt. Nếu phát hiện phạm vi yêu cầu báo giá có sai sót nghiêm trọng, cách làm minh bạch là hủy phiên có ghi lý do và tổ chức vòng mới, thay vì đàm phán riêng với từng bên."
+      },
+      {
+        "type": "h2",
+        "text": "Những lưu ý khi áp dụng niêm phong cho thầu phụ"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Phạm vi gói thầu phải cố định trước khi mời; không sửa khối lượng giữa chừng.",
+          "Chỉ mời thầu phụ có hồ sơ năng lực và giấy tờ pháp lý đã được kiểm tra, còn hiệu lực.",
+          "Câu hỏi làm rõ của một thầu phụ nên được trả lời cho tất cả bên được mời.",
+          "Đặt hạn nộp đủ dài để thầu phụ khảo sát và tính giá, tránh hạn quá ngắn khiến ít bên tham gia.",
+          "Quy chế nội bộ nên ghi rõ ai có quyền mở niêm phong với từng mức giá trị gói thầu."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Niêm phong và quan hệ lâu dài với thầu phụ"
+      },
+      {
+        "type": "p",
+        "text": "Nhiều doanh nghiệp lo rằng niêm phong làm mất sự linh hoạt khi đàm phán với thầu phụ quen. Thực tế, đàm phán vẫn có thể diễn ra sau khi mở niêm phong, theo một vòng chào giá mới công bằng cho mọi bên. Điều niêm phong ngăn chặn chỉ là việc một bên được biết giá của bên khác trước hạn."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ niêm phong báo giá thầu phụ như thế nào?"
+      },
+      {
+        "type": "p",
+        "text": "ConBase tạo yêu cầu báo giá thầu phụ trực tiếp từ gói thầu phụ, chỉ mời các đối tác đã được duyệt hồ sơ. Thầu phụ xem yêu cầu và nộp báo giá trên cổng nhà cung cấp. Trong suốt thời gian niêm phong, giá trị báo giá bị ẩn với tất cả người dùng nội bộ."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Mỗi lần thầu phụ nộp lại tạo một bản báo giá mới, bản trước chuyển sang trạng thái đã thay thế; hệ thống từ chối báo giá nộp khi phiên đã hết hạn hoặc đã đóng.",
+          "Phiên chỉ đóng trước hạn khi mọi thầu phụ được mời đã phản hồi; quyền mở niêm phong là quyền riêng, tách khỏi quyền quản lý yêu cầu báo giá, và chỉ mở được sau khi phiên đã đóng.",
+          "Các thao tác đóng, mở niêm phong, hủy phiên đều được ghi nhật ký; hủy phiên cần lý do và thông báo cho các thầu phụ được mời trên cổng.",
+          "So sánh, chấm điểm và đề xuất chọn thầu chỉ thực hiện sau khi mở niêm phong; đề xuất chọn thầu đi qua quy trình phê duyệt, người trình không tự duyệt."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Niêm phong báo giá thầu phụ không làm thay đổi ai thắng thầu; nó làm thay đổi mức độ tin cậy của kết quả. Với thầu phụ tốt, đó là lý do để tiếp tục tham gia các gói thầu tiếp theo của doanh nghiệp."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Niêm phong báo giá thầu phụ có cần thiết với gói giá trị nhỏ không?",
+        "a": "Với gói rất nhỏ, doanh nghiệp có thể áp dụng quy trình đơn giản hơn theo quy chế nội bộ. Tuy nhiên, khi đã dùng hệ thống, chi phí niêm phong gần như bằng không, trong khi lợi ích về minh bạch vẫn có."
+      },
+      {
+        "q": "Ai nên giữ quyền mở niêm phong báo giá?",
+        "a": "Một người khác với người quản lý phiên báo giá, thường là trưởng phòng mua hàng, kế toán trưởng hoặc giám đốc dự án tùy giá trị gói. Quan trọng là quyền này được phân riêng và mọi lần mở đều được ghi lại."
+      },
+      {
+        "q": "Thầu phụ nộp lại báo giá nhiều lần thì xử lý thế nào?",
+        "a": "Trong thời hạn, mỗi lần nộp lại tạo một bản mới và bản trước được lưu ở trạng thái đã thay thế. Khi so sánh và chấm điểm chỉ dùng bản mới nhất của mỗi thầu phụ."
+      },
+      {
+        "q": "Có nên nhận báo giá thầu phụ gửi muộn vài giờ không?",
+        "a": "Không nên nhận riêng. Nếu cần thêm thời gian, hãy gia hạn cho tất cả thầu phụ trước khi hết hạn và thông báo cùng lúc để bảo đảm công bằng."
+      },
+      {
+        "q": "Sau khi mở niêm phong phát hiện yêu cầu báo giá sai phạm vi thì làm gì?",
+        "a": "Cách minh bạch là hủy phiên có ghi lý do, sửa phạm vi và tổ chức vòng báo giá mới cho các thầu phụ, thay vì đàm phán riêng với từng bên."
+      }
+    ]
+  },
+  "en": {
+    "slug": "sealed-subcontract-bids",
+    "title": "Sealed subcontract bids: separate opening rights, prevent price leaks",
+    "description": "Sealed subcontractor quotations prevent price leaks and keep awards fair. How to set deadlines, separate unsealing rights, handle resubmissions and keep a trail.",
+    "category": "Procurement",
+    "author": "ConBase team",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Sealing subcontractor quotations is the simplest answer to a hard question: how can you prove that nobody knew the other bidders' prices before the deadline? When quotes arrive by email or chat, or are passed hand to hand, anyone in that chain can see prices and, by accident or not, tip off a favoured subcontractor. The result is not only less competitive pricing but internal suspicion and lost credibility with good subcontractors. This article explains how to run a sealed subcontract quotation round: deadlines, opening rights, resubmissions, late bids and the audit trail."
+      },
+      {
+        "type": "h2",
+        "text": "How do subcontract prices leak?"
+      },
+      {
+        "type": "p",
+        "text": "Leaks are rarely dramatic. They come from small habits:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Quotes land in a buyer's or site manager's personal inbox and get forwarded.",
+          "A price summary is built up as each quote arrives, before the deadline.",
+          "A familiar subcontractor gets a call to revise after the others have submitted.",
+          "Subcontractors can send revised prices at any time, even after the deadline.",
+          "Nobody records who looked at the quotes, or when."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Any one of these lets a subcontractor price just below a rival. Competition is no longer real, and the company cannot tell whether it is paying a fair price."
+      },
+      {
+        "type": "h2",
+        "text": "Principles of a sealed quotation round"
+      },
+      {
+        "type": "p",
+        "text": "A genuinely sealed subcontract round rests on four principles:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Nobody – including the round's creator and managers – sees prices before the round closes.",
+          "Subcontractors submit only within the deadline; late quotes are not accepted.",
+          "Unsealing is a separate permission, distinct from managing the round.",
+          "Every action – invite, submit, resubmit, close, unseal – is recorded with time and user."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "sealed-lifecycle",
+          "kind": "flow",
+          "title": "Lifecycle of a sealed subcontract quotation round",
+          "caption": "Prices only appear at unsealing, done by a holder of a separate permission after the round closes; comparison and scoring follow.",
+          "alt": "Flow of sealed subcontract bids: invite qualified subcontractors, receive sealed quotes until the deadline, close the round, a separately authorised person unseals, compare and score, propose the award.",
+          "highlight": 3,
+          "steps": [
+            {
+              "label": "Invite subcontractors",
+              "detail": "Only partners with approved records"
+            },
+            {
+              "label": "Receive quotes",
+              "detail": "Prices hidden from all until opened"
+            },
+            {
+              "label": "Close round",
+              "detail": "Deadline passed or all have answered"
+            },
+            {
+              "label": "Unseal",
+              "detail": "Separate permission, logged"
+            },
+            {
+              "label": "Compare and score",
+              "detail": "On the latest revision"
+            },
+            {
+              "label": "Propose award",
+              "detail": "Through the approval workflow"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Who should be allowed to unseal?"
+      },
+      {
+        "type": "p",
+        "text": "This is the key question. If the person running the round can also open it at any time, the seal is a formality. Separate the two roles:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Round manager (usually a buyer or contracts engineer): prepares the RFQ, invites subcontractors, answers queries, closes the round.",
+          "Unsealer (often the procurement manager, chief accountant or project director): opens only after the round closes, and the action is recorded."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Should several people witness the opening?"
+      },
+      {
+        "type": "p",
+        "text": "For large packages many companies hold an opening session with procurement, technical and site representatives. In the system, the unsealing log shows who opened and when; a signed bid-opening record can still be prepared if internal rules require it."
+      },
+      {
+        "type": "quote",
+        "text": "Sealing is not meant to make the buyer's life harder; it protects the buyer from the question “did you share prices with anyone?”."
+      },
+      {
+        "type": "h2",
+        "text": "Resubmissions, late bids and early closing"
+      },
+      {
+        "type": "p",
+        "text": "Subcontract bidding throws up situations that need clear rules from the start."
+      },
+      {
+        "type": "h3",
+        "text": "A subcontractor wants to revise"
+      },
+      {
+        "type": "p",
+        "text": "Within the deadline, resubmission is allowed. Each submission creates a new revision; the previous one is marked superseded but kept. Comparison and scoring use only the latest. Subcontractors can fix mistakes without opening the door to price fishing, because nobody sees anyone else's price."
+      },
+      {
+        "type": "h3",
+        "text": "Quotes after the deadline"
+      },
+      {
+        "type": "p",
+        "text": "The simplest rule is not to accept them. If more time is needed, extend the deadline for everyone before it passes and notify all bidders at once, rather than accepting one late quote."
+      },
+      {
+        "type": "h3",
+        "text": "Closing before the deadline"
+      },
+      {
+        "type": "p",
+        "text": "Close early only when every invited subcontractor has responded, by quoting or declining. If anyone has not responded, wait for the deadline to keep it fair."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "open-vs-sealed",
+          "kind": "compare",
+          "title": "Ad-hoc subcontract quotes versus sealed quotes",
+          "caption": "The difference is not who is more honest, but whether the process can prove that nobody saw prices before the deadline.",
+          "alt": "Comparison of subcontractor quotes sent by email or chat with sealed quotes in a system: prices hidden until unsealing, separate unsealing permission, late quotes refused, full log of every action.",
+          "left": {
+            "title": "By email or chat",
+            "items": [
+              "Prices leak as quotes arrive",
+              "Recipients open them at any time",
+              "Late quotes are accepted",
+              "Hard to prove who looked"
+            ]
+          },
+          "right": {
+            "title": "Sealed in the system",
+            "items": [
+              "Prices hidden from all until opened",
+              "Separate unsealing permission",
+              "Late quotes are refused",
+              "Log of invite, submit, close, open"
+            ]
+          }
+        }
+      },
+      {
+        "type": "h2",
+        "text": "After unsealing: compare, score, award"
+      },
+      {
+        "type": "p",
+        "text": "Unsealing only starts the selection. The site team and procurement then compare quotes item by item, normalise scope, score the non-price criteria and prepare an award recommendation for approval. If the RFQ scope turns out to contain a serious error, the transparent route is to cancel the round with a reason and run a new one, rather than negotiating with bidders one by one."
+      },
+      {
+        "type": "h2",
+        "text": "Practical tips for sealed subcontract bids"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Freeze the package scope before inviting; do not change quantities midway.",
+          "Invite only subcontractors whose capability records and legal documents have been checked and are valid.",
+          "Answer one bidder's clarification question to all invited bidders.",
+          "Allow a realistic deadline for site visits and pricing; very short deadlines mean fewer bidders.",
+          "Internal rules should state who may unseal at each package value level."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Sealing and long-term subcontractor relationships"
+      },
+      {
+        "type": "p",
+        "text": "Some companies worry that sealing removes flexibility in negotiating with trusted subcontractors. In practice, negotiation can still take place after unsealing, through a new round that is fair to all bidders. What sealing prevents is only one bidder learning another's price before the deadline. Good subcontractors usually welcome that, because it means their best price is not used against them."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports sealed subcontract bids"
+      },
+      {
+        "type": "p",
+        "text": "ConBase creates the subcontract RFQ directly from the work package and invites only partners whose registration has been approved. Subcontractors view the request and submit quotes on the supplier portal. While sealed, quotation amounts are hidden from every internal user."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Each resubmission creates a new revision and the previous one becomes superseded; quotes submitted after the deadline or after closing are refused.",
+          "A round can be closed early only when all invited subcontractors have responded; unsealing is a separate permission from managing the RFQ, and is possible only once the round is closed.",
+          "Closing, unsealing and cancelling are logged; cancelling needs a reason and invited subcontractors are notified on the portal.",
+          "Comparison, scoring and the award proposal are only possible after unsealing; the award goes through the approval workflow and the proposer cannot approve it."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Sealing does not change who wins; it changes how much the result can be trusted. For good subcontractors, that is a reason to keep bidding for your next packages."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Is sealing worth it for small subcontract packages?",
+        "a": "For very small packages internal rules may allow a lighter process. But once quotes go through a system, sealing costs almost nothing, while the transparency benefit remains."
+      },
+      {
+        "q": "Who should hold the unsealing permission?",
+        "a": "Someone other than the round manager, typically the procurement manager, chief accountant or project director depending on package value. The permission should be assigned separately and every opening logged."
+      },
+      {
+        "q": "How are multiple resubmissions handled?",
+        "a": "Within the deadline each resubmission creates a new revision and earlier ones are kept as superseded. Comparison and scoring use only each subcontractor's latest revision."
+      },
+      {
+        "q": "Should a quote that is a few hours late be accepted?",
+        "a": "Not on its own. If more time is needed, extend the deadline for all subcontractors before it passes and notify them together."
+      },
+      {
+        "q": "What if the RFQ scope turns out to be wrong after unsealing?",
+        "a": "Cancel the round with a recorded reason, correct the scope and run a new round for the subcontractors, rather than negotiating privately with each bidder."
+      }
+    ]
+  }
+}

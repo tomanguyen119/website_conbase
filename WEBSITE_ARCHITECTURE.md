@@ -30,7 +30,7 @@ Hoàn toàn tách biệt với ứng dụng ConBase ERP: repo riêng, cơ sở d
 | Framework | React 18 + TypeScript (strict) + Tailwind CSS 3, Vite 6 |
 | Router | react-router-dom 7, URL không có dấu `/` cuối |
 | Tốc độ | CSS nhúng thẳng vào HTML (một file CSS). Nội dung chữ và mã được **tách theo trang** (xem "Tải theo trang" bên dưới). React chỉ hydrate sau khi trang đã vẽ xong và đã `load`, hoặc ngay khi người dùng tương tác. Không preload font: đo trên Chrome thấy preload làm lần vẽ đầu chậm thêm khoảng 200 ms |
-| Render | **Prerender toàn bộ** (SSR lúc build): `vite build --ssr src/entry-server.tsx` → `scripts/prerender.mjs` sinh `dist/<path>/index.html` cho 325 trang, sau đó React hydrate (`hydrateRoot`). Trình thu thập dữ liệu nhận HTML đầy đủ, không cần chạy JS |
+| Render | **Prerender toàn bộ** (SSR lúc build): `vite build --ssr src/entry-server.tsx` → `scripts/prerender.mjs` sinh `dist/<path>/index.html` cho 425 trang, sau đó React hydrate (`hydrateRoot`). Trình thu thập dữ liệu nhận HTML đầy đủ, không cần chạy JS |
 | Font | Inter 4.001 + Manrope 4.505 (variable, tự host, `font-display: swap`). Mỗi họ font là 1 file rút gọn, chứa đủ ký tự tiếng Anh và tiếng Việt (`src/assets/fonts`, tổng 86 KB; trước đây 6 file, 196 KB). `@fontsource-variable` chỉ còn dùng trong script dựng ảnh OG và PDF |
 | Icon | lucide-react (tree-shaken) |
 | Ảnh | WebP, ảnh chụp thật từ ConBase, 1600px + 800px (`srcset`), `width/height` cố định (CLS = 0), `loading="lazy"` trừ ảnh hero |

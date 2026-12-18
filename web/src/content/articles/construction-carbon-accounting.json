@@ -1,0 +1,508 @@
+{
+  "key": "construction-carbon-accounting",
+  "published": "2026-12-18",
+  "cover": "carbonProject",
+  "modules": [
+    "carbon"
+  ],
+  "related": [
+    "embodied-carbon-materials",
+    "emission-factor-governance",
+    "construction-equipment-management",
+    "data-quality"
+  ],
+  "vi": {
+    "slug": "do-phat-thai-carbon-cong-trinh",
+    "title": "Đo phát thải carbon công trình: dữ liệu hoạt động × hệ số",
+    "description": "Cách đo phát thải carbon công trình xây dựng: dữ liệu hoạt động nhân hệ số phát thải, phân loại Scope 1/2/3, mức tin cậy dữ liệu và những gì chưa được tính.",
+    "category": "Chuyển đổi số",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 7,
+    "body": [
+      {
+        "type": "p",
+        "text": "Đo phát thải carbon công trình đang dần trở thành yêu cầu thực tế với nhà thầu: chủ đầu tư hỏi số liệu phát thải trong hồ sơ mời thầu, tổ chức tài chính quan tâm đến rủi ro khí hậu, và doanh nghiệp muốn biết mình đang phát thải ở đâu để giảm. Tuy nhiên, nhiều doanh nghiệp xây dựng bắt đầu bằng một bảng tính với những con số khó giải thích: hệ số lấy từ đâu, dữ liệu nào là đo thật, dữ liệu nào là ước tính. Bài viết này trình bày nguyên tắc cơ bản để đo phát thải carbon của một công trình theo cách có thể kiểm tra lại: dữ liệu hoạt động nhân hệ số, phân loại Scope 1, 2, 3, ghi mức tin cậy và nói rõ những gì chưa được tính."
+      },
+      {
+        "type": "h2",
+        "text": "Công thức cơ bản: dữ liệu hoạt động × hệ số phát thải"
+      },
+      {
+        "type": "p",
+        "text": "Hầu hết phương pháp kiểm kê khí nhà kính ở cấp dự án đều dựa trên một công thức đơn giản:"
+      },
+      {
+        "type": "quote",
+        "text": "Phát thải (kg CO2e) = Dữ liệu hoạt động × Hệ số phát thải"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Dữ liệu hoạt động: lượng hoạt động thực tế, ví dụ số lít dầu diesel máy đào đã tiêu thụ, số kWh điện công trường, số tấn thép đã xuất cho công trình, số tấn.km vận chuyển.",
+          "Hệ số phát thải: lượng khí nhà kính quy đổi CO2 tương đương cho một đơn vị hoạt động, ví dụ kg CO2e trên mỗi lít diesel hoặc mỗi tấn thép. Hệ số phải có nguồn công bố, năm và phạm vi áp dụng rõ ràng."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Công thức đơn giản, nhưng chất lượng kết quả phụ thuộc hoàn toàn vào hai yếu tố: dữ liệu hoạt động có đầy đủ, chính xác không, và hệ số có phù hợp, có nguồn tin cậy không."
+      },
+      {
+        "type": "h2",
+        "text": "Phân loại Scope 1, 2, 3 cho công trình xây dựng thế nào?"
+      },
+      {
+        "type": "p",
+        "text": "Theo cách phân loại phổ biến của các bộ hướng dẫn kiểm kê khí nhà kính, phát thải được chia thành ba phạm vi. Áp dụng cho một công trình, có thể hiểu như sau:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "scope-tree",
+          "kind": "tree",
+          "title": "Nguồn phát thải của một công trình theo Scope",
+          "caption": "Phân loại phụ thuộc ai sở hữu, vận hành nguồn phát thải; ví dụ nhiên liệu của máy thuê do bên cho thuê vận hành được tính vào Scope 3.",
+          "alt": "Sơ đồ cây phân loại phát thải carbon công trình xây dựng: Scope 1 nhiên liệu máy móc sở hữu và máy phát điện, Scope 2 điện công trường và văn phòng dự án, Scope 3 vật liệu, vận chuyển thuê ngoài, thầu phụ, máy thuê, chất thải, nước.",
+          "root": "Phát thải công trình",
+          "children": [
+            {
+              "label": "Scope 1 – trực tiếp",
+              "children": [
+                "Nhiên liệu máy sở hữu",
+                "Máy phát điện"
+              ]
+            },
+            {
+              "label": "Scope 2 – điện mua",
+              "children": [
+                "Điện công trường",
+                "Điện văn phòng dự án"
+              ]
+            },
+            {
+              "label": "Scope 3 – chuỗi giá trị",
+              "children": [
+                "Sản xuất vật liệu",
+                "Vận chuyển thuê ngoài",
+                "Thầu phụ, máy thuê",
+                "Chất thải, nước cấp"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Với hầu hết công trình, Scope 3 – đặc biệt là carbon hàm chứa trong vật liệu như thép, xi măng, bê tông – chiếm phần lớn tổng phát thải. Đây cũng là phần khó đo nhất vì phụ thuộc vào hệ số của nhà sản xuất hoặc cơ sở dữ liệu bên ngoài."
+      },
+      {
+        "type": "h3",
+        "text": "Những ranh giới cần nói rõ"
+      },
+      {
+        "type": "p",
+        "text": "Trước khi tính, doanh nghiệp cần xác định phạm vi kiểm kê: tính cho giai đoạn thi công hay cả vòng đời; có tính đi lại của nhân viên, phát thải của trụ sở chính không; vật liệu tính từ khai thác đến cổng nhà máy hay đến công trường. Mọi báo cáo nên ghi rõ những gì đã tính và những gì chưa tính."
+      },
+      {
+        "type": "h2",
+        "text": "Lấy dữ liệu hoạt động từ đâu để không phải nhập lại?"
+      },
+      {
+        "type": "p",
+        "text": "Sai lầm phổ biến là tổ chức một “đợt thu thập dữ liệu carbon” riêng, yêu cầu công trường điền bảng tính. Cách bền vững hơn là lấy dữ liệu từ chính các chứng từ vận hành đã có:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Vật liệu: phiếu xuất kho cho công trình, trừ phần trả lại kho; vật liệu giao thẳng công trình theo hóa đơn.",
+          "Nhiên liệu máy: nhật ký máy thi công với số lít nhiên liệu và giờ máy.",
+          "Điện, nước: chỉ số công tơ hoặc hóa đơn hằng tháng.",
+          "Vận chuyển, chất thải, thầu phụ, máy thuê: chứng từ của nhà cung cấp dịch vụ, có thể nhập theo khối lượng hoặc theo chi tiêu nếu thiếu dữ liệu vật lý."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Khi dữ liệu carbon được sinh ra từ cùng chứng từ với dữ liệu chi phí và tồn kho, số liệu nhất quán và không bị tính hai lần."
+      },
+      {
+        "type": "h2",
+        "text": "Mức tin cậy của dữ liệu: đo đếm, theo hóa đơn, ước tính"
+      },
+      {
+        "type": "p",
+        "text": "Không phải con số nào cũng có độ tin cậy như nhau. Một báo cáo trung thực nên phân biệt rõ:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Đo đếm: số liệu từ công tơ, cân, đồng hồ đo nhiên liệu.",
+          "Theo hóa đơn hoặc phiếu giao: số liệu từ chứng từ mua bán, cần có số chứng từ để kiểm tra.",
+          "Ước tính: khi không có số liệu trực tiếp, ví dụ suy từ giờ máy và định mức tiêu hao; cần ghi giả định."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "carbon-flow",
+          "kind": "flow",
+          "title": "Từ chứng từ vận hành đến số liệu phát thải đã xác minh",
+          "caption": "Thiếu hệ số thì bản ghi được đánh dấu thiếu hệ số, không được tính bằng 0; xác minh do người khác người nhập thực hiện và cần chứng từ.",
+          "alt": "Sơ đồ quy trình đo phát thải carbon công trình: thu dữ liệu hoạt động từ phiếu kho, nhật ký máy, hóa đơn điện; ghi mức tin cậy; áp hệ số phát thải có nguồn; tính phát thải hoặc đánh dấu thiếu hệ số; người khác xác minh; tổng hợp theo Scope.",
+          "highlight": 3,
+          "steps": [
+            {
+              "label": "Dữ liệu hoạt động",
+              "detail": "Phiếu kho, nhật ký máy, hóa đơn"
+            },
+            {
+              "label": "Ghi mức tin cậy",
+              "detail": "Đo đếm, theo hóa đơn, ước tính"
+            },
+            {
+              "label": "Áp hệ số có nguồn",
+              "detail": "Nguồn, năm, phạm vi, hiệu lực"
+            },
+            {
+              "label": "Tính hoặc báo thiếu",
+              "detail": "Thiếu hệ số không tính bằng 0"
+            },
+            {
+              "label": "Xác minh 4 mắt",
+              "detail": "Người khác người nhập, có chứng từ"
+            },
+            {
+              "label": "Tổng hợp theo Scope",
+              "detail": "Dự án, nguồn, tháng, kg CO2e/m²"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Vì sao thiếu hệ số không được tính bằng 0?"
+      },
+      {
+        "type": "p",
+        "text": "Nếu một vật liệu chưa có hệ số phát thải và hệ thống lặng lẽ tính bằng 0, tổng phát thải sẽ thấp hơn thực tế mà không ai biết. Cách đúng là đánh dấu bản ghi “thiếu hệ số” và hiển thị tỷ lệ dữ liệu đã tính được. Báo cáo có mức đầy đủ 70% kèm danh sách phần còn thiếu đáng tin hơn nhiều so với một con số “đầy đủ” nhưng che giấu khoảng trống."
+      },
+      {
+        "type": "h2",
+        "text": "Dùng số liệu phát thải để làm gì?"
+      },
+      {
+        "type": "p",
+        "text": "Đo phát thải không phải là mục tiêu cuối cùng. Một số cách sử dụng thực tế:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Tìm điểm nóng: vật liệu, thiết bị hay thầu phụ nào phát thải nhiều nhất.",
+          "Phát hiện bất thường vận hành: máy tiêu hao nhiên liệu cao bất thường, có nhiên liệu nhưng không ghi giờ máy, điện tăng đột biến – thường cũng là dấu hiệu lãng phí chi phí.",
+          "So sánh phương án vật liệu trước khi mua.",
+          "Đặt mục tiêu giảm phát thải và theo dõi theo cường độ, ví dụ kg CO2e trên mỗi m² sàn."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Bắt đầu từ đâu khi doanh nghiệp chưa có dữ liệu carbon?"
+      },
+      {
+        "type": "p",
+        "text": "Một lộ trình thực tế là chọn một dự án thí điểm, bắt đầu với ba nguồn có dữ liệu sẵn nhất: vật liệu chính từ phiếu xuất kho, nhiên liệu máy từ nhật ký máy, điện từ hóa đơn hằng tháng. Khai báo hệ số có nguồn cho các nguồn này, chấp nhận phần còn lại ở trạng thái thiếu dữ liệu, rồi mở rộng dần sang vận chuyển, chất thải và thầu phụ ở các dự án sau."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ đo phát thải carbon công trình như thế nào?"
+      },
+      {
+        "type": "p",
+        "text": "Phân hệ Phát triển bền vững & Carbon của ConBase tính phát thải theo công thức dữ liệu hoạt động nhân hệ số do doanh nghiệp khai báo. ConBase không cung cấp sẵn hệ số phát thải; mỗi hệ số được nhập kèm nguồn, năm, phiên bản, phạm vi và thời gian hiệu lực."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Vật liệu được lấy tự động từ phiếu xuất kho cho công trình, phiếu nhập trả lại kho và dòng đơn hàng giao thẳng công trình đã có hóa đơn; nhiên liệu lấy từ nhật ký máy theo loại nhiên liệu của thiết bị. Điện, nước, vận chuyển, chất thải, thầu phụ và thiết bị thuê được nhập tay.",
+          "Bản ghi được phân loại Scope 1, 2, 3 theo loại nguồn; mỗi bản ghi có mức tin cậy đo đếm, theo hóa đơn (bắt buộc số chứng từ) hoặc ước tính.",
+          "Thiếu hệ số thì bản ghi ở trạng thái thiếu hệ số, không tính bằng 0; quy đổi đơn vị chỉ dùng quan hệ chính xác hoặc quy đổi đã cấu hình cho vật tư.",
+          "Bản ghi và hệ số được xác minh bởi người khác người nhập, cần chứng từ; tổng quan theo Scope, nguồn, dự án, vật liệu, thiết bị, thầu phụ, tháng, kg CO2e/m² và mức đầy đủ dữ liệu; cảnh báo bất thường nhiên liệu và điện."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Mọi số liệu là số liệu quản trị nội bộ, chưa được kiểm toán hay xác minh độc lập, không phải chứng nhận xanh hay tuyên bố đạt tiêu chuẩn ESG. Xuất báo cáo theo định dạng của các bộ chuẩn quốc tế, thư viện hệ số, nhập EPD và đọc công tơ tự động đang trong lộ trình phát triển."
+      },
+      {
+        "type": "p",
+        "text": "Đo phát thải carbon công trình không cần bắt đầu hoàn hảo. Bắt đầu bằng dữ liệu đã có, hệ số có nguồn, và sự trung thực về phần còn thiếu – rồi cải thiện dần qua từng dự án."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Công thức tính phát thải carbon công trình là gì?",
+        "a": "Phát thải bằng dữ liệu hoạt động nhân hệ số phát thải, ví dụ số lít diesel nhân hệ số kg CO2e trên mỗi lít. Kết quả thường được tổng hợp theo kg hoặc tấn CO2 tương đương."
+      },
+      {
+        "q": "Scope 1, 2, 3 trong xây dựng khác nhau thế nào?",
+        "a": "Scope 1 là phát thải trực tiếp từ nguồn doanh nghiệp sở hữu như nhiên liệu máy; Scope 2 là điện mua về; Scope 3 là chuỗi giá trị như sản xuất vật liệu, vận chuyển thuê ngoài, thầu phụ, máy thuê và chất thải."
+      },
+      {
+        "q": "Phần nào chiếm nhiều phát thải nhất trong một công trình?",
+        "a": "Với nhiều công trình, carbon hàm chứa trong vật liệu như thép, xi măng, bê tông thuộc Scope 3 thường chiếm phần lớn. Tỷ lệ cụ thể phụ thuộc thiết kế và dữ liệu thực tế của từng dự án."
+      },
+      {
+        "q": "Lấy hệ số phát thải ở đâu?",
+        "a": "Từ các nguồn công bố như cơ sở dữ liệu quốc gia, quốc tế hoặc tuyên bố môi trường sản phẩm của nhà sản xuất. Mỗi hệ số cần ghi nguồn, năm và phạm vi áp dụng."
+      },
+      {
+        "q": "Số liệu phát thải từ phần mềm có phải là chứng nhận không?",
+        "a": "Không. Đây là số liệu quản trị nội bộ. Muốn công bố hoặc dùng cho chứng nhận, doanh nghiệp cần đơn vị thẩm định độc lập theo bộ tiêu chuẩn tương ứng."
+      }
+    ]
+  },
+  "en": {
+    "slug": "construction-project-carbon-accounting",
+    "title": "Measuring construction project carbon: activity data × factor",
+    "description": "How to measure a construction project's carbon emissions: activity data times emission factors, Scope 1/2/3 classification, data confidence levels and known gaps.",
+    "category": "Digital transformation",
+    "author": "ConBase team",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Measuring a construction project's carbon emissions is becoming a practical requirement for contractors: clients ask for emissions data in tender documents, lenders look at climate risk, and companies want to know where they emit so they can reduce. Yet many construction firms start with a spreadsheet full of hard-to-explain numbers: where did the factor come from, which data was measured, which estimated? This article sets out the basic principles for measuring a project's carbon in a way that can be checked: activity data times emission factors, Scope 1, 2 and 3 classification, confidence levels and an honest statement of what is not yet counted."
+      },
+      {
+        "type": "h2",
+        "text": "The basic formula: activity data × emission factor"
+      },
+      {
+        "type": "p",
+        "text": "Most project-level greenhouse gas inventories rest on one simple formula:"
+      },
+      {
+        "type": "quote",
+        "text": "Emissions (kg CO2e) = Activity data × Emission factor"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Activity data: the actual quantity of activity, such as litres of diesel used by an excavator, kWh of site electricity, tonnes of steel issued to the project, tonne-km of transport.",
+          "Emission factor: greenhouse gases in CO2 equivalent per unit of activity, such as kg CO2e per litre of diesel or per tonne of steel. Each factor needs a published source, year and clear scope."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "The formula is simple, but the result depends entirely on two things: whether the activity data is complete and accurate, and whether the factor is appropriate and reliably sourced."
+      },
+      {
+        "type": "h2",
+        "text": "How are Scope 1, 2 and 3 applied to a construction project?"
+      },
+      {
+        "type": "p",
+        "text": "Under the common classification used by greenhouse gas accounting guidance, emissions fall into three scopes. Applied to a project:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "scope-tree",
+          "kind": "tree",
+          "title": "A project's emission sources by Scope",
+          "caption": "Classification depends on who owns and operates the source; for example, fuel for rented plant operated by the lessor is counted in Scope 3.",
+          "alt": "Tree of construction project carbon emissions by scope: Scope 1 fuel for owned plant and generators, Scope 2 site and project office electricity, Scope 3 materials, outsourced transport, subcontractors, rented plant, waste and water.",
+          "root": "Project emissions",
+          "children": [
+            {
+              "label": "Scope 1 – direct",
+              "children": [
+                "Fuel for owned plant",
+                "Generators"
+              ]
+            },
+            {
+              "label": "Scope 2 – purchased power",
+              "children": [
+                "Site electricity",
+                "Project office electricity"
+              ]
+            },
+            {
+              "label": "Scope 3 – value chain",
+              "children": [
+                "Material production",
+                "Outsourced transport",
+                "Subcontractors, rented plant",
+                "Waste, water supply"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "On most projects Scope 3 – especially the embodied carbon of materials such as steel, cement and concrete – makes up the bulk of total emissions. It is also the hardest to measure, because it relies on manufacturer data or external databases."
+      },
+      {
+        "type": "h3",
+        "text": "Boundaries to state clearly"
+      },
+      {
+        "type": "p",
+        "text": "Before calculating, define the inventory boundary: construction stage only or whole life; whether staff travel and head office emissions are included; whether materials are counted cradle-to-gate or cradle-to-site. Every report should state what is and is not included."
+      },
+      {
+        "type": "h2",
+        "text": "Where should activity data come from, without re-entry?"
+      },
+      {
+        "type": "p",
+        "text": "A common mistake is to run a separate “carbon data collection” exercise asking sites to fill in spreadsheets. A more durable approach uses the operational documents that already exist:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Materials: stock issues to the project less returns to store; materials delivered straight to site against invoices.",
+          "Plant fuel: equipment logs with litres of fuel and machine hours.",
+          "Electricity and water: meter readings or monthly bills.",
+          "Transport, waste, subcontractors, rented plant: service providers' documents, entered by quantity or by spend when physical data is missing."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "When carbon data is generated from the same documents as cost and inventory data, the numbers are consistent and nothing is counted twice."
+      },
+      {
+        "type": "h2",
+        "text": "Data confidence: measured, invoiced, estimated"
+      },
+      {
+        "type": "p",
+        "text": "Not every number is equally reliable. An honest report distinguishes:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Measured: from meters, weighbridges, fuel gauges.",
+          "Invoiced: from purchase documents or delivery notes, with a document number that can be checked.",
+          "Estimated: when no direct data exists, for example derived from machine hours and consumption norms; assumptions must be stated."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "carbon-flow",
+          "kind": "flow",
+          "title": "From operational documents to verified emission figures",
+          "caption": "A record without a factor is flagged as missing a factor, never counted as zero; verification is done by someone other than the author and needs evidence.",
+          "alt": "Flow of construction carbon accounting: collect activity data from stock documents, equipment logs and electricity bills; record confidence; apply sourced emission factors; calculate or flag a missing factor; independent verification; summarise by scope.",
+          "highlight": 3,
+          "steps": [
+            {
+              "label": "Activity data",
+              "detail": "Stock documents, plant logs, bills"
+            },
+            {
+              "label": "Record confidence",
+              "detail": "Measured, invoiced, estimated"
+            },
+            {
+              "label": "Apply sourced factor",
+              "detail": "Source, year, scope, validity"
+            },
+            {
+              "label": "Calculate or flag",
+              "detail": "Missing factor is not zero"
+            },
+            {
+              "label": "Four-eyes check",
+              "detail": "Not the author, with evidence"
+            },
+            {
+              "label": "Summarise by Scope",
+              "detail": "Project, source, month, kg CO2e/m²"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Why is a missing factor never counted as zero?"
+      },
+      {
+        "type": "p",
+        "text": "If a material has no factor and the system silently counts it as zero, total emissions are understated and nobody notices. The right approach flags the record as missing a factor and shows what share of the data has been calculated. A report that is 70% complete with a list of gaps is far more credible than a “complete” figure that hides them."
+      },
+      {
+        "type": "h2",
+        "text": "What are emission figures used for?"
+      },
+      {
+        "type": "p",
+        "text": "Measurement is not the end goal. Practical uses include:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Finding hotspots: which materials, equipment or subcontractors emit most.",
+          "Spotting operational anomalies: unusually high fuel consumption, fuel with no machine hours, electricity spikes – often also signs of wasted cost.",
+          "Comparing material options before buying.",
+          "Setting reduction targets and tracking intensity, such as kg CO2e per m² of floor area."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Where to start when there is no carbon data yet?"
+      },
+      {
+        "type": "p",
+        "text": "A practical path is to pick one pilot project and start with the three sources that already have data: main materials from stock issues, plant fuel from equipment logs and electricity from monthly bills. Enter sourced factors for these, accept that the rest is flagged as missing, then extend to transport, waste and subcontractors on later projects."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports construction carbon accounting"
+      },
+      {
+        "type": "p",
+        "text": "ConBase's Sustainability & Carbon module calculates emissions as activity data times factors entered by the company. ConBase does not ship emission factors; each factor is entered with its source, year, version, scope and validity period."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Materials are taken automatically from stock issues to the project, returns to store and invoiced purchase-order lines delivered straight to site; fuel comes from equipment logs by the equipment's fuel type. Electricity, water, transport, waste, subcontractors and rented equipment are entered manually.",
+          "Records are classified into Scope 1, 2 or 3 by source type; each has a confidence level of measured, invoiced (document number required) or estimated.",
+          "A record without a factor is marked as missing a factor and not counted as zero; unit conversion uses only exact relations or conversions configured for the material.",
+          "Records and factors are verified by someone other than the author, with evidence; overviews show emissions by scope, source, project, material, equipment, subcontractor, month, kg CO2e/m² and data completeness, with fuel and electricity anomaly alerts."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "All figures are internal management data, not audited or independently verified, and not a green certification or claim of meeting any ESG standard. Report export in international framework formats, a factor library, EPD import and automatic meter reading are on the development roadmap."
+      },
+      {
+        "type": "p",
+        "text": "Construction carbon accounting does not need a perfect start. Begin with the data you already have, sourced factors and honesty about the gaps – then improve project by project."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is the formula for construction carbon emissions?",
+        "a": "Emissions equal activity data times the emission factor, for example litres of diesel times kg CO2e per litre. Results are usually summarised in kg or tonnes of CO2 equivalent."
+      },
+      {
+        "q": "How do Scope 1, 2 and 3 differ in construction?",
+        "a": "Scope 1 is direct emissions from sources the company owns, such as plant fuel; Scope 2 is purchased electricity; Scope 3 is the value chain, such as material production, outsourced transport, subcontractors, rented plant and waste."
+      },
+      {
+        "q": "What usually accounts for most of a project's emissions?",
+        "a": "On many projects the embodied carbon of materials such as steel, cement and concrete, in Scope 3, is the largest share. The exact split depends on each project's design and actual data."
+      },
+      {
+        "q": "Where do emission factors come from?",
+        "a": "From published sources such as national or international databases or manufacturers' environmental product declarations. Each factor should record its source, year and scope."
+      },
+      {
+        "q": "Are emission figures from software a certification?",
+        "a": "No. They are internal management data. To publish them or use them for certification, a company needs independent verification under the relevant standard."
+      }
+    ]
+  }
+}

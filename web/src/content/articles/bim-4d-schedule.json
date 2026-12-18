@@ -1,0 +1,491 @@
+{
+  "key": "bim-4d-schedule",
+  "published": "2026-12-18",
+  "cover": "bim4d",
+  "modules": [
+    "bim",
+    "project"
+  ],
+  "related": [
+    "bim-for-contractors",
+    "progress-by-verified-quantity",
+    "baseline-schedule-management",
+    "weekly-project-meeting"
+  ],
+  "vi": {
+    "slug": "bim-4d-lien-ket-mo-hinh-tien-do",
+    "title": "BIM 4D: liên kết mô hình với tiến độ thi công đã xác nhận",
+    "description": "BIM 4D giúp nhìn tiến độ thi công trên mô hình 3D. Cách liên kết cấu kiện với WBS, lấy thực tế từ khối lượng đã xác nhận và đọc đúng màu trạng thái.",
+    "category": "Quản lý dự án",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "BIM 4D là việc gắn thêm chiều thời gian vào mô hình 3D: mỗi cấu kiện biết mình thuộc hạng mục nào, theo kế hoạch được thi công khi nào và thực tế đã làm đến đâu. Trên màn hình, ban chỉ huy có thể kéo thanh thời gian và thấy công trình “mọc lên” theo kế hoạch, hoặc tô màu cấu kiện để biết chỗ nào đang chậm."
+      },
+      {
+        "type": "p",
+        "text": "Nhiều bản trình diễn 4D rất đẹp nhưng chỉ phát lại kế hoạch. Giá trị quản lý thực sự nằm ở chỗ so sánh kế hoạch với thực tế – và thực tế phải đến từ nguồn đáng tin. Bài viết này trình bày cách xây dựng 4D cho nhà thầu: liên kết mô hình với WBS, lấy tiến độ thực tế từ khối lượng đã xác nhận, đọc trạng thái màu và dùng trong họp giao ban."
+      },
+      {
+        "type": "h2",
+        "text": "BIM 4D là gì và khác gì bản trình diễn tiến độ?"
+      },
+      {
+        "type": "p",
+        "text": "Có hai kiểu 4D thường gặp. Kiểu thứ nhất là mô phỏng trình tự thi công: dùng để lập biện pháp, kiểm tra trình tự lắp dựng, thuyết minh với chủ đầu tư trước khi khởi công. Kiểu thứ hai là 4D theo dõi: so sánh trạng thái từng cấu kiện tại một ngày cụ thể với kế hoạch, dựa trên số liệu hiện trường. Nhà thầu cần cả hai, nhưng kiểu thứ hai mới là công cụ quản lý hằng tuần."
+      },
+      {
+        "type": "p",
+        "text": "4D theo dõi đòi hỏi ba thành phần: mô hình có cấu kiện chia hợp lý, tiến độ kế hoạch theo WBS có ngày bắt đầu – kết thúc, và báo cáo tiến độ thực tế từ hiện trường. Thiếu thành phần nào, 4D trở lại thành bản trình diễn."
+      },
+      {
+        "type": "h2",
+        "text": "Liên kết mô hình với tiến độ: làm thế nào cho đúng?"
+      },
+      {
+        "type": "p",
+        "text": "Mắt xích quan trọng nhất là liên kết cấu kiện với hạng mục WBS. Một số nguyên tắc giúp liên kết bền và có ý nghĩa:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Liên kết ở cấp WBS lá – nơi có ngày kế hoạch và khối lượng báo cáo – thay vì cấp hạng mục lớn.",
+          "Chia WBS và cấu kiện theo cùng logic thi công: phân khu, phân đoạn đổ bê tông, tầng.",
+          "Một cấu kiện có thể gắn với nhiều hạng mục (ví dụ cốt thép, ván khuôn, bê tông của cùng một dầm) – trạng thái hiển thị nên là trạng thái đáng lo nhất.",
+          "Chỉ liên kết trên phiên bản mô hình hiện hành, để khi mô hình cập nhật hệ thống biết liên kết nào còn, liên kết nào mất.",
+          "Kiểm tra tỷ lệ cấu kiện chưa gán WBS sau mỗi lần cập nhật mô hình."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "four-d-flow",
+          "kind": "flow",
+          "title": "Dòng dữ liệu của BIM 4D theo dõi",
+          "caption": "Mô hình không tự tạo ra tiến độ: màu cấu kiện chỉ thay đổi khi khối lượng hiện trường đã được xác nhận.",
+          "alt": "Quy trình BIM 4D: lập WBS có ngày kế hoạch, liên kết cấu kiện với WBS, hiện trường báo cáo khối lượng, người có thẩm quyền xác nhận, mô hình tô màu trạng thái tại ngày xem.",
+          "highlight": 3,
+          "steps": [
+            {
+              "label": "WBS có ngày kế hoạch",
+              "detail": "Bắt đầu, kết thúc, trọng số hạng mục"
+            },
+            {
+              "label": "Liên kết cấu kiện",
+              "detail": "Gán cấu kiện IFC cho WBS lá"
+            },
+            {
+              "label": "Báo cáo khối lượng",
+              "detail": "Kỹ sư hiện trường cập nhật hằng ngày"
+            },
+            {
+              "label": "Xác nhận",
+              "detail": "Chỉ số liệu đã xác nhận mới được tính"
+            },
+            {
+              "label": "Tô màu theo ngày xem",
+              "detail": "So kế hoạch với thực tế từng cấu kiện"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao tiến độ thực tế phải lấy từ khối lượng đã xác nhận?"
+      },
+      {
+        "type": "p",
+        "text": "Mô hình không biết hiện trường đã làm gì. Nếu tiến độ được suy ra từ việc “cấu kiện đã có trong mô hình” hoặc do người dựng mô hình tự đánh dấu, 4D sẽ đẹp nhưng sai. Nguồn đáng tin là báo cáo khối lượng hoàn thành của hiện trường, đã qua bước kiểm tra và xác nhận của người có thẩm quyền – cùng nguồn dữ liệu dùng cho báo cáo tiến độ và nghiệm thu nội bộ."
+      },
+      {
+        "type": "quote",
+        "text": "Hình học không bao giờ là bằng chứng tiến độ; khối lượng đã xác nhận mới là."
+      },
+      {
+        "type": "p",
+        "text": "Nguyên tắc này có hệ quả quan trọng: một cấu kiện đã đến kỳ thi công nhưng chưa có báo cáo xác nhận sẽ hiển thị “đến kỳ – chưa có xác nhận”, không phải “đang thi công”. Điều đó buộc hiện trường báo cáo đều, và cho giám đốc dự án biết chỗ nào đang thiếu thông tin thay vì đoán."
+      },
+      {
+        "type": "h2",
+        "text": "Đọc màu trạng thái trên mô hình 4D như thế nào?"
+      },
+      {
+        "type": "p",
+        "text": "Để màu có ý nghĩa, các bên cần thống nhất định nghĩa trạng thái. Một bộ trạng thái thực tế cho nhà thầu, tính tại ngày xem, như sau:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "four-d-status",
+          "kind": "matrix",
+          "title": "Trạng thái cấu kiện trên mô hình 4D",
+          "caption": "Trạng thái tính tại ngày xem từ ngày kế hoạch và tiến độ đã xác nhận; cấu kiện gắn nhiều hạng mục lấy trạng thái đáng lo nhất.",
+          "alt": "Bảng trạng thái BIM 4D: hoàn thành, đang thi công, chậm, đến kỳ chưa có xác nhận, chưa đến kỳ, chưa gán WBS, kèm điều kiện và việc cần làm trong họp giao ban.",
+          "corner": "Trạng thái",
+          "columns": [
+            "Điều kiện",
+            "Việc cần làm"
+          ],
+          "rows": [
+            {
+              "label": "Hoàn thành",
+              "cells": [
+                "Đã xác nhận đủ 100%",
+                "Kiểm tra hồ sơ nghiệm thu"
+              ]
+            },
+            {
+              "label": "Đang thi công",
+              "cells": [
+                "Thực tế bám sát kế hoạch",
+                "Theo dõi bình thường"
+              ]
+            },
+            {
+              "label": "Chậm",
+              "cells": [
+                "Thực tế kém kế hoạch quá ngưỡng",
+                "Tìm nguyên nhân, biện pháp"
+              ]
+            },
+            {
+              "label": "Đến kỳ, chưa xác nhận",
+              "cells": [
+                "Đã đến ngày, chưa có báo cáo",
+                "Yêu cầu hiện trường báo cáo"
+              ]
+            },
+            {
+              "label": "Chưa đến kỳ",
+              "cells": [
+                "Trước ngày bắt đầu kế hoạch",
+                "Chuẩn bị nguồn lực"
+              ]
+            },
+            {
+              "label": "Chưa gán WBS",
+              "cells": [
+                "Cấu kiện chưa có liên kết",
+                "Điều phối BIM bổ sung"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Ngưỡng chậm và ví dụ tính"
+      },
+      {
+        "type": "p",
+        "text": "Ví dụ giả định: hạng mục bê tông sàn tầng 5 có kế hoạch 10 ngày. Tại ngày thứ 6, tiến độ kế hoạch nội suy theo ngày là 60%; hiện trường đã được xác nhận 50%. Nếu doanh nghiệp đặt ngưỡng cho phép lệch 5 điểm phần trăm, hạng mục bị coi là chậm vì thực tế kém kế hoạch 10 điểm. Ngưỡng giúp tránh việc cảnh báo liên tục vì những chênh lệch nhỏ giữa các lần báo cáo."
+      },
+      {
+        "type": "h2",
+        "text": "Phụ thuộc công việc và đường găng trong 4D"
+      },
+      {
+        "type": "p",
+        "text": "Màu trạng thái cho biết chỗ chậm, nhưng không cho biết chỗ chậm nào ảnh hưởng ngày hoàn thành. Để trả lời, tiến độ cần có quan hệ phụ thuộc giữa các hạng mục (kết thúc – bắt đầu, bắt đầu – bắt đầu, kết thúc – kết thúc, bắt đầu – kết thúc, kèm độ trễ) và tính đường găng cùng thời gian dự trữ. Khi một hạng mục trên đường găng chuyển sang “chậm”, đó là tín hiệu cần xử lý ngay; hạng mục chậm nhưng còn dự trữ lớn có thể được ưu tiên sau."
+      },
+      {
+        "type": "p",
+        "text": "Khi tiến độ kế hoạch được điều chỉnh, cần lưu lại kế hoạch gốc để vẫn so sánh được. Nếu chỉ nhìn kế hoạch mới nhất, mọi hạng mục có thể “đúng tiến độ” chỉ vì kế hoạch đã được dời theo thực tế. Họp giao ban nên xem cả hai: trạng thái so với kế hoạch hiện hành để điều hành tuần tới, và độ lệch so với kế hoạch gốc để báo cáo ban giám đốc."
+      },
+      {
+        "type": "h2",
+        "text": "Dùng BIM 4D trong họp giao ban hằng tuần"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Trước họp, điều phối BIM kiểm tra cấu kiện chưa gán WBS và liên kết bị mất sau lần cập nhật mô hình gần nhất.",
+          "Mở mô hình tại ngày họp, tô màu theo tiến độ; lọc theo tầng hoặc phân khu đang thi công.",
+          "Rà các vùng “chậm” trên đường găng trước, rồi các vùng “đến kỳ – chưa xác nhận”.",
+          "Kéo thanh thời gian tới hai tuần sau để thấy khối lượng sắp đến kỳ, đối chiếu với kế hoạch vật tư, nhân lực.",
+          "Ghi quyết định vào biên bản họp và giao việc có hạn, không ghi vào mô hình."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ BIM 4D như thế nào"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Kế hoạch lấy từ WBS của dự án (ngày bắt đầu, kết thúc, trọng số); hạng mục cha tổng hợp từ hạng mục con.",
+          "Thực tế chỉ lấy từ báo cáo tiến độ đã được xác nhận tại ngày xem; mô hình không bao giờ tự suy ra tiến độ từ hình học.",
+          "Tô màu cấu kiện theo trạng thái xấu nhất của các hạng mục liên kết: chậm, đang thi công, đến kỳ, chưa đến kỳ, hoàn thành, WBS chưa có kế hoạch, chưa gán WBS.",
+          "Phụ thuộc FS/SS/FF/SF kèm độ trễ, chặn vòng lặp; đường găng và thời gian dự trữ; thanh thời gian kéo theo ngày. Tiến độ hiện tính theo ngày lịch, chưa có lịch làm việc riêng.",
+          "Chủ đầu tư xem Gantt kế hoạch – thực tế trên cổng chủ đầu tư từ cùng nguồn tiến độ đã xác nhận."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "BIM 4D có giá trị khi trả lời được câu hỏi “chỗ nào đang chậm, vì sao và ảnh hưởng ra sao”. Muốn vậy, mô hình phải được nối với WBS và tiến độ phải đến từ hiện trường đã xác nhận. Làm đúng hai điều này, mô hình trở thành bản đồ tiến độ chung cho cả ban chỉ huy."
+      }
+    ],
+    "faq": [
+      {
+        "q": "BIM 4D là gì?",
+        "a": "BIM 4D là mô hình 3D được gắn thêm thông tin thời gian: mỗi cấu kiện liên kết với hạng mục tiến độ, cho phép xem trình tự thi công và so sánh kế hoạch với thực tế tại một ngày bất kỳ."
+      },
+      {
+        "q": "Có cần phần mềm lập tiến độ riêng để làm 4D không?",
+        "a": "Cần một tiến độ theo WBS có ngày kế hoạch và báo cáo khối lượng thực tế. Nếu ERP đã quản lý WBS và tiến độ, có thể dùng trực tiếp dữ liệu đó cho 4D."
+      },
+      {
+        "q": "Vì sao cấu kiện hiện “đến kỳ – chưa có xác nhận” dù hiện trường đã làm?",
+        "a": "Vì tiến độ thực tế chỉ tính từ báo cáo đã xác nhận. Hiện trường cần báo cáo khối lượng và người có thẩm quyền xác nhận thì trạng thái mới cập nhật."
+      },
+      {
+        "q": "Một cấu kiện gắn với nhiều hạng mục thì hiển thị màu gì?",
+        "a": "Nên hiển thị trạng thái đáng lo nhất trong các hạng mục liên kết, để không che khuất phần việc đang chậm."
+      },
+      {
+        "q": "BIM 4D có thay được biên bản nghiệm thu không?",
+        "a": "Không. 4D là công cụ trực quan hóa tiến độ; nghiệm thu vẫn phải theo quy trình, hồ sơ và quy định hiện hành."
+      }
+    ]
+  },
+  "en": {
+    "slug": "bim-4d-schedule-progress",
+    "title": "BIM 4D: Linking the Model to Verified Construction Progress",
+    "description": "BIM 4D shows construction progress on the 3D model. How to link elements to the WBS, take actual progress from verified quantities and read status colours.",
+    "category": "Project management",
+    "author": "ConBase team",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "BIM 4D adds time to a 3D model: each element knows which work item it belongs to, when it is planned to be built and how far it actually is. On screen the site team can drag a time slider and watch the building “grow” according to plan, or colour elements to see where work is late."
+      },
+      {
+        "type": "p",
+        "text": "Many 4D demos look impressive but only replay the plan. The real management value lies in comparing plan with actual – and the actual must come from a trustworthy source. This article explains how a contractor can build 4D: link the model to the WBS, take actual progress from verified quantities, read the status colours and use them in the weekly meeting."
+      },
+      {
+        "type": "h2",
+        "text": "What is BIM 4D and how is it different from a schedule animation?"
+      },
+      {
+        "type": "p",
+        "text": "There are two kinds of 4D. The first is construction sequence simulation: used to plan methods, check erection sequences and explain the plan to the client before work starts. The second is 4D tracking: comparing the state of each element at a given date with the plan, based on site data. Contractors need both, but only the second is a weekly management tool."
+      },
+      {
+        "type": "p",
+        "text": "4D tracking needs three ingredients: a model with sensibly split elements, a WBS schedule with start and finish dates, and actual progress reports from site. Without any one of them, 4D falls back to being a presentation."
+      },
+      {
+        "type": "h2",
+        "text": "How do you link the model to the schedule correctly?"
+      },
+      {
+        "type": "p",
+        "text": "The critical link is between model elements and WBS items. A few principles make links durable and meaningful:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Link at leaf WBS level – where planned dates and reported quantities live – rather than at a high-level package.",
+          "Split the WBS and the model by the same construction logic: zones, pours, storeys.",
+          "One element may belong to several items (rebar, formwork and concrete of the same beam); the status shown should be the most worrying one.",
+          "Link only on the current model version, so that when the model is updated the system knows which links survived and which were lost.",
+          "Check the share of elements without a WBS link after every model update."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "four-d-flow",
+          "kind": "flow",
+          "title": "Data flow of BIM 4D tracking",
+          "caption": "The model never creates progress by itself: element colours only change once site quantities have been verified.",
+          "alt": "BIM 4D process: WBS with planned dates, link elements to the WBS, site reports quantities, an authorised person verifies, the model colours status at the viewing date.",
+          "highlight": 3,
+          "steps": [
+            {
+              "label": "WBS with planned dates",
+              "detail": "Start, finish and item weights"
+            },
+            {
+              "label": "Link elements",
+              "detail": "Assign IFC elements to leaf WBS items"
+            },
+            {
+              "label": "Report quantities",
+              "detail": "Site engineers update daily"
+            },
+            {
+              "label": "Verify",
+              "detail": "Only verified figures count"
+            },
+            {
+              "label": "Colour by viewing date",
+              "detail": "Plan vs actual for every element"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Why must actual progress come from verified quantities?"
+      },
+      {
+        "type": "p",
+        "text": "The model does not know what happened on site. If progress is inferred from “the element exists in the model” or ticked by the modeller, 4D will look good and be wrong. The trustworthy source is the site’s completed-quantity report, checked and verified by an authorised person – the same data used for progress reports and internal acceptance."
+      },
+      {
+        "type": "quote",
+        "text": "Geometry is never evidence of progress; verified quantities are."
+      },
+      {
+        "type": "p",
+        "text": "This principle has an important consequence: an element that is due but has no verified report shows as “due – not yet verified”, not as “in progress”. That pushes the site to report regularly and tells the project director where information is missing instead of leaving him to guess."
+      },
+      {
+        "type": "h2",
+        "text": "How should you read status colours on a 4D model?"
+      },
+      {
+        "type": "p",
+        "text": "For colours to mean something, everyone must agree on the status definitions. A practical set for contractors, evaluated at the viewing date:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "four-d-status",
+          "kind": "matrix",
+          "title": "Element statuses on a 4D model",
+          "caption": "Status is evaluated at the viewing date from planned dates and verified progress; an element linked to several items takes the most worrying status.",
+          "alt": "BIM 4D status table: completed, in progress, delayed, due but not verified, not yet due, no WBS link, with the condition and the action for the weekly meeting.",
+          "corner": "Status",
+          "columns": [
+            "Condition",
+            "Action"
+          ],
+          "rows": [
+            {
+              "label": "Completed",
+              "cells": [
+                "100% verified",
+                "Check acceptance records"
+              ]
+            },
+            {
+              "label": "In progress",
+              "cells": [
+                "Actual close to plan",
+                "Monitor as usual"
+              ]
+            },
+            {
+              "label": "Delayed",
+              "cells": [
+                "Actual behind plan beyond limit",
+                "Find cause and recovery plan"
+              ]
+            },
+            {
+              "label": "Due, not verified",
+              "cells": [
+                "Date reached, no report yet",
+                "Ask site to report"
+              ]
+            },
+            {
+              "label": "Not yet due",
+              "cells": [
+                "Before planned start",
+                "Prepare resources"
+              ]
+            },
+            {
+              "label": "No WBS link",
+              "cells": [
+                "Element not linked",
+                "BIM coordinator to link"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Delay threshold and a worked example"
+      },
+      {
+        "type": "p",
+        "text": "Hypothetical example: the level-5 slab concrete item is planned over 10 days. On day 6 the planned progress, interpolated by date, is 60%; the site has 50% verified. If the company allows a lag of 5 percentage points, the item counts as delayed because actual trails plan by 10 points. A threshold avoids constant alerts from small differences between reports."
+      },
+      {
+        "type": "h2",
+        "text": "Dependencies and the critical path in 4D"
+      },
+      {
+        "type": "p",
+        "text": "Colours show where work is late, but not which delays affect completion. To answer that, the schedule needs dependencies between items (finish-to-start, start-to-start, finish-to-finish, start-to-finish, with lags) and a critical path with float. When a critical item turns “delayed”, act immediately; a late item with plenty of float can wait."
+      },
+      {
+        "type": "p",
+        "text": "When the plan is revised, keep the original baseline so comparison is still possible. If you only look at the latest plan, every item can appear “on time” simply because the plan was moved to match reality. The weekly meeting should see both: status against the current plan to run next week, and variance against the baseline to report to management."
+      },
+      {
+        "type": "h2",
+        "text": "Using BIM 4D in the weekly site meeting"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Before the meeting, the BIM coordinator checks unlinked elements and lost links after the latest model update.",
+          "Open the model at the meeting date, colour by progress and filter by the storey or zone under construction.",
+          "Review delayed areas on the critical path first, then “due – not verified” areas.",
+          "Drag the slider two weeks ahead to see what falls due, and compare with material and labour plans.",
+          "Record decisions and dated actions in the minutes, not in the model."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports BIM 4D"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "The plan comes from the project WBS (start, finish, weight); parent items roll up their children.",
+          "Actual progress comes only from progress reports verified by the viewing date; the model never infers progress from geometry.",
+          "Elements are coloured by the worst status of their linked items: delayed, in progress, due, not yet due, completed, WBS without a plan, no WBS link.",
+          "FS/SS/FF/SF dependencies with lags and loop prevention; critical path and float; a day-by-day time slider. Scheduling currently uses calendar days, without a separate working calendar.",
+          "The client sees a plan-versus-actual Gantt on the client portal from the same verified progress."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "BIM 4D is valuable when it answers “where are we late, why, and what does it affect?”. That requires the model to be linked to the WBS and progress to come from verified site data. Get those two right and the model becomes a shared progress map for the whole site team."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is BIM 4D?",
+        "a": "BIM 4D is a 3D model with time information: each element is linked to a schedule item, so you can view the construction sequence and compare plan with actual at any date."
+      },
+      {
+        "q": "Do I need separate scheduling software for 4D?",
+        "a": "You need a WBS schedule with planned dates and actual quantity reports. If the ERP already manages the WBS and progress, that data can feed 4D directly."
+      },
+      {
+        "q": "Why is an element shown as “due – not verified” when the site has built it?",
+        "a": "Because actual progress only counts verified reports. The site must report the quantity and an authorised person must verify it before the status changes."
+      },
+      {
+        "q": "What colour does an element linked to several items show?",
+        "a": "It should show the most worrying status among the linked items, so a late activity is never hidden."
+      },
+      {
+        "q": "Can BIM 4D replace acceptance records?",
+        "a": "No. 4D visualises progress; acceptance still follows the agreed procedure, records and current regulations."
+      }
+    ]
+  }
+}

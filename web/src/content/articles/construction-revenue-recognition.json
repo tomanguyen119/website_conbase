@@ -1,0 +1,441 @@
+{
+  "key": "construction-revenue-recognition",
+  "published": "2026-12-18",
+  "cover": "investorContracts",
+  "modules": [
+    "contracts",
+    "accounting"
+  ],
+  "related": [
+    "payment-claims-receivables",
+    "project-profitability",
+    "wip-cost-account-154",
+    "management-vs-financial-accounting"
+  ],
+  "vi": {
+    "slug": "ghi-nhan-doanh-thu-hop-dong-xay-dung",
+    "title": "Doanh thu hợp đồng xây dựng: ghi nhận theo nghiệm thu hay tiến độ?",
+    "description": "Phân biệt doanh thu, nghiệm thu, hồ sơ thanh toán, hóa đơn và tiền về; hai cách ghi nhận doanh thu hợp đồng xây dựng nhìn từ góc quản trị, khi nào cần tham vấn kế toán.",
+    "category": "Tài chính & dòng tiền",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 7,
+    "body": [
+      {
+        "type": "p",
+        "text": "“Công trình này tháng rồi doanh thu bao nhiêu?” là câu hỏi tưởng đơn giản nhưng thường nhận được ba câu trả lời khác nhau. Chỉ huy trưởng trả lời theo khối lượng đã thi công, phòng kế hoạch trả lời theo giá trị hồ sơ thanh toán đã trình, còn kế toán trả lời theo hóa đơn đã xuất. Cả ba đều có lý, nhưng chỉ một con số nên được dùng để đánh giá lãi lỗ công trình."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này nhìn doanh thu hợp đồng xây dựng từ góc độ quản trị: phân biệt các khái niệm hay bị nhầm, hai cách tiếp cận phổ biến khi ghi nhận doanh thu, và cách giữ cho doanh thu và giá vốn đi cùng nhau. Đây không phải là tư vấn kế toán hay pháp lý; việc áp dụng chuẩn mực kế toán về hợp đồng xây dựng và quy định thuế hiện hành cần được kế toán trưởng, kiểm toán viên hoặc tư vấn thuế của doanh nghiệp xác nhận cho từng hợp đồng."
+      },
+      {
+        "type": "h2",
+        "text": "Doanh thu, hồ sơ thanh toán, hóa đơn và tiền về khác nhau thế nào?"
+      },
+      {
+        "type": "p",
+        "text": "Trong một hợp đồng với chủ đầu tư, có ít nhất năm con số giá trị chạy song song. Chúng thường lệch nhau về thời điểm, và việc nhầm lẫn giữa chúng là nguồn gốc của rất nhiều báo cáo sai:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Giá trị khối lượng đã thi công: phần việc thực tế ngoài hiện trường, theo đánh giá nội bộ của ban chỉ huy.",
+          "Giá trị khối lượng được nghiệm thu: phần đã có biên bản nghiệm thu với chủ đầu tư hoặc tư vấn giám sát.",
+          "Giá trị hồ sơ thanh toán được xác nhận: phần nghiệm thu đã được đưa vào hồ sơ đề nghị thanh toán và được chủ đầu tư xác nhận, sau khi trừ tạm ứng, giữ lại và các khoản khấu trừ.",
+          "Giá trị hóa đơn đã xuất: căn cứ cho thuế giá trị gia tăng đầu ra và nghĩa vụ thuế liên quan.",
+          "Tiền đã thu: phần chủ đầu tư thực sự chuyển về tài khoản."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Doanh thu kế toán không đồng nghĩa với tiền về, cũng không nhất thiết trùng với hóa đơn. Khoảng cách giữa các con số này chính là thông tin quản trị: khối lượng làm rồi chưa nghiệm thu là rủi ro hồ sơ; nghiệm thu rồi chưa thanh toán là rủi ro công nợ; xuất hóa đơn rồi chưa thu tiền là áp lực dòng tiền và thuế."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "revenue-gaps",
+          "kind": "bars",
+          "title": "Năm con số giá trị của cùng một hợp đồng tại cùng một thời điểm",
+          "caption": "Khoảng cách giữa khối lượng thi công, nghiệm thu, hồ sơ thanh toán, hóa đơn và tiền về cho biết rủi ro nằm ở hồ sơ, công nợ hay dòng tiền.",
+          "alt": "Biểu đồ cột ví dụ giả định cho một hợp đồng xây dựng: khối lượng đã thi công 32 tỷ, đã nghiệm thu 26 tỷ, hồ sơ thanh toán được xác nhận 22 tỷ, hóa đơn đã xuất 22 tỷ, tiền đã thu 17 tỷ.",
+          "note": "Ví dụ giả định",
+          "unit": "tỷ đ",
+          "items": [
+            {
+              "label": "Đã thi công (nội bộ)",
+              "value": 32,
+              "tone": "muted"
+            },
+            {
+              "label": "Đã nghiệm thu",
+              "value": 26,
+              "tone": "accent"
+            },
+            {
+              "label": "Hồ sơ TT được xác nhận",
+              "value": 22
+            },
+            {
+              "label": "Hóa đơn đã xuất",
+              "value": 22
+            },
+            {
+              "label": "Tiền đã thu",
+              "value": 17
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Hai cách tiếp cận ghi nhận doanh thu hợp đồng xây dựng"
+      },
+      {
+        "type": "p",
+        "text": "Trong thực tế, doanh thu hợp đồng xây dựng thường được ghi nhận dựa trên mức độ hoàn thành của hợp đồng, chứ không đợi đến khi bàn giao toàn bộ công trình. Có hai cách tiếp cận phổ biến, tùy điều khoản thanh toán của hợp đồng và đánh giá của kế toán:"
+      },
+      {
+        "type": "h3",
+        "text": "Theo giá trị khối lượng được khách hàng xác nhận"
+      },
+      {
+        "type": "p",
+        "text": "Doanh thu được ghi nhận tương ứng với phần công việc đã hoàn thành và được chủ đầu tư xác nhận trong kỳ, thể hiện qua biên bản nghiệm thu hoặc hồ sơ thanh toán được xác nhận. Cách này khách quan, có chứng từ bên ngoài, và là cách nhiều nhà thầu Việt Nam đang áp dụng cho hợp đồng thanh toán theo khối lượng thực hiện. Hạn chế là độ trễ: phần việc xong cuối tháng có thể vài tuần sau mới được nghiệm thu, nên doanh thu ghi nhận luôn chậm hơn hiện trường."
+      },
+      {
+        "type": "h3",
+        "text": "Theo tiến độ do nhà thầu tự xác định"
+      },
+      {
+        "type": "p",
+        "text": "Khi hợp đồng quy định thanh toán theo tiến độ kế hoạch, doanh thu có thể được ghi nhận theo phần công việc hoàn thành do nhà thầu tự xác định tại ngày lập báo cáo, ví dụ theo tỷ lệ chi phí đã phát sinh trên tổng chi phí dự toán, hoặc theo đánh giá khối lượng thực tế. Cách này phản ánh sát hơn tiến độ, nhưng phụ thuộc vào ước tính, đòi hỏi dự toán đáng tin cậy và được rà soát kỹ. Nếu dự toán lạc quan, doanh thu và biên lợi nhuận bị phóng đại cho đến khi sự thật lộ ra lúc quyết toán."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "revenue-approaches",
+          "kind": "compare",
+          "title": "Hai cách tiếp cận ghi nhận doanh thu hợp đồng xây dựng",
+          "caption": "Lựa chọn phụ thuộc điều khoản thanh toán của hợp đồng và đánh giá của kế toán; cần kế toán trưởng hoặc kiểm toán xác nhận cho từng hợp đồng.",
+          "alt": "So sánh hai cách ghi nhận doanh thu hợp đồng xây dựng: theo khối lượng được chủ đầu tư xác nhận, khách quan và có chứng từ bên ngoài nhưng có độ trễ; theo tiến độ nhà thầu tự xác định, sát thực tế hơn nhưng phụ thuộc ước tính và dự toán.",
+          "left": {
+            "title": "Theo khối lượng được xác nhận",
+            "items": [
+              "Căn cứ biên bản nghiệm thu, hồ sơ được xác nhận",
+              "Khách quan, có chứng từ từ chủ đầu tư",
+              "Có độ trễ so với khối lượng thực tế",
+              "Phổ biến với hợp đồng theo khối lượng thực hiện"
+            ]
+          },
+          "right": {
+            "title": "Theo tiến độ nhà thầu xác định",
+            "items": [
+              "Căn cứ đánh giá mức độ hoàn thành nội bộ",
+              "Sát tiến độ thực tế hơn",
+              "Phụ thuộc dự toán và ước tính chi phí",
+              "Cần rà soát kỹ, dễ bị chất vấn khi kiểm toán"
+            ]
+          }
+        }
+      },
+      {
+        "type": "quote",
+        "text": "Một con số doanh thu tốt là con số mà người khác có thể kiểm tra lại bằng chứng từ."
+      },
+      {
+        "type": "h2",
+        "text": "Góc quản trị: doanh thu nào dùng để đọc lãi lỗ công trình?"
+      },
+      {
+        "type": "p",
+        "text": "Dù kế toán tài chính chọn cách nào, báo cáo quản trị nội bộ cần nhất quán. Một số nguyên tắc thực hành:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Dùng doanh thu nghiệm thu với chủ đầu tư làm doanh thu thực tế; tách riêng khối lượng đã thi công chưa nghiệm thu như một chỉ số rủi ro, không cộng vào doanh thu.",
+          "Giá vốn so với doanh thu phải tương ứng cùng phần khối lượng; không so chi phí của toàn bộ phần đã làm với doanh thu của phần đã nghiệm thu.",
+          "Tách bạch số thực tế, số kế hoạch và số dự báo trên cùng báo cáo, ghi rõ nguồn và phương pháp của từng con số.",
+          "Phát sinh chỉ đưa vào doanh thu khi đã được chủ đầu tư chấp thuận; phát sinh đang đàm phán theo dõi riêng."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Phát sinh, giữ lại và khấu trừ ảnh hưởng thế nào?"
+      },
+      {
+        "type": "p",
+        "text": "Giá trị hồ sơ thanh toán thường nhỏ hơn giá trị nghiệm thu vì đã trừ tạm ứng thu hồi, tiền giữ lại bảo hành, các khoản phạt hoặc phần chủ đầu tư cắt giảm. Những khoản trừ này không phải lúc nào cũng làm giảm doanh thu: thu hồi tạm ứng và giữ lại là chuyện của dòng tiền và công nợ, còn phần bị cắt giảm do không được chấp nhận thì ảnh hưởng doanh thu. Cách hạch toán cụ thể từng khoản cần kế toán trưởng quyết định."
+      },
+      {
+        "type": "p",
+        "text": "Với phát sinh, nguyên tắc thận trọng là chỉ ghi nhận doanh thu khi có cơ sở chắc chắn, thường là khi phụ lục hoặc văn bản chấp thuận đã ký. Trước đó, chi phí phát sinh vẫn được ghi nhận vào công trình, làm biên lợi nhuận tạm thời giảm – đây là tín hiệu đúng, nhắc ban giám đốc đẩy nhanh việc chốt phát sinh."
+      },
+      {
+        "type": "h2",
+        "text": "Khi nào cần tham vấn kế toán trưởng hoặc kiểm toán?"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Hợp đồng có điều khoản thanh toán theo tiến độ kế hoạch, cần ước tính mức độ hoàn thành.",
+          "Hợp đồng dự kiến lỗ: theo nguyên tắc thận trọng, khoản lỗ dự kiến thường cần được ghi nhận sớm.",
+          "Hợp đồng trọn gói thanh toán theo giai đoạn, giai đoạn kéo dài qua nhiều kỳ.",
+          "Phát sinh lớn chưa được chấp thuận nhưng đã thi công.",
+          "Thời điểm xuất hóa đơn khác thời điểm nghiệm thu, cần xác định nghĩa vụ thuế giá trị gia tăng theo quy định hiện hành."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ theo dõi doanh thu hợp đồng như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trong ConBase Construction ERP, hợp đồng với chủ đầu tư được quản lý cùng dòng khối lượng, điều khoản thanh toán, tạm ứng, giữ lại và phụ lục phát sinh. Nghiệm thu với chủ đầu tư được lập theo đơn giá hợp đồng, hoặc theo giai đoạn với hợp đồng trọn gói; khối lượng nghiệm thu lũy kế không được vượt khối lượng hợp đồng cộng phát sinh đã duyệt. Nghiệm thu được duyệt ghi nhận doanh thu thực hiện của dự án; hồ sơ thanh toán tính thu hồi tạm ứng, giữ lại, thuế giá trị gia tăng và tạo công nợ phải thu khi được xác nhận. Hóa đơn bán ra theo hợp đồng được ghi nhận gắn với hồ sơ thanh toán, không tạo thêm doanh thu hay công nợ."
+      },
+      {
+        "type": "p",
+        "text": "Khi bật sổ cái, các chứng từ này được định khoản tự động theo vai trò định khoản mặc định mà kế toán trưởng có thể rà soát và đổi. Màn hình lợi nhuận dự án tách số thực tế, kế hoạch và dự báo. ConBase không phát hành hóa đơn điện tử (hiện chỉ ghi nhận hóa đơn đã phát hành ở hệ thống khác) và không thay kế toán trưởng quyết định chính sách ghi nhận doanh thu; số liệu là căn cứ để người có thẩm quyền rà soát theo quy định hiện hành."
+      },
+      {
+        "type": "p",
+        "text": "Doanh thu hợp đồng xây dựng chỉ thực sự hữu ích cho quản trị khi mọi người trong doanh nghiệp hiểu cùng một định nghĩa, nhìn thấy khoảng cách giữa thi công – nghiệm thu – hồ sơ – hóa đơn – tiền về, và luôn đặt doanh thu cạnh giá vốn của cùng phần khối lượng."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Doanh thu hợp đồng xây dựng có phải là số tiền đã thu không?",
+        "a": "Không. Doanh thu phản ánh phần công việc đã hoàn thành theo phương pháp ghi nhận doanh nghiệp áp dụng; tiền đã thu phụ thuộc điều khoản thanh toán, tạm ứng, giữ lại và việc chủ đầu tư chuyển tiền."
+      },
+      {
+        "q": "Nên ghi nhận doanh thu theo nghiệm thu hay theo tiến độ?",
+        "a": "Tùy điều khoản thanh toán của hợp đồng và đánh giá của kế toán. Nhiều nhà thầu dùng khối lượng được chủ đầu tư xác nhận vì có chứng từ khách quan; lựa chọn cho từng hợp đồng cần kế toán trưởng hoặc kiểm toán xác nhận."
+      },
+      {
+        "q": "Phát sinh chưa ký phụ lục có được tính vào doanh thu không?",
+        "a": "Theo nguyên tắc thận trọng, thường chỉ ghi nhận khi có cơ sở chắc chắn như phụ lục hoặc văn bản chấp thuận. Trước đó nên theo dõi riêng như một khoản phát sinh đang đàm phán."
+      },
+      {
+        "q": "Vì sao doanh thu và giá vốn phải đi cùng nhau?",
+        "a": "Để lãi lỗ phản ánh đúng phần việc đã hoàn thành. So chi phí của toàn bộ phần đã làm với doanh thu của phần đã nghiệm thu sẽ làm công trình trông lỗ giả hoặc lãi giả."
+      },
+      {
+        "q": "ConBase có xuất hóa đơn điện tử không?",
+        "a": "Không. ConBase ghi nhận hóa đơn bán ra đã phát hành ở hệ thống hóa đơn điện tử khác và gắn với hồ sơ thanh toán; kết nối phát hành hóa đơn điện tử chưa có trong phiên bản hiện tại."
+      }
+    ]
+  },
+  "en": {
+    "slug": "construction-contract-revenue-recognition",
+    "title": "Construction contract revenue: by certified work or by progress?",
+    "description": "Revenue, certification, claims, invoices and cash compared; two ways to recognise construction contract revenue from a management view, and when to consult accounting.",
+    "category": "Finance & cash flow",
+    "author": "ConBase team",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "“What was this project's revenue last month?” sounds simple but often gets three different answers. The site manager answers by work done, the planning team by payment claims submitted, and accounting by invoices issued. All three are reasonable, but only one should be used to judge project profit."
+      },
+      {
+        "type": "p",
+        "text": "This article looks at construction contract revenue from a management angle: the concepts that get confused, two common approaches to recognising revenue, and how to keep revenue and cost of sales together. It is not accounting or legal advice; applying the construction contract accounting standard and current tax rules to each contract should be confirmed by the chief accountant, auditor or tax adviser."
+      },
+      {
+        "type": "h2",
+        "text": "How do revenue, payment claims, invoices and cash differ?"
+      },
+      {
+        "type": "p",
+        "text": "A client contract has at least five value figures running in parallel. They differ in timing, and confusing them causes many wrong reports:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Value of work done: actual work on site as assessed internally by the site team.",
+          "Value of work certified: work covered by an acceptance record with the client or supervising consultant.",
+          "Value of certified payment claims: certified work included in a payment application and confirmed by the client, after advance recovery, retention and deductions.",
+          "Value invoiced: the basis for output VAT and related tax obligations.",
+          "Cash received: what the client actually transferred."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Accounting revenue is not cash, and not necessarily the invoice either. The gaps between these figures are management information: work done but not certified is a paperwork risk; certified but unpaid is a receivables risk; invoiced but not collected is cash-flow and tax pressure."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "revenue-gaps",
+          "kind": "bars",
+          "title": "Five value figures of one contract at the same date",
+          "caption": "The gaps between work done, certified work, payment claims, invoices and cash show whether the risk lies in paperwork, receivables or cash flow.",
+          "alt": "Hypothetical bar chart for one construction contract: work done 32 billion VND, certified 26 billion, certified payment claims 22 billion, invoiced 22 billion, cash received 17 billion.",
+          "note": "Hypothetical example",
+          "unit": "bn VND",
+          "items": [
+            {
+              "label": "Work done (internal)",
+              "value": 32,
+              "tone": "muted"
+            },
+            {
+              "label": "Certified",
+              "value": 26,
+              "tone": "accent"
+            },
+            {
+              "label": "Certified claims",
+              "value": 22
+            },
+            {
+              "label": "Invoiced",
+              "value": 22
+            },
+            {
+              "label": "Cash received",
+              "value": 17
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Two approaches to recognising construction contract revenue"
+      },
+      {
+        "type": "p",
+        "text": "In practice, construction revenue is usually recognised by stage of completion rather than waiting for full handover. Two approaches are common, depending on the contract's payment terms and the accountant's assessment:"
+      },
+      {
+        "type": "h3",
+        "text": "By value of work confirmed by the client"
+      },
+      {
+        "type": "p",
+        "text": "Revenue is recognised for work completed and confirmed by the client in the period, evidenced by acceptance records or certified payment claims. It is objective, backed by external documents, and widely used by Vietnamese contractors for contracts paid on measured work. Its limitation is timing: work finished late in the month may only be certified weeks later, so recognised revenue lags what is happening on site."
+      },
+      {
+        "type": "h3",
+        "text": "By progress assessed by the contractor"
+      },
+      {
+        "type": "p",
+        "text": "Where the contract pays by planned progress, revenue may be recognised by the stage of completion the contractor assesses at the reporting date, for example cost incurred over total estimated cost, or a survey of work done. It tracks progress more closely but relies on estimates, needs a reliable estimate and careful review. If the estimate is optimistic, revenue and margin are overstated until the truth surfaces at final account."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "revenue-approaches",
+          "kind": "compare",
+          "title": "Two approaches to construction contract revenue",
+          "caption": "The choice depends on the contract's payment terms and the accountant's assessment; the chief accountant or auditor should confirm it for each contract.",
+          "alt": "Comparison of two ways to recognise construction contract revenue: by work confirmed by the client, objective and documented but lagging; by progress assessed by the contractor, closer to reality but dependent on estimates.",
+          "left": {
+            "title": "Work confirmed by client",
+            "items": [
+              "Based on acceptance records, certified claims",
+              "Objective, documented by the client",
+              "Lags behind actual work on site",
+              "Common for measured-work contracts"
+            ]
+          },
+          "right": {
+            "title": "Progress assessed by contractor",
+            "items": [
+              "Based on internal stage-of-completion assessment",
+              "Closer to actual progress",
+              "Depends on estimates and cost forecasts",
+              "Needs careful review, often questioned in audit"
+            ]
+          }
+        }
+      },
+      {
+        "type": "quote",
+        "text": "A good revenue figure is one somebody else can check against documents."
+      },
+      {
+        "type": "h2",
+        "text": "Management view: which revenue should drive project profit?"
+      },
+      {
+        "type": "p",
+        "text": "Whatever financial accounting chooses, internal management reports must be consistent. Practical rules:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Use client-certified revenue as actual revenue; show work done but not certified separately as a risk indicator, not added to revenue.",
+          "Compare cost of sales with revenue for the same scope; do not compare the cost of all work done with revenue for certified work only.",
+          "Separate actual, plan and forecast on the same report, stating the source and method of each figure.",
+          "Include variations in revenue only once the client has agreed them; track variations under negotiation separately."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How do variations, retention and deductions affect it?"
+      },
+      {
+        "type": "p",
+        "text": "Payment claims are usually smaller than certified value because advance recovery, retention, penalties or client cuts are deducted. Not every deduction reduces revenue: advance recovery and retention concern cash and balances, while amounts the client refuses to accept affect revenue. The exact treatment of each item is the chief accountant's call."
+      },
+      {
+        "type": "p",
+        "text": "For variations, prudence suggests recognising revenue only on a firm basis, usually a signed appendix or written approval. Until then the variation cost still lands on the project and the margin dips temporarily – a correct signal that pushes management to close variations faster."
+      },
+      {
+        "type": "h2",
+        "text": "When should you consult the chief accountant or auditor?"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Contracts paid by planned progress that require estimating stage of completion.",
+          "Loss-making contracts: under prudence, expected losses usually need to be recognised early.",
+          "Lump-sum contracts paid by stages that span several periods.",
+          "Large variations executed but not yet approved.",
+          "Invoice timing different from certification timing, where VAT obligations must be determined under current rules."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports contract revenue tracking"
+      },
+      {
+        "type": "p",
+        "text": "In ConBase Construction ERP, client contracts are managed with quantity lines, payment terms, advances, retention and variation appendices. Client acceptances are made at contract unit rates, or by stage for lump-sum contracts; cumulative certified quantities cannot exceed contract quantities plus approved variations. An approved acceptance records earned project revenue; payment claims calculate advance recovery, retention and VAT and create a receivable when certified. Sales invoices under the contract are linked to the payment claim and do not create extra revenue or receivables."
+      },
+      {
+        "type": "p",
+        "text": "When the general ledger is enabled, these documents are posted automatically using default posting roles the chief accountant can review and change. The project profit screen separates actual, plan and forecast. ConBase does not issue e-invoices (it records invoices issued in another system) and does not replace the chief accountant in deciding revenue recognition policy; its figures are a basis for authorised review under current regulations."
+      },
+      {
+        "type": "p",
+        "text": "Construction contract revenue is only useful for management when everyone shares one definition, sees the gaps between work done, certification, claims, invoices and cash, and always sets revenue next to the cost of the same scope."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Is construction contract revenue the same as cash received?",
+        "a": "No. Revenue reflects work completed under the recognition method applied; cash depends on payment terms, advances, retention and the client actually paying."
+      },
+      {
+        "q": "Should revenue follow certification or progress?",
+        "a": "It depends on the contract's payment terms and the accountant's assessment. Many contractors use client-certified work because it is objectively documented; the choice for each contract should be confirmed by the chief accountant or auditor."
+      },
+      {
+        "q": "Can unsigned variations be included in revenue?",
+        "a": "Under prudence, usually only once there is a firm basis such as a signed appendix or written approval. Until then, track them separately as variations under negotiation."
+      },
+      {
+        "q": "Why must revenue and cost of sales match?",
+        "a": "So that profit reflects the work actually completed. Comparing the cost of all work done with revenue for certified work only makes a project look falsely loss-making or profitable."
+      },
+      {
+        "q": "Does ConBase issue e-invoices?",
+        "a": "No. ConBase records sales invoices issued in a separate e-invoice system and links them to payment claims; e-invoice issuance is not part of the current version."
+      }
+    ]
+  }
+}

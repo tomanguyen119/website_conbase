@@ -1,0 +1,457 @@
+{
+  "key": "client-document-publishing",
+  "published": "2026-12-18",
+  "cover": "clientPublications",
+  "modules": [
+    "documents",
+    "portals"
+  ],
+  "related": [
+    "client-portal-transparency",
+    "document-security-levels",
+    "client-portal-approvals",
+    "project-document-control"
+  ],
+  "vi": {
+    "slug": "cong-bo-tai-lieu-cho-chu-dau-tu",
+    "title": "Công bố tài liệu cho chủ đầu tư: chọn phiên bản, thu hồi có lý do",
+    "description": "Công bố tài liệu cho chủ đầu tư có kiểm soát giúp nhà thầu chia sẻ đúng bản, đúng lúc. Cách chọn nội dung, ghim phiên bản, công bố bản mới và thu hồi có lý do.",
+    "category": "Quản lý dự án",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "Công bố tài liệu cho chủ đầu tư nghe đơn giản: gửi file là xong. Thực tế, mỗi lần gửi là một lần nhà thầu đưa ra một “phiên bản chính thức” của sự thật – bản vẽ này, biên bản này, hồ sơ chất lượng này. Gửi nhầm bản nháp, gửi bản cũ sau khi đã có bản sửa, hay gửi kèm một tài liệu nội bộ có đơn giá thầu phụ đều có thể gây hiểu nhầm, tranh cãi hoặc thiệt hại thương mại."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này tập trung vào một việc cụ thể trong quan hệ với chủ đầu tư: công bố tài liệu có kiểm soát. Cụ thể là chọn nội dung nào được chia sẻ, chủ đầu tư thấy phiên bản nào, cập nhật khi có bản mới ra sao, và thu hồi tài liệu đã công bố như thế nào để vẫn giữ được lịch sử."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao cần công bố tài liệu có kiểm soát?"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Chủ đầu tư nhận tài liệu từ nhiều kênh: email của kỹ thuật, chat của chỉ huy trưởng, bản in của thư ký – không biết bản nào là chính thức.",
+          "Bản vẽ đã sửa nhưng chủ đầu tư vẫn góp ý trên bản cũ.",
+          "Tài liệu nội bộ, tài liệu có giá bị gửi kèm do nhầm thư mục.",
+          "Không ai trả lời được “chủ đầu tư đã nhận tài liệu này khi nào, phiên bản nào”.",
+          "Khi tài liệu cần rút lại vì có sai sót, không có cách nào thu hồi bản đã gửi qua email."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Công bố có kiểm soát giải quyết các vấn đề này bằng ba nguyên tắc: chỉ công bố nội dung đủ điều kiện, mỗi lần công bố gắn với một phiên bản cụ thể, và mọi thay đổi (bản mới, thu hồi) đều có người thực hiện, thời điểm và lý do."
+      },
+      {
+        "type": "h2",
+        "text": "Chọn nội dung nào để công bố?"
+      },
+      {
+        "type": "p",
+        "text": "Không phải mọi tài liệu dự án đều nên đến tay chủ đầu tư. Nên xác định trước các nhóm nội dung thường được công bố, sắp xếp theo cách chủ đầu tư dễ tra cứu:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "portal-doc-groups",
+          "kind": "tree",
+          "title": "Nhóm tài liệu thường công bố cho chủ đầu tư",
+          "caption": "Sắp xếp theo nhóm giúp chủ đầu tư tra cứu nhanh; tài liệu mật, đấu thầu, nhà cung cấp, thầu phụ không thuộc nhóm nào.",
+          "alt": "Sơ đồ cây các nhóm tài liệu công bố cho chủ đầu tư: thiết kế và bản vẽ, chất lượng và nghiệm thu, thanh toán và bàn giao, nội dung hiện trường như ảnh, vấn đề và mô hình BIM.",
+          "root": "Tài liệu trên cổng CĐT",
+          "children": [
+            {
+              "label": "Thiết kế, bản vẽ",
+              "children": [
+                "Hồ sơ thiết kế",
+                "Bản vẽ"
+              ]
+            },
+            {
+              "label": "Chất lượng, nghiệm thu",
+              "children": [
+                "Hồ sơ nghiệm thu",
+                "Biên bản",
+                "Hồ sơ chất lượng"
+              ]
+            },
+            {
+              "label": "Thanh toán, bàn giao",
+              "children": [
+                "Hồ sơ thanh toán",
+                "Tài liệu bàn giao"
+              ]
+            },
+            {
+              "label": "Hiện trường",
+              "children": [
+                "Ảnh hiện trường",
+                "Vấn đề hiện trường",
+                "Mô hình BIM"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Song song, cần có danh sách những gì không bao giờ được công bố: tài liệu mức Mật và Hạn chế, hồ sơ đấu thầu, hồ sơ nhà cung cấp và thầu phụ, tài liệu gắn với yêu cầu báo giá, đơn hàng, hợp đồng chi phí, công nợ phải trả. Tốt nhất là hệ thống loại những tài liệu này ngay khỏi danh sách có thể chọn, thay vì dựa vào sự cẩn thận của từng người."
+      },
+      {
+        "type": "h2",
+        "text": "Chủ đầu tư nên thấy phiên bản nào?"
+      },
+      {
+        "type": "p",
+        "text": "Nguyên tắc quan trọng nhất: công bố được ghim theo phiên bản. Khi nhà thầu công bố bản vẽ ở lần sửa thứ 2, chủ đầu tư thấy đúng lần sửa thứ 2 – kể cả khi kỹ thuật đã tải lên lần sửa thứ 3 trong hệ thống nội bộ để kiểm tra. Chỉ khi nhà thầu chủ động công bố phiên bản mới, chủ đầu tư mới thấy bản đó và được thông báo."
+      },
+      {
+        "type": "quote",
+        "text": "Bản nội bộ đang sửa và bản đã công bố cho chủ đầu tư là hai việc khác nhau, cần hai quyết định khác nhau."
+      },
+      {
+        "type": "p",
+        "text": "Cách làm này cho phép nhà thầu làm việc nội bộ thoải mái với các bản nháp, kiểm tra kỹ trước khi đưa ra ngoài, đồng thời luôn biết chính xác chủ đầu tư đang cầm phiên bản nào. Khi trình duyệt, yêu cầu phê duyệt cũng chỉ nên gắn với phiên bản mới nhất đã công bố, tránh chủ đầu tư duyệt nhầm bản cũ."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "publication-lifecycle",
+          "kind": "flow",
+          "title": "Vòng đời một tài liệu công bố cho chủ đầu tư",
+          "caption": "Tài liệu có phiên bản mới nội bộ không tự động đến chủ đầu tư; nhà thầu phải chủ động công bố phiên bản mới, và thu hồi luôn kèm lý do.",
+          "alt": "Quy trình công bố tài liệu cho chủ đầu tư: chọn nội dung đủ điều kiện, chọn nhóm và ghi chú, công bố phiên bản hiện tại, cập nhật phiên bản mới nội bộ, chủ động công bố phiên bản mới, thu hồi có lý do khi cần.",
+          "highlight": 4,
+          "steps": [
+            {
+              "label": "Chọn nội dung",
+              "detail": "Chỉ từ danh sách đủ điều kiện"
+            },
+            {
+              "label": "Chọn nhóm, ghi chú",
+              "detail": "Nhóm tài liệu, tiêu đề, ghi chú"
+            },
+            {
+              "label": "Công bố phiên bản",
+              "detail": "Ghim phiên bản hiện tại"
+            },
+            {
+              "label": "Có bản mới nội bộ",
+              "detail": "Chủ đầu tư vẫn thấy bản đã công bố"
+            },
+            {
+              "label": "Công bố bản mới",
+              "detail": "Chủ động, kèm ghi chú thay đổi"
+            },
+            {
+              "label": "Thu hồi khi cần",
+              "detail": "Bắt buộc lý do, giữ lịch sử"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Thu hồi tài liệu đã công bố như thế nào?"
+      },
+      {
+        "type": "p",
+        "text": "Có những lúc tài liệu đã công bố cần được rút lại: phát hiện sai sót, công bố nhầm, tài liệu bị thay thế bởi một hồ sơ khác, hoặc mức bảo mật được nâng lên. Thu hồi đúng cách cần:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Ghi rõ lý do thu hồi – để chủ đầu tư và đồng nghiệp hiểu, và để tra cứu về sau.",
+          "Giữ lịch sử: tài liệu từng được công bố khi nào, phiên bản nào, ai công bố, ai thu hồi.",
+          "Thông báo cho các bên liên quan nếu tài liệu đã được dùng làm căn cứ (ví dụ đang trong một yêu cầu phê duyệt).",
+          "Nếu cần, công bố tài liệu thay thế và tham chiếu đến tài liệu đã thu hồi."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Thu hồi trên hệ thống không xóa được bản mà chủ đầu tư đã tải về máy. Vì vậy, kiểm soát tốt nhất vẫn là kiểm tra kỹ trước khi công bố; nhật ký tải tài liệu giúp biết bản đó đã được ai tải và khi nào."
+      },
+      {
+        "type": "h2",
+        "text": "Ai được quyền công bố tài liệu?"
+      },
+      {
+        "type": "p",
+        "text": "Quyền công bố nên tách khỏi quyền tải tài liệu lên. Kỹ sư có thể tải bản vẽ, biên bản vào hồ sơ dự án hằng ngày, nhưng chỉ một số ít người – thường là giám đốc dự án, chỉ huy trưởng hoặc người kiểm soát tài liệu được giao – mới quyết định điều gì đến tay chủ đầu tư. Cách tách này tạo ra một bước kiểm tra tự nhiên: người công bố xem lại nội dung, phiên bản và nhóm tài liệu trước khi nhấn nút. Danh sách người có quyền công bố nên được rà soát cùng lúc với phân quyền dự án, nhất là khi nhân sự thay đổi giữa chừng."
+      },
+      {
+        "type": "h2",
+        "text": "Tài liệu do chủ đầu tư gửi lại"
+      },
+      {
+        "type": "p",
+        "text": "Trao đổi tài liệu không chỉ một chiều. Chủ đầu tư cũng gửi cho nhà thầu: ý kiến bằng văn bản, bản vẽ điều chỉnh, quyết định. Những tài liệu này nên được lưu vào hồ sơ dự án với nguồn rõ ràng “do chủ đầu tư gửi”, để không lẫn với tài liệu nhà thầu tự lập và để cả hai bên cùng thấy."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ công bố tài liệu cho chủ đầu tư như thế nào"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Danh sách nội dung có thể công bố chỉ gồm tài liệu dự án mức Công khai hoặc Nội bộ, không thuộc đấu thầu, nhà cung cấp, thầu phụ và không gắn yêu cầu báo giá, đơn hàng, hợp đồng chi phí, công nợ phải trả; cùng ảnh hiện trường, vấn đề hiện trường và mô hình BIM đã xử lý.",
+          "Tài liệu được công bố theo nhóm (thiết kế, bản vẽ, nghiệm thu, biên bản, chất lượng, thanh toán, bàn giao, khác) và ghim theo phiên bản.",
+          "Khi tài liệu có phiên bản mới, nhà thầu bấm công bố phiên bản mới thì chủ đầu tư mới thấy và được thông báo; tài liệu đã đổi mức bảo mật không còn công bố bản mới được.",
+          "Thu hồi bắt buộc nhập lý do; lịch sử công bố, thu hồi được ghi nhật ký.",
+          "Lượt tải tài liệu của chủ đầu tư được ghi nhật ký; tài khoản xem góp ý hoặc phê duyệt có thể gửi tài liệu, lưu vào hồ sơ dự án với nguồn “Do chủ đầu tư gửi”."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Công bố tài liệu có kiểm soát không làm chậm việc chia sẻ với chủ đầu tư – ngược lại, nó giúp nhà thầu tự tin chia sẻ nhiều hơn vì luôn biết chủ đầu tư đang thấy gì, phiên bản nào, từ khi nào. Đó là nền tảng cho một quan hệ minh bạch và ít tranh cãi."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Có nên cho chủ đầu tư xem toàn bộ hồ sơ dự án không?",
+        "a": "Không. Chỉ nên công bố những tài liệu đã được kiểm tra và đủ điều kiện; tài liệu mật, hồ sơ giá, hồ sơ nhà cung cấp và thầu phụ phải được loại trừ."
+      },
+      {
+        "q": "Khi tải bản vẽ mới, chủ đầu tư có thấy ngay không?",
+        "a": "Không nên tự động. Trong ConBase, công bố được ghim theo phiên bản; nhà thầu phải chủ động công bố phiên bản mới thì chủ đầu tư mới thấy."
+      },
+      {
+        "q": "Thu hồi tài liệu có xóa được bản chủ đầu tư đã tải không?",
+        "a": "Không. Thu hồi chỉ dừng hiển thị trên cổng và ghi lý do; bản đã tải về vẫn còn. Vì vậy cần kiểm tra kỹ trước khi công bố."
+      },
+      {
+        "q": "Làm sao biết chủ đầu tư đã tải tài liệu chưa?",
+        "a": "Nhật ký tải tài liệu ghi nhận tài khoản và thời điểm tải, giúp nhà thầu biết tài liệu đã đến tay chủ đầu tư."
+      },
+      {
+        "q": "Chủ đầu tư có gửi tài liệu cho nhà thầu qua cổng được không?",
+        "a": "Có, với tài khoản có quyền góp ý hoặc phê duyệt. Tài liệu được lưu vào hồ sơ dự án và ghi rõ nguồn do chủ đầu tư gửi."
+      }
+    ]
+  },
+  "en": {
+    "slug": "client-document-publishing",
+    "title": "Publishing Documents to the Client: Pinned Versions, Withdrawals",
+    "description": "Controlled publishing lets contractors share the right document version at the right time. How to select content, pin versions, publish updates and withdraw.",
+    "category": "Project management",
+    "author": "ConBase team",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Publishing documents to the client sounds simple: send the file and you are done. In practice, every time a contractor sends something it puts out an “official version” of the truth – this drawing, these minutes, this quality record. Sending a draft by mistake, sending an old version after a revision exists, or attaching an internal document with subcontract rates can all cause misunderstandings, disputes or commercial damage."
+      },
+      {
+        "type": "p",
+        "text": "This article focuses on one specific part of the client relationship: controlled document publishing. Which content may be shared, which version the client sees, how updates are published and how a published document is withdrawn while keeping its history."
+      },
+      {
+        "type": "h2",
+        "text": "Why should document publishing be controlled?"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "The client receives documents through many channels: the engineer’s email, the construction manager’s chat, the secretary’s prints – and cannot tell which is official.",
+          "A drawing has been revised but the client still comments on the old one.",
+          "Internal or priced documents are attached by mistake from the wrong folder.",
+          "Nobody can say “when did the client receive this document, and which version?”.",
+          "When a document must be withdrawn because of an error, there is no way to recall an email."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Controlled publishing solves these problems with three principles: only eligible content is published, every publication is tied to a specific version, and every change (new version, withdrawal) records who, when and why."
+      },
+      {
+        "type": "h2",
+        "text": "Which content should be published?"
+      },
+      {
+        "type": "p",
+        "text": "Not every project document should reach the client. Define the usual content groups in advance, organised the way the client looks for them:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "portal-doc-groups",
+          "kind": "tree",
+          "title": "Document groups usually published to the client",
+          "caption": "Grouping helps the client find things quickly; confidential, tender, supplier and subcontractor documents belong to none of these groups.",
+          "alt": "Tree of document groups published to the client: design and drawings, quality and acceptance, payment and handover, and site content such as photos, issues and BIM models.",
+          "root": "Client portal documents",
+          "children": [
+            {
+              "label": "Design, drawings",
+              "children": [
+                "Design documents",
+                "Drawings"
+              ]
+            },
+            {
+              "label": "Quality, acceptance",
+              "children": [
+                "Acceptance records",
+                "Minutes",
+                "Quality records"
+              ]
+            },
+            {
+              "label": "Payment, handover",
+              "children": [
+                "Payment claims",
+                "Handover documents"
+              ]
+            },
+            {
+              "label": "Site",
+              "children": [
+                "Site photos",
+                "Site issues",
+                "BIM models"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Equally, keep a list of what must never be published: confidential and restricted documents, tender files, supplier and subcontractor files, and documents linked to RFQs, purchase orders, cost contracts or payables. Ideally the system removes these from the list of selectable content, rather than relying on each person’s care."
+      },
+      {
+        "type": "h2",
+        "text": "Which version should the client see?"
+      },
+      {
+        "type": "p",
+        "text": "The key principle: publications are pinned to a version. When the contractor publishes revision 2 of a drawing, the client sees revision 2 – even if engineering has already uploaded revision 3 internally for checking. Only when the contractor deliberately publishes the new version does the client see it and get notified."
+      },
+      {
+        "type": "quote",
+        "text": "The internal version being worked on and the version published to the client are two different things, needing two different decisions."
+      },
+      {
+        "type": "p",
+        "text": "This lets the contractor work freely with drafts internally and check carefully before anything goes out, while always knowing exactly which version the client holds. Approval requests should also be tied to the latest published version, so the client never approves an old one by mistake."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "publication-lifecycle",
+          "kind": "flow",
+          "title": "Life cycle of a document published to the client",
+          "caption": "A new internal version does not reach the client automatically; the contractor publishes it deliberately, and withdrawals always need a reason.",
+          "alt": "Client document publishing process: select eligible content, choose a group and add a note, publish the current version, a new version is uploaded internally, deliberately publish the new version, withdraw with a reason when needed.",
+          "highlight": 4,
+          "steps": [
+            {
+              "label": "Select content",
+              "detail": "Only from the eligible list"
+            },
+            {
+              "label": "Choose group, add note",
+              "detail": "Document group, title, note"
+            },
+            {
+              "label": "Publish the version",
+              "detail": "Pin the current version"
+            },
+            {
+              "label": "New internal version",
+              "detail": "Client still sees the published one"
+            },
+            {
+              "label": "Publish new version",
+              "detail": "Deliberately, with a change note"
+            },
+            {
+              "label": "Withdraw if needed",
+              "detail": "Reason required, history kept"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "How should a published document be withdrawn?"
+      },
+      {
+        "type": "p",
+        "text": "Sometimes a published document must be pulled back: an error is found, it was published by mistake, it has been superseded by another document, or its security level has been raised. A proper withdrawal needs:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "A clear reason – so the client and colleagues understand, and for future reference.",
+          "History: when it was published, which version, who published and who withdrew it.",
+          "Notification to those involved if the document has been relied on (for example in a pending approval request).",
+          "Where needed, publication of a replacement document that refers to the withdrawn one."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Withdrawing in the system cannot delete a copy the client has already downloaded. The best control is therefore careful checking before publishing; the download log shows who downloaded that version and when."
+      },
+      {
+        "type": "h2",
+        "text": "Who should be allowed to publish?"
+      },
+      {
+        "type": "p",
+        "text": "The right to publish should be separate from the right to upload. Engineers may upload drawings and minutes to the project file every day, but only a few people – usually the project director, the construction manager or a designated document controller – decide what reaches the client. This separation creates a natural check: the publisher reviews content, version and group before pressing the button. The list of people allowed to publish should be reviewed together with project permissions, especially when staff change mid-project."
+      },
+      {
+        "type": "h2",
+        "text": "Documents sent back by the client"
+      },
+      {
+        "type": "p",
+        "text": "Document exchange is not one-way. Clients also send documents to the contractor: written comments, revised drawings, decisions. These should be stored in the project file with a clear source, “sent by the client”, so they are not confused with the contractor’s own documents and both sides can see them."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports publishing documents to the client"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "The list of publishable content contains only Public or Internal project documents that are not tender, supplier or subcontractor files and are not linked to RFQs, purchase orders, cost contracts or payables; plus site photos, site issues and processed BIM models.",
+          "Documents are published by group (design, drawings, acceptance, minutes, quality, payment, handover, other) and pinned to a version.",
+          "When a document has a new version, the client sees it only after the contractor publishes the new version, and is notified; a document whose security level has changed can no longer have new versions published.",
+          "Withdrawal requires a reason; publishing and withdrawal history is logged.",
+          "Client downloads are logged; client accounts with reviewer or approver roles can send documents, which are stored in the project file with the source “sent by the client”."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Controlled publishing does not slow down sharing with the client – it lets the contractor share more confidently because it always knows what the client sees, which version and since when. That is the foundation of a transparent relationship with fewer disputes. Start with a short list of eligible document groups, agree who may publish, and review the publication log at each monthly meeting with the client."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Should the client see the whole project file?",
+        "a": "No. Publish only documents that have been checked and are eligible; confidential documents, pricing, supplier and subcontractor files must be excluded."
+      },
+      {
+        "q": "When a new drawing is uploaded, does the client see it immediately?",
+        "a": "It should not be automatic. In ConBase publications are pinned to a version; the contractor must publish the new version before the client sees it."
+      },
+      {
+        "q": "Does withdrawing a document delete the client’s downloaded copy?",
+        "a": "No. Withdrawal only removes it from the portal and records the reason; downloaded copies remain. That is why checking before publishing matters."
+      },
+      {
+        "q": "How do I know the client has downloaded a document?",
+        "a": "The download log records the account and time, so the contractor knows the document reached the client."
+      },
+      {
+        "q": "Can the client send documents to the contractor through the portal?",
+        "a": "Yes, with a reviewer or approver account. The document is stored in the project file and marked as sent by the client."
+      }
+    ]
+  }
+}

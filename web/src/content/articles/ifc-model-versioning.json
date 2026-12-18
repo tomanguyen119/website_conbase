@@ -1,0 +1,461 @@
+{
+  "key": "ifc-model-versioning",
+  "published": "2026-12-18",
+  "cover": "bimSchedule",
+  "modules": [
+    "bim",
+    "documents"
+  ],
+  "related": [
+    "bim-for-contractors",
+    "drawing-revision-control",
+    "project-document-control",
+    "bim-4d-schedule"
+  ],
+  "vi": {
+    "slug": "quan-ly-phien-ban-mo-hinh-ifc",
+    "title": "Quản lý phiên bản mô hình IFC: so sánh, liên kết mất, bản hiện hành",
+    "description": "Quản lý phiên bản mô hình IFC giúp cả dự án dùng chung một bản hiện hành. Cách so sánh thay đổi theo GlobalId, xử lý liên kết bị mất và kiểm soát ai dùng bản nào.",
+    "category": "Quản lý dự án",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "Quản lý phiên bản mô hình IFC là việc ít được chú ý nhất khi nhà thầu bắt đầu áp dụng BIM, nhưng lại là nguyên nhân của nhiều rắc rối nhất. Mô hình thay đổi liên tục theo thiết kế: thêm lỗ mở, đổi tiết diện dầm, bỏ một bức tường. Nếu mỗi người giữ một tệp riêng trên máy, ban chỉ huy họp trên bản này, QS đối chiếu khối lượng trên bản khác, còn chủ đầu tư xem một bản cũ hơn nữa."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này trình bày cách tổ chức phiên bản mô hình IFC trong dự án thi công: một bản hiện hành duy nhất, so sánh thay đổi giữa các bản, xử lý liên kết dữ liệu bị mất khi cấu kiện bị xóa, và kiểm soát rõ ai đang dùng bản nào cho việc gì."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao mô hình IFC cần quản lý phiên bản chặt hơn bản vẽ?"
+      },
+      {
+        "type": "p",
+        "text": "Bản vẽ sai phiên bản thường gây lỗi ở một vị trí. Mô hình sai phiên bản ảnh hưởng rộng hơn, vì mô hình đã được dùng làm “neo” cho nhiều loại dữ liệu khác: cấu kiện gắn với hạng mục WBS để xem tiến độ 4D, gắn với dòng BOQ để đối chiếu khối lượng, gắn với vấn đề hiện trường, phiếu nghiệm thu, hợp đồng thầu phụ. Khi mô hình đổi, những liên kết này có thể còn đúng, có thể mất, có thể trỏ vào cấu kiện đã bị sửa."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Tiến độ 4D hiển thị sai nếu cấu kiện mới chưa được gắn WBS.",
+          "Đối chiếu khối lượng sai nếu BOQ liên kết với cấu kiện đã bị xóa.",
+          "Vấn đề hiện trường “mất chỗ” trên mô hình nếu cấu kiện được dựng lại với mã mới.",
+          "Chủ đầu tư xem bản cũ và góp ý về nội dung đã thay đổi."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Nguyên tắc tổ chức mô hình và phiên bản"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Mỗi mô hình có mã duy nhất trong dự án và thuộc một bộ môn: kiến trúc, kết cấu, cơ điện, hạ tầng, phối hợp.",
+          "Phiên bản mới của cùng mô hình được tải lên vào chính mô hình đó, không tạo mô hình mới mỗi lần cập nhật.",
+          "Chỉ có một phiên bản hiện hành tại một thời điểm; phiên bản cũ được lưu để tra cứu, không bị ghi đè.",
+          "Mỗi phiên bản có người tải, thời gian và ghi chú nguồn gốc (lần phát hành thiết kế, nội dung sửa đổi).",
+          "Mô hình không còn dùng được lưu trữ thay vì xóa, để giữ lịch sử liên kết."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Điều kiện kỹ thuật quan trọng nhất là mã định danh cấu kiện (GlobalId) phải ổn định giữa các lần xuất IFC. Nếu phần mềm thiết kế hoặc cách xuất làm thay đổi GlobalId mỗi lần, mọi cấu kiện đều bị coi là “xóa rồi thêm mới” và toàn bộ liên kết bị mất. Cần thống nhất với đơn vị dựng mô hình về điều này ngay từ đầu dự án."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "version-flow",
+          "kind": "flow",
+          "title": "Quy trình cập nhật phiên bản mô hình IFC",
+          "caption": "Phiên bản mới chỉ trở thành hiện hành sau khi xử lý xong; liên kết bị mất được giữ lại để người phụ trách quyết định.",
+          "alt": "Quy trình cập nhật mô hình IFC: tải phiên bản mới, kiểm tra và xử lý nền, trở thành bản hiện hành, so sánh với bản trước, xử lý liên kết bị mất, thông báo các bên liên quan.",
+          "highlight": 4,
+          "steps": [
+            {
+              "label": "Tải phiên bản mới",
+              "detail": "Vào đúng mô hình, kèm ghi chú nguồn"
+            },
+            {
+              "label": "Kiểm tra, xử lý",
+              "detail": "Tệp lỗi bị từ chối, không ghi dữ liệu dở"
+            },
+            {
+              "label": "Thành bản hiện hành",
+              "detail": "Liên kết còn GlobalId được giữ nguyên"
+            },
+            {
+              "label": "So sánh với bản trước",
+              "detail": "Thêm mới, bị xóa, thay đổi"
+            },
+            {
+              "label": "Xử lý liên kết mất",
+              "detail": "Gán lại hoặc gỡ có lý do"
+            },
+            {
+              "label": "Thông báo các bên",
+              "detail": "QS, kỹ thuật, hiện trường, chủ đầu tư"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "So sánh hai phiên bản mô hình như thế nào?"
+      },
+      {
+        "type": "p",
+        "text": "So sánh bằng mắt hai mô hình 3D gần như không thể với công trình lớn. Cách hiệu quả là so sánh theo dữ liệu: dùng GlobalId để ghép từng cấu kiện giữa hai phiên bản, rồi phân loại kết quả."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "compare-result",
+          "kind": "tree",
+          "title": "Kết quả so sánh hai phiên bản mô hình theo GlobalId",
+          "caption": "Cấu kiện bị xóa có liên kết ERP là nhóm cần xử lý trước; cấu kiện thay đổi cần xem lại khối lượng và tiến độ liên quan.",
+          "alt": "Sơ đồ cây kết quả so sánh phiên bản mô hình IFC: cấu kiện thêm mới, cấu kiện bị xóa kèm số liên kết ERP bị ảnh hưởng, cấu kiện thay đổi về loại, tên, tầng, vật liệu, khối lượng.",
+          "root": "So sánh phiên bản",
+          "children": [
+            {
+              "label": "Thêm mới",
+              "children": [
+                "Cần gán WBS, BOQ",
+                "Kiểm tra 4D chưa gán"
+              ]
+            },
+            {
+              "label": "Bị xóa",
+              "children": [
+                "Số liên kết ERP ảnh hưởng",
+                "Liên kết chuyển sang “mất”"
+              ]
+            },
+            {
+              "label": "Thay đổi",
+              "children": [
+                "Loại, tên, tag",
+                "Tầng",
+                "Vật liệu",
+                "Khối lượng"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Thông tin “bao nhiêu liên kết ERP nằm trên cấu kiện bị xóa” rất quan trọng: một cấu kiện bị xóa không có liên kết gì thì chỉ là thay đổi thiết kế; một cấu kiện bị xóa đang gắn với hợp đồng thầu phụ, phiếu nghiệm thu hay phát sinh thì cần người phụ trách xem xét ngay."
+      },
+      {
+        "type": "h2",
+        "text": "Xử lý liên kết bị mất khi cấu kiện thay đổi"
+      },
+      {
+        "type": "p",
+        "text": "Khi cấu kiện không còn trong phiên bản mới, liên kết của nó không nên bị xóa âm thầm. Cách xử lý an toàn là chuyển liên kết sang trạng thái “mất cấu kiện”, giữ nguyên lịch sử, và đưa ra gợi ý cấu kiện thay thế có cùng loại, tên, tag hoặc tầng. Người phụ trách chọn một trong hai:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Gán lại: chọn cấu kiện tương ứng trong phiên bản hiện hành – thường khi cấu kiện được dựng lại với mã mới.",
+          "Gỡ liên kết: khi cấu kiện thực sự bị bỏ khỏi thiết kế; bắt buộc ghi lý do để sau này còn tra được."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "Không có liên kết nào nên biến mất mà không có người quyết định và ghi lý do."
+      },
+      {
+        "type": "p",
+        "text": "Hệ thống không nên tự gán lại dù gợi ý trông hợp lý, vì hai cấu kiện cùng tên ở cùng tầng chưa chắc là một. Nếu cấu kiện bị xóa xuất hiện trở lại ở phiên bản sau với cùng GlobalId, liên kết cũ có thể được khôi phục tự động vì danh tính không đổi."
+      },
+      {
+        "type": "h2",
+        "text": "Ai dùng phiên bản nào cho việc gì?"
+      },
+      {
+        "type": "p",
+        "text": "Trong một dự án, các bên dùng mô hình cho mục đích khác nhau, và không phải lúc nào cũng nên dùng bản mới nhất ngay lập tức:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Ban chỉ huy, kỹ thuật, QS: làm việc trên bản hiện hành; mọi liên kết mới chỉ tạo trên bản hiện hành.",
+          "Tiến độ 4D, chi phí 5D, đối chiếu khối lượng: tính trên bản hiện hành và các liên kết còn hiệu lực.",
+          "Chủ đầu tư: xem bản đã được nhà thầu chủ động công bố, không tự động thấy mọi bản nội bộ đang chỉnh sửa.",
+          "Hồ sơ lưu trữ: các bản cũ được giữ lại để đối chiếu khi có tranh chấp hoặc khi lập hồ sơ hoàn công."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Đặc biệt với chủ đầu tư, nhà thầu nên công bố mô hình theo các mốc phát hành có kiểm soát, kèm ghi chú thay đổi, thay vì để chủ đầu tư thấy ngay mọi bản đang làm việc nội bộ."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ quản lý phiên bản mô hình như thế nào"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Mô hình có mã duy nhất trong dự án, bộ môn, trạng thái; lưu trữ thay vì xóa.",
+          "Tải phiên bản IFC2x3/IFC4 tối đa 2 GB, xử lý nền; tệp lỗi được báo rõ và dữ liệu dở được xóa sạch; phiên bản xử lý xong trở thành bản hiện hành và người tải được thông báo.",
+          "Liên kết tự chuyển sang phiên bản mới theo GlobalId; cấu kiện không còn thì liên kết chuyển sang “mất cấu kiện”, không bị xóa; cấu kiện quay lại thì liên kết được khôi phục. Mọi thay đổi liên kết được ghi lịch sử.",
+          "Tab Liên kết ERP liệt kê liên kết bị mất kèm gợi ý; người phụ trách gán lại hoặc gỡ có lý do – hệ thống không tự gán.",
+          "So sánh phiên bản theo GlobalId: thêm mới, bị xóa, thay đổi (loại, tên, tag, tầng, vật liệu, khối lượng) và số liên kết ERP trên cấu kiện bị xóa.",
+          "Công bố mô hình cho chủ đầu tư gắn với phiên bản đã xử lý tại thời điểm công bố; chủ đầu tư chỉ xem 3D."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Quản lý phiên bản mô hình không phải là việc của riêng người làm BIM. Khi mô hình đã gắn với tiến độ, khối lượng và hợp đồng, mỗi lần cập nhật là một lần dữ liệu quản lý có thể bị ảnh hưởng. Một bản hiện hành, so sánh có dữ liệu và xử lý liên kết có người chịu trách nhiệm là ba điều giữ cho mô hình đáng tin."
+      }
+    ],
+    "faq": [
+      {
+        "q": "GlobalId trong IFC là gì?",
+        "a": "GlobalId là mã định danh duy nhất của mỗi cấu kiện trong mô hình IFC. Khi mã này ổn định giữa các lần xuất, hệ thống nhận ra cùng một cấu kiện và giữ được liên kết dữ liệu."
+      },
+      {
+        "q": "Vì sao cập nhật mô hình xong thì mất hết liên kết?",
+        "a": "Thường do phần mềm hoặc cách xuất IFC tạo GlobalId mới cho mọi cấu kiện. Cần thống nhất với đơn vị dựng mô hình để giữ GlobalId ổn định."
+      },
+      {
+        "q": "Có nên xóa phiên bản mô hình cũ không?",
+        "a": "Không nên. Phiên bản cũ là bằng chứng về thiết kế tại từng thời điểm, hữu ích khi đối chiếu phát sinh, tranh chấp hoặc lập hồ sơ hoàn công."
+      },
+      {
+        "q": "Chủ đầu tư có tự động thấy phiên bản mô hình mới không?",
+        "a": "Nên để nhà thầu chủ động công bố. Trong ConBase, mô hình công bố cho chủ đầu tư gắn với phiên bản tại thời điểm công bố."
+      },
+      {
+        "q": "Liên kết bị mất có tự gán lại không?",
+        "a": "ConBase chỉ đưa gợi ý; người phụ trách quyết định gán lại hoặc gỡ liên kết có lý do. Liên kết chỉ tự khôi phục khi cấu kiện cũ quay lại với cùng GlobalId."
+      }
+    ]
+  },
+  "en": {
+    "slug": "ifc-model-version-control",
+    "title": "IFC Model Version Control: Compare, Lost Links, Current Version",
+    "description": "IFC model version control keeps the whole project on one current model. How to compare changes by GlobalId, handle lost data links and control who uses which version.",
+    "category": "Project management",
+    "author": "ConBase team",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "IFC model version control gets the least attention when a contractor starts using BIM, yet it causes the most trouble. Models change constantly with the design: an opening added, a beam resized, a wall removed. If everyone keeps a file on their own laptop, the site team meets on one version, the QS checks quantities on another and the client looks at an even older one."
+      },
+      {
+        "type": "p",
+        "text": "This article sets out how to organise IFC model versions on a construction project: one current version, data-based comparison between versions, handling links lost when elements are deleted, and clear control over who uses which version for what."
+      },
+      {
+        "type": "h2",
+        "text": "Why do IFC models need tighter version control than drawings?"
+      },
+      {
+        "type": "p",
+        "text": "A drawing in the wrong revision usually causes an error in one place. A model in the wrong version has wider effects, because the model has become an anchor for other data: elements linked to WBS items for 4D progress, to BOQ lines for quantity checks, to site issues, inspection records and subcontracts. When the model changes, those links may still be right, may be lost, or may point at an element that has been modified."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "4D progress is wrong if new elements have not been linked to the WBS.",
+          "Quantity checks are wrong if BOQ lines are linked to deleted elements.",
+          "Site issues “lose their place” on the model if elements are rebuilt with new identifiers.",
+          "The client reviews an old version and comments on content that has already changed."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Principles for organising models and versions"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Each model has a unique code within the project and belongs to one discipline: architecture, structure, MEP, infrastructure, coordination.",
+          "A new version of the same model is uploaded into that model, not created as a new model each time.",
+          "Only one version is current at a time; older versions are kept for reference and never overwritten.",
+          "Each version records who uploaded it, when, and a note on its origin (design issue, what changed).",
+          "Models no longer in use are archived rather than deleted, preserving link history."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "The most important technical condition is that element identifiers (GlobalId) stay stable between IFC exports. If the authoring tool or export settings change GlobalIds every time, every element looks “deleted and re-added” and all links are lost. Agree this with the modeller at the start of the project."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "version-flow",
+          "kind": "flow",
+          "title": "Updating an IFC model version",
+          "caption": "A new version only becomes current once processed; lost links are kept for the person in charge to decide on.",
+          "alt": "IFC model update process: upload a new version, check and process in the background, become the current version, compare with the previous version, resolve lost links, notify stakeholders.",
+          "highlight": 4,
+          "steps": [
+            {
+              "label": "Upload new version",
+              "detail": "Into the right model, with a source note"
+            },
+            {
+              "label": "Check and process",
+              "detail": "Bad files rejected, no partial data left"
+            },
+            {
+              "label": "Becomes current",
+              "detail": "Links with a matching GlobalId kept"
+            },
+            {
+              "label": "Compare with previous",
+              "detail": "Added, deleted, changed"
+            },
+            {
+              "label": "Resolve lost links",
+              "detail": "Reassign, or unlink with a reason"
+            },
+            {
+              "label": "Notify stakeholders",
+              "detail": "QS, engineering, site, client"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "How do you compare two model versions?"
+      },
+      {
+        "type": "p",
+        "text": "Comparing two 3D models by eye is almost impossible on a large project. The effective way is data-based: use the GlobalId to pair each element across the two versions, then classify the result."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "compare-result",
+          "kind": "tree",
+          "title": "Result of comparing two model versions by GlobalId",
+          "caption": "Deleted elements carrying ERP links come first; changed elements need their quantities and progress links reviewed.",
+          "alt": "Tree of IFC version comparison results: added elements, deleted elements with the number of affected ERP links, and elements changed in type, name, storey, material or quantity.",
+          "root": "Version comparison",
+          "children": [
+            {
+              "label": "Added",
+              "children": [
+                "Link to WBS and BOQ",
+                "Check unlinked in 4D"
+              ]
+            },
+            {
+              "label": "Deleted",
+              "children": [
+                "Number of ERP links hit",
+                "Links marked “lost”"
+              ]
+            },
+            {
+              "label": "Changed",
+              "children": [
+                "Type, name, tag",
+                "Storey",
+                "Material",
+                "Quantity"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Knowing how many ERP links sit on deleted elements matters: a deleted element with no links is just a design change; a deleted element linked to a subcontract, an inspection record or a variation needs the person in charge to look at it now."
+      },
+      {
+        "type": "h2",
+        "text": "Handling links lost when elements change"
+      },
+      {
+        "type": "p",
+        "text": "When an element no longer exists in the new version, its links should not disappear silently. The safe approach is to mark them as “element lost”, keep their history, and suggest replacement elements with the same type, name, tag or storey. The person in charge then chooses:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Reassign: pick the matching element in the current version – typically when the element was rebuilt with a new identifier.",
+          "Unlink: when the element has genuinely been removed from the design; a reason is mandatory so it can be traced later."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "No link should vanish without someone deciding and recording why."
+      },
+      {
+        "type": "p",
+        "text": "The system should not reassign by itself even when a suggestion looks plausible, because two elements with the same name on the same storey are not necessarily the same. If a deleted element reappears in a later version with the same GlobalId, its old links can be restored automatically because its identity has not changed."
+      },
+      {
+        "type": "h2",
+        "text": "Who uses which version, and for what?"
+      },
+      {
+        "type": "p",
+        "text": "Different parties use the model for different purposes, and not all of them should switch to the latest version immediately:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Site team, engineering, QS: work on the current version; new links are only created on the current version.",
+          "4D progress, 5D cost, quantity checks: calculated on the current version and its active links.",
+          "Client: sees the version the contractor has deliberately published, not every internal work-in-progress version.",
+          "Archive: older versions are kept for comparison in disputes or when preparing as-built records."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "For the client in particular, publish models at controlled issue points with a change note, rather than letting the client see every internal version as it is worked on."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports model version control"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Models have a unique code within the project, a discipline and a status; they are archived rather than deleted.",
+          "Upload IFC2x3/IFC4 versions up to 2 GB, processed in the background; bad files are reported clearly and partial data is removed; a processed version becomes current and the uploader is notified.",
+          "Links move to the new version by GlobalId; links on missing elements become “element lost” rather than being deleted, and are restored if the element returns. Every link change is logged.",
+          "The ERP links tab lists lost links with suggestions; the person in charge reassigns or unlinks with a reason – the system never reassigns by itself.",
+          "Version comparison by GlobalId: added, deleted, changed (type, name, tag, storey, material, quantity) and the number of ERP links on deleted elements.",
+          "A model published to the client is tied to the processed version at the time of publishing; the client has a view-only 3D viewer."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Model version control is not just the BIM person’s job. Once the model is linked to progress, quantities and contracts, every update can affect management data. One current version, data-based comparison and accountable handling of lost links are what keep the model trustworthy."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is a GlobalId in IFC?",
+        "a": "A GlobalId is the unique identifier of each element in an IFC model. When it stays stable between exports, the system recognises the same element and keeps its data links."
+      },
+      {
+        "q": "Why did all our links disappear after a model update?",
+        "a": "Usually because the authoring tool or export settings generated new GlobalIds for every element. Agree with the modeller to keep GlobalIds stable."
+      },
+      {
+        "q": "Should old model versions be deleted?",
+        "a": "No. Older versions are evidence of the design at each point in time, useful for variations, disputes and as-built records."
+      },
+      {
+        "q": "Does the client see a new model version automatically?",
+        "a": "The contractor should decide when to publish. In ConBase, a model published to the client is tied to the version at the time of publishing."
+      },
+      {
+        "q": "Are lost links reassigned automatically?",
+        "a": "ConBase only suggests candidates; the person in charge reassigns or unlinks with a reason. Links are restored automatically only when the original element returns with the same GlobalId."
+      }
+    ]
+  }
+}

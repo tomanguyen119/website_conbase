@@ -1,0 +1,456 @@
+{
+  "key": "drawing-revision-control",
+  "published": "2026-12-18",
+  "cover": "documentVersions",
+  "modules": [
+    "documents"
+  ],
+  "related": [
+    "project-document-control",
+    "shop-drawing-approval",
+    "ifc-model-versioning",
+    "handover-documents"
+  ],
+  "vi": {
+    "slug": "kiem-soat-phien-ban-ban-ve-thi-cong",
+    "title": "Kiểm soát phiên bản bản vẽ: tránh thi công theo bản vẽ cũ",
+    "description": "Kiểm soát phiên bản bản vẽ giúp công trường luôn thi công theo bản mới nhất. Quy tắc ký hiệu sửa đổi, phát hành, thu hồi bản cũ và xác nhận hiện trường đã nhận.",
+    "category": "Quản lý thi công",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "Kiểm soát phiên bản bản vẽ là một trong những việc “nhỏ” nhưng hậu quả lớn nhất trên công trường. Chỉ cần một tổ đội thi công theo bản vẽ đã bị thay thế – sai cao độ, sai vị trí lỗ chờ, sai tiết diện – là phải đục phá, làm lại, kéo theo tranh cãi ai chịu chi phí. Phần lớn các trường hợp không do thiếu bản vẽ mới, mà do bản cũ vẫn còn lưu hành song song."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này tập trung vào kỷ luật phiên bản bản vẽ ở cấp công trường: cách ký hiệu sửa đổi, phát hành bản mới, thu hồi bản cũ, và cách chứng minh hiện trường đã nhận đúng bản. Đây là phần bổ sung cho công tác quản lý hồ sơ dự án nói chung."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao công trường vẫn thi công theo bản vẽ cũ?"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Bản vẽ mới được gửi qua email hoặc nhóm chat cho một vài người, không đến được tổ đội trực tiếp thi công.",
+          "Bản in cũ vẫn dán trên bàn làm việc của tổ đội, không ai thu hồi.",
+          "Tên tệp không thể hiện lần sửa đổi, hoặc mỗi bên đặt tên một kiểu.",
+          "Không có danh sách “bản hiện hành” để đối chiếu nhanh trước khi thi công.",
+          "Thầu phụ nhận bản vẽ trực tiếp từ tư vấn, bỏ qua ban chỉ huy.",
+          "Sửa đổi nhỏ được trao đổi miệng, không có bản vẽ phát hành lại."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Điểm chung là không có một nơi duy nhất trả lời câu hỏi: “bản vẽ này hiện đang ở lần sửa đổi nào?”. Khi câu trả lời phụ thuộc vào việc hỏi ai, sai sót chỉ còn là vấn đề thời gian."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "scattered-vs-controlled",
+          "kind": "compare",
+          "title": "Bản vẽ phân tán và bản vẽ có kiểm soát phiên bản",
+          "caption": "Kiểm soát phiên bản không cần phức tạp: một nơi lưu, một quy tắc ký hiệu, một danh sách bản hiện hành và thu hồi bản cũ có xác nhận.",
+          "alt": "So sánh bản vẽ phân tán qua email, chat, bản in với bản vẽ có kiểm soát phiên bản trên một hệ thống: ký hiệu sửa đổi, lưu bản cũ, ghi chú thay đổi, thu hồi có xác nhận.",
+          "left": {
+            "title": "Bản vẽ phân tán",
+            "items": [
+              "Gửi qua email, chat, mỗi người một bản",
+              "Tên tệp tùy ý, không rõ lần sửa đổi",
+              "Bản in cũ không được thu hồi",
+              "Không biết ai đã nhận bản mới"
+            ]
+          },
+          "right": {
+            "title": "Có kiểm soát phiên bản",
+            "items": [
+              "Một nơi lưu, mỗi bản vẽ một mã cố định",
+              "Phiên bản mới giữ bản cũ, kèm ghi chú thay đổi",
+              "Danh sách bản hiện hành để đối chiếu",
+              "Thu hồi bản cũ, hiện trường xác nhận đã nhận"
+            ]
+          }
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Quy tắc ký hiệu phiên bản bản vẽ nên thống nhất thế nào?"
+      },
+      {
+        "type": "p",
+        "text": "Mỗi bản vẽ cần một mã cố định không đổi qua các lần sửa (ví dụ theo bộ môn, hạng mục, số thứ tự) và một ký hiệu lần sửa đổi tăng dần. Quy ước cụ thể nên thống nhất với chủ đầu tư và tư vấn thiết kế ngay từ đầu dự án, ghi vào quy trình trao đổi hồ sơ. Một số nguyên tắc chung:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Mã bản vẽ không đổi khi sửa đổi; chỉ ký hiệu lần sửa thay đổi.",
+          "Phân biệt bản để xem xét, góp ý với bản phát hành cho thi công.",
+          "Mỗi lần sửa đổi có mô tả ngắn: sửa gì, vì sao, theo yêu cầu nào.",
+          "Vùng thay đổi được khoanh trên bản vẽ để người thi công thấy ngay.",
+          "Bản vẽ thi công phải ghi rõ trạng thái “phát hành cho thi công” và ngày phát hành."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "Câu hỏi “đây có phải bản mới nhất không?” phải được trả lời trong vài giây, không phải bằng một cuộc gọi."
+      },
+      {
+        "type": "h2",
+        "text": "Phát hành và thu hồi bản vẽ trên công trường"
+      },
+      {
+        "type": "p",
+        "text": "Phát hành bản mới mới là một nửa công việc. Nửa còn lại – thường bị bỏ qua – là đảm bảo bản cũ không còn được dùng. Một quy trình gọn cho mỗi lần sửa đổi:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "revision-cycle",
+          "kind": "flow",
+          "title": "Vòng xử lý một lần sửa đổi bản vẽ trên công trường",
+          "caption": "Bước thu hồi bản cũ và xác nhận hiện trường đã nhận thường bị bỏ qua nhưng là bước ngăn thi công sai.",
+          "alt": "Quy trình kiểm soát sửa đổi bản vẽ: nhận bản sửa đổi, kiểm tra và ghi chú thay đổi, cập nhật phiên bản mới, phân phối cho người thi công, thu hồi bản cũ, xác nhận hiện trường đã nhận.",
+          "highlight": 4,
+          "steps": [
+            {
+              "label": "Nhận bản sửa đổi",
+              "detail": "Từ tư vấn hoặc bộ phận kỹ thuật"
+            },
+            {
+              "label": "Kiểm tra, ghi chú",
+              "detail": "Sửa gì, ảnh hưởng hạng mục nào"
+            },
+            {
+              "label": "Cập nhật phiên bản",
+              "detail": "Cùng mã tài liệu, giữ bản cũ"
+            },
+            {
+              "label": "Phân phối",
+              "detail": "Đến tổ đội, thầu phụ liên quan"
+            },
+            {
+              "label": "Thu hồi bản cũ",
+              "detail": "Bản in cũ đóng dấu hoặc hủy"
+            },
+            {
+              "label": "Xác nhận đã nhận",
+              "detail": "Người nhận ký hoặc xác nhận"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Bản in trên công trường"
+      },
+      {
+        "type": "p",
+        "text": "Dù có hệ thống số, công trường vẫn dùng bản in. Cách quản lý thực tế là giữ một “bộ bản vẽ hiện hành” tại văn phòng ban chỉ huy, do một người phụ trách; mọi bản in phát cho tổ đội đều ghi lần sửa đổi và được thu hồi khi có bản mới. Bản cũ cần giữ để làm hồ sơ thì đóng dấu “hết hiệu lực” rõ ràng. Mã QR dẫn tới bản hiện hành trên hệ thống là một cách hỗ trợ, nhưng không thay được việc thu hồi bản in."
+      },
+      {
+        "type": "h2",
+        "text": "Ai chịu trách nhiệm kiểm soát bản vẽ?"
+      },
+      {
+        "type": "p",
+        "text": "Mỗi dự án cần một người kiểm soát tài liệu – có thể là kỹ sư kỹ thuật của ban chỉ huy kiêm nhiệm. Vai trò này nhận bản vẽ từ tư vấn, cập nhật phiên bản, phân phối, theo dõi thu hồi. Chỉ huy trưởng chịu trách nhiệm cuối cùng về việc thi công đúng bản. Thầu phụ phải được yêu cầu trong hợp đồng chỉ thi công theo bản vẽ do ban chỉ huy phát hành, không theo bản nhận trực tiếp từ nguồn khác."
+      },
+      {
+        "type": "h2",
+        "text": "Liên hệ giữa phiên bản bản vẽ, phát sinh và hoàn công"
+      },
+      {
+        "type": "p",
+        "text": "Mỗi lần sửa đổi bản vẽ là một sự kiện có thể ảnh hưởng chi phí và tiến độ. Ghi chú thay đổi rõ ràng giúp bộ phận hợp đồng đánh giá phát sinh, giúp QS cập nhật khối lượng, và là căn cứ khi lập bản vẽ hoàn công. Lưu đủ các bản cũ cũng là bằng chứng khi có tranh chấp về việc “tại thời điểm thi công, bản vẽ nào có hiệu lực”."
+      },
+      {
+        "type": "h2",
+        "text": "Kiểm tra nhanh trước khi thi công một hạng mục"
+      },
+      {
+        "type": "p",
+        "text": "Ngoài quy trình phát hành, nên đưa một bước kiểm tra phiên bản vào trình tự chuẩn bị thi công – đặc biệt với hạng mục sẽ bị che khuất hoặc khó sửa như cốt thép, ống chờ âm sàn, cọc. Kỹ sư phụ trách hạng mục trả lời năm câu hỏi trước khi cho tổ đội bắt đầu:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Bản vẽ tổ đội đang cầm có đúng mã và lần sửa đổi trong danh sách hiện hành không?",
+          "Có sửa đổi nào đang chờ phát hành hoặc đang trình duyệt ảnh hưởng hạng mục này không?",
+          "Bản vẽ của bộ môn liên quan (kết cấu, cơ điện) có cùng thời điểm phát hành, đã phối hợp chưa?",
+          "Thầu phụ tham gia hạng mục đã nhận và xác nhận bản mới chưa?",
+          "Vật liệu, mẫu dùng cho hạng mục đã được chủ đầu tư chấp thuận theo đúng bản vẽ này chưa?"
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Năm câu hỏi này mất vài phút, nhưng tránh được những lần đục phá tốn kém hơn nhiều. Kết quả kiểm tra có thể ghi ngắn trong nhật ký thi công của ngày bắt đầu hạng mục."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ kiểm soát phiên bản bản vẽ như thế nào"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Tải bản vẽ PDF, DWG, ảnh và các định dạng văn phòng phổ biến (tối đa 50 MB), có kiểm tra định dạng thật của tệp và mã băm SHA-256.",
+          "Mỗi tài liệu có số hiệu tự động cố định; phiên bản mới giữ nguyên bản cũ, kèm ghi chú thay đổi; tải được bất kỳ phiên bản nào.",
+          "Tài liệu gắn với dự án, kế thừa phân quyền dự án; liên kết được với hợp đồng, nghiệm thu, nhật ký, vấn đề hiện trường và các chứng từ khác.",
+          "Công bố bản vẽ cho chủ đầu tư theo phiên bản; khi có bản mới, nhà thầu chủ động công bố phiên bản mới."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Sổ đăng ký bản vẽ theo revision, phiếu chuyển giao (transmittal), RFI, so sánh nội dung hai phiên bản, trình xem PDF/DWG có ghi chú trực tiếp và cây thư mục tài liệu hiện chưa có trong ConBase – các tính năng này đang trong lộ trình phát triển. Trong thời gian đó, doanh nghiệp có thể kết hợp số hiệu tài liệu, ghi chú phiên bản và quy trình thu hồi bản in nêu trên."
+      },
+      {
+        "type": "p",
+        "text": "Không có hệ thống nào ngăn được thi công sai nếu bản cũ vẫn nằm trên bàn tổ đội. Kiểm soát phiên bản bản vẽ hiệu quả là sự kết hợp của một nơi lưu duy nhất, quy tắc ký hiệu rõ ràng và kỷ luật thu hồi bản cũ – và mỗi lần sửa đổi đều để lại dấu vết."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Làm sao biết bản vẽ trên công trường là bản mới nhất?",
+        "a": "Đối chiếu mã bản vẽ và ký hiệu lần sửa đổi với danh sách bản hiện hành do người kiểm soát tài liệu quản lý trên hệ thống. Nếu không đối chiếu được nhanh, quy trình kiểm soát chưa đủ."
+      },
+      {
+        "q": "Có cần giữ lại bản vẽ cũ không?",
+        "a": "Có. Bản cũ là bằng chứng về thiết kế tại thời điểm thi công, cần cho đánh giá phát sinh, tranh chấp và hồ sơ hoàn công. Bản in cũ trên công trường thì phải thu hồi hoặc đóng dấu hết hiệu lực."
+      },
+      {
+        "q": "Thầu phụ nhận bản vẽ trực tiếp từ tư vấn có được không?",
+        "a": "Không nên. Hợp đồng thầu phụ nên quy định chỉ thi công theo bản vẽ do ban chỉ huy phát hành, để ban chỉ huy kiểm soát được phiên bản."
+      },
+      {
+        "q": "ConBase có sổ đăng ký bản vẽ theo revision không?",
+        "a": "Chưa. ConBase hiện quản lý phiên bản theo từng tài liệu với ghi chú thay đổi; sổ đăng ký bản vẽ, transmittal và RFI đang trong lộ trình phát triển."
+      },
+      {
+        "q": "Sửa đổi nhỏ có cần phát hành lại bản vẽ không?",
+        "a": "Nên có văn bản hoặc bản vẽ sửa đổi kèm ghi chú, kể cả khi thay đổi nhỏ. Trao đổi miệng không để lại căn cứ khi nghiệm thu hay xử lý phát sinh."
+      }
+    ]
+  },
+  "en": {
+    "slug": "drawing-revision-control",
+    "title": "Drawing Revision Control: Stop Building From Superseded Drawings",
+    "description": "Drawing revision control keeps the site building to the latest issue. Rules for revision codes, issuing new revisions, withdrawing old prints and confirming receipt.",
+    "category": "Site management",
+    "author": "ConBase team",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Drawing revision control is one of those “small” tasks with the largest consequences on site. It takes only one crew working from a superseded drawing – wrong level, wrong sleeve position, wrong section – to cause breaking out, rework and an argument about who pays. In most cases the new drawing existed; the problem was that the old one was still in circulation."
+      },
+      {
+        "type": "p",
+        "text": "This article focuses on drawing revision discipline at site level: how to mark revisions, issue new ones, withdraw old ones and prove the site received the right version. It complements general project document control."
+      },
+      {
+        "type": "h2",
+        "text": "Why do sites still build from old drawings?"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "New drawings are sent by email or chat to a few people and never reach the crew doing the work.",
+          "Old prints are still pinned on the crew’s table and nobody collects them.",
+          "File names do not show the revision, or each party names files differently.",
+          "There is no list of “current drawings” to check quickly before work starts.",
+          "Subcontractors receive drawings directly from the designer, bypassing the site team.",
+          "Minor changes are agreed verbally with no reissued drawing."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "What these have in common is the lack of one place that answers: “which revision is this drawing at now?”. When the answer depends on whom you ask, an error is only a matter of time."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "scattered-vs-controlled",
+          "kind": "compare",
+          "title": "Scattered drawings versus revision-controlled drawings",
+          "caption": "Revision control need not be complicated: one store, one numbering rule, one list of current drawings and confirmed withdrawal of old ones.",
+          "alt": "Comparison of drawings scattered through email, chat and prints with revision-controlled drawings in one system: revision codes, old versions kept, change notes, confirmed withdrawal.",
+          "left": {
+            "title": "Scattered drawings",
+            "items": [
+              "Sent by email and chat, everyone has a copy",
+              "Arbitrary file names, unclear revision",
+              "Old prints never withdrawn",
+              "No idea who received the new issue"
+            ]
+          },
+          "right": {
+            "title": "Revision-controlled",
+            "items": [
+              "One store, one fixed number per drawing",
+              "New versions keep old ones, with change notes",
+              "A list of current drawings to check against",
+              "Old prints withdrawn, site confirms receipt"
+            ]
+          }
+        }
+      },
+      {
+        "type": "h2",
+        "text": "How should drawing revisions be numbered?"
+      },
+      {
+        "type": "p",
+        "text": "Each drawing needs a fixed number that never changes across revisions (for example by discipline, package and sequence) and an increasing revision mark. The exact convention should be agreed with the client and designer at project start and written into the document exchange procedure. Some general rules:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "The drawing number stays the same; only the revision mark changes.",
+          "Distinguish drawings issued for review and comment from drawings issued for construction.",
+          "Every revision carries a short description: what changed, why, at whose request.",
+          "Changed areas are clouded on the drawing so the crew sees them at once.",
+          "Construction drawings clearly state “issued for construction” and the issue date."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "“Is this the latest drawing?” should be answered in seconds, not with a phone call."
+      },
+      {
+        "type": "h2",
+        "text": "Issuing and withdrawing drawings on site"
+      },
+      {
+        "type": "p",
+        "text": "Issuing the new revision is only half the job. The other half – often skipped – is making sure the old one is no longer used. A lean procedure for each revision:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "revision-cycle",
+          "kind": "flow",
+          "title": "Handling one drawing revision on site",
+          "caption": "Withdrawing old prints and confirming the site received the new issue are the steps most often skipped – and the ones that prevent building from the wrong drawing.",
+          "alt": "Drawing revision control process: receive the revision, review and note changes, update to a new version, distribute to the crews, withdraw old prints, confirm the site received it.",
+          "highlight": 4,
+          "steps": [
+            {
+              "label": "Receive revision",
+              "detail": "From the designer or engineering team"
+            },
+            {
+              "label": "Review and note",
+              "detail": "What changed, which items are affected"
+            },
+            {
+              "label": "Update the version",
+              "detail": "Same document number, old one kept"
+            },
+            {
+              "label": "Distribute",
+              "detail": "To the crews and subcontractors concerned"
+            },
+            {
+              "label": "Withdraw old prints",
+              "detail": "Stamp as superseded or destroy"
+            },
+            {
+              "label": "Confirm receipt",
+              "detail": "Recipient signs or confirms"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Printed drawings on site"
+      },
+      {
+        "type": "p",
+        "text": "Even with a digital system, sites use prints. The practical approach is to keep one “current set” in the site office under one person’s control; every print handed to a crew shows its revision and is collected when a new one is issued. Old prints kept for the record are clearly stamped “superseded”. A QR code pointing to the current version helps, but does not replace collecting old prints."
+      },
+      {
+        "type": "h2",
+        "text": "Who is responsible for drawing control?"
+      },
+      {
+        "type": "p",
+        "text": "Each project needs a document controller – often a site engineer doing it alongside other duties. This role receives drawings from the designer, updates versions, distributes them and tracks withdrawals. The construction manager is ultimately responsible for building to the right drawing. Subcontracts should require subcontractors to build only from drawings issued by the site team, not from copies received elsewhere."
+      },
+      {
+        "type": "h2",
+        "text": "How drawing revisions relate to variations and as-builts"
+      },
+      {
+        "type": "p",
+        "text": "Every drawing revision is an event that may affect cost and time. Clear change notes help the contracts team assess variations, help the QS update quantities and support the as-built drawings. Keeping every old version is also evidence if there is ever a dispute over which drawing was valid when the work was done."
+      },
+      {
+        "type": "h2",
+        "text": "A quick check before starting a work item"
+      },
+      {
+        "type": "p",
+        "text": "Beyond the issue procedure, build a revision check into the preparation of each work item – especially items that will be covered up or are hard to fix, such as rebar, cast-in sleeves and piles. The engineer in charge answers five questions before the crew starts:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Does the crew’s drawing match the number and revision on the current list?",
+          "Is any revision pending issue or under review that affects this item?",
+          "Are the related disciplines’ drawings (structure, MEP) from the same issue and coordinated?",
+          "Have the subcontractors involved received and confirmed the new revision?",
+          "Have the materials and samples for this item been approved by the client against this drawing?"
+        ]
+      },
+      {
+        "type": "p",
+        "text": "These five questions take minutes and avoid far more expensive breaking out. The result can be noted briefly in the site diary on the day the item starts."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports drawing revision control"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Upload PDF, DWG, images and common office formats (up to 50 MB), with true file-type checks and a SHA-256 hash.",
+          "Every document gets a fixed automatic number; a new version keeps the old ones, with a change note; any version can be downloaded.",
+          "Documents belong to a project and inherit project permissions; they can be linked to contracts, acceptances, site diaries, site issues and other records.",
+          "Drawings are published to the client by version; when a new version exists, the contractor publishes it deliberately."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "A revision-based drawing register, transmittals, RFIs, content comparison between versions, a PDF/DWG viewer with markups and a document folder tree are not yet available in ConBase – they are on the roadmap. In the meantime, companies can combine document numbers, version notes and the print withdrawal routine described above."
+      },
+      {
+        "type": "p",
+        "text": "No system prevents building from the wrong drawing if the old print is still on the crew’s table. Effective revision control combines one store, a clear numbering rule and the discipline to withdraw old prints – with a trace left by every revision."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How do I know the drawing on site is the latest?",
+        "a": "Check its number and revision mark against the current drawing list kept in the system by the document controller. If that check is not quick, revision control is not good enough."
+      },
+      {
+        "q": "Should old drawings be kept?",
+        "a": "Yes. Old versions are evidence of the design at the time of construction and are needed for variations, disputes and as-built records. Old prints on site must be withdrawn or stamped as superseded."
+      },
+      {
+        "q": "Can subcontractors take drawings directly from the designer?",
+        "a": "It is better not to. Subcontracts should state that work follows only drawings issued by the site team, so the team stays in control of revisions."
+      },
+      {
+        "q": "Does ConBase have a revision-based drawing register?",
+        "a": "Not yet. ConBase manages versions per document with change notes; a drawing register, transmittals and RFIs are on the roadmap."
+      },
+      {
+        "q": "Do minor changes need a reissued drawing?",
+        "a": "There should be a written instruction or revised drawing with a change note even for small changes. Verbal agreements leave no basis for acceptance or variation claims."
+      }
+    ]
+  }
+}

@@ -1,0 +1,499 @@
+{
+  "key": "supplier-prequalification",
+  "published": "2026-12-18",
+  "cover": "supplierRegistry",
+  "modules": [
+    "portals",
+    "procurement"
+  ],
+  "related": [
+    "supplier-portal",
+    "partner-master-data",
+    "rfq-sealed-quotation",
+    "subcontractor-bid-evaluation"
+  ],
+  "vi": {
+    "slug": "ho-so-nang-luc-nha-cung-cap-thau-phu",
+    "title": "Hồ sơ năng lực nhà cung cấp, thầu phụ: duyệt trước khi mời báo giá",
+    "description": "Hồ sơ năng lực nhà cung cấp và thầu phụ nên được duyệt trước khi mời báo giá. Tiêu chí đánh giá, giấy tờ có hạn hiệu lực, xác minh, tạm ngưng và theo dõi hết hạn.",
+    "category": "Quản lý mua hàng",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "Hồ sơ năng lực nhà cung cấp và thầu phụ thường chỉ được xem đến khi đã chọn xong đơn vị và chuẩn bị ký hợp đồng. Lúc đó, nếu phát hiện giấy phép đã hết hạn, chứng chỉ không phù hợp hay năng lực tài chính yếu, phòng mua hàng rơi vào thế khó: hủy kết quả thì mất thời gian, giữ nguyên thì chấp nhận rủi ro. Cách làm tốt hơn là đánh giá sơ tuyển trước – chỉ những đơn vị đã được duyệt hồ sơ mới được mời báo giá."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này trình bày cách xây dựng quy trình sơ tuyển nhà cung cấp và thầu phụ: tiêu chí đánh giá, giấy tờ cần thu thập, cách theo dõi hạn hiệu lực, các trạng thái duyệt và cách gắn sơ tuyển với quy trình mua hàng."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao cần duyệt hồ sơ năng lực trước khi mời báo giá?"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Tránh lãng phí công sức so sánh báo giá của đơn vị không đủ điều kiện ký hợp đồng.",
+          "Giảm áp lực “đã chọn rồi thì cho qua” khi phát hiện vấn đề muộn.",
+          "Tạo danh sách đối tác đủ điều kiện để mời nhanh khi có nhu cầu gấp.",
+          "Bảo vệ người mua: quyết định mời ai có căn cứ, không phụ thuộc quan hệ cá nhân.",
+          "Phát hiện sớm đối tác đã từng bị loại hoặc có vấn đề với doanh nghiệp."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "Năng lực nên được kiểm tra trước khi xem giá, để giá thấp không che mắt người quyết định."
+      },
+      {
+        "type": "h2",
+        "text": "Tiêu chí đánh giá hồ sơ năng lực gồm những gì?"
+      },
+      {
+        "type": "p",
+        "text": "Tiêu chí cụ thể tùy loại hàng hóa, dịch vụ và quy mô gói, nhưng thường gồm năm nhóm:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Pháp lý: đăng ký doanh nghiệp, đăng ký thuế, các giấy phép ngành nghề có điều kiện.",
+          "Năng lực tài chính: vốn điều lệ, báo cáo tài chính các năm gần nhất, khả năng chịu được điều khoản thanh toán của dự án.",
+          "Năng lực kỹ thuật: nhân sự, thiết bị, chứng chỉ hệ thống quản lý chất lượng, năng lực sản xuất hoặc cung ứng.",
+          "Kinh nghiệm: số năm hoạt động trong chuyên ngành, các công trình tương tự, giá trị hợp đồng lớn nhất từng thực hiện.",
+          "Phạm vi cung ứng: vật tư, chuyên ngành có thể đảm nhận, khu vực phục vụ, thời gian giao hàng, số lượng đặt tối thiểu."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Với thầu phụ, kinh nghiệm và giá trị hợp đồng tối đa theo từng chuyên ngành đặc biệt quan trọng: một tổ đội làm tốt hoàn thiện nhà ở chưa chắc đủ năng lực cho gói cơ điện của nhà xưởng. Với nhà cung cấp, danh mục vật tư cung ứng kèm thời gian giao hàng giúp lập kế hoạch mua hàng thực tế hơn."
+      },
+      {
+        "type": "h3",
+        "text": "Sơ tuyển theo mức độ rủi ro"
+      },
+      {
+        "type": "p",
+        "text": "Không phải đối tác nào cũng cần hồ sơ dày như nhau. Nhà cung cấp văn phòng phẩm hay vật tư phụ giá trị nhỏ chỉ cần giấy tờ pháp lý cơ bản; nhà cung cấp thép, bê tông thương phẩm hay thầu phụ kết cấu, cơ điện cần đánh giá đầy đủ cả tài chính, kỹ thuật và kinh nghiệm. Phân nhóm theo mức độ rủi ro giúp phòng mua hàng tập trung công sức vào nơi quan trọng, đồng thời không làm nản lòng các đối tác nhỏ."
+      },
+      {
+        "type": "h2",
+        "text": "Giấy tờ có hạn hiệu lực: theo dõi thế nào?"
+      },
+      {
+        "type": "p",
+        "text": "Nhiều giấy tờ trong hồ sơ năng lực có thời hạn: chứng chỉ ISO, giấy phép, hợp đồng bảo hiểm. Một hồ sơ đạt hôm nay có thể không còn đạt sau sáu tháng. Vì vậy, với mỗi giấy tờ, cần lưu số hiệu, ngày cấp, ngày hết hạn và bản scan, đồng thời có danh sách giấy tờ sắp hết hạn để nhắc đối tác bổ sung."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "legal-docs",
+          "kind": "matrix",
+          "title": "Giấy tờ thường gặp trong hồ sơ năng lực",
+          "caption": "Mỗi giấy tờ cần số hiệu, ngày cấp, ngày hết hạn (nếu có) và bản lưu; giấy tờ có thời hạn phải được theo dõi định kỳ.",
+          "alt": "Bảng giấy tờ hồ sơ năng lực nhà cung cấp và thầu phụ: đăng ký doanh nghiệp, đăng ký thuế, chứng chỉ ISO, giấy phép ngành nghề, báo cáo tài chính, bảo hiểm, kèm việc cần kiểm tra và tính thời hạn.",
+          "corner": "Giấy tờ",
+          "columns": [
+            "Kiểm tra gì",
+            "Thời hạn"
+          ],
+          "rows": [
+            {
+              "label": "Đăng ký doanh nghiệp",
+              "cells": [
+                "Tên, mã số, ngành nghề",
+                "Theo lần thay đổi"
+              ]
+            },
+            {
+              "label": "Đăng ký thuế",
+              "cells": [
+                "Mã số thuế, tình trạng",
+                "Theo lần thay đổi"
+              ]
+            },
+            {
+              "label": "Chứng chỉ ISO",
+              "cells": [
+                "Phạm vi chứng nhận",
+                "Có hạn hiệu lực"
+              ]
+            },
+            {
+              "label": "Giấy phép ngành nghề",
+              "cells": [
+                "Đúng loại công việc",
+                "Thường có hạn"
+              ]
+            },
+            {
+              "label": "Báo cáo tài chính",
+              "cells": [
+                "Doanh thu, nợ, lãi lỗ",
+                "Cập nhật hằng năm"
+              ]
+            },
+            {
+              "label": "Bảo hiểm",
+              "cells": [
+                "Phạm vi, giá trị bảo hiểm",
+                "Có hạn hiệu lực"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Xác minh giấy tờ"
+      },
+      {
+        "type": "p",
+        "text": "Thu thập chưa đủ, cần có người xác minh: đối chiếu bản scan với bản gốc hoặc nguồn tra cứu chính thức, kiểm tra thông tin khớp với hồ sơ đối tác. Giấy tờ đã xác minh nên được khóa – không xóa được, chỉ bổ sung bản mới khi gia hạn – để giữ lịch sử và tránh việc thay thế âm thầm. Người xác minh và thời điểm xác minh phải được ghi lại."
+      },
+      {
+        "type": "h2",
+        "text": "Các trạng thái duyệt và quy trình sơ tuyển"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "prequal-flow",
+          "kind": "flow",
+          "title": "Quy trình sơ tuyển nhà cung cấp và thầu phụ",
+          "caption": "Chỉ đối tác đã được duyệt hồ sơ mới được mời báo giá và đặt hàng; từ chối hoặc tạm ngưng luôn kèm lý do.",
+          "alt": "Quy trình sơ tuyển nhà cung cấp và thầu phụ: đăng ký hoặc lập hồ sơ đối tác, nộp giấy tờ pháp lý có hạn, xác minh giấy tờ, duyệt hồ sơ năng lực, được mời báo giá và đặt hàng, theo dõi hạn và tạm ngưng khi cần.",
+          "highlight": 3,
+          "steps": [
+            {
+              "label": "Đăng ký, lập hồ sơ",
+              "detail": "Tự đăng ký qua cổng hoặc do mua hàng lập"
+            },
+            {
+              "label": "Nộp giấy tờ",
+              "detail": "Số hiệu, ngày cấp, ngày hết hạn"
+            },
+            {
+              "label": "Xác minh",
+              "detail": "Người có thẩm quyền đối chiếu"
+            },
+            {
+              "label": "Duyệt hồ sơ năng lực",
+              "detail": "Đã duyệt, từ chối có lý do"
+            },
+            {
+              "label": "Mời báo giá, đặt hàng",
+              "detail": "Chỉ đối tác đã duyệt"
+            },
+            {
+              "label": "Theo dõi, tạm ngưng",
+              "detail": "Giấy tờ hết hạn, vi phạm"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Bốn trạng thái là đủ cho hầu hết doanh nghiệp: Chờ duyệt, Đã duyệt, Từ chối và Tạm ngưng. Từ chối và tạm ngưng phải có lý do, vì đối tác có quyền được biết, và vì người mua sau này cần hiểu tại sao một đơn vị không còn trong danh sách. Tạm ngưng khác từ chối ở chỗ có thể khôi phục khi đối tác khắc phục, ví dụ gia hạn chứng chỉ."
+      },
+      {
+        "type": "h2",
+        "text": "Gắn sơ tuyển với quy trình mua hàng"
+      },
+      {
+        "type": "p",
+        "text": "Sơ tuyển chỉ có tác dụng khi được thực thi trong quy trình: hệ thống không cho mời báo giá hoặc lập đơn hàng với đối tác chưa được duyệt hồ sơ. Nếu chỉ là “quy định trên giấy”, trong lúc gấp người mua vẫn sẽ mời đơn vị quen. Đồng thời, hồ sơ năng lực cần được xem lại định kỳ – ví dụ hằng năm hoặc khi đối tác được giao gói có giá trị vượt mức đã đánh giá."
+      },
+      {
+        "type": "p",
+        "text": "Đánh giá sau thực hiện (giao hàng đúng hạn, chất lượng, hợp tác) bổ sung cho sơ tuyển: sơ tuyển trả lời “có đủ điều kiện không”, đánh giá sau thực hiện trả lời “làm có tốt không”. Hai kết quả này cùng giúp quyết định lần mời sau."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ sơ tuyển nhà cung cấp, thầu phụ như thế nào"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Nhà cung cấp, thầu phụ tự đăng ký qua trang đăng ký công khai; người có quyền duyệt hồ sơ đăng ký, tạo đối tác và tài khoản cổng (mật khẩu tạm, đổi ở lần đăng nhập đầu); đối tác cùng mã số thuế đang trong danh sách đen không được duyệt.",
+          "Hồ sơ năng lực: năm thành lập, vốn điều lệ, số nhân sự, chứng chỉ; vật tư cung ứng kèm thời gian giao, số lượng tối thiểu; chuyên ngành thầu phụ kèm số năm kinh nghiệm và giá trị hợp đồng tối đa.",
+          "Giấy tờ pháp lý theo loại (đăng ký doanh nghiệp, đăng ký thuế, ISO, giấy phép, báo cáo tài chính, bảo hiểm, khác) với số hiệu, ngày cấp, ngày hết hạn; xác minh có ghi người và thời điểm; giấy tờ đã xác minh không xóa được.",
+          "Danh sách giấy tờ sắp hết hạn theo số ngày chọn; danh sách đối tác hiển thị số giấy tờ sắp hết hạn và đã hết hạn. Việc tạm ngưng do người phụ trách quyết định.",
+          "Trạng thái duyệt Chờ duyệt, Đã duyệt, Từ chối, Tạm ngưng (từ chối, tạm ngưng bắt buộc lý do, ghi nhật ký); chỉ đối tác đã duyệt mới được mời báo giá và lập đơn hàng."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Hiện ConBase chưa có phân hệ chấm điểm nhà cung cấp định kỳ hay đánh giá thầu phụ sau thực hiện; các chỉ số như tỷ lệ giao đúng hạn, tỷ lệ lỗi kiểm tra đầu vào được tham khảo trong phần so sánh (benchmark), còn đánh giá định kỳ đang trong lộ trình phát triển."
+      },
+      {
+        "type": "p",
+        "text": "Sơ tuyển không phải thủ tục làm chậm mua hàng. Ngược lại, khi danh sách đối tác đủ điều kiện luôn sẵn sàng và được cập nhật, phòng mua hàng có thể mời báo giá nhanh hơn, so sánh công bằng hơn và ít bất ngờ hơn khi ký hợp đồng."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Sơ tuyển nhà cung cấp là gì?",
+        "a": "Là việc đánh giá hồ sơ năng lực, pháp lý, tài chính, kinh nghiệm của nhà cung cấp hoặc thầu phụ trước khi mời báo giá, để chỉ những đơn vị đủ điều kiện tham gia."
+      },
+      {
+        "q": "Hồ sơ năng lực thầu phụ cần những gì?",
+        "a": "Thường gồm đăng ký doanh nghiệp, đăng ký thuế, giấy phép ngành nghề nếu có, báo cáo tài chính, chứng chỉ, danh sách công trình tương tự, chuyên ngành, số năm kinh nghiệm và giá trị hợp đồng lớn nhất từng thực hiện."
+      },
+      {
+        "q": "Giấy tờ hết hạn thì có tự động tạm ngưng nhà cung cấp không?",
+        "a": "Trong ConBase, hệ thống hiển thị giấy tờ sắp hết hạn và đã hết hạn; việc tạm ngưng do người phụ trách quyết định và phải ghi lý do."
+      },
+      {
+        "q": "Bao lâu nên đánh giá lại hồ sơ năng lực?",
+        "a": "Ít nhất hằng năm, khi giấy tờ quan trọng hết hạn, hoặc khi đối tác được giao gói có giá trị vượt mức đã đánh giá."
+      },
+      {
+        "q": "Có được mời báo giá đơn vị chưa duyệt hồ sơ không?",
+        "a": "Không nên. Trong ConBase, chỉ đối tác đã được duyệt hồ sơ mới được mời báo giá và lập đơn hàng."
+      }
+    ]
+  },
+  "en": {
+    "slug": "supplier-subcontractor-prequalification",
+    "title": "Supplier and Subcontractor Prequalification Before Inviting Quotes",
+    "description": "Prequalify suppliers and subcontractors before inviting quotes: assessment criteria, documents with expiry dates, verification, suspension and expiry tracking.",
+    "category": "Procurement",
+    "author": "ConBase team",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Supplier and subcontractor capability files are often only checked once a supplier has been chosen and the contract is about to be signed. If the business licence turns out to have expired, a certificate does not fit or finances are weak, procurement is stuck: cancelling the award wastes time, keeping it accepts the risk. A better approach is prequalification – only firms whose files have been approved are invited to quote."
+      },
+      {
+        "type": "p",
+        "text": "This article explains how to build a prequalification process for suppliers and subcontractors: assessment criteria, documents to collect, tracking expiry dates, approval statuses and how to tie prequalification into procurement."
+      },
+      {
+        "type": "h2",
+        "text": "Why approve capability files before inviting quotes?"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Avoid wasting effort comparing quotations from firms that cannot be contracted.",
+          "Remove the pressure to “let it through, we’ve already chosen them” when problems surface late.",
+          "Build a list of qualified partners to invite quickly when something is urgent.",
+          "Protect buyers: who gets invited has a basis and does not depend on personal relationships.",
+          "Spot early any partner that has previously been rejected or had problems with the company."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "Check capability before looking at price, so a low price does not blind the decision maker."
+      },
+      {
+        "type": "h2",
+        "text": "What do prequalification criteria include?"
+      },
+      {
+        "type": "p",
+        "text": "Criteria depend on the goods or services and the package size, but usually cover five groups:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Legal: business registration, tax registration and permits for regulated activities.",
+          "Financial: charter capital, recent financial statements, ability to live with the project’s payment terms.",
+          "Technical: staff, equipment, quality management certificates, production or supply capacity.",
+          "Experience: years in the trade, similar projects, largest contract value delivered.",
+          "Supply scope: materials or trades covered, service area, lead time, minimum order quantity."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "For subcontractors, experience and maximum contract value per trade matter most: a crew that does good residential finishes may not be up to the MEP package of a factory. For suppliers, the list of materials supplied with lead times makes purchase planning more realistic."
+      },
+      {
+        "type": "h3",
+        "text": "Prequalify according to risk"
+      },
+      {
+        "type": "p",
+        "text": "Not every partner needs the same depth of file. A stationery supplier or a low-value consumables vendor needs only basic legal documents; a steel or ready-mix concrete supplier, or a structural or MEP subcontractor, needs a full assessment of finances, technical capability and experience. Grouping partners by risk lets procurement focus its effort where it matters without discouraging small partners from registering. It also makes the process faster for routine purchases, so buyers are less tempted to bypass it when they are under pressure."
+      },
+      {
+        "type": "h2",
+        "text": "How should documents with expiry dates be tracked?"
+      },
+      {
+        "type": "p",
+        "text": "Many prequalification documents expire: ISO certificates, permits, insurance policies. A file that passes today may not pass in six months. For each document, keep its number, issue date, expiry date and a scan, and maintain a list of documents nearing expiry so partners can be reminded to renew."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "legal-docs",
+          "kind": "matrix",
+          "title": "Common documents in a prequalification file",
+          "caption": "Each document needs a number, issue date, expiry date (if any) and a stored copy; documents that expire must be tracked regularly.",
+          "alt": "Table of supplier and subcontractor prequalification documents: business registration, tax registration, ISO certificate, trade permit, financial statements, insurance, with what to check and whether they expire.",
+          "corner": "Document",
+          "columns": [
+            "What to check",
+            "Validity"
+          ],
+          "rows": [
+            {
+              "label": "Business registration",
+              "cells": [
+                "Name, number, activities",
+                "Changes over time"
+              ]
+            },
+            {
+              "label": "Tax registration",
+              "cells": [
+                "Tax code, status",
+                "Changes over time"
+              ]
+            },
+            {
+              "label": "ISO certificate",
+              "cells": [
+                "Scope of certification",
+                "Has an expiry date"
+              ]
+            },
+            {
+              "label": "Trade permit",
+              "cells": [
+                "Covers the right work",
+                "Usually expires"
+              ]
+            },
+            {
+              "label": "Financial statements",
+              "cells": [
+                "Revenue, debt, profit",
+                "Updated yearly"
+              ]
+            },
+            {
+              "label": "Insurance",
+              "cells": [
+                "Cover and insured value",
+                "Has an expiry date"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Verifying documents"
+      },
+      {
+        "type": "p",
+        "text": "Collecting is not enough; someone must verify: compare scans with originals or official lookup sources and check they match the partner record. Verified documents should be locked – not deletable, only supplemented with a new copy on renewal – to preserve history and prevent silent replacement. The verifier and the time of verification must be recorded."
+      },
+      {
+        "type": "h2",
+        "text": "Approval statuses and the prequalification process"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "prequal-flow",
+          "kind": "flow",
+          "title": "Supplier and subcontractor prequalification process",
+          "caption": "Only approved partners can be invited to quote and receive orders; rejection or suspension always carries a reason.",
+          "alt": "Supplier and subcontractor prequalification process: register or create the partner file, submit legal documents with expiry dates, verify documents, approve the capability file, invite to quote and order, track expiry and suspend when needed.",
+          "highlight": 3,
+          "steps": [
+            {
+              "label": "Register or create file",
+              "detail": "Self-registration or by procurement"
+            },
+            {
+              "label": "Submit documents",
+              "detail": "Number, issue and expiry dates"
+            },
+            {
+              "label": "Verify",
+              "detail": "Checked by an authorised person"
+            },
+            {
+              "label": "Approve capability",
+              "detail": "Approved, or rejected with reason"
+            },
+            {
+              "label": "Invite and order",
+              "detail": "Approved partners only"
+            },
+            {
+              "label": "Track, suspend",
+              "detail": "Expired documents, breaches"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Four statuses suit most companies: Pending, Approved, Rejected and Suspended. Rejection and suspension need a reason, because the partner is entitled to know and because future buyers need to understand why a firm is no longer listed. Suspension differs from rejection in that it can be lifted once the partner fixes the problem, for example by renewing a certificate."
+      },
+      {
+        "type": "h2",
+        "text": "Tying prequalification into procurement"
+      },
+      {
+        "type": "p",
+        "text": "Prequalification only works if the process enforces it: the system does not allow an RFQ invitation or a purchase order for a partner whose file is not approved. If it is just a rule on paper, buyers under time pressure will invite whoever they know. Capability files also need periodic review – for example yearly, or when a partner is given a package larger than it was assessed for."
+      },
+      {
+        "type": "p",
+        "text": "Post-performance evaluation (on-time delivery, quality, cooperation) complements prequalification: prequalification answers “are they eligible?”, evaluation answers “did they perform well?”. Together they inform the next invitation."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports supplier prequalification"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Suppliers and subcontractors self-register on a public registration page; an authorised user approves the registration, creating the partner and a portal account (temporary password changed at first login); a blacklisted partner with the same tax code cannot be approved.",
+          "Capability profile: year established, charter capital, headcount, certifications; materials supplied with lead time and minimum order; subcontractor trades with years of experience and maximum contract value.",
+          "Legal documents by type (business registration, tax registration, ISO, permit, financial statement, insurance, other) with number, issue and expiry dates; verification records who and when; verified documents cannot be deleted.",
+          "A list of documents expiring within a chosen number of days; the partner list shows counts of expiring and expired documents. Suspension is decided by the person in charge.",
+          "Approval statuses Pending, Approved, Rejected, Suspended (rejection and suspension require a reason and are logged); only approved partners can be invited to quote or receive purchase orders."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "ConBase does not yet have periodic supplier scoring or post-performance subcontractor evaluation; indicators such as on-time delivery and incoming inspection failure rates are available for reference in benchmarking, and periodic evaluation is on the roadmap."
+      },
+      {
+        "type": "p",
+        "text": "Prequalification is not paperwork that slows procurement down. When a list of qualified partners is always ready and up to date, procurement can invite quotes faster, compare more fairly and face fewer surprises at contract signature."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is supplier prequalification?",
+        "a": "Assessing a supplier’s or subcontractor’s legal standing, finances, capability and experience before inviting quotes, so that only eligible firms take part."
+      },
+      {
+        "q": "What should a subcontractor capability file contain?",
+        "a": "Usually business and tax registration, trade permits where relevant, financial statements, certificates, similar projects, trades, years of experience and the largest contract value delivered."
+      },
+      {
+        "q": "Are suppliers suspended automatically when documents expire?",
+        "a": "In ConBase the system shows expiring and expired documents; suspension is decided by the person in charge and requires a reason."
+      },
+      {
+        "q": "How often should capability files be reviewed?",
+        "a": "At least yearly, when a key document expires, or when a partner is given a package larger than it was assessed for."
+      },
+      {
+        "q": "Can a firm without an approved file be invited to quote?",
+        "a": "It should not be. In ConBase only partners with an approved file can be invited to quote or receive purchase orders."
+      }
+    ]
+  }
+}

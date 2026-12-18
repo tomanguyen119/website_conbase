@@ -1,0 +1,468 @@
+{
+  "key": "office-task-management",
+  "published": "2026-12-18",
+  "cover": "workKanban",
+  "modules": [
+    "work"
+  ],
+  "related": [
+    "recurring-work-checklists",
+    "gantt-vs-kanban",
+    "weekly-project-meeting",
+    "four-eyes-approval"
+  ],
+  "vi": {
+    "slug": "quan-ly-cong-viec-van-phong-cong-ty-xay-dung",
+    "title": "Quản lý công việc văn phòng công ty xây dựng: giao việc, hạn và Kanban",
+    "description": "Cách giao việc rõ người, rõ hạn, rõ kết quả cho khối văn phòng doanh nghiệp xây dựng; dùng Kanban, giới hạn việc đang làm và duyệt hoàn thành để không sót việc.",
+    "category": "Quản trị doanh nghiệp xây dựng",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "Khi nói đến quản lý trong doanh nghiệp xây dựng, người ta thường nghĩ ngay đến công trường: tiến độ, khối lượng, an toàn. Nhưng rất nhiều việc quyết định dự án chạy trơn tru hay ách tắc lại nằm ở khối văn phòng: phòng kỹ thuật chuẩn bị hồ sơ thanh toán, phòng mua hàng xin báo giá, phòng kế toán đối chiếu công nợ, phòng kinh doanh hoàn thiện hồ sơ dự thầu. Những việc này thường được giao qua tin nhắn, nhắc qua điện thoại và theo dõi bằng trí nhớ của trưởng phòng."
+      },
+      {
+        "type": "p",
+        "text": "Kết quả quen thuộc là hồ sơ thanh toán nộp trễ vì thiếu một biên bản, báo giá hết hạn vì không ai theo dõi, và cuộc họp giao ban tuần nào cũng hỏi lại cùng một câu “việc đó đến đâu rồi?”. Bài viết này trình bày cách quản lý công việc văn phòng có hệ thống: giao việc đúng cách, đặt hạn thực tế, dùng bảng Kanban để nhìn thấy dòng công việc, và kiểm soát việc “hoàn thành” bằng người duyệt."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao giao việc qua tin nhắn không đủ?"
+      },
+      {
+        "type": "p",
+        "text": "Tin nhắn nhanh và tiện, nhưng nó trộn lẫn chỉ đạo, trao đổi và tán gẫu trong cùng một luồng. Một việc được giao lúc 9 giờ sáng sẽ bị đẩy trôi bởi hàng chục tin nhắn khác trước giờ trưa. Không có trạng thái, không có hạn được ghi nhận chính thức, không ai biết ai đang giữ việc, và khi nhân viên nghỉ việc thì lịch sử trao đổi đi theo điện thoại của họ."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Không biết việc nào đang quá hạn cho đến khi hậu quả xảy ra.",
+          "Một người nhận quá nhiều việc cùng lúc mà trưởng phòng không thấy.",
+          "Việc “xong” theo người làm nhưng chưa đạt theo người giao, vì không ai kiểm tra kết quả.",
+          "Tệp đính kèm, biên bản, báo giá nằm rải rác ở nhiều nhóm chat khác nhau.",
+          "Họp giao ban mất thời gian hỏi trạng thái thay vì giải quyết vướng mắc."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Giao việc thế nào cho rõ ràng?"
+      },
+      {
+        "type": "p",
+        "text": "Một công việc được giao tốt cần trả lời đủ năm điều: làm gì, ai làm, ai phối hợp, khi nào xong và thế nào là xong. Phần cuối cùng hay bị bỏ qua nhất. “Chuẩn bị hồ sơ thanh toán đợt 3” chưa phải là mô tả đủ; “Hồ sơ thanh toán đợt 3 gồm biên bản nghiệm thu khối lượng, bảng tính giá trị, hóa đơn, gửi chủ đầu tư trước ngày 25” mới là mô tả có thể kiểm tra được."
+      },
+      {
+        "type": "h3",
+        "text": "Một người chịu trách nhiệm chính"
+      },
+      {
+        "type": "p",
+        "text": "Mỗi việc chỉ nên có một người thực hiện chính. Những người khác tham gia với vai trò phối hợp, người duyệt hoặc người theo dõi. Khi một việc có ba người “cùng chịu trách nhiệm”, thực tế thường là không ai chịu trách nhiệm."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "task-roles",
+          "kind": "matrix",
+          "title": "Các vai trò trong một công việc văn phòng",
+          "caption": "Tách rõ người làm, người phối hợp, người duyệt và người theo dõi giúp mỗi người biết mình được làm gì với công việc và tránh tự duyệt việc của chính mình.",
+          "alt": "Bảng vai trò trong quản lý công việc doanh nghiệp xây dựng: người thực hiện, người phối hợp, người duyệt và người theo dõi, với quyền cập nhật tiến độ, chuyển sang hoàn thành và nhận thông báo.",
+          "corner": "Vai trò",
+          "columns": [
+            "Cập nhật tiến độ",
+            "Đưa sang hoàn thành",
+            "Nhận thông báo"
+          ],
+          "rows": [
+            {
+              "label": "Người thực hiện",
+              "cells": [
+                "Có",
+                "Không, nếu việc cần duyệt",
+                "Có"
+              ]
+            },
+            {
+              "label": "Người phối hợp",
+              "cells": [
+                "Có",
+                "Không",
+                "Có"
+              ]
+            },
+            {
+              "label": "Người duyệt",
+              "cells": [
+                "Có",
+                "Có",
+                "Có"
+              ]
+            },
+            {
+              "label": "Người theo dõi",
+              "cells": [
+                "Chỉ xem",
+                "Không",
+                "Có"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Hạn thực tế và nhắc trước"
+      },
+      {
+        "type": "p",
+        "text": "Hạn nên được đặt theo mốc thật của dự án, ví dụ ngày chủ đầu tư nhận hồ sơ thanh toán theo hợp đồng, trừ đi thời gian duyệt nội bộ. Đặt hạn “càng sớm càng tốt” cho mọi việc khiến hạn mất ý nghĩa. Với việc quan trọng, nên có thêm thời điểm nhắc trước vài ngày để người làm kịp xử lý vướng mắc."
+      },
+      {
+        "type": "h3",
+        "text": "Chia nhỏ việc lớn"
+      },
+      {
+        "type": "p",
+        "text": "Một việc như “hoàn thiện hồ sơ quyết toán công trình” kéo dài vài tuần và có nhiều người tham gia. Chia nó thành việc con – tổng hợp biên bản nghiệm thu, đối chiếu khối lượng phát sinh, lập bảng quyết toán – giúp từng phần có người và hạn riêng, còn việc cha chỉ được đóng khi các việc con đã xong. Danh sách kiểm tra trong từng việc giúp không bỏ sót giấy tờ nhỏ."
+      },
+      {
+        "type": "h2",
+        "text": "Kanban giúp khối văn phòng như thế nào?"
+      },
+      {
+        "type": "p",
+        "text": "Bảng Kanban sắp các công việc thành cột theo trạng thái, ví dụ Cần làm, Đang làm, Chờ duyệt, Hoàn thành. Chỉ cần nhìn bảng, trưởng phòng biết việc nào đang tắc ở đâu. Cột “Chờ duyệt” đầy lên nghĩa là người duyệt đang là nút thắt; cột “Đang làm” quá dài nghĩa là nhóm đang ôm quá nhiều việc cùng lúc."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "kanban-flow",
+          "kind": "flow",
+          "title": "Dòng chảy công việc trên bảng Kanban văn phòng",
+          "caption": "Giới hạn số việc ở cột Đang làm buộc nhóm hoàn thành việc cũ trước khi nhận việc mới; việc cần duyệt chỉ được người duyệt đưa sang Hoàn thành.",
+          "alt": "Quy trình Kanban cho công việc văn phòng doanh nghiệp xây dựng: cần làm, đang làm có giới hạn số việc, chờ duyệt, hoàn thành do người duyệt xác nhận.",
+          "steps": [
+            {
+              "label": "Cần làm",
+              "detail": "Đã giao người, hạn và tiêu chí hoàn thành"
+            },
+            {
+              "label": "Đang làm (có giới hạn)",
+              "detail": "Không nhận thêm khi cột đã đủ số việc"
+            },
+            {
+              "label": "Chờ duyệt",
+              "detail": "Người thực hiện không tự đóng việc"
+            },
+            {
+              "label": "Hoàn thành",
+              "detail": "Người duyệt xác nhận, lưu lịch sử"
+            }
+          ],
+          "highlight": 1
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Giới hạn việc đang làm"
+      },
+      {
+        "type": "p",
+        "text": "Giới hạn số việc ở cột Đang làm (WIP) nghe có vẻ ngược đời, nhưng rất hiệu quả với khối văn phòng. Một kỹ sư QS cùng lúc làm sáu bộ hồ sơ thanh toán sẽ chuyển qua lại liên tục và bộ nào cũng chậm. Khi cột đã đủ số việc, nhóm phải hoàn thành hoặc gỡ vướng một việc trước khi kéo việc mới vào."
+      },
+      {
+        "type": "quote",
+        "text": "Bắt đầu ít việc hơn để hoàn thành nhiều việc hơn."
+      },
+      {
+        "type": "h2",
+        "text": "Ai được đánh dấu một việc là hoàn thành?"
+      },
+      {
+        "type": "p",
+        "text": "Với việc thông thường, người thực hiện tự đóng việc là đủ. Nhưng với những việc có hậu quả tài chính hoặc pháp lý – hồ sơ thanh toán gửi chủ đầu tư, bảng so sánh báo giá, hồ sơ dự thầu – nên áp dụng nguyên tắc bốn mắt: người thực hiện chuyển sang “Chờ duyệt”, người duyệt kiểm tra kết quả rồi mới đưa sang “Hoàn thành”. Người thực hiện không nên đồng thời là người duyệt công việc của chính mình."
+      },
+      {
+        "type": "h2",
+        "text": "Thói quen quản lý công việc hằng tuần cho trưởng phòng"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Đầu tuần: lọc các việc quá hạn và đến hạn trong tuần, xử lý hoặc đổi hạn có lý do.",
+          "Xem bảng Kanban từng dự án: cột nào đang ùn, ai đang ôm nhiều việc.",
+          "Trong họp giao ban, chỉ thảo luận việc đang vướng; trạng thái các việc khác đã có trên hệ thống.",
+          "Trao đổi về công việc ngay trong bình luận của việc đó, nhắc tên người liên quan, đính kèm tệp tại chỗ.",
+          "Cuối tuần: kiểm tra cột Chờ duyệt để không có việc nào nằm chờ quá lâu."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ quản lý công việc như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Phân hệ Quản lý công việc của ConBase Construction ERP cho phép tạo công việc có mã tự sinh, giao người thực hiện, thêm người phối hợp, người duyệt và người theo dõi, đặt mức ưu tiên, hạn và thời điểm nhắc. Mỗi công việc có việc con tới 5 cấp, danh sách kiểm tra, bình luận có nhắc tên, tệp đính kèm và lịch sử thay đổi. Màn hình Việc của tôi đếm việc đang mở, quá hạn, đến hạn hôm nay và trong tuần; bảng Kanban theo dự án có giới hạn số việc mỗi cột, và có thể chuyển trạng thái bằng ô chọn thay cho kéo thả, thuận tiện trên điện thoại."
+      },
+      {
+        "type": "p",
+        "text": "Doanh nghiệp tự cấu hình các trạng thái và bước chuyển được phép. Với công việc cần duyệt, người thực hiện không tự đưa việc sang hoàn thành; hệ thống nhắc việc và báo quá hạn mà không gửi trùng thông báo. Lưu ý hiện mỗi công việc trong ConBase gắn với một dự án đang thực hiện; với việc văn phòng không thuộc công trình cụ thể, doanh nghiệp cần thống nhất cách tổ chức cùng đội triển khai. Lịch công việc, cân đối khối lượng việc theo người và chấm công theo giờ chưa có và đang trong lộ trình phát triển."
+      },
+      {
+        "type": "p",
+        "text": "Quản lý công việc văn phòng tốt không đòi hỏi quy trình phức tạp: rõ người, rõ hạn, rõ thế nào là xong và một bảng ai cũng nhìn thấy. Nếu muốn xem bảng Kanban và màn hình Việc của tôi vận hành trên dữ liệu mẫu, bạn có thể đăng ký buổi trình diễn với đội ngũ ConBase."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Phần mềm quản lý công việc có thay được họp giao ban không?",
+        "a": "Không thay hoàn toàn, nhưng giúp cuộc họp ngắn hơn. Khi trạng thái công việc đã có trên hệ thống, buổi họp chỉ cần tập trung vào việc đang vướng và quyết định cần đưa ra."
+      },
+      {
+        "q": "Giới hạn việc đang làm (WIP) nên đặt bao nhiêu?",
+        "a": "Không có con số chung. Một điểm khởi đầu hợp lý là khoảng hai đến ba việc lớn cho mỗi người trong cột Đang làm, sau đó điều chỉnh theo thực tế của từng nhóm."
+      },
+      {
+        "q": "Việc nào cần người duyệt trước khi hoàn thành?",
+        "a": "Những việc có hậu quả tài chính hoặc pháp lý như hồ sơ thanh toán, bảng so sánh báo giá, hồ sơ dự thầu. Việc thường ngày có thể để người thực hiện tự đóng."
+      },
+      {
+        "q": "Kỹ sư công trường có cập nhật công việc trên điện thoại được không?",
+        "a": "Được. Giao diện ConBase chạy trên trình duyệt điện thoại; người dùng chuyển trạng thái trên Kanban bằng ô chọn thay cho kéo thả. ConBase chưa có ứng dụng di động riêng."
+      },
+      {
+        "q": "ConBase có chấm công hay tính khối lượng việc theo người không?",
+        "a": "Chưa. Lịch công việc, cân đối khối lượng việc và chấm công theo giờ đang trong lộ trình phát triển. Chi phí nhân công có thể lấy tổng hợp từ HrOnline theo dự án và kỳ."
+      }
+    ]
+  },
+  "en": {
+    "slug": "construction-office-task-management",
+    "title": "Construction office task management: assignment, deadlines, Kanban",
+    "description": "How construction back offices can assign work with a clear owner, deadline and definition of done, use Kanban with work-in-progress limits and approval so nothing slips.",
+    "category": "Construction business management",
+    "author": "ConBase team",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "When people talk about management in construction they think of the site: schedule, quantities, safety. Yet much of what makes a project run smoothly or stall happens in the office: engineers preparing payment claims, procurement requesting quotes, accounts reconciling balances, the business team finishing a tender. These jobs are often assigned by chat message, chased by phone and tracked in the department head’s memory."
+      },
+      {
+        "type": "p",
+        "text": "The familiar result: a payment claim goes in late because one record is missing, a quotation expires because nobody tracked it, and every weekly meeting asks the same question – “where is that at?”. This article sets out a systematic way to manage office work: assign tasks properly, set realistic deadlines, use a Kanban board to see the flow of work, and control “done” with an approver."
+      },
+      {
+        "type": "h2",
+        "text": "Why is assigning work by chat message not enough?"
+      },
+      {
+        "type": "p",
+        "text": "Chat is fast and convenient, but it mixes instructions, discussion and small talk in one stream. A task given at 9 am is buried under dozens of messages by lunchtime. There is no status, no formally recorded deadline, nobody knows who holds the work, and when someone leaves, the history leaves with their phone."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Nobody knows a task is overdue until the consequences arrive.",
+          "One person takes on too many tasks at once without the manager seeing it.",
+          "Work is “done” for the doer but not for the requester, because nobody checked the result.",
+          "Attachments, minutes and quotes are scattered across chat groups.",
+          "Weekly meetings spend their time asking for status instead of solving problems."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How do you assign a task clearly?"
+      },
+      {
+        "type": "p",
+        "text": "A well-assigned task answers five things: what, who does it, who helps, when it is due and what “done” means. The last is the one most often skipped. “Prepare payment claim 3” is not enough; “Payment claim 3 with quantity acceptance record, value calculation and invoice, sent to the client before the 25th” can actually be checked."
+      },
+      {
+        "type": "h3",
+        "text": "One accountable owner"
+      },
+      {
+        "type": "p",
+        "text": "Each task should have one main assignee. Others take part as collaborators, approvers or watchers. When three people are “jointly responsible”, in practice nobody is."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "task-roles",
+          "kind": "matrix",
+          "title": "Roles in an office task",
+          "caption": "Separating doer, collaborator, approver and watcher tells each person what they may do with a task and prevents people approving their own work.",
+          "alt": "Table of roles in construction task management: assignee, collaborator, approver and watcher, with rights to update progress, move the task to done and receive notifications.",
+          "corner": "Role",
+          "columns": [
+            "Update progress",
+            "Move to done",
+            "Notified"
+          ],
+          "rows": [
+            {
+              "label": "Assignee",
+              "cells": [
+                "Yes",
+                "No, if approval needed",
+                "Yes"
+              ]
+            },
+            {
+              "label": "Collaborator",
+              "cells": [
+                "Yes",
+                "No",
+                "Yes"
+              ]
+            },
+            {
+              "label": "Approver",
+              "cells": [
+                "Yes",
+                "Yes",
+                "Yes"
+              ]
+            },
+            {
+              "label": "Watcher",
+              "cells": [
+                "View only",
+                "No",
+                "Yes"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Realistic deadlines and early reminders"
+      },
+      {
+        "type": "p",
+        "text": "Deadlines should follow real project milestones, such as the contractual date the client receives a payment claim, minus internal review time. Setting “as soon as possible” on everything makes deadlines meaningless. For important tasks, add a reminder a few days ahead so the assignee can clear blockers in time."
+      },
+      {
+        "type": "h3",
+        "text": "Break large work into sub-tasks"
+      },
+      {
+        "type": "p",
+        "text": "A task like “complete the final account” lasts weeks and involves many people. Splitting it into sub-tasks – collect acceptance records, reconcile variations, prepare the final account schedule – gives each part its own owner and deadline, and the parent closes only when the sub-tasks are done. A checklist inside each task keeps small documents from being forgotten."
+      },
+      {
+        "type": "h2",
+        "text": "How does Kanban help the back office?"
+      },
+      {
+        "type": "p",
+        "text": "A Kanban board arranges tasks in columns by status, such as To do, In progress, Awaiting approval and Done. One glance tells a manager where work is stuck. A full “Awaiting approval” column means the approver is the bottleneck; a long “In progress” column means the team has taken on too much at once."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "kanban-flow",
+          "kind": "flow",
+          "title": "Work flowing across an office Kanban board",
+          "caption": "A limit on In progress makes the team finish old work before starting new; tasks needing approval are moved to Done only by the approver.",
+          "alt": "Kanban process for construction office work: to do, in progress with a work-in-progress limit, awaiting approval, done confirmed by the approver.",
+          "steps": [
+            {
+              "label": "To do",
+              "detail": "Owner, deadline and definition of done set"
+            },
+            {
+              "label": "In progress (limited)",
+              "detail": "No new work once the column is full"
+            },
+            {
+              "label": "Awaiting approval",
+              "detail": "The assignee cannot close the task"
+            },
+            {
+              "label": "Done",
+              "detail": "Approver confirms, history kept"
+            }
+          ],
+          "highlight": 1
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Limit work in progress"
+      },
+      {
+        "type": "p",
+        "text": "Limiting the number of tasks in progress (WIP) sounds counter-intuitive but works well in offices. A quantity surveyor working on six payment claims at once keeps switching and every claim is late. When the column is full, the team must finish or unblock something before pulling new work in."
+      },
+      {
+        "type": "quote",
+        "text": "Start less to finish more."
+      },
+      {
+        "type": "h2",
+        "text": "Who may mark a task as done?"
+      },
+      {
+        "type": "p",
+        "text": "For routine tasks the assignee can close them. For tasks with financial or legal consequences – payment claims to the client, quotation comparisons, tender submissions – apply the four-eyes principle: the assignee moves the task to “Awaiting approval” and the approver checks the result before moving it to “Done”. The assignee should not be the approver of their own task."
+      },
+      {
+        "type": "h2",
+        "text": "A weekly routine for department heads"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Monday: filter overdue tasks and those due this week; resolve them or reschedule with a reason.",
+          "Review each project’s Kanban board: which column is piling up, who holds too much.",
+          "In the weekly meeting, discuss only blocked work; the status of everything else is already in the system.",
+          "Discuss each task in its own comments, mention the people involved and attach files in place.",
+          "Friday: check the Awaiting approval column so nothing waits too long."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports task management"
+      },
+      {
+        "type": "p",
+        "text": "The Work Management module of ConBase Construction ERP lets you create tasks with automatic codes, assign an owner, add collaborators, approvers and watchers, and set priority, deadline and reminder time. Each task supports sub-tasks up to five levels, a checklist, comments with mentions, attachments and a change history. My Work counts open, overdue, due-today and due-this-week tasks; the per-project Kanban board has column WIP limits and lets users change status from a picker instead of drag and drop, which helps on phones."
+      },
+      {
+        "type": "p",
+        "text": "Companies configure their own statuses and allowed transitions. For tasks requiring approval, the assignee cannot move the task to done; reminders and overdue notices are sent without duplicates. Note that each task in ConBase currently belongs to an active project; for office work not tied to a specific project, agree on an approach with the implementation team. A task calendar, workload balancing and timesheets are not available yet and are on the roadmap."
+      },
+      {
+        "type": "p",
+        "text": "Good office task management needs no complex process: a clear owner, a clear deadline, a clear definition of done and a board everyone can see. To see the Kanban board and My Work on sample data, you can book a demo with the ConBase team."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Can task software replace the weekly meeting?",
+        "a": "Not entirely, but it makes the meeting shorter. With status already in the system, the meeting can focus on blocked work and decisions."
+      },
+      {
+        "q": "What should the work-in-progress (WIP) limit be?",
+        "a": "There is no universal number. A reasonable start is two to three large tasks per person in In progress, then adjust to each team’s reality."
+      },
+      {
+        "q": "Which tasks need an approver before they are done?",
+        "a": "Tasks with financial or legal consequences such as payment claims, quotation comparisons and tender submissions. Routine tasks can be closed by the assignee."
+      },
+      {
+        "q": "Can site engineers update tasks on their phones?",
+        "a": "Yes. ConBase runs in the phone browser and users change Kanban status with a picker instead of drag and drop. There is no native mobile app yet."
+      },
+      {
+        "q": "Does ConBase track timesheets or workload per person?",
+        "a": "Not yet. A task calendar, workload balancing and timesheets are on the roadmap. Labour cost totals per project and period can be pulled from HrOnline."
+      }
+    ]
+  }
+}

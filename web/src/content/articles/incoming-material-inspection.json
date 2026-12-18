@@ -1,0 +1,521 @@
+{
+  "key": "incoming-material-inspection",
+  "published": "2026-12-18",
+  "cover": "field",
+  "modules": [
+    "quality",
+    "materials"
+  ],
+  "related": [
+    "site-receiving-discrepancy",
+    "hold-point-inspection",
+    "lot-serial-traceability",
+    "ncr-root-cause"
+  ],
+  "vi": {
+    "slug": "kiem-tra-vat-lieu-dau-vao-cong-truong",
+    "title": "Kiểm tra vật liệu đầu vào tại công trường: chứng chỉ, mẫu thử",
+    "description": "Kiểm tra vật liệu đầu vào tại công trường: đối chiếu chứng chỉ, lấy mẫu thí nghiệm, ghi kết quả gắn phiếu nhập và xử lý vật liệu không đạt trước khi đưa vào thi công.",
+    "category": "Quản lý thi công",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "Kiểm tra vật liệu đầu vào là lớp kiểm soát chất lượng đầu tiên và rẻ nhất trên công trường. Một lô thép sai mác, xi măng quá hạn hay gạch không đạt cường độ, nếu bị phát hiện ngay khi xe hàng đến, chỉ tốn công trả hàng. Nếu phát hiện sau khi đã đổ bê tông hay xây tường, chi phí có thể là phá dỡ, làm lại và chậm tiến độ. Bài viết này trình bày cách tổ chức kiểm tra vật liệu đầu vào tại công trường: kiểm tra gì, hồ sơ nào cần có, khi nào lấy mẫu thí nghiệm, và xử lý thế nào khi vật liệu không đạt."
+      },
+      {
+        "type": "h2",
+        "text": "Kiểm tra vật liệu đầu vào gồm những bước nào?"
+      },
+      {
+        "type": "p",
+        "text": "Một quy trình thực tế thường gồm bốn lớp, từ nhanh đến kỹ:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Đối chiếu giao nhận: chủng loại, quy cách, số lượng so với đơn hàng và phiếu giao hàng.",
+          "Kiểm tra hồ sơ: chứng chỉ xuất xưởng, chứng nhận hợp quy hoặc hợp chuẩn nếu có yêu cầu, phiếu kết quả thí nghiệm của nhà sản xuất, số lô.",
+          "Kiểm tra ngoại quan: nhãn mác, tình trạng bao bì, hạn sử dụng, hư hỏng, gỉ sét, ẩm ướt.",
+          "Lấy mẫu thí nghiệm: theo tần suất quy định trong chỉ dẫn kỹ thuật của dự án và tiêu chuẩn áp dụng, có sự chứng kiến của giám sát khi cần."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Hai lớp đầu là việc của người nhận hàng và cán bộ kỹ thuật; hai lớp sau cần QA/QC và có thể cần tư vấn giám sát chứng kiến."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "material-checks",
+          "kind": "tree",
+          "title": "Những gì cần kiểm tra khi vật liệu đến công trường",
+          "caption": "Mỗi nhánh có người chịu trách nhiệm và hồ sơ riêng; thiếu một nhánh, lô vật liệu chưa nên được đưa vào thi công.",
+          "alt": "Sơ đồ cây kiểm tra vật liệu đầu vào tại công trường: đối chiếu giao nhận với đơn hàng, hồ sơ chứng chỉ chất lượng, kiểm tra ngoại quan và lấy mẫu thí nghiệm theo chỉ dẫn kỹ thuật.",
+          "root": "Kiểm tra vật liệu đầu vào",
+          "children": [
+            {
+              "label": "Giao nhận",
+              "children": [
+                "Chủng loại, quy cách",
+                "Số lượng so với đơn hàng",
+                "Phiếu giao hàng"
+              ]
+            },
+            {
+              "label": "Hồ sơ chất lượng",
+              "children": [
+                "Chứng chỉ xuất xưởng",
+                "Chứng nhận hợp quy nếu có",
+                "Số lô, ngày sản xuất"
+              ]
+            },
+            {
+              "label": "Ngoại quan",
+              "children": [
+                "Nhãn mác, bao bì",
+                "Hạn sử dụng",
+                "Hư hỏng, gỉ, ẩm"
+              ]
+            },
+            {
+              "label": "Mẫu thí nghiệm",
+              "children": [
+                "Tần suất theo chỉ dẫn",
+                "Giám sát chứng kiến",
+                "Kết quả trước khi dùng"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Vật liệu nào cần đặc biệt chú ý?"
+      },
+      {
+        "type": "p",
+        "text": "Không phải vật liệu nào cũng cần kiểm tra ở cùng mức độ. Ban chỉ huy nên phân nhóm theo mức ảnh hưởng:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Vật liệu kết cấu: thép cốt bê tông, xi măng, cốt liệu, bê tông thương phẩm, thép hình, bu lông cường độ cao. Thường cần chứng chỉ theo lô và lấy mẫu thí nghiệm.",
+          "Vật liệu chống thấm, chống cháy: màng, sơn, vữa chuyên dụng; cần đúng chủng loại đã được phê duyệt mẫu.",
+          "Vật liệu hoàn thiện: gạch, đá, sơn, thiết bị vệ sinh; chú ý màu sắc, lô sản xuất để đồng bộ.",
+          "Thiết bị cơ điện: đúng model, thông số, xuất xứ theo hồ sơ phê duyệt; kiểm tra phụ kiện, tài liệu kèm theo."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Bê tông thương phẩm: kiểm tra tại chân công trình"
+      },
+      {
+        "type": "p",
+        "text": "Bê tông thương phẩm là trường hợp đặc biệt vì không thể “trả lại sau”. Mỗi xe cần kiểm tra phiếu giao hàng (mác, độ sụt, thời gian xuất trạm), đo độ sụt tại chỗ, lấy mẫu đúc theo tần suất quy định. Xe bê tông không đạt độ sụt hoặc quá thời gian cho phép nên bị từ chối ngay, có ghi nhận."
+      },
+      {
+        "type": "quote",
+        "text": "Vật liệu chưa có kết quả kiểm tra nên được để riêng, có đánh dấu “chờ kiểm tra”, thay vì xếp chung với vật liệu đã đạt."
+      },
+      {
+        "type": "h2",
+        "text": "Gắn kết quả kiểm tra với phiếu nhập kho"
+      },
+      {
+        "type": "p",
+        "text": "Một điểm yếu phổ biến là kết quả kiểm tra chất lượng và chứng từ nhập kho nằm ở hai nơi khác nhau. Kho ghi nhận đã nhập 20 tấn thép, còn phòng QA/QC có biên bản lấy mẫu riêng. Khi cần truy vết, không ai trả lời được lô thép nào đã qua thí nghiệm, đã dùng cho cấu kiện nào."
+      },
+      {
+        "type": "p",
+        "text": "Cách làm tốt là mỗi phiếu kiểm tra vật liệu đầu vào được gắn với phiếu nhập kho tương ứng, và trạng thái chất lượng của các dòng vật liệu trên phiếu nhập được cập nhật theo kết quả: chờ kiểm tra, đạt hoặc không đạt. Khi vật liệu được quản lý theo lô hoặc số serial, việc truy vết từ cấu kiện về lô vật liệu và chứng chỉ trở nên khả thi."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "inspect-receipt",
+          "kind": "flow",
+          "title": "Từ xe hàng đến vật liệu được dùng cho thi công",
+          "caption": "Phiếu nhập ghi nhận số lượng; phiếu kiểm tra gắn với phiếu nhập ghi nhận chất lượng. Vật liệu không đạt đi theo nhánh sai lệch, trả hàng và NCR.",
+          "alt": "Sơ đồ quy trình kiểm tra vật liệu đầu vào: nhận hàng đối chiếu đơn hàng, lập phiếu nhập kho, kiểm tra hồ sơ và lấy mẫu, ghi kết quả đạt hoặc không đạt lên phiếu nhập, xử lý vật liệu không đạt, xuất dùng cho công trình.",
+          "highlight": 3,
+          "steps": [
+            {
+              "label": "Nhận hàng",
+              "detail": "Đối chiếu đơn hàng, phiếu giao"
+            },
+            {
+              "label": "Phiếu nhập kho",
+              "detail": "Dòng vật liệu ở trạng thái chờ kiểm tra"
+            },
+            {
+              "label": "Kiểm tra, lấy mẫu",
+              "detail": "Hồ sơ, ngoại quan, thí nghiệm"
+            },
+            {
+              "label": "Ghi kết quả",
+              "detail": "Cập nhật trạng thái trên phiếu nhập"
+            },
+            {
+              "label": "Xử lý không đạt",
+              "detail": "Biên bản sai lệch, trả hàng, NCR"
+            },
+            {
+              "label": "Xuất cho thi công",
+              "detail": "Chỉ vật liệu đã kiểm tra đạt"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Xử lý vật liệu không đạt như thế nào?"
+      },
+      {
+        "type": "p",
+        "text": "Khi vật liệu không đạt, điều quan trọng là xử lý có hồ sơ và có kết thúc:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Cách ly lô vật liệu, đánh dấu rõ để không bị đưa vào thi công nhầm.",
+          "Lập biên bản sai lệch với nhà cung cấp: sai chủng loại, sai quy cách, thiếu chứng chỉ, kết quả thí nghiệm không đạt.",
+          "Thống nhất phương án: trả hàng, đổi hàng, hoặc trong một số trường hợp hạ cấp sử dụng cho hạng mục phù hợp nếu thiết kế và giám sát chấp thuận.",
+          "Lập phiếu NCR nếu vật liệu đã lỡ được sử dụng một phần, để đánh giá ảnh hưởng và biện pháp khắc phục.",
+          "Ghi nhận vào lịch sử nhà cung cấp, làm căn cứ khi đánh giá và chọn nhà cung cấp lần sau."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Ví dụ giả định"
+      },
+      {
+        "type": "p",
+        "text": "Một lô 15 tấn thép cốt bê tông về công trường có đủ chứng chỉ xuất xưởng, nhưng kết quả thí nghiệm kéo mẫu không đạt giới hạn chảy theo yêu cầu. Lô thép được để riêng, biên bản sai lệch gửi nhà cung cấp, phiếu nhập trả hàng được lập. Do chưa đưa vào gia công, công trường không phải phá dỡ; chi phí chỉ là thời gian chờ lô thay thế."
+      },
+      {
+        "type": "h2",
+        "text": "Những sai lầm thường gặp"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Chỉ kiểm tra số lượng, bỏ qua chứng chỉ và số lô.",
+          "Nhận chứng chỉ photo không khớp số lô với hàng thực tế.",
+          "Đưa vật liệu vào gia công trước khi có kết quả thí nghiệm.",
+          "Không cách ly vật liệu không đạt, để tổ đội lấy dùng nhầm.",
+          "Kết quả thí nghiệm lưu trong email, không gắn với phiếu nhập hay hạng mục sử dụng."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Ai làm gì trong kiểm tra vật liệu đầu vào?"
+      },
+      {
+        "type": "p",
+        "text": "Thủ kho công trường đối chiếu số lượng và lập phiếu nhập. Cán bộ kỹ thuật hoặc QA/QC kiểm tra hồ sơ, ngoại quan và tổ chức lấy mẫu. Tư vấn giám sát chứng kiến lấy mẫu và xác nhận kết quả theo yêu cầu của dự án. Bộ phận mua hàng làm việc với nhà cung cấp khi có sai lệch. Phân vai rõ ràng giúp tránh tình huống mỗi người nghĩ rằng người khác đã kiểm tra."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ kiểm tra vật liệu đầu vào như thế nào?"
+      },
+      {
+        "type": "p",
+        "text": "ConBase có loại phiếu kiểm tra “vật liệu đầu vào” trong tab Chất lượng của dự án. Phiếu này có thể gắn với một phiếu nhập kho đã ghi sổ của dự án; khi ghi kết quả, các dòng đang chờ kiểm tra trên phiếu nhập được cập nhật thành đạt hoặc không đạt. Lưu ý: kết quả “đạt có điều kiện” được ghi là đạt trên phiếu nhập, vì vậy các điều kiện cần được theo dõi bằng nội dung tồn tại hoặc phiếu NCR."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Vật liệu có thể được quản lý theo lô và số serial, giúp truy vết từ phiếu xuất về lô nhập.",
+          "Biên bản sai lệch giao nhận và phiếu trả hàng nhà cung cấp là chứng từ có sẵn trong phân hệ Mua hàng và Kho.",
+          "Phiếu NCR có thể gắn với phiếu kiểm tra, ghi mức độ, đơn vị chịu trách nhiệm và hạn khắc phục.",
+          "Hồ sơ pháp lý của nhà cung cấp (giấy phép, chứng nhận ISO, bảo hiểm…) được quản lý kèm thời hạn hiệu lực."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Hiện hệ thống không tự chặn việc xuất kho vật liệu có kết quả không đạt, và ảnh đính trực tiếp lên phiếu kiểm tra đang trong lộ trình phát triển; doanh nghiệp vẫn cần quy định cách ly vật liệu tại kho công trường."
+      },
+      {
+        "type": "p",
+        "text": "Kiểm tra vật liệu đầu vào là việc nhỏ lặp lại mỗi ngày. Khi mỗi lần kiểm tra được ghi gắn với phiếu nhập, công trường có một bằng chứng chất lượng liên tục thay vì phải dựng lại hồ sơ vào cuối kỳ nghiệm thu."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Vật liệu nào bắt buộc lấy mẫu thí nghiệm khi về công trường?",
+        "a": "Phụ thuộc vào chỉ dẫn kỹ thuật của dự án và tiêu chuẩn áp dụng; thông thường là vật liệu kết cấu như thép, xi măng, cốt liệu, bê tông. Tần suất lấy mẫu nên thống nhất với tư vấn giám sát ngay từ đầu."
+      },
+      {
+        "q": "Có được dùng vật liệu trong khi chờ kết quả thí nghiệm không?",
+        "a": "Với vật liệu kết cấu, không nên đưa vào gia công hoặc thi công trước khi có kết quả, trừ khi chỉ dẫn kỹ thuật và giám sát cho phép. Vật liệu chờ kết quả nên được để riêng và đánh dấu."
+      },
+      {
+        "q": "Chứng chỉ xuất xưởng có thay được thí nghiệm tại công trường không?",
+        "a": "Không hoàn toàn. Chứng chỉ chứng minh chất lượng theo nhà sản xuất; thí nghiệm theo tần suất yêu cầu xác nhận lô hàng thực tế. Cần kiểm tra số lô trên chứng chỉ khớp với hàng nhận."
+      },
+      {
+        "q": "Xử lý thế nào khi vật liệu không đạt nhưng đã dùng một phần?",
+        "a": "Lập phiếu NCR để đánh giá ảnh hưởng, báo thiết kế và giám sát, thống nhất biện pháp khắc phục; đồng thời lập biên bản sai lệch với nhà cung cấp cho phần chưa dùng."
+      },
+      {
+        "q": "Vì sao nên gắn kết quả kiểm tra với phiếu nhập kho?",
+        "a": "Để biết chính xác lô vật liệu nào đã đạt, lô nào không, và truy vết được từ cấu kiện về lô vật liệu, chứng chỉ khi nghiệm thu hoặc khi có sự cố."
+      }
+    ]
+  },
+  "en": {
+    "slug": "incoming-material-inspection-on-site",
+    "title": "Incoming material inspection on site: certificates and test samples",
+    "description": "Inspecting materials on arrival: check certificates, take test samples, record results against the goods receipt and handle non-conforming material before use.",
+    "category": "Site management",
+    "author": "ConBase team",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Incoming material inspection is the first and cheapest quality control on site. A batch of the wrong steel grade, out-of-date cement or under-strength bricks, caught when the truck arrives, only costs a return. Caught after the concrete is poured or the walls are built, it can mean demolition, rework and delay. This article explains how to organise incoming material inspection on site: what to check, which records are needed, when to take test samples and how to handle material that fails."
+      },
+      {
+        "type": "h2",
+        "text": "What does incoming material inspection involve?"
+      },
+      {
+        "type": "p",
+        "text": "A practical process has four layers, from quick to thorough:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Delivery check: type, specification and quantity against the purchase order and delivery note.",
+          "Document check: mill or factory certificates, conformity certification where required, manufacturer test reports, batch numbers.",
+          "Visual check: labels, packaging, expiry dates, damage, rust, moisture.",
+          "Sampling and testing: at the frequency set by the project specification and applicable standards, witnessed by the supervisor where needed."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "The first two layers belong to the receiver and site engineer; the last two need QA/QC and possibly the supervising consultant."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "material-checks",
+          "kind": "tree",
+          "title": "What to check when material arrives on site",
+          "caption": "Each branch has an owner and its own records; if one branch is missing, the batch should not go into the works yet.",
+          "alt": "Tree of incoming material inspection on site: delivery check against the order, quality certificates, visual inspection and sampling for tests according to the project specification.",
+          "root": "Incoming material inspection",
+          "children": [
+            {
+              "label": "Delivery",
+              "children": [
+                "Type and specification",
+                "Quantity against order",
+                "Delivery note"
+              ]
+            },
+            {
+              "label": "Quality documents",
+              "children": [
+                "Mill certificate",
+                "Conformity cert if required",
+                "Batch no., production date"
+              ]
+            },
+            {
+              "label": "Visual",
+              "children": [
+                "Labels, packaging",
+                "Expiry date",
+                "Damage, rust, moisture"
+              ]
+            },
+            {
+              "label": "Test samples",
+              "children": [
+                "Frequency per specification",
+                "Supervisor witness",
+                "Result before use"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Which materials need special attention?"
+      },
+      {
+        "type": "p",
+        "text": "Not every material needs the same level of inspection. Group them by impact:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Structural materials: reinforcing steel, cement, aggregates, ready-mix concrete, structural steel, high-strength bolts. Usually certificates per batch and test samples.",
+          "Waterproofing and fire protection: membranes, coatings, special mortars; must match the approved submittal.",
+          "Finishes: tiles, stone, paint, sanitary ware; watch colour and production batch for consistency.",
+          "MEP equipment: correct model, ratings and origin per the approved submittal; check accessories and documentation."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Ready-mix concrete: check at the pump"
+      },
+      {
+        "type": "p",
+        "text": "Ready-mix is special because it cannot be returned later. Check each truck's delivery ticket (grade, slump, batching time), measure slump on site and take cube or cylinder samples at the required frequency. Trucks that fail slump or exceed the allowed time should be rejected immediately and recorded."
+      },
+      {
+        "type": "quote",
+        "text": "Material awaiting inspection should be stored separately and marked “pending inspection”, not stacked with material that has passed."
+      },
+      {
+        "type": "h2",
+        "text": "Link inspection results to the goods receipt"
+      },
+      {
+        "type": "p",
+        "text": "A common weakness is that quality results and stock receipts live in different places. The store records 20 tonnes of steel received; QA/QC holds a separate sampling record. When traceability is needed, nobody can say which batch was tested or which elements it went into."
+      },
+      {
+        "type": "p",
+        "text": "Good practice links each incoming inspection to its goods receipt, and the quality status of the receipt lines follows the result: pending, passed or failed. When material is tracked by lot or serial number, tracing from an element back to the batch and its certificate becomes feasible."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "inspect-receipt",
+          "kind": "flow",
+          "title": "From delivery truck to material released for use",
+          "caption": "The receipt records quantity; the inspection linked to it records quality. Failed material follows the discrepancy, return and NCR route.",
+          "alt": "Flow of incoming material inspection: receive goods against the order, post the goods receipt, check documents and sample, record pass or fail on the receipt, handle failed material, issue to the works.",
+          "highlight": 3,
+          "steps": [
+            {
+              "label": "Receive goods",
+              "detail": "Check order and delivery note"
+            },
+            {
+              "label": "Goods receipt",
+              "detail": "Lines start as pending inspection"
+            },
+            {
+              "label": "Inspect and sample",
+              "detail": "Documents, visual, tests"
+            },
+            {
+              "label": "Record result",
+              "detail": "Status updated on the receipt"
+            },
+            {
+              "label": "Handle failures",
+              "detail": "Discrepancy, return, NCR"
+            },
+            {
+              "label": "Issue to works",
+              "detail": "Only material that passed"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "How should failed material be handled?"
+      },
+      {
+        "type": "p",
+        "text": "When material fails, the key is to handle it with records and to close it out:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Quarantine the batch and mark it clearly so it is not used by mistake.",
+          "Raise a discrepancy record with the supplier: wrong type, wrong specification, missing certificates, failed tests.",
+          "Agree the remedy: return, replacement, or in some cases downgrading to a suitable use if the designer and supervisor approve.",
+          "Raise an NCR if some of the material has already been used, to assess impact and corrective action.",
+          "Record the event in the supplier's history as input for future supplier selection."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Hypothetical example"
+      },
+      {
+        "type": "p",
+        "text": "A 15-tonne batch of reinforcing steel arrives with complete mill certificates, but the tensile test shows yield strength below the requirement. The batch is set aside, a discrepancy record is sent to the supplier and a return-to-supplier document is raised. Because it had not been cut and bent, nothing has to be demolished; the only cost is waiting for the replacement."
+      },
+      {
+        "type": "h2",
+        "text": "Common mistakes"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Checking quantity only, ignoring certificates and batch numbers.",
+          "Accepting photocopied certificates whose batch numbers do not match the goods.",
+          "Fabricating with material before test results are available.",
+          "Not quarantining failed material, so crews use it by mistake.",
+          "Keeping test results in email, not linked to the receipt or the work item."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Who does what in incoming inspection?"
+      },
+      {
+        "type": "p",
+        "text": "The site storekeeper checks quantities and posts the receipt. The site engineer or QA/QC checks documents and condition and arranges sampling. The supervising consultant witnesses sampling and confirms results as the project requires. Procurement deals with the supplier when there is a discrepancy. Clear roles prevent the situation where everyone assumes someone else has checked, and make it obvious who to ask when a certificate is missing."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports incoming material inspection"
+      },
+      {
+        "type": "p",
+        "text": "ConBase has an “incoming material” inspection type in the project's Quality tab. It can be linked to a posted goods receipt of the project; when the result is recorded, the receipt lines pending inspection are updated to passed or failed. Note that a conditional result is recorded as passed on the receipt, so the conditions should be tracked in the findings or through an NCR."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Materials can be tracked by lot and serial number, enabling traceability from issue back to receipt.",
+          "Receipt discrepancy records and return-to-supplier documents are available in Procurement and Inventory.",
+          "An NCR can be linked to the inspection with severity, responsible party and correction deadline.",
+          "Supplier legal documents (licences, ISO certificates, insurance and so on) are managed with validity dates."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "The system does not currently block issuing material whose inspection failed, and attaching photos directly to inspections is on the development roadmap; companies still need a rule for quarantining material in the site store."
+      },
+      {
+        "type": "p",
+        "text": "Incoming inspection is a small task repeated every day. When each check is recorded against the receipt, the site builds a continuous quality record instead of reconstructing files at acceptance time."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Which materials must be sampled and tested on arrival?",
+        "a": "It depends on the project specification and applicable standards; typically structural materials such as steel, cement, aggregates and concrete. Agree sampling frequencies with the supervising consultant at the start."
+      },
+      {
+        "q": "Can material be used while waiting for test results?",
+        "a": "Structural material should not be fabricated or installed before results are in unless the specification and supervisor allow it. Keep pending material separate and marked."
+      },
+      {
+        "q": "Do mill certificates replace site testing?",
+        "a": "Not entirely. Certificates show the manufacturer's quality; testing at the required frequency confirms the actual batch. Check that batch numbers on certificates match the goods."
+      },
+      {
+        "q": "What if failed material has already been partly used?",
+        "a": "Raise an NCR to assess the impact, inform the designer and supervisor and agree corrective action, and raise a discrepancy with the supplier for the unused part."
+      },
+      {
+        "q": "Why link inspection results to the goods receipt?",
+        "a": "So you know exactly which batches passed or failed, and can trace from an element back to the batch and certificate during acceptance or after an incident."
+      }
+    ]
+  }
+}

@@ -1,0 +1,495 @@
+{
+  "key": "month-end-close-checklist",
+  "published": "2026-12-18",
+  "cover": "trialBalance",
+  "modules": [
+    "accounting",
+    "finance"
+  ],
+  "related": [
+    "auto-posting-rules",
+    "bank-reconciliation",
+    "wbs-cost-settlement",
+    "equipment-depreciation"
+  ],
+  "vi": {
+    "slug": "khoa-so-cuoi-thang-doanh-nghiep-xay-dung",
+    "title": "Khóa sổ cuối tháng doanh nghiệp xây dựng: checklist và khóa kỳ",
+    "description": "Checklist khóa sổ cuối tháng cho doanh nghiệp xây dựng: thứ tự các bước, hạn chót từng bộ phận, kiểm tra cân đối số phát sinh và nguyên tắc khóa, mở lại kỳ.",
+    "category": "Tài chính & dòng tiền",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 7,
+    "body": [
+      {
+        "type": "p",
+        "text": "Khóa sổ cuối tháng ở doanh nghiệp xây dựng thường kéo dài đến giữa tháng sau, có khi lâu hơn. Hóa đơn nhà cung cấp về chậm, biên bản nghiệm thu thầu phụ còn nằm ở công trường, phiếu xuất kho chưa nhập đủ, sao kê ngân hàng chưa đối chiếu. Đến khi số liệu “tạm ổn” thì ban giám đốc đã ra quyết định cho tháng tiếp theo dựa trên con số của hai tháng trước."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này đưa ra một checklist khóa sổ cuối tháng thực hành cho doanh nghiệp xây dựng: cần làm những gì, theo thứ tự nào, ai chịu trách nhiệm, đọc bảng cân đối số phát sinh để kiểm tra những gì, và nguyên tắc khóa kỳ, mở lại kỳ. Checklist mang tính quản lý; nội dung hạch toán cụ thể và yêu cầu báo cáo theo quy định hiện hành cần được kế toán trưởng xác nhận."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao khóa sổ cuối tháng ở doanh nghiệp xây dựng hay bị kéo dài?"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Chứng từ phát sinh ở nhiều công trường xa văn phòng, gửi về theo đường bưu điện hoặc theo người.",
+          "Chi phí thầu phụ phụ thuộc biên bản nghiệm thu, mà nghiệm thu lại phụ thuộc lịch làm việc với tư vấn giám sát.",
+          "Kho công trường ghi sổ chậm; vật tư đã dùng nhưng phiếu xuất chưa lập.",
+          "Không có hạn chót rõ ràng cho từng bộ phận, nên mọi người chờ nhau.",
+          "Kỳ trước chưa khóa hẳn, vẫn có người sửa chứng từ cũ, làm số đầu kỳ thay đổi liên tục."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Nguyên nhân chung là khóa sổ được coi là việc riêng của phòng kế toán. Thực tế, kế toán chỉ có thể khóa sổ đúng hạn khi công trường, kho, mua hàng và quản lý dự án cùng hoàn tất phần việc của mình trước một mốc thời gian đã thống nhất."
+      },
+      {
+        "type": "h2",
+        "text": "Checklist khóa sổ cuối tháng gồm những bước nào?"
+      },
+      {
+        "type": "p",
+        "text": "Dưới đây là thứ tự được nhiều doanh nghiệp áp dụng. Mỗi bước có đầu ra kiểm tra được, không phải cảm giác “chắc là xong rồi”:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Chốt chứng từ nghiệp vụ: công trường gửi đủ nhật ký, phiếu xuất kho, biên bản nghiệm thu thầu phụ; mua hàng ghi nhận hóa đơn đã về; mọi chứng từ của tháng được trình và duyệt.",
+          "Đối chiếu tiền: nhập sao kê, khớp giao dịch với phiếu thu chi, xử lý khoản chưa rõ; kiểm kê quỹ tiền mặt nếu có.",
+          "Đối chiếu kho: số dư kho công trường, phiếu chưa ghi sổ, chênh lệch kiểm kê nếu có đợt kiểm kê trong tháng.",
+          "Đối chiếu công nợ: phải trả nhà cung cấp, thầu phụ; phải thu chủ đầu tư; tạm ứng chưa hoàn.",
+          "Chi phí dự án: kiểm tra chi phí chưa gắn hạng mục hoặc mã chi phí, phân bổ chi phí chung theo tiêu thức đã duyệt.",
+          "Trích khấu hao tài sản cố định cho kỳ và phân bổ vào chi phí công trình.",
+          "Đánh giá lại số dư ngoại tệ nếu doanh nghiệp có giao dịch ngoại tệ.",
+          "Xử lý chứng từ chưa định khoản được và đối chiếu sổ cái với sổ chi tiết nghiệp vụ.",
+          "Kết chuyển cuối kỳ: chi phí dở dang, giá vốn, thuế GTGT được khấu trừ và xác định kết quả, theo chính sách kế toán trưởng đã duyệt.",
+          "Kiểm tra bảng cân đối số phát sinh, lập báo cáo quản trị, rồi khóa kỳ."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "close-flow",
+          "kind": "flow",
+          "title": "Thứ tự các bước khóa sổ cuối tháng",
+          "caption": "Kết chuyển chỉ nên chạy khi chứng từ đã chốt và đối chiếu đã xong; khóa kỳ là bước cuối, sau khi bảng cân đối số phát sinh đã được kiểm tra.",
+          "alt": "Quy trình khóa sổ cuối tháng doanh nghiệp xây dựng gồm sáu bước: chốt chứng từ, đối chiếu tiền kho công nợ, khấu hao và tỷ giá, xử lý chứng từ lỗi, kết chuyển cuối kỳ, kiểm tra cân đối phát sinh và khóa kỳ.",
+          "highlight": 4,
+          "steps": [
+            {
+              "label": "Chốt chứng từ",
+              "detail": "Công trường, kho, mua hàng gửi đủ, duyệt xong"
+            },
+            {
+              "label": "Đối chiếu",
+              "detail": "Tiền, kho, công nợ, chi phí dự án"
+            },
+            {
+              "label": "Khấu hao, tỷ giá",
+              "detail": "Trích khấu hao, đánh giá lại ngoại tệ"
+            },
+            {
+              "label": "Xử lý chứng từ lỗi",
+              "detail": "Danh sách chưa định khoản phải trống"
+            },
+            {
+              "label": "Kết chuyển",
+              "detail": "Dở dang, giá vốn, GTGT, kết quả"
+            },
+            {
+              "label": "Kiểm tra và khóa kỳ",
+              "detail": "Cân đối phát sinh, báo cáo, khóa"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Đặt hạn chót cho từng bộ phận"
+      },
+      {
+        "type": "p",
+        "text": "Checklist chỉ có tác dụng khi gắn với lịch. Ví dụ giả định: ngày làm việc thứ hai của tháng sau, công trường và kho chốt chứng từ; ngày thứ ba, mua hàng và kế toán công nợ chốt hóa đơn và đối chiếu; ngày thứ tư, kế toán tổng hợp chạy khấu hao, kết chuyển; ngày thứ năm, kế toán trưởng kiểm tra và khóa kỳ. Chứng từ đến sau hạn chót được ghi vào tháng sau, hoặc xử lý theo quy trình mở lại kỳ có phê duyệt."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "close-roles",
+          "kind": "matrix",
+          "title": "Ai làm gì trong tuần khóa sổ",
+          "caption": "Ví dụ phân công theo ngày làm việc của tháng sau; mỗi doanh nghiệp điều chỉnh theo số công trường và quy mô phòng kế toán.",
+          "alt": "Bảng phân công khóa sổ cuối tháng theo ngày: ngày 2 công trường và kho chốt chứng từ, ngày 3 mua hàng và kế toán công nợ đối chiếu, ngày 4 kế toán tổng hợp khấu hao và kết chuyển, ngày 5 kế toán trưởng kiểm tra cân đối và khóa kỳ.",
+          "corner": "Ngày làm việc",
+          "columns": [
+            "Việc chính",
+            "Người chịu trách nhiệm"
+          ],
+          "rows": [
+            {
+              "label": "Ngày 2",
+              "cells": [
+                "Chốt chứng từ công trường, kho",
+                "Chỉ huy trưởng, thủ kho"
+              ]
+            },
+            {
+              "label": "Ngày 3",
+              "cells": [
+                "Hóa đơn, đối chiếu công nợ",
+                "Mua hàng, kế toán công nợ"
+              ]
+            },
+            {
+              "label": "Ngày 4",
+              "cells": [
+                "Khấu hao, tỷ giá, kết chuyển",
+                "Kế toán tổng hợp"
+              ]
+            },
+            {
+              "label": "Ngày 5",
+              "cells": [
+                "Kiểm tra cân đối, khóa kỳ",
+                "Kế toán trưởng"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Đọc bảng cân đối số phát sinh: cần kiểm tra gì?"
+      },
+      {
+        "type": "p",
+        "text": "Bảng cân đối số phát sinh là “ảnh chụp” toàn bộ sổ cái của kỳ. Trước khi khóa, kế toán trưởng nên kiểm tra tối thiểu các điểm sau:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Tổng phát sinh Nợ bằng tổng phát sinh Có; tổng số dư cuối kỳ bên Nợ bằng bên Có.",
+          "Số dư đầu kỳ tháng này bằng số dư cuối kỳ tháng trước – nếu không, đã có ai đó ghi vào kỳ cũ.",
+          "Các tài khoản chi phí trung gian (nếu có dùng) không còn số dư sau kết chuyển.",
+          "Số dư tiền khớp sổ phụ ngân hàng và biên bản kiểm kê quỹ.",
+          "Số dư tài khoản treo, phải thu và phải trả khác được giải thích, không tăng bất thường.",
+          "Chi phí dở dang theo từng công trình có xu hướng hợp lý so với khối lượng thi công chưa nghiệm thu."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "Khóa sổ nhanh không đến từ làm gấp ở cuối tháng, mà từ việc ghi đúng, ghi đủ trong suốt tháng."
+      },
+      {
+        "type": "h2",
+        "text": "Khóa kỳ và mở lại kỳ: nguyên tắc nào?"
+      },
+      {
+        "type": "p",
+        "text": "Khóa kỳ có nghĩa là mọi chứng từ tài chính mang ngày trong kỳ đó bị từ chối. Đây là cách duy nhất để số liệu đã báo cáo không bị thay đổi âm thầm. Một số nguyên tắc nên áp dụng:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Khóa lần lượt theo tháng, không bỏ qua kỳ trước.",
+          "Chỉ người có quyền riêng mới được mở lại kỳ, và chỉ mở kỳ khóa gần nhất, bắt buộc ghi lý do.",
+          "Sai sót phát hiện sau khi khóa ưu tiên điều chỉnh ở kỳ hiện tại bằng bút toán điều chỉnh có giải thích, thay vì mở lại kỳ cũ.",
+          "Nếu phải mở lại, ghi nhận ai mở, khi nào, vì sao, và khóa lại ngay sau khi xử lý xong."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Những lỗi thường gặp khi khóa sổ"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Chạy kết chuyển trước khi xử lý hết chứng từ lỗi, sau đó phải hủy và chạy lại nhiều lần.",
+          "Quên trích khấu hao hoặc trích trùng hai lần trong một kỳ.",
+          "Không khóa kỳ vì “có thể còn chứng từ về”, khiến số liệu tháng trước thay đổi mỗi lần xem.",
+          "Báo cáo quản trị dự án lấy số trước khi khóa sổ, báo cáo tài chính lấy số sau, hai bên lệch nhau mà không ai giải thích."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ khóa sổ cuối tháng như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trong ConBase Construction ERP, kỳ kế toán được tạo theo năm và khóa lần lượt theo tháng, không bỏ qua kỳ trước. Mọi chứng từ tài chính có ngày trong kỳ đã khóa bị từ chối. Người được cấp quyền có thể mở lại kỳ khóa gần nhất kèm lý do, và thao tác được ghi nhật ký. Các bước trong checklist được hỗ trợ bởi những chức năng sẵn có: nhập sao kê ngân hàng và tự đối chiếu, kiểm kê quỹ, kiểm kê tồn kho, trích khấu hao theo kỳ với phân bổ vào chi phí dự án theo ngày điều động, danh sách chứng từ chưa định khoản được và bảng đối chiếu sổ cái với số dư nghiệp vụ."
+      },
+      {
+        "type": "p",
+        "text": "Kết chuyển cuối kỳ có bước xem trước, gồm đánh giá lại ngoại tệ, kết chuyển chi phí vào 154, giá vốn 632, khấu trừ thuế GTGT, thuế TNDN và xác định kết quả 911. Hệ thống chặn kết chuyển khi còn điều kiện chưa thỏa, chỉ cho hủy lần kết chuyển mới nhất kèm lý do. Bảng cân đối số phát sinh luôn kiểm tra tổng Nợ bằng tổng Có và cho phép mở từng dòng đến bút toán, chứng từ gốc. Số liệu và báo cáo là bản lập để kế toán trưởng rà soát theo quy định hiện hành trước khi ký, nộp."
+      },
+      {
+        "type": "p",
+        "text": "Khóa sổ cuối tháng không phải là cuộc chạy nước rút của phòng kế toán, mà là một quy trình liên phòng ban có hạn chót, có đầu ra kiểm tra được và có người chịu trách nhiệm. Làm đều mỗi tháng, đến cuối năm việc lập báo cáo tài chính sẽ nhẹ hơn rất nhiều."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Khóa sổ cuối tháng gồm những bước chính nào?",
+        "a": "Thường gồm chốt chứng từ nghiệp vụ, đối chiếu tiền, kho, công nợ và chi phí dự án, trích khấu hao, đánh giá lại ngoại tệ, xử lý chứng từ lỗi, kết chuyển cuối kỳ, kiểm tra bảng cân đối số phát sinh và khóa kỳ."
+      },
+      {
+        "q": "Bao lâu thì nên khóa xong sổ của một tháng?",
+        "a": "Không có con số chung; nhiều doanh nghiệp đặt mục tiêu trong vài ngày làm việc đầu tháng sau. Điều quan trọng là có lịch và hạn chót cho từng bộ phận, và chứng từ đến sau hạn được xử lý theo một quy tắc thống nhất."
+      },
+      {
+        "q": "Đã khóa kỳ rồi phát hiện sai thì làm sao?",
+        "a": "Ưu tiên điều chỉnh ở kỳ hiện tại bằng bút toán điều chỉnh có giải thích. Nếu bắt buộc phải sửa kỳ cũ, người có thẩm quyền mở lại kỳ khóa gần nhất kèm lý do, xử lý xong thì khóa lại."
+      },
+      {
+        "q": "Bảng cân đối số phát sinh cần kiểm tra những gì trước khi khóa?",
+        "a": "Tổng Nợ bằng tổng Có, số đầu kỳ bằng số cuối kỳ trước, tài khoản trung gian hết số dư sau kết chuyển, tiền khớp sổ phụ, tài khoản treo được giải thích và chi phí dở dang hợp lý theo công trình."
+      },
+      {
+        "q": "ConBase có tự khóa sổ thay kế toán không?",
+        "a": "Không. ConBase cung cấp kỳ kế toán, kết chuyển có xem trước, đối chiếu và báo cáo; việc quyết định kết chuyển và khóa kỳ do người có quyền thực hiện, và kế toán trưởng rà soát số liệu theo quy định hiện hành."
+      }
+    ]
+  },
+  "en": {
+    "slug": "month-end-close-checklist-construction",
+    "title": "Month-end close for contractors: checklist and period locking",
+    "description": "A month-end close checklist for contractors: step order, deadlines per department, what to check in the trial balance, and rules for locking and reopening periods.",
+    "category": "Finance & cash flow",
+    "author": "ConBase team",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Month-end close in construction companies often drags into the middle of the following month, sometimes longer. Supplier invoices arrive late, subcontractor acceptance records are still on site, stock issues are not fully entered, bank statements are not reconciled. By the time the numbers are “about right”, management has already made next month's decisions on figures from two months ago."
+      },
+      {
+        "type": "p",
+        "text": "This article offers a practical month-end close checklist for contractors: what to do, in which order, who is responsible, what to check in the trial balance, and the rules for locking and reopening periods. It is a management checklist; specific accounting treatment and reporting requirements under current regulations should be confirmed by the chief accountant."
+      },
+      {
+        "type": "h2",
+        "text": "Why does month-end close take so long in construction?"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Documents originate on sites far from the office and travel by post or by hand.",
+          "Subcontract cost depends on acceptance records, which depend on the supervising consultant's schedule.",
+          "Site stores record late; materials are used before issue notes are raised.",
+          "No clear deadline per department, so everyone waits for everyone else.",
+          "Previous periods are not truly locked, so old documents keep changing and opening balances move."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "The common cause is treating close as accounting's private job. In reality accounting can only close on time when site, stores, procurement and project management finish their part before an agreed cut-off."
+      },
+      {
+        "type": "h2",
+        "text": "What does a month-end close checklist include?"
+      },
+      {
+        "type": "p",
+        "text": "Below is a sequence many companies use. Each step has a checkable output, not a feeling that “it's probably done”:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Cut off operational documents: sites submit diaries, stock issues and subcontractor acceptances; procurement records invoices received; every document for the month is submitted and approved.",
+          "Reconcile cash: import statements, match transactions to receipts and payments, resolve unidentified items; count petty cash if used.",
+          "Reconcile stock: site store balances, unposted notes, count differences if a count took place.",
+          "Reconcile balances: payables to suppliers and subcontractors, receivables from clients, outstanding staff advances.",
+          "Project cost: check costs without a WBS item or cost code; allocate overheads using the approved basis.",
+          "Run depreciation for the period and allocate it to project cost.",
+          "Revalue foreign-currency balances if the company has foreign-currency transactions.",
+          "Clear documents that failed to post and reconcile the ledger with operational sub-ledgers.",
+          "Run period-end closing entries: WIP, cost of sales, VAT offset and result, under the policy approved by the chief accountant.",
+          "Review the trial balance, prepare management reports, then lock the period."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "close-flow",
+          "kind": "flow",
+          "title": "Sequence of month-end close steps",
+          "caption": "Closing entries should only run once documents are cut off and reconciliations are done; locking is the last step, after the trial balance has been reviewed.",
+          "alt": "Six-step month-end close process for a contractor: cut off documents, reconcile cash stock and balances, depreciation and FX, fix failed postings, closing entries, review the trial balance and lock the period.",
+          "highlight": 4,
+          "steps": [
+            {
+              "label": "Cut off documents",
+              "detail": "Site, stores, procurement submit and approve"
+            },
+            {
+              "label": "Reconcile",
+              "detail": "Cash, stock, balances, project cost"
+            },
+            {
+              "label": "Depreciation, FX",
+              "detail": "Run depreciation, revalue currency"
+            },
+            {
+              "label": "Fix failed postings",
+              "detail": "Unposted document list must be empty"
+            },
+            {
+              "label": "Closing entries",
+              "detail": "WIP, cost of sales, VAT, result"
+            },
+            {
+              "label": "Review and lock",
+              "detail": "Trial balance, reports, lock period"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Set a deadline for each department"
+      },
+      {
+        "type": "p",
+        "text": "A checklist only works with a calendar. Hypothetical example: on working day two of the next month, sites and stores cut off documents; on day three, procurement and payables close invoices and reconciliations; on day four, the general accountant runs depreciation and closing entries; on day five, the chief accountant reviews and locks. Documents arriving after the cut-off go into the next month or follow an approved reopening procedure."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "close-roles",
+          "kind": "matrix",
+          "title": "Who does what in close week",
+          "caption": "Example allocation by working day of the following month; each company adjusts it to its number of sites and the size of its accounting team.",
+          "alt": "Close-week responsibility table: day 2 site and stores cut off documents, day 3 procurement and payables reconcile, day 4 general accountant runs depreciation and closing entries, day 5 chief accountant reviews the trial balance and locks the period.",
+          "corner": "Working day",
+          "columns": [
+            "Main task",
+            "Responsible"
+          ],
+          "rows": [
+            {
+              "label": "Day 2",
+              "cells": [
+                "Site and stores cut-off",
+                "Site manager, storekeeper"
+              ]
+            },
+            {
+              "label": "Day 3",
+              "cells": [
+                "Invoices, balance reconciliation",
+                "Procurement, payables"
+              ]
+            },
+            {
+              "label": "Day 4",
+              "cells": [
+                "Depreciation, FX, closing",
+                "General accountant"
+              ]
+            },
+            {
+              "label": "Day 5",
+              "cells": [
+                "Trial balance review, lock",
+                "Chief accountant"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Reading the trial balance: what should you check?"
+      },
+      {
+        "type": "p",
+        "text": "The trial balance is a snapshot of the whole ledger for the period. Before locking, the chief accountant should at least check:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Total debits equal total credits, and closing debit balances equal closing credit balances.",
+          "This month's opening balances equal last month's closing balances – if not, someone posted into an old period.",
+          "Intermediate expense accounts (if used) are cleared after closing entries.",
+          "Cash balances agree with bank statements and cash count records.",
+          "Suspense, other receivables and other payables are explained and not growing unexpectedly.",
+          "WIP by project is reasonable compared with uncertified work on site."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "A fast close does not come from rushing at month end, but from recording correctly and completely throughout the month."
+      },
+      {
+        "type": "h2",
+        "text": "Locking and reopening periods: which rules?"
+      },
+      {
+        "type": "p",
+        "text": "Locking a period means every financial document dated in it is rejected. It is the only way to ensure reported figures do not change silently. Useful rules:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Lock month by month, never skipping an earlier period.",
+          "Only people with a specific permission may reopen, only the most recently locked period, and a reason is mandatory.",
+          "Errors found after locking are preferably corrected in the current period with an explained adjusting entry rather than by reopening.",
+          "If reopening is unavoidable, record who, when and why, and lock again as soon as the fix is done."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Common close mistakes"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Running closing entries before clearing failed postings, then cancelling and rerunning several times.",
+          "Forgetting depreciation or running it twice in one period.",
+          "Never locking because “more documents might come”, so last month's figures change every time you look.",
+          "Project management reports taken before close and financial reports after, with differences nobody explains."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports month-end close"
+      },
+      {
+        "type": "p",
+        "text": "In ConBase Construction ERP, fiscal periods are created per year and locked month by month without skipping. Every financial document dated in a locked period is rejected. A user with the right permission can reopen the most recently locked period with a reason, and the action is logged. The checklist steps are supported by existing functions: bank statement import with auto-matching, cash counts, stock counts, period depreciation allocated to project cost by assignment days, a list of documents that could not be posted, and a reconciliation of the ledger with operational balances."
+      },
+      {
+        "type": "p",
+        "text": "Period-end closing has a preview covering FX revaluation, transfer of costs to 154, cost of sales to 632, VAT offset, corporate income tax and result to 911. The system blocks closing while conditions are unmet and only allows cancelling the latest closing with a reason. The trial balance always checks that debits equal credits and lets you open each line down to the entry and source document. Figures and reports are drafts for the chief accountant to review under current regulations before signing or filing."
+      },
+      {
+        "type": "p",
+        "text": "Month-end close is not an accounting sprint but a cross-department process with deadlines, checkable outputs and named owners. Done steadily every month, year-end financial statements become far lighter work."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What are the main month-end close steps?",
+        "a": "Typically cutting off documents, reconciling cash, stock, balances and project cost, running depreciation, revaluing foreign currency, clearing failed postings, running closing entries, reviewing the trial balance and locking the period."
+      },
+      {
+        "q": "How long should a month-end close take?",
+        "a": "There is no universal figure; many companies aim for the first few working days of the next month. What matters is a calendar with deadlines per department and one consistent rule for late documents."
+      },
+      {
+        "q": "What if an error is found after the period is locked?",
+        "a": "Preferably correct it in the current period with an explained adjusting entry. If an old period must be changed, an authorised person reopens the most recently locked period with a reason and locks it again after the fix."
+      },
+      {
+        "q": "What should be checked in the trial balance before locking?",
+        "a": "Debits equal credits, opening balances equal the prior closing balances, intermediate accounts are cleared, cash agrees with statements, suspense accounts are explained and WIP by project is reasonable."
+      },
+      {
+        "q": "Does ConBase close the books on its own?",
+        "a": "No. ConBase provides fiscal periods, closing with preview, reconciliations and reports; closing and locking are performed by authorised users, and the chief accountant reviews figures under current regulations."
+      }
+    ]
+  }
+}

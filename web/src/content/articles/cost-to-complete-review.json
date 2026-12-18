@@ -1,0 +1,466 @@
+{
+  "key": "cost-to-complete-review",
+  "published": "2026-12-18",
+  "cover": "costControl",
+  "modules": [
+    "cost"
+  ],
+  "related": [
+    "eac-forecast-methods",
+    "monthly-cost-report",
+    "commitment-cost",
+    "multi-project-cost-control"
+  ],
+  "vi": {
+    "slug": "ra-soat-chi-phi-con-lai-cost-to-complete",
+    "title": "Rà soát chi phí còn lại (cost to complete) hằng tháng theo hạng mục",
+    "description": "Cost to complete là phần chi phí còn phải chi để hoàn thành hạng mục. Ai rà soát, cần dữ liệu nào và khác EAC tính theo công thức ra sao – hướng dẫn cho nhà thầu.",
+    "category": "Quản lý chi phí",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "Mỗi tháng, báo cáo chi phí công trình cho biết đã chi bao nhiêu. Nhưng câu hỏi ban giám đốc thực sự quan tâm là: còn phải chi bao nhiêu nữa để làm xong, và cuối cùng công trình lãi hay lỗ. Con số trả lời câu hỏi đó là chi phí còn lại để hoàn thành, thường gọi là cost to complete hay ETC (estimate to complete)."
+      },
+      {
+        "type": "p",
+        "text": "Có hai cách có được con số này: để công thức tự tính từ ngân sách và chi phí đã phát sinh, hoặc để người hiểu hiện trường rà soát từng hạng mục và ước tính lại. Bài viết này giải thích vì sao cách thứ hai cần thiết, ai nên làm, dữ liệu nào cần chuẩn bị và cách kết hợp với EAC tính theo công thức."
+      },
+      {
+        "type": "h2",
+        "text": "Cost to complete là gì và liên quan EAC thế nào?"
+      },
+      {
+        "type": "p",
+        "text": "Ba khái niệm luôn đi cùng nhau trong dự báo chi phí:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Chi phí thực tế đến nay (actual): chi phí đã phát sinh, đã ghi nhận theo nghiệm thu, xuất kho, hóa đơn.",
+          "Chi phí còn lại (ETC, cost to complete): ước tính phần chi phí còn phải bỏ ra để hoàn thành phạm vi công việc còn lại.",
+          "Dự báo chi phí khi hoàn thành (EAC): bằng chi phí thực tế cộng chi phí còn lại."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "EAC là kết quả, còn ETC là phần phải ước tính. Mọi tranh luận về dự báo thực chất là tranh luận về ETC: phần việc còn lại tốn bao nhiêu."
+      },
+      {
+        "type": "h2",
+        "text": "EAC theo công thức khác rà soát thủ công ở điểm nào?"
+      },
+      {
+        "type": "p",
+        "text": "Các phương pháp công thức phổ biến gồm: lấy ngân sách còn lại làm ETC (giả định phần còn lại làm đúng ngân sách), lấy giá trị cam kết làm sàn của EAC, hoặc dùng chỉ số hiệu quả chi phí CPI để ngoại suy (giả định hiệu quả quá khứ tiếp diễn). Công thức có ưu điểm là nhanh, nhất quán và tính được cho mọi dòng."
+      },
+      {
+        "type": "p",
+        "text": "Nhưng công thức không biết những điều chỉ hiện trường biết: giá thép vừa tăng, thầu phụ hoàn thiện đang đòi điều chỉnh đơn giá, khối lượng cọc thực tế nhiều hơn bản vẽ, hay một hạng mục sắp được thay vật liệu rẻ hơn. Rà soát thủ công là lúc người phụ trách đưa những hiểu biết đó vào con số."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "formula-vs-review",
+          "kind": "compare",
+          "title": "EAC theo công thức và rà soát chi phí còn lại",
+          "caption": "Công thức cho một mức nền nhất quán; rà soát thủ công đưa thông tin hiện trường vào. Nên dùng cả hai và giải thích chênh lệch.",
+          "alt": "So sánh EAC tính theo công thức với rà soát chi phí còn lại theo hạng mục: công thức nhanh, nhất quán nhưng không biết thông tin mới; rà soát thủ công phản ánh giá mới, khối lượng thực tế, phát sinh nhưng tốn công và cần kỷ luật.",
+          "left": {
+            "title": "EAC theo công thức",
+            "items": [
+              "Tính tự động cho mọi dòng",
+              "Nhất quán giữa các dự án",
+              "Giả định quá khứ lặp lại",
+              "Không biết giá, khối lượng mới"
+            ]
+          },
+          "right": {
+            "title": "Rà soát chi phí còn lại",
+            "items": [
+              "Khối lượng còn lại × đơn giá mới",
+              "Phản ánh phát sinh, đàm phán",
+              "Cần người hiểu hạng mục",
+              "Cần ghi giả định để kiểm tra"
+            ]
+          }
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Ai nên rà soát chi phí còn lại?"
+      },
+      {
+        "type": "p",
+        "text": "Nguyên tắc là người gần công việc nhất ước tính, người kiểm soát chi phí kiểm tra, người có thẩm quyền chấp nhận. Một phân vai hợp lý:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Chỉ huy trưởng và kỹ sư phụ trách hạng mục: ước tính khối lượng còn lại, phương án thi công, nhân lực, thời gian.",
+          "Kỹ sư dự toán hoặc QS của dự án: áp đơn giá mới nhất từ hợp đồng, báo giá, bảng giá; tính ETC theo dòng.",
+          "Bộ phận mua hàng: xác nhận giá vật tư sắp mua và các cam kết còn mở.",
+          "Giám đốc dự án: rà soát tổng thể, chất vấn các giả định lạc quan, ký chấp nhận dự báo.",
+          "Phòng tài chính hoặc kiểm soát chi phí công ty: so sánh với EAC công thức, tổng hợp cho ban giám đốc."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Dữ liệu cần chuẩn bị cho mỗi lần rà soát"
+      },
+      {
+        "type": "p",
+        "text": "Rà soát chỉ đáng tin khi dựa trên dữ liệu đã chốt. Trước buổi rà soát cuối tháng, nên có đủ:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Ngân sách hiện hành theo hạng mục WBS và mã chi phí, kèm các lần điều chỉnh đã duyệt.",
+          "Chi phí thực tế đến ngày chốt, đã phân bổ đúng hạng mục.",
+          "Cam kết còn mở: đơn hàng chưa giao hết, hợp đồng thầu phụ chưa nghiệm thu hết.",
+          "Tiến độ đã xác nhận của từng hạng mục và khối lượng đã nghiệm thu.",
+          "Khối lượng còn lại theo bản vẽ thi công mới nhất, có ghi chú phần nào là ước lượng.",
+          "Đơn giá hiện hành: hợp đồng đã ký, báo giá còn hiệu lực, bảng giá nội bộ.",
+          "Danh sách phát sinh đang đàm phán và rủi ro đã biết."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Ước tính theo khối lượng còn lại hay theo số tiền?"
+      },
+      {
+        "type": "p",
+        "text": "Với hạng mục có khối lượng đo được như bê tông, thép, xây tô, nên ước tính theo khối lượng còn lại nhân đơn giá; cách này dễ kiểm tra và dễ cập nhật khi giá đổi. Với hạng mục khó đo như chi phí chung, chi phí sửa chữa hay quản lý, có thể ước tính trực tiếp bằng số tiền nhưng phải ghi rõ căn cứ."
+      },
+      {
+        "type": "h2",
+        "text": "Quy trình rà soát hằng tháng gợi ý"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "ctc-cycle",
+          "kind": "flow",
+          "title": "Chu trình rà soát chi phí còn lại hằng tháng",
+          "caption": "Bước so sánh với EAC công thức là chốt chặn chống dự báo quá lạc quan: chênh lệch lớn phải có lời giải thích.",
+          "alt": "Quy trình năm bước rà soát chi phí còn lại hằng tháng: chốt số liệu, ước tính theo hạng mục, so với EAC công thức, giải trình chênh lệch, duyệt và lưu phiên bản dự báo.",
+          "highlight": 2,
+          "steps": [
+            {
+              "label": "Chốt số liệu tháng",
+              "detail": "Chi phí thực tế, cam kết, tiến độ xác nhận"
+            },
+            {
+              "label": "Ước tính theo hạng mục",
+              "detail": "Khối lượng còn lại × đơn giá hiện hành"
+            },
+            {
+              "label": "So với EAC công thức",
+              "detail": "Ngân sách còn lại, cam kết, CPI"
+            },
+            {
+              "label": "Giải trình chênh lệch",
+              "detail": "Giả định, rủi ro, phát sinh đang đàm phán"
+            },
+            {
+              "label": "Duyệt và lưu phiên bản",
+              "detail": "Giữ dự báo các tháng để xem xu hướng"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Một số nguyên tắc giúp quy trình không biến thành thủ tục:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Tập trung vào các hạng mục lớn và các hạng mục có biến động; không cần rà soát kỹ mọi dòng mỗi tháng.",
+          "Không để ETC âm hoặc bằng 0 khi hạng mục chưa xong; nếu vậy, gần như chắc chắn có chi phí bị bỏ sót.",
+          "Mọi chênh lệch lớn giữa ETC thủ công và EAC công thức phải có một câu giải thích.",
+          "Giữ lại dự báo của các tháng trước để thấy xu hướng: một hạng mục có EAC tăng ba tháng liên tiếp là tín hiệu cần chú ý."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "Dự báo tốt không phải là dự báo đúng ngay lần đầu, mà là dự báo có giả định rõ ràng để tháng sau biết mình sai ở đâu."
+      },
+      {
+        "type": "h2",
+        "text": "Những dấu hiệu dự báo đang quá lạc quan"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "EAC thủ công luôn đúng bằng ngân sách, tháng nào cũng vậy.",
+          "ETC giảm nhanh hơn tiến độ thực tế: chi phí còn lại giảm 30% trong khi tiến độ chỉ tăng 10%.",
+          "Hạng mục đã vượt cam kết nhưng ETC vẫn dựa trên đơn giá cũ.",
+          "Phát sinh đang đàm phán với thầu phụ không được tính vào ETC.",
+          "Khoản vượt của hạng mục này được ghi chú “sẽ bù từ hạng mục khác” mà không có căn cứ."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ rà soát chi phí còn lại như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trong ConBase Construction ERP, màn hình Kiểm soát chi phí của dự án hiển thị theo từng dòng WBS × mã chi phí: ngân sách hiện hành, cam kết, chi phí thực hiện, đã chi, ETC, EAC, chênh lệch, tiến độ WBS và các chỉ số EV, CPI khi có đủ dữ liệu; có thể truy ngược tới bút toán và chứng từ gốc. Doanh nghiệp chọn phương pháp EAC mặc định của dự án: dựa trên cam kết, dựa trên ngân sách còn lại, hoặc theo CPI."
+      },
+      {
+        "type": "p",
+        "text": "Khi người phụ trách nhập dự báo cho một dòng – nhập tay số tiền, hoặc theo khối lượng còn lại × đơn giá – EAC của dòng đó bằng chi phí thực hiện cộng ETC đã nhập; các dòng chưa có dự báo vẫn dùng phương pháp mặc định. Dự báo được lưu theo ngày nên có thể xem lại lần dự báo trước. Hệ thống không tự thay đổi ngân sách: điều chỉnh ngân sách vẫn đi qua phiên bản điều chỉnh và quy trình duyệt."
+      },
+      {
+        "type": "p",
+        "text": "Rà soát chi phí còn lại là thói quen quản trị hơn là một phép tính. Khi được làm đều đặn, có người chịu trách nhiệm và có giả định ghi rõ, nó biến báo cáo chi phí từ một bản ghi quá khứ thành công cụ ra quyết định cho phần việc còn lại."
+      }
+    ],
+    "faq": [
+      {
+        "q": "ETC và cost to complete có phải là một không?",
+        "a": "Trong thực tế quản lý chi phí công trình, hai thuật ngữ thường được dùng như nhau: phần chi phí ước tính còn phải chi để hoàn thành phạm vi công việc còn lại của hạng mục hoặc dự án."
+      },
+      {
+        "q": "Bao lâu nên rà soát chi phí còn lại một lần?",
+        "a": "Thông thường mỗi tháng một lần, gắn với kỳ chốt báo cáo chi phí. Với hạng mục lớn đang biến động mạnh hoặc khi có sự kiện như tăng giá, phát sinh lớn, nên rà soát ngay không chờ cuối tháng."
+      },
+      {
+        "q": "Có nên chỉ dùng EAC theo công thức cho nhanh?",
+        "a": "Công thức cho mức nền nhất quán và nên được dùng cho mọi dòng, nhưng không phản ánh thông tin mới như giá tăng hay khối lượng thực tế. Với hạng mục lớn, nên có rà soát thủ công và giải thích chênh lệch."
+      },
+      {
+        "q": "Ai chịu trách nhiệm cuối cùng về dự báo chi phí?",
+        "a": "Giám đốc dự án thường là người chấp nhận dự báo của dự án, dựa trên ước tính của chỉ huy trưởng và QS, sau khi bộ phận kiểm soát chi phí đã so sánh với EAC công thức."
+      }
+    ]
+  },
+  "en": {
+    "slug": "cost-to-complete-review",
+    "title": "Monthly cost-to-complete review by work item",
+    "description": "Cost to complete is the cost still needed to finish each work item. Who should review it, what data is needed and how it differs from a formula-based EAC.",
+    "category": "Cost management",
+    "author": "ConBase team",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Every month the project cost report shows how much has been spent. But the question management really cares about is how much more must be spent to finish, and whether the project will end in profit or loss. The number that answers it is the cost to complete, often called ETC (estimate to complete)."
+      },
+      {
+        "type": "p",
+        "text": "There are two ways to get it: let a formula derive it from budget and cost incurred, or have the people who understand the site review each work item and re-estimate it. This article explains why the second is necessary, who should do it, what data to prepare and how to combine it with a formula-based EAC."
+      },
+      {
+        "type": "h2",
+        "text": "What is cost to complete and how does it relate to EAC?"
+      },
+      {
+        "type": "p",
+        "text": "Three concepts always go together in cost forecasting:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Actual cost to date: cost incurred and recorded through acceptances, stock issues and invoices.",
+          "Cost to complete (ETC): the estimated cost still required to finish the remaining scope.",
+          "Estimate at completion (EAC): actual cost plus cost to complete."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "EAC is the result; ETC is the part that has to be estimated. Every argument about a forecast is really an argument about ETC: what the remaining work will cost."
+      },
+      {
+        "type": "h2",
+        "text": "How does a formula-based EAC differ from a manual review?"
+      },
+      {
+        "type": "p",
+        "text": "Common formula methods include treating the remaining budget as ETC (assuming the rest is delivered on budget), using committed value as a floor for EAC, or extrapolating with the cost performance index CPI (assuming past efficiency continues). Formulas are fast, consistent and can be applied to every line."
+      },
+      {
+        "type": "p",
+        "text": "But a formula does not know what only the site knows: steel prices have just risen, the finishing subcontractor is asking for a rate adjustment, actual piling quantities exceed the drawings, or a work item is about to switch to a cheaper material. A manual review is when the responsible people bring that knowledge into the number."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "formula-vs-review",
+          "kind": "compare",
+          "title": "Formula-based EAC versus cost-to-complete review",
+          "caption": "A formula gives a consistent baseline; a manual review adds site knowledge. Use both and explain the difference.",
+          "alt": "Comparison of formula-based EAC with a cost-to-complete review by work item: the formula is fast and consistent but unaware of new information; the manual review reflects new prices, actual quantities and variations but needs effort and discipline.",
+          "left": {
+            "title": "Formula-based EAC",
+            "items": [
+              "Calculated for every line",
+              "Consistent across projects",
+              "Assumes the past repeats",
+              "Unaware of new prices, quantities"
+            ]
+          },
+          "right": {
+            "title": "Cost-to-complete review",
+            "items": [
+              "Remaining quantity × current rate",
+              "Reflects variations, negotiations",
+              "Needs someone who knows the item",
+              "Assumptions recorded for checking"
+            ]
+          }
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Who should review the cost to complete?"
+      },
+      {
+        "type": "p",
+        "text": "The principle is that the person closest to the work estimates, the cost controller checks, and the person with authority accepts. A sensible split of roles:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Site manager and the engineer in charge of the item: remaining quantities, method, labour, duration.",
+          "Project estimator or QS: apply the latest rates from contracts, quotes and price books; compute ETC per line.",
+          "Procurement: confirm prices of materials still to be bought and open commitments.",
+          "Project director: review the whole picture, challenge optimistic assumptions and sign off the forecast.",
+          "Company finance or cost control: compare with the formula EAC and consolidate for management."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Data to prepare for each review"
+      },
+      {
+        "type": "p",
+        "text": "A review is only credible when it is based on closed figures. Before the month-end review, have:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "The current budget by WBS item and cost code, with approved revisions.",
+          "Actual cost to the cut-off date, correctly allocated to work items.",
+          "Open commitments: undelivered orders and subcontracts not yet fully certified.",
+          "Confirmed progress for each work item and quantities accepted.",
+          "Remaining quantities from the latest construction drawings, noting which are estimates.",
+          "Current rates: signed contracts, valid quotes, internal price books.",
+          "Variations under negotiation and known risks."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Estimate by remaining quantity or by amount?"
+      },
+      {
+        "type": "p",
+        "text": "For measurable items such as concrete, rebar or masonry, estimate remaining quantity times rate; it is easy to check and update when prices change. For items that are hard to measure, such as overheads, repairs or management, estimate an amount directly but record the basis."
+      },
+      {
+        "type": "h2",
+        "text": "A suggested monthly review process"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "ctc-cycle",
+          "kind": "flow",
+          "title": "Monthly cost-to-complete review cycle",
+          "caption": "Comparing with the formula EAC guards against optimistic forecasts: any large difference needs an explanation.",
+          "alt": "Five-step monthly cost-to-complete review: close the month’s figures, estimate by work item, compare with formula EAC, explain differences, approve and save the forecast version.",
+          "highlight": 2,
+          "steps": [
+            {
+              "label": "Close the month",
+              "detail": "Actual cost, commitments, confirmed progress"
+            },
+            {
+              "label": "Estimate by work item",
+              "detail": "Remaining quantity × current rate"
+            },
+            {
+              "label": "Compare with formula EAC",
+              "detail": "Remaining budget, commitments, CPI"
+            },
+            {
+              "label": "Explain differences",
+              "detail": "Assumptions, risks, variations in negotiation"
+            },
+            {
+              "label": "Approve and save",
+              "detail": "Keep monthly forecasts to see the trend"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "A few rules stop the process from becoming a formality:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Focus on the largest items and those that move; not every line needs a deep review every month.",
+          "Never accept an ETC of zero or below on an unfinished item; it almost always means a cost has been missed.",
+          "Every large gap between the manual ETC and the formula EAC needs one sentence of explanation.",
+          "Keep previous months’ forecasts to see the trend: an item whose EAC has risen three months in a row needs attention."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "A good forecast is not one that is right the first time, but one whose assumptions are clear enough that next month you know where it went wrong."
+      },
+      {
+        "type": "h2",
+        "text": "Signs that the forecast is too optimistic"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "The manual EAC always equals the budget, month after month.",
+          "ETC falls faster than progress: cost to complete drops 30 percent while progress rises 10 percent.",
+          "An item has exceeded its commitments but ETC still uses the old rate.",
+          "Variations being negotiated with subcontractors are not included in ETC.",
+          "An overrun is noted as “to be recovered from another item” with no basis."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports cost-to-complete reviews"
+      },
+      {
+        "type": "p",
+        "text": "In ConBase Construction ERP, the project Cost Control screen shows, for every WBS × cost code line, the current budget, commitments, cost incurred, amount paid, ETC, EAC, variance, WBS progress and EV and CPI when the data is reliable, with drill-down to entries and source documents. The company chooses the project’s default EAC method: commitment-based, remaining-budget-based or CPI-based."
+      },
+      {
+        "type": "p",
+        "text": "When the responsible person enters a forecast for a line, either as a manual amount or as remaining quantity × unit cost, that line’s EAC becomes cost incurred plus the entered ETC; lines without a forecast keep the default method. Forecasts are stored by date so earlier forecasts can be reviewed. The system never changes the budget itself: budget changes still go through a revised version and the approval workflow."
+      },
+      {
+        "type": "p",
+        "text": "A cost-to-complete review is a management habit more than a calculation. Done regularly, with clear ownership and recorded assumptions, it turns the cost report from a record of the past into a decision tool for the work that remains."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Are ETC and cost to complete the same thing?",
+        "a": "In construction cost management the two terms are generally used interchangeably: the estimated cost still needed to complete the remaining scope of a work item or project."
+      },
+      {
+        "q": "How often should cost to complete be reviewed?",
+        "a": "Usually once a month, in line with the cost report cut-off. For large, volatile items or after events such as price rises or major variations, review immediately rather than waiting for month end."
+      },
+      {
+        "q": "Can we just use the formula EAC to save time?",
+        "a": "The formula gives a consistent baseline and should be used for every line, but it does not reflect new information such as price rises or actual quantities. Large items deserve a manual review with explained differences."
+      },
+      {
+        "q": "Who is ultimately responsible for the cost forecast?",
+        "a": "The project director usually accepts the project forecast, based on estimates from the site manager and QS, after cost control has compared it with the formula EAC."
+      }
+    ]
+  }
+}

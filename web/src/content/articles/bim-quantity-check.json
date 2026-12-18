@@ -1,0 +1,503 @@
+{
+  "key": "bim-quantity-check",
+  "published": "2026-12-18",
+  "cover": "bimLinks",
+  "modules": [
+    "bim",
+    "estimation"
+  ],
+  "related": [
+    "boq-quantity-takeoff",
+    "estimate-qs-check",
+    "bim-for-contractors",
+    "commercial-vs-construction-boq"
+  ],
+  "vi": {
+    "slug": "doi-chieu-khoi-luong-bim-voi-boq",
+    "title": "Đối chiếu khối lượng BIM với BOQ: kiểm tra chéo cho QS",
+    "description": "Đối chiếu khối lượng mô hình BIM với BOQ giúp QS phát hiện sai sót đo bóc sớm. Cách so đúng đơn vị, đọc chênh lệch và vì sao mô hình không thay đo bóc.",
+    "category": "Dự toán xây dựng",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "Đối chiếu khối lượng BIM với BOQ là một trong những ứng dụng thực tế nhất của mô hình thông tin đối với bộ phận dự toán và QS. Thay vì đo bóc lại toàn bộ để kiểm tra, QS có thể dùng khối lượng trích từ mô hình như một “nguồn thứ hai” để phát hiện dòng BOQ đáng ngờ: thiếu cấu kiện, nhầm đơn vị, sai tầng hoặc đo trùng."
+      },
+      {
+        "type": "p",
+        "text": "Tuy vậy, khối lượng mô hình không phải là khối lượng đo bóc theo quy tắc, càng không phải khối lượng nghiệm thu. Bài viết này giải thích cách đối chiếu cho đúng, các nguyên nhân chênh lệch thường gặp và ranh giới giữa “tham khảo” và “căn cứ thanh toán”."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao nên đối chiếu khối lượng mô hình với BOQ?"
+      },
+      {
+        "type": "p",
+        "text": "BOQ thường được lập từ bản vẽ 2D, qua nhiều người và nhiều lần sửa. Sai sót có thể đến từ việc bỏ sót một trục, nhân sai số lượng cấu kiện giống nhau, lấy nhầm bản vẽ cũ hoặc gõ nhầm đơn vị. Mô hình được dựng độc lập từ thiết kế, nên khi hai nguồn chênh nhau nhiều, đó là tín hiệu cần kiểm tra – dù chưa biết bên nào đúng."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Trước khi chốt giá dự thầu: phát hiện dòng khối lượng lớn bị thiếu hoặc thừa đáng kể.",
+          "Khi lập ngân sách thi công: kiểm tra lại khối lượng dùng để giao khoán, đặt mua vật tư chính.",
+          "Khi mô hình có phiên bản mới: xem thay đổi thiết kế làm khối lượng thay đổi đến đâu, có cần đề xuất phát sinh không.",
+          "Khi rà soát nội bộ: chọn mẫu các dòng giá trị lớn để kiểm tra chéo thay vì đo lại toàn bộ."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "So sánh đúng đơn vị: khối lượng mô hình lấy từ đâu?"
+      },
+      {
+        "type": "p",
+        "text": "Mô hình IFC lưu khối lượng của cấu kiện trong các bộ thuộc tính khối lượng: thể tích, diện tích, chiều dài, trọng lượng. Để so với BOQ, mỗi dòng BOQ cần được ánh xạ sang đúng loại khối lượng theo đơn vị tính:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "unit-basis",
+          "kind": "matrix",
+          "title": "Ánh xạ đơn vị BOQ sang khối lượng mô hình",
+          "caption": "Mỗi đơn vị tính của dòng BOQ tương ứng một loại khối lượng trong mô hình; đơn vị không ánh xạ được thì không so sánh.",
+          "alt": "Bảng ánh xạ đơn vị BOQ với khối lượng mô hình BIM: mét khối với thể tích, mét vuông với diện tích, mét với chiều dài, kg hoặc tấn với trọng lượng, cái hoặc bộ với số cấu kiện.",
+          "corner": "Đơn vị BOQ",
+          "columns": [
+            "Khối lượng mô hình",
+            "Lưu ý khi so"
+          ],
+          "rows": [
+            {
+              "label": "m³",
+              "cells": [
+                "Thể tích cấu kiện",
+                "Chỗ giao dầm – sàn dễ tính trùng"
+              ]
+            },
+            {
+              "label": "m²",
+              "cells": [
+                "Diện tích",
+                "Diện tích mặt nào: đáy, bên, tổng?"
+              ]
+            },
+            {
+              "label": "m",
+              "cells": [
+                "Chiều dài",
+                "Ống, dầm, cọc theo trục"
+              ]
+            },
+            {
+              "label": "kg, tấn",
+              "cells": [
+                "Trọng lượng",
+                "Cốt thép thường không dựng đủ"
+              ]
+            },
+            {
+              "label": "cái, bộ, cọc",
+              "cells": [
+                "Số cấu kiện liên kết",
+                "Đếm đúng loại cấu kiện"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Đối chiếu chỉ có nghĩa với những dòng BOQ đã được liên kết với cấu kiện tương ứng trong mô hình. Vì vậy bước đầu tiên luôn là liên kết: QS chọn các cấu kiện (ví dụ toàn bộ cột tầng 3) và gắn với dòng BOQ “bê tông cột tầng 3”. Dòng chưa liên kết thì chưa có gì để so."
+      },
+      {
+        "type": "h2",
+        "text": "Đọc kết quả chênh lệch như thế nào?"
+      },
+      {
+        "type": "p",
+        "text": "Kết quả đối chiếu của mỗi dòng nên được phân loại rõ ràng để QS xử lý theo thứ tự ưu tiên:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Khớp: chênh lệch nằm trong ngưỡng chấp nhận (ví dụ ±5%).",
+          "Mô hình nhiều hơn: có thể BOQ thiếu cấu kiện, hoặc mô hình tính trùng phần giao nhau.",
+          "Mô hình ít hơn: có thể mô hình chưa dựng đủ, hoặc BOQ đã cộng hao hụt, phần không dựng trong mô hình.",
+          "Thiếu một phần: một số cấu kiện liên kết không có thuộc tính khối lượng – kết quả chỉ mang tính chỉ dẫn.",
+          "Không đo được: đơn vị BOQ không ánh xạ được, mô hình không có khối lượng hoặc BOQ bằng 0."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "qty-diff-example",
+          "kind": "bars",
+          "title": "Ví dụ đối chiếu khối lượng bê tông giữa BOQ và mô hình",
+          "caption": "Bê tông sàn lệch 5%, nằm trong ngưỡng; bê tông cột mô hình ít hơn 20%, cần QS kiểm tra lại cả BOQ và mô hình.",
+          "alt": "Biểu đồ giả định đối chiếu khối lượng: bê tông sàn BOQ 240 m³, mô hình 252 m³; bê tông cột BOQ 60 m³, mô hình 48 m³.",
+          "note": "Ví dụ giả định",
+          "unit": "m³",
+          "items": [
+            {
+              "label": "Sàn – BOQ",
+              "value": 240,
+              "tone": "muted"
+            },
+            {
+              "label": "Sàn – mô hình",
+              "value": 252,
+              "tone": "base"
+            },
+            {
+              "label": "Cột – BOQ",
+              "value": 60,
+              "tone": "muted"
+            },
+            {
+              "label": "Cột – mô hình",
+              "value": 48,
+              "tone": "accent"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Nguyên nhân chênh lệch thường gặp"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Quy tắc dựng mô hình khác quy tắc đo bóc: chỗ giao cột – dầm – sàn được trừ hay tính trùng.",
+          "Phần không được dựng: cốt thép, lớp lót, chi tiết chờ, mối nối – BOQ có nhưng mô hình không.",
+          "Hao hụt và hệ số: BOQ thi công nội bộ có thể đã cộng hao hụt, còn mô hình là khối lượng hình học.",
+          "Khác phiên bản: BOQ lập từ bản vẽ phát hành trước, mô hình đã cập nhật thiết kế mới hoặc ngược lại.",
+          "Liên kết sai: gắn thiếu cấu kiện, gắn nhầm tầng hoặc nhầm loại."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "Chênh lệch là một câu hỏi cho QS, không phải một câu trả lời."
+      },
+      {
+        "type": "h2",
+        "text": "Khối lượng mô hình có thay được đo bóc không?"
+      },
+      {
+        "type": "p",
+        "text": "Không nên. Khối lượng đo bóc phục vụ dự toán, hợp đồng và thanh toán phải tuân theo quy tắc đo bóc theo quy định hiện hành và điều khoản hợp đồng, có thuyết minh cách tính để các bên kiểm tra. Mô hình phản ánh thiết kế và thói quen của người dựng; nó không biết quy tắc trừ lỗ mở, cách tính ván khuôn hay hao hụt cho phép. Khối lượng nghiệm thu thanh toán còn phải dựa trên thực tế thi công đã được nghiệm thu."
+      },
+      {
+        "type": "p",
+        "text": "Cách dùng hợp lý là: BOQ vẫn là khối lượng chính thức; mô hình là công cụ kiểm tra chéo. Mọi điều chỉnh BOQ sau đối chiếu phải đi qua quy trình sửa và duyệt dự toán bình thường, có ghi lý do – không “đồng bộ” tự động từ mô hình sang BOQ."
+      },
+      {
+        "type": "h3",
+        "text": "Ai chịu trách nhiệm khi hai nguồn chênh nhau?"
+      },
+      {
+        "type": "p",
+        "text": "Cần phân vai rõ ngay từ đầu. Đơn vị dựng mô hình (tư vấn thiết kế hoặc nhóm BIM của nhà thầu) chịu trách nhiệm về độ đúng của mô hình so với thiết kế. QS chịu trách nhiệm về BOQ và kết luận cuối cùng sau đối chiếu. Trưởng bộ phận dự toán duyệt các thay đổi khối lượng có giá trị lớn. Khi chênh lệch xuất phát từ thay đổi thiết kế giữa hai lần phát hành, bộ phận hợp đồng cần được báo để đánh giá khả năng đề xuất phát sinh với chủ đầu tư. Ghi kết luận cho từng dòng đã kiểm tra giúp lần đối chiếu sau không phải làm lại từ đầu, và là bằng chứng khi có tranh luận về khối lượng."
+      },
+      {
+        "type": "h2",
+        "text": "Quy trình đối chiếu gợi ý cho bộ phận QS"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Thống nhất với đơn vị dựng mô hình về quy tắc chia cấu kiện và thuộc tính khối lượng bắt buộc.",
+          "Liên kết các dòng BOQ giá trị lớn (bê tông, cốp pha, tường xây, cọc) với cấu kiện tương ứng.",
+          "Chạy đối chiếu, lọc các dòng “mô hình nhiều hơn”, “mô hình ít hơn” vượt ngưỡng.",
+          "Kiểm tra từng dòng: xem lại bản vẽ, liên kết, quy tắc dựng; ghi kết luận bên nào cần sửa.",
+          "Sửa BOQ qua phiên bản dự toán mới có phê duyệt, hoặc báo đơn vị dựng mô hình sửa mô hình.",
+          "Lặp lại khi có phiên bản mô hình hoặc phiên bản dự toán mới."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ đối chiếu khối lượng như thế nào"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Liên kết cấu kiện IFC với dòng BOQ của cùng dự án; một dòng BOQ có thể gắn nhiều cấu kiện và ngược lại.",
+          "Tab Khối lượng trong phân hệ BIM tự lấy khối lượng mô hình theo đơn vị của dòng BOQ (thể tích, diện tích, chiều dài, trọng lượng hoặc số cấu kiện).",
+          "Phân loại kết quả: khớp trong ngưỡng ±5%, mô hình nhiều hơn, mô hình ít hơn, thiếu một phần thuộc tính, không đo được.",
+          "Kết quả được ghi rõ là tham khảo cho QS, không phải khối lượng nghiệm thu; hệ thống không tự sửa BOQ.",
+          "So sánh phiên bản dự toán và phiên bản mô hình để thấy thay đổi theo thời gian."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Đối chiếu khối lượng BIM với BOQ không làm thay công việc của QS, nhưng giúp QS tập trung vào đúng những dòng đáng nghi. Giữ ranh giới rõ giữa “tham khảo” và “chính thức”, doanh nghiệp vừa tận dụng được mô hình vừa giữ được kỷ luật dự toán."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Có thể lấy khối lượng từ mô hình BIM để lập dự toán không?",
+        "a": "Có thể dùng để tham khảo và kiểm tra chéo. Khối lượng chính thức trong dự toán vẫn cần đo bóc theo quy tắc hiện hành và có thuyết minh cách tính."
+      },
+      {
+        "q": "Vì sao khối lượng bê tông trong mô hình thường lớn hơn BOQ?",
+        "a": "Thường do phần giao giữa cột, dầm, sàn bị tính trùng khi dựng mô hình, hoặc BOQ thiếu cấu kiện. QS cần kiểm tra quy tắc dựng và liên kết."
+      },
+      {
+        "q": "Ngưỡng chênh lệch bao nhiêu thì cần kiểm tra?",
+        "a": "Mỗi doanh nghiệp tự đặt ngưỡng; ±5% là mức tham khảo phổ biến cho kiểm tra chéo. Dòng giá trị lớn nên được xem xét kể cả khi chênh lệch nhỏ."
+      },
+      {
+        "q": "Mô hình không có thuộc tính khối lượng thì sao?",
+        "a": "Không thể đối chiếu dòng đó. Cần yêu cầu đơn vị dựng mô hình xuất kèm thuộc tính khối lượng, hoặc chỉ dùng mô hình để đếm số cấu kiện."
+      },
+      {
+        "q": "ConBase có tự cập nhật BOQ theo mô hình không?",
+        "a": "Không. ConBase chỉ hiển thị kết quả đối chiếu để QS xem xét; mọi điều chỉnh BOQ đi qua phiên bản dự toán và quy trình duyệt."
+      }
+    ]
+  },
+  "en": {
+    "slug": "bim-quantity-check-boq",
+    "title": "BIM Quantity Check Against the BOQ: A Cross-Check for QS Teams",
+    "description": "Comparing BIM model quantities with the BOQ helps QS teams catch take-off errors early. How to match units, read differences and why models don’t replace take-off.",
+    "category": "Construction estimating",
+    "author": "ConBase team",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Comparing model quantities with the BOQ is one of the most practical uses of BIM for estimators and quantity surveyors. Instead of re-measuring everything, the QS can use quantities taken from the model as a “second source” to flag suspicious BOQ lines: missing elements, wrong units, wrong storey or double counting."
+      },
+      {
+        "type": "p",
+        "text": "Model quantities, however, are not measured quantities under the rules, and certainly not certified quantities. This article explains how to compare correctly, the usual causes of differences and the line between “reference” and “basis for payment”."
+      },
+      {
+        "type": "h2",
+        "text": "Why compare model quantities with the BOQ?"
+      },
+      {
+        "type": "p",
+        "text": "BOQs are usually prepared from 2D drawings, by several people, over several revisions. Errors creep in: a grid line missed, repeated elements multiplied wrongly, an old drawing used or a unit mistyped. The model is built independently from the design, so when the two sources differ a lot it is a signal to check – even before you know which is right."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Before fixing a tender price: catch large lines that are significantly short or over.",
+          "When setting the construction budget: re-check quantities used for subcontract packages and major material orders.",
+          "When a new model version arrives: see how design changes move quantities and whether a variation is warranted.",
+          "In internal reviews: sample high-value lines for cross-checking instead of re-measuring everything."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Matching units: where do model quantities come from?"
+      },
+      {
+        "type": "p",
+        "text": "An IFC model stores element quantities in quantity sets: volume, area, length, weight. To compare with the BOQ, each BOQ line must be mapped to the right kind of quantity based on its unit:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "unit-basis",
+          "kind": "matrix",
+          "title": "Mapping BOQ units to model quantities",
+          "caption": "Each BOQ unit corresponds to one kind of model quantity; a unit that cannot be mapped is not compared.",
+          "alt": "Table mapping BOQ units to BIM model quantities: cubic metres to volume, square metres to area, metres to length, kilograms or tonnes to weight, pieces or sets to element count.",
+          "corner": "BOQ unit",
+          "columns": [
+            "Model quantity",
+            "Watch out for"
+          ],
+          "rows": [
+            {
+              "label": "m³",
+              "cells": [
+                "Element volume",
+                "Beam–slab overlaps counted twice"
+              ]
+            },
+            {
+              "label": "m²",
+              "cells": [
+                "Area",
+                "Which face: soffit, side, total?"
+              ]
+            },
+            {
+              "label": "m",
+              "cells": [
+                "Length",
+                "Pipes, beams, piles along axis"
+              ]
+            },
+            {
+              "label": "kg, tonnes",
+              "cells": [
+                "Weight",
+                "Rebar is rarely fully modelled"
+              ]
+            },
+            {
+              "label": "pcs, sets, piles",
+              "cells": [
+                "Count of linked elements",
+                "Count the right element type"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "A comparison only makes sense for BOQ lines linked to the matching elements in the model. The first step is therefore always linking: the QS selects elements (for example all level-3 columns) and links them to the BOQ line “level-3 column concrete”. An unlinked line has nothing to compare."
+      },
+      {
+        "type": "h2",
+        "text": "How should you read the differences?"
+      },
+      {
+        "type": "p",
+        "text": "Each line’s result should be classified clearly so the QS can work through them in priority order:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Match: the difference is within the accepted tolerance (for example ±5%).",
+          "Model higher: the BOQ may miss elements, or the model double-counts overlaps.",
+          "Model lower: the model may be incomplete, or the BOQ includes waste and items not modelled.",
+          "Partial: some linked elements have no quantity property – the result is indicative only.",
+          "Not measurable: the BOQ unit cannot be mapped, the model has no quantity or the BOQ quantity is zero."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "qty-diff-example",
+          "kind": "bars",
+          "title": "Example: concrete quantities in the BOQ and the model",
+          "caption": "Slab concrete differs by 5%, within tolerance; column concrete in the model is 20% lower, so the QS should re-check both BOQ and model.",
+          "alt": "Hypothetical quantity comparison: slab concrete BOQ 240 m³ vs model 252 m³; column concrete BOQ 60 m³ vs model 48 m³.",
+          "note": "Hypothetical example",
+          "unit": "m³",
+          "items": [
+            {
+              "label": "Slab – BOQ",
+              "value": 240,
+              "tone": "muted"
+            },
+            {
+              "label": "Slab – model",
+              "value": 252,
+              "tone": "base"
+            },
+            {
+              "label": "Column – BOQ",
+              "value": 60,
+              "tone": "muted"
+            },
+            {
+              "label": "Column – model",
+              "value": 48,
+              "tone": "accent"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Common causes of differences"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Modelling rules differ from measurement rules: column–beam–slab intersections deducted or double counted.",
+          "Items not modelled: rebar, blinding, starter bars, joints – in the BOQ but not in the model.",
+          "Waste and factors: an internal construction BOQ may include waste, while the model is pure geometry.",
+          "Different versions: the BOQ was based on an earlier drawing issue and the model reflects a newer design, or vice versa.",
+          "Wrong links: elements missing, linked on the wrong storey or of the wrong type."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "A difference is a question for the QS, not an answer."
+      },
+      {
+        "type": "h2",
+        "text": "Can model quantities replace take-off?"
+      },
+      {
+        "type": "p",
+        "text": "They should not. Quantities used for estimates, contracts and payment must follow the measurement rules in current regulations and the contract, with a calculation trail others can check. The model reflects the design and the modeller’s habits; it does not know the rules for deducting openings, measuring formwork or allowable waste. Payment quantities must also reflect work actually built and accepted."
+      },
+      {
+        "type": "p",
+        "text": "The sensible approach: the BOQ remains the official quantity and the model is a cross-checking tool. Any BOQ correction after a comparison goes through the normal estimate revision and approval process with a reason – never an automatic “sync” from model to BOQ."
+      },
+      {
+        "type": "h3",
+        "text": "Who is responsible when the two sources disagree?"
+      },
+      {
+        "type": "p",
+        "text": "Roles should be clear from the start. The modeller (design consultant or the contractor’s BIM team) is responsible for the model matching the design. The QS owns the BOQ and the final conclusion after the comparison. The head of estimating approves significant quantity changes. When the difference comes from a design change between two issues, the contracts team should be told so it can assess a variation claim with the client. Recording a conclusion for every line checked saves redoing the work next time and provides evidence if quantities are ever disputed."
+      },
+      {
+        "type": "h2",
+        "text": "A suggested comparison routine for QS teams"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Agree element splitting rules and mandatory quantity properties with the modeller.",
+          "Link high-value BOQ lines (concrete, formwork, masonry, piles) to their elements.",
+          "Run the comparison and filter lines that are “model higher” or “model lower” beyond tolerance.",
+          "Review each line: drawings, links, modelling rules; record which side needs correcting.",
+          "Correct the BOQ through a new approved estimate version, or ask the modeller to fix the model.",
+          "Repeat whenever a new model or estimate version is issued."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports quantity checks"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Link IFC elements to BOQ lines of the same project; one BOQ line can link to many elements and vice versa.",
+          "The Quantities tab of the BIM module takes model quantities in the unit of each BOQ line (volume, area, length, weight or element count).",
+          "Results are classified: match within ±5%, model higher, model lower, partial properties, not measurable.",
+          "Results are labelled as a reference for the QS, not certified quantities; the system never changes the BOQ itself.",
+          "Estimate version comparison and model version comparison show how things change over time."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Comparing BIM quantities with the BOQ does not replace the QS, but it helps the QS focus on the lines that deserve attention. Keep a clear line between “reference” and “official” and the company gets value from the model while keeping estimating discipline."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Can quantities from a BIM model be used to prepare an estimate?",
+        "a": "They can be used for reference and cross-checking. Official estimate quantities still need take-off under current rules with a documented calculation."
+      },
+      {
+        "q": "Why is model concrete often higher than the BOQ?",
+        "a": "Usually because column, beam and slab intersections are counted twice in the model, or because the BOQ misses elements. The QS should check modelling rules and links."
+      },
+      {
+        "q": "What difference should trigger a review?",
+        "a": "Each company sets its own tolerance; ±5% is a common reference for cross-checks. High-value lines deserve a look even when the difference is small."
+      },
+      {
+        "q": "What if the model has no quantity properties?",
+        "a": "That line cannot be compared. Ask the modeller to export quantity properties, or use the model only for element counts."
+      },
+      {
+        "q": "Does ConBase update the BOQ from the model automatically?",
+        "a": "No. ConBase only shows comparison results for the QS to review; any BOQ change goes through an estimate version and its approval process."
+      }
+    ]
+  }
+}

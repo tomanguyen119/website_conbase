@@ -1,0 +1,508 @@
+{
+  "key": "approval-workflow-design",
+  "published": "2026-12-18",
+  "cover": "approvalWorkflows",
+  "modules": [
+    "approvals"
+  ],
+  "related": [
+    "four-eyes-approval",
+    "procurement-approval-thresholds",
+    "approval-sla-escalation",
+    "approval-delegation"
+  ],
+  "vi": {
+    "slug": "thiet-ke-quy-trinh-phe-duyet-chung-tu",
+    "title": "Thiết kế quy trình phê duyệt chứng từ cho doanh nghiệp xây dựng",
+    "description": "Cách thiết kế quy trình phê duyệt theo loại chứng từ, giá trị, phạm vi công ty, chi nhánh, dự án; chọn người duyệt, số bước và quản lý phiên bản quy trình.",
+    "category": "Quản trị doanh nghiệp xây dựng",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 7,
+    "body": [
+      {
+        "type": "p",
+        "text": "Hầu hết doanh nghiệp xây dựng đều có một văn bản phân cấp phê duyệt: đơn hàng dưới bao nhiêu thì giám đốc dự án ký, hợp đồng trên bao nhiêu thì tổng giám đốc ký. Vấn đề là văn bản đó thường dừng ở giấy. Khi chuyển sang phần mềm, nhiều doanh nghiệp hoặc dựng một quy trình duy nhất cho mọi thứ, hoặc dựng hàng chục quy trình chồng chéo mà không ai nhớ quy trình nào áp dụng cho chứng từ nào."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này hướng dẫn cách thiết kế quy trình phê duyệt chứng từ trên hệ thống: chọn điều kiện áp dụng theo loại chứng từ, phạm vi công ty, chi nhánh, dự án và khoảng giá trị; thiết kế các bước và người duyệt; xử lý khi nhiều quy trình cùng khớp; và quản lý thay đổi quy trình mà không làm rối chứng từ đang chờ duyệt. Nguyên tắc bốn mắt và ngưỡng phê duyệt mua hàng đã được bàn ở các bài riêng; ở đây tập trung vào cấu trúc quy trình."
+      },
+      {
+        "type": "h2",
+        "text": "Một quy trình phê duyệt gồm những thành phần nào?"
+      },
+      {
+        "type": "p",
+        "text": "Dù dùng phần mềm nào, một quy trình phê duyệt rõ ràng cần trả lời bốn nhóm câu hỏi: áp dụng khi nào, gồm những bước nào, ai duyệt ở mỗi bước, và kiểm soát ra sao khi có trục trặc."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "workflow-anatomy",
+          "kind": "tree",
+          "title": "Cấu trúc một quy trình phê duyệt chứng từ",
+          "caption": "Tách rõ điều kiện áp dụng, các bước, người duyệt và cơ chế kiểm soát giúp quy trình dễ hiểu, dễ sửa và dễ kiểm tra.",
+          "alt": "Sơ đồ cây quy trình phê duyệt gồm bốn nhánh: điều kiện áp dụng theo loại chứng từ, phạm vi, khoảng giá trị, ưu tiên; các bước tuần tự; người duyệt theo vai trò, người cụ thể, quản lý dự án, trưởng phòng; kiểm soát gồm SLA, ủy quyền, phiên bản.",
+          "root": "Quy trình phê duyệt",
+          "children": [
+            {
+              "label": "Điều kiện áp dụng",
+              "children": [
+                "Loại chứng từ",
+                "Công ty, chi nhánh, dự án",
+                "Khoảng giá trị",
+                "Mức ưu tiên"
+              ]
+            },
+            {
+              "label": "Các bước",
+              "children": [
+                "Tuần tự theo thứ tự",
+                "Một người hoặc tất cả",
+                "Ngưỡng giá trị của bước"
+              ]
+            },
+            {
+              "label": "Người duyệt",
+              "children": [
+                "Vai trò",
+                "Người cụ thể",
+                "Quản lý dự án",
+                "Trưởng phòng, quản lý trực tiếp"
+              ]
+            },
+            {
+              "label": "Kiểm soát",
+              "children": [
+                "Thời hạn SLA, leo thang",
+                "Cho phép ủy quyền",
+                "Phiên bản quy trình"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Bắt đầu từ loại chứng từ và rủi ro, không từ sơ đồ tổ chức"
+      },
+      {
+        "type": "p",
+        "text": "Sai lầm phổ biến là lấy sơ đồ tổ chức rồi bắt mọi chứng từ đi qua đủ các cấp. Kết quả là một đề nghị mua bao tay bảo hộ cũng phải chờ giám đốc ký. Cách hợp lý hơn là liệt kê các loại chứng từ cần duyệt, rồi đánh giá mỗi loại theo hai tiêu chí: giá trị tiền và mức độ khó đảo ngược."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Chứng từ tạo cam kết với bên ngoài: đơn đặt hàng, hợp đồng thầu phụ, phụ lục phát sinh. Đây là nơi cần kiểm soát chặt nhất, vì đã ký là khó rút lại.",
+          "Chứng từ chi tiền: đề nghị thanh toán, kế hoạch chi, lệnh chi. Sai ở đây là mất tiền thật.",
+          "Chứng từ xác nhận khối lượng: nghiệm thu, hồ sơ thanh toán. Sai ở đây làm sai chi phí và công nợ.",
+          "Chứng từ kế hoạch: dự toán, ngân sách, giá dự thầu. Ảnh hưởng gián tiếp nhưng lâu dài.",
+          "Chứng từ nội bộ giá trị nhỏ: đề nghị mua vật tư tiêu hao, đề nghị chi lặt vặt. Nên duyệt nhanh, ít bước."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Phạm vi công ty, chi nhánh, dự án: khi nào cần quy trình riêng?"
+      },
+      {
+        "type": "p",
+        "text": "Doanh nghiệp có nhiều chi nhánh hoặc nhiều dự án lớn thường muốn quy trình khác nhau: dự án trọng điểm có thêm bước giám đốc khối, chi nhánh xa có thêm bước trưởng chi nhánh. Hệ thống tốt cho phép đặt phạm vi cho từng quy trình – toàn công ty, một chi nhánh, hoặc một dự án cụ thể – và khi nhiều quy trình cùng khớp với một chứng từ, chọn theo mức ưu tiên đã khai báo."
+      },
+      {
+        "type": "p",
+        "text": "Lời khuyên thực tế: bắt đầu bằng một quy trình mặc định cho toàn công ty với mỗi loại chứng từ, chỉ tạo quy trình riêng cho chi nhánh hoặc dự án khi có lý do rõ ràng và ghi lại lý do đó. Mỗi quy trình ngoại lệ là một thứ phải bảo trì."
+      },
+      {
+        "type": "h3",
+        "text": "Khoảng giá trị và ngưỡng của từng bước"
+      },
+      {
+        "type": "p",
+        "text": "Có hai cách dùng giá trị. Cách thứ nhất là chia thành nhiều quy trình theo khoảng giá trị: dưới 50 triệu một quy trình, từ 50 đến 500 triệu một quy trình khác. Cách thứ hai là một quy trình duy nhất, nhưng bước cuối chỉ kích hoạt khi giá trị vượt ngưỡng của bước. Cách thứ hai gọn hơn khi các khoảng giá trị chỉ khác nhau ở bước cuối."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "workflow-matrix",
+          "kind": "matrix",
+          "title": "Ví dụ bảng phân cấp theo loại chứng từ và giá trị",
+          "caption": "Ví dụ giả định; ngưỡng và người duyệt thực tế do ban giám đốc quyết định theo quy mô và quy chế tài chính của doanh nghiệp.",
+          "alt": "Bảng ví dụ giả định phân cấp phê duyệt: đề nghị mua hàng dưới 50 triệu chỉ huy trưởng, trên mức đó thêm quản lý dự án; đơn đặt hàng và hợp đồng thầu phụ tăng dần đến giám đốc; phát sinh luôn có quản lý dự án và giám đốc.",
+          "corner": "Loại chứng từ",
+          "columns": [
+            "Dưới 50 triệu",
+            "50–500 triệu",
+            "Trên 500 triệu"
+          ],
+          "rows": [
+            {
+              "label": "Đề nghị mua hàng",
+              "cells": [
+                "Chỉ huy trưởng",
+                "Chỉ huy trưởng → QLDA",
+                "Chỉ huy trưởng → QLDA"
+              ]
+            },
+            {
+              "label": "Đơn đặt hàng",
+              "cells": [
+                "Mua hàng → QLDA",
+                "Mua hàng → QLDA",
+                "Mua hàng → QLDA → GĐ"
+              ]
+            },
+            {
+              "label": "Hợp đồng thầu phụ",
+              "cells": [
+                "QLDA → Kế toán",
+                "QLDA → Kế toán → GĐ",
+                "QLDA → Kế toán → GĐ"
+              ]
+            },
+            {
+              "label": "Phụ lục phát sinh",
+              "cells": [
+                "QLDA → GĐ",
+                "QLDA → GĐ",
+                "QLDA → Kế toán → GĐ"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Chọn người duyệt: vai trò hay người cụ thể?"
+      },
+      {
+        "type": "p",
+        "text": "Gán người cụ thể vào quy trình thì dễ hiểu nhưng mau lỗi thời: nhân sự nghỉ việc, chuyển dự án là quy trình hỏng. Người duyệt nên được xác định theo quan hệ với chứng từ càng nhiều càng tốt:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Quản lý dự án của chính dự án trên chứng từ – tự đổi khi dự án đổi người phụ trách.",
+          "Trưởng phòng của bộ phận liên quan, hoặc quản lý trực tiếp của người trình.",
+          "Trưởng đơn vị cấp trên khi cần đi ngược cây tổ chức.",
+          "Vai trò như kế toán trưởng, giám đốc tài chính – bất kỳ ai giữ vai trò đều có thể duyệt.",
+          "Người cụ thể chỉ dùng khi thật sự chỉ một người có thẩm quyền."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Với bước có nhiều người, cần quyết định một người duyệt là đủ hay tất cả phải duyệt. “Một người là đủ” phù hợp khi nhiều người cùng vai trò thay thế nhau; “tất cả phải duyệt” phù hợp khi mỗi người kiểm tra một khía cạnh khác nhau, ví dụ kỹ thuật và tài chính."
+      },
+      {
+        "type": "quote",
+        "text": "Quy trình phê duyệt tốt không phải là quy trình nhiều bước nhất, mà là quy trình mà mỗi bước đều có lý do tồn tại."
+      },
+      {
+        "type": "h2",
+        "text": "Thay đổi quy trình mà không làm rối chứng từ đang duyệt"
+      },
+      {
+        "type": "p",
+        "text": "Quy chế nội bộ thay đổi thường xuyên: đổi ngưỡng, thêm bước, bỏ bước. Nếu sửa quy trình làm thay đổi luôn các chứng từ đang chờ, người duyệt sẽ thấy việc biến mất hoặc xuất hiện khó hiểu. Nguyên tắc an toàn là mỗi lần lưu quy trình tạo phiên bản mới; chứng từ đang duyệt tiếp tục theo phiên bản cũ, chứng từ trình sau dùng phiên bản mới. Tắt một quy trình cũng không ảnh hưởng chứng từ đang trong luồng."
+      },
+      {
+        "type": "h2",
+        "text": "Những lỗi thiết kế thường gặp"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Quá nhiều bước cho chứng từ giá trị nhỏ, làm người duyệt cấp cao quá tải và duyệt cho xong.",
+          "Một người xuất hiện ở hai bước liên tiếp, phải bấm duyệt hai lần mà không thêm giá trị kiểm soát.",
+          "Không có quy tắc chặn người trình tự duyệt chứng từ của mình.",
+          "Cho phép sửa chứng từ trong khi đang duyệt, khiến người duyệt bước sau thấy nội dung khác người duyệt bước trước.",
+          "Không có thời hạn xử lý, chứng từ nằm im trong hộp duyệt hàng tuần."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ thiết kế quy trình phê duyệt như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP dùng một bộ máy phê duyệt cho 22 loại chứng từ, từ dự toán, ngân sách, giá dự thầu đến đề nghị mua hàng, đơn hàng, hợp đồng, phát sinh, nghiệm thu, đề nghị thanh toán và kế hoạch chi. Quản trị viên cấu hình quy trình theo loại chứng từ, phạm vi công ty, chi nhánh hoặc dự án, khoảng giá trị và mức ưu tiên. Mỗi bước chọn người duyệt theo vai trò, người cụ thể, quản lý dự án, trưởng phòng, quản lý trực tiếp của người trình hoặc trưởng đơn vị cấp trên; chọn một người hay tất cả cùng duyệt; đặt ngưỡng giá trị, thời hạn SLA, vai trò leo thang, cho phép ủy quyền và tự bỏ qua nếu người đó đã duyệt ở bước trước."
+      },
+      {
+        "type": "p",
+        "text": "Quy trình có phiên bản: chứng từ đang duyệt giữ phiên bản cũ. Người trình không tự duyệt chứng từ của mình, chứng từ bị khóa sửa khi đang duyệt, và mọi quyết định được ghi lịch sử. Trình thiết kế quy trình dạng sơ đồ kéo – thả và điều kiện tùy biến bất kỳ hiện đang trong lộ trình phát triển; cấu hình hiện tại dùng biểu mẫu theo các thành phần nêu trên."
+      },
+      {
+        "type": "p",
+        "text": "Thiết kế quy trình phê duyệt là việc của ban giám đốc và người hiểu rủi ro, không chỉ của quản trị hệ thống. Bắt đầu đơn giản, đo xem chứng từ nào hay bị trả lại hoặc chờ lâu, rồi điều chỉnh từng bước – đó là cách để quy trình vừa kiểm soát được rủi ro vừa không làm chậm công trường."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Nên có bao nhiêu bước trong một quy trình phê duyệt?",
+        "a": "Không có con số chuẩn. Mỗi bước phải có lý do kiểm soát riêng; chứng từ giá trị nhỏ nên ít bước, chứng từ tạo cam kết lớn hoặc chi tiền mới cần nhiều cấp."
+      },
+      {
+        "q": "Khi nào cần quy trình riêng cho chi nhánh hoặc dự án?",
+        "a": "Khi chi nhánh hoặc dự án có cơ cấu thẩm quyền khác thật sự, ví dụ dự án trọng điểm cần thêm bước giám đốc khối. Nên bắt đầu bằng quy trình mặc định toàn công ty và ghi lại lý do cho mỗi ngoại lệ."
+      },
+      {
+        "q": "Nên gán người duyệt theo tên hay theo vai trò?",
+        "a": "Ưu tiên theo quan hệ với chứng từ như quản lý dự án, trưởng phòng, quản lý trực tiếp, hoặc theo vai trò; chỉ gán người cụ thể khi thật sự chỉ một người có thẩm quyền, để quy trình không hỏng khi nhân sự thay đổi."
+      },
+      {
+        "q": "Sửa quy trình có ảnh hưởng chứng từ đang chờ duyệt không?",
+        "a": "Với cơ chế phiên bản, chứng từ đang duyệt tiếp tục theo phiên bản cũ; chứng từ trình sau khi sửa mới dùng phiên bản mới."
+      },
+      {
+        "q": "ConBase có trình thiết kế quy trình dạng sơ đồ kéo – thả không?",
+        "a": "Chưa. Quy trình được cấu hình bằng biểu mẫu theo loại chứng từ, phạm vi, giá trị, bước và người duyệt; trình thiết kế dạng sơ đồ và điều kiện tùy biến đang trong lộ trình phát triển."
+      }
+    ]
+  },
+  "en": {
+    "slug": "designing-document-approval-workflows",
+    "title": "Designing document approval workflows for construction companies",
+    "description": "How to design approval workflows by document type, value and company, branch or project scope; choosing approvers, number of steps and workflow versioning.",
+    "category": "Construction business management",
+    "author": "ConBase team",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Most construction companies have a written delegation of authority: orders below a certain value are signed by the project director, contracts above another by the general director. The problem is that it often stays on paper. When moving to software, many companies either build one workflow for everything or dozens of overlapping workflows that nobody can map to documents."
+      },
+      {
+        "type": "p",
+        "text": "This article explains how to design document approval workflows in a system: choosing conditions by document type, company, branch or project scope and value range; designing steps and approvers; handling several matching workflows; and changing workflows without disrupting documents already in approval. The four-eyes principle and procurement thresholds are covered in separate articles; here the focus is workflow structure."
+      },
+      {
+        "type": "h2",
+        "text": "What are the parts of an approval workflow?"
+      },
+      {
+        "type": "p",
+        "text": "Whatever the software, a clear workflow answers four groups of questions: when it applies, which steps it has, who approves at each step, and how it is controlled when something goes wrong."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "workflow-anatomy",
+          "kind": "tree",
+          "title": "Structure of a document approval workflow",
+          "caption": "Separating conditions, steps, approvers and controls makes a workflow easier to understand, change and audit.",
+          "alt": "Tree of an approval workflow with four branches: conditions by document type, scope, value range and priority; sequential steps; approvers by role, named user, project manager, department head; controls including SLA, escalation, delegation and versions.",
+          "root": "Approval workflow",
+          "children": [
+            {
+              "label": "Conditions",
+              "children": [
+                "Document type",
+                "Company, branch, project",
+                "Value range",
+                "Priority"
+              ]
+            },
+            {
+              "label": "Steps",
+              "children": [
+                "Sequential order",
+                "Any one or all approve",
+                "Step value threshold"
+              ]
+            },
+            {
+              "label": "Approvers",
+              "children": [
+                "Role",
+                "Named user",
+                "Project manager",
+                "Department head, line manager"
+              ]
+            },
+            {
+              "label": "Controls",
+              "children": [
+                "SLA and escalation",
+                "Delegation allowed",
+                "Workflow versions"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Start from document types and risk, not the org chart"
+      },
+      {
+        "type": "p",
+        "text": "A common mistake is to take the org chart and route every document through every level. A request for safety gloves then waits for the director. A better approach lists the document types that need approval and rates each by money at stake and how hard it is to reverse."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Documents that commit to third parties: purchase orders, subcontracts, variation appendices. These need the tightest control, because once signed they are hard to undo.",
+          "Documents that pay money: payment requests, payment plans, payment orders. Errors here lose real cash.",
+          "Documents that certify quantities: acceptances, payment claims. Errors distort cost and balances.",
+          "Planning documents: estimates, budgets, tender prices. Indirect but lasting impact.",
+          "Small internal documents: consumables requests, petty expenses. Should be fast with few steps."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Company, branch, project scope: when is a separate workflow needed?"
+      },
+      {
+        "type": "p",
+        "text": "Companies with several branches or large projects often want different workflows: a flagship project adds a division director step, a remote branch adds the branch manager. A good system lets each workflow have a scope – whole company, one branch or one project – and, when several workflows match a document, picks one by declared priority."
+      },
+      {
+        "type": "p",
+        "text": "Practical advice: start with one company-wide default per document type, and create branch or project workflows only for a clear, documented reason. Every exception is something to maintain."
+      },
+      {
+        "type": "h3",
+        "text": "Value ranges and step thresholds"
+      },
+      {
+        "type": "p",
+        "text": "Value can be used two ways. One is separate workflows per value range: below 50 million VND one workflow, 50 to 500 million another. The other is a single workflow whose last step only triggers above that step's threshold. The second is leaner when ranges differ only in the final step."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "workflow-matrix",
+          "kind": "matrix",
+          "title": "Example approval matrix by document type and value",
+          "caption": "Hypothetical example; actual thresholds and approvers are set by management according to company size and financial rules.",
+          "alt": "Hypothetical approval matrix: purchase requests below 50 million approved by site manager, above that also project manager; purchase orders and subcontracts escalate to director; variations always involve project manager and director.",
+          "corner": "Document type",
+          "columns": [
+            "Below 50m VND",
+            "50–500m VND",
+            "Above 500m VND"
+          ],
+          "rows": [
+            {
+              "label": "Purchase request",
+              "cells": [
+                "Site manager",
+                "Site manager → PM",
+                "Site manager → PM"
+              ]
+            },
+            {
+              "label": "Purchase order",
+              "cells": [
+                "Procurement → PM",
+                "Procurement → PM",
+                "Procurement → PM → Dir"
+              ]
+            },
+            {
+              "label": "Subcontract",
+              "cells": [
+                "PM → Finance",
+                "PM → Finance → Dir",
+                "PM → Finance → Dir"
+              ]
+            },
+            {
+              "label": "Variation appendix",
+              "cells": [
+                "PM → Dir",
+                "PM → Dir",
+                "PM → Finance → Dir"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Choosing approvers: role or named person?"
+      },
+      {
+        "type": "p",
+        "text": "Naming individuals is easy to read but ages quickly: people leave or change projects and the workflow breaks. Approvers should be resolved from their relationship to the document wherever possible:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "The project manager of the document's project – changes automatically when the project changes hands.",
+          "The relevant department head, or the submitter's line manager.",
+          "The head of the parent unit when you need to walk up the organisation tree.",
+          "A role such as chief accountant or CFO – anyone holding the role can approve.",
+          "A named person only when exactly one person holds the authority."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "For steps with several approvers, decide whether any one is enough or all must approve. “Any one” suits interchangeable people in the same role; “all” suits steps where each checks a different aspect, such as technical and financial."
+      },
+      {
+        "type": "quote",
+        "text": "A good approval workflow is not the one with the most steps, but the one where every step has a reason to exist."
+      },
+      {
+        "type": "h2",
+        "text": "Changing workflows without disrupting documents in approval"
+      },
+      {
+        "type": "p",
+        "text": "Internal rules change often: new thresholds, added or removed steps. If editing a workflow changes documents already waiting, approvers see tasks vanish or appear inexplicably. The safe rule is that every save creates a new version; documents in approval continue on the old version and new submissions use the new one. Deactivating a workflow does not affect documents already in flight."
+      },
+      {
+        "type": "h2",
+        "text": "Common design mistakes"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Too many steps for small documents, overloading senior approvers who then approve just to clear the queue.",
+          "The same person at two consecutive steps, approving twice with no added control.",
+          "No rule preventing submitters from approving their own documents.",
+          "Allowing edits during approval, so later approvers see different content from earlier ones.",
+          "No time limit, so documents sit untouched in the inbox for weeks."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports approval workflow design"
+      },
+      {
+        "type": "p",
+        "text": "ConBase Construction ERP uses one approval engine for 22 document types, from estimates, budgets and tender prices to purchase requests, orders, contracts, variations, acceptances, payment requests and payment plans. Administrators configure workflows by document type, company, branch or project scope, value range and priority. Each step selects approvers by role, named user, project manager, department head, the submitter's line manager or the parent unit head; any one or all; a value threshold, SLA, escalation role, whether delegation is allowed, and auto-skip if that approver already approved an earlier step."
+      },
+      {
+        "type": "p",
+        "text": "Workflows are versioned: documents in approval keep the old version. Submitters cannot approve their own documents, documents are locked while in approval, and every decision is recorded. A drag-and-drop diagram designer and arbitrary custom conditions are on the roadmap; current configuration uses forms built around the components above."
+      },
+      {
+        "type": "p",
+        "text": "Designing approval workflows is a job for management and people who understand the risk, not only for the system administrator. Start simple, measure which documents are often returned or wait long, then adjust step by step – that keeps risk under control without slowing the site."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How many steps should an approval workflow have?",
+        "a": "There is no standard number. Each step needs its own control reason; small documents should have few steps, and only large commitments or payments need several levels."
+      },
+      {
+        "q": "When is a separate branch or project workflow needed?",
+        "a": "When the branch or project genuinely has a different authority structure, such as a flagship project needing a division director. Start with a company-wide default and document the reason for each exception."
+      },
+      {
+        "q": "Should approvers be named people or roles?",
+        "a": "Prefer relationships to the document such as project manager, department head or line manager, or roles; name a person only when exactly one person holds the authority, so workflows survive staff changes."
+      },
+      {
+        "q": "Does editing a workflow affect documents already in approval?",
+        "a": "With versioning, documents in approval continue on the old version; only documents submitted after the change use the new one."
+      },
+      {
+        "q": "Does ConBase have a drag-and-drop workflow designer?",
+        "a": "Not yet. Workflows are configured with forms by document type, scope, value, steps and approvers; a diagram designer and custom conditions are on the roadmap."
+      }
+    ]
+  }
+}

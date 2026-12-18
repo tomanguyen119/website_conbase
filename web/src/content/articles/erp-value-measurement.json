@@ -1,0 +1,522 @@
+{
+  "key": "erp-value-measurement",
+  "published": "2026-12-18",
+  "cover": "executive360",
+  "modules": [
+    "reporting"
+  ],
+  "related": [
+    "construction-kpi-framework",
+    "erp-implementation-roadmap",
+    "phased-excel-exit",
+    "ceo-dashboard-kpis"
+  ],
+  "vi": {
+    "slug": "do-hieu-qua-sau-trien-khai-erp-xay-dung",
+    "title": "Đo hiệu quả sau triển khai ERP xây dựng: chỉ số trước và sau",
+    "description": "Cách đo hiệu quả ERP trong doanh nghiệp xây dựng một cách trung thực: chọn chỉ số trước và sau, đo mốc ban đầu, tách tác động của ERP khỏi yếu tố khác, không hứa con số.",
+    "category": "Chuyển đổi số",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 7,
+    "body": [
+      {
+        "type": "p",
+        "text": "Sau vài tháng vận hành ERP, ban lãnh đạo thường hỏi một câu rất hợp lý: “Chúng ta được gì từ khoản đầu tư này?”. Câu trả lời hay gặp lại rất mơ hồ: “dữ liệu tập trung hơn”, “mọi người làm việc chuyên nghiệp hơn”. Những điều đó có thể đúng, nhưng không giúp ban lãnh đạo quyết định có nên mở rộng sang phân hệ tiếp theo, hay cần điều chỉnh cách triển khai."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này hướng dẫn cách đo hiệu quả ERP trong doanh nghiệp xây dựng một cách trung thực: chọn chỉ số nào, đo mốc ban đầu ra sao, đọc kết quả thế nào để không tự lừa mình. Bài viết không đưa ra con số cam kết nào – vì hiệu quả thực tế phụ thuộc vào điểm xuất phát, phạm vi triển khai và mức độ thay đổi cách làm việc của từng doanh nghiệp."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao khó đo hiệu quả của ERP?"
+      },
+      {
+        "type": "p",
+        "text": "ERP không tự tạo ra lợi nhuận. Nó thay đổi cách thông tin chạy trong doanh nghiệp, và lợi ích đến từ những quyết định tốt hơn, sớm hơn mà thông tin đó cho phép. Vì vậy có ba khó khăn thường gặp."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Không có số liệu “trước”: khi còn dùng Excel, ít ai đo mất bao nhiêu ngày để chốt báo cáo chi phí, hay bao nhiêu đơn hàng được ký khi đã vượt ngân sách.",
+          "Nhiều yếu tố cùng thay đổi: giá vật liệu, cơ cấu dự án, nhân sự chủ chốt đều ảnh hưởng đến lợi nhuận, không thể quy hết cho phần mềm.",
+          "Lợi ích xuất hiện muộn và không đều: phân hệ mua hàng có thể cho thấy hiệu quả sau vài tháng, còn tác động đến biên lợi nhuận dự án cần đợi các dự án hoàn thành."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Những khó khăn này không có nghĩa là không đo được. Chúng có nghĩa là phải đo có kế hoạch, bắt đầu từ trước khi triển khai, và chọn chỉ số gần với thay đổi mà ERP thực sự tạo ra."
+      },
+      {
+        "type": "p",
+        "text": "Cũng cần phân biệt chi phí triển khai một lần với lợi ích lặp lại. Thời gian đào tạo, nhập liệu ban đầu, chạy song song là chi phí thật, nên được ghi lại cùng với lợi ích để bức tranh cân bằng."
+      },
+      {
+        "type": "h2",
+        "text": "Nên đo những chỉ số nào trước và sau khi triển khai?"
+      },
+      {
+        "type": "p",
+        "text": "Chỉ số tốt cho việc đo hiệu quả ERP thường là chỉ số về quy trình và kiểm soát, vì đó là nơi phần mềm tác động trực tiếp. Chỉ số tài chính như biên lợi nhuận nên theo dõi, nhưng đọc thận trọng."
+      },
+      {
+        "type": "h3",
+        "text": "Nhóm tốc độ"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Số ngày từ cuối tháng đến khi có báo cáo chi phí dự án được chốt.",
+          "Thời gian trung bình từ đề nghị mua đến đơn hàng được duyệt.",
+          "Thời gian từ khi nghiệm thu khối lượng đến khi hồ sơ thanh toán được gửi chủ đầu tư."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Nhóm kiểm soát"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Tỷ lệ đơn hàng và hợp đồng được ký khi đã kiểm tra số dư ngân sách.",
+          "Tỷ lệ chi phí chưa phân bổ vào hạng mục hoặc mã chi phí.",
+          "Số chứng từ được duyệt bởi chính người lập (mục tiêu là bằng 0)."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Nhóm chất lượng dữ liệu và dự báo"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Chênh lệch giữa dự báo chi phí hoàn thành ở giữa dự án và chi phí thực tế khi quyết toán.",
+          "Số lần phải sửa báo cáo sau khi đã gửi ban lãnh đạo.",
+          "Chênh lệch tồn kho sổ sách và thực tế khi kiểm kê."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "metric-design",
+          "kind": "matrix",
+          "title": "Thiết kế một chỉ số đo hiệu quả ERP",
+          "caption": "Mỗi chỉ số cần nói rõ cách đo trước, cách đo sau và nguồn dữ liệu, để kết quả so sánh được và không ai tranh cãi về định nghĩa.",
+          "alt": "Bảng thiết kế chỉ số đo hiệu quả triển khai ERP xây dựng: ngày chốt báo cáo chi phí, thời gian duyệt đơn hàng, chi phí chưa phân bổ và sai số dự báo, kèm cách đo trước, sau và nguồn dữ liệu.",
+          "corner": "Chỉ số",
+          "columns": [
+            "Đo trước",
+            "Đo sau",
+            "Nguồn"
+          ],
+          "rows": [
+            {
+              "label": "Ngày chốt báo cáo chi phí",
+              "cells": [
+                "Hỏi lại 3 kỳ gần nhất",
+                "Ngày khóa kỳ trên hệ thống",
+                "Nhật ký hệ thống"
+              ]
+            },
+            {
+              "label": "Thời gian duyệt đơn hàng",
+              "cells": [
+                "Mẫu 20–30 đơn hàng cũ",
+                "Toàn bộ đơn hàng trong kỳ",
+                "Nhật ký phê duyệt"
+              ]
+            },
+            {
+              "label": "Chi phí chưa phân bổ",
+              "cells": [
+                "Rà file tổng hợp",
+                "Báo cáo cảnh báo",
+                "Sổ chi phí dự án"
+              ]
+            },
+            {
+              "label": "Sai số dự báo chi phí",
+              "cells": [
+                "Dự án đã quyết toán",
+                "Dự án mới quyết toán",
+                "Ảnh chụp dự báo theo kỳ"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Làm sao để đo trung thực?"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Đo mốc ban đầu trước khi triển khai, kể cả bằng cách thủ công như lấy mẫu chứng từ cũ hoặc hỏi lại ngày chốt báo cáo của vài kỳ gần nhất. Ghi rõ cách đo.",
+          "Giữ nguyên định nghĩa chỉ số khi đo lại. Nếu đổi định nghĩa, phải đo lại cả số trước.",
+          "Chọn ít chỉ số: năm đến tám chỉ số được đo đều đặn có giá trị hơn ba mươi chỉ số đo một lần.",
+          "So sánh cùng phạm vi: dự án thí điểm với dự án tương tự chưa áp dụng, hoặc cùng phòng ban trước và sau.",
+          "Ghi lại các yếu tố khác thay đổi cùng lúc: thay trưởng phòng, giá vật liệu biến động, thay đổi cơ cấu dự án.",
+          "Báo cáo cả chỉ số xấu đi. Một số chỉ số có thể tệ hơn trong vài tháng đầu vì người dùng đang học hệ thống."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "Một chỉ số chưa đo trước khi triển khai thì sau triển khai chỉ còn là cảm nhận."
+      },
+      {
+        "type": "h2",
+        "text": "Đọc kết quả như thế nào?"
+      },
+      {
+        "type": "p",
+        "text": "Ví dụ giả định: một nhà thầu đo số ngày từ cuối tháng đến khi chốt báo cáo chi phí dự án. Trước triển khai, con số trung bình được ước lượng lại từ ba kỳ gần nhất. Sau khi phân hệ mua hàng, kho và chi phí đi vào vận hành, tháng đầu tiên con số còn cao hơn trước do người dùng mới làm quen, sau đó giảm dần qua các kỳ."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "close-days",
+          "kind": "bars",
+          "title": "Số ngày chốt báo cáo chi phí tháng trước và sau",
+          "caption": "Tháng đầu sau go-live thường chậm hơn vì người dùng đang học; nên đánh giá xu hướng qua nhiều kỳ, không kết luận từ một tháng.",
+          "alt": "Biểu đồ cột ví dụ giả định về hiệu quả ERP: số ngày chốt báo cáo chi phí dự án trước triển khai 15 ngày, tháng 1 sau go-live 17 ngày, tháng 3 là 10 ngày và tháng 6 là 7 ngày.",
+          "note": "Ví dụ giả định",
+          "unit": "ngày",
+          "items": [
+            {
+              "label": "Trước triển khai",
+              "value": 15,
+              "tone": "muted"
+            },
+            {
+              "label": "Tháng 1 sau go-live",
+              "value": 17
+            },
+            {
+              "label": "Tháng 3",
+              "value": 10
+            },
+            {
+              "label": "Tháng 6",
+              "value": 7,
+              "tone": "accent"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Khi đọc kết quả, hãy hỏi thêm: giảm số ngày chốt báo cáo có giúp ra quyết định khác đi không? Nếu báo cáo đến sớm hơn nhưng không ai dùng nó để điều chỉnh mua hàng hay phân bổ nguồn lực, lợi ích vẫn chưa thành hiện thực. Đo hiệu quả ERP vì vậy nên đi kèm câu hỏi “chúng ta đã làm gì khác nhờ thông tin này”."
+      },
+      {
+        "type": "p",
+        "text": "Bên cạnh chỉ số định lượng, nên thu thập phản hồi định tính có cấu trúc sau mỗi quý: hỏi chỉ huy trưởng, kế toán dự án, trưởng phòng mua hàng ba câu cố định – việc gì nhanh hơn, việc gì chậm hơn, thông tin nào trước đây không có mà nay đã có. Phản hồi này giúp giải thích các con số và phát hiện sớm chỗ quy trình mới đang gây vướng."
+      },
+      {
+        "type": "h2",
+        "text": "Những cách đo nên tránh"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Quy toàn bộ thay đổi lợi nhuận cho phần mềm trong khi giá vật liệu và cơ cấu dự án đã khác.",
+          "Đếm số người dùng đăng nhập như thước đo hiệu quả: đăng nhập nhiều không có nghĩa là dùng đúng.",
+          "So sánh một dự án thí điểm thuận lợi với trung bình toàn công ty.",
+          "Đặt chỉ tiêu cắt giảm nhân sự cụ thể trước khi biết quy trình mới vận hành thế nào."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Cách đo tốt nhất thường là cách đơn giản nhất mà mọi người đồng ý từ đầu, được lặp lại đều đặn và được trình bày cùng bối cảnh."
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ đo hiệu quả như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Nhiều chỉ số kể trên có thể lấy trực tiếp từ dữ liệu vận hành của ConBase Construction ERP thay vì đo thủ công: quy trình phê duyệt lưu thời điểm trình và duyệt của từng chứng từ, thao tác khóa kỳ kế toán được ghi trong nhật ký hệ thống, sổ chi phí dự án theo dõi ngân sách, cam kết, thực tế và dự báo, và quy tắc kiểm tra bất thường gắn cờ chi phí chưa phân bổ hay đơn hàng vượt ngân sách. Bảng tổng hợp CEO 360 hiển thị chỉ số theo vai trò, mỗi con số được gắn nhãn thực tế, đã xác nhận, kế hoạch, dự báo hoặc suy luận để người đọc biết mức tin cậy."
+      },
+      {
+        "type": "p",
+        "text": "Report Studio cho phép dựng báo cáo và dashboard theo dõi các chỉ số đã chọn, lưu phiên bản công thức chỉ số và lập lịch gửi định kỳ. ConBase không cam kết một mức tiết kiệm hay tăng lợi nhuận cụ thể; số liệu trước triển khai cần doanh nghiệp tự đo. Đội ngũ ConBase có thể cùng doanh nghiệp chọn bộ chỉ số và cách đo mốc ban đầu ngay trong giai đoạn chuẩn bị triển khai."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Nên đo hiệu quả ERP xây dựng bằng chỉ số nào?",
+        "a": "Ưu tiên chỉ số quy trình và kiểm soát như số ngày chốt báo cáo chi phí, thời gian duyệt đơn hàng, tỷ lệ chi phí chưa phân bổ, sai số dự báo chi phí. Chỉ số lợi nhuận nên theo dõi nhưng đọc thận trọng."
+      },
+      {
+        "q": "Không có số liệu trước triển khai thì làm sao?",
+        "a": "Có thể dựng lại mốc bằng cách lấy mẫu chứng từ cũ hoặc hỏi lại ngày chốt báo cáo của vài kỳ gần nhất, ghi rõ cách đo. Tốt nhất là đo mốc trước khi go-live."
+      },
+      {
+        "q": "Bao lâu sau go-live thì nên đánh giá hiệu quả?",
+        "a": "Nên theo dõi xu hướng qua nhiều kỳ, thường ít nhất ba đến sáu chu kỳ tháng với chỉ số quy trình. Tác động đến biên lợi nhuận cần đợi các dự án hoàn thành và quyết toán."
+      },
+      {
+        "q": "Vì sao tháng đầu sau triển khai có thể tệ hơn?",
+        "a": "Vì người dùng đang học hệ thống và quy trình mới, dữ liệu ban đầu còn được hoàn thiện. Đây là hiện tượng thường gặp; nên đánh giá theo xu hướng thay vì một tháng."
+      },
+      {
+        "q": "ConBase có cam kết mức tiết kiệm chi phí không?",
+        "a": "Không. Hiệu quả phụ thuộc điểm xuất phát và cách doanh nghiệp vận hành. ConBase cung cấp dữ liệu và báo cáo để đo các chỉ số, còn mốc ban đầu doanh nghiệp cần tự đo."
+      }
+    ]
+  },
+  "en": {
+    "slug": "measuring-construction-erp-value",
+    "title": "Measuring the value of a construction ERP: before and after metrics",
+    "description": "How to measure construction ERP value honestly: choose before-and-after metrics, capture a baseline, separate the ERP’s effect from other factors and promise no numbers.",
+    "category": "Digital transformation",
+    "author": "ConBase team",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "After a few months on an ERP, management usually asks a fair question: “What did we get for this investment?”. The typical answer is vague: “data is more centralised”, “people work more professionally”. That may be true, but it does not help management decide whether to roll out the next module or adjust the implementation."
+      },
+      {
+        "type": "p",
+        "text": "This article explains how to measure ERP value in a construction company honestly: which metrics to choose, how to capture a baseline, and how to read results without fooling yourself. It makes no promised numbers – actual results depend on each company’s starting point, scope and how much its ways of working change."
+      },
+      {
+        "type": "h2",
+        "text": "Why is ERP value hard to measure?"
+      },
+      {
+        "type": "p",
+        "text": "An ERP does not create profit by itself. It changes how information flows, and the benefit comes from the better, earlier decisions that information enables. That leads to three common difficulties."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "No “before” data: while on Excel, few people measured how many days it took to close the cost report, or how many orders were signed over budget.",
+          "Many factors change at once: material prices, project mix and key staff all affect profit, so not everything can be credited to software.",
+          "Benefits arrive late and unevenly: procurement may show results within months, while the effect on project margins waits for projects to finish."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "These difficulties do not make measurement impossible. They mean measuring to a plan, starting before implementation, and choosing metrics close to the changes the ERP actually makes."
+      },
+      {
+        "type": "p",
+        "text": "It also helps to separate one-off implementation effort from recurring benefits. Training time, initial data entry and parallel running are real costs and should be recorded alongside the benefits so the picture stays balanced."
+      },
+      {
+        "type": "h2",
+        "text": "Which metrics should be measured before and after go-live?"
+      },
+      {
+        "type": "p",
+        "text": "Good ERP value metrics are usually about process and control, because that is where software acts directly. Financial metrics such as margin should be tracked but read with care."
+      },
+      {
+        "type": "h3",
+        "text": "Speed"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Days from month end until the project cost report is closed.",
+          "Average time from purchase request to approved purchase order.",
+          "Time from quantity acceptance to the payment claim being sent to the client."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Control"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Share of orders and contracts signed after a budget balance check.",
+          "Share of cost not allocated to a WBS item or cost code.",
+          "Number of documents approved by their own creator (target: zero)."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Data quality and forecasting"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Gap between the mid-project cost-at-completion forecast and the final actual cost.",
+          "Number of times a report had to be corrected after going to management.",
+          "Difference between book and physical stock at stock counts."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "metric-design",
+          "kind": "matrix",
+          "title": "Designing an ERP value metric",
+          "caption": "Each metric states how it is measured before, how after, and from which source, so results are comparable and nobody argues about definitions.",
+          "alt": "Table designing metrics for construction ERP value: cost report close days, order approval time, unallocated cost and forecast error, with before and after measurement methods and data sources.",
+          "corner": "Metric",
+          "columns": [
+            "Before",
+            "After",
+            "Source"
+          ],
+          "rows": [
+            {
+              "label": "Cost report close days",
+              "cells": [
+                "Recall last 3 periods",
+                "Period lock date in system",
+                "System audit log"
+              ]
+            },
+            {
+              "label": "Order approval time",
+              "cells": [
+                "Sample of 20–30 old orders",
+                "All orders in the period",
+                "Approval log"
+              ]
+            },
+            {
+              "label": "Unallocated cost",
+              "cells": [
+                "Review summary files",
+                "Anomaly report",
+                "Project cost ledger"
+              ]
+            },
+            {
+              "label": "Cost forecast error",
+              "cells": [
+                "Closed-out projects",
+                "Newly closed projects",
+                "Forecast snapshots"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "How do you measure honestly?"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Capture the baseline before go-live, even manually by sampling old documents or recalling close dates for recent periods. Record the method.",
+          "Keep metric definitions fixed. If a definition changes, re-measure the baseline too.",
+          "Choose few metrics: five to eight measured regularly are worth more than thirty measured once.",
+          "Compare like with like: a pilot project against a similar project not yet on the system, or the same department before and after.",
+          "Record other factors changing at the same time: a new department head, price swings, a different project mix.",
+          "Report metrics that got worse too. Some may dip in the first months while users learn the system."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "A metric not measured before go-live is only an impression afterwards."
+      },
+      {
+        "type": "h2",
+        "text": "How should results be read?"
+      },
+      {
+        "type": "p",
+        "text": "Hypothetical example: a contractor measures days from month end to closing the project cost report. The pre-implementation average is reconstructed from the last three periods. After procurement, stores and cost modules go live, the first month is slower than before as users adjust, then the number falls over later periods."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "close-days",
+          "kind": "bars",
+          "title": "Days to close the monthly cost report, before and after",
+          "caption": "The first month after go-live is often slower as users learn; judge the trend over several periods rather than one month.",
+          "alt": "Hypothetical bar chart of ERP value: days to close the project cost report were 15 before implementation, 17 in month 1 after go-live, 10 in month 3 and 7 in month 6.",
+          "note": "Hypothetical example",
+          "unit": "days",
+          "items": [
+            {
+              "label": "Before implementation",
+              "value": 15,
+              "tone": "muted"
+            },
+            {
+              "label": "Month 1 after go-live",
+              "value": 17
+            },
+            {
+              "label": "Month 3",
+              "value": 10
+            },
+            {
+              "label": "Month 6",
+              "value": 7,
+              "tone": "accent"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "When reading results, ask one more question: did closing faster lead to different decisions? If the report arrives earlier but nobody uses it to adjust purchasing or resources, the benefit has not materialised. Measuring ERP value should always come with the question “what did we do differently because of this information”."
+      },
+      {
+        "type": "p",
+        "text": "Alongside the numbers, collect structured qualitative feedback each quarter: ask site managers, project accountants and the head of procurement the same three questions – what got faster, what got slower, and what information do you now have that you did not before. This feedback explains the figures and reveals early where the new process is causing friction."
+      },
+      {
+        "type": "h2",
+        "text": "Ways of measuring to avoid"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Crediting all profit changes to the software while material prices and project mix also changed.",
+          "Counting logins as a measure of value: frequent logins do not mean correct use.",
+          "Comparing a favourable pilot project with the company-wide average.",
+          "Setting specific headcount cuts before you know how the new process works."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "The best measurement is usually the simplest one everyone agreed on at the start, repeated regularly and presented with its context."
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports measuring value"
+      },
+      {
+        "type": "p",
+        "text": "Many of these metrics can come straight from ConBase Construction ERP operating data instead of manual measurement: the approval workflow stores submission and approval times for each document, period locks are recorded in the system audit log, the project cost ledger tracks budget, committed, incurred and forecast, and anomaly rules flag unallocated cost or orders over budget. The CEO 360 summary shows role-based indicators, each labelled actual, confirmed, plan, forecast or inferred so readers know how reliable it is."
+      },
+      {
+        "type": "p",
+        "text": "Report Studio builds reports and dashboards for the chosen metrics, keeps versioned metric formulas and schedules regular distribution. ConBase does not promise any specific saving or profit increase; the pre-implementation baseline must be measured by the company itself. The ConBase team can help choose the metric set and baseline method during implementation preparation."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Which metrics best measure a construction ERP’s value?",
+        "a": "Prioritise process and control metrics such as days to close the cost report, order approval time, share of unallocated cost and cost forecast error. Track profit metrics but read them with care."
+      },
+      {
+        "q": "What if we have no pre-implementation data?",
+        "a": "Reconstruct a baseline by sampling old documents or recalling close dates for recent periods, and record the method. Ideally, measure the baseline before go-live."
+      },
+      {
+        "q": "How long after go-live should value be assessed?",
+        "a": "Track the trend over several periods, usually at least three to six monthly cycles for process metrics. Effects on margin need projects to finish and close out."
+      },
+      {
+        "q": "Why can the first month after go-live be worse?",
+        "a": "Users are learning the system and new process, and initial data is still being completed. This is common; judge the trend rather than a single month."
+      },
+      {
+        "q": "Does ConBase guarantee a level of cost savings?",
+        "a": "No. Results depend on the starting point and how the company operates. ConBase provides the data and reports to measure metrics; the baseline must be measured by the company."
+      }
+    ]
+  }
+}

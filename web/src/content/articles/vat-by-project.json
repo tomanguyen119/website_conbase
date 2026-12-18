@@ -1,0 +1,467 @@
+{
+  "key": "vat-by-project",
+  "published": "2026-12-18",
+  "cover": "vatReturn",
+  "modules": [
+    "accounting",
+    "finance"
+  ],
+  "related": [
+    "management-vs-financial-accounting",
+    "payment-claims-receivables",
+    "erp-vs-accounting-software",
+    "month-end-close-checklist"
+  ],
+  "vi": {
+    "slug": "theo-doi-thue-gtgt-theo-cong-trinh",
+    "title": "Theo dõi thuế GTGT theo công trình: đầu vào, đầu ra và tờ khai nháp",
+    "description": "Theo dõi thuế GTGT đầu vào, đầu ra theo từng công trình giúp quản trị dòng tiền thuế và chuẩn bị tờ khai 01/GTGT bản nháp có căn cứ. Góc nhìn quản trị cho nhà thầu.",
+    "category": "Tài chính & dòng tiền",
+    "author": "Đội ngũ ConBase",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "Thuế giá trị gia tăng (GTGT) thường được xem là việc của phòng kế toán, tính chung cho cả doanh nghiệp mỗi tháng hoặc mỗi quý. Nhưng với nhà thầu xây dựng, GTGT gắn chặt với từng công trình: hóa đơn đầu vào của vật tư, thầu phụ phát sinh theo công trình; hóa đơn đầu ra xuất theo hồ sơ thanh toán của từng hợp đồng. Khi không theo dõi theo công trình, doanh nghiệp khó trả lời những câu hỏi quản trị đơn giản: công trình nào đang làm doanh nghiệp phải nộp thuế trước khi thu được tiền, hóa đơn đầu vào của công trình nào còn thiếu."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này trình bày cách theo dõi GTGT đầu vào, đầu ra theo công trình ở góc độ quản trị và cách chuẩn bị tờ khai bản nháp có căn cứ. Đây không phải hướng dẫn kê khai thuế: việc kê khai, nộp thuế phải tuân theo quy định hiện hành và do kế toán trưởng hoặc người được doanh nghiệp giao trách nhiệm thực hiện; khi có thắc mắc, nên tham vấn tư vấn thuế."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao nên theo dõi thuế GTGT theo công trình?"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Dòng tiền thuế: GTGT đầu ra phát sinh khi xuất hóa đơn, có thể trước khi chủ đầu tư thanh toán. Công trình có nhiều hóa đơn đầu ra chưa thu tiền tạo áp lực tiền nộp thuế.",
+          "Đầy đủ hóa đơn đầu vào: chi phí công trình thiếu hóa đơn hợp lệ ảnh hưởng đến khả năng khấu trừ thuế đầu vào và chi phí được trừ; phát hiện theo công trình giúp ban chỉ huy đòi hóa đơn kịp thời.",
+          "Đối chiếu hồ sơ thanh toán: tiền thuế trên hóa đơn phải khớp với hồ sơ thanh toán đã được xác nhận, cả chiều chủ đầu tư và chiều thầu phụ.",
+          "Đặc thù địa bàn: công trình ở địa phương khác trụ sở có thể phát sinh nghĩa vụ khai, nộp thuế tại nơi có công trình theo quy định hiện hành – kế toán trưởng cần xác định cụ thể cho từng trường hợp.",
+          "Giá thành đúng: GTGT đầu vào được khấu trừ không phải là chi phí công trình; ghi lẫn vào chi phí sẽ làm giá thành cao giả."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "Tờ khai thuế là của doanh nghiệp, nhưng dữ liệu tạo nên nó sinh ra ở từng công trình."
+      },
+      {
+        "type": "h2",
+        "text": "Theo dõi GTGT đầu ra theo công trình"
+      },
+      {
+        "type": "p",
+        "text": "GTGT đầu ra của nhà thầu chủ yếu đến từ hóa đơn xuất cho chủ đầu tư theo các đợt thanh toán. Mỗi hóa đơn nên gắn với hợp đồng, hồ sơ thanh toán và công trình tương ứng. Bảng kê theo công trình nên có:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Số, ký hiệu, ngày hóa đơn; hồ sơ thanh toán liên quan.",
+          "Giá trị chưa thuế, thuế suất, tiền thuế.",
+          "Tình trạng thu tiền: đã thu, thu một phần, chưa thu.",
+          "Hóa đơn điều chỉnh, thay thế liên quan."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Từ đó có thể thấy ngay tổng thuế đầu ra của công trình đã phát sinh nhưng tiền chưa về – một chỉ số đáng đưa vào cuộc họp dòng tiền hằng tháng."
+      },
+      {
+        "type": "h2",
+        "text": "Theo dõi GTGT đầu vào theo công trình"
+      },
+      {
+        "type": "p",
+        "text": "Thuế đầu vào phát sinh từ hóa đơn vật tư, thầu phụ, thuê máy, dịch vụ. Để theo dõi theo công trình:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Mỗi hóa đơn mua vào được ghi nhận kèm công trình, nhà cung cấp, đơn hàng hoặc hợp đồng, hồ sơ thanh toán liên quan.",
+          "Kiểm tra hóa đơn trùng: cùng nhà cung cấp, cùng ký hiệu và số hóa đơn không được ghi hai lần.",
+          "Đối chiếu tiền hàng và tiền thuế của hóa đơn với đơn hàng, biên bản nghiệm thu hoặc hồ sơ thanh toán.",
+          "Ghi chi phí công trình theo giá trị chưa thuế; tiền thuế đầu vào được theo dõi riêng.",
+          "Lập danh sách hàng tháng các khoản chi phí đã phát sinh nhưng chưa có hóa đơn, theo công trình và nhà cung cấp."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "vat-flow",
+          "kind": "flow",
+          "title": "Từ chứng từ công trình đến tờ khai GTGT bản nháp",
+          "caption": "Bước đối chiếu với hồ sơ thanh toán giúp phát hiện lệch tiền thuế trước khi số liệu vào tờ khai.",
+          "alt": "Quy trình năm bước theo dõi thuế GTGT theo công trình: ghi nhận hóa đơn gắn công trình, kiểm tra trùng và đối chiếu hồ sơ thanh toán, bảng kê đầu vào đầu ra theo công trình, tờ khai bản nháp, kế toán trưởng rà soát và kê khai.",
+          "highlight": 1,
+          "steps": [
+            {
+              "label": "Ghi hóa đơn gắn công trình",
+              "detail": "Đầu vào, đầu ra, hợp đồng, hồ sơ liên quan"
+            },
+            {
+              "label": "Kiểm tra và đối chiếu",
+              "detail": "Hóa đơn trùng, lệch tiền thuế với hồ sơ"
+            },
+            {
+              "label": "Bảng kê theo công trình",
+              "detail": "Thuế đầu ra chưa thu, đầu vào còn thiếu"
+            },
+            {
+              "label": "Tờ khai bản nháp",
+              "detail": "Tổng hợp cấp doanh nghiệp, theo kỳ"
+            },
+            {
+              "label": "Kế toán trưởng rà soát",
+              "detail": "Kê khai, nộp theo quy định hiện hành"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Tờ khai 01/GTGT bản nháp: lập thế nào cho có căn cứ?"
+      },
+      {
+        "type": "p",
+        "text": "Tờ khai thuế GTGT được lập ở cấp doanh nghiệp (hoặc theo đơn vị, địa bàn theo quy định), không phải ở cấp công trình. Theo dõi theo công trình là để số liệu đi vào tờ khai có nguồn gốc rõ ràng. Một bản nháp tốt có các đặc điểm:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Mỗi chỉ tiêu tính được truy về danh sách hóa đơn đầu vào, đầu ra tạo nên nó.",
+          "Các chỉ tiêu phải nhập tay – như số thuế còn được khấu trừ kỳ trước chuyển sang, các điều chỉnh – được đánh dấu rõ, có ghi chú căn cứ.",
+          "Có cảnh báo khi dữ liệu nguồn thay đổi sau khi đã chốt bản nháp.",
+          "Khi phát hiện sai sót sau khi đã kê khai, có bản khai bổ sung thể hiện rõ chênh lệch so với lần trước."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Bản nháp giúp kế toán trưởng rà soát nhanh hơn, nhưng không thay thế sự rà soát đó. Việc nộp tờ khai, ký số và nộp tiền thuế được thực hiện qua kênh của cơ quan thuế theo quy định hiện hành."
+      },
+      {
+        "type": "h2",
+        "text": "Kiểm tra GTGT theo công trình hằng tháng"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "vat-checks",
+          "kind": "matrix",
+          "title": "Kiểm tra GTGT theo công trình hằng tháng",
+          "caption": "Mỗi kiểm tra có một người chịu trách nhiệm; phần lớn vấn đề về thuế bắt nguồn từ chứng từ ở công trường, không phải ở phòng kế toán.",
+          "alt": "Bảng kiểm tra thuế GTGT theo công trình hằng tháng: hóa đơn đầu vào còn thiếu, hóa đơn có dấu hiệu trùng, lệch thuế giữa hóa đơn và hồ sơ thanh toán, thuế đầu ra chưa thu tiền; với người phụ trách và hành động.",
+          "corner": "Kiểm tra",
+          "columns": [
+            "Người phụ trách",
+            "Hành động"
+          ],
+          "rows": [
+            {
+              "label": "Chi phí chưa có hóa đơn",
+              "cells": [
+                "Ban chỉ huy, mua hàng",
+                "Đòi hóa đơn nhà cung cấp"
+              ]
+            },
+            {
+              "label": "Hóa đơn có dấu hiệu trùng",
+              "cells": [
+                "Kế toán công nợ",
+                "Kiểm tra, hủy bản trùng"
+              ]
+            },
+            {
+              "label": "Lệch thuế với hồ sơ",
+              "cells": [
+                "QS, kế toán",
+                "Điều chỉnh hóa đơn hoặc hồ sơ"
+              ]
+            },
+            {
+              "label": "Thuế đầu ra chưa thu",
+              "cells": [
+                "Giám đốc dự án",
+                "Đôn đốc thu, lập kế hoạch tiền"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Những sai lầm thường gặp"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Ghi chi phí công trình theo tổng tiền gồm thuế, làm giá thành cao giả.",
+          "Không gắn hóa đơn đầu vào với công trình, cuối năm mới phát hiện chi phí thiếu hóa đơn.",
+          "Tiền thuế trên hóa đơn thầu phụ không khớp hồ sơ thanh toán đã xác nhận.",
+          "Xuất hóa đơn đầu ra mà không theo dõi tình trạng thu tiền, bị động khi đến hạn nộp thuế.",
+          "Coi tờ khai do phần mềm tính sẵn là bản cuối cùng mà không qua rà soát của kế toán trưởng."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "ConBase hỗ trợ theo dõi thuế GTGT như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trong ConBase Construction ERP, hóa đơn mua vào và phiếu chi phí được ghi nhận kèm dự án, đối tác và tiền thuế; cùng đơn vị, ký hiệu và số hóa đơn đã có thì bị chặn để tránh ghi trùng; chi phí dự án được ghi theo giá trị trước thuế. Hồ sơ thanh toán tính VAT, và màn hình đối chiếu hợp đồng cảnh báo khi tiền hàng hoặc tiền thuế trên hóa đơn lệch với hồ sơ, hoặc hồ sơ chưa có hóa đơn. Hóa đơn bán ra (được phát hành ở hệ thống hóa đơn điện tử khác) được ghi nhận vào ConBase, có điều chỉnh, thay thế; bảng kê thuế GTGT đầu ra theo thuế suất có thể lọc theo dự án."
+      },
+      {
+        "type": "p",
+        "text": "Phân hệ kế toán lập tờ khai 01/GTGT dạng bản nháp tính lại theo dữ liệu hiện tại mỗi lần mở, kèm danh sách chứng từ có thuế đầu vào và bán ra theo thuế suất; các chỉ tiêu nhập tay được đánh dấu; có thể chốt khi kỳ đã kết thúc và lập bản khai bổ sung thể hiện chênh lệch. Đây là số liệu chuẩn bị để kế toán nhập vào phần mềm kê khai của cơ quan thuế: ConBase không phát hành hóa đơn điện tử, không xuất XML, không ký số và không nộp tờ khai điện tử. Kết quả cần được kế toán trưởng rà soát; ConBase không thay thế kế toán viên hay tư vấn thuế."
+      },
+      {
+        "type": "p",
+        "text": "Theo dõi GTGT theo công trình là cách đưa kỷ luật chứng từ từ công trường vào số liệu thuế. Khi mỗi hóa đơn được gắn đúng công trình và đối chiếu ngay với hồ sơ thanh toán, việc lập tờ khai cuối kỳ trở thành bước tổng hợp thay vì một cuộc truy tìm chứng từ."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Tờ khai thuế GTGT có lập riêng cho từng công trình không?",
+        "a": "Thông thường tờ khai được lập ở cấp doanh nghiệp; một số trường hợp như công trình ở địa phương khác trụ sở có thể phát sinh nghĩa vụ khai, nộp tại nơi có công trình theo quy định hiện hành. Kế toán trưởng hoặc tư vấn thuế nên xác định cụ thể."
+      },
+      {
+        "q": "Thuế GTGT đầu vào có tính vào giá thành công trình không?",
+        "a": "Phần thuế đầu vào đủ điều kiện khấu trừ không phải chi phí công trình, nên chi phí được ghi theo giá trị chưa thuế. Trường hợp không được khấu trừ cần xử lý theo quy định hiện hành và hướng dẫn của kế toán trưởng."
+      },
+      {
+        "q": "ConBase có nộp tờ khai thuế điện tử không?",
+        "a": "Không. ConBase lập tờ khai 01/GTGT dạng bản nháp và số liệu để kế toán nhập vào phần mềm kê khai; không xuất XML, không ký số, không nộp điện tử và không phát hành hóa đơn điện tử."
+      },
+      {
+        "q": "Vì sao cần đối chiếu tiền thuế trên hóa đơn với hồ sơ thanh toán?",
+        "a": "Vì hóa đơn của thầu phụ, nhà cung cấp hay hóa đơn xuất cho chủ đầu tư phải khớp với giá trị đã nghiệm thu, xác nhận. Lệch tiền thuế phát hiện sớm thì dễ điều chỉnh hơn nhiều so với khi đã kê khai."
+      }
+    ]
+  },
+  "en": {
+    "slug": "vat-tracking-by-construction-project",
+    "title": "Tracking VAT by construction project: input, output and draft returns",
+    "description": "Tracking input and output VAT by project helps manage tax cash flow and prepare a well-founded draft VAT return. A management view for contractors, not tax advice.",
+    "category": "Finance & cash flow",
+    "author": "ConBase team",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Value added tax (VAT) is usually seen as accounting’s job, calculated for the whole company each month or quarter. For a contractor, however, VAT is closely tied to each project: input invoices for materials and subcontractors arise per project, and output invoices follow each contract’s payment claims. Without tracking by project, it is hard to answer simple management questions: which project makes the company pay tax before it collects cash, and which project is missing input invoices."
+      },
+      {
+        "type": "p",
+        "text": "This article describes how to track input and output VAT by project from a management point of view and how to prepare a well-founded draft return. It is not a guide to filing: declaring and paying tax must follow current regulations and be done by the chief accountant or the person the company assigns; consult a tax adviser when in doubt."
+      },
+      {
+        "type": "h2",
+        "text": "Why track VAT by project?"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Tax cash flow: output VAT arises when the invoice is issued, possibly before the client pays. Projects with many unpaid output invoices create pressure to fund tax payments.",
+          "Complete input invoices: project costs without valid invoices affect input VAT deduction and deductible expenses; spotting gaps by project lets the site team chase invoices in time.",
+          "Reconciliation with payment claims: the VAT on each invoice must match the certified payment claim, both with the client and with subcontractors.",
+          "Location rules: projects outside the head office’s province may create filing or payment obligations where the project is located under current regulations – the chief accountant must determine this case by case.",
+          "Correct project cost: deductible input VAT is not a project cost; mixing it in inflates project cost."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "The tax return belongs to the company, but the data behind it is created on each project."
+      },
+      {
+        "type": "h2",
+        "text": "Tracking output VAT by project"
+      },
+      {
+        "type": "p",
+        "text": "A contractor’s output VAT comes mainly from invoices issued to the client for each payment instalment. Each invoice should be linked to the contract, payment claim and project. A per-project register should show:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Invoice number, series and date; related payment claim.",
+          "Amount before tax, rate and VAT amount.",
+          "Collection status: collected, partly collected, not collected.",
+          "Related adjustment or replacement invoices."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "This shows immediately the output VAT a project has generated while the cash is still outstanding – an indicator worth bringing to the monthly cash meeting."
+      },
+      {
+        "type": "h2",
+        "text": "Tracking input VAT by project"
+      },
+      {
+        "type": "p",
+        "text": "Input VAT comes from invoices for materials, subcontracts, plant hire and services. To track it by project:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Record each purchase invoice with its project, supplier and related order, contract or payment claim.",
+          "Check for duplicates: the same supplier, series and invoice number must not be recorded twice.",
+          "Match the invoice amount and VAT against the order, certification or payment claim.",
+          "Record project cost at the amount before tax; track input VAT separately.",
+          "Each month, list costs incurred without invoices by project and supplier."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "vat-flow",
+          "kind": "flow",
+          "title": "From project documents to a draft VAT return",
+          "caption": "Matching against payment claims catches VAT mismatches before the figures reach the return.",
+          "alt": "Five-step process for tracking VAT by project: record invoices with the project, check duplicates and match to payment claims, per-project input and output registers, draft return, chief accountant review and filing.",
+          "highlight": 1,
+          "steps": [
+            {
+              "label": "Record invoices by project",
+              "detail": "Input, output, related contract and claim"
+            },
+            {
+              "label": "Check and match",
+              "detail": "Duplicates, VAT differences with claims"
+            },
+            {
+              "label": "Per-project registers",
+              "detail": "Uncollected output, missing input"
+            },
+            {
+              "label": "Draft return",
+              "detail": "Company-level summary by period"
+            },
+            {
+              "label": "Chief accountant review",
+              "detail": "File and pay under current rules"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "How do you prepare a well-founded draft VAT return?"
+      },
+      {
+        "type": "p",
+        "text": "The VAT return is prepared at company level (or by unit or location as regulations require), not per project. Tracking by project ensures the figures entering the return have a clear origin. A good draft has these features:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Every calculated line can be traced to the list of input and output invoices behind it.",
+          "Lines that must be entered manually – such as VAT carried forward from the previous period and adjustments – are clearly marked with notes on their basis.",
+          "It warns when source data changes after the draft has been finalised.",
+          "When an error is found after filing, a supplementary return shows the difference from the previous one."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "A draft speeds up the chief accountant’s review but does not replace it. Filing, digital signing and paying tax go through the tax authority’s channels under current regulations."
+      },
+      {
+        "type": "h2",
+        "text": "Monthly VAT checks by project"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "vat-checks",
+          "kind": "matrix",
+          "title": "Monthly VAT checks by project",
+          "caption": "Each check has an owner; most tax problems start with documents on site, not in the accounting office.",
+          "alt": "Monthly VAT checks by construction project: missing input invoices, possible duplicate invoices, VAT mismatches between invoices and payment claims, uncollected output VAT; with owner and action.",
+          "corner": "Check",
+          "columns": [
+            "Owner",
+            "Action"
+          ],
+          "rows": [
+            {
+              "label": "Costs without invoices",
+              "cells": [
+                "Site team, procurement",
+                "Chase supplier invoices"
+              ]
+            },
+            {
+              "label": "Possible duplicate invoices",
+              "cells": [
+                "Payables accountant",
+                "Check, cancel duplicate"
+              ]
+            },
+            {
+              "label": "VAT differs from claim",
+              "cells": [
+                "QS, accountant",
+                "Adjust invoice or claim"
+              ]
+            },
+            {
+              "label": "Output VAT not collected",
+              "cells": [
+                "Project director",
+                "Chase payment, plan cash"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Common mistakes"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Recording project cost including VAT, inflating project cost.",
+          "Not linking input invoices to projects, so missing invoices are found only at year end.",
+          "VAT on subcontractor invoices not matching the certified payment claim.",
+          "Issuing output invoices without tracking collection, leaving the company unprepared when tax falls due.",
+          "Treating a software-calculated return as final without the chief accountant’s review."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How ConBase supports VAT tracking"
+      },
+      {
+        "type": "p",
+        "text": "In ConBase Construction ERP, purchase invoices and expense documents are recorded with project, partner and VAT; a document with the same partner, series and invoice number as an existing one is blocked to prevent duplicates; project cost is recorded before tax. Payment claims calculate VAT, and the contract reconciliation view warns when the amount or VAT on an invoice differs from the claim, or when a claim has no invoice. Sales invoices (issued in a separate e-invoicing system) are recorded in ConBase with adjustments and replacements; the output VAT register by rate can be filtered by project."
+      },
+      {
+        "type": "p",
+        "text": "The accounting module prepares the 01/GTGT VAT return as a draft recalculated from current data each time it is opened, with the list of documents carrying input VAT and sales by rate; manually entered lines are marked; it can be finalised once the period has ended, and a supplementary return shows the differences. These are figures prepared for the accountant to enter into the tax authority’s filing software: ConBase does not issue e-invoices, export XML, sign digitally or file electronically. Results must be reviewed by the chief accountant; ConBase does not replace an accountant or tax adviser."
+      },
+      {
+        "type": "p",
+        "text": "Tracking VAT by project brings site document discipline into tax figures. When each invoice is linked to the right project and matched against the payment claim straight away, preparing the period-end return becomes a consolidation step rather than a hunt for documents."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Is a separate VAT return prepared for each project?",
+        "a": "Normally the return is prepared at company level; in some cases, such as projects outside the head office’s province, there may be filing or payment obligations where the project is located under current regulations. The chief accountant or a tax adviser should determine this."
+      },
+      {
+        "q": "Is input VAT part of project cost?",
+        "a": "Deductible input VAT is not project cost, so cost is recorded before tax. Non-deductible cases should be handled under current regulations and the chief accountant’s guidance."
+      },
+      {
+        "q": "Does ConBase file tax returns electronically?",
+        "a": "No. ConBase prepares a draft 01/GTGT return and figures for the accountant to enter into the filing software; it does not export XML, sign digitally, file electronically or issue e-invoices."
+      },
+      {
+        "q": "Why match the VAT on invoices to payment claims?",
+        "a": "Because invoices from subcontractors and suppliers, and invoices to the client, must match the certified values. VAT differences found early are far easier to correct than after filing."
+      }
+    ]
+  }
+}
