@@ -1,6 +1,6 @@
 {
   "key": "approval-delegation",
-  "published": "2026-12-18",
+  "published": "2027-01-05",
   "cover": "approvalInbox",
   "modules": [
     "approvals"

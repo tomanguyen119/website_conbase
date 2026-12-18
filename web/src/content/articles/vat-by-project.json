@@ -1,6 +1,6 @@
 {
   "key": "vat-by-project",
-  "published": "2026-12-18",
+  "published": "2027-01-13",
   "cover": "vatReturn",
   "modules": [
     "accounting",

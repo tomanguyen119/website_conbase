@@ -1,6 +1,6 @@
 {
   "key": "wip-cost-account-154",
-  "published": "2026-12-18",
+  "published": "2026-12-21",
   "cover": "generalJournal",
   "modules": [
     "accounting",
@@ -9,6 +9,7 @@
   "related": [
     "management-vs-financial-accounting",
     "project-cost-ledger",
+    "overhead-allocation",
     "month-end-close-checklist",
     "construction-revenue-recognition"
   ],

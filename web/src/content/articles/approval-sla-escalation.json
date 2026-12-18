@@ -1,15 +1,16 @@
 {
   "key": "approval-sla-escalation",
-  "published": "2026-12-18",
+  "published": "2026-12-31",
   "cover": "approvalSteps",
   "modules": [
     "approvals"
   ],
   "related": [
     "approval-workflow-design",
+    "four-eyes-approval",
+    "procurement-approval-thresholds",
     "approval-delegation",
-    "mobile-approvals",
-    "four-eyes-approval"
+    "mobile-approvals"
   ],
   "vi": {
     "slug": "sla-phe-duyet-nhac-viec-leo-thang",

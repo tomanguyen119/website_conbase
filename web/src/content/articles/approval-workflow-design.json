@@ -1,6 +1,6 @@
 {
   "key": "approval-workflow-design",
-  "published": "2026-12-18",
+  "published": "2026-12-30",
   "cover": "approvalWorkflows",
   "modules": [
     "approvals"
@@ -8,6 +8,7 @@
   "related": [
     "four-eyes-approval",
     "procurement-approval-thresholds",
+    "internal-control-construction",
     "approval-sla-escalation",
     "approval-delegation"
   ],

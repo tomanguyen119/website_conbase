@@ -9,12 +9,12 @@ Bằng chứng: `docs/test-evidence/e2e-results.json`, `docs/test-evidence/light
 | Hạng mục | Công cụ | Kết quả |
 |---|---|---|
 | Kiểm tra kiểu TypeScript (strict) | `tsc -b` | PASS – 0 lỗi |
-| Build + prerender | `npm run build` | PASS – 425 trang HTML, sitemap 420 URL; kiểm tra 153 bài viết (kèm ảnh OG): 0 lỗi |
+| Build + prerender | `npm run build` | PASS – kiểm tra 153 bài viết (kèm ảnh OG): 0 lỗi. Build ngày 18/12/2026: 325 trang, sitemap 320 URL (50 bài hẹn giờ chưa đưa vào); build với `PUBLISH_DATE=2027-01-15`: 425 trang, sitemap 420 URL |
 | Lead API – tích hợp trên SQL Server thật | xUnit + WebApplicationFactory (`dotnet test`) | **PASS 56/56** |
-| End-to-end website + API + CSDL | `node e2e/run-all.mjs` (Playwright, Chromium) | **PASS 551/551** (tại máy và trên GitHub Actions run 50356400984) |
+| End-to-end website + API + CSDL | `node e2e/run-all.mjs` (Playwright, Chromium) | **PASS 451/451** với build ngày 18/12/2026 (tại máy). Khi cả 153 bài đã đăng: **551/551** (tại máy và GitHub Actions run 50356400984) |
 | Trợ năng | axe-core 4.10 (WCAG 2.0/2.1 A + AA), 29 trang | PASS – 0 vi phạm serious/critical |
 | Hiệu năng / SEO / Best practices | Lighthouse 12, mobile, throttling mô phỏng | Performance 99 (6 trang đo, LCP 1,7–2,1 s), Accessibility 100, Best Practices 100, SEO 100 |
-| Trình duyệt Chrome | Chromium (Playwright) | PASS (toàn bộ bộ E2E 551/551 + `BROWSER=chromium e2e/smoke-browsers.mjs` 48/48) |
+| Trình duyệt Chrome | Chromium (Playwright) | PASS (toàn bộ bộ E2E + `BROWSER=chromium e2e/smoke-browsers.mjs` 48/48) |
 | Trình duyệt Edge | — | **NOT TESTED** – Edge không có trong môi trường; Edge dùng cùng engine Chromium nhưng chưa chạy thật |
 | Trình duyệt Safari | `e2e/smoke-browsers.mjs` (WebKit) trong GitHub Actions | **PASS (WebKit, GitHub Actions run 50348168925)** – 20 trang × 2 khổ màn hình, menu di động, kiểm tra form, công cụ gợi ý gói, bảng so sánh. WebKit là engine của Safari, nhưng chưa chạy trên Safari thật/iPhone thật |
 | Firefox | `e2e/smoke-browsers.mjs` (Firefox) trong GitHub Actions | **PASS (GitHub Actions run 50348168925)** – cùng bộ smoke test như WebKit |
@@ -54,7 +54,7 @@ Chạy trên CSDL SQL Server thật `ConbaseWeb_Test` (migration chạy khi kh�
 | Rate limit | Giới hạn 3 → request thứ 4, 5 nhận 429 | PASS |
 | Mật khẩu | Băm có salt, xác minh đúng/sai, chính sách độ mạnh (3 trường hợp) | PASS ×4 |
 
-## 2. End-to-end (Playwright, 551 kiểm tra)
+## 2. End-to-end (Playwright, 451 kiểm tra; 551 khi cả 153 bài đã đăng)
 
 Chạy trên bản build production (`scripts/serve.mjs` – clean URL, header bảo mật, gzip, proxy `/api`) + Lead API + SQL Server.
 
@@ -77,7 +77,7 @@ Kiểm tra bổ sung khi thêm 50 bài viết: điều hướng trong ứng dụ
 (hydrate sau khi tải thân bài) – nội dung + FAQ hiển thị, không lỗi/cảnh báo console. API `GET /api/articles` có 4 kiểm thử xUnit
 (chỉ trả bài đã xuất bản, lọc danh mục, giới hạn pageSize, chỉ đọc). Script SQL chạy 2 lần trên CSDL dev → 106 dòng, lần 2 không ghi lại dòng nào.
 Đợt 2 (thêm 50 bài, 12/2026): script SQL áp dụng 2 lần trên CSDL dev → 206 dòng, tất cả đã xuất bản; `GET /api/articles/vi/<slug>` trả bài mới kèm đường dẫn ảnh minh họa.
-Đợt 3 (thêm 50 bài, 18/12/2026): script SQL áp dụng trên CSDL dev → 306 dòng (153 VI + 153 EN), `GET /api/articles` trả `total` 153; E2E tăng từ 451 lên 551 kiểm tra (mỗi URL bài mới được mở và kiểm tra), tất cả đạt.
+Đợt 3 (thêm 50 bài, 18/12/2026): script SQL áp dụng trên CSDL dev → 306 dòng (153 VI + 153 EN), `GET /api/articles` trả `total` 153; E2E tăng từ 451 lên 551 kiểm tra (mỗi URL bài mới được mở và kiểm tra), tất cả đạt. Sau đó 50 bài được hẹn giờ đăng 21/12/2026–15/01/2027: build hôm nay 325 trang, build `PUBLISH_DATE=2026-12-28` 361 trang, `PUBLISH_DATE=2027-01-15` 425 trang; script SQL hôm nay 206 dòng, áp dụng lên CSDL dev đã có 306 dòng → 100 dòng chuyển `IsPublished = 0`, API trả `total` 103; E2E 451/451.
 
 Lỗi đã phát hiện và sửa trong quá trình kiểm thử (test chạy lại sau khi sửa):
 - Đợt Quản lý công việc: lần chạy đầu 366/367 – kiểm tra mới lấy nhầm nút “Đăng ký tư vấn” ở header thay vì nút trong trang (lỗi của bộ chọn trong test, không phải của trang). Sửa bộ chọn về nút trong `<main>`, chạy lại toàn bộ: 367/367.

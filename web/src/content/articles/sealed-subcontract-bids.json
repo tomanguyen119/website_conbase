@@ -1,6 +1,6 @@
 {
   "key": "sealed-subcontract-bids",
-  "published": "2026-12-18",
+  "published": "2026-12-25",
   "cover": "subcontractSealedRfq",
   "modules": [
     "subcontracts"

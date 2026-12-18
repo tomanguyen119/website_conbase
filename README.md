@@ -7,7 +7,7 @@ kèm hệ thống tiếp nhận và quản lý yêu cầu tư vấn / đặt l�
 
 | Thư mục | Nội dung |
 |---|---|
-| `web/` | Website React + TypeScript + Tailwind, prerender HTML tĩnh (425 trang, 21 phân hệ gồm Quản lý công việc, Tài sản & thiết bị, Chất lượng & An toàn, Mô hình BIM, Quy trình phê duyệt, Kế toán, Cổng chủ đầu tư & nhà cung cấp, Phát triển bền vững & Carbon, Quản lý thầu phụ, Hồ sơ & Bản vẽ, trang tổng quan AI Agent + 13 trang riêng cho từng agent (có trong menu Giải pháp), trang Bảo mật hệ thống và Kiến trúc công nghệ, 103 bài viết song ngữ có ảnh OG riêng, Bảng giá + công cụ gợi ý gói + form Nhận báo giá, trang So sánh ConBase vs Excel, Tài liệu miễn phí PDF, form “Gọi lại cho tôi”), trang quản trị lead `/admin`, kiểm thử E2E |
+| `web/` | Website React + TypeScript + Tailwind, prerender HTML tĩnh (325 trang, 425 khi 50 bài hẹn giờ đã đăng, 21 phân hệ gồm Quản lý công việc, Tài sản & thiết bị, Chất lượng & An toàn, Mô hình BIM, Quy trình phê duyệt, Kế toán, Cổng chủ đầu tư & nhà cung cấp, Phát triển bền vững & Carbon, Quản lý thầu phụ, Hồ sơ & Bản vẽ, trang tổng quan AI Agent + 13 trang riêng cho từng agent (có trong menu Giải pháp), trang Bảo mật hệ thống và Kiến trúc công nghệ, 103 bài viết song ngữ có ảnh OG riêng, Bảng giá + công cụ gợi ý gói + form Nhận báo giá, trang So sánh ConBase vs Excel, Tài liệu miễn phí PDF, form “Gọi lại cho tôi”), trang quản trị lead `/admin`, kiểm thử E2E |
 | `api/` | Lead API ASP.NET Core 8 + Dapper + SQL Server, kiểm thử tích hợp xUnit |
 | `docs/` | Triển khai, cấu hình, bằng chứng kiểm thử |
 

@@ -2,7 +2,7 @@
 
 Trạng thái kiểm tra: tự động bằng `web/e2e/run-all.mjs` (bộ `pages`, `links`, `seo`) và Lighthouse SEO = 100 trên 4 trang mẫu (xem WEBSITE_TEST_REPORT.md).
 
-## 1. Danh sách URL (420 URL được lập chỉ mục + 2 trang cảm ơn noindex)
+## 1. Danh sách URL (320 URL ngày 18/12/2026, 420 URL từ 15/01/2027 được lập chỉ mục + 2 trang cảm ơn noindex)
 
 | Nhóm | Tiếng Việt | English |
 |---|---|---|
@@ -23,7 +23,7 @@ Trạng thái kiểm tra: tự động bằng `web/e2e/run-all.mjs` (bộ `pages
 | Giới thiệu | `/vi/gioi-thieu` | `/en/about` |
 | Đăng ký tư vấn | `/vi/dang-ky-tu-van` | `/en/request-consultation` |
 | Đặt lịch demo | `/vi/dat-lich-demo` | `/en/book-a-demo` |
-| Kiến thức | `/vi/kien-thuc` + 153 bài | `/en/insights` + 153 bài |
+| Kiến thức | `/vi/kien-thuc` + 153 bài (103 đã đăng, 50 hẹn giờ) | `/en/insights` + 153 bài |
 | Chính sách bảo mật | `/vi/chinh-sach-bao-mat` | `/en/privacy-policy` |
 | Cảm ơn (noindex) | `/vi/cam-on` | `/en/thank-you` |
 
@@ -47,7 +47,7 @@ Không khai báo `aggregateRating`, `review` hay `offers` vì không có số li
 
 ## 3. Sitemap & robots
 
-- `sitemap.xml` sinh tự động khi build (`scripts/prerender.mjs`): 420 URL, mỗi URL kèm `xhtml:link` hreflang vi/en/x-default và `lastmod`.
+- `sitemap.xml` sinh tự động khi build (`scripts/prerender.mjs`): 320 URL hiện tại, tăng dần tới 420 URL khi các bài hẹn giờ đến ngày, mỗi URL kèm `xhtml:link` hreflang vi/en/x-default và `lastmod`.
 - `robots.txt`: cho phép toàn bộ, chặn `/admin`, `/api/`, trang cảm ơn; trỏ tới sitemap. API còn gửi `X-Robots-Tag: noindex`; trang `/admin` có `meta robots noindex, nofollow`.
 - Domain trong sitemap/canonical lấy từ `VITE_SITE_URL` (mặc định `https://www.conbase.vn`).
 
@@ -71,14 +71,14 @@ Không khai báo `aggregateRating`, `review` hay `offers` vì không có số li
 - 3 bài trụ cột + 150 bài mới (3 đợt × 50), chia 9 chủ đề: Quản trị doanh nghiệp xây dựng (23), Quản lý dự án (18), Dự toán xây dựng (16),
   Quản lý chi phí (19), Quản lý thi công (18), Quản lý mua hàng (16), Tài chính & dòng tiền (20), Chuyển đổi số (17), AI trong ngành xây dựng (6).
 - Đợt 3 (18/12/2026) tập trung vào các phân hệ trước đây ít bài: kế toán, quy trình phê duyệt, tài sản, BIM, hồ sơ & bản vẽ, cổng chủ đầu tư / nhà cung cấp,
-  thầu phụ, chất lượng & an toàn, carbon, quản lý công việc; có 1 bài trụ cột mới (kiểm soát chi phí đa dự án, ~2.900 chữ).
+  thầu phụ, chất lượng & an toàn, carbon, quản lý công việc; có 1 bài trụ cột mới (kiểm soát chi phí đa dự án, ~2.900 chữ). Đăng dần 21/12/2026–15/01/2027, lịch trong `docs/CONTENT_CALENDAR.md` §6.
 - Mỗi bài có bản tiếng Việt và tiếng Anh với slug riêng, hreflang qua lại, canonical, tiêu đề ~50–75 ký tự chứa từ khóa chính,
   meta description ~140–165 ký tự, 4–8 mục H2, danh sách, 4 câu hỏi FAQ (JSON-LD `FAQPage`), JSON-LD `Article` (kèm `wordCount`),
   3 bài liên quan (liên kết nội bộ) và các phân hệ ConBase liên quan.
 - Thân bài tiếng Việt 1.100–1.600 từ. Nội dung đối chiếu với `CONBASE_FEATURE_INVENTORY.md`: chức năng một phần / chưa có được ghi rõ
   là giới hạn hoặc lộ trình; không có khách hàng, số liệu hay trích dẫn điều luật cụ thể; ví dụ số đều ghi “ví dụ giả định”.
 - Thân bài được tách thành chunk riêng cho trình duyệt (HTML prerender vẫn chứa toàn văn) để JS trang chủ không tăng theo số bài.
-- Cùng nội dung được nạp vào bảng SQL `web.Article` (306 dòng) và phục vụ qua `GET /api/articles`.
+- Cùng nội dung được nạp vào bảng SQL `web.Article` (206 dòng hiện tại, 306 khi đăng đủ) và phục vụ qua `GET /api/articles`.
 - Ảnh minh họa: mỗi bài có 2 sơ đồ khái niệm (quy trình, cây phân cấp, ma trận, so sánh, biểu đồ số liệu giả định, các lớp) ở cả hai ngôn ngữ –
   412 ảnh WebP (1760 px + 880 px, `srcset`, `width`/`height` cố định nên không gây CLS, `loading="lazy"`), có `alt` mô tả chứa từ khóa
   và chú thích `<figcaption>`; được đưa vào `image` của JSON-LD `Article` để Google Images lập chỉ mục. Sơ đồ không mô phỏng giao diện phần mềm.

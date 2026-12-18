@@ -1,15 +1,17 @@
 {
   "key": "bim-for-contractors",
-  "published": "2026-12-18",
+  "published": "2026-12-22",
   "cover": "bimModel",
   "modules": [
     "bim"
   ],
   "related": [
+    "project-document-control",
+    "digital-transformation-roadmap",
+    "wbs-guide",
     "bim-4d-schedule",
     "bim-quantity-check",
-    "ifc-model-versioning",
-    "project-document-control"
+    "ifc-model-versioning"
   ],
   "vi": {
     "slug": "bim-cho-nha-thau-thi-cong",

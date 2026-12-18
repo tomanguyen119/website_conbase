@@ -60,3 +60,31 @@ Quy trình đăng một đợt bài:
 - Gửi URL mới qua Google Search Console ("Kiểm tra URL" → "Yêu cầu lập chỉ mục").
 - Chia sẻ lên LinkedIn / Facebook / Zalo OA của công ty. Ảnh OG đã được tạo sẵn.
 - Sau 4–6 tuần, xem Search Console: bài có hiển thị nhưng CTR thấp thì sửa tiêu đề/mô tả. Bài không có hiển thị thì bổ sung liên kết nội bộ.
+
+## 6. Lịch đăng đợt 3 (50 bài, 21/12/2026 – 15/01/2027)
+
+Đăng các ngày làm việc trong 4 tuần, nghỉ 01/01/2027: 3 bài/ngày trong 12 ngày đầu, 2 bài/ngày trong 7 ngày cuối. Các chủ đề được xen kẽ; bài trụ cột đăng ngày đầu tiên. Bài liên quan chưa đến ngày đăng tự ẩn khỏi trang; mỗi bài khi lên đều có ít nhất 3 bài liên quan đã đăng.
+
+**Bài chỉ hiện sau khi website được build lại vào hoặc sau ngày đăng** (xem §1). Trong 4 tuần này cần build và deploy hằng ngày (hoặc ít nhất vào mỗi ngày có bài), và chạy lại `npm run articles:sql` + `api/database/seed/articles.sql` để API cũng có bài mới.
+
+| Ngày | Bài |
+|---|---|
+| 21/12/2026 | Kiểm soát chi phí đa dự án: hướng dẫn toàn diện cho nhà thầu<br>Chi phí chung công trường: lập ngân sách và theo dõi theo tháng<br>Chi phí dở dang TK 154 theo công trình: tập hợp và kết chuyển giá vốn |
+| 22/12/2026 | BIM cho nhà thầu thi công: bắt đầu từ đâu để dùng được cho quản lý<br>Mục tiêu giảm phát thải và báo cáo ESG nháp cho dự án xây dựng<br>Chia gói thầu phụ từ dự toán: không giao trùng, rõ phần còn lại |
+| 23/12/2026 | Định khoản tự động từ chứng từ: vai trò, xem trước và bút toán đảo<br>BIM 4D: liên kết mô hình với tiến độ thi công đã xác nhận<br>Rà soát chi phí còn lại (cost to complete) hằng tháng theo hạng mục |
+| 24/12/2026 | Quản lý hệ số phát thải: nguồn, phiên bản và xác minh trong xây dựng<br>Phát sinh chưa được chủ đầu tư duyệt: kiểm soát rủi ro chi phí<br>Chấm điểm báo giá thầu phụ: đừng chỉ chọn giá rẻ nhất |
+| 25/12/2026 | Đối chiếu khối lượng BIM với BOQ: kiểm tra chéo cho QS<br>Khóa sổ cuối tháng doanh nghiệp xây dựng: checklist và khóa kỳ<br>Niêm phong báo giá thầu phụ: tách quyền mở, chống lộ giá |
+| 28/12/2026 | Doanh thu hợp đồng xây dựng: ghi nhận theo nghiệm thu hay tiến độ?<br>Quản lý phiên bản mô hình IFC: so sánh, liên kết mất, bản hiện hành<br>Quản lý công việc văn phòng công ty xây dựng: giao việc, hạn và Kanban |
+| 29/12/2026 | Chi phí máy thi công: ca máy, nhiên liệu, khấu hao, thuê ngoài<br>Quy trình công việc lặp lại và checklist mẫu cho doanh nghiệp xây dựng<br>Quyết toán, thanh lý hợp đồng thầu phụ: đối chiếu và giữ lại |
+| 30/12/2026 | Thiết kế quy trình phê duyệt chứng từ cho doanh nghiệp xây dựng<br>Kiểm soát phiên bản bản vẽ: tránh thi công theo bản vẽ cũ<br>Điểm dừng kiểm tra (hold point): lập kế hoạch và ghi kết quả |
+| 31/12/2026 | SLA phê duyệt và leo thang: duyệt nhanh mà không mất kiểm soát<br>Dự phòng ngân sách thi công: lập, giữ tập trung, giải phóng có duyệt<br>Gantt hay Kanban: chọn cách theo dõi công việc xây dựng phù hợp |
+| 04/01/2027 | Kiểm tra vật liệu đầu vào tại công trường: chứng chỉ, mẫu thử<br>Lộ trình rời Excel theo giai đoạn: phòng nào trước, khi nào dừng file<br>Trình duyệt bản vẽ thi công và vật liệu mẫu với chủ đầu tư |
+| 05/01/2027 | Ủy quyền phê duyệt khi vắng mặt: phạm vi, thời hạn và nhật ký<br>Phân loại mức bảo mật tài liệu dự án: ai được xem hồ sơ nào<br>Đường cong S dòng tiền dự án: đọc, lập và tìm khoảng thiếu vốn |
+| 06/01/2027 | Chuẩn hóa danh mục trước khi lên ERP: ai sở hữu, quy tắc tạo mới<br>Đối chiếu công nợ thầu phụ định kỳ: biên bản, chênh lệch, giữ lại<br>Họp an toàn đầu ca (toolbox talk): ghi nhận đủ để chứng minh |
+| 07/01/2027 | Công bố tài liệu cho chủ đầu tư: chọn phiên bản, thu hồi có lý do<br>Duyệt chứng từ trên điện thoại: đủ ngữ cảnh, an toàn, không duyệt mù |
+| 08/01/2027 | Đo hiệu quả sau triển khai ERP xây dựng: chỉ số trước và sau<br>Giấy phép làm việc cho công việc rủi ro cao trên công trường |
+| 11/01/2027 | Quản lý tài sản, công cụ dụng cụ xây dựng: điều động và kiểm kê<br>Điều khoản thanh toán nhà cung cấp và tác động lên dòng tiền dự án |
+| 12/01/2027 | Đo phát thải carbon công trình: dữ liệu hoạt động × hệ số<br>Hồ sơ năng lực nhà cung cấp, thầu phụ: duyệt trước khi mời báo giá |
+| 13/01/2027 | Câu hỏi thường gặp về ERP xây dựng: dữ liệu, triển khai, bảo mật<br>Theo dõi thuế GTGT theo công trình: đầu vào, đầu ra và tờ khai nháp |
+| 14/01/2027 | Chủ đầu tư phê duyệt trực tuyến: vai trò, xác thực lại và lưu vết<br>Khấu hao máy móc thiết bị thi công và phân bổ vào chi phí công trình |
+| 15/01/2027 | Carbon hàm chứa trong vật liệu xây dựng: thép, xi măng, bê tông<br>Checklist hồ sơ dự thầu xây dựng: kiểm tra chéo trước khi nộp |

@@ -1,15 +1,16 @@
 {
   "key": "office-task-management",
-  "published": "2026-12-18",
+  "published": "2026-12-28",
   "cover": "workKanban",
   "modules": [
     "work"
   ],
   "related": [
-    "recurring-work-checklists",
-    "gantt-vs-kanban",
     "weekly-project-meeting",
-    "four-eyes-approval"
+    "four-eyes-approval",
+    "erp-change-management",
+    "recurring-work-checklists",
+    "gantt-vs-kanban"
   ],
   "vi": {
     "slug": "quan-ly-cong-viec-van-phong-cong-ty-xay-dung",

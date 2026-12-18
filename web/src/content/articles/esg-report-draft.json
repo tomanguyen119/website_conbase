@@ -1,15 +1,17 @@
 {
   "key": "esg-report-draft",
-  "published": "2026-12-18",
+  "published": "2026-12-22",
   "cover": "carbonTargets",
   "modules": [
     "carbon",
     "reporting"
   ],
   "related": [
+    "construction-kpi-framework",
+    "data-quality",
+    "ceo-dashboard-kpis",
     "emission-factor-governance",
     "construction-carbon-accounting",
-    "construction-kpi-framework",
     "embodied-carbon-materials"
   ],
   "vi": {
