@@ -1,7 +1,7 @@
 import type { SolutionKey } from '../../i18n/routes';
 import type { SolutionContent } from '../types';
 
-/** English content of the 13 modules. Same scope and statuses as the Vietnamese source (CONBASE_FEATURE_INVENTORY.md). */
+/** English content of the 18 modules. Same scope and statuses as the Vietnamese source (CONBASE_FEATURE_INVENTORY.md). */
 export const solutions: Record<SolutionKey, SolutionContent> = {
   bidding: {
     key: 'bidding', product: 'ConBase Business & Bidding', name: 'Business & Bidding',
@@ -169,7 +169,7 @@ export const solutions: Record<SolutionKey, SolutionContent> = {
     flowTitle: 'Project lifecycle',
     flow: ['Create the project, assign client and team', 'Submit for activation', 'Build the WBS and baseline', 'Report and verify progress', 'Complete, settle and close'],
     shots: ['wbsProgress', 'projects', 'projectOverview', 'project360', 'workGantt'],
-    related: ['work', 'construction', 'cost'],
+    related: ['work', 'construction', 'bim'],
   },
 
   work: {
@@ -290,7 +290,7 @@ export const solutions: Record<SolutionKey, SolutionContent> = {
     flow: ['WBS and WBS budget', 'Quantity reports by WBS', 'Progress verification', 'Stock issues / acceptance post incurred cost', 'Compare actuals with budget and schedule'],
     shots: ['field', 'siteDiary', 'quality', 'subcontract', 'acceptance', 'equipment'],
     notes: ['Offline mode covers field issues and photos; the site diary and progress reports need a connection.', 'Manpower is recorded per crew in the site diary; timesheets and payroll run in HrOnline (integrated).'],
-    related: ['assets', 'project', 'materials'],
+    related: ['quality', 'assets', 'materials'],
   },
 
   assets: {
@@ -391,7 +391,7 @@ export const solutions: Record<SolutionKey, SolutionContent> = {
     flow: ['Material requisition', 'Approval', 'Sealed RFQ → award', 'Purchase order → delivery', 'Invoice matching → payment'],
     shots: ['purchaseRequests', 'rfq', 'purchaseOrder', 'purchasePlan'],
     notes: ['Automatic purchase proposals when stock falls below minimum come from a pilot AI agent: it only creates draft requisitions for a person to confirm and requires an AI provider.'],
-    related: ['materials', 'contracts', 'finance'],
+    related: ['materials', 'approvals', 'portals'],
   },
 
   materials: {
@@ -485,7 +485,7 @@ export const solutions: Record<SolutionKey, SolutionContent> = {
     flow: ['Draft & approve the contract', 'Appendices, variations, guarantees', 'Quantity acceptance', 'Payment application → balances', 'Final account → close-out'],
     shots: ['contractDetail', 'contracts', 'investorContracts'],
     notes: ['AI clause extraction requires an AI provider; scanned documents are not supported (no OCR).'],
-    related: ['finance', 'cost', 'construction'],
+    related: ['approvals', 'cost', 'finance'],
   },
 
   cost: {
@@ -542,7 +542,7 @@ export const solutions: Record<SolutionKey, SolutionContent> = {
 
   finance: {
     key: 'finance', product: 'ConBase Finance', name: 'Finance',
-    short: 'Receipts and payments, receivables and payables, weekly payment plans, two-person payment confirmation, cash-flow forecasts and accounting ledgers.',
+    short: 'Receipts and payments, receivables and payables, weekly payment plans, two-person payment confirmation, cash-flow forecasts, linked to the accounting ledger.',
     metaTitle: 'Construction Finance & Project Cash Flow Management | ConBase Finance',
     metaDescription: 'ConBase Finance: payment applications, receivables and payables, weekly payment plans based on available balance, payment orders confirmed by a second person, bank statement reconciliation, cash-flow forecasts and funding gaps.',
     eyebrow: 'ConBase Finance',
@@ -569,12 +569,9 @@ export const solutions: Record<SolutionKey, SolutionContent> = {
         'Minimum balance, funding gap and first shortfall date; 5 scenario types',
         'Working capital: ageing, retention, advances; DSO / DPO when there is enough data',
       ] },
-      { title: 'Accounting ledgers', items: [
-        'General journal, general ledger and trial balance from business documents',
-        'Period-end closing entries, accounting periods and period locking',
-        'Financial statements and tax-return figures (data preparation)',
+      { title: 'Accounting link', items: [
+        'Payment claims, receipts and payments, bank transactions are posted to the ledger automatically (see the Accounting module)',
         'Foreign currency and revaluation',
-        { text: 'Issuing e-invoices through an e-invoice provider', status: 'roadmap' },
         { text: 'Bank connectivity: SePay (VND) and a JSON connector standard; no direct bank connection yet', status: 'partial' },
       ] },
     ],
@@ -591,7 +588,252 @@ export const solutions: Record<SolutionKey, SolutionContent> = {
       'ConBase does not claim to be certified accounting software. The chart of accounts and statement layouts must be reviewed by the chief accountant; tax returns are prepared figures, with no e-filing or digital signature yet.',
       'The system never transfers money, borrows or commits credit on its own.',
     ],
-    related: ['contracts', 'cost', 'reporting'],
+    related: ['accounting', 'contracts', 'cost'],
+  },
+
+  quality: {
+    key: 'quality', product: 'ConBase Quality & Safety', name: 'Quality & Safety',
+    short: 'Quality inspections per work item, hold points, non-conformance reports; incidents, safety records, a confirmed site diary and field issues with photos – all tied to the project and WBS.',
+    metaTitle: 'Construction quality & site safety software – NCR, incidents, HSE | ConBase',
+    metaDescription: 'ConBase Quality & Safety records quality inspections, hold points, non-conformance reports (NCR), incidents and near misses, safety records, work permits, a site diary confirmed by a second person and field issues with photos and GPS.',
+    eyebrow: 'Quality & Safety',
+    heroTitle: 'Every inspection, every non-conformance, every incident – with an owner and a deadline.',
+    heroLead: 'Quality and safety no longer live in notebooks, chat groups and spreadsheets. ConBase records them on site, links them to the project WBS, follows them until closed and keeps the history for the next inspection or handover.',
+    highlights: ['Inspections per work item, hold point and incoming material', 'NCRs with severity, responsible party and due date', 'Incidents cannot close without a root cause'],
+    groups: [
+      { title: 'Quality inspections', items: [
+        'Inspection types: work, hold point, final, incoming material',
+        'Result Pass / Conditional / Fail, linked to the WBS item and inspection date',
+        'Inspection list per project to prepare handover documents',
+        { text: 'Ready-made inspection & test plan (ITP) templates per type of work', status: 'roadmap' },
+        { text: 'Photos attached directly to inspections and NCRs (photos are attached to field issues today)', status: 'roadmap' },
+      ] },
+      { title: 'Non-conformance reports (NCR)', items: [
+        'Severity, responsible party (subcontractor, supplier), corrective-action due date',
+        'Status Open → In progress → Closed, with who and when for every step',
+        'Overdue NCRs per project',
+        { text: 'Rectification cost of an NCR booked to project cost', status: 'roadmap' },
+      ] },
+      { title: 'Health & safety', items: [
+        'Incidents: accident, near miss, property damage, environmental; number of injured, severity',
+        'Reported → Investigating → Resolved → Closed; root cause and measures are mandatory; the project manager is notified',
+        'Safety records: inspections, toolbox talks, violations, training, work permits',
+        { text: 'Accident frequency statistics (LTI, LTIFR) and a work-permit approval flow', status: 'roadmap' },
+      ] },
+      { title: 'Site diary & field', items: [
+        'Daily site diary: weather, manpower, work done – confirmed by a second person',
+        'Field issues with before / during / after photos and GPS position; recorded offline and synced later',
+        'Quantities and progress reported from site are only used in reports once verified',
+      ] },
+    ],
+    benefits: [
+      { title: 'Defects are not forgotten', text: 'Every NCR has an owner and a due date; overdue items stand out.' },
+      { title: 'Handover with evidence', text: 'Inspection results per work item are ready when the owner or supervisor asks.' },
+      { title: 'Learn from incidents', text: 'An incident is not closed until its root cause and preventive measures are recorded.' },
+      { title: 'Data from the field', text: 'Photos, location and a confirmed diary – not copied back from chat groups.' },
+    ],
+    flowTitle: 'From finding to closure',
+    flow: ['Inspect a work item / find an issue on site', 'Raise an NCR or report an incident', 'Assign the responsible party and due date', 'Fix it, investigate the root cause', 'Re-inspect and close'],
+    shots: ['safety', 'quality', 'siteDiary', 'field', 'mobileField'],
+    notes: ['ConBase records and tracks; it does not replace the legal responsibility of safety officers and supervisors.', 'Screenshots of the real ConBase system with demo sample data.'],
+    related: ['construction', 'project', 'portals'],
+  },
+
+  bim: {
+    key: 'bim', product: 'ConBase BIM', name: 'BIM & Digital Twin',
+    short: 'View IFC models in the browser, link elements to WBS, contracts and BOQ; colour 4D progress from verified quantities, allocate 5D cost and compare model versions.',
+    metaTitle: 'BIM software for contractors – IFC viewer, 4D schedule, 5D cost | ConBase',
+    metaDescription: 'ConBase BIM opens IFC2x3 / IFC4 models in the browser, links elements to WBS, contracts and BOQ, colours 4D progress from verified site progress, allocates 5D cost and compares model versions.',
+    eyebrow: 'ConBase BIM',
+    heroTitle: 'A BIM model is not just for viewing – every element connects to the project’s real progress, quantities and cost.',
+    heroLead: 'Upload an IFC exported from Revit, Archicad, Tekla…; ConBase reads the elements by storey and type and lets you link them to WBS items, contracts and BOQ lines. The model is then coloured by progress verified on site – progress is never guessed from the geometry.',
+    highlights: ['IFC2x3 / IFC4 up to 2 GB, processed in the background', '4D colouring from verified site progress', 'Elements link to 11 kinds of ERP records'],
+    groups: [
+      { title: 'Models & versions', items: [
+        'Upload .ifc files (IFC2x3, IFC4) up to 2 GB; background processing reports elements, storeys and properties',
+        'Several discipline models per project; each upload is a new version',
+        'Compare two versions: added, removed and changed elements',
+        'Links lost when an element disappears from a new version are kept for the owner to resolve, with suggested replacements',
+        { text: '.ifczip and native Revit (.rvt) files – export IFC first', status: 'roadmap' },
+      ] },
+      { title: '3D viewer in the browser', items: [
+        'Element tree by storey and type; search by name, tag, material, GlobalId',
+        'Section, measure, hide / isolate, x-ray, saved viewpoints',
+        'Properties, IFC quantities and ERP links of each element',
+        'No BIM software needed; owners can view through the client portal (read-only)',
+      ] },
+      { title: 'Linked to the ERP: 4D – 5D', items: [
+        'Link elements to WBS items, contracts, BOQ lines, subcontract packages and more (11 kinds)',
+        '4D progress: completed / in progress / late / not due by viewing date, using verified site progress only; critical path from the plan',
+        '5D cost: cost allocated to linked elements (display only, nothing is posted)',
+        'Model quantities vs BOQ with a variance threshold – for reference only, not certified quantities',
+        'The BIM model agent lists unlinked elements and lost links for the owner to resolve',
+      ] },
+      { title: 'Not in the current version', items: [
+        { text: 'Clash detection between disciplines', status: 'roadmap' },
+        { text: 'BCF exchange and markups on the model', status: 'roadmap' },
+        { text: 'AI-suggested element – WBS links', status: 'roadmap' },
+      ] },
+    ],
+    benefits: [
+      { title: 'Everyone can open the model', text: 'Directors, site managers and owners open it in a browser, no BIM software needed.' },
+      { title: 'Progress at a glance', text: 'See which parts are done or late – based on verified site data.' },
+      { title: 'Quantities cross-checked', text: 'Differences between model and BOQ are flagged for the QS to check.' },
+      { title: 'Keep up with design changes', text: 'Version comparison shows which elements changed and which links need attention.' },
+    ],
+    flowTitle: 'From IFC file to 4D model',
+    flow: ['Export IFC from the design tool, upload to the project', 'Elements read by storey and type', 'Link elements to WBS, contracts, BOQ', 'Site reports progress, a second person verifies', 'Model coloured in 4D, cost allocated in 5D'],
+    shots: ['bim4d', 'bimSchedule', 'bimModel', 'bimLinks'],
+    notes: [
+      'The model shown is the public BIM4LCA IFC set (sample office building, © 2024 Nordic Innovation, licensed CC BY-SA 4.0) loaded into the ConBase demo; schedule and WBS are sample data. It is not a project delivered with ConBase.',
+      '4D progress comes only from verified site reports, never from the model geometry; 5D cost is display only.',
+    ],
+    related: ['project', 'construction', 'cost'],
+  },
+
+  approvals: {
+    key: 'approvals', product: 'ConBase Approvals', name: 'Approval Workflows',
+    short: 'One approval engine for 22 document types: steps by scope, amount and role; a central approval inbox, delegation, SLA reminders, and submitters can never approve their own documents.',
+    metaTitle: 'Approval workflow software for construction companies – multi-level approval | ConBase',
+    metaDescription: 'ConBase Approvals configures multi-step approval by company, branch, project and amount thresholds for 22 construction document types; a central inbox, delegation while away, SLA reminders and a full approval history.',
+    eyebrow: 'ConBase Approvals',
+    heroTitle: 'The right approver, the right limit, the right order – without changing software when your policy changes.',
+    heroLead: 'Purchase requests, orders, contracts, variations, acceptances, payment claims, estimates… all go through the same approval engine. Administrators configure the steps by scope and value; every decision is stored with approver, time and reason.',
+    highlights: ['22 document types share one approval engine', 'Approvers by role, user, project manager, department head', 'Submitters never approve their own documents; full history'],
+    groups: [
+      { title: 'Workflow configuration', items: [
+        'Scope: whole company, branch or project; amount range and priority when several workflows match',
+        'Ordered steps; one approver or all approvers per step',
+        'Approver by role, named user, project manager, department head, the submitter’s manager or the parent department head',
+        'Per-step amount threshold, SLA hours, delegation allowed, escalation role, skip when the same person already approved',
+        'Versioned workflows: documents in progress continue on the old version',
+        { text: 'Drag-and-drop visual designer and arbitrary custom conditions', status: 'roadmap' },
+      ] },
+      { title: 'Documents approved', items: [
+        'Project activation, cost estimate, estimate version, budget, bid floor price, Bid / No-Bid, tender price',
+        'Purchase request, supplier award, purchase order, supplier payment, payment plan',
+        'Contract, price appendix, variation, contract claim, acceptance, payment claim, final settlement',
+        'Expense request, cost settlement, BOQ mapping',
+      ] },
+      { title: 'Everyday approval', items: [
+        'Central inbox: waiting for me, processed; approve / return / reject with a reason',
+        'Step timeline with overdue badges; the submitter can withdraw before a decision',
+        'Pending count on the mobile bottom bar; in-app notifications',
+        'Delegation while away by period and document type, logged',
+        'SLA reminders (3 times, 4 hours apart) and escalation notice after 2× SLA – notify only, never auto-approve',
+        'Owners approve through the client portal, re-entering their password',
+      ] },
+      { title: 'Controls', items: [
+        'Submitters cannot approve their own documents; a document cannot be submitted twice in parallel',
+        'Documents are locked while in approval; audit trail for every decision',
+        { text: 'Email notifications and approval by email', status: 'roadmap' },
+        { text: 'Bulk approval, e-signature / OTP on approval', status: 'roadmap' },
+      ] },
+    ],
+    benefits: [
+      { title: 'Right authority', text: 'Limits and approvers are configured once and applied consistently to every document.' },
+      { title: 'No blocking when away', text: 'Time-boxed delegation and SLA reminders keep documents moving.' },
+      { title: 'Transparent', text: 'Who approved, when and why – available at any time.' },
+      { title: 'Self-service changes', text: 'A policy change means editing a workflow, not the software.' },
+    ],
+    flowTitle: 'A document through approval',
+    flow: ['The author submits', 'The matching workflow is picked by scope and value', 'Each step approves / returns / rejects', 'Reminders, delegation and escalation when needed', 'The document takes effect, history kept'],
+    shots: ['approvalSteps', 'approvalWorkflows', 'approvalInbox', 'mobileApprovals'],
+    notes: ['Screenshots of the real ConBase system with demo sample data.'],
+    related: ['procurement', 'contracts', 'finance'],
+  },
+
+  accounting: {
+    key: 'accounting', product: 'ConBase Accounting', name: 'Accounting',
+    short: 'General ledger under Vietnam’s Circular 99/2025, automatic posting from business documents, period closing and locking; draft financial statements and tax return figures for the chief accountant to review.',
+    metaTitle: 'Accounting for construction companies – Circular 99 ledger, automatic posting | ConBase',
+    metaDescription: 'ConBase Accounting: chart of accounts under Circular 99/2025, automatic posting from invoices, payments, stock and depreciation; general journal, ledger, trial balance, period closing, draft financial statements and VAT / CIT returns for the chief accountant to review.',
+    eyebrow: 'ConBase Accounting',
+    heroTitle: 'Business documents flow straight into the ledger – accountants review instead of re-keying.',
+    heroLead: 'Invoices, payment claims, receipts and payments, bank transactions, stock documents, depreciation… are posted automatically to the accounts you assign. Accountants preview, fix failed documents, run the period close and lock the period; financial statements and tax returns are prepared as drafts for the chief accountant.',
+    highlights: ['Chart of accounts under Circular 99/2025', 'Automatic posting; errors are reversed, never overwritten', 'Draft B01, B02, B03 and VAT (01/GTGT), CIT returns'],
+    groups: [
+      { title: 'Setup & automatic posting', items: [
+        'Chart of accounts under Circular 99/2025/TT-BTC, posting accounts by business role',
+        'Preview posting results before switching it on; choose the start date',
+        'Automatic posting from sales / purchase invoices, payment claims, receipts and payments, bank transactions, stock documents, depreciation, project cost',
+        'Unposted documents listed with the reason; ledger reconciled against sub-ledgers',
+        'Cancelling a document creates a reversing entry; locked periods accept no new entries',
+      ] },
+      { title: 'Books & period end', items: [
+        'General journal, ledger, trial balance; manual entries and opening balances',
+        'Cash book and bank book; printable receipt and payment vouchers',
+        'Period close: FX revaluation, work in progress (154), cost of sales (632), VAT offset, corporate income tax, result (911)',
+        'Bank statement import (Excel / CSV / MT940) with auto-matching; transactions received via SePay',
+        'Purchase invoices 3-way matched with orders and goods receipts',
+      ] },
+      { title: 'Reports & tax', items: [
+        'Draft financial statements B01 (financial position), B02 (income statement), B03 (cash flow – direct method)',
+        'VAT return 01/GTGT monthly / quarterly, quarterly provisional CIT and the annual CIT worksheet; supplementary returns',
+        'Sales invoice register by tax rate',
+        'Return figures for the accountant to enter in HTKK / file on the e-tax portal – the system never files',
+      ] },
+      { title: 'Not in the current version', items: [
+        { text: 'Issuing e-invoices (invoices are recorded only)', status: 'roadmap' },
+        { text: 'XML export of returns, e-filing, digital signature', status: 'roadmap' },
+        { text: 'Payroll and personal income tax; B09 notes; indirect B03; consolidation', status: 'roadmap' },
+        { text: 'Accounting regimes other than Circular 99/2025', status: 'roadmap' },
+      ] },
+    ],
+    benefits: [
+      { title: 'No double entry', text: 'Transactions recorded in projects, procurement and stock are posted to the ledger automatically.' },
+      { title: 'Project cost matches the books', text: 'Project cost, revenue and the ledger share one source of documents.' },
+      { title: 'Faster close', text: 'Standard period-close steps; failed documents are listed for action.' },
+      { title: 'The chief accountant stays in control', text: 'Statements and returns are drafts that show their sources, awaiting review by an authorised person.' },
+    ],
+    flowTitle: 'From document to report',
+    flow: ['Business document approved', 'Posted automatically to the general journal', 'Reconcile, fix failed documents', 'Period close and lock', 'Draft financial statements and tax returns'],
+    shots: ['generalJournal', 'trialBalance', 'vatReturn', 'accountingSetup', 'statements'],
+    notes: [
+      'ConBase does not claim to be certified accounting software or to meet every regulation. Chart of accounts, posting rules and report templates must be reviewed by the chief accountant before official use; financial statements and tax returns are drafts.',
+      'Companies using another accounting package can keep it in parallel; the integration scope is agreed during the assessment.',
+      'Screenshots of the real ConBase system with demo sample data.',
+    ],
+    related: ['finance', 'cost', 'reporting'],
+  },
+
+  portals: {
+    key: 'portals', product: 'ConBase Portals', name: 'Client & Supplier Portals',
+    short: 'A client portal to view verified progress, acceptances, documents and the BIM model and approve documents; a supplier portal to self-register, receive RFQs, send sealed quotes and receive orders.',
+    metaTitle: 'Client and supplier portals for construction contractors | ConBase',
+    metaDescription: 'ConBase Portals: owners view progress, milestones, acceptances, photos, documents and BIM models the contractor chooses to publish and approve documents online; suppliers self-register, keep legal documents current, send sealed quotes and confirm orders.',
+    eyebrow: 'ConBase Portals',
+    heroTitle: 'Owners and suppliers work directly in ConBase – and only see what is shared with them.',
+    heroLead: 'Instead of emails, files and phone calls: the contractor chooses what to publish to the owner, who views and approves on the portal; suppliers register themselves, update their documents and send quotes. Internal data such as cost price and margin never appears on a portal.',
+    highlights: ['The contractor picks each item published to the owner', 'Sealed quotes open only after the deadline', 'Separate portal accounts with view / review / approve rights'],
+    groups: [
+      { title: 'Client portal', items: [
+        'Owner accounts with view, review or approve rights; access period per project',
+        'The contractor picks what is shown: verified progress, milestones, acceptances, owner-side contract and payments, photos, documents, reports',
+        'BIM model viewer in the browser (read-only)',
+        'Project messages; online approval with password re-entry',
+        'Cost price, budget, margin and the contractor’s suppliers are never shown',
+      ] },
+      { title: 'Supplier portal', items: [
+        'Suppliers and subcontractors self-register; the company approves or rejects',
+        'Legal documents with expiry dates, reminders before they expire',
+        'Invited RFQs, sealed quotes – opened only after the submission deadline',
+        'Their own award results, orders sent to them, delivery confirmation, file download',
+        { text: 'Payment claims and invoices submitted through the portal', status: 'roadmap' },
+        { text: 'E-signature / OTP on the portal', status: 'roadmap' },
+      ] },
+    ],
+    benefits: [
+      { title: 'Confident owners', text: 'Progress, acceptances and photos are on the portal instead of waiting for the monthly report.' },
+      { title: 'Faster approval', text: 'Owners approve online; the history stays on the document.' },
+      { title: 'Fair quotations', text: 'Sealed quotes and supplier documents with expiry dates support fair awards.' },
+      { title: 'Internal data stays internal', text: 'Only items chosen for publication appear on a portal.' },
+    ],
+    flowTitle: 'Share the right part, work on the same data',
+    flow: ['The contractor enables the portal and picks content', 'Create owner accounts / approve supplier registrations', 'Owners view, comment, approve', 'Suppliers quote and receive orders', 'Every action is logged'],
+    shots: ['clientPortal', 'supplierRegistry'],
+    notes: ['Screenshots of the real ConBase system with demo sample data.', 'The portals currently have a Vietnamese interface.'],
+    related: ['quality', 'procurement', 'approvals'],
   },
 
   reporting: {

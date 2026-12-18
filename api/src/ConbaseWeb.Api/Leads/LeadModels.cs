@@ -24,7 +24,7 @@ public static partial class LeadRules
     public static readonly string[] Sizes = ["1-50", "51-200", "201-500", "501-1000", "1000+"];
     public static readonly string[] ProjectCounts = ["1-5", "6-20", "21-50", "50+"];
     public static readonly string[] ContactTimes = ["ANY", "MORNING", "AFTERNOON", "EVENING"];
-    public static readonly string[] Modules = ["BIDDING", "ESTIMATION", "PROJECT", "WORK", "CONSTRUCTION", "ASSETS", "PROCUREMENT", "MATERIALS", "CONTRACTS", "COST", "FINANCE", "REPORTING", "AI"];
+    public static readonly string[] Modules = ["BIDDING", "ESTIMATION", "PROJECT", "WORK", "CONSTRUCTION", "ASSETS", "PROCUREMENT", "MATERIALS", "CONTRACTS", "COST", "FINANCE", "REPORTING", "AI", "QUALITY", "BIM", "APPROVALS", "ACCOUNTING", "PORTALS"];
     public static readonly string[] ActivityTypes = ["CALL", "EMAIL", "MEETING", "NOTE"];
     public const long MinFillMs = 2000;
 

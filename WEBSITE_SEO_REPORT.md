@@ -2,13 +2,13 @@
 
 Trạng thái kiểm tra: tự động bằng `web/e2e/run-all.mjs` (bộ `pages`, `links`, `seo`) và Lighthouse SEO = 100 trên 4 trang mẫu (xem WEBSITE_TEST_REPORT.md).
 
-## 1. Danh sách URL (304 URL được lập chỉ mục + 2 trang cảm ơn noindex)
+## 1. Danh sách URL (314 URL được lập chỉ mục + 2 trang cảm ơn noindex)
 
 | Nhóm | Tiếng Việt | English |
 |---|---|---|
 | Trang chủ | `/vi` (và `/`, canonical `/vi`) | `/en` |
 | Giải pháp (mục lục) | `/vi/giai-phap` | `/en/solutions` |
-| 13 giải pháp | `/vi/giai-phap/{dau-thau, du-toan, quan-ly-du-an, quan-ly-cong-viec, thi-cong, tai-san-thiet-bi, mua-hang, vat-tu-kho, quan-ly-hop-dong, quan-ly-chi-phi, tai-chinh, bao-cao, ai}` | `/en/solutions/{bidding, estimation, project-management, task-management, construction, assets-equipment, procurement, materials-warehouse, contract-management, cost-management, finance, reporting, ai}` |
+| 18 giải pháp | `/vi/giai-phap/{dau-thau, du-toan, quan-ly-du-an, quan-ly-cong-viec, thi-cong, chat-luong-an-toan, mo-hinh-bim, tai-san-thiet-bi, mua-hang, vat-tu-kho, quan-ly-hop-dong, quy-trinh-phe-duyet, quan-ly-chi-phi, tai-chinh, ke-toan, cong-chu-dau-tu-nha-cung-cap, bao-cao, ai}` | `/en/solutions/{bidding, estimation, project-management, task-management, construction, quality-safety, bim, assets-equipment, procurement, materials-warehouse, contract-management, approval-workflows, cost-management, finance, accounting, client-supplier-portals, reporting, ai}` |
 | Ngành nghề (mục lục) | `/vi/nganh-nghe` | `/en/industries` |
 | 7 ngành | `/vi/nganh-nghe/{tong-thau-xay-dung, nha-thau-thi-cong, xay-dung-dan-dung, xay-dung-cong-nghiep, ha-tang, co-dien-me, tu-van-quan-ly-du-an}` | `/en/industries/{general-contractors, construction-contractors, building-construction, industrial-construction, infrastructure, mep-contractors, consulting-project-management}` |
 | Nền tảng | `/vi/nen-tang` | `/en/platform` |
@@ -47,7 +47,7 @@ Không khai báo `aggregateRating`, `review` hay `offers` vì không có số li
 
 ## 3. Sitemap & robots
 
-- `sitemap.xml` sinh tự động khi build (`scripts/prerender.mjs`): 304 URL, mỗi URL kèm `xhtml:link` hreflang vi/en/x-default và `lastmod`.
+- `sitemap.xml` sinh tự động khi build (`scripts/prerender.mjs`): 314 URL, mỗi URL kèm `xhtml:link` hreflang vi/en/x-default và `lastmod`.
 - `robots.txt`: cho phép toàn bộ, chặn `/admin`, `/api/`, trang cảm ơn; trỏ tới sitemap. API còn gửi `X-Robots-Tag: noindex`; trang `/admin` có `meta robots noindex, nofollow`.
 - Domain trong sitemap/canonical lấy từ `VITE_SITE_URL` (mặc định `https://www.conbase.vn`).
 

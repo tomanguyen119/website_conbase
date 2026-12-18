@@ -6,6 +6,8 @@
  *
  * Requirements: Playwright (Chromium) and ImageMagick `convert` with WebP support.
  * Output: public/images/product/<module>/<name>.webp (1600 px wide) and <name>-800.webp (800 px wide).
+ * BIM shots use model 10004 (public BIM4LCA office IFC, © 2024 Nordic Innovation, CC BY-SA 4.0) uploaded to project 57 and linked to its WBS;
+ * the VAT return shot needs one draft return (Sổ sách kế toán → Tờ khai thuế → Lập bản nháp).
  * Work-management shots need scripts/demo-data/seed-work-demo.mjs (+ backdate-work-demo.sql) on project 35; task 10008 is the task it
  * gives a checklist and comments (adjust the id to the one the seed prints).
  * Ids in the manifest (project 35, BOQ 155/156, …) are the DEMO database prepared by scripts/demo-data/seed-estimate-demo.mjs
@@ -88,6 +90,21 @@ const SHOTS = [
   ['assets', 'conbase-asset-detail', '/equipment/125'],
   ['assets', 'conbase-asset-count', '/asset-counts/2'],
   ['assets', 'conbase-depreciation', '/equipment-depreciation', { action: 'depreciation-preview' }],
+  ['accounting', 'conbase-general-journal', '/gl/journal'],
+  ['accounting', 'conbase-trial-balance', '/gl/reports'],
+  ['accounting', 'conbase-vat-return', '/gl/tax-returns/1'],
+  ['accounting', 'conbase-accounting-setup', '/gl/setup'],
+  ['approvals', 'conbase-approval-inbox', '/approvals'],
+  ['approvals', 'conbase-approval-workflows', '/admin/workflows'],
+  ['approvals', 'conbase-approval-steps', '/admin/workflows', { action: 'workflow-edit' }],
+  ['approvals', 'conbase-mobile-approvals', '/approvals', { mobile: true }],
+  ['bim', 'conbase-bim-4d-model', '/bim/models/10004', { action: 'bim-4d' }],
+  ['bim', 'conbase-bim-model', '/bim/models/10004', { action: 'bim-view' }],
+  ['bim', 'conbase-bim-schedule', '/bim/models/10004?tab=fourd'],
+  ['bim', 'conbase-bim-links', '/bim/models/10004?tab=links'],
+  ['quality-safety', 'conbase-safety', '/projects/35?tab=safety'],
+  ['portals', 'conbase-client-portal', '/projects/57?tab=client-portal'],
+  ['portals', 'conbase-supplier-registry', '/vendors'],
   ['dashboard', 'conbase-mobile-dashboard', '/', { mobile: true }],
   ['construction', 'conbase-mobile-field', '/projects/35?tab=field', { mobile: true }],
 ];
@@ -134,6 +151,21 @@ async function runAction(page, action) {
     await period.selectOption({ label });
     await dlg.getByRole('button', { name: 'Xem trước' }).click();
     await page.waitForTimeout(1800);
+  }
+  if (action === 'workflow-edit') {
+    // opens the step editor of the first definition; the dialog is closed without saving (nothing is written)
+    await page.getByRole('button', { name: 'Sửa' }).first().click();
+    await page.getByRole('dialog').waitFor();
+    await page.waitForTimeout(1200);
+  }
+  if (action === 'bim-view' || action === 'bim-4d') {
+    // the IFC model streams in after the page settles; colour by verified 4D progress, then bring the 3D viewer into view
+    await page.locator('canvas').first().waitFor({ timeout: 60000 });
+    if (action === 'bim-4d') await page.locator('select').filter({ has: page.locator('option[value=fourd]') }).selectOption('fourd');
+    await page.waitForTimeout(12000);
+    await page.getByRole('button', { name: 'Phóng to' }).click(); await page.waitForTimeout(500);
+    if (action === 'bim-4d') await page.locator('canvas').first().evaluate(el => el.scrollIntoView({ block: 'center' }));
+    await page.waitForTimeout(1500);
   }
   if (action === 'analysis') {
     const grid = page.getByRole('grid');

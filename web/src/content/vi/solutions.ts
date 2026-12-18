@@ -2,7 +2,7 @@ import type { SolutionKey } from '../../i18n/routes';
 import type { SolutionContent } from '../types';
 
 /**
- * Nội dung 13 phân hệ. Mọi chức năng và trạng thái được đối chiếu với CONBASE_FEATURE_INVENTORY.md
+ * Nội dung 18 phân hệ. Mọi chức năng và trạng thái được đối chiếu với CONBASE_FEATURE_INVENTORY.md
  * (rà soát mã nguồn ConBase). Không thêm chức năng chưa có; chức năng một phần / lộ trình phải gắn trạng thái.
  */
 export const solutions: Record<SolutionKey, SolutionContent> = {
@@ -172,7 +172,7 @@ export const solutions: Record<SolutionKey, SolutionContent> = {
     flowTitle: 'Vòng đời dự án',
     flow: ['Tạo dự án, gán chủ đầu tư và ban quản lý', 'Trình duyệt kích hoạt', 'Xây dựng WBS, baseline', 'Báo cáo & xác nhận tiến độ', 'Hoàn thành, quyết toán, đóng dự án'],
     shots: ['wbsProgress', 'projects', 'projectOverview', 'project360', 'workGantt'],
-    related: ['work', 'construction', 'cost'],
+    related: ['work', 'construction', 'bim'],
   },
 
   work: {
@@ -293,7 +293,7 @@ export const solutions: Record<SolutionKey, SolutionContent> = {
     flow: ['WBS và ngân sách theo WBS', 'Báo cáo khối lượng theo WBS', 'Xác nhận tiến độ', 'Xuất kho / nghiệm thu ghi chi phí thực hiện', 'So sánh thực hiện với ngân sách và tiến độ'],
     shots: ['field', 'siteDiary', 'quality', 'subcontract', 'acceptance', 'equipment'],
     notes: ['Chế độ làm việc khi mất mạng áp dụng cho vấn đề hiện trường và ảnh; nhật ký và báo cáo tiến độ cần kết nối mạng.', 'Nhân lực được ghi theo tổ đội trong nhật ký; chấm công và tiền lương thực hiện trên HrOnline (tích hợp).'],
-    related: ['assets', 'project', 'materials'],
+    related: ['quality', 'assets', 'materials'],
   },
 
   assets: {
@@ -394,7 +394,7 @@ export const solutions: Record<SolutionKey, SolutionContent> = {
     flow: ['Phiếu yêu cầu vật tư', 'Phê duyệt', 'RFQ niêm phong → chọn thầu', 'Đơn hàng → giao nhận', 'Đối chiếu hóa đơn → thanh toán'],
     shots: ['purchaseRequests', 'rfq', 'purchaseOrder', 'purchasePlan'],
     notes: ['Đề xuất mua hàng tự động khi tồn dưới định mức là agent AI thí điểm: chỉ tạo phiếu nháp chờ người xác nhận và cần cấu hình nhà cung cấp AI.'],
-    related: ['materials', 'contracts', 'finance'],
+    related: ['materials', 'approvals', 'portals'],
   },
 
   materials: {
@@ -488,7 +488,7 @@ export const solutions: Record<SolutionKey, SolutionContent> = {
     flow: ['Soạn & duyệt hợp đồng', 'Phụ lục, phát sinh, bảo lãnh', 'Nghiệm thu khối lượng', 'Hồ sơ thanh toán → công nợ', 'Quyết toán → thanh lý'],
     shots: ['contractDetail', 'contracts', 'investorContracts'],
     notes: ['Phần AI trích điều khoản cần cấu hình nhà cung cấp AI; không hỗ trợ OCR cho bản scan.'],
-    related: ['finance', 'cost', 'construction'],
+    related: ['approvals', 'cost', 'finance'],
   },
 
   cost: {
@@ -545,7 +545,7 @@ export const solutions: Record<SolutionKey, SolutionContent> = {
 
   finance: {
     key: 'finance', product: 'ConBase Finance', name: 'Tài chính',
-    short: 'Thu chi, công nợ phải thu – phải trả, kế hoạch chi tuần, lệnh chi có xác nhận, dòng tiền dự báo và sổ sách kế toán.',
+    short: 'Thu chi, công nợ phải thu – phải trả, kế hoạch chi tuần, lệnh chi có xác nhận, dòng tiền dự báo, liên thông sổ cái kế toán.',
     metaTitle: 'Quản lý tài chính, dòng tiền dự án xây dựng | ConBase Finance',
     metaDescription: 'ConBase Finance: hồ sơ thanh toán, công nợ phải thu – phải trả, kế hoạch chi tuần theo số dư, lệnh chi xác nhận bởi người thứ hai, đối chiếu sao kê, dự báo dòng tiền và funding gap cho doanh nghiệp xây dựng.',
     eyebrow: 'ConBase Finance',
@@ -572,12 +572,9 @@ export const solutions: Record<SolutionKey, SolutionContent> = {
         'Mức tối thiểu, funding gap và ngày bắt đầu thiếu tiền; 5 loại kịch bản',
         'Vốn lưu động: tuổi nợ, giữ lại, tạm ứng; DSO / DPO khi đủ dữ liệu',
       ] },
-      { title: 'Sổ sách kế toán', items: [
-        'Sổ nhật ký chung, sổ cái, bảng cân đối phát sinh từ chứng từ nghiệp vụ',
-        'Kết chuyển cuối kỳ, kỳ kế toán và khóa sổ',
-        'Báo cáo tài chính và số liệu tờ khai thuế (chuẩn bị dữ liệu)',
+      { title: 'Liên thông kế toán', items: [
+        'Hồ sơ thanh toán, phiếu thu chi, giao dịch ngân hàng được định khoản tự động vào sổ cái (xem phân hệ Kế toán)',
         'Ngoại tệ và đánh giá lại tỷ giá',
-        { text: 'Phát hành hóa đơn điện tử qua nhà cung cấp HĐĐT', status: 'roadmap' },
         { text: 'Kết nối ngân hàng: SePay (VND) và chuẩn kết nối JSON; chưa kết nối trực tiếp ngân hàng', status: 'partial' },
       ] },
     ],
@@ -594,7 +591,252 @@ export const solutions: Record<SolutionKey, SolutionContent> = {
       'ConBase không tự nhận là phần mềm kế toán đã được chứng nhận. Hệ thống tài khoản và mẫu báo cáo cần kế toán trưởng rà soát; tờ khai thuế là số liệu chuẩn bị, chưa có nộp điện tử hay chữ ký số.',
       'Hệ thống không bao giờ tự chuyển tiền, vay hay cam kết tín dụng.',
     ],
-    related: ['contracts', 'cost', 'reporting'],
+    related: ['accounting', 'contracts', 'cost'],
+  },
+
+  quality: {
+    key: 'quality', product: 'ConBase Quality & Safety', name: 'Chất lượng & An toàn',
+    short: 'Kiểm tra chất lượng theo hạng mục, điểm dừng, phiếu NCR; sự cố, hồ sơ an toàn, nhật ký công trường và vấn đề hiện trường có ảnh – tất cả gắn với dự án và WBS.',
+    metaTitle: 'Phần mềm quản lý chất lượng, an toàn công trường – NCR, sự cố, HSE | ConBase',
+    metaDescription: 'ConBase Quality & Safety ghi nhận kiểm tra chất lượng, điểm dừng nghiệm thu, phiếu không phù hợp (NCR), sự cố và cận sự cố, hồ sơ an toàn, giấy phép làm việc, nhật ký công trường có xác nhận và vấn đề hiện trường có ảnh, GPS.',
+    eyebrow: 'Chất lượng & An toàn',
+    heroTitle: 'Mỗi lần kiểm tra, mỗi lỗi không phù hợp, mỗi sự cố – có người chịu trách nhiệm và có hạn xử lý.',
+    heroLead: 'Chất lượng và an toàn không còn nằm rải rác trong sổ tay, nhóm chat và file Excel. ConBase ghi nhận ngay trên hiện trường, gắn với hạng mục WBS của dự án, theo dõi đến khi đóng và để lại lịch sử cho lần nghiệm thu, kiểm tra sau.',
+    highlights: ['Kiểm tra theo hạng mục, điểm dừng, vật liệu đầu vào', 'NCR có mức độ, đơn vị chịu trách nhiệm, hạn khắc phục', 'Sự cố bắt buộc nguyên nhân gốc trước khi đóng'],
+    groups: [
+      { title: 'Kiểm tra chất lượng', items: [
+        'Phiếu kiểm tra theo loại: công việc, điểm dừng (hold point), nghiệm thu cuối, vật liệu đầu vào',
+        'Kết quả Đạt / Đạt có điều kiện / Không đạt, gắn hạng mục WBS và ngày kiểm tra',
+        'Danh sách kiểm tra theo dự án để chuẩn bị hồ sơ nghiệm thu',
+        { text: 'Mẫu kế hoạch kiểm tra – thử nghiệm (ITP) dựng sẵn theo loại công tác', status: 'roadmap' },
+        { text: 'Đính kèm ảnh trực tiếp trên phiếu kiểm tra và NCR (hiện ảnh đính kèm ở vấn đề hiện trường)', status: 'roadmap' },
+      ] },
+      { title: 'Phiếu không phù hợp (NCR)', items: [
+        'Mức độ nghiêm trọng, đơn vị chịu trách nhiệm (thầu phụ, nhà cung cấp), hạn khắc phục',
+        'Trạng thái Mở → Đang xử lý → Đã đóng, có người và thời điểm từng bước',
+        'Theo dõi NCR quá hạn theo dự án',
+        { text: 'Tính chi phí khắc phục NCR vào chi phí dự án', status: 'roadmap' },
+      ] },
+      { title: 'An toàn lao động', items: [
+        'Sự cố: tai nạn, cận sự cố, hư hỏng tài sản, môi trường; số người bị thương, mức độ',
+        'Quy trình Đã báo cáo → Đang điều tra → Đã xử lý → Đã đóng; bắt buộc ghi nguyên nhân gốc và biện pháp; quản lý dự án được thông báo',
+        'Hồ sơ an toàn: kiểm tra an toàn, họp đầu ca (toolbox talk), vi phạm, huấn luyện, giấy phép làm việc',
+        { text: 'Thống kê tần suất tai nạn (LTI, LTIFR) và quy trình duyệt giấy phép làm việc', status: 'roadmap' },
+      ] },
+      { title: 'Nhật ký & hiện trường', items: [
+        'Nhật ký công trường theo ngày: thời tiết, nhân lực, công việc – người thứ hai xác nhận',
+        'Vấn đề hiện trường có ảnh trước / trong / sau, vị trí GPS; ghi được khi mất mạng và đồng bộ lại',
+        'Khối lượng, tiến độ báo từ hiện trường chỉ được dùng cho báo cáo khi đã xác nhận',
+      ] },
+    ],
+    benefits: [
+      { title: 'Lỗi không bị bỏ quên', text: 'Mỗi NCR có người chịu trách nhiệm và hạn khắc phục, quá hạn là thấy ngay.' },
+      { title: 'Nghiệm thu có hồ sơ', text: 'Kết quả kiểm tra theo hạng mục sẵn sàng khi chủ đầu tư, tư vấn giám sát yêu cầu.' },
+      { title: 'Học từ sự cố', text: 'Sự cố không được đóng khi chưa có nguyên nhân gốc và biện pháp phòng ngừa.' },
+      { title: 'Dữ liệu từ hiện trường', text: 'Ảnh, vị trí, nhật ký có xác nhận – không phải chép lại từ nhóm chat.' },
+    ],
+    flowTitle: 'Từ phát hiện đến đóng hồ sơ',
+    flow: ['Kiểm tra theo hạng mục / phát hiện tại hiện trường', 'Lập NCR hoặc báo cáo sự cố', 'Giao đơn vị chịu trách nhiệm, đặt hạn', 'Khắc phục, điều tra nguyên nhân gốc', 'Kiểm tra lại và đóng hồ sơ'],
+    shots: ['safety', 'quality', 'siteDiary', 'field', 'mobileField'],
+    notes: ['ConBase là công cụ ghi nhận và theo dõi; không thay thế trách nhiệm pháp lý của người làm công tác an toàn, giám sát.', 'Ảnh chụp từ hệ thống ConBase thực tế, dữ liệu mẫu demo.'],
+    related: ['construction', 'project', 'portals'],
+  },
+
+  bim: {
+    key: 'bim', product: 'ConBase BIM', name: 'Mô hình BIM & Digital Twin',
+    short: 'Xem mô hình IFC ngay trên trình duyệt, liên kết cấu kiện với WBS, hợp đồng, BOQ; tô màu tiến độ 4D từ khối lượng đã xác nhận, phân bổ chi phí 5D, so sánh phiên bản mô hình.',
+    metaTitle: 'Phần mềm BIM cho nhà thầu – xem IFC, tiến độ 4D, chi phí 5D | ConBase',
+    metaDescription: 'ConBase BIM mở mô hình IFC2x3 / IFC4 trên trình duyệt, liên kết cấu kiện với WBS, hợp đồng, BOQ, tô màu tiến độ 4D từ tiến độ hiện trường đã xác nhận, phân bổ chi phí 5D và so sánh các phiên bản mô hình.',
+    eyebrow: 'ConBase BIM',
+    heroTitle: 'Mô hình BIM không chỉ để xem – mỗi cấu kiện nối với tiến độ, khối lượng và chi phí thật của dự án.',
+    heroLead: 'Tải file IFC xuất từ Revit, Archicad, Tekla…, ConBase đọc cấu kiện theo tầng và loại, rồi cho phép liên kết với hạng mục WBS, hợp đồng, dòng BOQ. Từ đó mô hình được tô màu theo tiến độ đã xác nhận tại hiện trường – không đoán tiến độ từ hình dạng mô hình.',
+    highlights: ['IFC2x3 / IFC4 đến 2 GB, xử lý nền', 'Tô màu 4D theo tiến độ hiện trường đã xác nhận', 'Liên kết cấu kiện với 11 loại đối tượng ERP'],
+    groups: [
+      { title: 'Mô hình & phiên bản', items: [
+        'Tải file .ifc (IFC2x3, IFC4) đến 2 GB; hệ thống xử lý nền và báo số cấu kiện, tầng, thuộc tính',
+        'Nhiều mô hình theo bộ môn trong một dự án; mỗi lần tải là một phiên bản mới',
+        'So sánh hai phiên bản: cấu kiện thêm, bớt, thay đổi thuộc tính',
+        'Liên kết bị mất khi cấu kiện không còn trong phiên bản mới được giữ lại để người phụ trách xử lý, có gợi ý cấu kiện thay thế',
+        { text: 'Định dạng .ifczip, file gốc Revit (.rvt) – cần xuất IFC trước', status: 'roadmap' },
+      ] },
+      { title: 'Trình xem 3D trên trình duyệt', items: [
+        'Cây cấu kiện theo tầng và loại, tìm theo tên, mã, vật liệu, GlobalId',
+        'Mặt cắt, đo khoảng cách, ẩn / cô lập, xuyên thấu, góc nhìn đã lưu',
+        'Xem thuộc tính, khối lượng IFC và các liên kết ERP của từng cấu kiện',
+        'Không cần cài phần mềm BIM; chủ đầu tư xem được qua cổng chủ đầu tư (chỉ xem)',
+      ] },
+      { title: 'Liên kết với ERP: 4D – 5D', items: [
+        'Gắn cấu kiện với hạng mục WBS, hợp đồng, dòng BOQ, gói thầu phụ và các đối tượng khác (11 loại)',
+        'Tiến độ 4D: tô màu hoàn thành / đang thi công / chậm / chưa đến kỳ theo ngày xem, chỉ dùng tiến độ hiện trường đã xác nhận; có đường găng theo kế hoạch',
+        'Chi phí 5D: phân bổ chi phí theo cấu kiện đã liên kết (để xem, không ghi sổ)',
+        'Đối chiếu khối lượng mô hình với BOQ, ngưỡng cảnh báo chênh lệch – chỉ để tham khảo, không phải khối lượng nghiệm thu',
+        'Agent mô hình BIM tổng hợp cấu kiện chưa liên kết, liên kết bị mất để người phụ trách xử lý',
+      ] },
+      { title: 'Chưa có trong phiên bản hiện tại', items: [
+        { text: 'Kiểm tra xung đột (clash detection) giữa các bộ môn', status: 'roadmap' },
+        { text: 'Trao đổi BCF, ghi chú đánh dấu trên mô hình', status: 'roadmap' },
+        { text: 'AI tự động gợi ý liên kết cấu kiện – WBS', status: 'roadmap' },
+      ] },
+    ],
+    benefits: [
+      { title: 'Ai cũng xem được mô hình', text: 'Ban giám đốc, chỉ huy trưởng, chủ đầu tư mở mô hình trên trình duyệt, không cần phần mềm BIM.' },
+      { title: 'Tiến độ trực quan', text: 'Nhìn mô hình là biết phần nào xong, phần nào chậm – theo số liệu hiện trường đã xác nhận.' },
+      { title: 'Khối lượng có đối chứng', text: 'Chênh lệch giữa mô hình và BOQ được nêu ra để QS kiểm tra.' },
+      { title: 'Theo kịp thay đổi thiết kế', text: 'So sánh phiên bản cho biết cấu kiện nào thay đổi và liên kết nào cần xử lý.' },
+    ],
+    flowTitle: 'Từ file IFC đến mô hình 4D',
+    flow: ['Xuất IFC từ phần mềm thiết kế, tải lên dự án', 'Hệ thống đọc cấu kiện theo tầng, loại', 'Liên kết cấu kiện với WBS, hợp đồng, BOQ', 'Hiện trường báo tiến độ, người thứ hai xác nhận', 'Mô hình tô màu 4D, phân bổ chi phí 5D'],
+    shots: ['bim4d', 'bimSchedule', 'bimModel', 'bimLinks'],
+    notes: [
+      'Mô hình trong ảnh là bộ IFC công khai BIM4LCA (tòa văn phòng mẫu, © 2024 Nordic Innovation, giấy phép CC BY-SA 4.0), được tải vào ConBase demo; tiến độ, WBS là dữ liệu mẫu. Đây không phải công trình ConBase đã triển khai.',
+      'Tiến độ 4D chỉ suy ra từ báo cáo hiện trường đã xác nhận, không suy luận từ hình dạng mô hình; chi phí 5D chỉ để xem.',
+    ],
+    related: ['project', 'construction', 'cost'],
+  },
+
+  approvals: {
+    key: 'approvals', product: 'ConBase Approvals', name: 'Quy trình phê duyệt',
+    short: 'Một bộ máy phê duyệt cho 22 loại chứng từ: cấu hình bước duyệt theo phạm vi, giá trị, vai trò; hộp duyệt tập trung, ủy quyền, nhắc hạn SLA, người trình không tự duyệt.',
+    metaTitle: 'Phần mềm quy trình phê duyệt cho doanh nghiệp xây dựng – duyệt nhiều cấp | ConBase',
+    metaDescription: 'ConBase Approvals cấu hình quy trình duyệt nhiều bước theo công ty, chi nhánh, dự án và ngưỡng giá trị cho 22 loại chứng từ xây dựng; hộp duyệt tập trung, ủy quyền khi vắng mặt, nhắc hạn SLA, lịch sử duyệt đầy đủ.',
+    eyebrow: 'ConBase Approvals',
+    heroTitle: 'Đúng người duyệt, đúng hạn mức, đúng thứ tự – không cần sửa phần mềm mỗi lần đổi quy định.',
+    heroLead: 'Đề nghị mua hàng, đơn hàng, hợp đồng, phát sinh, nghiệm thu, đề nghị thanh toán, dự toán… đều đi qua cùng một bộ máy phê duyệt. Quản trị viên tự cấu hình các bước theo phạm vi và giá trị; mỗi quyết định được ghi lại cùng người duyệt, thời điểm và lý do.',
+    highlights: ['22 loại chứng từ dùng chung một bộ máy duyệt', 'Bước duyệt theo vai trò, người, quản lý dự án, trưởng phòng', 'Người trình không tự duyệt; mọi quyết định có lịch sử'],
+    groups: [
+      { title: 'Cấu hình quy trình', items: [
+        'Phạm vi áp dụng: toàn công ty, chi nhánh, dự án; khoảng giá trị và mức ưu tiên khi nhiều quy trình cùng khớp',
+        'Các bước theo thứ tự; mỗi bước một người hoặc tất cả cùng duyệt',
+        'Người duyệt theo vai trò, người cụ thể, quản lý dự án, trưởng phòng, quản lý trực tiếp của người trình, trưởng đơn vị cấp trên',
+        'Ngưỡng giá trị cho từng bước, thời hạn SLA (giờ), cho phép ủy quyền, vai trò leo thang, bỏ qua nếu người đó đã duyệt ở bước trước',
+        'Quy trình có phiên bản: chứng từ đang duyệt tiếp tục theo phiên bản cũ',
+        { text: 'Trình thiết kế quy trình dạng sơ đồ kéo – thả và điều kiện tùy biến bất kỳ', status: 'roadmap' },
+      ] },
+      { title: 'Chứng từ được phê duyệt', items: [
+        'Kích hoạt dự án, dự toán, phiên bản dự toán, ngân sách, giá sàn dự thầu, Bid / No-Bid, giá dự thầu',
+        'Đề nghị mua hàng, chọn nhà cung cấp, đơn đặt hàng, thanh toán nhà cung cấp, kế hoạch thanh toán',
+        'Hợp đồng, phụ lục giá, phát sinh, khiếu nại hợp đồng, nghiệm thu, đề nghị thanh toán, quyết toán',
+        'Đề nghị chi, quyết toán chi phí, ánh xạ BOQ',
+      ] },
+      { title: 'Duyệt hằng ngày', items: [
+        'Hộp duyệt tập trung: chờ tôi duyệt, đã xử lý; duyệt / trả lại / từ chối kèm lý do',
+        'Dòng thời gian từng bước, quá hạn được đánh dấu; người trình rút lại được khi chưa có quyết định',
+        'Số việc chờ duyệt trên thanh điều hướng di động; thông báo trong ứng dụng',
+        'Ủy quyền khi vắng mặt theo khoảng thời gian và loại chứng từ, có ghi nhật ký',
+        'Nhắc hạn SLA (3 lần, cách 4 giờ) và báo vai trò leo thang khi quá 2 lần SLA – chỉ thông báo, không tự duyệt',
+        'Chủ đầu tư duyệt qua cổng chủ đầu tư, nhập lại mật khẩu khi duyệt',
+      ] },
+      { title: 'Kiểm soát', items: [
+        'Người trình không tự duyệt chứng từ của mình; một chứng từ không thể trình hai lần song song',
+        'Chứng từ bị khóa sửa khi đang duyệt; nhật ký kiểm toán cho mọi quyết định',
+        { text: 'Thông báo và duyệt qua email', status: 'roadmap' },
+        { text: 'Duyệt hàng loạt, ký số / OTP khi duyệt', status: 'roadmap' },
+      ] },
+    ],
+    benefits: [
+      { title: 'Đúng thẩm quyền', text: 'Hạn mức và người duyệt được cấu hình một lần, áp dụng nhất quán cho mọi chứng từ.' },
+      { title: 'Không tắc vì vắng mặt', text: 'Ủy quyền theo thời gian và nhắc hạn SLA giữ cho chứng từ luôn chạy.' },
+      { title: 'Minh bạch', text: 'Ai duyệt, lúc nào, lý do gì – xem lại được bất cứ lúc nào.' },
+      { title: 'Tự điều chỉnh', text: 'Đổi quy định nội bộ chỉ cần sửa quy trình, không cần sửa phần mềm.' },
+    ],
+    flowTitle: 'Một chứng từ đi qua quy trình duyệt',
+    flow: ['Người lập trình duyệt', 'Hệ thống chọn quy trình theo phạm vi, giá trị', 'Từng bước duyệt / trả lại / từ chối', 'Nhắc hạn, ủy quyền, leo thang khi cần', 'Chứng từ có hiệu lực, lưu lịch sử'],
+    shots: ['approvalSteps', 'approvalWorkflows', 'approvalInbox', 'mobileApprovals'],
+    notes: ['Ảnh chụp từ hệ thống ConBase thực tế, dữ liệu mẫu demo.'],
+    related: ['procurement', 'contracts', 'finance'],
+  },
+
+  accounting: {
+    key: 'accounting', product: 'ConBase Accounting', name: 'Kế toán',
+    short: 'Sổ cái theo Thông tư 99/2025, định khoản tự động từ chứng từ nghiệp vụ, kết chuyển cuối kỳ, khóa sổ; lập báo cáo tài chính và số liệu tờ khai thuế để kế toán trưởng rà soát.',
+    metaTitle: 'Phần mềm kế toán cho doanh nghiệp xây dựng – sổ cái TT99, định khoản tự động | ConBase',
+    metaDescription: 'ConBase Accounting: hệ thống tài khoản theo Thông tư 99/2025, định khoản tự động từ hóa đơn, thanh toán, kho, khấu hao; sổ nhật ký chung, sổ cái, cân đối phát sinh, kết chuyển cuối kỳ, báo cáo tài chính và tờ khai 01/GTGT, TNDN để kế toán trưởng rà soát.',
+    eyebrow: 'ConBase Accounting',
+    heroTitle: 'Chứng từ nghiệp vụ đi thẳng vào sổ cái – kế toán rà soát thay vì nhập lại.',
+    heroLead: 'Hóa đơn, đề nghị thanh toán, phiếu thu chi, giao dịch ngân hàng, phiếu kho, khấu hao… được định khoản tự động theo tài khoản đã gán. Kế toán xem trước, xử lý chứng từ lỗi, kết chuyển cuối kỳ và khóa sổ; báo cáo tài chính và tờ khai thuế được lập thành bản nháp để kế toán trưởng rà soát.',
+    highlights: ['Hệ thống tài khoản theo Thông tư 99/2025', 'Định khoản tự động, sai thì bút toán đảo – không sửa đè', 'Bản nháp B01, B02, B03 và tờ khai 01/GTGT, TNDN'],
+    groups: [
+      { title: 'Thiết lập & định khoản tự động', items: [
+        'Hệ thống tài khoản theo Thông tư 99/2025/TT-BTC, tài khoản định khoản theo vai trò nghiệp vụ',
+        'Xem trước kết quả định khoản trước khi bật; chọn ngày bắt đầu ghi sổ',
+        'Tự động ghi sổ từ hóa đơn bán ra / mua vào, đề nghị thanh toán, phiếu thu chi, giao dịch ngân hàng, phiếu kho, khấu hao, chi phí dự án',
+        'Danh sách chứng từ chưa định khoản được kèm lý do để xử lý; đối chiếu sổ cái với sổ chi tiết',
+        'Hủy chứng từ sinh bút toán đảo; kỳ đã khóa không ghi thêm được',
+      ] },
+      { title: 'Sổ sách & cuối kỳ', items: [
+        'Sổ nhật ký chung, sổ cái, bảng cân đối số phát sinh; bút toán thủ công và số dư đầu kỳ',
+        'Sổ quỹ tiền mặt, sổ tiền gửi ngân hàng; in phiếu thu, phiếu chi',
+        'Kết chuyển cuối kỳ: đánh giá lại ngoại tệ, chi phí sản xuất dở dang (154), giá vốn (632), khấu trừ thuế GTGT, thuế TNDN, xác định kết quả (911)',
+        'Nhập sao kê ngân hàng (Excel / CSV / MT940) và tự đối chiếu; nhận giao dịch qua SePay',
+        'Hóa đơn mua vào đối chiếu 3 bên với đơn hàng và phiếu nhập',
+      ] },
+      { title: 'Báo cáo & thuế', items: [
+        'Bản nháp báo cáo tài chính B01 (tình hình tài chính), B02 (kết quả kinh doanh), B03 (lưu chuyển tiền tệ – phương pháp trực tiếp)',
+        'Tờ khai 01/GTGT theo tháng / quý, tờ khai thuế TNDN tạm tính quý và bảng tính quyết toán; khai bổ sung',
+        'Bảng kê hóa đơn bán ra theo thuế suất',
+        'Số liệu tờ khai để kế toán nhập vào HTKK / nộp qua cổng thuế điện tử – hệ thống không tự nộp',
+      ] },
+      { title: 'Chưa có trong phiên bản hiện tại', items: [
+        { text: 'Phát hành hóa đơn điện tử (hiện chỉ ghi nhận hóa đơn)', status: 'roadmap' },
+        { text: 'Xuất XML tờ khai, nộp thuế điện tử, chữ ký số', status: 'roadmap' },
+        { text: 'Tính lương, thuế TNCN; thuyết minh B09; B03 gián tiếp; hợp nhất báo cáo', status: 'roadmap' },
+        { text: 'Chế độ kế toán khác ngoài Thông tư 99/2025', status: 'roadmap' },
+      ] },
+    ],
+    benefits: [
+      { title: 'Không nhập hai lần', text: 'Nghiệp vụ ghi ở dự án, mua hàng, kho được định khoản tự động vào sổ cái.' },
+      { title: 'Chi phí dự án khớp sổ sách', text: 'Chi phí, doanh thu theo dự án và sổ cái dùng chung một nguồn chứng từ.' },
+      { title: 'Đóng sổ nhanh hơn', text: 'Kết chuyển cuối kỳ theo các bước chuẩn, chứng từ lỗi được liệt kê để xử lý.' },
+      { title: 'Kế toán trưởng kiểm soát', text: 'Báo cáo và tờ khai là bản nháp có giải trình nguồn số liệu, chờ người có thẩm quyền rà soát.' },
+    ],
+    flowTitle: 'Từ chứng từ đến báo cáo',
+    flow: ['Chứng từ nghiệp vụ được duyệt', 'Định khoản tự động vào sổ nhật ký chung', 'Đối chiếu, xử lý chứng từ lỗi', 'Kết chuyển cuối kỳ, khóa sổ', 'Bản nháp báo cáo tài chính, tờ khai thuế'],
+    shots: ['generalJournal', 'trialBalance', 'vatReturn', 'accountingSetup', 'statements'],
+    notes: [
+      'ConBase không tự nhận là phần mềm kế toán đã được chứng nhận hay đáp ứng đầy đủ mọi quy định. Hệ thống tài khoản, định khoản và mẫu báo cáo cần kế toán trưởng rà soát trước khi sử dụng chính thức; báo cáo tài chính và tờ khai thuế là bản nháp.',
+      'Doanh nghiệp đang dùng phần mềm kế toán khác có thể tiếp tục dùng song song; phạm vi kết nối được xác định khi khảo sát.',
+      'Ảnh chụp từ hệ thống ConBase thực tế, dữ liệu mẫu demo.',
+    ],
+    related: ['finance', 'cost', 'reporting'],
+  },
+
+  portals: {
+    key: 'portals', product: 'ConBase Portals', name: 'Cổng chủ đầu tư & nhà cung cấp',
+    short: 'Cổng chủ đầu tư xem tiến độ đã xác nhận, nghiệm thu, tài liệu, mô hình BIM và duyệt chứng từ; cổng nhà cung cấp tự đăng ký hồ sơ, nhận yêu cầu báo giá, gửi báo giá niêm phong, nhận đơn hàng.',
+    metaTitle: 'Cổng thông tin chủ đầu tư và nhà cung cấp cho nhà thầu xây dựng | ConBase',
+    metaDescription: 'ConBase Portals: chủ đầu tư xem tiến độ, mốc, nghiệm thu, hình ảnh, tài liệu, mô hình BIM được nhà thầu chọn công bố và duyệt chứng từ trực tuyến; nhà cung cấp tự đăng ký, cập nhật hồ sơ pháp lý, gửi báo giá niêm phong, xác nhận đơn hàng.',
+    eyebrow: 'ConBase Portals',
+    heroTitle: 'Chủ đầu tư và nhà cung cấp làm việc trực tiếp trên ConBase – chỉ thấy đúng phần được chia sẻ.',
+    heroLead: 'Thay cho email, file và cuộc gọi qua lại: nhà thầu chọn nội dung công bố cho chủ đầu tư, chủ đầu tư xem và duyệt ngay trên cổng; nhà cung cấp tự đăng ký, cập nhật hồ sơ và gửi báo giá. Dữ liệu nội bộ như giá vốn, lợi nhuận không bao giờ hiện trên cổng.',
+    highlights: ['Nhà thầu chọn từng mục công bố cho chủ đầu tư', 'Báo giá niêm phong đến hạn mới mở', 'Tài khoản cổng tách biệt, phân quyền xem / góp ý / duyệt'],
+    groups: [
+      { title: 'Cổng chủ đầu tư', items: [
+        'Tài khoản chủ đầu tư với quyền xem, góp ý hoặc duyệt; thời hạn truy cập theo dự án',
+        'Nhà thầu chọn mục hiển thị: tiến độ đã xác nhận, mốc tiến độ, nghiệm thu, hợp đồng và thanh toán phía chủ đầu tư, hình ảnh, tài liệu, báo cáo',
+        'Xem mô hình BIM trên trình duyệt (chỉ xem)',
+        'Trao đổi theo dự án; duyệt chứng từ trực tuyến, nhập lại mật khẩu khi duyệt',
+        'Không bao giờ hiển thị giá vốn, ngân sách, lợi nhuận, nhà cung cấp của nhà thầu',
+      ] },
+      { title: 'Cổng nhà cung cấp', items: [
+        'Nhà cung cấp, thầu phụ tự đăng ký; doanh nghiệp duyệt hoặc từ chối hồ sơ',
+        'Hồ sơ pháp lý có ngày hết hạn, nhắc giấy tờ sắp hết hạn',
+        'Nhận yêu cầu báo giá được mời, gửi báo giá niêm phong – chỉ mở khi hết hạn nhận',
+        'Xem kết quả chọn thầu của chính mình, đơn hàng đã gửi, xác nhận giao hàng, tải tài liệu',
+        { text: 'Nhà cung cấp gửi đề nghị thanh toán, hóa đơn qua cổng', status: 'roadmap' },
+        { text: 'Ký số / OTP trên cổng', status: 'roadmap' },
+      ] },
+    ],
+    benefits: [
+      { title: 'Chủ đầu tư yên tâm', text: 'Tiến độ, nghiệm thu, hình ảnh cập nhật trên cổng thay vì chờ báo cáo tháng.' },
+      { title: 'Duyệt nhanh hơn', text: 'Chủ đầu tư duyệt trực tuyến, lịch sử lưu lại trên chứng từ.' },
+      { title: 'Báo giá minh bạch', text: 'Báo giá niêm phong và hồ sơ nhà cung cấp có hạn giúp chọn thầu công bằng.' },
+      { title: 'Bảo mật dữ liệu nội bộ', text: 'Chỉ nội dung được chọn công bố mới xuất hiện trên cổng.' },
+    ],
+    flowTitle: 'Chia sẻ đúng phần, làm việc trên cùng dữ liệu',
+    flow: ['Nhà thầu bật cổng, chọn nội dung công bố', 'Tạo tài khoản chủ đầu tư / duyệt hồ sơ nhà cung cấp', 'Chủ đầu tư xem, góp ý, duyệt', 'Nhà cung cấp báo giá, nhận đơn hàng', 'Mọi thao tác lưu lịch sử'],
+    shots: ['clientPortal', 'supplierRegistry'],
+    notes: ['Ảnh chụp từ hệ thống ConBase thực tế, dữ liệu mẫu demo.', 'Cổng hiện có giao diện tiếng Việt.'],
+    related: ['quality', 'procurement', 'approvals'],
   },
 
   reporting: {

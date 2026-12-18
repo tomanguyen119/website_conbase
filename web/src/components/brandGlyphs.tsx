@@ -3,12 +3,12 @@ import type { ReactNode } from 'react';
 /**
  * Two-tone outline icons drawn for the website in the same style as the ConBase brand-board module icons
  * (navy outline + orange accent, round caps, 48×48 grid). Used where the brand board has no icon:
- * the Work, Assets and AI modules and the 13 AI agents. The ConBase logo itself is never redrawn.
+ * the Work, Assets, AI, Accounting, Approvals, Quality & Safety and Portals modules (BIM reuses the BIM agent glyph) and the 13 AI agents. The ConBase logo itself is never redrawn.
  */
 const N = '#0A1F5C';
 const O = '#F77A00';
 
-export type GlyphName = 'work' | 'assets' | 'ai'
+export type GlyphName = 'work' | 'assets' | 'ai' | 'accounting' | 'approvals' | 'quality' | 'portals'
   | 'intel' | 'profit' | 'field' | 'bim' | 'benchmark' | 'carbon' | 'tender' | 'contract' | 'material' | 'budget' | 'purchase' | 'supplier' | 'cash';
 
 const glyphs: Record<GlyphName, [navy: ReactNode, orange: ReactNode]> = {
@@ -23,6 +23,22 @@ const glyphs: Record<GlyphName, [navy: ReactNode, orange: ReactNode]> = {
   ai: [
     <><rect x="9" y="14" width="30" height="24" rx="6" /><path d="M5 23v6M43 23v6M24 14V9" /></>,
     <><circle cx="24" cy="6.5" r="2.5" /><circle cx="18" cy="25" r="2.5" /><circle cx="30" cy="25" r="2.5" /><path d="M19 32h10" /></>,
+  ],
+  accounting: [
+    <><rect x="7" y="5" width="28" height="38" rx="3" /><path d="M14 5v38" /></>,
+    <><path d="M20 14h9M20 21h9M20 28h5" /><circle cx="37" cy="35" r="7" /><path d="M37 32v6" /></>,
+  ],
+  approvals: [
+    <><rect x="7" y="4" width="26" height="34" rx="3" /><path d="M13 13h14M13 20h9" /></>,
+    <><circle cx="34" cy="34" r="9" /><path d="M30 34l3 3 6-6" /></>,
+  ],
+  quality: [
+    <path d="M5 34h38M9 34c0-9 6.5-16 15-16s15 7 15 16M20 18v-6h8v6" />,
+    <path d="M17 41h14M18 27l4 4 8-8" />,
+  ],
+  portals: [
+    <><rect x="4" y="7" width="40" height="34" rx="4" /><path d="M4 15h40" /><circle cx="9.5" cy="11" r="0.6" /></>,
+    <path d="M13 24h18l-4-4M35 33H17l4 4" />,
   ],
   intel: [
     <><circle cx="24" cy="24" r="6" /><path d="M14 14l5.5 5.5M34 14l-5.5 5.5M14 34l5.5-5.5M34 34l-5.5-5.5" /></>,

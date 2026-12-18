@@ -75,7 +75,7 @@ component dùng chung là `web/src/components/Logo.tsx`.
 Biểu tượng các phân hệ cũng cắt từ mục "Biểu tượng phân hệ (Module)" của bộ nhận diện (nét xanh navy, điểm nhấn cam),
 tách nền, lưu tại `web/public/images/branding/modules/<key>.webp` (48×48, kèm bản `.png`). Component: `web/src/components/icons.tsx`.
 
-Phân hệ Quản lý công việc (`work`), Tài sản & thiết bị (`assets`), Trí tuệ nhân tạo (`ai`) và 13 AI Agent **không có trên bộ nhận diện**: website vẽ icon SVG riêng cùng phong cách (nét navy `#0A1F5C` + điểm nhấn cam `#F77A00`, nét 3/48, đầu bo tròn) trong `web/src/components/brandGlyphs.tsx`. Đây là icon minh họa của website, không phải icon chính thức trên bộ nhận diện; logo ConBase không bị vẽ lại. Khi bộ nhận diện bổ sung icon chính thức cho các mục này, thay bằng file cắt từ bộ nhận diện.
+Phân hệ Quản lý công việc (`work`), Tài sản & thiết bị (`assets`), Trí tuệ nhân tạo (`ai`), Chất lượng & An toàn (`quality`), Mô hình BIM (`bim`), Quy trình phê duyệt (`approvals`), Kế toán (`accounting`), Cổng chủ đầu tư & nhà cung cấp (`portals`) và 13 AI Agent **không có trên bộ nhận diện**: website vẽ icon SVG riêng cùng phong cách (nét navy `#0A1F5C` + điểm nhấn cam `#F77A00`, nét 3/48, đầu bo tròn) trong `web/src/components/brandGlyphs.tsx`. Đây là icon minh họa của website, không phải icon chính thức trên bộ nhận diện; logo ConBase không bị vẽ lại. Khi bộ nhận diện bổ sung icon chính thức cho các mục này, thay bằng file cắt từ bộ nhận diện.
 
 | Phân hệ website (`key`) | Biểu tượng trên bộ nhận diện |
 |---|---|
@@ -99,7 +99,7 @@ Khi có biểu tượng AI chính thức hoặc bản vector, đặt file vào t
 |---|---|
 | Nhãn giao diện, menu, nút | `web/src/content/{vi,en}/ui.ts` |
 | Trang chủ, giới thiệu, nền tảng, form, cảm ơn, kiến thức | `web/src/content/{vi,en}/pages.ts` |
-| 13 giải pháp (chức năng + trạng thái) | `web/src/content/{vi,en}/solutions.ts` – trạng thái phải khớp `CONBASE_FEATURE_INVENTORY.md` |
+| 18 giải pháp (chức năng + trạng thái) | `web/src/content/{vi,en}/solutions.ts` – trạng thái phải khớp `CONBASE_FEATURE_INVENTORY.md` |
 | 7 ngành | `web/src/content/{vi,en}/industries.ts` |
 | Bảo mật hệ thống, Kiến trúc công nghệ (sơ đồ 4 chặng) | `web/src/content/{vi,en}/tech.ts` – số liệu (migration, quyền, kiểm thử) đếm lại từ mã nguồn ERP khi cập nhật; không nêu chứng nhận chưa có |
 | AI Agent (13 agent, mức tự chủ, nhà cung cấp AI) | `web/src/content/{vi,en}/agents.ts` (thẻ agent) + `agentDetails.ts` (trang riêng từng agent: dữ liệu được đọc, kết quả, ví dụ, phân hệ liên quan); đường dẫn trong `i18n/routes.ts` (`agentSlugs`) – đối chiếu mẫu agent và `AiModels.cs` trong ERP; chỉ ghi nhà cung cấp mà AI Gateway hỗ trợ (Gemini qua API tương thích OpenAI, cần chạy thử) |
@@ -141,3 +141,7 @@ Cùng một nguồn này dùng cho website (prerender, sitemap, JSON-LD `Article
 - Quy trình khi sửa sơ đồ: sửa JSON → `npm run articles:figures` (báo lỗi nếu chữ tràn khung) → `npm run build` (build dừng nếu sơ đồ chưa có ảnh) → `npm run articles:sql`.
 - Trong SQL, khối `figure` trong `BodyJson` có thêm trường `image` (đường dẫn WebP).
 
+
+## Mô hình BIM dùng cho ảnh chụp
+
+Ảnh trang Mô hình BIM dùng bộ IFC công khai **BIM4LCA** (tòa văn phòng mẫu, kết cấu bê tông, file `ARK_NordicLCA_Office_Concrete_BuildingPermit_Archicad.ifc`), © 2024 Nordic Innovation, giấy phép **CC BY-SA 4.0** (nguồn: nordicsustainableconstruction.com – BIM4LCA Files). File được tải vào ERP demo (dự án 57, mô hình 10004) và liên kết WBS bằng dữ liệu mẫu. Giấy phép yêu cầu ghi nguồn: chú thích ảnh và mục "Phạm vi & lưu ý" của trang BIM đã ghi; giữ nguyên khi thay ảnh. Không dùng bản vẽ/mô hình công trình thật của bên khác khi chưa có quyền. Khi doanh nghiệp có mô hình IFC của dự án riêng (được chủ đầu tư cho phép), có thể thay bằng mô hình đó.
