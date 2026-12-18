@@ -18,7 +18,7 @@ export function Footer() {
       <Container>
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
-            <Logo inverted tagline="Construction ERP" />
+            <Logo inverted height={52} />
             <p className="mt-5 max-w-sm text-[15px] leading-relaxed text-white/75">{f.tagline}</p>
             <p className="mt-2 max-w-sm text-[15px] font-semibold text-accent">{f.slogan}</p>
             <p className="mt-6 text-sm text-white/60">{f.poweredBy} <span className="font-semibold text-white">xFlow AI</span></p>

@@ -53,7 +53,7 @@ export function Header() {
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-2 focus:z-[60] focus:rounded focus:bg-white focus:px-3 focus:py-2 focus:shadow">{c.ui.skip}</a>
       <div className="mx-auto flex h-[68px] max-w-site items-center justify-between gap-4 px-5 sm:px-8">
         <Link to={path('home')} className="shrink-0 rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
-          <Logo tagline="Construction ERP" />
+          <Logo height={42} />
         </Link>
 
         <nav ref={navRef} aria-label={c.ui.nav.main} className="relative hidden lg:block">

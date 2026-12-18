@@ -1,6 +1,6 @@
 {
   "base": "http://localhost:4173",
-  "at": "2026-12-18T08:13:52.653Z",
+  "at": "2026-12-18T08:33:32.935Z",
   "browser": "Chromium (Playwright)",
   "results": [
     {
@@ -451,7 +451,7 @@
       "suite": "form",
       "name": "consultation submitted → thank-you page with lead code",
       "ok": true,
-      "detail": "LD-2026-000008"
+      "detail": "LD-2026-000051"
     },
     {
       "suite": "form",
@@ -463,7 +463,7 @@
       "suite": "form",
       "name": "demo booking (EN) submitted",
       "ok": true,
-      "detail": "LD-2026-000009"
+      "detail": "LD-2026-000052"
     },
     {
       "suite": "security",
@@ -617,21 +617,21 @@
     },
     {
       "suite": "performance",
-      "name": "/vi (Slow 4G-ish, 4× CPU): LCP 404 ms, FCP 404 ms, CLS 0",
+      "name": "/vi (Slow 4G-ish, 4× CPU): LCP 372 ms, FCP 372 ms, CLS 0",
       "ok": true,
-      "detail": "~370 KB"
+      "detail": "~389 KB"
     },
     {
       "suite": "performance",
-      "name": "/en/solutions/cost-management (Slow 4G-ish, 4× CPU): LCP 360 ms, FCP 360 ms, CLS 0",
+      "name": "/en/solutions/cost-management (Slow 4G-ish, 4× CPU): LCP 308 ms, FCP 308 ms, CLS 0",
       "ok": true,
-      "detail": "~269 KB"
+      "detail": "~288 KB"
     },
     {
       "suite": "performance",
-      "name": "/vi/kien-thuc/erp-xay-dung-la-gi (Slow 4G-ish, 4× CPU): LCP 896 ms, FCP 336 ms, CLS 0",
+      "name": "/vi/kien-thuc/erp-xay-dung-la-gi (Slow 4G-ish, 4× CPU): LCP 1776 ms, FCP 276 ms, CLS 0",
       "ok": true,
-      "detail": "~366 KB"
+      "detail": "~385 KB"
     },
     {
       "suite": "security",

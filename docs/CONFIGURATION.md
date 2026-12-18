@@ -55,8 +55,19 @@ INSERT INTO web.AdminUser (Email, DisplayName, PasswordHash, Role) VALUES (N'sal
 
 ## 4. Logo
 
-Logo đang dùng đúng biểu tượng trong ứng dụng ConBase ERP (`web/public/favicon.svg` của ERP – hình, tỷ lệ, màu giữ nguyên) kèm chữ "CONBASE".
-Khi có bộ nhận diện chính thức, thay `web/src/components/Logo.tsx`, `web/public/favicon.svg`, `web/public/images/branding/*`.
+Logo chính thức lấy từ bộ nhận diện thương hiệu ConBase (12/2026), **cắt trực tiếp** từ file gốc, không vẽ lại; hình, tỷ lệ, màu giữ nguyên,
+chỉ tách nền trắng thành nền trong suốt.
+
+| File (`web/public/`) | Dùng cho |
+|---|---|
+| `images/branding/conbase-logo.png` (624×199, nền trong suốt) | logo gốc: JSON-LD Organization, tài liệu |
+| `images/branding/conbase-logo-96.webp` | header (nền sáng) |
+| `images/branding/conbase-logo-white.png`, `conbase-logo-white-96.webp` | phiên bản nền tối (biểu tượng + chữ trắng, khối cột cam) như "Phiên bản logo" trên bộ nhận diện – dùng ở footer |
+| `images/branding/conbase-mark.png`, `conbase-mark-96.webp` | biểu tượng riêng – trang quản trị |
+| `favicon.ico`, `favicon-32.png`, `images/branding/apple-touch-icon.png`, `images/branding/icon-192.png` | biểu tượng trình duyệt / điện thoại |
+
+Khi có file vector (SVG/AI) chính thức, nên thay các file trên bằng bản xuất từ file vector để sắc nét hơn ở kích thước lớn;
+component dùng chung là `web/src/components/Logo.tsx`.
 
 ## 5. Nội dung
 

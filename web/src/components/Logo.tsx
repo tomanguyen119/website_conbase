@@ -1,25 +1,22 @@
 /**
- * ConBase mark exactly as used in the ConBase ERP application (web/public/favicon.svg of the ERP) – shape, proportions
- * and colours unchanged – followed by the CONBASE wordmark. Replace with the official logo files when supplied
- * (see docs/CONFIGURATION.md).
+ * Official ConBase logo (brand board supplied by ConBase, 12/2026). The image files are cut directly from the
+ * brand board – shape, proportions and colours are not redrawn. Variants:
+ *  - conbase-logo*        primary (navy + orange) for light backgrounds
+ *  - conbase-logo-white*  reversed (white + orange) for navy backgrounds, as on the brand board
+ *  - conbase-mark*        symbol only (favicon, admin)
  */
+const RATIO = 301 / 96;
+
 export function LogoMark({ className = 'h-8 w-8' }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 32 32" className={className} aria-hidden="true" focusable="false">
-      <rect width="32" height="32" rx="8" fill="#2563EB" />
-      <path d="M9 22V12l7-4 7 4v10h-4v-6h-6v6z" fill="#fff" />
-    </svg>
-  );
+  return <img src="/images/branding/conbase-mark-96.webp" width={96} height={96} alt="" aria-hidden="true" className={className} />;
 }
 
-export function Logo({ inverted = false, tagline }: { inverted?: boolean; tagline?: string }) {
+export function Logo({ inverted = false, height = 44, alt = 'ConBase Construction ERP' }: { inverted?: boolean; height?: number; alt?: string }) {
   return (
-    <span className="flex items-center gap-2.5">
-      <LogoMark />
-      <span className="flex flex-col leading-none">
-        <span className={`font-display text-[19px] font-extrabold tracking-[0.06em] ${inverted ? 'text-white' : 'text-brand-800'}`}>CONBASE</span>
-        {tagline && <span className={`mt-1 text-[10.5px] font-medium tracking-wide ${inverted ? 'text-white/60' : 'text-ink-soft'}`}>{tagline}</span>}
-      </span>
-    </span>
+    <img
+      src={inverted ? '/images/branding/conbase-logo-white-96.webp' : '/images/branding/conbase-logo-96.webp'}
+      width={Math.round(height * RATIO)} height={height} alt={alt} decoding="async" className="block h-auto max-w-none"
+      style={{ height, width: Math.round(height * RATIO) }}
+    />
   );
 }

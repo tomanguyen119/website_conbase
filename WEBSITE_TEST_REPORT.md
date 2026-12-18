@@ -1,6 +1,6 @@
 # ConBase website – Báo cáo kiểm thử
 
-Ngày chạy: 18/12/2026 · Môi trường: container Linux, Node 22, .NET 8.0.428, SQL Server 2022 (Docker), Chromium (Playwright 1.63).
+Ngày chạy: 18/12/2026 (chạy lại toàn bộ E2E sau khi thay logo chính thức) · Môi trường: container Linux, Node 22, .NET 8.0.428, SQL Server 2022 (Docker), Chromium (Playwright 1.63).
 Mọi kết quả dưới đây là kết quả **đã chạy thật**; mục không chạy được ghi rõ **NOT TESTED** kèm lý do.
 Bằng chứng: `docs/test-evidence/e2e-results.json`, `docs/test-evidence/lighthouse-summary.json`, `docs/test-evidence/screens/`.
 
