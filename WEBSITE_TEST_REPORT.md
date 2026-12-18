@@ -11,13 +11,13 @@ Bằng chứng: `docs/test-evidence/e2e-results.json`, `docs/test-evidence/light
 | Kiểm tra kiểu TypeScript (strict) | `tsc -b` | PASS – 0 lỗi |
 | Build + prerender | `npm run build` | PASS – 279 trang HTML, sitemap 274 URL; kiểm tra 103 bài viết (kèm ảnh OG): 0 lỗi |
 | Lead API – tích hợp trên SQL Server thật | xUnit + WebApplicationFactory (`dotnet test`) | **PASS 47/47** |
-| End-to-end website + API + CSDL | `node e2e/run-all.mjs` (Playwright, Chromium) | **PASS 367/367** (tại máy; GitHub Actions: xem mục CI) |
+| End-to-end website + API + CSDL | `node e2e/run-all.mjs` (Playwright, Chromium) | **PASS 367/367** (tại máy và trên GitHub Actions run 50286058877) |
 | Trợ năng | axe-core 4.10 (WCAG 2.0/2.1 A + AA), 23 trang | PASS – 0 vi phạm serious/critical |
 | Hiệu năng / SEO / Best practices | Lighthouse 12, mobile, throttling mô phỏng | Performance 88–95, Accessibility 100, Best Practices 100, SEO 100 |
 | Trình duyệt Chrome | Chromium (Playwright) | PASS (toàn bộ bộ E2E) |
 | Trình duyệt Edge | — | **NOT TESTED** – Edge không có trong môi trường; Edge dùng cùng engine Chromium nhưng chưa chạy thật |
-| Trình duyệt Safari | `e2e/smoke-browsers.mjs` (WebKit) trong GitHub Actions | **PASS (WebKit, GitHub Actions run 50278911017)** – 12 trang × 2 khổ màn hình, menu di động, kiểm tra form, công cụ gợi ý gói, bảng so sánh. WebKit là engine của Safari, nhưng chưa chạy trên Safari thật/iPhone thật |
-| Firefox | `e2e/smoke-browsers.mjs` (Firefox) trong GitHub Actions | **PASS (GitHub Actions run 50278911017)** – cùng bộ smoke test như WebKit |
+| Trình duyệt Safari | `e2e/smoke-browsers.mjs` (WebKit) trong GitHub Actions | **PASS (WebKit, GitHub Actions run 50286058877)** – 15 trang × 2 khổ màn hình, menu di động, kiểm tra form, công cụ gợi ý gói, bảng so sánh. WebKit là engine của Safari, nhưng chưa chạy trên Safari thật/iPhone thật |
+| Firefox | `e2e/smoke-browsers.mjs` (Firefox) trong GitHub Actions | **PASS (GitHub Actions run 50286058877)** – cùng bộ smoke test như WebKit |
 | Gửi email qua SMTP thật | — | **NOT TESTED** – chưa có máy chủ SMTP; đã kiểm thử gửi qua thư mục pickup (.eml) |
 | HTTPS / hosting / DNS production | — | **NOT TESTED** – chưa được cấp quyền triển khai production |
 
