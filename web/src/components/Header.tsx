@@ -49,7 +49,7 @@ export function Header() {
   );
 
   return (
-    <header className={`sticky top-0 z-50 border-b bg-white/95 backdrop-blur transition-shadow ${scrolled ? 'border-slate-200 shadow-sm' : 'border-transparent'}`}>
+    <header className={`sticky top-0 z-50 border-b transition-shadow ${mobile ? 'bg-white' : 'bg-white/95 backdrop-blur'} ${scrolled ? 'border-slate-200 shadow-sm' : 'border-transparent'}`}>
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-2 focus:z-[60] focus:rounded focus:bg-white focus:px-3 focus:py-2 focus:shadow">{c.ui.skip}</a>
       <div className="mx-auto flex h-[68px] max-w-site items-center justify-between gap-4 px-5 sm:px-8">
         <Link to={path('home')} className="shrink-0 rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
@@ -71,7 +71,7 @@ export function Header() {
                 {solutionKeys.map(k => (
                   <li key={k}>
                     <Link to={path(`solution:${k}`)} className="flex gap-3 rounded-lg p-3 hover:bg-canvas">
-                      <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand"><SolutionIcon k={k} className="h-[18px] w-[18px]" /></span>
+                      <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-50"><SolutionIcon k={k} className="h-7 w-7" /></span>
                       <span><span className="block text-[14.5px] font-semibold text-ink">{c.solutions[k].name}</span>
                         <span className="mt-0.5 line-clamp-1 block text-[13px] text-ink-muted">{c.solutions[k].product}</span></span>
                     </Link>
@@ -116,7 +116,7 @@ export function Header() {
         <nav id="mobile-menu" aria-label={c.ui.nav.main} className="fixed inset-x-0 bottom-0 top-[68px] overflow-y-auto border-t border-slate-200 bg-white px-5 pb-28 pt-4 lg:hidden">
           <p className="px-2 pb-1 pt-2 text-xs font-semibold uppercase tracking-wider text-ink-soft">{c.ui.nav.solutions}</p>
           <ul className="grid grid-cols-1 gap-0.5 sm:grid-cols-2">
-            {solutionKeys.map(k => <li key={k}><Link to={path(`solution:${k}`)} className="flex items-center gap-3 rounded-lg px-2 py-2.5 text-[15px] font-medium text-ink"><SolutionIcon k={k} className="h-[18px] w-[18px] text-brand" />{c.solutions[k].name}</Link></li>)}
+            {solutionKeys.map(k => <li key={k}><Link to={path(`solution:${k}`)} className="flex items-center gap-3 rounded-lg px-2 py-2.5 text-[15px] font-medium text-ink"><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-50"><SolutionIcon k={k} className="h-6 w-6" /></span>{c.solutions[k].name}</Link></li>)}
           </ul>
           <p className="px-2 pb-1 pt-5 text-xs font-semibold uppercase tracking-wider text-ink-soft">{c.ui.nav.industries}</p>
           <ul>{industryKeys.map(k => <li key={k}><Link to={path(`industry:${k}`)} className="block rounded-lg px-2 py-2.5 text-[15px] font-medium text-ink">{c.industries[k].name}</Link></li>)}</ul>

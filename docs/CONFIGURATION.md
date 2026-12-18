@@ -69,6 +69,27 @@ chỉ tách nền trắng thành nền trong suốt.
 Khi có file vector (SVG/AI) chính thức, nên thay các file trên bằng bản xuất từ file vector để sắc nét hơn ở kích thước lớn;
 component dùng chung là `web/src/components/Logo.tsx`.
 
+### Biểu tượng phân hệ
+
+Biểu tượng các phân hệ cũng cắt từ mục "Biểu tượng phân hệ (Module)" của bộ nhận diện (nét xanh navy, điểm nhấn cam),
+tách nền, lưu tại `web/public/images/branding/modules/<key>.webp` (48×48, kèm bản `.png`). Component: `web/src/components/icons.tsx`.
+
+| Phân hệ website (`key`) | Biểu tượng trên bộ nhận diện |
+|---|---|
+| `bidding` – Kinh doanh & Đấu thầu | Thầu phụ & Nhà thầu |
+| `estimation` – Dự toán công trình | Dự toán & Đấu thầu |
+| `project` – Quản lý dự án | Dự án & WBS |
+| `construction` – Quản lý thi công | Thi công & Sản lượng |
+| `procurement` – Mua hàng | Mua hàng & Nhà cung cấp |
+| `materials` – Vật tư & Kho | Vật tư & Kho |
+| `contracts` – Quản lý hợp đồng | Hợp đồng & Cam kết |
+| `cost` – Quản lý chi phí | Chi phí & Giá thành |
+| `finance` – Tài chính | Kiểm soát Ngân sách |
+| `reporting` – Báo cáo & Dashboard | Báo cáo & Dashboard |
+| `ai` – Trí tuệ nhân tạo | *chưa có trên bộ nhận diện* – tạm dùng biểu tượng nét (lucide `Bot`) màu thương hiệu |
+
+Khi có biểu tượng AI chính thức hoặc bản vector, đặt file vào thư mục trên và khai báo trong `brandIcons` của `icons.tsx`.
+
 ## 5. Nội dung
 
 | Muốn sửa | File |

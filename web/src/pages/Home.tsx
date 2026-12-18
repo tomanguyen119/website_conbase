@@ -72,7 +72,7 @@ export function Home() {
           {solutionKeys.map(k => (
             <li key={k}>
               <Link to={path(`solution:${k}`)} className="group flex h-full gap-4 rounded-2xl border border-slate-200 p-5 transition hover:-translate-y-0.5 hover:border-brand/30 hover:shadow-card">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand group-hover:bg-brand group-hover:text-white"><SolutionIcon k={k} className="h-5 w-5" /></span>
+                <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-brand-50 ring-1 ring-brand-100 transition group-hover:bg-white group-hover:ring-accent"><SolutionIcon k={k} className="h-9 w-9" /></span>
                 <span>
                   <span className="block font-display text-[17px] font-bold text-ink">{c.solutions[k].name}</span>
                   <span className="mt-1 block text-[14.5px] leading-relaxed text-ink-muted">{c.solutions[k].short}</span>

@@ -15,7 +15,7 @@ export function SolutionCard({ k }: { k: SolutionKey }) {
   const s = c.solutions[k];
   return (
     <Link to={path(`solution:${k}`)} className="group flex h-full flex-col rounded-2xl bg-white p-6 shadow-card ring-1 ring-slate-200 transition hover:-translate-y-0.5 hover:ring-brand/40">
-      <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand group-hover:bg-brand group-hover:text-white"><SolutionIcon k={k} className="h-5 w-5" /></span>
+      <span className="flex h-14 w-14 items-center justify-center rounded-xl bg-brand-50 ring-1 ring-brand-100 transition group-hover:bg-white group-hover:ring-accent"><SolutionIcon k={k} className="h-9 w-9" /></span>
       <span className="mt-4 text-xs font-semibold uppercase tracking-wider text-accent-700">{s.product}</span>
       <span className="mt-1 font-display text-xl font-bold text-ink">{s.name}</span>
       <span className="mt-2 flex-1 text-[15px] leading-relaxed text-ink-muted">{s.short}</span>
