@@ -16,6 +16,8 @@ public sealed class EmailOptions
     public string? AdminUrl { get; set; }
     public int PollSeconds { get; set; } = 10;
     public int MaxAttempts { get; set; } = 5;
+    /// <summary>At most this many confirmation e-mails to one address per 24 hours, so the form cannot be used to flood a third party's inbox.</summary>
+    public int CustomerPerAddressPerDay { get; set; } = 3;
 
     public bool Enabled => Mode is "Pickup" or "Smtp" && !string.IsNullOrWhiteSpace(From);
 }

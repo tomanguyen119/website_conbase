@@ -39,6 +39,9 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
     o.SlidingExpiration = true;
     o.Events.OnRedirectToLogin = ctx => { ctx.Response.StatusCode = 401; return Task.CompletedTask; };
     o.Events.OnRedirectToAccessDenied = ctx => { ctx.Response.StatusCode = 403; return Task.CompletedTask; };
+    // Re-check the account on every request: a deactivated user, a role change or a password change ends existing sessions,
+    // and no session outlives Security:AdminSessionMaxHours, sliding expiration notwithstanding.
+    o.Events.OnValidatePrincipal = AdminSession.ValidateAsync;
 });
 builder.Services.AddAuthorization();
 
@@ -46,7 +49,7 @@ int Limit(string key, int fallback) => cfg.GetValue($"RateLimit:{key}", fallback
 builder.Services.AddRateLimiter(o =>
 {
     o.RejectionStatusCode = 429;
-    string Ip(HttpContext h) => h.Connection.RemoteIpAddress?.ToString() ?? "unknown";
+    string Ip(HttpContext h) => ClientKey.For(h.Connection.RemoteIpAddress);
     o.AddPolicy("lead", h => RateLimitPartition.GetFixedWindowLimiter("lead:" + Ip(h), _ => new FixedWindowRateLimiterOptions { PermitLimit = Limit("LeadPerWindow", 5), Window = TimeSpan.FromMinutes(Limit("LeadWindowMinutes", 10)), QueueLimit = 0 }));
     o.AddPolicy("login", h => RateLimitPartition.GetFixedWindowLimiter("login:" + Ip(h), _ => new FixedWindowRateLimiterOptions { PermitLimit = Limit("LoginPerWindow", 10), Window = TimeSpan.FromMinutes(15), QueueLimit = 0 }));
     o.GlobalLimiter = PartitionedRateLimiter.Create<HttpContext, string>(h => RateLimitPartition.GetFixedWindowLimiter("all:" + Ip(h), _ => new FixedWindowRateLimiterOptions { PermitLimit = Limit("GlobalPerMinute", 300), Window = TimeSpan.FromMinutes(1), QueueLimit = 0 }));

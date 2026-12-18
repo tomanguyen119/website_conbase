@@ -38,22 +38,38 @@ Chạy như Windows Service / IIS site (Hosting Bundle) hoặc systemd. API ch�
 
 ### nginx (ví dụ)
 
+Header bảo mật đặt trong một file riêng và `include` ở **mọi** khối có `add_header`. Lưu ý: nginx bỏ toàn bộ `add_header`
+của cấp `server` khi một `location` có `add_header` của riêng nó. Nếu khai báo header một lần ở cấp `server` như bản cũ,
+`/admin` và `/assets/` sẽ mất CSP, X-Frame-Options và HSTS.
+
+```nginx
+# /etc/nginx/snippets/conbase-security-headers.conf
+add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+add_header X-Content-Type-Options nosniff always;
+add_header X-Frame-Options DENY always;
+add_header Referrer-Policy strict-origin-when-cross-origin always;
+add_header Permissions-Policy "camera=(), microphone=(), geolocation=()" always;
+add_header Content-Security-Policy "default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; img-src 'self' data: https://www.google-analytics.com https://www.facebook.com; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self' https://www.google-analytics.com https://*.analytics.google.com https://www.facebook.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'" always;
+```
+
 ```nginx
 server {
   listen 443 ssl http2;
   server_name www.conbase.vn;
   root /var/www/conbase/web/dist;
+  server_tokens off;                 # không lộ phiên bản nginx
+  client_max_body_size 64k;          # bằng giới hạn body của API
+  absolute_redirect on;              # Location luôn kèm https://www.conbase.vn (mặc định của nginx; ghi rõ để không ai tắt)
   gzip on; gzip_types text/css application/javascript image/svg+xml application/xml text/plain;
-  add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
-  add_header X-Content-Type-Options nosniff always;
-  add_header X-Frame-Options DENY always;
-  add_header Referrer-Policy strict-origin-when-cross-origin always;
-  add_header Permissions-Policy "camera=(), microphone=(), geolocation=()" always;
-  add_header Content-Security-Policy "default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; img-src 'self' data: https://www.google-analytics.com https://www.facebook.com; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self' https://www.google-analytics.com https://*.analytics.google.com https://www.facebook.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'" always;
+  include snippets/conbase-security-headers.conf;
 
-  location /assets/ { expires 1y; add_header Cache-Control "public, immutable"; }
-  location /api/ { proxy_pass http://127.0.0.1:5090; proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for; proxy_set_header X-Forwarded-Proto $scheme; }
-  location /admin { add_header X-Robots-Tag "noindex, nofollow" always; try_files /admin/index.html =404; }
+  location /assets/ { expires 1y; add_header Cache-Control "public, immutable"; include snippets/conbase-security-headers.conf; }
+  location /api/ {
+    proxy_pass http://127.0.0.1:5090;
+    proxy_set_header X-Forwarded-For $remote_addr;   # ghi đè, không nối thêm giá trị X-Forwarded-For do client tự gửi
+    proxy_set_header X-Forwarded-Proto $scheme;
+  }
+  location /admin { add_header X-Robots-Tag "noindex, nofollow" always; include snippets/conbase-security-headers.conf; try_files /admin/index.html =404; }
   rewrite ^/(.+)/$ /$1 permanent;
   location / { try_files $uri $uri/index.html =404; }
   error_page 404 /404.html;
@@ -61,6 +77,8 @@ server {
 server { listen 80; server_name conbase.vn www.conbase.vn; return 301 https://www.conbase.vn$request_uri; }
 server { listen 443 ssl; server_name conbase.vn; return 301 https://www.conbase.vn$request_uri; }
 ```
+
+Kiểm tra sau khi triển khai: `curl -sI https://www.conbase.vn/admin | grep -i -E "content-security|x-frame|strict-transport"` phải in ra cả ba header.
 
 ### IIS
 

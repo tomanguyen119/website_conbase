@@ -58,7 +58,8 @@ public static class AdminEndpoints
             return fail;
         }
         await c.ExecuteAsync("UPDATE web.AdminUser SET FailedLogins = 0, LockedUntil = NULL, LastLoginAt = SYSUTCDATETIME() WHERE Id = @Id", new { u.Id });
-        var id = new ClaimsIdentity([new(ClaimTypes.NameIdentifier, u.Id.ToString()), new(ClaimTypes.Email, u.Email), new(ClaimTypes.Name, u.DisplayName), new(ClaimTypes.Role, u.Role)],
+        var id = new ClaimsIdentity([new(ClaimTypes.NameIdentifier, u.Id.ToString()), new(ClaimTypes.Email, u.Email), new(ClaimTypes.Name, u.DisplayName), new(ClaimTypes.Role, u.Role),
+            new(AdminSession.AuthTimeClaim, DateTimeOffset.UtcNow.ToUnixTimeSeconds().ToString()), new(AdminSession.StampClaim, AdminSession.Stamp(u.PasswordHash))],
             CookieAuthenticationDefaults.AuthenticationScheme);
         await http.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, new ClaimsPrincipal(id));
         return Results.Ok(new { success = true, data = new { id = u.Id, email = u.Email, name = u.DisplayName, role = u.Role } });

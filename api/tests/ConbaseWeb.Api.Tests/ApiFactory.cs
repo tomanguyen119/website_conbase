@@ -45,7 +45,9 @@ public sealed class ApiFactory : WebApplicationFactory<Program>
         b.UseSetting("Email:SalesRecipients:0", "sales@example.test");
         b.UseSetting("Email:PickupDirectory", PickupDir);
         b.UseSetting("Email:PollSeconds", "3600"); // tests drive the outbox explicitly
+        b.UseSetting("Email:CustomerPerAddressPerDay", "1000"); // the shared test address receives many leads
         b.UseSetting("RateLimit:LeadPerWindow", "1000");
+        b.UseSetting("RateLimit:LoginPerWindow", "1000"); // RateLimitTests checks the real limits on a derived host
         b.UseSetting("RateLimit:GlobalPerMinute", "100000");
         // TestServer has no socket: give every request a client IP, as Kestrel / the reverse proxy would.
         b.ConfigureServices(s => s.AddTransient<IStartupFilter, FakeRemoteIp>());

@@ -35,12 +35,14 @@ Nếu dùng analytics, CSP trong `scripts/serve.mjs` / cấu hình reverse proxy
 | `Database__RunMigrations` | | `true` (mặc định) – chạy migration bổ sung khi khởi động |
 | `Security__IpHashSalt` | ✔ | chuỗi ngẫu nhiên ≥ 32 ký tự; dùng để băm IP. Để trống = không lưu IP |
 | `Security__KnownProxies__0` | | IP của reverse proxy (mặc định 127.0.0.1, ::1) |
+| `Security__AdminSessionMaxHours` | | `12` (mặc định) – phiên quản trị hết hạn sau số giờ này kể từ lúc đăng nhập, dù vẫn đang thao tác |
 | `Admin__SeedEmail`, `Admin__SeedPassword`, `Admin__SeedName` | lần đầu | tạo tài khoản quản trị đầu tiên khi bảng trống; mật khẩu ≥ 12 ký tự gồm hoa, thường, số, ký hiệu. Xóa biến sau khi tạo |
 | `Email__Mode` | | `Disabled` (mặc định) \| `Pickup` (ghi file .eml – dev) \| `Smtp` |
 | `Email__From`, `Email__FromName` | khi gửi mail | địa chỉ gửi thật của doanh nghiệp |
 | `Email__SalesRecipients__0..n` | | email đội kinh doanh nhận thông báo lead mới |
 | `Email__SmtpHost`, `Email__SmtpPort`, `Email__SmtpSsl`, `Email__SmtpUser`, `Email__SmtpPassword` | khi `Smtp` | thông tin máy chủ SMTP (Microsoft 365, Google Workspace, SES…) |
 | `Email__PickupDirectory` | khi `Pickup` | thư mục ghi file .eml |
+| `Email__CustomerPerAddressPerDay` | | `3` (mặc định) – số email xác nhận tối đa gửi tới một địa chỉ trong 24 giờ, để form không bị lợi dụng gửi thư hàng loạt |
 | `Email__AdminUrl` | | ví dụ `https://www.conbase.vn/admin` – link trong email gửi đội kinh doanh |
 | `RateLimit__LeadPerWindow`, `RateLimit__LeadWindowMinutes`, `RateLimit__LoginPerWindow`, `RateLimit__GlobalPerMinute` | | mặc định 5 / 10 / 10 / 300 |
 

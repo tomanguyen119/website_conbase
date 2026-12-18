@@ -27,8 +27,8 @@ Hoàn toàn tách biệt với ứng dụng ConBase ERP: repo riêng, cơ sở d
 
 | Hạng mục | Lựa chọn |
 |---|---|
-| Framework | React 18 + TypeScript (strict) + Tailwind CSS 3, Vite 5 |
-| Router | react-router-dom 6, URL không có dấu `/` cuối |
+| Framework | React 18 + TypeScript (strict) + Tailwind CSS 3, Vite 6 |
+| Router | react-router-dom 7, URL không có dấu `/` cuối |
 | Render | **Prerender toàn bộ** (SSR lúc build): `vite build --ssr src/entry-server.tsx` → `scripts/prerender.mjs` sinh `dist/<path>/index.html` cho 325 trang, sau đó React hydrate (`hydrateRoot`). Trình thu thập dữ liệu nhận HTML đầy đủ, không cần chạy JS |
 | Font | Inter + Manrope (variable, tự host qua `@fontsource-variable`, `font-display: swap`) |
 | Icon | lucide-react (tree-shaken) |

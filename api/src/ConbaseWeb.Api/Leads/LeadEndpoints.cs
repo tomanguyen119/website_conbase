@@ -62,7 +62,10 @@ public static class LeadEndpoints
                 p.requirements, p.contactTime, r.PreferredDate, p.locale!, p.sourcePage, p.utmSource, p.utmCampaign, now,
                 p.package, p.legalEntities, p.leadSource, p.resource);
             var queue = new List<(string Kind, string To, string Subject, string Html)>();
-            if (p.email is not null)
+            // Cap confirmation e-mails per recipient: anyone can type someone else's address into the form.
+            if (p.email is not null && await c.ExecuteScalarAsync<int>(
+                    "SELECT COUNT(*) FROM web.EmailOutbox WHERE ToAddress = @email AND Kind = 'CUSTOMER' AND CreatedAt > DATEADD(HOUR, -24, SYSUTCDATETIME())",
+                    new { p.email }, tx) < o.CustomerPerAddressPerDay)
             {
                 var cust = EmailTemplates.Customer(d);
                 queue.Add(("CUSTOMER", p.email, cust.Subject, cust.Html));

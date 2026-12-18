@@ -331,6 +331,24 @@ await run('growth', async () => {
   const ogRes = await page.request.get(BASE + og.replace(SITE, ''));
   const ogW = await page.locator('meta[property="og:image:width"]').getAttribute('content');
   record('growth', 'article: own 1200×630 OG image is served', /\/images\/og\/.+-vi\.jpg$/.test(og) && ogRes.status() === 200 && ogW === '1200', og);
+  // knowledge centre: 12 cards at a time, "show more" reveals the next 12 and moves focus; every card link stays in the prerendered HTML
+  const insightsHtml = await (await page.request.get(BASE + '/vi/kien-thuc')).text();
+  const htmlLinks = (insightsHtml.match(/<li[^>]*><a[^>]+href="\/vi\/kien-thuc\//g) || []).length;
+  await page.goto(BASE + '/vi/kien-thuc', { waitUntil: 'networkidle' });
+  const cards = page.locator('#article-list > li');
+  const totalCards = await cards.count();
+  const visible0 = await page.locator('#article-list > li:not([hidden])').count();
+  await page.getByTestId('article-more').click();
+  const visible1 = await page.locator('#article-list > li:not([hidden])').count();
+  const focusedHref = await page.evaluate(() => document.activeElement?.getAttribute('href'));
+  const thirteenth = await cards.nth(12).locator('a').getAttribute('href');
+  const countText = await page.getByTestId('article-count').innerText();
+  record('growth', 'knowledge centre: 12 at a time, "show more" adds 12 and focuses the first new card, all links prerendered',
+    totalCards > 24 && htmlLinks === totalCards && visible0 === 12 && visible1 === 24 && focusedHref === thirteenth && countText.includes(`24/${totalCards}`),
+    `${totalCards} articles, html links ${htmlLinks}, visible ${visible0}→${visible1}, "${countText}"`);
+  await page.locator('[aria-label="Chủ đề"] button').nth(1).click();
+  const afterFilter = await page.locator('#article-list > li:not([hidden])').count();
+  record('growth', 'knowledge centre: changing topic resets to the first 12', afterFilter <= 12 && afterFilter > 0, `${afterFilter} visible`);
   // work management module page: real screenshots (all load), honest roadmap badges, form module code
   await page.goto(BASE + '/vi/giai-phap/quan-ly-cong-viec', { waitUntil: 'networkidle' });
   for (const img of await page.locator('img[src*="/images/product/work/"]').all()) await img.scrollIntoViewIfNeeded();
@@ -520,6 +538,16 @@ await run('security', async () => {
   const r = await page.request.get(BASE + '/vi');
   const h = r.headers();
   record('security', 'static pages send CSP, X-Frame-Options, nosniff, Referrer-Policy', !!h['content-security-policy'] && h['x-frame-options'] === 'DENY' && h['x-content-type-options'] === 'nosniff' && !!h['referrer-policy']);
+  // trailing-slash redirect never points off-site; a malformed URL gets 400 and the server keeps serving
+  const locs = [];
+  for (const u of ['/%2F%2Fevil.example/', '/%5Cevil.example/', '/vi/']) {
+    const rr = await page.request.get(BASE + u, { maxRedirects: 0 });
+    locs.push(rr.headers()['location'] || '');
+  }
+  record('security', 'trailing-slash redirect stays on this site (no //host open redirect)', locs.every(l => /^\/(?![/\\])/.test(l)) && locs[2] === '/vi', locs.join(' '));
+  const bad = await page.request.get(BASE + '/%E0%A4%A');
+  const alive = await page.request.get(BASE + '/vi');
+  record('security', 'malformed URL → 400, server stays up', bad.status() === 400 && alive.status() === 200, `${bad.status()} / ${alive.status()}`);
   const robots = await (await page.request.get(BASE + '/robots.txt')).text();
   record('seo', 'robots.txt disallows /admin and /api, links sitemap', robots.includes('Disallow: /admin') && robots.includes('Disallow: /api/') && robots.includes('Sitemap:'));
   record('seo', `sitemap.xml lists ${sitemapPaths.length} URLs with hreflang alternates`, sitemapPaths.length >= 60 && sitemap.includes('hreflang="x-default"'));

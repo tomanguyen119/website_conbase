@@ -33,6 +33,10 @@ function send(req, res, status, file, extra = {}) {
 }
 
 http.createServer((req, res) => {
+  try { handle(req, res); } catch { if (!res.headersSent) res.writeHead(500); res.end(); }
+}).listen(port, () => console.log(`serving ${root} on http://localhost:${port}`));
+
+function handle(req, res) {
   const url = new URL(req.url, 'http://x');
   if (url.pathname.startsWith('/api/')) {
     const p = http.request({ host: api.hostname, port: api.port, path: req.url, method: req.method, headers: { ...req.headers, host: api.host, 'x-forwarded-for': req.socket.remoteAddress, 'x-forwarded-proto': 'http' } }, r => { res.writeHead(r.statusCode, r.headers); r.pipe(res); });
@@ -40,8 +44,11 @@ http.createServer((req, res) => {
     req.pipe(p);
     return;
   }
-  let rel = decodeURIComponent(url.pathname);
-  if (rel.length > 1 && rel.endsWith('/')) { res.writeHead(301, { Location: rel.replace(/\/+$/, '') + url.search }); res.end(); return; }
+  let rel;
+  try { rel = decodeURIComponent(url.pathname); } catch { res.writeHead(400, { 'Content-Type': 'text/plain', ...securityHeaders }); res.end('Bad request'); return; }
+  // Trailing-slash redirect: built from the still-encoded path with leading slashes/backslashes collapsed, so "//evil.example/"
+  // or "/%2F%2Fevil.example/" can never become a protocol-relative Location to another site.
+  if (rel.length > 1 && rel.endsWith('/')) { res.writeHead(301, { Location: '/' + url.pathname.replace(/^[/\\]+/, '').replace(/\/+$/, '') + url.search }); res.end(); return; }
   const candidates = [rel, path.join(rel, 'index.html')];
   if (rel === '/admin' || rel.startsWith('/admin/')) candidates.unshift('/admin/index.html');
   for (const c of candidates) {
@@ -50,4 +57,4 @@ http.createServer((req, res) => {
     if (fs.existsSync(f) && fs.statSync(f).isFile()) return send(req, res, 200, f, c.startsWith('/admin') ? { 'X-Robots-Tag': 'noindex, nofollow' } : {});
   }
   send(req, res, 404, path.join(root, rel.startsWith('/en') ? 'en/404.html' : '404.html'));
-}).listen(port, () => console.log(`serving ${root} on http://localhost:${port}`));
+}

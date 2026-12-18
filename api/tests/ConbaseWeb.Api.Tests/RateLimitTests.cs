@@ -17,4 +17,15 @@ public sealed class RateLimitTests(ApiFactory f)
         Assert.Equal(3, codes.Count(s => s == HttpStatusCode.OK));
         Assert.Equal(HttpStatusCode.TooManyRequests, codes[^1]);
     }
+
+    [Fact]
+    public async Task Login_endpoint_is_rate_limited_per_client()
+    {
+        await using var limited = f.WithWebHostBuilder(b => { b.UseSetting("RateLimit:LoginPerWindow", "2"); b.UseSetting("Database:RunMigrations", "false"); });
+        var c = limited.CreateClient(new Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactoryClientOptions { BaseAddress = new Uri("https://localhost") });
+        c.DefaultRequestHeaders.Add("X-Requested-With", "conbase-admin");
+        var codes = new List<HttpStatusCode>();
+        for (var i = 0; i < 3; i++) codes.Add((await c.PostAsJsonAsync("/api/admin/auth/login", new { email = "nobody@example.test", password = "wrong" })).StatusCode);
+        Assert.Equal([HttpStatusCode.Unauthorized, HttpStatusCode.Unauthorized, HttpStatusCode.TooManyRequests], codes);
+    }
 }
