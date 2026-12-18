@@ -11,7 +11,7 @@ Bằng chứng: `docs/test-evidence/e2e-results.json`, `docs/test-evidence/light
 | Kiểm tra kiểu TypeScript (strict) | `tsc -b` | PASS – 0 lỗi |
 | Build + prerender | `npm run build` | PASS – 425 trang HTML, sitemap 420 URL; kiểm tra 153 bài viết (kèm ảnh OG): 0 lỗi |
 | Lead API – tích hợp trên SQL Server thật | xUnit + WebApplicationFactory (`dotnet test`) | **PASS 56/56** |
-| End-to-end website + API + CSDL | `node e2e/run-all.mjs` (Playwright, Chromium) | **PASS 551/551** (tại máy; GitHub Actions: xem lần chạy mới nhất trên `main`) |
+| End-to-end website + API + CSDL | `node e2e/run-all.mjs` (Playwright, Chromium) | **PASS 551/551** (tại máy và trên GitHub Actions run 50356400984) |
 | Trợ năng | axe-core 4.10 (WCAG 2.0/2.1 A + AA), 29 trang | PASS – 0 vi phạm serious/critical |
 | Hiệu năng / SEO / Best practices | Lighthouse 12, mobile, throttling mô phỏng | Performance 99 (6 trang đo, LCP 1,7–2,1 s), Accessibility 100, Best Practices 100, SEO 100 |
 | Trình duyệt Chrome | Chromium (Playwright) | PASS (toàn bộ bộ E2E 551/551 + `BROWSER=chromium e2e/smoke-browsers.mjs` 48/48) |
