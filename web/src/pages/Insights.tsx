@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CalendarDays, Clock, UserRound } from 'lucide-react';
 import { articleKeys, type ArticleKey, type PageDef } from '../i18n/routes';
@@ -52,11 +52,25 @@ export function ArticleCard({ k }: { k: ArticleKey }) {
   );
 }
 
+const PAGE_SIZE = 12;
+
 export function InsightsIndex({ page }: { page: PageDef }) {
   const { c, locale } = useLocale();
   const p = c.pages.insights;
+  const u = c.ui.article;
   const [cat, setCat] = useState<string | null>(null);
+  const [shown, setShown] = useState(PAGE_SIZE);
+  const focusFrom = useRef<number | null>(null);
+  const listRef = useRef<HTMLUListElement>(null);
   const list = articleKeys.filter(k => !cat || c.articles[k].category === cat);
+  const pick = (x: string | null) => { setCat(x); setShown(PAGE_SIZE); };
+  // After "show more", move focus to the first newly revealed card so keyboard and screen-reader users continue from there.
+  useEffect(() => {
+    if (focusFrom.current === null) return;
+    listRef.current?.querySelectorAll<HTMLAnchorElement>('li > a')[focusFrom.current]?.focus();
+    focusFrom.current = null;
+  }, [shown]);
+  const more = () => { focusFrom.current = shown; setShown(n => n + PAGE_SIZE); };
   const count = (x: string) => articleKeys.filter(k => c.articles[k].category === x).length;
   return (
     <>
@@ -64,14 +78,22 @@ export function InsightsIndex({ page }: { page: PageDef }) {
       <Section tone="canvas" className="!pt-12">
         <div className="mb-8" role="group" aria-label={c.ui.article.categories}>
           <div className="flex flex-wrap gap-2">
-            <button type="button" aria-pressed={cat === null} onClick={() => setCat(null)} className={`rounded-full px-4 py-2 text-sm font-semibold ${cat === null ? 'bg-brand text-white' : 'bg-white text-ink ring-1 ring-slate-200'}`}>{c.ui.cta.allArticles} ({articleKeys.length})</button>
+            <button type="button" aria-pressed={cat === null} onClick={() => pick(null)} className={`rounded-full px-4 py-2 text-sm font-semibold ${cat === null ? 'bg-brand text-white' : 'bg-white text-ink ring-1 ring-slate-200'}`}>{c.ui.cta.allArticles} ({articleKeys.length})</button>
             {p.categories.map(x => (
-              <button key={x} type="button" aria-pressed={cat === x} disabled={count(x) === 0} onClick={() => setCat(x)}
+              <button key={x} type="button" aria-pressed={cat === x} disabled={count(x) === 0} onClick={() => pick(x)}
                 className={`rounded-full px-4 py-2 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-50 ${cat === x ? 'bg-brand text-white' : 'bg-white text-ink ring-1 ring-slate-200'}`}>{x} ({count(x)})</button>
             ))}
           </div>
         </div>
-        <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">{list.map(k => <li key={k}><ArticleCard k={k} /></li>)}</ul>
+        {/* Every card stays in the prerendered HTML (crawlable links); cards past the limit are only hidden. */}
+        <ul ref={listRef} id="article-list" className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">{list.map((k, i) => <li key={k} hidden={i >= shown}><ArticleCard k={k} /></li>)}</ul>
+        <div className="mt-10 flex flex-col items-center gap-3">
+          <p className="text-sm text-ink-muted" aria-live="polite" data-testid="article-count">{u.showing.replace('{n}', String(Math.min(shown, list.length))).replace('{total}', String(list.length))}</p>
+          {shown < list.length && (
+            <button type="button" onClick={more} aria-controls="article-list" data-testid="article-more"
+              className="rounded-full bg-white px-6 py-3 text-sm font-semibold text-brand ring-1 ring-slate-300 transition hover:ring-brand">{u.more} ({Math.min(PAGE_SIZE, list.length - shown)})</button>
+          )}
+        </div>
       </Section>
       <CtaBand />
     </>
