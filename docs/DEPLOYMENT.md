@@ -349,27 +349,9 @@ Khôi phục thật, khi CSDL hỏng:
 
 ## Phụ lục A. Windows Server + IIS (nếu công ty chỉ dùng Windows)
 
-- Cài IIS kèm URL Rewrite, Application Request Routing (bật proxy), ASP.NET Core Hosting Bundle 8 và Node.js 22 (chỉ để build).
-- **SQL Server:**
-  - Tạo CSDL `ConbaseWebsite` và login `conbase_web` như bước 4, trên một instance riêng hoặc instance sẵn có.
-  - **Không** dùng CSDL của ERP.
-  - Cổng 1433 không mở ra Internet.
-- **Website:** chạy `npm ci && npm run build` trong `web`. Đặt `PUBLISH_DATE` theo giờ Việt Nam nếu build trước 07:00. Site IIS trỏ tới `web\dist`; bật Static và Dynamic Compression.
-- **Lead API:**
-  - `dotnet publish api/src/ConbaseWeb.Api -c Release -o C:\conbase\api`.
-  - Chạy như site IIS hoặc Windows Service, nghe `http://127.0.0.1:5090`.
-  - Đặt biến môi trường như `deploy/api.env.example` cho app pool / service, với `ASPNETCORE_ENVIRONMENT=Production`.
-- **URL Rewrite:**
-  - `^api/(.*)` → `http://127.0.0.1:5090/api/{R:1}` (ARR proxy). Server variable `HTTP_X_FORWARDED_FOR` = `{REMOTE_ADDR}`, ghi đè giá trị client gửi.
-  - `^admin(/.*)?$` → `/admin/index.html`.
-  - Đường dẫn có dấu `/` cuối → 301 về bản không có `/`.
-  - Đường dẫn không phải file → `{R:0}/index.html`.
-  - 404 tùy chỉnh: `/404.html`, và `/en/404.html` cho `/en/*`.
-- **Header:** thêm các header trong `deploy/nginx/conbase-security-headers.conf` (HTTP Response Headers), `X-Robots-Tag: noindex` cho `/admin`, và cache 1 năm cho `/assets/`.
-- **Lịch:**
-  - Task Scheduler chạy build lúc 06:05: `git pull`, build, chép `dist`, `npm run articles:sql`, `sqlcmd -i api\database\seed\articles.sql`.
-  - Sao lưu lúc 02:15 bằng SQL Server Agent (bản Express không có Agent: dùng Task Scheduler gọi `sqlcmd … BACKUP DATABASE`).
-- **HTTPS:** chứng chỉ từ nhà cung cấp hoặc win-acme (Let's Encrypt cho IIS).
+Xem hướng dẫn riêng `docs/DEPLOYMENT_WINDOWS.md`. Script và cấu hình IIS nằm trong `deploy/windows/`.
+
+Lưu ý: Windows Server 2016 hết hỗ trợ ngày 12/01/2027. Nên dùng Windows Server 2022/2025 hoặc máy chủ Linux theo tài liệu này.
 
 ## Phụ lục B. Môi trường phát triển
 

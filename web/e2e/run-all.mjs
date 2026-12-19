@@ -544,7 +544,9 @@ await run('security', async () => {
     const rr = await page.request.get(BASE + u, { maxRedirects: 0 });
     locs.push(rr.headers()['location'] || '');
   }
-  record('security', 'trailing-slash redirect stays on this site (no //host open redirect)', locs.every(l => /^\/(?![/\\])/.test(l)) && locs[2] === '/vi', locs.join(' '));
+  // Location may be relative (nginx, vite preview) or absolute on this same origin (IIS URL Rewrite)
+  const sameSite = l => { if (!l || /^[/\\]{2}/.test(l)) return false; const u = new URL(l, BASE); return u.origin === new URL(BASE).origin && !/^\/[/\\]/.test(u.pathname); };
+  record('security', 'trailing-slash redirect stays on this site (no //host open redirect)', locs.every(sameSite) && new URL(locs[2], BASE).pathname === '/vi', locs.join(' '));
   const bad = await page.request.get(BASE + '/%E0%A4%A');
   const alive = await page.request.get(BASE + '/vi');
   record('security', 'malformed URL → 400, server stays up', bad.status() === 400 && alive.status() === 200, `${bad.status()} / ${alive.status()}`);

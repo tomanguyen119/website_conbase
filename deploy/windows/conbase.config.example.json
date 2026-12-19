@@ -1,0 +1,14 @@
+{
+  "Root": "C:\\conbase",
+  "Branch": "main",
+  "SiteName": "conbase-web",
+  "ApiSiteName": "conbase-api",
+  "SiteHost": "www.conbase.vn",
+  "KeepReleases": 5,
+  "SqlConnection": "Server=.\\SQLEXPRESS;Database=ConbaseWebsite;Integrated Security=True",
+  "Database": "ConbaseWebsite",
+  "BackupDir": "C:\\conbase\\backup",
+  "BackupKeepDays": 14,
+  "OffsiteDir": "",
+  "GitSshKey": "C:\\conbase\\secrets\\deploy_key"
+}

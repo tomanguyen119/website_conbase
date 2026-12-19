@@ -19,6 +19,7 @@ kèm hệ thống tiếp nhận và quản lý yêu cầu tư vấn / đặt l�
 - [WEBSITE_SEO_REPORT.md](WEBSITE_SEO_REPORT.md) – SEO
 - [WEBSITE_SECURITY_REPORT.md](WEBSITE_SECURITY_REPORT.md) – bảo mật & bảo vệ dữ liệu cá nhân
 - [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) – hướng dẫn từng bước đưa lên www.conbase.vn (cấu hình mẫu và script trong `deploy/`)
+- [docs/DEPLOYMENT_WINDOWS.md](docs/DEPLOYMENT_WINDOWS.md) – bản dành cho Windows Server + IIS (script trong `deploy/windows/`)
 - [docs/CONFIGURATION.md](docs/CONFIGURATION.md) – cấu hình (liên hệ, analytics, email, quản trị)
 - [docs/CONTENT_CALENDAR.md](docs/CONTENT_CALENDAR.md) – lịch nội dung & hẹn giờ xuất bản bài viết (`PUBLISH_DATE`)
 - [docs/GOOGLE_BUSINESS_PROFILE_AND_BACKLINKS.md](docs/GOOGLE_BUSINESS_PROFILE_AND_BACKLINKS.md) – hướng dẫn Google Business Profile & backlink
