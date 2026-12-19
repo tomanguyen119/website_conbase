@@ -96,6 +96,15 @@ await run('pages', async () => {
     if (r.status() !== 200 || !(r.headers()['content-type'] || '').includes('webp')) missingFigs.push(u);
   }
   record('images', `${figs.length} article illustrations (+880w variants) served as WebP`, figs.length > 0 && missingFigs.length === 0, missingFigs.slice(0, 10).join(', '));
+  // Brand film on the home page: nothing downloads before play; the file is served with byte ranges (Safari) and plays.
+  await page.goto(BASE + '/vi');
+  const film = page.getByTestId('brand-video');
+  const preload = await film.locator('video').getAttribute('preload');
+  const range = await page.request.get(BASE + '/media/conbase-tvc.mp4', { headers: { Range: 'bytes=0-1023' } });
+  await film.getByRole('button', { name: /Xem video/ }).click();
+  await page.waitForFunction(() => { const v = document.querySelector('[data-testid=brand-video] video'); return v && v.currentTime > 0.5 && !v.paused; }, null, { timeout: 15000 }).catch(() => {});
+  const playing = await film.locator('video').evaluate(v => v.currentTime > 0.5 && !v.paused && v.controls);
+  record('pages', 'home brand film: preload=none, 206 byte ranges, plays with controls after the play button', preload === 'none' && range.status() === 206 && range.headers()['content-type'] === 'video/mp4' && playing, `preload=${preload} status=${range.status()} playing=${playing}`);
   const r404 = await page.request.get(BASE + '/vi/khong-ton-tai');
   record('pages', 'unknown URL returns 404 page', r404.status() === 404 && (await r404.text()).includes('noindex'));
   await ctx.close();

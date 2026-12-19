@@ -10,6 +10,7 @@ import { SolutionIcon } from '../components/icons';
 import { CostAxes } from '../components/CostAxes';
 import { CtaBand } from '../components/CtaBand';
 import { ArticleCard } from '../components/cards';
+import { BrandVideo } from '../components/BrandVideo';
 
 export function Home() {
   const { c, path } = useLocale();
@@ -50,6 +51,19 @@ export function Home() {
           </dl>
         </Container>
       </section>
+
+      {/* Brand film */}
+      <Section tone="navy" labelledBy="h-video">
+        <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+          <div>
+            <SectionHead eyebrow={h.videoEyebrow} title={h.videoTitle} lead={h.videoLead} id="h-video" light />
+            <div className="-mt-4 flex flex-col gap-3 sm:flex-row">
+              <LinkButton to={path('demo')} variant="accent" event="click_demo" arrow>{c.ui.cta.demo}</LinkButton>
+            </div>
+          </div>
+          <BrandVideo title={h.videoTitle} playLabel={h.videoPlay} duration={h.videoDuration} />
+        </div>
+      </Section>
 
       {/* Challenges */}
       <Section tone="canvas" labelledBy="h-challenges">

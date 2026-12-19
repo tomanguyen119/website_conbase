@@ -9,7 +9,7 @@ import zlib from 'node:zlib';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'dist');
 const port = Number(process.argv[process.argv.indexOf('--port') + 1]) || Number(process.env.PORT) || 4173;
 const api = new URL(process.env.API_URL || 'http://localhost:5090');
-const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.xml': 'application/xml', '.txt': 'text/plain; charset=utf-8', '.json': 'application/json', '.ico': 'image/x-icon' };
+const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.xml': 'application/xml', '.txt': 'text/plain; charset=utf-8', '.json': 'application/json', '.ico': 'image/x-icon', '.mp4': 'video/mp4' };
 export const securityHeaders = {
   'X-Content-Type-Options': 'nosniff',
   'X-Frame-Options': 'DENY',
@@ -28,7 +28,16 @@ function send(req, res, status, file, extra = {}) {
     res.writeHead(status, { ...headers, 'Content-Encoding': 'gzip', 'Content-Length': body.length });
     return res.end(body);
   }
-  res.writeHead(status, { ...headers, 'Content-Length': fs.statSync(file).size });
+  const size = fs.statSync(file).size;
+  const range = ext === '.mp4' && status === 200 && /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
+  if (range && (range[1] || range[2])) {
+    const start = range[1] ? Number(range[1]) : Math.max(0, size - Number(range[2]));
+    const end = range[1] && range[2] ? Math.min(Number(range[2]), size - 1) : size - 1;
+    if (start >= size || start > end) { res.writeHead(416, { 'Content-Range': `bytes */${size}`, ...securityHeaders }); return res.end(); }
+    res.writeHead(206, { ...headers, 'Accept-Ranges': 'bytes', 'Content-Range': `bytes ${start}-${end}/${size}`, 'Content-Length': end - start + 1 });
+    return fs.createReadStream(file, { start, end }).pipe(res);
+  }
+  res.writeHead(status, { ...headers, 'Content-Length': size, ...(ext === '.mp4' ? { 'Accept-Ranges': 'bytes' } : {}) });
   fs.createReadStream(file).pipe(res);
 }
 

@@ -10,6 +10,11 @@ export const pages = {
     heroTitle: 'Quản trị toàn diện doanh nghiệp xây dựng trên một nền tảng duy nhất.',
     heroLead: 'Kết nối toàn bộ hoạt động từ đấu thầu, dự toán, thi công, mua hàng, quản trị chi phí đến tài chính và quyết toán. Giúp doanh nghiệp kiểm soát dự án, tối ưu nguồn lực và nâng cao hiệu quả kinh doanh.',
     heroNote: 'Ảnh chụp từ hệ thống ConBase thực tế, dữ liệu demo.',
+    videoEyebrow: 'Video giới thiệu',
+    videoTitle: 'ConBase – Làm chủ mọi công trình',
+    videoLead: 'Một phút để thấy ConBase kết nối dự án, chi phí, quy trình duyệt và báo cáo của doanh nghiệp xây dựng trên một nền tảng.',
+    videoPlay: 'Xem video',
+    videoDuration: '1 phút 05 giây',
     proof: [
       { value: '21', label: 'phân hệ nghiệp vụ trên một CSDL' },
       { value: '381', label: 'bảng dữ liệu, một mô hình thống nhất' },

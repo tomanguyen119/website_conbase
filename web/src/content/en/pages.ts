@@ -8,6 +8,11 @@ export const pages: PagesContent = {
     heroTitle: 'Manage your entire construction business on one unified platform.',
     heroLead: 'Connect bidding, estimating, project execution, procurement, cost management, finance and project settlement in one integrated Construction ERP platform.',
     heroNote: 'Screenshot from the live ConBase system, demo data.',
+    videoEyebrow: 'Brand film',
+    videoTitle: 'ConBase – In command of every project',
+    videoLead: 'One minute to see how ConBase connects projects, costs, approval workflows and reporting for a construction company on one platform. Narration and on-screen text in Vietnamese.',
+    videoPlay: 'Watch the video',
+    videoDuration: '1 min 05 s',
     proof: [
       { value: '21', label: 'business modules on one database' },
       { value: '381', label: 'data tables, one unified model' },
