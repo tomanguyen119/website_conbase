@@ -37,6 +37,7 @@ export const pages = {
     showcaseLead: 'Mọi hình ảnh trên website được chụp trực tiếp từ hệ thống ConBase đang vận hành với dữ liệu demo.',
     showcaseTabs: [
       { label: 'Dự toán', shot: 'estimate' },
+      { label: 'Quy trình duyệt', shot: 'approvalSteps' },
       { label: 'Kiểm soát chi phí', shot: 'costControl' },
       { label: 'Dòng tiền', shot: 'cashflow' },
       { label: 'Điều hành 360', shot: 'executive360' },
@@ -126,6 +127,7 @@ export const pages = {
     tour: [
       { label: 'Dự án', title: 'WBS và tiến độ có xác nhận', points: ['Cấu trúc công việc WBS nhiều cấp, tạo từ BOQ hoặc từ mẫu', 'Tiến độ tính từ khối lượng đã được xác nhận', 'Nhập / xuất Excel khi cần làm việc ngoài hệ thống'], shot: 'wbsProgress', module: 'project' },
       { label: 'Dự toán', title: 'Dự toán có nguồn, có phiên bản', points: ['Định mức, bộ giá, phân tích đơn giá có nguồn', 'Phiên bản và so sánh giữa các phiên bản', 'Bản đã duyệt được khóa, có dấu vân tay SHA-256'], shot: 'estimate', module: 'estimation' },
+      { label: 'Quy trình duyệt', title: 'Quy trình duyệt vẽ bằng sơ đồ', points: ['Kéo thả bước duyệt, điều kiện theo giá trị, nhánh song song, gửi thông báo', 'Mô phỏng đường đi và người duyệt dự kiến trước khi áp dụng', 'Đổi quy chế phân cấp chỉ cần sửa sơ đồ, không sửa phần mềm'], shot: 'approvalSteps', module: 'approvals' },
       { label: 'Mua hàng', title: 'Mua hàng minh bạch', points: ['RFQ niêm phong, so sánh báo giá', 'Lịch sử giá, cảnh báo giá cao bất thường', 'Đơn hàng ghi chi phí cam kết vào ngân sách'], shot: 'rfq', module: 'procurement' },
       { label: 'Công trường', title: 'Dữ liệu hiện trường đáng tin', points: ['Nhật ký công trường, tiến độ có người thứ hai xác nhận', 'Vấn đề hiện trường kèm ảnh, ghi được khi mất mạng', 'Khối lượng đã xác nhận đi thẳng vào nghiệm thu'], shot: 'siteDiary', module: 'construction' },
       { label: 'Chi phí', title: 'Chi phí theo WBS × CBS', points: ['Ngân sách – cam kết – thực tế – dự báo trên cùng một bảng', 'Chính sách cảnh báo hoặc chặn cam kết vượt ngân sách', 'Lợi nhuận dự án theo từng hạng mục'], shot: 'costControl', module: 'cost' },

@@ -35,6 +35,7 @@ export const pages: PagesContent = {
     showcaseLead: 'Every image on this website is captured directly from the running ConBase system with demo data. The product interface is in Vietnamese.',
     showcaseTabs: [
       { label: 'Estimating', shot: 'estimate' },
+      { label: 'Approval workflows', shot: 'approvalSteps' },
       { label: 'Cost control', shot: 'costControl' },
       { label: 'Cash flow', shot: 'cashflow' },
       { label: 'Executive 360', shot: 'executive360' },
@@ -124,6 +125,7 @@ export const pages: PagesContent = {
     tour: [
       { label: 'Projects', title: 'WBS and confirmed progress', points: ['Multi-level WBS, created from the BOQ or from a template', 'Progress calculated from confirmed quantities', 'Excel import / export when work happens outside the system'], shot: 'wbsProgress', module: 'project' },
       { label: 'Estimating', title: 'Sourced, versioned estimates', points: ['Norms, price books and unit-price analysis with sources', 'Versions and comparison between versions', 'Approved versions are locked with a SHA-256 fingerprint'], shot: 'estimate', module: 'estimation' },
+      { label: 'Approvals', title: 'Approval workflows drawn as a diagram', points: ['Drag in approval steps, amount conditions, parallel branches and notifications', 'Simulate the route and expected approvers before go-live', 'A new delegation-of-authority rule means editing the diagram, not the software'], shot: 'approvalSteps', module: 'approvals' },
       { label: 'Procurement', title: 'Transparent purchasing', points: ['Sealed RFQs and quote comparison', 'Price history and unusual-price warnings', 'Orders record committed cost against the budget'], shot: 'rfq', module: 'procurement' },
       { label: 'Site', title: 'Site data you can trust', points: ['Site diary and progress confirmed by a second person', 'Site issues with photos, recorded even offline', 'Confirmed quantities flow straight into acceptance'], shot: 'siteDiary', module: 'construction' },
       { label: 'Cost', title: 'Cost by WBS × CBS', points: ['Budget, commitment, actual and forecast on one sheet', 'A policy to warn on or block over-budget commitments', 'Project profit per work item'], shot: 'costControl', module: 'cost' },
