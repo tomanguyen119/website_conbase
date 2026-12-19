@@ -1027,6 +1027,7 @@ export const solutions: Record<SolutionKey, SolutionContent> = {
         'Semantic data layer: 15 sources, 10 dimensions, 34 measures, versioned formulas, sensitive fields',
         'Report builder: KPIs, tables, matrices, charts, text, parameters, versions, sharing',
         'Dashboard builder: global filters, cross-filtering, drill-down, role templates',
+        '10 ready-made dashboard templates created in one step: company overview, project control, cost by WBS, cash flow and receivables/payables, procurement, CEO, CFO, work',
         'Turn Excel / image templates into reports (no macros executed)',
         'Scheduling and distribution: Excel / PDF / CSV; e-mails only carry a link',
       ] },
@@ -1049,7 +1050,7 @@ export const solutions: Record<SolutionKey, SolutionContent> = {
     ],
     flowTitle: 'From data to decisions',
     flow: ['Business documents', 'Semantic data layer', 'Role-based reports & dashboards', 'Scheduling, sharing', 'Recommendations & action'],
-    shots: ['executive360', 'studio', 'reports', 'dashboards', 'benchmark'],
+    shots: ['executive360', 'dashExecutive', 'dashProjectControl', 'dashCostWbs', 'dashProcurement', 'studio', 'reports', 'dashboards', 'benchmark'],
     related: ['cost', 'finance', 'ai'],
   },
 

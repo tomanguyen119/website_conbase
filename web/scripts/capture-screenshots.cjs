@@ -82,6 +82,11 @@ const SHOTS = [
   ['reports', 'conbase-reports', '/reports'],
   ['reports', 'conbase-benchmark', '/benchmark'],
   ['reports', 'conbase-financial-statements', '/gl/statements'],
+  // Report Studio dashboards built from the stock templates (Report Studio → "Tạo từ mẫu"); the ids are those of the demo database
+  ['reports', 'conbase-dashboard-executive', '/studio/dashboards/26', { action: 'studio-dashboard', anchor: /^Số liệu tính lúc/ }],
+  ['reports', 'conbase-dashboard-project-control', '/studio/dashboards/27', { action: 'studio-dashboard', anchor: /^Số liệu tính lúc/ }],
+  ['reports', 'conbase-dashboard-cost-wbs', '/studio/dashboards/28', { action: 'studio-dashboard', anchor: /^Chi phí dự án$/ }],
+  ['reports', 'conbase-dashboard-procurement', '/studio/dashboards/30', { action: 'studio-dashboard', anchor: /^Số liệu tính lúc/ }],
   ['ai', 'conbase-ai', '/ai/os'],
   ['ai', 'conbase-ai-assistant', '/ai'],
   ['work', 'conbase-work-gantt', '/work-management?view=gantt&project=35', { action: 'gantt-baseline' }],
@@ -147,7 +152,14 @@ async function settle(page) {
   await page.addStyleTag({ content: '[role=status][aria-live]{display:none!important}' }).catch(() => {});
 }
 
-async function runAction(page, action) {
+async function runAction(page, action, opt = {}) {
+  if (action === 'studio-dashboard') {
+    // let every chart finish drawing, then scroll past the filter card to the charts
+    await page.locator('svg.recharts-surface').first().waitFor({ timeout: 30000 });
+    await page.waitForTimeout(2500);
+    await page.getByText(opt.anchor).first().evaluate(el => { el.scrollIntoView({ block: 'start' }); window.scrollBy(0, -76); });
+    await page.waitForTimeout(1000);
+  }
   if (action === 'gantt-baseline') {
     // compare with the saved plan version (scripts/demo-data/seed-work-demo.mjs saves "Kế hoạch được duyệt")
     await page.getByLabel('So sánh với phiên bản kế hoạch').selectOption({ index: 1 });
@@ -246,7 +258,7 @@ function toWebp(png, dest, width) {
     const page = opt.mobile ? mp : dp;
     await page.goto(WEB + route);
     await settle(page);
-    if (opt.action) await runAction(page, opt.action);
+    if (opt.action) await runAction(page, opt.action, opt);
     const png = path.join(TMP, `${name}.png`);
     await page.screenshot({ path: png });
     if (opt.action === 'workflow-designer') await page.getByRole('button', { name: 'Mở rộng thanh bên' }).click(); // later shots keep the full sidebar

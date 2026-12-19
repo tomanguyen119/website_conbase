@@ -1030,6 +1030,7 @@ export const solutions: Record<SolutionKey, SolutionContent> = {
         'Lớp dữ liệu ngữ nghĩa: 15 nguồn, 10 chiều, 34 chỉ tiêu, công thức có phiên bản, trường nhạy cảm',
         'Trình tạo báo cáo: KPI, bảng, ma trận, biểu đồ, văn bản, tham số, phiên bản, chia sẻ',
         'Trình tạo dashboard: bộ lọc chung, lọc chéo, đi sâu, mẫu theo vai trò',
+        '10 dashboard mẫu tạo trong một bước: tổng quan doanh nghiệp, kiểm soát dự án, chi phí theo WBS, dòng tiền – công nợ, mua hàng, CEO, CFO, công việc',
         'Chuyển mẫu Excel / ảnh thành báo cáo (không chạy macro)',
         'Lập lịch và phân phối: Excel / PDF / CSV; e-mail chỉ chứa liên kết',
       ] },
@@ -1052,7 +1053,7 @@ export const solutions: Record<SolutionKey, SolutionContent> = {
     ],
     flowTitle: 'Từ dữ liệu đến quyết định',
     flow: ['Chứng từ nghiệp vụ', 'Lớp dữ liệu ngữ nghĩa', 'Báo cáo & dashboard theo vai trò', 'Lập lịch, chia sẻ', 'Khuyến nghị & hành động'],
-    shots: ['executive360', 'studio', 'reports', 'dashboards', 'benchmark'],
+    shots: ['executive360', 'dashExecutive', 'dashProjectControl', 'dashCostWbs', 'dashProcurement', 'studio', 'reports', 'dashboards', 'benchmark'],
     related: ['cost', 'finance', 'ai'],
   },
 
