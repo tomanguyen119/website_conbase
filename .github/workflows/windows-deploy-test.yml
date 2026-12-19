@@ -1,0 +1,149 @@
+# TEMPORARY test of deploy/windows on a Windows Server runner (IIS 10, Windows PowerShell 5.1). Not merged to main.
+name: windows-deploy-test
+on:
+  push:
+    branches: [claude/windows-deploy-test]
+jobs:
+  iis:
+    runs-on: windows-2022
+    timeout-minutes: 75
+    env:
+      BRANCH: claude/windows-deploy-test
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: IIS roles
+        shell: powershell
+        run: Install-WindowsFeature Web-Server,Web-WebServer,Web-Common-Http,Web-Static-Content,Web-Default-Doc,Web-Http-Errors,Web-Stat-Compression,Web-Filtering,Web-AppInit,Web-Mgmt-Console,Web-Scripting-Tools | Format-Table -AutoSize
+      - name: URL Rewrite, ARR, ASP.NET Core 8 Hosting Bundle, SQL Server Express
+        shell: powershell
+        run: |
+          choco install urlrewrite iis-arr dotnet-8.0-windowshosting -y --no-progress
+          if ($LASTEXITCODE) { exit 1 }
+          choco install sql-server-express -y --no-progress
+          if ($LASTEXITCODE) { exit 1 }
+          iisreset
+          Get-Service 'MSSQL$SQLEXPRESS' | Format-Table -AutoSize
+      - name: Folders, config, clone (as the guide)
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          New-Item -ItemType Directory -Force C:\conbase\secrets, C:\conbase\shared | Out-Null
+          git clone --quiet $env:GITHUB_WORKSPACE C:\conbase\repo
+          $c = Get-Content C:\conbase\repo\deploy\windows\conbase.config.example.json -Raw | ConvertFrom-Json
+          $c.Branch = $env:BRANCH; $c.SiteHost = 'localhost'; $c.GitSshKey = ''
+          $c | ConvertTo-Json | Set-Content C:\conbase\secrets\conbase.config.json -Encoding UTF8
+          $a = Get-Content C:\conbase\repo\deploy\windows\appsettings.Production.example.json -Raw | ConvertFrom-Json
+          $a.Security.IpHashSalt = 'ci-only-salt'; $a.Admin.SeedEmail = 'admin@example.test'; $a.Admin.SeedPassword = 'DevOnly#Passw0rd!'
+          $a.Email.Mode = 'Disabled'
+          $a | Add-Member -NotePropertyName RateLimit -NotePropertyValue @{ LeadPerWindow = 1000 }
+          $a | ConvertTo-Json -Depth 5 | Set-Content C:\conbase\secrets\appsettings.Production.json -Encoding UTF8
+          Copy-Item C:\conbase\repo\deploy\web.env.production.example C:\conbase\shared\web.env.production
+      - name: setup-iis.ps1
+        shell: powershell
+        run: |
+          powershell -NoProfile -ExecutionPolicy Bypass -File C:\conbase\repo\deploy\windows\setup-iis.ps1
+          if ($LASTEXITCODE) { exit 1 }
+          Get-Website | Format-Table name, state, physicalPath, bindings -AutoSize
+          Get-ScheduledTask -TaskName 'ConBase*' | Format-Table TaskName, State -AutoSize
+      - name: update-api.ps1
+        shell: powershell
+        run: |
+          powershell -NoProfile -ExecutionPolicy Bypass -File C:\conbase\repo\deploy\windows\update-api.ps1
+          $code = $LASTEXITCODE
+          Get-Content C:\conbase\logs\update-api-*.log
+          if ($code) { Get-EventLog -LogName Application -Newest 15 | Format-List TimeGenerated, Source, Message; exit 1 }
+      - name: publish.ps1 (as the runner admin)
+        shell: powershell
+        run: |
+          powershell -NoProfile -ExecutionPolicy Bypass -File C:\conbase\repo\deploy\windows\publish.ps1
+          $code = $LASTEXITCODE
+          Get-Content C:\conbase\logs\publish-*.log | Select-Object -Last 15
+          if ($code) { exit 1 }
+      - name: publish via the scheduled task (runs as SYSTEM)
+        shell: powershell
+        run: |
+          Start-ScheduledTask -TaskName 'ConBase - publish website'
+          Start-Sleep 10
+          for ($i = 0; $i -lt 90 -and (Get-ScheduledTask -TaskName 'ConBase - publish website').State -eq 'Running'; $i++) { Start-Sleep 10 }
+          $info = Get-ScheduledTaskInfo -TaskName 'ConBase - publish website'
+          Get-Content C:\conbase\logs\publish-*.log | Select-Object -Last 12
+          "LastTaskResult: $($info.LastTaskResult)"
+          if ($info.LastTaskResult -ne 0) { exit 1 }
+          Get-ChildItem C:\conbase\releases | Format-Table Name -AutoSize
+          (Get-Website -Name conbase-web).physicalPath
+      - name: HTTPS binding with a self-signed certificate (trusted on this runner only)
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Import-Module WebAdministration
+          $cert = New-SelfSignedCertificate -DnsName localhost -CertStoreLocation Cert:\LocalMachine\My
+          $store = New-Object System.Security.Cryptography.X509Certificates.X509Store 'Root', 'LocalMachine'
+          $store.Open('ReadWrite'); $store.Add($cert); $store.Close()
+          New-WebBinding -Name conbase-web -Protocol https -Port 443 -HostHeader localhost -SslFlags 1
+          (Get-WebBinding -Name conbase-web -Protocol https).AddSslCertificate($cert.Thumbprint, 'My')
+          $pem = "-----BEGIN CERTIFICATE-----`n" + [Convert]::ToBase64String($cert.RawData, 'InsertLineBreaks') + "`n-----END CERTIFICATE-----`n"
+          [IO.File]::WriteAllText('C:\conbase\ci-cert.pem', $pem)
+      - name: HTTP checks through IIS
+        shell: bash
+        env: { CURL_CA_BUNDLE: 'C:/conbase/ci-cert.pem' }
+        run: |
+          set -u; fail=0; curl --version | head -1
+          chk() { got=$(curl -s -o /dev/null -w "%{http_code} %{redirect_url}" "${@:3}" "$2"); if [[ "$got" == $1* ]]; then echo "ok   $2 -> $got"; else echo "FAIL $2 -> $got (want $1)"; fail=1; fi; }
+          chk "301 https://localhost/vi" http://localhost/vi
+          chk 200 https://localhost/
+          chk 200 https://localhost/vi
+          chk 200 https://localhost/en/solutions/cost-management
+          chk "301 https://localhost/vi" https://localhost/vi/
+          chk "301 https://localhost//evil.example" "https://localhost/%2F%2Fevil.example/"
+          chk 404 https://localhost/vi/khong-co
+          chk 404 https://localhost/en/nope
+          chk 200 https://localhost/admin
+          chk 200 https://localhost/api/health
+          chk 401 https://localhost/api/admin/leads
+          chk 200 https://localhost/sitemap.xml
+          chk 200 https://localhost/images/og/commitment-cost-vi.jpg
+          chk 404 https://localhost/web.config
+          echo "--- 404 language"; curl -s https://localhost/en/nope | grep -o '<html lang="en"' || fail=1; curl -s https://localhost/vi/khong-co | grep -o '<html lang="vi"' || fail=1
+          echo "--- API error passes through as JSON"; b=$(curl -s -X POST -H 'Content-Type: application/json' -d '{}' -w ' %{http_code} %{content_type}' https://localhost/api/leads); echo "$b"; [[ "$b" == *" 400 application/json"* || "$b" == *" 400 application/problem+json"* ]] || fail=1
+          echo "--- headers"; for u in / /vi /admin; do n=$(curl -sI https://localhost$u | grep -ciE "^(content-security-policy|x-frame-options|strict-transport-security|x-content-type-options|cache-control): "); echo "$u $n/5"; [ "$n" = 5 ] || fail=1; done
+          curl -sI https://localhost/admin | grep -i x-robots-tag || fail=1
+          a=$(curl -s https://localhost/vi | grep -o '/assets/boot-[^"]*\.js' | head -1); curl -sI https://localhost$a | grep -i cache-control
+          curl -sI -H 'Accept-Encoding: gzip' "https://localhost$(curl -s https://localhost/vi | grep -o '/assets/main-[^"]*\.js' | head -1)" | grep -i content-encoding || echo "(no gzip on first request: IIS compresses static files after they are requested a few times)"
+          echo "--- server header"; curl -sI https://localhost/vi | grep -i "^server:" || echo "(no Server header)"
+          exit $fail
+      - name: E2E through IIS (full suite, https)
+        shell: bash
+        working-directory: web
+        env: { NODE_EXTRA_CA_CERTS: 'C:/conbase/ci-cert.pem', BASE: 'https://localhost', ADMIN_EMAIL: admin@example.test, ADMIN_PASSWORD: 'DevOnly#Passw0rd!' }
+        run: |
+          npm ci --no-audit --no-fund && npm i --no-save playwright@1 && npx playwright install chromium
+          npm run build > /dev/null
+          node e2e/run-all.mjs 2>&1 | grep -v '^PASS' | tail -40
+          test "${PIPESTATUS[0]}" = 0
+      - name: backup-db.ps1 and a test restore
+        if: always()
+        shell: powershell
+        run: |
+          Start-ScheduledTask -TaskName 'ConBase - backup database'; Start-Sleep 20
+          "LastTaskResult: $((Get-ScheduledTaskInfo -TaskName 'ConBase - backup database').LastTaskResult)"
+          Get-Content C:\conbase\logs\backup-*.log
+          $bak = Get-ChildItem C:\conbase\backup\*.bak | Sort-Object LastWriteTime | Select-Object -Last 1
+          . C:\conbase\repo\deploy\windows\common.ps1
+          $cs = 'Server=.\SQLEXPRESS;Database=master;Integrated Security=True'
+          $files = Invoke-SqlScalar $cs "SELECT 1"
+          Invoke-SqlBatches $cs ("RESTORE DATABASE [ConbaseWebsite_RestoreTest] FROM DISK = N'{0}' WITH MOVE 'ConbaseWebsite' TO 'C:\conbase\backup\rt.mdf', MOVE 'ConbaseWebsite_log' TO 'C:\conbase\backup\rt_log.ldf', CHECKSUM" -f $bak.FullName)
+          "restored leads: " + (Invoke-SqlScalar $cs 'SELECT COUNT(*) FROM ConbaseWebsite_RestoreTest.web.Lead')
+          "restored articles: " + (Invoke-SqlScalar $cs 'SELECT COUNT(*) FROM ConbaseWebsite_RestoreTest.web.Article WHERE IsPublished = 1')
+          Invoke-SqlBatches $cs 'DROP DATABASE [ConbaseWebsite_RestoreTest]'
+      - name: Logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-deploy-logs
+          path: |
+            C:\conbase\logs
+            web/e2e/results
+          retention-days: 3
