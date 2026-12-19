@@ -1,0 +1,123 @@
+# Builds the ready-to-copy IIS package (deploy/windows/build-package.sh) and tests it on a Windows Server runner:
+# installs the prerequisites, runs cai-dat.ps1 exactly as DOC-TRUOC.txt says, then checks the site through IIS.
+# The zip is kept as a workflow artifact ("conbase-iis-package") for 30 days. Run it from the Actions tab
+# ("Run workflow") to get a package with today's scheduled articles. Throw-away test values only, no real secrets.
+name: IIS package
+
+on:
+  push:
+    branches: [main]
+    paths: ['deploy/windows/**', '.github/workflows/iis-package.yml']
+  workflow_dispatch:
+
+concurrency:
+  group: iis-package-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      name: ${{ steps.b.outputs.name }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22', cache: npm, cache-dependency-path: web/package-lock.json }
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: '8.0.x' }
+      - id: b
+        run: |
+          deploy/windows/build-package.sh | tee build.log
+          echo "name=$(basename dist-package/*.zip .zip)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: conbase-iis-package
+          path: dist-package/*.zip
+          compression-level: 0
+          retention-days: 30
+
+  test-windows:
+    needs: build
+    runs-on: windows-2022
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - uses: actions/download-artifact@v4
+        with: { name: conbase-iis-package, path: pkg }
+      - name: Prerequisites from DOC-TRUOC.txt step 1 (URL Rewrite, ARR, Hosting Bundle, SQL Server Express)
+        shell: powershell
+        run: |
+          Install-WindowsFeature Web-Server | Out-Null
+          choco install urlrewrite iis-arr dotnet-8.0-windowshosting sql-server-express -y --no-progress
+          if ($LASTEXITCODE) { exit 1 }
+          iisreset
+      - name: Unzip and run cai-dat.ps1 (first install)
+        shell: powershell
+        run: |
+          Expand-Archive pkg\*.zip C:\cai-dat
+          $dir = (Get-ChildItem C:\cai-dat -Directory)[0].FullName
+          powershell -ExecutionPolicy Bypass -File "$dir\cai-dat.ps1" -SiteHost localhost -AdminEmail admin@example.test -AdminPassword 'DevOnly#Passw0rd!'
+          if ($LASTEXITCODE) { Get-EventLog -LogName Application -Newest 10 | Format-List TimeGenerated, Source, Message; exit 1 }
+          Invoke-RestMethod http://127.0.0.1:5090/api/health
+          $s = Get-Content C:\conbase\secrets\appsettings.Production.json -Raw
+          if ($s -match 'Passw0rd') { 'admin password still on disk'; exit 1 } else { 'admin password removed from the settings file' }
+      - name: Run cai-dat.ps1 again (update path, no prompts)
+        shell: powershell
+        run: |
+          # Test only: the E2E suite sends several forms from one IP; also exercises "edit settings, run again" (DOC-TRUOC step 6)
+          $f = 'C:\conbase\secrets\appsettings.Production.json'
+          $j = Get-Content $f -Raw | ConvertFrom-Json
+          $j | Add-Member -NotePropertyName RateLimit -NotePropertyValue @{ LeadPerWindow = 1000 }
+          [IO.File]::WriteAllText($f, ($j | ConvertTo-Json -Depth 5))
+          $dir = (Get-ChildItem C:\cai-dat -Directory)[0].FullName
+          powershell -ExecutionPolicy Bypass -File "$dir\cai-dat.ps1" -SiteHost localhost
+          if ($LASTEXITCODE) { exit 1 }
+          Get-ChildItem C:\conbase\api | Format-Table Name -AutoSize
+          Start-ScheduledTask -TaskName 'ConBase - backup database'; Start-Sleep 20
+          "backup task result: $((Get-ScheduledTaskInfo -TaskName 'ConBase - backup database').LastTaskResult)"
+          Get-ChildItem C:\conbase\backup\*.bak | Format-Table Name, Length -AutoSize
+          if (-not (Get-ChildItem C:\conbase\backup\*.bak)) { exit 1 }
+      - name: HTTPS with a self-signed certificate (test only; production uses win-acme)
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Import-Module WebAdministration
+          $cert = New-SelfSignedCertificate -DnsName localhost -CertStoreLocation Cert:\LocalMachine\My
+          $store = New-Object System.Security.Cryptography.X509Certificates.X509Store 'Root', 'LocalMachine'
+          $store.Open('ReadWrite'); $store.Add($cert); $store.Close()
+          New-WebBinding -Name conbase-web -Protocol https -Port 443 -HostHeader localhost -SslFlags 1
+          (Get-WebBinding -Name conbase-web -Protocol https).AddSslCertificate($cert.Thumbprint, 'My')
+          $pem = "-----BEGIN CERTIFICATE-----`n" + [Convert]::ToBase64String($cert.RawData, 'InsertLineBreaks') + "`n-----END CERTIFICATE-----`n"
+          [IO.File]::WriteAllText('C:\conbase\ci-cert.pem', $pem)
+      - name: HTTP checks through IIS
+        shell: bash
+        env: { CURL_CA_BUNDLE: 'C:/conbase/ci-cert.pem' }
+        run: |
+          set -u; fail=0
+          chk() { got=$(curl -s -o /dev/null -w "%{http_code} %{redirect_url}" "$2"); if [[ "$got" == $1* ]]; then echo "ok   $2 -> $got"; else echo "FAIL $2 -> $got (want $1)"; fail=1; fi; }
+          chk "301 https://localhost/vi" http://localhost/vi
+          chk 200 https://localhost/vi
+          chk 200 https://localhost/en/solutions/cost-management
+          chk 404 https://localhost/vi/khong-co
+          chk 404 https://localhost/web.config
+          chk 200 https://localhost/api/health
+          chk 401 https://localhost/api/admin/leads
+          exit $fail
+      - name: E2E through IIS (full suite, https)
+        shell: bash
+        working-directory: web
+        env: { NODE_EXTRA_CA_CERTS: 'C:/conbase/ci-cert.pem', BASE: 'https://localhost', ADMIN_EMAIL: admin@example.test, ADMIN_PASSWORD: 'DevOnly#Passw0rd!' }
+        run: |
+          npm ci --no-audit --no-fund && npm i --no-save playwright@1 && npx playwright install chromium
+          PUBLISH_DATE=$(TZ=Asia/Ho_Chi_Minh date +%F) npm run build > /dev/null
+          node e2e/run-all.mjs 2>&1 | grep -v '^PASS' | tail -40
+          test "${PIPESTATUS[0]}" = 0
+      - name: Collect logs
+        if: always()
+        shell: powershell
+        run: New-Item -ItemType Directory -Force logs-out | Out-Null; Copy-Item C:\conbase\logs\* logs-out -ErrorAction SilentlyContinue
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: iis-package-test-logs, path: logs-out, retention-days: 7 }

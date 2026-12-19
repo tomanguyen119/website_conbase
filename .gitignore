@@ -13,3 +13,4 @@ obj/
 TestResults/
 appsettings.Production.json
 appsettings.*.local.json
+dist-package/
