@@ -20,10 +20,21 @@ BƯỚC 1. Cài 4 phần mềm (chỉ làm một lần; tải ở trang chính t
   c) ASP.NET Core 8.0 Runtime - Windows Hosting Bundle
      Nếu máy chưa có IIS: chạy cai-dat.ps1 một lần trước (script tự bật IIS rồi báo thiếu),
      sau đó mới cài Hosting Bundle.
-  d) SQL Server 2022 Express
-     - chọn kiểu cài "Basic";
-     - tên instance mặc định là SQLEXPRESS;
-     - tài khoản Windows đang cài sẽ là quản trị SQL.
+  d) SQL Server - chọn MỘT trong hai cách:
+
+     Cách 1 (khuyên dùng): cài thêm SQL Server 2022 Express (miễn phí).
+       - chọn kiểu cài "Basic", tên instance mặc định là SQLEXPRESS;
+       - tài khoản Windows đang cài sẽ là quản trị SQL;
+       - chạy song song, KHÔNG ảnh hưởng SQL Server 2014 đang chạy ERP.
+       Lý do khuyên: SQL Server 2014 đã hết hỗ trợ bảo mật từ 09/07/2024.
+
+     Cách 2: dùng luôn SQL Server 2014 đang có.
+       - website tạo cơ sở dữ liệu RIÊNG tên ConbaseWebsite, không đụng CSDL của ERP;
+       - nên cập nhật SQL Server 2014 lên Service Pack 3 (bản cuối, hỗ trợ TLS 1.2).
+         Kiểm tra: SELECT @@VERSION có chữ "SP3";
+       - tài khoản Windows chạy cài đặt phải là quản trị SQL (sysadmin);
+       - ở bước 3 thêm tham số -SqlInstance (xem bước 3).
+
 Cài xong thì KHỞI ĐỘNG LẠI máy chủ.
 
 
@@ -38,6 +49,12 @@ Mở PowerShell bằng "Run as administrator", rồi gõ:
 
     cd C:\cai-dat\conbase-iis
     powershell -ExecutionPolicy Bypass -File .\cai-dat.ps1
+
+Nếu dùng SQL Server 2014 có sẵn (cách 2 ở bước 1), thêm -SqlInstance vào cuối lệnh:
+    powershell -ExecutionPolicy Bypass -File .\cai-dat.ps1 -SqlInstance "."
+Tên instance lấy từ lệnh: Get-Service MSSQL*
+  - thấy MSSQLSERVER    -> dùng -SqlInstance "."
+  - thấy MSSQL$TENKHAC  -> dùng -SqlInstance ".\TENKHAC"
 
 Script sẽ hỏi email và mật khẩu (ít nhất 12 ký tự) cho người quản trị website,
 dùng để đăng nhập trang /admin xem khách hàng để lại thông tin.

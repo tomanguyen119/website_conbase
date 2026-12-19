@@ -40,6 +40,13 @@ Cài đặt: làm theo file `DOC-TRUOC.txt` trong gói.
 
 Cập nhật: giải nén gói mới, chạy lại `cai-dat.ps1`.
 
+SQL Server 2014 có sẵn (ví dụ của ERP) dùng được:
+- chạy `cai-dat.ps1 -SqlInstance "."` (hoặc `".\<tên instance>"`);
+- website tạo CSDL riêng `ConbaseWebsite`, không đụng CSDL của ERP;
+- đã chạy thử với SQL Server 2014 SP3 Express: 451/451 kiểm tra đạt.
+
+Tuy vậy, SQL Server 2014 đã hết hỗ trợ bảo mật từ 09/07/2024. Nên cài thêm SQL Server 2022 Express (miễn phí) làm instance riêng cho website.
+
 Khác với cách build trên máy chủ (các bước bên dưới), bài viết hẹn giờ **không tự lên mỗi sáng**. Gói build ngày nào chỉ
 có bài đã đến ngày đăng tính tới ngày đó; muốn bài mới lên thì cài gói mới hơn (ví dụ mỗi tuần một lần).
 

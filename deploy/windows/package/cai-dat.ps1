@@ -45,7 +45,10 @@ try {
     foreach ($m in @(@('RewriteModule', 'IIS URL Rewrite 2.1'), @('ApplicationRequestRouting', 'Application Request Routing 3.0'), @('AspNetCoreModuleV2', 'ASP.NET Core 8 Hosting Bundle'))) {
         if ($globalModules -notcontains $m[0]) { $missing += $m[1] }
     }
-    if ($missing) { throw ("Missing: " + ($missing -join ', ') + ". Install them (DOC-TRUOC.txt, step 1), restart the server, then run this script again.") }
+    if ($missing) {
+        throw ("Missing: " + ($missing -join ', ') + ". Install them (DOC-TRUOC.txt, step 1; ARR 3.0 x64 is the file requestRouter_amd64.msi on iis.net), " +
+            "run iisreset (or restart the server), then run this script again. Nothing was changed on IIS or SQL Server.")
+    }
     try { [void](Invoke-SqlScalar $sqlMaster 'SELECT 1') } catch { throw "Cannot connect to SQL Server '$SqlInstance' as the current Windows user. Install SQL Server Express (instance SQLEXPRESS) and add this user as SQL administrator, or pass -SqlInstance. ($($_.Exception.Message))" }
     $sqlVersion = [string](Invoke-SqlScalar $sqlMaster "SELECT CAST(SERVERPROPERTY('ProductVersion') AS nvarchar(50)) + N' ' + CAST(SERVERPROPERTY('Edition') AS nvarchar(100))")
     Write-Log "SQL Server $sqlVersion on $SqlInstance"
