@@ -170,9 +170,9 @@ export const pages: PagesContent = {
     awardsTitle: 'Awards to our team',
     awardsNote: 'These awards were given to SoftOne Software Technology Solutions JSC and its HrOnline product. ConBase is a new product and has no awards of its own yet.',
     awards: [
-      { year: '2022', title: 'Sao Khue 2022', text: 'Given by the Vietnam Software and IT Services Association (VINASA) to the HrOnline HR management platform.' },
-      { year: '2021', title: 'Vietnam Top Brand 2021', text: 'The “Vietnam Top Brand 2021” programme organised by Asia Business Center.' },
-      { year: '2020', title: 'Top 10 Trusted Brands – Quality Products – Reliable Services', text: 'Awarded by the Survey and Evaluation Institute, the Vietnam Union of Science for Business Development and Dat Viet Media.' },
+      { year: '2022', image: '/images/company/award-2022', imageAlt: 'Sao Khue 2022 trophy and certificate for HrOnline', title: 'Sao Khue 2022', text: 'Given by the Vietnam Software and IT Services Association (VINASA) to the HrOnline HR management platform.' },
+      { year: '2021', image: '/images/company/award-2021', imageAlt: 'Vietnam Top Brand 2021 trophy and certificate for SoftOne', title: 'Vietnam Top Brand 2021', text: 'The “Vietnam Top Brand 2021” programme organised by Asia Business Center.' },
+      { year: '2020', image: '/images/company/award-2020', imageAlt: 'Top 10 Trusted Brands 2020 trophy and certificate for HrOnline', title: 'Top 10 Trusted Brands – Quality Products – Reliable Services', text: 'Awarded by the Survey and Evaluation Institute, the Vietnam Union of Science for Business Development and Dat Viet Media.' },
     ],
     techTitle: 'Technology capabilities',
     tech: [

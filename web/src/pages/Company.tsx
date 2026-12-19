@@ -159,12 +159,16 @@ export function About({ page }: { page: PageDef }) {
         <SectionHead title={a.awardsTitle} lead={a.awardsNote} id="h-awards" />
         <ul className="grid gap-5 md:grid-cols-3" data-testid="about-awards">
           {a.awards.map(x => (
-            <li key={x.title} className="flex gap-4 rounded-2xl bg-white p-6 shadow-card ring-1 ring-slate-200">
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-amber-50 text-amber-600 ring-1 ring-amber-200"><Award className="h-6 w-6" aria-hidden="true" /></span>
-              <div>
-                <p className="font-display text-sm font-bold text-accent-700">{x.year}</p>
-                <h3 className="mt-0.5 font-display text-[17px] font-bold leading-snug text-ink">{x.title}</h3>
-                <p className="mt-1.5 text-[14.5px] leading-relaxed text-ink-muted">{x.text}</p>
+            <li key={x.title} className="flex flex-col overflow-hidden rounded-2xl bg-white shadow-card ring-1 ring-slate-200">
+              <img src={`${x.image}.webp`} srcSet={`${x.image}-280.webp 280w, ${x.image}.webp 560w`} sizes="(min-width: 768px) 380px, 100vw"
+                width={560} height={470} loading="lazy" decoding="async" alt={x.imageAlt} className="aspect-[6/5] w-full object-cover" />
+              <div className="flex gap-3.5 border-t border-slate-100 p-6">
+                <Award className="mt-0.5 h-6 w-6 shrink-0 text-amber-600" aria-hidden="true" />
+                <div>
+                  <p className="font-display text-sm font-bold text-accent-700">{x.year}</p>
+                  <h3 className="mt-0.5 font-display text-[17px] font-bold leading-snug text-ink">{x.title}</h3>
+                  <p className="mt-1.5 text-[14.5px] leading-relaxed text-ink-muted">{x.text}</p>
+                </div>
               </div>
             </li>
           ))}

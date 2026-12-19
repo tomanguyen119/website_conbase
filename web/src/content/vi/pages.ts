@@ -170,9 +170,9 @@ export const pages = {
     awardsTitle: 'Giải thưởng của đội ngũ',
     awardsNote: 'Các giải thưởng dưới đây trao cho Công ty CP Giải pháp Công nghệ Phần mềm SoftOne và sản phẩm HrOnline. ConBase là sản phẩm mới nên chưa có giải thưởng riêng.',
     awards: [
-      { year: '2022', title: 'Sao Khuê 2022', text: 'Hiệp hội Phần mềm và Dịch vụ CNTT Việt Nam (VINASA) trao cho sản phẩm Nền tảng quản lý nhân sự HrOnline.' },
-      { year: '2021', title: 'Thương hiệu hàng đầu Việt Nam 2021', text: 'Chương trình “Vietnam Top Brand 2021” do Asia Business Center tổ chức.' },
-      { year: '2020', title: 'Top 10 Thương hiệu uy tín – Sản phẩm chất lượng – Dịch vụ tin dùng', text: 'Do Viện khảo sát đánh giá, Liên hiệp Khoa học Phát triển doanh nghiệp Việt Nam và Đất Việt Media trao tặng.' },
+      { year: '2022', image: '/images/company/award-2022', imageAlt: 'Cúp và giấy chứng nhận Sao Khuê 2022 của HrOnline', title: 'Sao Khuê 2022', text: 'Hiệp hội Phần mềm và Dịch vụ CNTT Việt Nam (VINASA) trao cho sản phẩm Nền tảng quản lý nhân sự HrOnline.' },
+      { year: '2021', image: '/images/company/award-2021', imageAlt: 'Cúp và giấy chứng nhận Thương hiệu hàng đầu Việt Nam 2021 của SoftOne', title: 'Thương hiệu hàng đầu Việt Nam 2021', text: 'Chương trình “Vietnam Top Brand 2021” do Asia Business Center tổ chức.' },
+      { year: '2020', image: '/images/company/award-2020', imageAlt: 'Cúp và giấy chứng nhận Top 10 Thương hiệu uy tín 2020 của HrOnline', title: 'Top 10 Thương hiệu uy tín – Sản phẩm chất lượng – Dịch vụ tin dùng', text: 'Do Viện khảo sát đánh giá, Liên hiệp Khoa học Phát triển doanh nghiệp Việt Nam và Đất Việt Media trao tặng.' },
     ],
     techTitle: 'Năng lực công nghệ',
     tech: [
