@@ -21,6 +21,30 @@
   - trước khi nâng, kiểm tra danh sách hệ điều hành mà .NET 10 hỗ trợ: có thể không còn Windows Server 2016.
 - **Node.js 22** (chỉ dùng để build website) hết hỗ trợ tháng 4/2027. Khi đó chuyển sang Node 24 LTS nếu bản này còn chạy được trên máy chủ.
 
+## Cách nhanh: gói cài sẵn (khuyên dùng)
+
+Không muốn build trên máy chủ thì dùng **gói cài sẵn** `conbase-iis-<ngày>-<commit>.zip`:
+- website và API nhận form đã build sẵn;
+- máy chủ **không** cần Node.js, .NET SDK hay Git.
+
+Lấy gói ở một trong hai nơi:
+- GitHub → tab **Actions** → workflow **IIS package** → **Run workflow** → mở lần chạy → tải artifact `conbase-iis-package`;
+- tự build: `deploy/windows/build-package.sh`.
+
+Cài đặt: làm theo file `DOC-TRUOC.txt` trong gói.
+1. Cài 4 phần mềm: URL Rewrite, ARR, ASP.NET Core 8 Hosting Bundle, SQL Server Express. Khởi động lại máy.
+2. Giải nén gói.
+3. Chạy `cai-dat.ps1` bằng quyền Administrator. Script hỏi email và mật khẩu quản trị website rồi tự làm phần còn lại.
+4. Trỏ DNS về máy chủ.
+5. Bật HTTPS bằng win-acme.
+
+Cập nhật: giải nén gói mới, chạy lại `cai-dat.ps1`.
+
+Khác với cách build trên máy chủ (các bước bên dưới), bài viết hẹn giờ **không tự lên mỗi sáng**. Gói build ngày nào chỉ
+có bài đã đến ngày đăng tính tới ngày đó; muốn bài mới lên thì cài gói mới hơn (ví dụ mỗi tuần một lần).
+
+Các bước dưới đây là cách **build trên máy chủ**, có lịch đăng bài tự động mỗi sáng.
+
 ## Đã kiểm tra đến đâu
 
 Các script trong `deploy/windows/` đã được chạy thử ngày 19/12/2026 trên **Windows Server 2022** (máy ảo GitHub
