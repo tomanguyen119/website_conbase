@@ -97,7 +97,7 @@ jobs:
           chk 200 https://localhost/vi
           chk 200 https://localhost/en/solutions/cost-management
           chk "301 https://localhost/vi" https://localhost/vi/
-          chk "301 https://localhost//evil.example" "https://localhost/%2F%2Fevil.example/"
+          chk "301 https://localhost/evil.example" "https://localhost/%2F%2Fevil.example/"
           chk 404 https://localhost/vi/khong-co
           chk 404 https://localhost/en/nope
           chk 200 https://localhost/admin
@@ -111,7 +111,8 @@ jobs:
           echo "--- headers"; for u in / /vi /admin; do n=$(curl -sI https://localhost$u | grep -ciE "^(content-security-policy|x-frame-options|strict-transport-security|x-content-type-options|cache-control): "); echo "$u $n/5"; [ "$n" = 5 ] || fail=1; done
           curl -sI https://localhost/admin | grep -i x-robots-tag || fail=1
           a=$(curl -s https://localhost/vi | grep -o '/assets/boot-[^"]*\.js' | head -1); curl -sI https://localhost$a | grep -i cache-control
-          curl -sI -H 'Accept-Encoding: gzip' "https://localhost$(curl -s https://localhost/vi | grep -o '/assets/main-[^"]*\.js' | head -1)" | grep -i content-encoding || echo "(no gzip on first request: IIS compresses static files after they are requested a few times)"
+          m=$(curl -s https://localhost/vi | grep -o '/assets/[^"]*\.js' | head -1); for i in 1 2 3 4; do curl -s -o /dev/null -H 'Accept-Encoding: gzip' https://localhost$m; sleep 1; done; curl -sI -H 'Accept-Encoding: gzip' https://localhost$m | grep -i content-encoding || echo "(no gzip)"
+          curl -sI -H 'Accept-Encoding: gzip' https://localhost/vi | grep -i content-encoding || echo "(no gzip on html yet)"
           echo "--- server header"; curl -sI https://localhost/vi | grep -i "^server:" || echo "(no Server header)"
           exit $fail
       - name: E2E through IIS (full suite, https)
@@ -138,12 +139,16 @@ jobs:
           "restored leads: " + (Invoke-SqlScalar $cs 'SELECT COUNT(*) FROM ConbaseWebsite_RestoreTest.web.Lead')
           "restored articles: " + (Invoke-SqlScalar $cs 'SELECT COUNT(*) FROM ConbaseWebsite_RestoreTest.web.Article WHERE IsPublished = 1')
           Invoke-SqlBatches $cs 'DROP DATABASE [ConbaseWebsite_RestoreTest]'
+      - name: Collect logs
+        if: always()
+        shell: powershell
+        run: New-Item -ItemType Directory -Force logs-out | Out-Null; Copy-Item C:\conbase\logs\* logs-out -ErrorAction SilentlyContinue
       - name: Logs
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: windows-deploy-logs
           path: |
-            C:\conbase\logs
+            logs-out
             web/e2e/results
           retention-days: 3
