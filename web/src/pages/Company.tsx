@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Award, Building2, Check, Cpu, Eye, Flame, HeartHandshake, Layers, Lightbulb, MapPin, Scale, ShieldCheck, Sparkles, Target, UserRound, Users } from 'lucide-react';
+import { ArrowRight, Award, Building2, Check, Cpu, Eye, Flame, HeartHandshake, Layers, Lightbulb, MapPin, Scale, ShieldCheck, Sparkles, Target, Users } from 'lucide-react';
 import type { PageDef } from '../i18n/routes';
 import { useLocale } from '../i18n/context';
 import { trailFor } from '../seo/head';
@@ -175,12 +175,15 @@ export function About({ page }: { page: PageDef }) {
         <div className="grid gap-12 lg:grid-cols-2">
           <div>
             <h2 id="h-team" className="font-display text-2xl font-bold text-ink sm:text-3xl">{a.founderTitle}</h2>
-            <div className="mt-6 flex gap-5 rounded-2xl border border-slate-200 p-6">
-              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand"><UserRound className="h-7 w-7" aria-hidden="true" /></span>
-              <div><p className="font-display text-xl font-bold text-ink">{a.founderName}</p><p className="text-sm font-semibold text-accent-700">{a.founderRole}</p><p className="mt-2 text-[15px] leading-relaxed text-ink-muted">{a.founderText}</p></div>
+            <div className="mt-6 grid gap-6 overflow-hidden rounded-2xl bg-navy text-white sm:grid-cols-[220px_1fr]" data-testid="about-founder">
+              <img src="/images/company/founder.webp" srcSet="/images/company/founder-320.webp 320w, /images/company/founder.webp 640w" sizes="(min-width: 640px) 220px, 100vw"
+                width={640} height={800} loading="lazy" decoding="async" alt={a.founderPhotoAlt} className="h-full w-full object-cover sm:aspect-auto aspect-[4/5]" />
+              <div className="flex flex-col justify-center p-6 sm:py-8 sm:pl-0 sm:pr-8">
+                <p className="font-display text-2xl font-bold">{a.founderName}</p>
+                <p className="mt-1 text-sm font-semibold text-accent">{a.founderRole}</p>
+                <p className="mt-4 text-[15.5px] leading-relaxed text-white/85">{a.founderText}</p>
+              </div>
             </div>
-            <h2 className="mt-10 font-display text-2xl font-bold text-ink">{a.teamTitle}</h2>
-            <p className="mt-3 text-[15.5px] leading-relaxed text-ink-muted">{a.teamText}</p>
             <h2 className="mt-10 font-display text-2xl font-bold text-ink">{a.xflowTitle}</h2>
             <p className="mt-3 text-[15.5px] leading-relaxed text-ink-muted">{a.xflowText}</p>
           </div>
@@ -191,6 +194,17 @@ export function About({ page }: { page: PageDef }) {
               <LinkButton to={path('platform')} variant="outline" arrow>{c.ui.nav.platform}</LinkButton>
               {site.appUrl && <LinkButton to={site.appUrl} variant="ghost">{c.ui.nav.signIn}</LinkButton>}
             </div>
+          </div>
+        </div>
+        <div className="mt-16 grid items-center gap-10 lg:grid-cols-[1.35fr_1fr]">
+          <figure>
+            <img src="/images/company/team.webp" srcSet="/images/company/team-800.webp 800w, /images/company/team.webp 1448w" sizes="(min-width: 1024px) 700px, 100vw"
+              width={1448} height={1086} loading="lazy" decoding="async" alt={a.teamPhotoAlt} className="w-full rounded-2xl shadow-card ring-1 ring-slate-200" />
+            <figcaption className="mt-3 text-sm text-ink-soft">{a.teamPhotoCaption}</figcaption>
+          </figure>
+          <div>
+            <h2 className="font-display text-2xl font-bold text-ink sm:text-3xl">{a.teamTitle}</h2>
+            <p className="mt-4 text-[16.5px] leading-relaxed text-ink-muted">{a.teamText}</p>
           </div>
         </div>
       </Section>
