@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Check, Cpu, Eye, Layers, ShieldCheck, Target, UserRound } from 'lucide-react';
+import { ArrowRight, Award, Building2, Check, Cpu, Eye, Flame, HeartHandshake, Layers, Lightbulb, MapPin, Scale, ShieldCheck, Sparkles, Target, UserRound, Users } from 'lucide-react';
 import type { PageDef } from '../i18n/routes';
 import { useLocale } from '../i18n/context';
 import { trailFor } from '../seo/head';
@@ -58,29 +58,119 @@ export function Platform({ page }: { page: PageDef }) {
 export function About({ page }: { page: PageDef }) {
   const { c, locale, path } = useLocale();
   const a = c.pages.about;
+  const valueIcons = [Flame, HeartHandshake, Scale, Lightbulb];
+  const ecoIcons = [Building2, Users, Sparkles];
   return (
     <>
-      <PageHero trail={trailFor(page, locale)} eyebrow={a.eyebrow} title={a.title} lead={a.lead}>
+      <PageHero trail={trailFor(page, locale)} eyebrow={a.eyebrow} title={a.title} lead={a.lead}
+        aside={
+          <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-white/20 shadow-card ring-1 ring-navy" data-testid="about-stats">
+            {a.stats.map(s => (
+              <div key={s.label} className="flex flex-col justify-between bg-navy p-6 sm:p-7">
+                <dt className="order-2 mt-2 text-[14.5px] leading-snug text-white/75">{s.label}</dt>
+                <dd className="order-1 font-display text-4xl font-extrabold tracking-tight text-accent sm:text-[44px]">{s.value}</dd>
+              </div>
+            ))}
+          </dl>
+        }>
         <p className="mt-6 font-display text-lg font-bold text-accent-700">{c.ui.footer.slogan}</p>
       </PageHero>
-      <Section labelledBy="h-vm">
-        <h2 id="h-vm" className="sr-only">{a.vision.title} · {a.mission.title}</h2>
-        <div className="grid gap-6 md:grid-cols-2">
-          {[{ ...a.vision, Icon: Eye }, { ...a.mission, Icon: Target }].map(({ title, text, Icon }) => (
-            <div key={title} className="rounded-2xl bg-navy p-8 text-white">
-              <Icon className="h-7 w-7 text-accent" aria-hidden="true" />
-              <h3 className="mt-4 font-display text-2xl font-bold">{title}</h3>
-              <p className="mt-3 text-[16px] leading-relaxed text-white/80">{text}</p>
-            </div>
-          ))}
+
+      <Section labelledBy="h-story">
+        <div className="grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-[0.14em] text-accent-700">{a.storyEyebrow}</p>
+            <h2 id="h-story" className="mt-3 font-display text-[28px] font-bold leading-tight text-ink sm:text-[34px]">{a.storyTitle}</h2>
+            <div className="mt-6 space-y-5">{a.story.map(t => <p key={t} className="text-[16.5px] leading-relaxed text-ink-muted">{t}</p>)}</div>
+          </div>
+          <div>
+            <h3 className="font-display text-xl font-bold text-ink">{a.timelineTitle}</h3>
+            <ol className="relative mt-6 space-y-6 border-l-2 border-brand-100 pl-7" data-testid="about-timeline">
+              {a.timeline.map((t, i) => (
+                <li key={t.year + t.title} className="relative">
+                  <span className={`absolute -left-[37px] top-1 flex h-4 w-4 items-center justify-center rounded-full ring-4 ring-white ${i === a.timeline.length - 1 ? 'bg-accent' : 'bg-brand'}`} aria-hidden="true" />
+                  <p className="font-display text-sm font-bold text-accent-700">{t.year}</p>
+                  <p className="mt-0.5 font-display text-[17px] font-bold text-ink">{t.title}</p>
+                  <p className="mt-1 text-[15px] leading-relaxed text-ink-muted">{t.text}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
       </Section>
-      <Section tone="canvas" labelledBy="h-philosophy">
-        <SectionHead title={a.philosophyTitle} id="h-philosophy" />
+
+      <Section tone="canvas" labelledBy="h-vm">
+        <h2 id="h-vm" className="sr-only">{a.vision.title} · {a.mission.title}</h2>
+        <div className="grid gap-6 lg:grid-cols-2">
+          <div className="rounded-2xl bg-navy p-8 text-white sm:p-10">
+            <Eye className="h-8 w-8 text-accent" aria-hidden="true" />
+            <h3 className="mt-4 font-display text-2xl font-bold">{a.vision.title}</h3>
+            <p className="mt-3 text-[17px] leading-relaxed text-white/85">{a.vision.text}</p>
+          </div>
+          <div className="rounded-2xl bg-white p-8 shadow-card ring-1 ring-slate-200 sm:p-10">
+            <Target className="h-8 w-8 text-brand" aria-hidden="true" />
+            <h3 className="mt-4 font-display text-2xl font-bold text-ink">{a.mission.title}</h3>
+            <p className="mt-3 text-[17px] leading-relaxed text-ink">{a.mission.text}</p>
+            <ul className="mt-5 space-y-2.5">{a.missionPoints.map(t => <li key={t} className="flex gap-2.5 text-[15px] leading-relaxed text-ink-muted"><Check className="mt-1 h-4 w-4 shrink-0 text-brand" aria-hidden="true" />{t}</li>)}</ul>
+          </div>
+        </div>
+      </Section>
+
+      <Section labelledBy="h-values">
+        <SectionHead title={a.valuesTitle} id="h-values" />
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {a.philosophy.map(x => <li key={x.title} className="rounded-2xl bg-white p-6 shadow-card ring-1 ring-slate-200"><h3 className="font-display text-[17px] font-bold text-ink">{x.title}</h3><p className="mt-2 text-[15px] leading-relaxed text-ink-muted">{x.text}</p></li>)}
+          {a.values.map((x, i) => { const Icon = valueIcons[i % valueIcons.length]; return (
+            <li key={x.title} className="rounded-2xl border border-slate-200 p-6 transition hover:-translate-y-0.5 hover:shadow-card">
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent/10 text-accent-700"><Icon className="h-6 w-6" aria-hidden="true" /></span>
+              <h3 className="mt-4 font-display text-lg font-bold text-ink">{x.title}</h3>
+              <p className="mt-2 text-[15px] leading-relaxed text-ink-muted">{x.text}</p>
+            </li>
+          ); })}
         </ul>
       </Section>
+
+      <Section tone="canvas" labelledBy="h-philosophy">
+        <SectionHead title={a.philosophyTitle} id="h-philosophy" />
+        <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {a.philosophy.map((x, i) => (
+            <li key={x.title} className="rounded-2xl bg-white p-6 shadow-card ring-1 ring-slate-200">
+              <span className="font-display text-3xl font-extrabold text-brand" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <h3 className="mt-2 font-display text-[17px] font-bold text-ink">{x.title}</h3>
+              <p className="mt-2 text-[15px] leading-relaxed text-ink-muted">{x.text}</p>
+            </li>
+          ))}
+        </ol>
+      </Section>
+
+      <Section labelledBy="h-eco">
+        <SectionHead title={a.ecosystemTitle} lead={a.ecosystemLead} id="h-eco" />
+        <ul className="grid gap-5 md:grid-cols-3">
+          {a.ecosystem.map((x, i) => { const Icon = ecoIcons[i % ecoIcons.length]; return (
+            <li key={x.title} className={`rounded-2xl p-7 ${i === 0 ? 'bg-navy text-white' : 'border border-slate-200 bg-white'}`}>
+              <Icon className={`h-8 w-8 ${i === 0 ? 'text-accent' : 'text-brand'}`} aria-hidden="true" />
+              <h3 className={`mt-4 font-display text-xl font-bold ${i === 0 ? 'text-white' : 'text-ink'}`}>{x.title}</h3>
+              <p className={`mt-2 text-[15px] leading-relaxed ${i === 0 ? 'text-white/80' : 'text-ink-muted'}`}>{x.text}</p>
+            </li>
+          ); })}
+        </ul>
+      </Section>
+
+      <Section tone="canvas" labelledBy="h-awards">
+        <SectionHead title={a.awardsTitle} lead={a.awardsNote} id="h-awards" />
+        <ul className="grid gap-5 md:grid-cols-3" data-testid="about-awards">
+          {a.awards.map(x => (
+            <li key={x.title} className="flex gap-4 rounded-2xl bg-white p-6 shadow-card ring-1 ring-slate-200">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-amber-50 text-amber-600 ring-1 ring-amber-200"><Award className="h-6 w-6" aria-hidden="true" /></span>
+              <div>
+                <p className="font-display text-sm font-bold text-accent-700">{x.year}</p>
+                <h3 className="mt-0.5 font-display text-[17px] font-bold leading-snug text-ink">{x.title}</h3>
+                <p className="mt-1.5 text-[14.5px] leading-relaxed text-ink-muted">{x.text}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
       <Section labelledBy="h-team">
         <div className="grid gap-12 lg:grid-cols-2">
           <div>
@@ -103,6 +193,18 @@ export function About({ page }: { page: PageDef }) {
             </div>
           </div>
         </div>
+      </Section>
+
+      <Section tone="canvas" labelledBy="h-offices">
+        <SectionHead title={a.officesTitle} lead={a.companyName} id="h-offices" />
+        <ul className="grid gap-5 md:grid-cols-3" data-testid="about-offices">
+          {a.offices.map(o => (
+            <li key={o.address} className="flex gap-3.5 rounded-2xl bg-white p-6 shadow-card ring-1 ring-slate-200">
+              <MapPin className="mt-0.5 h-6 w-6 shrink-0 text-accent" aria-hidden="true" />
+              <div><p className="font-display text-[17px] font-bold text-ink">{o.city}</p><address className="mt-1 text-[15px] not-italic leading-relaxed text-ink-muted">{o.address}</address></div>
+            </li>
+          ))}
+        </ul>
       </Section>
       <CtaBand />
     </>

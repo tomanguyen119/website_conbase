@@ -36,11 +36,11 @@ export function Header() {
   }, []);
   useEffect(() => { document.body.style.overflow = mobile ? 'hidden' : ''; }, [mobile]);
 
-  const navLink = 'whitespace-nowrap rounded-md px-2.5 py-2 text-[15px] font-medium text-ink hover:text-brand';
+  const navLink = 'whitespace-nowrap rounded-md px-2 py-2 text-[15px] font-medium text-ink hover:text-brand';
   const toggle = (m: Menu) => setOpen(o => (o === m ? null : m));
   const trigger = (m: Exclude<Menu, null>, label: string) => (
     <button type="button" aria-expanded={open === m} aria-controls={`menu-${m}`} onClick={() => toggle(m)}
-      className={`inline-flex items-center gap-1 whitespace-nowrap rounded-md px-2.5 py-2 text-[15px] font-medium transition-colors hover:text-brand ${open === m ? 'text-brand' : 'text-ink'}`}>
+      className={`inline-flex items-center gap-1 whitespace-nowrap rounded-md px-2 py-2 text-[15px] font-medium transition-colors hover:text-brand ${open === m ? 'text-brand' : 'text-ink'}`}>
       {label}<ChevronDown className={`h-4 w-4 transition-transform ${open === m ? 'rotate-180' : ''}`} aria-hidden="true" />
     </button>
   );
@@ -71,7 +71,7 @@ export function Header() {
             <li>{trigger('industries', c.ui.nav.industries)}</li>
             <li>
               <Link to={path('pricing')} onClick={() => track('click_pricing', { placement: 'header' })} aria-current={pathname === path('pricing') ? 'page' : undefined}
-                className="relative inline-flex items-center gap-1.5 whitespace-nowrap rounded-md px-2.5 py-2 text-[15px] font-semibold text-brand hover:text-brand-700">
+                className="relative inline-flex items-center gap-1.5 whitespace-nowrap rounded-md px-2 py-2 text-[15px] font-semibold text-brand hover:text-brand-700">
                 <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />{c.ui.nav.pricing}
               </Link>
             </li>
@@ -121,16 +121,16 @@ export function Header() {
           )}
         </nav>
 
-        <div className="hidden items-center gap-2 xl:flex">
+        <div className="hidden shrink-0 items-center gap-2 xl:flex">
           {langLink}
           {site.appUrl && <a href={site.appUrl} className="px-2 text-sm font-medium text-ink-muted hover:text-brand" rel="noopener">{c.ui.nav.signIn}</a>}
-          <LinkButton to={path('demo')} variant="outline" size="sm" event="click_demo" className="hidden 2xl:inline-flex">{c.ui.cta.demo}</LinkButton>
-          <LinkButton to={path('consultation')} variant="accent" size="sm" event="click_consultation">{c.ui.cta.consult}</LinkButton>
+          <LinkButton to={path('demo')} variant="outline" size="sm" event="click_demo" className="hidden whitespace-nowrap 2xl:inline-flex">{c.ui.cta.demo}</LinkButton>
+          <LinkButton to={path('consultation')} variant="accent" size="sm" event="click_consultation" className="whitespace-nowrap">{c.ui.cta.consult}</LinkButton>
         </div>
 
         <div className="flex items-center gap-1 xl:hidden">
           {langLink}
-          <LinkButton to={path('consultation')} variant="accent" size="sm" event="click_consultation" className="ml-1 hidden md:inline-flex">{c.ui.cta.consult}</LinkButton>
+          <LinkButton to={path('consultation')} variant="accent" size="sm" event="click_consultation" className="ml-1 hidden whitespace-nowrap md:inline-flex">{c.ui.cta.consult}</LinkButton>
           <button type="button" onClick={() => setMobile(m => !m)} aria-expanded={mobile} aria-controls="mobile-menu" aria-label={mobile ? c.ui.nav.close : c.ui.nav.menu} className="rounded-md p-2 text-ink">
             {mobile ? <X className="h-6 w-6" aria-hidden="true" /> : <Menu className="h-6 w-6" aria-hidden="true" />}
           </button>
