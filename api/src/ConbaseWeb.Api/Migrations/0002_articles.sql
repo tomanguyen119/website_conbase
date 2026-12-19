@@ -15,8 +15,8 @@ CREATE TABLE web.Article (
     RelatedKeys    VARCHAR(1000)  NOT NULL,           -- comma-separated article keys
     ReadingMinutes SMALLINT       NOT NULL,
     WordCount      INT            NOT NULL,
-    BodyJson       NVARCHAR(MAX)  NOT NULL CONSTRAINT CK_Article_BodyJson CHECK (ISJSON(BodyJson) = 1),
-    FaqJson        NVARCHAR(MAX)  NOT NULL CONSTRAINT CK_Article_FaqJson CHECK (ISJSON(FaqJson) = 1),
+    BodyJson       NVARCHAR(MAX)  NOT NULL,
+    FaqJson        NVARCHAR(MAX)  NOT NULL,
     ContentHash    CHAR(64)       NOT NULL,
     PublishedOn    DATE           NOT NULL,
     UpdatedOn      DATE           NULL,
@@ -26,6 +26,11 @@ CREATE TABLE web.Article (
     CONSTRAINT UQ_Article_Key_Locale UNIQUE (ArticleKey, Locale),
     CONSTRAINT UQ_Article_Locale_Slug UNIQUE (Locale, Slug)
 );
+GO
+-- JSON validation needs SQL Server 2016+ (ISJSON). On SQL Server 2014 the check is skipped: the content comes only from
+-- the generated, validated articles.sql. Dynamic SQL so that 2014 never compiles ISJSON.
+IF CAST(SERVERPROPERTY('ProductMajorVersion') AS INT) >= 13
+  EXEC(N'ALTER TABLE web.Article ADD CONSTRAINT CK_Article_BodyJson CHECK (ISJSON(BodyJson) = 1), CONSTRAINT CK_Article_FaqJson CHECK (ISJSON(FaqJson) = 1);');
 GO
 CREATE INDEX IX_Article_List ON web.Article (Locale, IsPublished, PublishedOn DESC) INCLUDE (Slug, Title, Category);
 GO

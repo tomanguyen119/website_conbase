@@ -7,7 +7,7 @@ name: IIS package
 on:
   push:
     branches: [main]
-    paths: ['deploy/windows/**', '.github/workflows/iis-package.yml']
+    paths: ['deploy/windows/**', 'api/src/**', '.github/workflows/iis-package.yml']
   workflow_dispatch:
 
 concurrency:
@@ -39,6 +39,10 @@ jobs:
   test-windows:
     needs: build
     runs-on: windows-2022
+    strategy:
+      fail-fast: false
+      matrix:
+        sql: ['2022', '2014']   # 2014: the website database on an older SQL Server, as on some ERP servers
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
@@ -50,9 +54,12 @@ jobs:
         shell: powershell
         run: |
           Install-WindowsFeature Web-Server | Out-Null
-          choco install urlrewrite iis-arr dotnet-8.0-windowshosting sql-server-express -y --no-progress
+          choco install urlrewrite iis-arr dotnet-8.0-windowshosting -y --no-progress
+          if ($LASTEXITCODE) { exit 1 }
+          if ('${{ matrix.sql }}' -eq '2014') { choco install mssqlserver2014express -y --no-progress } else { choco install sql-server-express -y --no-progress }
           if ($LASTEXITCODE) { exit 1 }
           iisreset
+          Get-Service 'MSSQL*' | Format-Table Name, Status -AutoSize
       - name: Unzip and run cai-dat.ps1 (first install)
         shell: powershell
         run: |
@@ -60,6 +67,9 @@ jobs:
           $dir = (Get-ChildItem C:\cai-dat -Directory)[0].FullName
           powershell -ExecutionPolicy Bypass -File "$dir\cai-dat.ps1" -SiteHost localhost -AdminEmail admin@example.test -AdminPassword 'DevOnly#Passw0rd!'
           if ($LASTEXITCODE) { Get-EventLog -LogName Application -Newest 10 | Format-List TimeGenerated, Source, Message; exit 1 }
+          $v = Select-String -Path C:\conbase\logs\install-*.log -Pattern 'SQL Server \d+\.' | Select-Object -First 1
+          "$v"
+          if ("$v" -notmatch "SQL Server $(@{ '2014' = '12'; '2022' = '16' }['${{ matrix.sql }}'])\.") { 'unexpected SQL Server version'; exit 1 }
           Invoke-RestMethod http://127.0.0.1:5090/api/health
           $s = Get-Content C:\conbase\secrets\appsettings.Production.json -Raw
           if ($s -match 'Passw0rd') { 'admin password still on disk'; exit 1 } else { 'admin password removed from the settings file' }
@@ -120,4 +130,4 @@ jobs:
         run: New-Item -ItemType Directory -Force logs-out | Out-Null; Copy-Item C:\conbase\logs\* logs-out -ErrorAction SilentlyContinue
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: iis-package-test-logs, path: logs-out, retention-days: 7 }
+        with: { name: 'iis-package-test-logs-sql${{ matrix.sql }}', path: logs-out, retention-days: 7 }

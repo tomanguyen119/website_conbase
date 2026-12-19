@@ -47,6 +47,9 @@ try {
     }
     if ($missing) { throw ("Missing: " + ($missing -join ', ') + ". Install them (DOC-TRUOC.txt, step 1), restart the server, then run this script again.") }
     try { [void](Invoke-SqlScalar $sqlMaster 'SELECT 1') } catch { throw "Cannot connect to SQL Server '$SqlInstance' as the current Windows user. Install SQL Server Express (instance SQLEXPRESS) and add this user as SQL administrator, or pass -SqlInstance. ($($_.Exception.Message))" }
+    $sqlVersion = [string](Invoke-SqlScalar $sqlMaster "SELECT CAST(SERVERPROPERTY('ProductVersion') AS nvarchar(50)) + N' ' + CAST(SERVERPROPERTY('Edition') AS nvarchar(100))")
+    Write-Log "SQL Server $sqlVersion on $SqlInstance"
+    if ([int]($sqlVersion.Split('.')[0]) -lt 12) { throw 'SQL Server 2014 or newer is required.' }
 
     # 2. Folders and permissions (SIDs, so localized Windows works too)
     $admins = '*S-1-5-32-544'; $system = '*S-1-5-18'
