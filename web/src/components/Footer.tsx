@@ -59,7 +59,7 @@ export function Footer() {
           </div>
         </div>
         <div className="mt-14 flex flex-col gap-3 border-t border-white/10 pt-6 text-sm text-white/60 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} ConBase. {f.rights}</p>
+          <div><p>© {new Date().getFullYear()} ConBase. {f.rights}</p><p className="mt-1 text-[13px] text-white/50" data-testid="footer-legal">{f.legal}</p></div>
           <Link to={path('privacy')} className="hover:text-white">{f.privacy}</Link>
         </div>
       </Container>

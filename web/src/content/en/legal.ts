@@ -7,7 +7,7 @@ export const legal: LegalContent = {
   updatedLabel: 'Version',
   intro: 'This policy explains how xFlow AI – the developer of ConBase – processes the personal data you provide when using this website, in line with Vietnam Decree 13/2023/ND-CP on personal data protection and related Vietnamese law.',
   sections: [
-    { title: '1. Data controller and processor', paragraphs: ['xFlow AI, the developer and provider of ConBase, is the controller and processor of personal data collected through this website.'] },
+    { title: '1. Data controller and processor', paragraphs: ['xFlow Technology Company Limited (xFlow AI) – tax code 0319263941, head office: No. 19, Street 32, Rio Vista Urban Area, Phuoc Long Ward, Ho Chi Minh City – develops and provides ConBase and is the controller and processor of personal data collected through this website.'] },
     { title: '2. Data we collect', items: [
       'Data you enter in the consultation / demo / quote forms: full name, company, job title, phone, email, industry, company size, number of projects, number of legal entities, package of interest, modules of interest, requirements and preferred contact time.',
       '“Call me back” form: only your name and phone number.',

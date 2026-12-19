@@ -12,6 +12,8 @@ export const site = {
   brand: 'ConBase',
   fullName: 'ConBase Construction ERP',
   developer: 'xFlow AI',
+  /** The legal entity behind ConBase / xFlow AI (business registration). */
+  legalEntity: { name: 'Công ty TNHH Công nghệ xFlow', nameEn: 'xFlow Technology Company Limited', taxId: '0319263941', addressCountry: 'VN', addressLocality: 'Thành phố Hồ Chí Minh', streetAddress: 'Số 19, Đường số 32, Khu đô thị Rio Vista, Phường Phước Long' },
   contact: {
     phone: clean(env.VITE_CONTACT_PHONE), // display form, e.g. "0901 234 567"
     email: clean(env.VITE_CONTACT_EMAIL),

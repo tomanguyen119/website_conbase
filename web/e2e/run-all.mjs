@@ -105,6 +105,12 @@ await run('pages', async () => {
   await page.waitForFunction(() => { const v = document.querySelector('[data-testid=brand-video] video'); return v && v.currentTime > 0.5 && !v.paused; }, null, { timeout: 15000 }).catch(() => {});
   const playing = await film.locator('video').evaluate(v => v.currentTime > 0.5 && !v.paused && v.controls);
   record('pages', 'home brand film: preload=none, 206 byte ranges, plays with controls after the play button', preload === 'none' && range.status() === 206 && range.headers()['content-type'] === 'video/mp4' && playing, `preload=${preload} status=${range.status()} playing=${playing}`);
+  // Legal entity (business registration): about page, footer and the privacy policy name the same company and tax code.
+  await page.goto(BASE + '/vi/gioi-thieu');
+  const offices = await page.getByTestId('about-offices').locator('li').count();
+  const officeLead = await page.locator('section[aria-labelledby=h-offices]').innerText();
+  const footLegal = await page.getByTestId('footer-legal').innerText();
+  record('pages', 'about + footer name Công ty TNHH Công nghệ xFlow with tax code and head office', offices === 4 && /Công ty TNHH Công nghệ xFlow[\s\S]*0319263941/.test(officeLead) && /Rio Vista/.test(officeLead) && /0319263941/.test(footLegal), `${offices} offices`);
   const r404 = await page.request.get(BASE + '/vi/khong-ton-tai');
   record('pages', 'unknown URL returns 404 page', r404.status() === 404 && (await r404.text()).includes('noindex'));
   await ctx.close();

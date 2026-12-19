@@ -7,7 +7,7 @@ export const legal = {
   updatedLabel: 'Phiên bản',
   intro: 'Chính sách này giải thích cách xFlow AI – đơn vị phát triển ConBase – xử lý dữ liệu cá nhân bạn cung cấp khi sử dụng website này, phù hợp với Nghị định 13/2023/NĐ-CP về bảo vệ dữ liệu cá nhân và các quy định pháp luật Việt Nam liên quan.',
   sections: [
-    { title: '1. Bên kiểm soát và xử lý dữ liệu', paragraphs: ['xFlow AI, đơn vị phát triển và cung cấp ConBase, là bên kiểm soát và xử lý dữ liệu cá nhân thu thập qua website này.'] },
+    { title: '1. Bên kiểm soát và xử lý dữ liệu', paragraphs: ['Công ty TNHH Công nghệ xFlow (xFlow AI) – mã số thuế 0319263941, trụ sở: Số 19, Đường số 32, Khu đô thị Rio Vista, Phường Phước Long, TP. Hồ Chí Minh – là đơn vị phát triển và cung cấp ConBase, đồng thời là bên kiểm soát và xử lý dữ liệu cá nhân thu thập qua website này.'] },
     { title: '2. Dữ liệu chúng tôi thu thập', items: [
       'Dữ liệu bạn chủ động nhập vào biểu mẫu đăng ký tư vấn / đặt lịch demo / nhận báo giá: họ tên, tên doanh nghiệp, chức vụ, số điện thoại, email, ngành nghề, quy mô, số dự án, số pháp nhân, gói quan tâm, phân hệ quan tâm, nhu cầu, thời gian mong muốn liên hệ.',
       'Biểu mẫu “Gọi lại cho tôi”: chỉ họ tên và số điện thoại.',

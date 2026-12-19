@@ -56,7 +56,7 @@ export const ui: UiStrings = {
     tagline: 'The complete construction business management platform.',
     slogan: 'Total Control. Cost Optimization. Operational Excellence.',
     solutions: 'Solutions', industries: 'Industries', company: 'Company', contact: 'Contact',
-    poweredBy: 'Powered by', rights: 'All rights reserved by xFlow AI.', privacy: 'Privacy policy',
+    poweredBy: 'Powered by', rights: 'All rights reserved by xFlow Technology Company Limited.', legal: 'xFlow Technology Company Limited · Tax code 0319263941 · Head office: No. 19, Street 32, Rio Vista Urban Area, Phuoc Long Ward, Ho Chi Minh City', privacy: 'Privacy policy',
     contactFallback: 'Send us a request through the consultation form – the ConBase team will get back to you.',
   },
   notFound: { title: 'Page not found', text: 'The page you are looking for does not exist or has moved.', meta: 'Page not found – ConBase' },

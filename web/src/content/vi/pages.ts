@@ -253,8 +253,9 @@ export const pages = {
     teamTitle: 'Đội ngũ phát triển',
     teamText: 'Đội ngũ kết hợp kinh nghiệm triển khai ERP, nghiệp vụ dự toán – chi phí – tài chính xây dựng và kỹ thuật phần mềm, làm việc theo nguyên tắc: mỗi chức năng phải có kiểm thử và tài liệu trước khi bàn giao.',
     officesTitle: 'Văn phòng',
-    companyName: 'Công ty CP Giải pháp Công nghệ Phần mềm SoftOne',
+    companyName: 'Công ty TNHH Công nghệ xFlow (xFlow AI) – Mã số thuế 0319263941',
     offices: [
+      { city: 'Trụ sở chính', address: 'Số 19, Đường số 32, Khu đô thị Rio Vista, Phường Phước Long, TP. Hồ Chí Minh' },
       { city: 'TP. Hồ Chí Minh', address: 'Tầng 8, Tòa nhà Pearl Plaza, 561A Điện Biên Phủ, Phường 25, Quận Bình Thạnh' },
       { city: 'TP. Thủ Đức', address: 'Tầng 16, Tòa nhà S6.02, Vinhomes Grand Park, TP. Thủ Đức, TP. Hồ Chí Minh' },
       { city: 'Hà Nội', address: 'Tầng 2, Tòa nhà 29T1 Hoàng Đạo Thúy, Trung Hòa, Cầu Giấy' },

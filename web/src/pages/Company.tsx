@@ -328,7 +328,7 @@ export function About({ page }: { page: PageDef }) {
 
       <Section tone="canvas" labelledBy="h-offices">
         <SectionHead title={a.officesTitle} lead={a.companyName} id="h-offices" />
-        <ul className="grid gap-5 md:grid-cols-3" data-testid="about-offices">
+        <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-4" data-testid="about-offices">
           {a.offices.map(o => (
             <li key={o.address} className="flex gap-3.5 rounded-2xl bg-white p-6 shadow-card ring-1 ring-slate-200">
               <MapPin className="mt-0.5 h-6 w-6 shrink-0 text-accent" aria-hidden="true" />

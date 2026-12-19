@@ -251,8 +251,9 @@ export const pages: PagesContent = {
     teamTitle: 'Development team',
     teamText: 'The team combines ERP implementation experience, construction estimating – cost – finance expertise and software engineering, and works by one rule: every feature ships with tests and documentation.',
     officesTitle: 'Offices',
-    companyName: 'SoftOne Software Technology Solutions JSC',
+    companyName: 'xFlow Technology Company Limited (xFlow AI) – Tax code 0319263941',
     offices: [
+      { city: 'Head office', address: 'No. 19, Street 32, Rio Vista Urban Area, Phuoc Long Ward, Ho Chi Minh City' },
       { city: 'Ho Chi Minh City', address: '8th floor, Pearl Plaza, 561A Dien Bien Phu, Ward 25, Binh Thanh District' },
       { city: 'Thu Duc City', address: '16th floor, S6.02 building, Vinhomes Grand Park, Thu Duc City, Ho Chi Minh City' },
       { city: 'Hanoi', address: '2nd floor, 29T1 building, Hoang Dao Thuy, Trung Hoa, Cau Giay' },

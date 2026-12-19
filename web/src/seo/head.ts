@@ -88,7 +88,8 @@ function meta(page: PageDef, locale: Locale): { title: string; description: stri
 const organization = () => ({
   '@type': 'Organization', '@id': `${site.url}/#organization`, name: site.brand, alternateName: site.fullName, url: site.url + '/',
   logo: `${site.url}/images/branding/conbase-logo.png`,
-  parentOrganization: { '@type': 'Organization', name: site.developer },
+  parentOrganization: { '@type': 'Organization', name: site.legalEntity.name, alternateName: [site.legalEntity.nameEn, site.developer], taxID: site.legalEntity.taxId,
+    address: { '@type': 'PostalAddress', streetAddress: site.legalEntity.streetAddress, addressLocality: site.legalEntity.addressLocality, addressCountry: site.legalEntity.addressCountry } },
   ...(site.contact.email || site.contact.phone ? { contactPoint: [{ '@type': 'ContactPoint', contactType: 'sales', ...(site.contact.email ? { email: site.contact.email } : {}), ...(site.contact.phone ? { telephone: site.contact.phone } : {}), availableLanguage: ['vi', 'en'] }] } : {}),
 });
 

@@ -55,7 +55,7 @@ export const ui = {
     tagline: 'Nền tảng quản trị doanh nghiệp xây dựng toàn diện.',
     slogan: 'Quản trị toàn diện – Kiểm soát chi phí – Tối ưu hiệu quả.',
     solutions: 'Giải pháp', industries: 'Ngành nghề', company: 'Công ty', contact: 'Liên hệ',
-    poweredBy: 'Powered by', rights: 'Bản quyền thuộc xFlow AI.', privacy: 'Chính sách bảo mật',
+    poweredBy: 'Powered by', rights: 'Bản quyền thuộc Công ty TNHH Công nghệ xFlow.', legal: 'Công ty TNHH Công nghệ xFlow · MST 0319263941 · Trụ sở: Số 19, Đường số 32, KĐT Rio Vista, P. Phước Long, TP. Hồ Chí Minh', privacy: 'Chính sách bảo mật',
     contactFallback: 'Gửi yêu cầu qua biểu mẫu đăng ký tư vấn – đội ngũ ConBase sẽ liên hệ lại.',
   },
   notFound: { title: 'Không tìm thấy trang', text: 'Trang bạn tìm không tồn tại hoặc đã được chuyển.', meta: 'Không tìm thấy trang – ConBase' },
