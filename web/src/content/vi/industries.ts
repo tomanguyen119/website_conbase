@@ -37,6 +37,19 @@ export const industries: Record<IndustryKey, IndustryContent> = {
       { title: 'Điều phối thầu phụ', text: 'Phạm vi, khối lượng, thanh toán thầu phụ minh bạch.' },
       { title: 'Báo cáo tức thời', text: 'Ban điều hành xem toàn danh mục dự án trên CEO 360.' },
     ],
+    answers: [
+      "Phát sinh với chủ đầu tư và với thầu phụ đều lập chứng từ, duyệt rồi thành phụ lục; lợi nhuận dự án tách thực tế – kế hoạch – dự báo theo từng hạng mục.",
+      "Nghiệm thu, hồ sơ thanh toán hai phía nằm trên cùng WBS; công nợ phải thu – phải trả theo từng hợp đồng.",
+      "Kế hoạch chi tuần lập theo số dư; dự báo dòng tiền chỉ ra khoảng thiếu vốn trước khi cam kết chi.",
+      "CEO 360 tổng hợp toàn danh mục dự án từ chính dữ liệu giao dịch – không gom file, không chờ cuối tháng.",
+    ],
+    questions: [
+      "Dự án nào có lợi nhuận dự báo thấp hơn kế hoạch, lệch ở hạng mục nào?",
+      "Đã cam kết với thầu phụ, nhà cung cấp bao nhiêu so với ngân sách còn lại?",
+      "Tuần tới cần chi bao nhiêu, số dư các tài khoản có đủ không?",
+      "Phát sinh nào đang chờ duyệt và giá trị là bao nhiêu?",
+    ],
+    gallery: ['executive360', 'subcontractComparison', 'paymentPlan'],
     shot: 'profitability',
   },
   contractor: {
@@ -73,6 +86,19 @@ export const industries: Record<IndustryKey, IndustryContent> = {
       { title: 'Thu tiền nhanh hơn', text: 'Nghiệm thu, thanh toán dựa trên dữ liệu hiện trường đã xác nhận.' },
       { title: 'Dữ liệu từ công trường', text: 'Làm việc trên điện thoại, không mất dữ liệu khi mất sóng.' },
     ],
+    answers: [
+      "Vật tư xuất kho theo WBS; hệ thống cảnh báo khi xuất vượt khối lượng dự toán.",
+      "Báo cáo tiến độ phải có người thứ hai xác nhận; vấn đề hiện trường kèm ảnh, ghi được cả khi mất mạng.",
+      "Nghiệm thu và hồ sơ thanh toán lập từ khối lượng đã xác nhận, theo đơn giá hợp đồng.",
+      "Điều động, nhật ký máy và chi phí vận hành của thiết bị được ghi về đúng công trình.",
+    ],
+    questions: [
+      "Hạng mục nào đang xuất vật tư vượt dự toán?",
+      "Khối lượng tuần này đã được xác nhận tới đâu?",
+      "Hồ sơ thanh toán nào còn chờ nghiệm thu?",
+      "Chi phí thực tế so với ngân sách của từng hạng mục là bao nhiêu?",
+    ],
+    gallery: ['siteDiary', 'stockDocuments', 'acceptance'],
     shot: 'field',
   },
   building: {
@@ -109,6 +135,19 @@ export const industries: Record<IndustryKey, IndustryContent> = {
       { title: 'Chủ đầu tư hài lòng', text: 'Thông tin minh bạch, đúng phạm vi được công bố.' },
       { title: 'Chi phí theo hạng mục', text: 'So sánh dự toán và thực tế cho từng phần việc.' },
     ],
+    answers: [
+      "Phát sinh lập chứng từ và đi qua phê duyệt trước khi thành phụ lục hợp đồng; chi phí cam kết cập nhật theo.",
+      "QA/QC, NCR và vấn đề hiện trường có ảnh trước / sau, theo dõi tới khi đóng.",
+      "Gói thầu phụ theo hạng mục; nghiệm thu thầu phụ theo khối lượng và đơn giá hợp đồng.",
+      "Cổng chủ đầu tư: tiến độ đã xác nhận, tài liệu được công bố, góp ý và phê duyệt có xác thực lại.",
+    ],
+    questions: [
+      "Có bao nhiêu NCR đang mở và ở khu vực nào?",
+      "Phát sinh nào đã duyệt, giá trị phụ lục bao nhiêu?",
+      "Dự toán và thực tế của từng hạng mục hoàn thiện chênh nhau bao nhiêu?",
+      "Tài liệu nào đã được công bố cho chủ đầu tư?",
+    ],
+    gallery: ['clientPortal', 'drawingApproval', 'contractDetail'],
     shot: 'quality',
   },
   industrial: {
@@ -145,6 +184,19 @@ export const industries: Record<IndustryKey, IndustryContent> = {
       { title: 'Không cam kết vượt ngân sách', text: 'Chặn hoặc cảnh báo ngay khi ghi cam kết.' },
       { title: 'An toàn được ghi nhận', text: 'Hồ sơ an toàn, sự cố tập trung.' },
     ],
+    answers: [
+      "Kế hoạch mua hàng có người phụ trách; đơn hàng chờ nhận và sai lệch giao nhận được theo dõi riêng.",
+      "RFQ niêm phong, so sánh báo giá và lịch sử giá; cảnh báo khi giá mua cao bất thường.",
+      "Chính sách vượt ngân sách theo dự án: cảnh báo hoặc chặn ngay khi ghi cam kết.",
+      "Hồ sơ an toàn và sự cố tập trung theo dự án.",
+    ],
+    questions: [
+      "Đơn hàng nào sắp tới hạn giao mà chưa nhận?",
+      "Giá mua lần này so với lịch sử giá ra sao?",
+      "Ngân sách còn lại của từng hạng mục trước khi ký đơn hàng mới?",
+      "Sự cố an toàn nào chưa xử lý xong?",
+    ],
+    gallery: ['purchasePlan', 'rfq', 'costControl'],
     shot: 'purchaseOrder',
   },
   infrastructure: {
@@ -181,6 +233,19 @@ export const industries: Record<IndustryKey, IndustryContent> = {
       { title: 'Dòng tiền chủ động', text: 'Thấy trước khoảng trống vốn giữa các đợt thanh toán.' },
       { title: 'Dự toán quy mô lớn', text: 'Xử lý bảng khối lượng lớn mượt mà.' },
     ],
+    answers: [
+      "Điều động máy, nhật ký máy; chi phí vận hành và khấu hao phân bổ theo ngày sử dụng ở từng công trình.",
+      "Dự báo dòng tiền theo kịch bản chỉ ra khoảng thiếu vốn giữa các đợt thanh toán.",
+      "Bảo lãnh được nhắc hạn trước 30 và 7 ngày.",
+      "Lưới dự toán chịu tải hàng chục nghìn dòng, diễn giải khối lượng có công thức.",
+    ],
+    questions: [
+      "Máy nào đang ở công trình nào, chi phí đã phân bổ bao nhiêu?",
+      "Đợt thanh toán tới chậm một tháng thì thiếu bao nhiêu vốn?",
+      "Bảo lãnh nào sắp hết hạn trong 30 ngày?",
+      "Đoạn tuyến nào chậm tiến độ so với kế hoạch?",
+    ],
+    gallery: ['estimateBoq', 'wbsProgress', 'costControl'],
     shot: 'equipment',
   },
   mep: {
@@ -217,6 +282,19 @@ export const industries: Record<IndustryKey, IndustryContent> = {
       { title: 'Nghiệm thu chặt chẽ', text: 'Theo đơn giá và khối lượng hợp đồng.' },
       { title: 'Hiệu quả từng hệ thống', text: 'Ngân sách – thực tế theo hệ thống.' },
     ],
+    answers: [
+      "Danh mục vật tư phát hiện mã trùng / tương tự; hỗ trợ mã phân loại quốc tế.",
+      "Kho quản lý lô và serial từ nhập kho đến xuất cho công trình.",
+      "Hợp đồng với tổng thầu là hợp đồng doanh thu; nghiệm thu theo đơn giá và khối lượng hợp đồng.",
+      "WBS / mã chi phí theo hệ thống điện, nước, HVAC, PCCC để so ngân sách – thực tế từng hệ thống.",
+    ],
+    questions: [
+      "Hệ thống nào đang vượt ngân sách?",
+      "Thiết bị serial này đã xuất cho công trình nào?",
+      "Khối lượng nghiệm thu với tổng thầu so với hợp đồng ra sao?",
+      "Vật tư nào đang bị khai báo trùng mã?",
+    ],
+    gallery: ['warehouses', 'unitPriceAnalysis', 'costCodes'],
     shot: 'materials',
   },
   consulting: {
@@ -253,6 +331,19 @@ export const industries: Record<IndustryKey, IndustryContent> = {
       { title: 'So sánh khách quan', text: 'Benchmark có điều kiện tương đồng và số mẫu.' },
       { title: 'Báo cáo tự động', text: 'Lập lịch gửi định kỳ.' },
     ],
+    answers: [
+      "Thư viện định mức, bộ giá lưu nguồn, văn bản pháp lý và thời gian hiệu lực.",
+      "Phiên bản dự toán, so sánh đầy đủ giữa các phiên bản; bản đã duyệt có dấu vân tay SHA-256.",
+      "Benchmark 31 chỉ số, chỉ so trên công trình tương đồng và có số mẫu tối thiểu.",
+      "Report Studio: báo cáo, dashboard, lập lịch gửi định kỳ theo quyền của người nhận.",
+    ],
+    questions: [
+      "Đơn giá này lấy từ bộ giá nào, hiệu lực đến khi nào?",
+      "Phiên bản dự toán mới khác bản đã duyệt ở những dòng nào?",
+      "Chi phí / m² của dự án so với công trình tương đồng ra sao?",
+      "Báo cáo định kỳ nào đã gửi, gửi cho ai?",
+    ],
+    gallery: ['normLibrary', 'project360', 'studio'],
     shot: 'estimateCompare',
   },
 };

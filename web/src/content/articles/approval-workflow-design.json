@@ -225,11 +225,11 @@
       },
       {
         "type": "p",
-        "text": "ConBase Construction ERP dùng một bộ máy phê duyệt cho 22 loại chứng từ, từ dự toán, ngân sách, giá dự thầu đến đề nghị mua hàng, đơn hàng, hợp đồng, phát sinh, nghiệm thu, đề nghị thanh toán và kế hoạch chi. Quản trị viên cấu hình quy trình theo loại chứng từ, phạm vi công ty, chi nhánh hoặc dự án, khoảng giá trị và mức ưu tiên. Mỗi bước chọn người duyệt theo vai trò, người cụ thể, quản lý dự án, trưởng phòng, quản lý trực tiếp của người trình hoặc trưởng đơn vị cấp trên; chọn một người hay tất cả cùng duyệt; đặt ngưỡng giá trị, thời hạn SLA, vai trò leo thang, cho phép ủy quyền và tự bỏ qua nếu người đó đã duyệt ở bước trước."
+        "text": "ConBase Construction ERP dùng một bộ máy phê duyệt cho 26 loại chứng từ, từ dự toán, ngân sách, giá dự thầu đến đề nghị mua hàng, đơn hàng, hợp đồng, phát sinh, nghiệm thu, đề nghị thanh toán và kế hoạch chi. Quản trị viên cấu hình quy trình theo loại chứng từ, phạm vi công ty, chi nhánh hoặc dự án, khoảng giá trị và mức ưu tiên. Mỗi bước chọn người duyệt theo vai trò, người cụ thể, quản lý dự án, trưởng phòng, quản lý trực tiếp của người trình hoặc trưởng đơn vị cấp trên; chọn một người hay tất cả cùng duyệt; đặt ngưỡng giá trị, thời hạn SLA, vai trò leo thang, cho phép ủy quyền và tự bỏ qua nếu người đó đã duyệt ở bước trước."
       },
       {
         "type": "p",
-        "text": "Quy trình có phiên bản: chứng từ đang duyệt giữ phiên bản cũ. Người trình không tự duyệt chứng từ của mình, chứng từ bị khóa sửa khi đang duyệt, và mọi quyết định được ghi lịch sử. Trình thiết kế quy trình dạng sơ đồ kéo – thả và điều kiện tùy biến bất kỳ hiện đang trong lộ trình phát triển; cấu hình hiện tại dùng biểu mẫu theo các thành phần nêu trên."
+        "text": "Quy trình có phiên bản: chứng từ đang duyệt giữ phiên bản cũ. Người trình không tự duyệt chứng từ của mình, chứng từ bị khóa sửa khi đang duyệt, và mọi quyết định được ghi lịch sử. Quy trình được thiết kế bằng sơ đồ: bước duyệt, điều kiện rẽ nhánh theo giá trị, dự án hoặc phòng ban người trình (danh sách trường có kiểm soát), nhánh duyệt song song, nút gửi thông báo; trước khi áp dụng có thể chạy mô phỏng để xem đường đi và người duyệt dự kiến."
       },
       {
         "type": "p",
@@ -255,7 +255,7 @@
       },
       {
         "q": "ConBase có trình thiết kế quy trình dạng sơ đồ kéo – thả không?",
-        "a": "Chưa. Quy trình được cấu hình bằng biểu mẫu theo loại chứng từ, phạm vi, giá trị, bước và người duyệt; trình thiết kế dạng sơ đồ và điều kiện tùy biến đang trong lộ trình phát triển."
+        "a": "Có. Quy trình được vẽ bằng sơ đồ kéo thả với các nút bước duyệt, điều kiện, song song, gộp nhánh, gửi thông báo và kết thúc. Điều kiện chọn từ danh sách trường có kiểm soát (giá trị, dự án, phòng ban người trình), không phải biểu thức tùy ý; có mô phỏng trước khi áp dụng."
       }
     ]
   },
@@ -472,11 +472,11 @@
       },
       {
         "type": "p",
-        "text": "ConBase Construction ERP uses one approval engine for 22 document types, from estimates, budgets and tender prices to purchase requests, orders, contracts, variations, acceptances, payment requests and payment plans. Administrators configure workflows by document type, company, branch or project scope, value range and priority. Each step selects approvers by role, named user, project manager, department head, the submitter's line manager or the parent unit head; any one or all; a value threshold, SLA, escalation role, whether delegation is allowed, and auto-skip if that approver already approved an earlier step."
+        "text": "ConBase Construction ERP uses one approval engine for 26 document types, from estimates, budgets and tender prices to purchase requests, orders, contracts, variations, acceptances, payment requests and payment plans. Administrators configure workflows by document type, company, branch or project scope, value range and priority. Each step selects approvers by role, named user, project manager, department head, the submitter's line manager or the parent unit head; any one or all; a value threshold, SLA, escalation role, whether delegation is allowed, and auto-skip if that approver already approved an earlier step."
       },
       {
         "type": "p",
-        "text": "Workflows are versioned: documents in approval keep the old version. Submitters cannot approve their own documents, documents are locked while in approval, and every decision is recorded. A drag-and-drop diagram designer and arbitrary custom conditions are on the roadmap; current configuration uses forms built around the components above."
+        "text": "Workflows are versioned: documents in approval keep the old version. Submitters cannot approve their own documents, documents are locked while in approval, and every decision is recorded. Workflows are drawn as a diagram: approval steps, condition branches on amount, project or the submitter’s department (a controlled list of fields), parallel branches and notification nodes; a simulation shows the route and expected approvers before go-live."
       },
       {
         "type": "p",
@@ -502,7 +502,7 @@
       },
       {
         "q": "Does ConBase have a drag-and-drop workflow designer?",
-        "a": "Not yet. Workflows are configured with forms by document type, scope, value, steps and approvers; a diagram designer and custom conditions are on the roadmap."
+        "a": "Yes. Workflows are drawn as a drag-and-drop diagram with approval, condition, parallel, join, notification and end nodes. Conditions use a controlled list of fields (amount, project, submitter’s department), not free-form expressions; a simulation is available before go-live."
       }
     ]
   }

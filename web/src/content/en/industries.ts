@@ -37,6 +37,19 @@ export const industries: Record<IndustryKey, IndustryContent> = {
       { title: 'Subcontractor coordination', text: 'Transparent scope, quantities and payments.' },
       { title: 'Instant reporting', text: 'Management sees the whole portfolio in CEO 360.' },
     ],
+    answers: [
+      "Variations with the owner and with subcontractors are documented, approved and turned into appendices; project profit is split into actual, plan and forecast per work item.",
+      "Acceptances and payment claims on both sides sit on the same WBS; receivables and payables are tracked per contract.",
+      "The weekly payment plan is built against cash balances; the cash-flow forecast shows the funding gap before money is committed.",
+      "CEO 360 summarises the whole project portfolio from transaction data – no collecting files, no waiting for month end.",
+    ],
+    questions: [
+      "Which projects forecast less profit than planned, and on which work items?",
+      "How much is committed to subcontractors and suppliers against the remaining budget?",
+      "How much must be paid next week, and do the bank balances cover it?",
+      "Which variations are waiting for approval, and what are they worth?",
+    ],
+    gallery: ['executive360', 'subcontractComparison', 'paymentPlan'],
     shot: 'profitability',
   },
   contractor: {
@@ -73,6 +86,19 @@ export const industries: Record<IndustryKey, IndustryContent> = {
       { title: 'Faster billing', text: 'Acceptance and payment based on verified site data.' },
       { title: 'Data from the field', text: 'Works on a phone, no data lost without signal.' },
     ],
+    answers: [
+      "Materials are issued against the WBS; the system warns when issues exceed the estimated quantity.",
+      "Progress reports need a second person to confirm; site issues carry photos and can be recorded offline.",
+      "Acceptances and payment claims are built from confirmed quantities at contract unit prices.",
+      "Equipment dispatch, machine logs and running costs are booked to the right project.",
+    ],
+    questions: [
+      "Which work items are issuing more material than estimated?",
+      "How far has this week’s progress been confirmed?",
+      "Which payment claims are still waiting for acceptance?",
+      "What is the actual cost against budget for each work item?",
+    ],
+    gallery: ['siteDiary', 'stockDocuments', 'acceptance'],
     shot: 'field',
   },
   building: {
@@ -109,6 +135,19 @@ export const industries: Record<IndustryKey, IndustryContent> = {
       { title: 'Satisfied clients', text: 'Transparent information within the published scope.' },
       { title: 'Cost by work item', text: 'Estimate versus actual for each part of the work.' },
     ],
+    answers: [
+      "Variations are documented and approved before they become contract appendices; committed cost is updated accordingly.",
+      "QA/QC, NCRs and site issues carry before / after photos and are tracked until closed.",
+      "Subcontract packages per work item; subcontractor acceptance at contract quantities and unit prices.",
+      "Owner portal: confirmed progress, published documents, comments and approvals with re-authentication.",
+    ],
+    questions: [
+      "How many NCRs are open, and in which areas?",
+      "Which variations are approved, and what are the appendices worth?",
+      "How far apart are estimate and actual for each finishing work item?",
+      "Which documents have been published to the owner?",
+    ],
+    gallery: ['clientPortal', 'drawingApproval', 'contractDetail'],
     shot: 'quality',
   },
   industrial: {
@@ -145,6 +184,19 @@ export const industries: Record<IndustryKey, IndustryContent> = {
       { title: 'No over-budget commitments', text: 'Blocked or flagged when the commitment is recorded.' },
       { title: 'Safety on record', text: 'Central safety and incident records.' },
     ],
+    answers: [
+      "Purchase plans have a named buyer; orders awaiting delivery and delivery discrepancies are tracked separately.",
+      "Sealed RFQs, quote comparison and price history; a warning when a purchase price is unusually high.",
+      "Per-project over-budget policy: warn or block the moment a commitment is recorded.",
+      "Safety records and incidents kept together per project.",
+    ],
+    questions: [
+      "Which orders are due for delivery but not yet received?",
+      "How does this purchase price compare with the price history?",
+      "What budget is left for each work item before signing a new order?",
+      "Which safety incidents are still open?",
+    ],
+    gallery: ['purchasePlan', 'rfq', 'costControl'],
     shot: 'purchaseOrder',
   },
   infrastructure: {
@@ -181,6 +233,19 @@ export const industries: Record<IndustryKey, IndustryContent> = {
       { title: 'Proactive cash flow', text: 'See funding gaps between payment stages in advance.' },
       { title: 'Large-scale estimating', text: 'Handles large bills of quantities smoothly.' },
     ],
+    answers: [
+      "Equipment dispatch and machine logs; running cost and depreciation allocated by days used on each project.",
+      "Scenario cash-flow forecasts show the funding gap between payment stages.",
+      "Guarantees are reminded 30 and 7 days before expiry.",
+      "The estimate grid handles tens of thousands of lines, with formula-based quantity take-off.",
+    ],
+    questions: [
+      "Which machine is on which project, and how much cost has been allocated?",
+      "If the next payment is a month late, how large is the funding gap?",
+      "Which guarantees expire within 30 days?",
+      "Which sections are behind the planned schedule?",
+    ],
+    gallery: ['estimateBoq', 'wbsProgress', 'costControl'],
     shot: 'equipment',
   },
   mep: {
@@ -217,6 +282,19 @@ export const industries: Record<IndustryKey, IndustryContent> = {
       { title: 'Tight acceptance', text: 'At contract rates and quantities.' },
       { title: 'Performance by system', text: 'Budget versus actual by system.' },
     ],
+    answers: [
+      "The material catalogue detects duplicate / similar codes and supports international classification codes.",
+      "Warehouses track lots and serial numbers from receipt to issue to the project.",
+      "The contract with the general contractor is a revenue contract; acceptance follows contract unit prices and quantities.",
+      "WBS / cost codes per system – electrical, plumbing, HVAC, fire – to compare budget and actual for each.",
+    ],
+    questions: [
+      "Which system is over budget?",
+      "Which project was this serial-numbered unit issued to?",
+      "How do accepted quantities with the general contractor compare with the contract?",
+      "Which materials are registered under duplicate codes?",
+    ],
+    gallery: ['warehouses', 'unitPriceAnalysis', 'costCodes'],
     shot: 'materials',
   },
   consulting: {
@@ -253,6 +331,19 @@ export const industries: Record<IndustryKey, IndustryContent> = {
       { title: 'Objective comparison', text: 'Benchmarks with similarity conditions and sample sizes.' },
       { title: 'Automated reporting', text: 'Scheduled periodic delivery.' },
     ],
+    answers: [
+      "Norm and price libraries keep the source, legal reference and validity period.",
+      "Estimate versions with full comparison; approved versions carry a SHA-256 fingerprint.",
+      "A 31-indicator benchmark that only compares similar projects with a minimum sample size.",
+      "Report Studio: reports, dashboards and scheduled delivery according to each recipient’s permissions.",
+    ],
+    questions: [
+      "Which price book does this unit price come from, and until when is it valid?",
+      "Which lines differ between the new estimate version and the approved one?",
+      "How does cost per m² compare with similar projects?",
+      "Which periodic reports were sent, and to whom?",
+    ],
+    gallery: ['normLibrary', 'project360', 'studio'],
     shot: 'estimateCompare',
   },
 };

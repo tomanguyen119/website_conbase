@@ -44,6 +44,12 @@ export interface IndustryContent {
   process: { title: string; text: string }[];
   benefits: Benefit[];
   shot: ShotId;
+  /** answers[i] = how ConBase handles challenges[i] (same order, same length). */
+  answers: string[];
+  /** Questions management can answer from ConBase data – no customer claims. */
+  questions: string[];
+  /** Real screenshots (3) shown in the gallery, other than the hero shot. */
+  gallery: ShotId[];
 }
 
 export type { ArticleBlock, ArticleFaq } from './articles';

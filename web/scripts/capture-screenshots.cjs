@@ -99,8 +99,9 @@ const SHOTS = [
   ['accounting', 'conbase-vat-return', '/gl/tax-returns/1'],
   ['accounting', 'conbase-accounting-setup', '/gl/setup'],
   ['approvals', 'conbase-approval-inbox', '/approvals'],
-  ['approvals', 'conbase-approval-workflows', '/admin/workflows'],
-  ['approvals', 'conbase-approval-steps', '/admin/workflows', { action: 'workflow-edit' }],
+  ['approvals', 'conbase-approval-workflows', '/admin/workflows', { action: 'workflow-list' }],
+  // diagram designer (V094/V095) of the demo purchase-request workflow: condition on value, parallel QS + finance check, notify node
+  ['approvals', 'conbase-approval-steps', '/admin/workflows/10026', { action: 'workflow-designer' }],
   ['approvals', 'conbase-mobile-approvals', '/approvals', { mobile: true }],
   ['bim', 'conbase-bim-4d-model', '/bim/models/10004', { action: 'bim-4d' }],
   ['bim', 'conbase-bim-model', '/bim/models/10004', { action: 'bim-view' }],
@@ -165,17 +166,24 @@ async function runAction(page, action) {
     await page.getByRole('button', { name: 'Trích khấu hao' }).click();
     const dlg = page.getByRole('dialog');
     const period = dlg.getByLabel(/Kỳ kế toán/);
+    await period.locator('option').nth(1).waitFor({ state: 'attached', timeout: 15000 }); // periods load after the dialog opens
     // pick a demo period that has already ended (the dialog refuses periods still running)
     const label = await period.locator('option').evaluateAll(os => (os.find(o => o.textContent.includes('CFP-D00017')) || os[1]).textContent);
     await period.selectOption({ label });
     await dlg.getByRole('button', { name: 'Xem trước' }).click();
     await page.waitForTimeout(1800);
   }
-  if (action === 'workflow-edit') {
-    // opens the step editor of the first definition; the dialog is closed without saving (nothing is written)
-    await page.getByRole('button', { name: 'Sửa' }).first().click();
-    await page.getByRole('dialog').waitFor();
-    await page.waitForTimeout(1200);
+  if (action === 'workflow-list') {
+    // bring the multi-step purchase-request diagram workflow to the top of the list
+    await page.getByText(/^Phê duyệt đề nghị mua hàng/).first().evaluate(el => { el.scrollIntoView({ block: 'start' }); window.scrollBy(0, -170); });
+    await page.waitForTimeout(800);
+  }
+  if (action === 'workflow-designer') {
+    // read-only look at the diagram: collapse the sidebar, fit the diagram, select one approval node to show its settings; nothing is saved
+    await page.locator('.react-flow__node').first().waitFor({ timeout: 30000 });
+    await page.getByRole('button', { name: 'Thu gọn thanh bên' }).click(); await page.waitForTimeout(800);
+    await page.locator('.react-flow__controls-fitview').click(); await page.waitForTimeout(600);
+    await page.locator('.react-flow__node').filter({ hasText: 'Ban lãnh đạo phê duyệt' }).click(); await page.waitForTimeout(1000);
   }
   if (action === 'bim-view' || action === 'bim-4d') {
     // the IFC model streams in after the page settles; colour by verified 4D progress, then bring the 3D viewer into view
@@ -241,6 +249,7 @@ function toWebp(png, dest, width) {
     if (opt.action) await runAction(page, opt.action);
     const png = path.join(TMP, `${name}.png`);
     await page.screenshot({ path: png });
+    if (opt.action === 'workflow-designer') await page.getByRole('button', { name: 'Mở rộng thanh bên' }).click(); // later shots keep the full sidebar
     fs.mkdirSync(path.join(OUT, folder), { recursive: true });
     if (opt.mobile) toWebp(png, path.join(OUT, folder, `${name}.webp`), 780);
     else { toWebp(png, path.join(OUT, folder, `${name}.webp`), 1600); toWebp(png, path.join(OUT, folder, `${name}-800.webp`), 800); }

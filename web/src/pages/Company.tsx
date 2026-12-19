@@ -1,5 +1,6 @@
+import { useRef, useState, type KeyboardEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Award, Building2, Check, Cpu, Eye, Flame, HeartHandshake, Layers, Lightbulb, MapPin, Scale, ShieldCheck, Sparkles, Target, Users } from 'lucide-react';
+import { ArrowRight, Award, BellRing, Building2, Check, Cpu, Database, Eye, FileStack, Fingerprint, FlaskConical, Flame, HeartHandshake, KeyRound, Layers, Lightbulb, MapPin, Scale, ScrollText, ShieldCheck, Sparkles, Target, Users, Workflow } from 'lucide-react';
 import type { PageDef } from '../i18n/routes';
 import { useLocale } from '../i18n/context';
 import { trailFor } from '../seo/head';
@@ -8,18 +9,135 @@ import { Container, LinkButton, Section, SectionHead } from '../components/ui';
 import { PageHero } from '../components/PageHero';
 import { ShotFrame, useLightbox } from '../components/Shot';
 import { CtaBand } from '../components/CtaBand';
+import { SolutionIcon } from '../components/icons';
 
 export function Platform({ page }: { page: PageDef }) {
   const { c, locale, path } = useLocale();
   const p = c.pages.platform;
   const lb = useLightbox(['executive360']);
+  const tourLb = useLightbox(p.tour.map(t => t.shot));
+  const spotLb = useLightbox(['approvalSteps']);
+  const [tab, setTab] = useState(0);
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const coreIcons = [Database, KeyRound, Fingerprint, ScrollText, Workflow, BellRing, FileStack, FlaskConical];
+  const onTabKey = (e: KeyboardEvent<HTMLButtonElement>) => {
+    const n = p.tour.length;
+    const next = e.key === 'ArrowRight' ? (tab + 1) % n : e.key === 'ArrowLeft' ? (tab + n - 1) % n : e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : -1;
+    if (next < 0) return;
+    e.preventDefault(); setTab(next); tabRefs.current[next]?.focus();
+  };
+  const t = p.tour[tab];
   return (
     <>
       <PageHero trail={trailFor(page, locale)} eyebrow={p.eyebrow} title={p.title} lead={p.lead}
-        aside={<><ShotFrame id="executive360" priority caption onOpen={() => lb.openAt(0)} sizes="(min-width: 1024px) 640px, 100vw" />{lb.node}</>} />
-      <Section labelledBy="h-pillars">
+        aside={<><ShotFrame id="executive360" priority caption onOpen={() => lb.openAt(0)} sizes="(min-width: 1024px) 640px, 100vw" />{lb.node}</>}>
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <LinkButton to={path('demo')} variant="accent" event="click_demo" arrow>{c.ui.cta.demo}</LinkButton>
+          <LinkButton to={path('consultation')} variant="outline" event="click_consultation">{c.ui.cta.consult}</LinkButton>
+        </div>
+      </PageHero>
+
+      <section className="bg-navy" aria-label={p.eyebrow}>
+        <Container>
+          <dl className="grid grid-cols-2 divide-white/10 py-8 lg:grid-cols-4 lg:divide-x" data-testid="platform-proof">
+            {p.proof.map(x => (
+              <div key={x.label} className="flex flex-col px-2 py-4 lg:px-8">
+                <dt className="order-2 mt-1 text-[14.5px] leading-snug text-white/75">{x.label}</dt>
+                <dd className="order-1 font-display text-[34px] font-extrabold tracking-tight text-accent sm:text-[40px]">{x.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </Container>
+      </section>
+
+      <Section labelledBy="h-life">
+        <SectionHead eyebrow={p.lifecycleEyebrow} title={p.lifecycleTitle} lead={p.lifecycleLead} id="h-life" />
+        <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6" data-testid="platform-lifecycle">
+          {p.lifecycle.map((st, i) => (
+            <li key={st.title} className="relative flex flex-col rounded-2xl bg-canvas p-5 ring-1 ring-slate-200">
+              <span className="flex items-center gap-2">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand text-sm font-bold text-white">{i + 1}</span>
+                {i < p.lifecycle.length - 1 && <span className="hidden h-0.5 flex-1 bg-gradient-to-r from-brand/40 to-transparent xl:block" aria-hidden="true" />}
+              </span>
+              <h3 className="mt-3 font-display text-[17px] font-bold leading-snug text-ink">{st.title}</h3>
+              <p className="mt-1.5 flex-1 text-[14px] leading-relaxed text-ink-muted">{st.text}</p>
+              <ul className="mt-4 flex flex-wrap gap-2">
+                {st.modules.map(k => (
+                  <li key={k}><Link to={path(`solution:${k}`)} className="inline-flex items-center gap-1.5 rounded-lg bg-white px-2 py-1 text-[13px] font-semibold text-brand ring-1 ring-slate-200 transition hover:ring-brand/50">
+                    <SolutionIcon k={k} className="h-4 w-4" />{c.solutions[k].name}
+                  </Link></li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ol>
+      </Section>
+
+      <Section tone="canvas" labelledBy="h-tour">
+        <SectionHead eyebrow={p.tourEyebrow} title={p.tourTitle} lead={p.tourLead} id="h-tour" />
+        <div role="tablist" aria-labelledby="h-tour" className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-2" data-testid="platform-tour-tabs">
+          {p.tour.map((x, i) => (
+            <button key={x.label} type="button" role="tab" id={`tour-tab-${i}`} aria-selected={i === tab} aria-controls="tour-panel" tabIndex={i === tab ? 0 : -1}
+              ref={el => { tabRefs.current[i] = el; }} onClick={() => setTab(i)} onKeyDown={onTabKey}
+              className={`inline-flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition ${i === tab ? 'bg-navy text-white shadow-card' : 'bg-white text-ink ring-1 ring-slate-200 hover:ring-brand/50'}`}>
+              <SolutionIcon k={x.module} className="h-4 w-4" />{x.label}
+            </button>
+          ))}
+        </div>
+        <div id="tour-panel" role="tabpanel" aria-labelledby={`tour-tab-${tab}`} className="mt-6 grid items-center gap-10 lg:grid-cols-[1fr_1.6fr]">
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-[0.14em] text-accent-700">{c.solutions[t.module].product}</p>
+            <h3 className="mt-2 font-display text-2xl font-bold text-ink sm:text-[28px]">{t.title}</h3>
+            <ul className="mt-5 space-y-3">{t.points.map(x => <li key={x} className="flex gap-2.5 text-[15.5px] leading-relaxed text-ink"><Check className="mt-1 h-4 w-4 shrink-0 text-brand" aria-hidden="true" />{x}</li>)}</ul>
+            <Link to={path(`solution:${t.module}`)} className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:underline">{c.ui.cta.details}: {c.solutions[t.module].name}<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+          </div>
+          <ShotFrame key={t.shot} id={t.shot} caption onOpen={() => tourLb.openAt(tab)} sizes="(min-width: 1024px) 720px, 100vw" />
+        </div>
+        {tourLb.node}
+      </Section>
+
+      <Section labelledBy="h-core">
+        <SectionHead eyebrow={p.coreEyebrow} title={p.coreTitle} lead={p.coreLead} id="h-core" />
+        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4" data-testid="platform-core">
+          {p.pillars.map((x, i) => {
+            const Icon = coreIcons[i % coreIcons.length];
+            return (
+              <li key={x.title} className="rounded-2xl border border-slate-200 p-6 transition hover:border-brand/40">
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand ring-1 ring-brand-100"><Icon className="h-5 w-5" aria-hidden="true" /></span>
+                <h3 className="mt-4 font-display text-[17px] font-bold text-ink">{x.title}</h3>
+                <p className="mt-2 text-[14.5px] leading-relaxed text-ink-muted">{x.text}</p>
+              </li>
+            );
+          })}
+        </ul>
+      </Section>
+
+      <Section tone="navy" labelledBy="h-spot">
+        <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.3fr]" data-testid="platform-spotlight">
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-[0.14em] text-accent">{p.spotlightEyebrow}</p>
+            <h2 id="h-spot" className="mt-3 font-display text-[28px] font-bold leading-tight text-white sm:text-[34px]">{p.spotlightTitle}</h2>
+            <p className="mt-5 text-[16px] leading-relaxed text-white/80">{p.spotlightText}</p>
+            <ul className="mt-6 space-y-3">{p.spotlightPoints.map(x => <li key={x} className="flex gap-2.5 text-[15.5px] text-white/90"><Check className="mt-1 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />{x}</li>)}</ul>
+            <Link to={path('solution:approvals')} className="mt-7 inline-flex items-center gap-1.5 font-semibold text-accent hover:underline">{c.ui.cta.details}: {c.solutions.approvals.name}<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+          </div>
+          <div className="[&_figcaption]:text-white/70">
+            <ShotFrame id="approvalSteps" caption onOpen={() => spotLb.openAt(0)} sizes="(min-width: 1024px) 680px, 100vw" />
+            {spotLb.node}
+          </div>
+        </div>
+      </Section>
+
+      <Section tone="canvas" labelledBy="h-ext">
+        <SectionHead title={p.extensionsTitle} id="h-ext" />
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {p.pillars.map(x => <li key={x.title} className="rounded-2xl border border-slate-200 p-6"><h2 className="font-display text-lg font-bold text-ink">{x.title}</h2><p className="mt-2 text-[15px] leading-relaxed text-ink-muted">{x.text}</p></li>)}
+          {p.extensions.map(x => (
+            <li key={x.title} className="flex flex-col rounded-2xl bg-white p-6 shadow-card ring-1 ring-slate-200">
+              <h3 className="font-display text-lg font-bold text-ink">{x.title}</h3>
+              <p className="mt-2 flex-1 text-[15px] leading-relaxed text-ink-muted">{x.text}</p>
+              {x.to && <Link to={path(`solution:${x.to}`)} className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand hover:underline">{c.ui.cta.details}<span className="sr-only">: {x.title}</span><ArrowRight className="h-3.5 w-3.5" aria-hidden="true" /></Link>}
+            </li>
+          ))}
         </ul>
         <ul className="mt-8 grid gap-5 md:grid-cols-2" data-testid="platform-deep-links">
           {([['security', c.security, ShieldCheck], ['architecture', c.architecture, Layers]] as const).map(([id, x, Icon]) => (
@@ -32,21 +150,16 @@ export function Platform({ page }: { page: PageDef }) {
           ))}
         </ul>
       </Section>
-      <Section tone="canvas" labelledBy="h-ext">
-        <SectionHead title={p.extensionsTitle} id="h-ext" />
-        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {p.extensions.map(x => <li key={x.title} className="rounded-2xl bg-white p-6 shadow-card ring-1 ring-slate-200"><h3 className="font-display text-lg font-bold text-ink">{x.title}</h3><p className="mt-2 text-[15px] leading-relaxed text-ink-muted">{x.text}</p></li>)}
-        </ul>
-      </Section>
+
       <Section labelledBy="h-tech">
         <div className="grid gap-12 lg:grid-cols-2">
           <div>
             <h2 id="h-tech" className="font-display text-2xl font-bold text-ink">{p.techTitle}</h2>
-            <ul className="mt-5 space-y-3">{p.tech.map(t => <li key={t} className="flex gap-2.5 text-[15.5px] text-ink"><Cpu className="mt-0.5 h-5 w-5 shrink-0 text-brand" aria-hidden="true" />{t}</li>)}</ul>
+            <ul className="mt-5 space-y-3">{p.tech.map(x => <li key={x} className="flex gap-2.5 text-[15.5px] text-ink"><Cpu className="mt-0.5 h-5 w-5 shrink-0 text-brand" aria-hidden="true" />{x}</li>)}</ul>
           </div>
           <div>
             <h2 className="font-display text-2xl font-bold text-ink">{c.ui.solution.scope}</h2>
-            <ul className="mt-5 space-y-3">{p.notes.map(t => <li key={t} className="rounded-xl bg-amber-50 p-4 text-[15px] text-ink ring-1 ring-amber-200">{t}</li>)}</ul>
+            <ul className="mt-5 space-y-3">{p.notes.map(x => <li key={x} className="rounded-xl bg-amber-50 p-4 text-[15px] text-ink ring-1 ring-amber-200">{x}</li>)}</ul>
           </div>
         </div>
       </Section>
