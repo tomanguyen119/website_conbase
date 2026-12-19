@@ -1,0 +1,9 @@
+# /etc/systemd/system/conbase-backup.service – full backup of the website database.
+[Unit]
+Description=ConBase website database backup
+
+[Service]
+Type=oneshot
+# Runs as root: the .bak files belong to the SQL Server container user (uid 10001).
+EnvironmentFile=/etc/conbase/publish.env
+ExecStart=/usr/local/bin/conbase-backup-db

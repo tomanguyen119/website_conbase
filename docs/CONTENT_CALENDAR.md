@@ -65,7 +65,7 @@ Quy trình đăng một đợt bài:
 
 Đăng các ngày làm việc trong 4 tuần, nghỉ 01/01/2027: 3 bài/ngày trong 12 ngày đầu, 2 bài/ngày trong 7 ngày cuối. Các chủ đề được xen kẽ; bài trụ cột đăng ngày đầu tiên. Bài liên quan chưa đến ngày đăng tự ẩn khỏi trang; mỗi bài khi lên đều có ít nhất 3 bài liên quan đã đăng.
 
-**Bài chỉ hiện sau khi website được build lại vào hoặc sau ngày đăng** (xem §1). Trong 4 tuần này cần build và deploy hằng ngày (hoặc ít nhất vào mỗi ngày có bài), và chạy lại `npm run articles:sql` + `api/database/seed/articles.sql` để API cũng có bài mới.
+**Bài chỉ hiện sau khi website được build lại vào hoặc sau ngày đăng** (xem §1). Trên máy chủ production, việc này do `conbase-publish.timer` tự làm lúc 06:05 mỗi sáng (build lại, chuyển bản mới, nạp bài vào SQL) – xem `docs/DEPLOYMENT.md` bước 12.
 
 | Ngày | Bài |
 |---|---|

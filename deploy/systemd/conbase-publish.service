@@ -1,0 +1,14 @@
+# /etc/systemd/system/conbase-publish.service – build the website from main and publish due articles.
+[Unit]
+Description=ConBase website: build and publish
+After=network-online.target conbase-api.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=conbase
+Group=conbase
+EnvironmentFile=/etc/conbase/publish.env
+Environment=HOME=/var/lib/conbase
+ExecStart=/usr/local/bin/conbase-publish
+TimeoutStartSec=30min

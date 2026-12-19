@@ -18,7 +18,7 @@ kèm hệ thống tiếp nhận và quản lý yêu cầu tư vấn / đặt l�
 - [WEBSITE_TEST_REPORT.md](WEBSITE_TEST_REPORT.md) – kết quả kiểm thử (46/46 API, 350/350 E2E, Lighthouse)
 - [WEBSITE_SEO_REPORT.md](WEBSITE_SEO_REPORT.md) – SEO
 - [WEBSITE_SECURITY_REPORT.md](WEBSITE_SECURITY_REPORT.md) – bảo mật & bảo vệ dữ liệu cá nhân
-- [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) – triển khai
+- [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) – hướng dẫn từng bước đưa lên www.conbase.vn (cấu hình mẫu và script trong `deploy/`)
 - [docs/CONFIGURATION.md](docs/CONFIGURATION.md) – cấu hình (liên hệ, analytics, email, quản trị)
 - [docs/CONTENT_CALENDAR.md](docs/CONTENT_CALENDAR.md) – lịch nội dung & hẹn giờ xuất bản bài viết (`PUBLISH_DATE`)
 - [docs/GOOGLE_BUSINESS_PROFILE_AND_BACKLINKS.md](docs/GOOGLE_BUSINESS_PROFILE_AND_BACKLINKS.md) – hướng dẫn Google Business Profile & backlink
@@ -29,7 +29,7 @@ kèm hệ thống tiếp nhận và quản lý yêu cầu tư vấn / đặt l�
 
 ```bash
 cd web && npm ci && npm run dev          # http://localhost:5175
-cd api/src/ConbaseWeb.Api && dotnet run  # http://localhost:5090 (cần SQL Server, xem docs/DEPLOYMENT.md §6)
+cd api/src/ConbaseWeb.Api && dotnet run  # http://localhost:5090 (cần SQL Server, xem docs/DEPLOYMENT.md, Phụ lục B)
 ```
 
 ## Nguyên tắc nội dung
