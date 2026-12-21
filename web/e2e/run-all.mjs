@@ -120,6 +120,17 @@ await run('pages', async () => {
   const catEnHref = await page.getByTestId('catalog-resources').getByTestId('catalog-view').getAttribute('href');
   record('pages', 'catalog: home (VI) and resources (EN) link the open PDF catalog; both PDFs are served', catHref === '/resources/conbase-catalog-vi.pdf' && catEnHref === '/resources/conbase-catalog-en.pdf'
     && catVi.status() === 200 && /pdf/.test(catVi.headers()['content-type'] ?? '') && catEn.status() === 200, `${catHref} ${catEnHref} ${catVi.status()} ${catEn.status()}`);
+  // Official contact: call button in the mobile bar, hotline in the header, phone + e-mail in the footer.
+  {
+    const m = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    const mp = await m.newPage(); await mp.goto(BASE + '/vi');
+    const call = await mp.locator('a[href="tel:0988849119"]').count();
+    await m.close();
+    await page.goto(BASE + '/vi');
+    const head = await page.getByTestId('header-phone').getAttribute('href').catch(() => null);
+    const mail = await page.locator('footer a[href="mailto:danh.nguyen@hronline.vn"]').count();
+    record('pages', 'contact: tel:0988849119 call button on mobile, header hotline, footer e-mail', call >= 2 && head === 'tel:0988849119' && mail === 1, `mobile tel links=${call} header=${head} footer mail=${mail}`);
+  }
   const r404 = await page.request.get(BASE + '/vi/khong-ton-tai');
   record('pages', 'unknown URL returns 404 page', r404.status() === 404 && (await r404.text()).includes('noindex'));
   await ctx.close();

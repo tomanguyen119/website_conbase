@@ -1,10 +1,11 @@
 import { useRef, useState, type KeyboardEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Award, BellRing, Building2, Check, Cpu, Database, Eye, FileStack, Fingerprint, FlaskConical, Flame, HeartHandshake, KeyRound, Layers, Lightbulb, MapPin, Scale, ScrollText, ShieldCheck, Sparkles, Target, Users, Workflow } from 'lucide-react';
+import { ArrowRight, Award, BellRing, Building2, Check, Cpu, Database, Eye, FileStack, Fingerprint, FlaskConical, Flame, HeartHandshake, KeyRound, Layers, Lightbulb, Mail, MapPin, Phone, Scale, ScrollText, ShieldCheck, Sparkles, Target, Users, Workflow } from 'lucide-react';
 import type { PageDef } from '../i18n/routes';
 import { useLocale } from '../i18n/context';
 import { trailFor } from '../seo/head';
-import { site } from '../config/site';
+import { site, telHref } from '../config/site';
+import { track } from '../lib/analytics';
 import { Container, LinkButton, Section, SectionHead } from '../components/ui';
 import { PageHero } from '../components/PageHero';
 import { ShotFrame, useLightbox } from '../components/Shot';
@@ -328,6 +329,12 @@ export function About({ page }: { page: PageDef }) {
 
       <Section tone="canvas" labelledBy="h-offices">
         <SectionHead title={a.officesTitle} lead={a.companyName} id="h-offices" />
+        {(site.contact.phone || site.contact.email) && (
+          <p className="-mt-6 mb-8 flex flex-wrap gap-x-6 gap-y-2 text-[15.5px]" data-testid="about-contact">
+            {site.contact.phone && <a href={telHref(site.contact.phone)} onClick={() => track('click_phone', { placement: 'about' })} className="inline-flex items-center gap-2 font-semibold text-brand hover:underline"><Phone className="h-4 w-4" aria-hidden="true" />{site.contact.phone}</a>}
+            {site.contact.email && <a href={`mailto:${site.contact.email}`} onClick={() => track('click_email', { placement: 'about' })} className="inline-flex items-center gap-2 font-semibold text-brand hover:underline"><Mail className="h-4 w-4" aria-hidden="true" />{site.contact.email}</a>}
+          </p>
+        )}
         <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-4" data-testid="about-offices">
           {a.offices.map(o => (
             <li key={o.address} className="flex gap-3.5 rounded-2xl bg-white p-6 shadow-card ring-1 ring-slate-200">

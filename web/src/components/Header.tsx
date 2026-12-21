@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ChevronDown, Globe, Menu, X } from 'lucide-react';
+import { ChevronDown, Globe, Mail, Menu, Phone, X } from 'lucide-react';
 import { agentKeys, industryKeys, solutionKeys, alternatePath, matchPath } from '../i18n/routes';
 import { agentCard } from '../content/agentCard';
 import { agentIcons } from './agentIcons';
 import { useLocale } from '../i18n/context';
 import { loadContent, sectionsFor } from '../content';
-import { site } from '../config/site';
+import { site, telHref } from '../config/site';
 import { track } from '../lib/analytics';
 import { Logo } from './Logo';
 import { LinkButton } from './ui';
@@ -124,6 +124,12 @@ export function Header() {
         <div className="hidden shrink-0 items-center gap-2 xl:flex">
           {langLink}
           {site.appUrl && <a href={site.appUrl} className="px-2 text-sm font-medium text-ink-muted hover:text-brand" rel="noopener">{c.ui.nav.signIn}</a>}
+          {site.contact.phone && (
+            <a href={telHref(site.contact.phone)} onClick={() => track('click_phone', { placement: 'header' })} data-testid="header-phone"
+              className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg px-2 py-1.5 text-[14.5px] font-bold text-brand hover:bg-brand-50">
+              <Phone className="h-4 w-4" aria-hidden="true" /><span className="sr-only">{c.ui.mobileBar.call}: </span>{site.contact.phone}
+            </a>
+          )}
           <LinkButton to={path('demo')} variant="outline" size="sm" event="click_demo" className="hidden whitespace-nowrap 2xl:inline-flex">{c.ui.cta.demo}</LinkButton>
           <LinkButton to={path('consultation')} variant="accent" size="sm" event="click_consultation" className="whitespace-nowrap">{c.ui.cta.consult}</LinkButton>
         </div>
@@ -166,6 +172,12 @@ export function Header() {
             <LinkButton to={path('consultation')} variant="accent" event="click_consultation">{c.ui.cta.consult}</LinkButton>
             <LinkButton to={path('demo')} variant="outline" event="click_demo">{c.ui.cta.demo}</LinkButton>
           </div>
+          {(site.contact.phone || site.contact.email) && (
+            <ul className="mt-5 grid gap-1 border-t border-slate-200 pt-4 text-[15px]" data-testid="mobile-menu-contact">
+              {site.contact.phone && <li><a href={telHref(site.contact.phone)} onClick={() => track('click_phone', { placement: 'mobile_menu' })} className="flex items-center gap-2.5 rounded-lg px-2 py-2.5 font-semibold text-brand"><Phone className="h-5 w-5" aria-hidden="true" />{site.contact.phone}</a></li>}
+              {site.contact.email && <li><a href={`mailto:${site.contact.email}`} onClick={() => track('click_email', { placement: 'mobile_menu' })} className="flex items-center gap-2.5 break-all rounded-lg px-2 py-2.5 font-medium text-ink"><Mail className="h-5 w-5 shrink-0" aria-hidden="true" />{site.contact.email}</a></li>}
+            </ul>
+          )}
         </nav>
       )}
     </header>

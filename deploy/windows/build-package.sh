@@ -3,7 +3,7 @@
 # Hosting Bundle) + installer. Runs on Linux, macOS or CI; the server itself needs no Node.js/.NET SDK/Git.
 #   deploy/windows/build-package.sh            -> dist-package/conbase-iis-<yyyymmdd>-<commit>.zip
 # PUBLISH_DATE (yyyy-mm-dd, default: today in Vietnam) decides which scheduled articles are included.
-# WEB_ENV: file with the PUBLIC website values (default deploy/web.env.production.example: all contact/tracking empty).
+# WEB_ENV: file with the PUBLIC website values (default deploy/web.env.production.example: tracking empty; empty phone/e-mail fall back to the official contact in web/src/config/site.ts).
 set -euo pipefail
 repo=$(cd "$(dirname "$0")/../.." && pwd)
 out=${OUT:-$repo/dist-package}
