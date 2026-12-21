@@ -28,6 +28,16 @@ export const ui: UiStrings = {
   },
   compareNav: 'ConBase vs spreadsheets',
   resourcesNav: 'Free resources',
+  catalog: {
+    eyebrow: 'Product catalog',
+    title: 'ConBase Construction ERP catalog',
+    lead: 'The full ConBase introduction: the problems a construction company solves every day, 14 modules on one data foundation, the operating process from opportunity to settlement and how implementation works. Screens captured from the live system.',
+    points: ['24 pages, open it now without signing up', '14 modules plus extension modules', 'Clearly separates what exists from what is on the roadmap', '8-stage process and implementation roadmap'],
+    view: 'View the catalog',
+    download: 'Download PDF (11 MB)',
+    other: 'Bản tiếng Việt (PDF)',
+    footer: 'ConBase catalog (PDF)',
+  },
   resourceForm: {
     title: 'Get the resource', name: 'Full name', email: 'Work email', company: 'Company name',
     consent: 'I agree that ConBase / xFlow AI may store the details above to send the resource and may contact me about consulting under the',

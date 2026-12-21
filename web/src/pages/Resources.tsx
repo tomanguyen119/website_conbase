@@ -11,6 +11,7 @@ import { track } from '../lib/analytics';
 import { PageHero } from '../components/PageHero';
 import { Section } from '../components/ui';
 import { CtaBand } from '../components/CtaBand';
+import { CatalogBand } from '../components/CatalogBand';
 
 export const resourceKeys = ['cost-control-checklist', 'erp-readiness-checklist'] as const;
 export type ResourceKey = (typeof resourceKeys)[number];
@@ -104,6 +105,7 @@ export function Resources({ page }: { page: PageDef }) {
   return (
     <>
       <PageHero trail={trailFor(page, locale)} eyebrow={p.eyebrow} title={p.title} lead={p.lead} />
+      <CatalogBand placement="resources" tone="canvas" />
       <Section labelledBy="h-resources">
         <h2 id="h-resources" className="sr-only">{p.title}</h2>
         <div className="grid gap-8 lg:grid-cols-2">

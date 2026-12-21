@@ -27,6 +27,16 @@ export const ui = {
   },
   compareNav: 'ConBase vs Excel',
   resourcesNav: 'Tài liệu miễn phí',
+  catalog: {
+    eyebrow: 'Catalog sản phẩm',
+    title: 'Catalog ConBase Construction ERP',
+    lead: 'Bản giới thiệu đầy đủ ConBase: bài toán của doanh nghiệp xây dựng, 14 phân hệ trên cùng một nền dữ liệu, quy trình vận hành từ cơ hội đến quyết toán và cách triển khai. Ảnh giao diện chụp từ hệ thống thật.',
+    points: ['24 trang, xem ngay không cần đăng ký', '14 phân hệ và các phân hệ mở rộng', 'Ghi rõ chức năng đã có và đang trong lộ trình', 'Quy trình 8 giai đoạn, lộ trình triển khai'],
+    view: 'Xem catalog',
+    download: 'Tải PDF (11 MB)',
+    other: 'English version (PDF)',
+    footer: 'Catalog ConBase (PDF)',
+  },
   resourceForm: {
     title: 'Nhận tài liệu', name: 'Họ và tên', email: 'Email công việc', company: 'Tên công ty',
     consent: 'Tôi đồng ý để ConBase / xFlow AI lưu thông tin trên để gửi tài liệu và có thể liên hệ tư vấn theo',

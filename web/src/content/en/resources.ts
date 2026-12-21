@@ -4,7 +4,7 @@ import type { ResourcesContent } from '../vi/resources';
 
 export const resources: ResourcesContent = {
   metaTitle: 'Free resources for construction companies | ConBase',
-  metaDescription: 'Free downloadable checklists for construction companies in Vietnam: project cost control by WBS and CBS, and a practical readiness checklist for ERP rollout.',
+  metaDescription: 'The ConBase Construction ERP catalog and free downloadable checklists for construction companies in Vietnam: project cost control by WBS and CBS, and a practical readiness checklist for ERP rollout.',
   eyebrow: 'Resources',
   title: 'Free resources for construction companies',
   lead: 'Practical checklists drawn from cost control and system rollout work in construction companies. Use them straight away, whether you manage projects in Excel or in software.',

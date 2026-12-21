@@ -5,10 +5,11 @@ import { useLocale } from '../i18n/context';
 import { site, telHref, zaloHref } from '../config/site';
 import { track } from '../lib/analytics';
 import { Logo } from './Logo';
+import { catalogPdf } from './CatalogBand';
 import { Container } from './ui';
 
 export function Footer() {
-  const { c, path } = useLocale();
+  const { c, path, locale } = useLocale();
   const f = c.ui.footer;
   const { phone, email, zalo, address } = site.contact;
   const link = 'text-[14.5px] text-white/70 hover:text-white';
@@ -40,6 +41,7 @@ export function Footer() {
               <li><Link className={link} to={path('ai-agents')}>{c.agents.eyebrow}</Link></li>
               <li><Link className={link} to={path('insights')}>{c.ui.nav.insights}</Link></li>
               <li><Link className={link} to={path('resources')}>{c.ui.resourcesNav}</Link></li>
+              <li><a className={link} href={catalogPdf(locale)} target="_blank" rel="noopener" onClick={() => track('view_catalog', { locale, placement: 'footer' })}>{c.ui.catalog.footer}</a></li>
               <li><Link className={link} to={path('compare')}>{c.ui.compareNav}</Link></li>
             </ul>
           </div>

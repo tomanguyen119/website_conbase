@@ -111,6 +111,15 @@ await run('pages', async () => {
   const officeLead = await page.locator('section[aria-labelledby=h-offices]').innerText();
   const footLegal = await page.getByTestId('footer-legal').innerText();
   record('pages', 'about + footer name Công ty TNHH Công nghệ xFlow with tax code and head office', offices === 4 && /Công ty TNHH Công nghệ xFlow[\s\S]*0319263941/.test(officeLead) && /Rio Vista/.test(officeLead) && /0319263941/.test(footLegal), `${offices} offices`);
+  // Product catalog: open (no form) on home and resources, both languages served as PDF.
+  await page.goto(BASE + '/vi');
+  const catHref = await page.getByTestId('catalog-home').getByTestId('catalog-view').getAttribute('href');
+  const catVi = await page.request.head(BASE + '/resources/conbase-catalog-vi.pdf');
+  const catEn = await page.request.head(BASE + '/resources/conbase-catalog-en.pdf');
+  await page.goto(BASE + '/en/resources');
+  const catEnHref = await page.getByTestId('catalog-resources').getByTestId('catalog-view').getAttribute('href');
+  record('pages', 'catalog: home (VI) and resources (EN) link the open PDF catalog; both PDFs are served', catHref === '/resources/conbase-catalog-vi.pdf' && catEnHref === '/resources/conbase-catalog-en.pdf'
+    && catVi.status() === 200 && /pdf/.test(catVi.headers()['content-type'] ?? '') && catEn.status() === 200, `${catHref} ${catEnHref} ${catVi.status()} ${catEn.status()}`);
   const r404 = await page.request.get(BASE + '/vi/khong-ton-tai');
   record('pages', 'unknown URL returns 404 page', r404.status() === 404 && (await r404.text()).includes('noindex'));
   await ctx.close();

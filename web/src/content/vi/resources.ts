@@ -2,7 +2,7 @@
 // Nội dung mang tính thực hành, không quảng cáo; dòng nhắc đến ConBase trong `note` chỉ nêu chức năng có trong CONBASE_FEATURE_INVENTORY.md.
 export const resources = {
   metaTitle: 'Tài liệu miễn phí cho doanh nghiệp xây dựng | ConBase',
-  metaDescription: 'Tải miễn phí checklist kiểm soát chi phí dự án xây dựng theo WBS – CBS và checklist chuẩn bị triển khai ERP, viết riêng cho doanh nghiệp xây dựng Việt Nam.',
+  metaDescription: 'Xem catalog ConBase Construction ERP và tải miễn phí checklist kiểm soát chi phí dự án xây dựng theo WBS – CBS và checklist chuẩn bị triển khai ERP, viết riêng cho doanh nghiệp xây dựng Việt Nam.',
   eyebrow: 'Tài liệu',
   title: 'Tài liệu miễn phí cho doanh nghiệp xây dựng',
   lead: 'Các checklist thực hành, đúc kết từ nghiệp vụ quản lý chi phí và triển khai hệ thống tại doanh nghiệp xây dựng. Dùng được ngay, dù bạn đang quản lý bằng Excel hay bằng phần mềm.',

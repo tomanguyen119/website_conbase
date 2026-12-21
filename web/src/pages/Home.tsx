@@ -11,6 +11,7 @@ import { CostAxes } from '../components/CostAxes';
 import { CtaBand } from '../components/CtaBand';
 import { ArticleCard } from '../components/cards';
 import { BrandVideo } from '../components/BrandVideo';
+import { CatalogBand } from '../components/CatalogBand';
 
 export function Home() {
   const { c, path } = useLocale();
@@ -127,6 +128,9 @@ export function Home() {
         </div>
         {lb.node}
       </Section>
+
+      {/* Product catalog (PDF) */}
+      <CatalogBand placement="home" />
 
       {/* 3-axis cost */}
       <Section tone="navy" labelledBy="h-cost">
