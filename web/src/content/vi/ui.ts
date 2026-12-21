@@ -6,7 +6,7 @@ export const ui = {
   switchLabel: 'Chuyển sang tiếng Anh',
   skip: 'Bỏ qua, tới nội dung chính',
   nav: {
-    home: 'Trang chủ', pricing: 'Bảng giá', product: 'Sản phẩm', solutions: 'Giải pháp', industries: 'Ngành nghề', resources: 'Tài nguyên', about: 'Giới thiệu',
+    home: 'Trang chủ', pricing: 'Bảng giá', product: 'Nền tảng', solutions: 'Giải pháp', industries: 'Ngành nghề', resources: 'Tài nguyên', about: 'Giới thiệu',
     platform: 'Nền tảng ConBase', platformDesc: 'Kiến trúc, bảo mật, cổng đối tác, di động',
     allSolutions: 'Tất cả phân hệ', allIndustries: 'Tất cả ngành nghề', insights: 'Kiến thức', insightsDesc: 'Bài viết chuyên môn về quản trị xây dựng',
     menu: 'Mở menu', close: 'Đóng menu', main: 'Điều hướng chính', signIn: 'Đăng nhập ERP',

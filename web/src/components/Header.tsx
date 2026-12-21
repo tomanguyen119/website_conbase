@@ -65,7 +65,6 @@ export function Header() {
 
         <nav ref={navRef} aria-label={c.ui.nav.main} className="relative hidden xl:block">
           <ul className="flex items-center gap-1">
-            <li><Link to={path('home')} className={navLink}>{c.ui.nav.home}</Link></li>
             <li><Link to={path('platform')} className={navLink}>{c.ui.nav.product}</Link></li>
             <li>{trigger('solutions', c.ui.nav.solutions)}</li>
             <li>{trigger('industries', c.ui.nav.industries)}</li>
@@ -146,7 +145,6 @@ export function Header() {
       {mobile && (
         <nav id="mobile-menu" aria-label={c.ui.nav.main} className="fixed inset-x-0 bottom-0 top-[68px] overflow-y-auto border-t border-slate-200 bg-white px-5 pb-28 pt-4 xl:hidden">
           <ul className="grid grid-cols-2 gap-0.5 border-b border-slate-200 pb-4">
-            <li><Link to={path('home')} className="block rounded-lg px-2 py-2.5 text-[15px] font-medium text-ink">{c.ui.nav.home}</Link></li>
             <li><Link to={path('platform')} className="block rounded-lg px-2 py-2.5 text-[15px] font-medium text-ink">{c.ui.nav.product}</Link></li>
             <li><Link to={path('pricing')} className="flex items-center gap-1.5 rounded-lg px-2 py-2.5 text-[15px] font-semibold text-brand"><span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />{c.ui.nav.pricing}</Link></li>
             <li><Link to={path('insights')} className="block rounded-lg px-2 py-2.5 text-[15px] font-medium text-ink">{c.ui.nav.insights}</Link></li>
