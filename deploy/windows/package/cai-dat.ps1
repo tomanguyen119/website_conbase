@@ -73,6 +73,15 @@ try {
         if (-not (Test-Path (Join-Path $siteDir $f))) { throw "package is incomplete: website\$f is missing" }
     }
     Write-Log "website copied to $siteDir"
+    # Repair: if IIS serves a folder that no longer exists (an older installer could delete it), every IIS command that reads
+    # the site's web.config fails with "Cannot read configuration file". Point the site at the new copy first.
+    if (Test-Path "IIS:\Sites\$siteName") {
+        $served = (Get-ItemProperty "IIS:\Sites\$siteName").physicalPath
+        if ($served -and -not (Test-Path (Join-Path ([Environment]::ExpandEnvironmentVariables($served)) 'web.config'))) {
+            Set-ItemProperty "IIS:\Sites\$siteName" -Name physicalPath -Value $siteDir
+            Write-Log "repaired: site $siteName pointed to missing folder $served, now $siteDir"
+        }
+    }
 
     # 4. App pools and IIS sites
     foreach ($p in $siteName, $apiName) {
@@ -193,9 +202,33 @@ IF @u <> N'dbo' EXEC sp_addrolemember N'db_owner', @u;
     # 9. Articles shown by the API, then switch the website to the new version
     Invoke-SqlFile $sqlDb (Join-Path $pkg 'data\articles.sql')
     Write-Log ("articles in SQL: {0} published" -f (Invoke-SqlScalar $sqlDb 'SELECT COUNT(*) FROM web.Article WHERE IsPublished = 1'))
+    $prevDir = (Get-ItemProperty "IIS:\Sites\$siteName").physicalPath
     Set-ItemProperty "IIS:\Sites\$siteName" -Name physicalPath -Value $siteDir
     Write-Log "site $siteName now serves $siteDir"
-    Get-ChildItem (Join-Path $Root 'site') -Directory | Sort-Object Name -Descending | Select-Object -Skip 3 | Remove-Item -Recurse -Force
+    # Smoke test through IIS on this server (http: the site answers 301 to https, or 200 before HTTPS is set up).
+    # Any 5xx (e.g. 500.19, web.config unreadable) puts the previous version back.
+    $code = 0
+    for ($i = 0; $i -lt 5 -and ($code -eq 0 -or $code -ge 500); $i++) {
+        if ($i) { Start-Sleep -Seconds 2 }
+        try {
+            $req = [Net.HttpWebRequest]::Create('http://127.0.0.1/vi'); $req.Host = $SiteHost; $req.AllowAutoRedirect = $false; $req.Timeout = 15000
+            $res = $req.GetResponse(); $code = [int]$res.StatusCode; $res.Close()
+        } catch [Net.WebException] {
+            if ($_.Exception.Response) { $code = [int]$_.Exception.Response.StatusCode; $_.Exception.Response.Close() } else { $code = 0 }
+        }
+    }
+    if ($code -ge 500) {
+        if ($prevDir -and $prevDir -ne $siteDir -and (Test-Path (Join-Path $prevDir 'web.config'))) {
+            Set-ItemProperty "IIS:\Sites\$siteName" -Name physicalPath -Value $prevDir
+            throw "the new website answered HTTP $code on http://$SiteHost/vi; the previous version ($prevDir) is served again. See C:\inetpub\logs\LogFiles."
+        }
+        throw "the new website answered HTTP $code on http://$SiteHost/vi. See C:\inetpub\logs\LogFiles."
+    }
+    if ($code -eq 0 -or $code -ge 400) { Write-Log "WARNING: http://$SiteHost/vi answered HTTP $code from this server (check the IIS bindings); the new version stays" }
+    else { Write-Log "website answers HTTP $code on http://$SiteHost/vi" }
+    # Keep the 3 newest versions by creation time (folder names sort by commit id within a day); never the one being served.
+    Get-ChildItem (Join-Path $Root 'site') -Directory | Where-Object { $_.FullName -ne $siteDir } | Sort-Object CreationTime -Descending |
+        Select-Object -Skip 2 | Remove-Item -Recurse -Force
 
     # 10. Daily database backup at 02:15 (server time), kept 14 days in $Root\backup
     Copy-Item (Join-Path $pkg 'tools\*') (Join-Path $Root 'tools') -Force

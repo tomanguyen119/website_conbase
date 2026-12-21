@@ -82,8 +82,24 @@ jobs:
           $j | Add-Member -NotePropertyName RateLimit -NotePropertyValue @{ LeadPerWindow = 1000 }
           [IO.File]::WriteAllText($f, ($j | ConvertTo-Json -Depth 5))
           $dir = (Get-ChildItem C:\cai-dat -Directory)[0].FullName
+          # Regression (21/12/2026): several packages of the same day; the newest sorted LAST by name and the cleanup deleted the
+          # folder IIS served (500.19 everywhere). Recreate that: older versions whose names sort after the new one, and the site
+          # pointing at a folder that no longer exists.
+          Import-Module WebAdministration
+          foreach ($n in 'fff0001', 'fff0002', 'fff0003') {
+            $d = "C:\conbase\site\20261221-$n"; New-Item -ItemType Directory -Force $d | Out-Null
+            Copy-Item "$((Get-ItemProperty 'IIS:\Sites\conbase-web').physicalPath)\web.config" $d
+            (Get-Item $d).CreationTime = (Get-Date).AddHours(-[int]$n.Substring(6))
+          }
+          Set-ItemProperty 'IIS:\Sites\conbase-web' -Name physicalPath -Value 'C:\conbase\site\20261221-deleted'
+          Set-Content "$dir\version.txt" '20261221-0000000' -Encoding ascii
           powershell -ExecutionPolicy Bypass -File "$dir\cai-dat.ps1" -SiteHost localhost
           if ($LASTEXITCODE) { exit 1 }
+          $served = (Get-ItemProperty 'IIS:\Sites\conbase-web').physicalPath
+          Get-ChildItem C:\conbase\site -Directory | Format-Table Name, CreationTime -AutoSize
+          if ($served -ne 'C:\conbase\site\20261221-0000000' -or -not (Test-Path "$served\web.config")) { "site serves '$served'"; exit 1 }
+          if ((Get-ChildItem C:\conbase\site -Directory).Count -ne 3) { 'expected 3 kept versions'; exit 1 }
+          Select-String -Path C:\conbase\logs\install-*.log -Pattern 'repaired|answers HTTP' | ForEach-Object { $_.Line }
           Get-ChildItem C:\conbase\api | Format-Table Name -AutoSize
           Start-ScheduledTask -TaskName 'ConBase - backup database'; Start-Sleep 20
           "backup task result: $((Get-ScheduledTaskInfo -TaskName 'ConBase - backup database').LastTaskResult)"
