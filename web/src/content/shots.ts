@@ -23,6 +23,7 @@ export const shotFiles = {
   approvalInbox: 'approvals/conbase-approval-inbox', approvalWorkflows: 'approvals/conbase-approval-workflows', approvalSteps: 'approvals/conbase-approval-steps',
   bim4d: 'bim/conbase-bim-4d-model', bimModel: 'bim/conbase-bim-model', bimSchedule: 'bim/conbase-bim-schedule', bimLinks: 'bim/conbase-bim-links',
   safety: 'quality-safety/conbase-safety', clientPortal: 'portals/conbase-client-portal', supplierRegistry: 'portals/conbase-supplier-registry',
+  portalRfqs: 'portals/conbase-portal-rfqs', portalQuotation: 'portals/conbase-portal-quotation', portalOrder: 'portals/conbase-portal-order', portalProfile: 'portals/conbase-portal-profile', investorPortal: 'portals/conbase-investor-portal',
   carbonProject: 'carbon/conbase-carbon-project', carbonDashboard: 'carbon/conbase-carbon-dashboard', emissionFactors: 'carbon/conbase-emission-factors',
   carbonInsights: 'carbon/conbase-carbon-insights', carbonTargets: 'carbon/conbase-carbon-targets',
   workPackages: 'subcontracts/conbase-work-packages', subcontractPackage: 'subcontracts/conbase-subcontract-package',

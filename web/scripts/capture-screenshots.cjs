@@ -11,6 +11,9 @@
  * subcontract and document shots use project 57: approved BOQ EB-D00056 split into packages GT-001…004, subcontract RFQs answered from
  * demo supplier portal accounts (one still sealed), contracts HDTP-57-01/03, payment claim 10003, schematic demo drawings (KT-101…, marked
  * "bản vẽ mẫu") with versions, published to the client portal, and approval request PDCDT-2026-00001 (asked for more info, resubmitted);
+ * Portal shots sign in as external demo accounts (never the admin): ERP_PORTAL_USER / ERP_PORTAL_PASS = a supplier/subcontractor
+ * portal account (demo partner 03, invited to subcontract RFQs 10002/10003 and supplier of PO 2) and ERP_CLIENT_USER / ERP_CLIENT_PASS =
+ * an investor portal account of project 57. Without them those shots are skipped. The quotation form is filled in but never sent.
  * the VAT return shot needs one draft return (Sổ sách kế toán → Tờ khai thuế → Lập bản nháp).
  * Work-management shots need scripts/demo-data/seed-work-demo.mjs (+ backdate-work-demo.sql) on project 35; task 10008 is the task it
  * gives a checklist and comments (adjust the id to the one the seed prints).
@@ -130,19 +133,36 @@ const SHOTS = [
   ['documents', 'conbase-document-versions', '/projects/57?tab=documents', { action: 'doc-versions' }],
   ['documents', 'conbase-client-publications', '/projects/57?tab=client-portal', { action: 'cpt-publications' }],
   ['documents', 'conbase-drawing-approval', '/projects/57?tab=client-portal', { action: 'cpt-approval' }],
+  ['portals', 'conbase-portal-rfqs', '/portal', { as: 'portal' }],
+  ['portals', 'conbase-portal-quotation', '/portal/rfqs/10003', { as: 'portal', action: 'portal-quote' }],
+  ['portals', 'conbase-portal-order', '/portal/orders/2', { as: 'portal' }],
+  ['portals', 'conbase-portal-profile', '/portal/profile', { as: 'portal' }],
+  ['portals', 'conbase-investor-portal', '/client/projects/57/progress', { as: 'client' }],
   ['dashboard', 'conbase-mobile-dashboard', '/', { mobile: true }],
   ['construction', 'conbase-mobile-field', '/projects/35?tab=field', { mobile: true }],
 ];
 
-async function login(page) {
+async function login(page, user = USER, pass = PASS) {
   await page.goto(`${WEB}/login`);
   // Since ERP V083 each enterprise signs in on its own link (no enterprise-code field); older builds still ask for it.
   const tenant = page.getByLabel('Mã doanh nghiệp');
   if (await tenant.count()) await tenant.fill(TENANT);
-  await page.getByLabel('Tên đăng nhập').fill(USER);
-  await page.getByLabel(/^Mật khẩu\*?$/).fill(PASS);
-  await page.getByRole('button', { name: 'Đăng nhập' }).click();
-  await page.getByRole('heading', { name: 'Bảng điều khiển' }).waitFor({ timeout: 30000 });
+  await page.getByLabel('Tên đăng nhập').fill(user);
+  await page.getByLabel(/^Mật khẩu\*?$/).fill(pass);
+  await page.getByRole('button', { name: 'Đăng nhập', exact: true }).click();
+  if (user === USER) await page.getByRole('heading', { name: 'Bảng điều khiển' }).waitFor({ timeout: 30000 });
+  else await page.waitForURL(/\/(portal|client)/, { timeout: 30000 }); // external accounts land on their own portal
+}
+
+/** Pages signed in as the external demo accounts, opened on first use. */
+const external = { portal: [process.env.ERP_PORTAL_USER, process.env.ERP_PORTAL_PASS], client: [process.env.ERP_CLIENT_USER, process.env.ERP_CLIENT_PASS] };
+const externalPages = {};
+async function externalPage(browser, kind) {
+  if (!externalPages[kind]) {
+    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2, locale: 'vi-VN' });
+    const p = await ctx.newPage(); await login(p, ...external[kind]); externalPages[kind] = p;
+  }
+  return externalPages[kind];
 }
 
 async function settle(page) {
@@ -153,6 +173,22 @@ async function settle(page) {
 }
 
 async function runAction(page, action, opt = {}) {
+  if (action === 'portal-quote') {
+    // a subcontractor prices its sealed quotation; the form is only filled in – "Gửi báo giá" is never pressed
+    const form = page.locator('table').last();
+    const rows = form.locator('tbody tr');
+    await rows.first().waitFor({ timeout: 20000 });
+    const fill = async (row, values) => { const inputs = rows.nth(row).locator('input'); for (let i = 0; i < values.length; i++) await inputs.nth(i).fill(values[i]); };
+    await fill(0, ['2150000', '10', 'Kính Việt Nhật, nhôm Xingfa', 'Việt Nam']);
+    await fill(1, ['1250000', '10', 'Alcorest', 'Việt Nam']);
+    await page.getByLabel('Hiệu lực báo giá đến').fill('2027-03-31');
+    await page.getByLabel(/Thời gian giao/).fill('120');
+    await page.getByLabel(/Bảo hành/).fill('24');
+    await page.getByLabel('Điều kiện thanh toán').fill('Theo khối lượng nghiệm thu hằng tháng');
+    await page.evaluate(() => document.activeElement instanceof HTMLElement && document.activeElement.blur());
+    await page.locator('h1').first().evaluate(el => { el.scrollIntoView({ block: 'start' }); window.scrollBy(0, -92); }); // title just below the sticky portal bar
+    await page.waitForTimeout(800);
+  }
   if (action === 'studio-dashboard') {
     // let every chart finish drawing, then scroll past the filter card to the charts
     await page.locator('svg.recharts-surface').first().waitFor({ timeout: 30000 });
@@ -255,7 +291,8 @@ function toWebp(png, dest, width) {
   for (const p of [dp, mp]) p.on('pageerror', e => problems.push(e.message));
   for (const [folder, name, route, opt = {}] of SHOTS) {
     if (only.length && !only.includes(name)) continue;
-    const page = opt.mobile ? mp : dp;
+    if (opt.as && !external[opt.as][1]) { console.log(`– skipped ${name} (set ERP_${opt.as.toUpperCase()}_USER / _PASS)`); continue; }
+    const page = opt.as ? await externalPage(browser, opt.as) : opt.mobile ? mp : dp;
     await page.goto(WEB + route);
     await settle(page);
     if (opt.action) await runAction(page, opt.action, opt);

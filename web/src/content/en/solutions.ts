@@ -838,7 +838,7 @@ export const solutions: Record<SolutionKey, SolutionContent> = {
     ],
     flowTitle: 'Share the right part, work on the same data',
     flow: ['The contractor enables the portal and picks content', 'Create owner accounts / approve supplier registrations', 'Owners view, comment, approve', 'Suppliers quote and receive orders', 'Every action is logged'],
-    shots: ['clientPortal', 'supplierRegistry'],
+    shots: ['portalQuotation', 'portalRfqs', 'portalOrder', 'portalProfile', 'investorPortal', 'clientPortal', 'supplierRegistry'],
     notes: ['Screenshots of the real ConBase system with demo sample data.', 'The portals currently have a Vietnamese interface.'],
     related: ['quality', 'procurement', 'approvals'],
   },

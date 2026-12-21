@@ -841,7 +841,7 @@ export const solutions: Record<SolutionKey, SolutionContent> = {
     ],
     flowTitle: 'Chia sẻ đúng phần, làm việc trên cùng dữ liệu',
     flow: ['Nhà thầu bật cổng, chọn nội dung công bố', 'Tạo tài khoản chủ đầu tư / duyệt hồ sơ nhà cung cấp', 'Chủ đầu tư xem, góp ý, duyệt', 'Nhà cung cấp báo giá, nhận đơn hàng', 'Mọi thao tác lưu lịch sử'],
-    shots: ['clientPortal', 'supplierRegistry'],
+    shots: ['portalQuotation', 'portalRfqs', 'portalOrder', 'portalProfile', 'investorPortal', 'clientPortal', 'supplierRegistry'],
     notes: ['Ảnh chụp từ hệ thống ConBase thực tế, dữ liệu mẫu demo.', 'Cổng hiện có giao diện tiếng Việt.'],
     related: ['quality', 'procurement', 'approvals'],
   },
