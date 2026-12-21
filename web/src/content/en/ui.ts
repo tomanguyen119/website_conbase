@@ -70,7 +70,7 @@ export const ui: UiStrings = {
     contactFallback: 'Send us a request through the consultation form – the ConBase team will get back to you.',
   },
   notFound: { title: 'Page not found', text: 'The page you are looking for does not exist or has moved.', meta: 'Page not found – ConBase' },
-  mobileBar: { consult: 'Consult', demo: 'Demo', call: 'Call' },
+  mobileBar: { consult: 'Consultation', demo: 'Book a Demo', call: 'Call' },
   dates: { locale: 'en-GB' },
 };
 

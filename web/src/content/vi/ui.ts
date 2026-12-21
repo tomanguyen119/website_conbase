@@ -69,7 +69,7 @@ export const ui = {
     contactFallback: 'Gửi yêu cầu qua biểu mẫu đăng ký tư vấn – đội ngũ ConBase sẽ liên hệ lại.',
   },
   notFound: { title: 'Không tìm thấy trang', text: 'Trang bạn tìm không tồn tại hoặc đã được chuyển.', meta: 'Không tìm thấy trang – ConBase' },
-  mobileBar: { consult: 'Tư vấn', demo: 'Demo', call: 'Gọi' },
+  mobileBar: { consult: 'Đăng ký tư vấn', demo: 'Đặt lịch Demo', call: 'Gọi' },
   dates: { locale: 'vi-VN' },
 };
 export type UiStrings = typeof ui;
